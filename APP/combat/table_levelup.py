@@ -19,7 +19,7 @@ from non_aspect_authority.subpath_excerpts import resolve_bible, subpath_excerpt
 from stage2.ability_changes import published_path_records, published_records
 from stage2.formulas import evaluate_formula
 from proficiency_bonus import proficiency_bonus
-from character_creation.feature_choices import menu as feature_menu, owed, resolve as resolve_feature_choices
+from character_creation.feature_choices import feature_name, menu as feature_menu, owed, resolve as resolve_feature_choices
 from character_creation import feature_choices as build_choices
 from . import table_advance as ta
 from . import table_foundation
@@ -263,7 +263,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
     """
     if not levels:
         return sheet
-    out = copy.deepcopy(sheet)
+    out = ta.copy_to_write(sheet)
     scores = ta.current_scores(out)
     for level in levels:
         residual_ac = ta.unrelated_ac_bonus(out)
@@ -385,8 +385,22 @@ def _level_view(cl: int, selected: dict[str, str], feature_choices: dict[str, st
 def pending_feature_choices(sheet: dict[str, Any]) -> list[dict[str, Any]]:
     """Owned features that take a build pick but have none recorded (gained before the pick existed). The options are
     the level-up ones; the pick is recorded through the table's feature-pick action (TabletopService.set_feature_picks)."""
-    return feature_menu([{"canonical_id": key, "display_name": key.rsplit(".", 1)[-1].replace("_", " ").title()}
-                         for key in owed(sheet)])
+    return feature_menu([{"canonical_id": key, "display_name": feature_name(key)} for key in owed(sheet)])
+
+
+def built_levels(sheet: dict[str, Any]) -> list[dict[str, Any]]:
+    """What each level gave while the character was built, in the shape of the levels gained at the table."""
+    records = sheet["selected_record_sections"]
+    names = {row["record_id"]: row["display_name"] for kind in ("talents", "background_talent") for row in records.get(kind) or []}
+    rows, before = [], None
+    for level in sheet["advancement_history"]["levels"]:
+        after = level["ability_scores_after"]
+        rows.append({"cl": level["cl"], "features": [{"name": row["display_name"]} for row in level["earned_feature_occurrences"]],
+                     "talents": [{"name": names[key]} for key in level["talent_record_ids_gained"]],
+                     "scores": [f"{key} {before[key]} to {value}" for key, value in after.items() if before and before[key] != value],
+                     "hit_points": level["hp"]["max_after_level"]})
+        before = after
+    return rows
 
 
 def menu(sheet: dict[str, Any], talents: list[dict[str, Any]], saved: dict[str, Any],

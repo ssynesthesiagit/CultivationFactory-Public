@@ -2,6 +2,8 @@
 // owns with its weight, the load against its capacity (15 x Strength), and which items it brings to its next fights --
 // untick one to leave it behind (worn armour stays on). In a fight, the table's Items panel drops and picks things up.
 
+import { renderReadableRules } from "./rules.js?v=onesheet4";
+
 let deps = null;  // {h, $, fetchJson, toast, reloadSheet, projectId, sheet}
 
 export function initItems(options) {
@@ -33,7 +35,11 @@ export function renderItems() {
           h("input", { type: "checkbox", dataset: { attune: item.key }, checked: item.attuned ? true : null,
                        disabled: item.left_behind || (!item.attuned && attune.used + item.attunement_slots > attune.max) || null }),
           ` Attuned${item.attunement_slots > 1 ? ` (${item.attunement_slots})` : ""}`)
-      : h("span")));
+      : h("span"),
+    item.text ? h("details", { class: "items-rules" }, h("summary", null, "What it does"), renderReadableRules(document, item.text)) : null));
+  // 100 Copper Cash are 10 Silver Taels are 1 Gold Tael.
+  const cash = equipment.coin_cc || 0;
+  const coin = [[Math.floor(cash / 100), "GT"], [Math.floor(cash % 100 / 10), "ST"], [cash % 10, "CC"]].filter(([count]) => count).map(([count, unit]) => `${count} ${unit}`).join(" ");
   root.replaceChildren(
     h("div", { class: "def-block" },
       h("div", { class: `items-load${load.over ? " is-over" : ""}` },
@@ -42,6 +48,8 @@ export function renderItems() {
         h("span", { class: "items-attune-count", title: "Attunement slots in use" }, ` · Attuned ${attune.used} / ${attune.max}`)),
       h("p", { class: "def-note" }, "Untick an item to leave it behind: new fights start without it (its weight, and a weapon's attacks). In a fight, the table's Items button drops things (free) and picks them back up. Attuned: a character has four slots; a treasure that needs attunement gives its bonuses only while attuned.")),
     h("div", { class: "items-list" }, ...rows),
+    coin ? h("p", { class: "def-note" }, `Coin: ${coin}.`) : null,
+    equipment.trinkets?.length ? h("p", { class: "def-note" }, `Trinkets: ${equipment.trinkets.join(", ")}.`) : null,
     ...(equipment.armor_note ? [h("p", { class: "def-note" }, equipment.armor_note)] : []),
     ...((load.unweighed || []).length ? [h("p", { class: "def-note" }, `Not weighed: ${load.unweighed.join(", ")}.`)] : []));
 }

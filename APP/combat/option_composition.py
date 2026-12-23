@@ -1,9 +1,8 @@
 """Table chooser drafts: explicit storage-only choices and scoped legal targeting.
 
-Shared by TabletopService preview/commit, version selection and the option
-manifest. Ordinary option drafts save settings on fire; an explicit version
-click saves its exact augment set before aiming. Both use the same journaled
-settings policy and native engine target legality.
+Shared by TabletopService preview/commit and the option manifest. Option drafts
+save settings on fire, through the journaled settings policy, and use native
+engine target legality.
 """
 import re
 
@@ -26,83 +25,6 @@ def manifest(menu, engine):
                 out[option["candidate_id"]] = {**spec, "source": action.source_definition_id,
                     "label": action.display_name}
     return out
-
-
-def version_manifest(engine, actor_id):
-    """Owned compiled versions, not extra combat candidates or AI offers.
-
-    Shared by the table menu and version-click transport. The compiler's combo
-    map is authoritative; hashes, labels and client-supplied augment ids are not.
-    """
-    from . import loadout
-    actor = engine.state.actors.get(actor_id)
-    out = {}
-    if actor is None:
-        return out
-    for family, row in loadout.families(engine).get(actor_id, []):
-        selected = loadout.active_action(family, row, loadout.chosen(actor, family))
-        for keys, source in {"": family, **row["combos"]}.items():
-            if source in actor.action_ids:
-                out[source] = {"family": family, "augments": keys.split("|") if keys else [],
-                               "selected": source == selected}
-    return out
-
-
-def select_version(table, match_id, payload, menu_read):
-    """Save an exact version through composition, then offer only its targets.
-
-    This general chooser uses the same approved clear/toggle settings as Options.
-    Invalid versions or unaffordable actions never journal a selection. The
-    returned state carries fresh discovery headers in place, not a full target
-    menu; only the clicked source gets an exhaustive targeting pass.
-    """
-    session = table.combat._load_session(match_id)
-    engine = session.engine
-    actor_id, source = payload["actor_id"], payload["source_definition_id"]
-    version = version_manifest(engine, actor_id).get(source)
-    if version is None:
-        actor = engine.state.actors.get(actor_id)
-        action = engine.action_catalog.get(source)
-        if actor is None or action is None or action.owner_id != actor_id or source not in actor.action_ids:
-            raise ValueError("This fighter does not own that ability version.")
-        raise ValueError("These ability improvements cannot be used together.")
-    family = version["family"]
-    settings = {}
-    for action in engine.action_catalog.values():
-        spec = composition_spec(action)
-        if action.owner_id == actor_id and spec and spec["key"][:2] == ["augment", family]:
-            settings[spec["key"][2]] = action.source_definition_id
-    if any(key not in settings for key in [None, *version["augments"]]):
-        raise ValueError("This ability version has no available improvement selection.")
-    # Keep other local choices (shape, damage type, etc.), but replace this
-    # family's relative augment toggles with an absolute clear + exact set.
-    other = []
-    for setting in payload.get("sources", []):
-        action = engine.action_catalog.get(setting)
-        spec = composition_spec(action)
-        if not spec or spec["key"][:2] != ["augment", family]:
-            other.append(setting)
-    draft = {**payload, "sources": [*other, settings[None],
-                                    *(settings[key] for key in version["augments"])]}
-    probe, candidates = prepare(table, match_id, draft)
-    if not candidates:
-        from .action_legality import query
-        answer = query(probe, actor_id, source)
-        raise ValueError(answer.get("reason") or "No legal targets are available for this version.")
-    menu = candidate_menu(table, probe, candidates, actor_id)
-    match_batch(table, match_id, actor_id, draft["sources"], draft["request_id"], kind=COMPOSITION_KIND)
-    read = menu_read or {}
-    state = table.state(match_id, fog=bool(read.get("fog")), fog_view=read.get("fog_view"),
-                        fog_actor_ids=tuple(read.get("fog_actor_ids") or ()), lazy=True)
-    # Keep the other sources reachable through their fresh lazy headers, while
-    # the clicked version already owns issued options (also on later polls).
-    expanded = {group["source_definition_id"]: {**group, "lazy": False, "expanded_from_lazy": True}
-                for group in menu["actions"]}
-    if state.get("menu"):
-        state["menu"]["actions"] = [{**group, **expanded.pop(group["source_definition_id"], {})}
-                                    for group in state["menu"]["actions"]]
-        state["menu"]["actions"].extend(expanded.values())
-    return {"menu": menu, "state": state}
 
 
 def nest_attack_choices(menu, engine, out):

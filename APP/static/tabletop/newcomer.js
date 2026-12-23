@@ -1,6 +1,6 @@
 // Presentation only. Shared by table, sheet and map editor; no fight state writes.
 import {RESOURCE_RULES} from "./newcomer-data.js?v=olddata1";
-import {suppressNativeTooltip} from "./hovercard.js?v=barheight-3";
+import {suppressNativeTooltip} from "./hovercard.js?v=barheight-4";
 
 // Summaries of owner rules_text.json: source ids below are documentation, not
 // dispatch keys. Variants retain their own printed effect/cost/target/duration.

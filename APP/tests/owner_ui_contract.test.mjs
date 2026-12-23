@@ -40,7 +40,7 @@ test('instant activation uses the real act hook before a delayed response; draft
   const env = instantTable();
   const pending = env.act('c1');
   assert.equal(env.app.state.button_states.a['act:toggle'].active, true);
-  assert.deepEqual(env.draws, [{keepBar: true}]);
+  assert.equal(env.draws.length, 1);
   for (let n = 0; n < 12; n++) await Promise.resolve();
   assert.ok(env.requests.some(([path]) => path.endsWith('/act')));
   assert.equal(env.doc.body.classList.contains('is-working'), false);
@@ -65,7 +65,7 @@ test('local option draft remains clickable while an instant activation is busy',
   const app = {busy: true, menu: {composition: {draft: {}}}, matchId: 'fight', instantToggles: {pending: 1},
     optionDraft: {matches: () => true, choose: () => { app.chosen = true; }}};
   const choose = new Function('app', 'refuseCoveredView', 'cancelTargeting',
-    'renderShapePanel', 'renderDraftSummary', `${source}\nreturn chooseLocalOption;`)(
+    'broadcastActors', 'renderActionBar', `${source}\nreturn chooseLocalOption;`)(
     app, () => false, () => {}, () => {}, () => {});
   assert.equal(choose('draft'), true);
   assert.equal(app.chosen, true);
@@ -92,20 +92,18 @@ test('a modifier chosen while a toggle is in flight survives the newer menu into
   assert.equal(env.app.optionDraft.matches(newer), true);
 });
 
-test('an ability-version click during a delayed toggle keeps the busy guard; a second toggle queues', async () => {
-  // Review finding 2: the blanket bypass let selectAbilityVersion send /composition/select-version on the old menu.
+test('an ability pressed during a delayed toggle keeps the busy guard; a second toggle queues', async () => {
   const menu = {actor_id: 'a', composition: {},
-    augment_versions: {'aug:v': {family: 'fam', selected: false}},
     actions: [{source_definition_id: 'toggle', economy: 'NONE', stores_setting: true, options: [{candidate_id: 'c1'}]},
       {source_definition_id: 'aug:v', economy: 'NONE', options: [{candidate_id: 'v1'}]}]};
   const app = {busy: true, menu, matchId: 'fight', instantToggles: {pending: 1}}, used = [];
   const names = ['app', 'synchronizePresets', 'actorById', 'isManualActor', 'refresh', 'refusalFor',
-    'sheetFor', 'localRoll', 'actOnce', 'draftOptionRows', 'chooseLocalOption', 'act', 'selectAbilityVersion',
-    'reasonFor', 'useGroup', 'preferredTargets'];
+    'sheetFor', 'localRoll', 'actOnce', 'draftOptionRows', 'chooseLocalOption', 'act',
+    'useGroup', 'preferredTargets'];
   const run = new Function(...names, `${functionSource('runButton')}\nreturn runButton;`)(app,
     async () => {}, () => null, () => true, async () => {}, () => 'no', async () => null, async () => {}, async () => false,
-    () => [], () => false, async () => false, async () => assert.fail('version request sent during a toggle'),
-    () => 'no', async group => { used.push(group.source_definition_id); return true; }, () => []);
+    () => [], () => false, async () => false,
+    async group => { used.push(group.source_definition_id); return true; }, () => []);
   const version = await run({label: 'Augmented', combat: {source_definition_id: 'aug:v'}}, 'a');
   assert.equal(version.ok, false);
   assert.match(version.message, /Still working/);

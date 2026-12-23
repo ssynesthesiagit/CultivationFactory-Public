@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {groupVariantRows, renderVariantGroups} from '../static/tabletop/attack-groups.js';
 import {FakeElement} from './attacklist1_dom.mjs';
-import {renderActions} from '../static/play/play-ui.js';
 import {createPrefightRow} from '../static/tabletop/prefight_row.js';
 import {actionCardModel, actionHoverText} from '../static/tabletop/rules.js';
 import {renderRankedMenu} from '../static/tabletop/ranked-menu.js';
@@ -60,15 +59,6 @@ test('legal children remain reachable without an affordable or owned base row', 
   const untyped = {source_definition_id: base, label: 'Darkvision base'};
   assert.equal(groupVariantRows([only, untyped]).length, 1);
   assert.equal(groupVariantRows([{label:'look-alike'}, {label:'look-alike'}]).length, 2);
-});
-
-test('/play uses the same nesting and each original choice remains executable', () => {
-  const host = new FakeElement('div'); host.ownerDocument = doc;
-  const picked = [];
-  renderActions(host, {actions: rows}, null, {choose: g => { assert.ok(rows.includes(g)); picked.push(g.source_definition_id); }});
-  assert.equal(host.querySelectorAll('summary').filter(n => n.textContent === 'Meld: Darkvision').length, 1);
-  for (const b of host.querySelectorAll('button')) b.listeners.click();
-  assert.deepEqual(picked, rows.map(r => r.source_definition_id));
 });
 
 test('owner screenshot: one pre-fight Meld family with four real checkboxes and correct Qi costs', () => {

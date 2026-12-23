@@ -5,6 +5,11 @@ import {installDOM, Element} from './objects_dom_stub.mjs';
 import {createViewerStore} from '../static/tabletop/viewer-identity.js';
 import {createPlay} from '../static/play/play-client.js';
 
+const text=node=>[node.textContent,...(node.children || []).map(text)].join(' ').replace(/\s+/g,' ').trim();
+const settle=()=>new Promise(setImmediate);
+const cards=(list,label)=>list.querySelectorAll('.way').filter(b=>text(b).startsWith(label));
+const refused=card=>card.classList.contains('is-refused');
+
 async function phone({aliased = false, assisted = false, secondary = false} = {}) {
   const id='actor:factory.options', requests=[], family=secondary ? 'action:blossom' : 'action:darkness';
   const source=secondary ? `${family}.immediate` : family;
@@ -19,7 +24,7 @@ async function phone({aliased = false, assisted = false, secondary = false} = {}
   const snapshot={last_sequence:1,presentation:{display_name:'Option test',current_actor_id:id,round_number:1,zones:[],
     battlefield:{width_squares:2,height_squares:2,terrain_regions:[]},
     actors:[{entity_id:id,display_name:'Player',primary_combatant:true,controller:assisted ? 'SUGGESTED' : 'MANUAL',
-      active:true,team_index:0,position:{x:0,y:0,z:0}}]},
+      active:true,team_index:0,position:{x:0,y:0,z:0},hit_points:{current:20,maximum:20}}]},
     menu:{actor_id:id,manual:true,decision_id:'d',state_version:1,control_mode:assisted ? 'SUGGESTED' : 'MANUAL',
       actions:[setting,...(aliased ? [attack] : []),...(secondary ? [{label:'Cultivate Blossom',
         source_definition_id:family,options:[{candidate_id:'dormant',target_ids:[id]}]}] : [])],moves:[],end_turn:'end',
@@ -29,12 +34,18 @@ async function phone({aliased = false, assisted = false, secondary = false} = {}
         {label:'Unaffordable setting',button_id:'act:unavailable-setting',activation:false}] : []},
       {base:'action:unrelated',name:'Unrelated ability'}],other:[{base:'action:other',name:'Another creature’s ability'}]},
     fog_perception:{[id]:{cells:[[0,0]],creatures:[id]}}};
+  // The sheet always lists the character's own abilities; the fight says which of them can be used.
+  const own=(source_definition_id,label,more={})=>({id:`act:${source_definition_id}`,label,kind:'combat',economy:'ACTION',
+    combat:{source_definition_id},...more});
+  const sheet={buttons:[own(family,secondary ? 'Cultivate Blossom' : 'Darkness'),
+    ...(secondary ? [own(source,'Cultivate Blossom (bloom at once)')] : []),
+    own(setting.source_definition_id,setting.label,{economy:'NONE',parent:family})]};
   const request=async(path,options={})=>{
     requests.push({path,body:options.body});
     if (path.includes('/state?')) return structuredClone(snapshot);
     if (path.endsWith('/seat-status')) return {seats:{}};
     if (path.includes('/events?')) return {events:[],last_sequence:snapshot.last_sequence};
-    if (path.endsWith('/sheet')) return {buttons:[]};
+    if (path.endsWith('/sheet')) return sheet;
     if (path.endsWith('/composition/preview')) {
       // A stale compiled alias is filtered out after clearing its augments.
       return {menu:{decision_id:'preview',state_version:2,actions:options.body.source_definition_id===source
@@ -50,9 +61,10 @@ async function phone({aliased = false, assisted = false, secondary = false} = {}
     memoryStore:{read:()=>({version:3,cells:{}}),ready:()=>false},
     controlStore:{read:()=>assisted ? 'SUGGESTED' : 'MANUAL',write(){}}});
   await client.load('fight');
-  await Promise.resolve();
+  await settle();
   const list=doc.getElementById('actionList');
   if (assisted) await list.querySelectorAll('button').find(b=>b.textContent.startsWith('Change')).click();
+  await settle();
   requests.length=0;
   return {client,doc,list,requests,setting,attack,family,source,snapshot};
 }
@@ -60,20 +72,19 @@ async function phone({aliased = false, assisted = false, secondary = false} = {}
 for (const assisted of [false,true]) test(`phone can aim and fire a draft-enabled missing family (${assisted ? 'Assisted' : 'Manual'})`, async () => {
   const {client,doc,list,requests,setting,family,snapshot}=await phone({assisted});
   assert.ok(!snapshot.menu.actions.some(g=>(g.alias_of || g.source_definition_id)===family));
-  const activation=list.querySelectorAll('button').find(b=>b.textContent==='Darkness');
-  assert.ok(activation,'An owned family missing from the saved legal menu needs an aiming entry');
-  assert.equal(activation.disabled,true);
-  assert.ok(!list.querySelectorAll('button').some(b=>b.textContent.includes('Unrelated ability') || b.textContent.includes('Another creature')));
-  const before=[...list.children];
-  await list.querySelectorAll('button').find(b=>b.textContent===setting.label).click();
-  assert.equal(activation.disabled,false);
+  const [activation]=cards(list,'Darkness');
+  assert.equal(refused(activation),true);
+  await cards(list,setting.label)[0].click();
+  await settle();
+  assert.equal(refused(activation),false);
   assert.equal(requests.length,0);
-  assert.deepEqual([...list.children],before,'Changing a setting must not rebuild the action list');
+  assert.equal(cards(list,'Darkness')[0],activation,'Changing a setting must not rebuild the cards');
   await client.refresh();
-  assert.equal(activation.disabled,false,'Light polling must keep the draft-enabled entry usable');
+  assert.equal(refused(activation),false,'Light polling must keep the draft-enabled entry usable');
   assert.ok(!requests.some(r=>r.path.includes('/state?')));
   requests.length=0;
   await activation.click();
+  await settle();
   assert.equal(requests.length,1);
   assert.equal(requests[0].body.source_definition_id,family);
   const target=doc.getElementById('actionList').querySelectorAll('button').find(b=>b.dataset.candidate==='plain-target');
@@ -90,7 +101,7 @@ for (const assisted of [false,true]) test(`phone can aim and fire a draft-enable
 
 test('phone changes a persisted non-base augment combination using its base identity', async () => {
   const {client,doc,list,requests,setting,attack,family}=await phone({aliased:true});
-  assert.equal(list.querySelectorAll('button').filter(b=>b.textContent.startsWith('Darkness')).length,1,
+  assert.equal(cards(list,'Darkness').length,1,
     'An aliased activation already represents its family');
   await client.choose(setting);
   assert.equal(requests.length,0);
@@ -104,14 +115,14 @@ test('phone changes a persisted non-base augment combination using its base iden
 
 test('phone discovers a missing secondary activation even when its parent is already available', async () => {
   const {client,doc,list,requests,setting,source}=await phone({secondary:true});
-  const activation=list.querySelectorAll('button').find(b=>b.textContent==='Cultivate Blossom (bloom at once)');
-  assert.ok(activation,'An owned family missing from the saved legal menu needs an aiming entry for secondary activations too');
-  assert.equal(activation.disabled,true);
-  assert.ok(!list.querySelectorAll('button').some(b=>b.textContent==='Unaffordable setting'));
+  const [activation]=cards(list,'Cultivate Blossom (bloom at once)');
+  assert.equal(refused(activation),true);
   await client.choose(setting);
-  assert.equal(activation.disabled,false);
+  await settle();
+  assert.equal(refused(activation),false);
   assert.equal(requests.length,0);
   await activation.click();
+  await settle();
   assert.equal(requests[0].body.source_definition_id,source);
   await doc.getElementById('actionList').querySelectorAll('button').find(b=>b.dataset.candidate==='plain-target').click();
   assert.equal(requests.filter(r=>r.body).length,2);

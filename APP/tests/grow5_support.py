@@ -35,7 +35,8 @@ def baseline(path):
     maximum = evaluate_formula(resource["base_formula"]["root"], context).value
     name = "Stamina" if path == BODY else "Qi"
     hp = evaluate_formula(auth["hp_level1_formula"]["root"], context).value
-    return {"identity": {"name": "Synthetic cultivator", "cultivation_level": 1, "proficiency_bonus": 2,
+    return {"selected_record_sections": {}, "advancement_history": {"levels": []}, "equipment": [],
+            "identity": {"name": "Synthetic cultivator", "cultivation_level": 1, "proficiency_bonus": 2,
                         "key_ability": key, "path_ids": [path],
                         "paths": [{"path_id": path, "effective_cl": 1}]},
             "path_and_subpath": {"path_record_ids": [path],

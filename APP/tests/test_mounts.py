@@ -269,24 +269,24 @@ def test_mount_dash_disengage_and_dodge_are_offered_once_and_the_riders_own_dash
     e = fight(full_bundle)
     me, mount, _ = actors(e)
     menu = names(e)
-    assert {"Mount: Dash", "Mount: Disengage", "Mount: Dodge"} <= menu
+    assert {"Your mount: Dash", "Your mount: Disengage", "Your mount: Dodge"} <= menu
     assert "Dash" not in menu and "Disengage" not in menu
     before = me.movement_remaining_ft
-    take(e, "Mount: Dash")
+    take(e, "Your mount: Dash")
     assert me.movement_remaining_ft == before + 60
     menu = names(e)
-    assert not {"Mount: Dash", "Mount: Disengage", "Mount: Dodge"} & menu  # one action a turn
+    assert not {"Your mount: Dash", "Your mount: Disengage", "Your mount: Dodge"} & menu  # one action a turn
 
     e = fight(full_bundle)
     me, mount, _ = actors(e)
-    take(e, "Mount: Disengage")
-    assert me.turn_flags.get("disengaged") and "Mount: Disengage" not in names(e)
+    take(e, "Your mount: Disengage")
+    assert me.turn_flags.get("disengaged") and "Your mount: Disengage" not in names(e)
 
 
 def test_mount_dodge_puts_dodge_on_the_mount(full_bundle):
     e = fight(full_bundle)
     _, mount, _ = actors(e)
-    take(e, "Mount: Dodge")
+    take(e, "Your mount: Dodge")
     assert any(c.condition_id == "condition:core.dodge" for c in mount.conditions.values())
 
 
@@ -297,7 +297,7 @@ def test_a_mount_that_is_not_the_riders_to_command_takes_no_mount_actions(full_b
     _, mount, _ = actors(e)
     mount.summon["trained"] = False  # an independent mount goes its own way
     menu = names(e)
-    assert not {"Mount: Dash", "Mount: Dodge", "Mount: Disengage"} & menu and not [n for n in menu if n.startswith("Move to")]
+    assert not {"Your mount: Dash", "Your mount: Dodge", "Your mount: Disengage"} & menu and not [n for n in menu if n.startswith("Move to")]
 
 
 # ---------------------------------------------------------------- (stripped mount talents keep their tests in reference/)

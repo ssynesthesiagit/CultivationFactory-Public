@@ -1099,6 +1099,8 @@ def death_save_now(ctx: Any, eff: dict[str, Any]) -> None:
 def give_death_save_mode(ctx: Any, effect_row: dict[str, Any], mode: str, first: bool) -> None:
     """typed_executor.block_advantage's branch for "Advantage/Disadvantage on death saving throws": the subjects hold the rule for
     as long as the ability says ("the first"/"the next" one is used up by the roll it changes)."""
+    from .roll_mode_semantics import roll_words
+
     area = (ctx.typed.get("area") or {}).get("size_ft")
     for subject in typed_executor._default_subject(ctx, effect_row, harmful=mode == "DISADVANTAGE"):
         if subject is None:
@@ -1109,7 +1111,7 @@ def give_death_save_mode(ctx: Any, effect_row: dict[str, Any], mode: str, first:
                                     expires_on=typed_executor.effect_expiry(ctx, effect_row, subject, condition=True) or "END_OF_HOLDER_NEXT_TURN",
                                     data={"rule": {"death_save_mode": {"mode": mode, "first": first}},
                                           "death_save_area": area,
-                                          "label": f"{mode.title()} on {effect_row.get('on')}"})
+                                          "label": f"{mode.title()} on {roll_words(effect_row)}"})
 
 
 def failed_death_saves(actor: Any) -> int:

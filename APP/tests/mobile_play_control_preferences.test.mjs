@@ -10,7 +10,7 @@ test('explicit phone Manual preference survives a new controller instance; anoth
   const preferences=new Map(),writes=[],ids=['actor:factory.reentry','actor:factory.other'];
   const snapshot={presentation:{display_name:'Phone re-entry',current_actor_id:ids[0],round_number:1,zones:[],
     battlefield:{width_squares:2,height_squares:2,terrain_regions:[]},actors:ids.map((id,i)=>({entity_id:id,
-      display_name:`Player ${i+1}`,primary_combatant:true,controller:'MANUAL',team_index:0,active:true,position:{x:i,y:0,z:0}}))},
+      display_name:`Player ${i+1}`,primary_combatant:true,controller:'MANUAL',team_index:0,active:true,position:{x:i,y:0,z:0},hit_points:{current:20,maximum:20}}))},
     menu:{actor_id:ids[0],manual:true,decision_id:'d1',state_version:1,control_mode:'MANUAL',actions:[],moves:[],end_turn:'end'},
     fog_perception:Object.fromEntries(ids.map(id=>[id,{cells:[[0,0],[1,0]],creatures:ids}]))};
   const open=()=>{

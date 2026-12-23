@@ -279,7 +279,7 @@ def control_help(row: dict[str, Any]) -> str | None:
                         else f"remaining unarmed attack{'s' if count != 1 else ''}")
                 text += (f" Then make {count} {rest} as part of the same Attack action; "
                          f"roll 1d20{attack_to_hit(typed):+d} against the target's Armor Class. "
-                         f"Each hit deals {damage_text(typed, int(numbers.get('cl') or 1)) or 'the listed damage'}.")
+                         f"Each hit deals {damage_text({**typed, 'effects': [attack]}, int(numbers.get('cl') or 1)) or 'the listed damage'}.")
             return text
         if attack:
             count = int(attack.get("count") or 1)

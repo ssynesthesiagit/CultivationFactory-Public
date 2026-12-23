@@ -1,4 +1,4 @@
-/* Shared ATTACKLIST1 family cards on the table bar and /play. */
+/* Families of uses in the Assisted choices and before a fight. */
 .action-variant-group { display: block; min-width: 0; padding: 8px 10px; margin: 4px 0; border: 1px solid var(--edge-soft, var(--line, #666)); border-radius: 10px; }
 .action-variant-group > summary { cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
 .action-variant-group > .attack-chips { display: grid; gap: 6px; margin-top: 8px; }

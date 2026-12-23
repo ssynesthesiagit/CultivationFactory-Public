@@ -16,7 +16,7 @@ test('guided entry recovers a failed first state read or controller setting with
     const snapshot={presentation:{display_name:'Control recovery', current_actor_id:id, round_number:1, zones:[],
       battlefield:{width_squares:2,height_squares:2,terrain_regions:[]},
       actors:[{entity_id:id,display_name:'Player',primary_combatant:true,controller:'MANUAL',
-        active:true,team_index:0,position:{x:0,y:0,z:0}}]},
+        active:true,team_index:0,position:{x:0,y:0,z:0},hit_points:{current:20,maximum:20}}]},
       menu:{actor_id:id,manual:true,decision_id:'d',state_version:1,control_mode:'MANUAL',
         actions:[],moves:[],end_turn:'end'},
       fog_perception:{[id]:{cells:[[0,0]],creatures:[id]}}};

@@ -86,7 +86,7 @@ test('stored bindings never change a model seat or interrupt a pending human dec
     const h = harness(options);
     await h.client.load('phone-binding');
     assert.deepEqual(h.writes, []);
-    if (options.pending) assert.equal(h.doc.getElementById('reactionCard').open, true);
+    if (options.pending) assert.equal(h.doc.getElementById('reactionCard').hidden, false);
     else assert.equal(h.doc.getElementById('mapCover').hidden, false);
   }
 });

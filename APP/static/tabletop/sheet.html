@@ -10,8 +10,9 @@
   <link rel="stylesheet" href="/static/tabletop/hovercard.css?v=sol192">
   <meta name="color-scheme" content="dark light">
   <title>Character Sheet · Tianxia Character Foundry</title>
-  <link rel="stylesheet" href="/static/tabletop/sheet.css?v=onesheet1">
-  <script type="module" src="/static/tabletop/sheet.js?v=onesheet1"></script>
+  <link rel="stylesheet" href="/static/tabletop/character-sheet.css?v=onesheet4">
+  <link rel="stylesheet" href="/static/tabletop/sheet.css?v=onesheet4">
+  <script type="module" src="/static/tabletop/sheet.js?v=onesheet4"></script>
 </head>
 <body>
   <a class="skip-link" href="#panels">Skip to actions</a>
@@ -39,6 +40,7 @@
       </aside>
       <main class="main">
         <div id="turn"></div>
+        <p id="open-choices" hidden></p>
         <div class="tabs" role="tablist" aria-label="Sheet sections" id="tablist">
           <button type="button" role="tab" id="tab-fight" aria-controls="panel-fight" aria-selected="true" data-tab="fight">Fight</button>
           <button type="button" role="tab" id="tab-checks" aria-controls="checks" aria-selected="false" tabindex="-1" data-tab="checks">Checks</button>

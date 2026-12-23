@@ -1,10 +1,12 @@
 import {api} from '../tabletop/api.js?v=menuspeed6f3';
-import {createBoard} from '../tabletop/board.js';
+import {createBoard, CELL} from '../tabletop/board.js';
 import {createViewerStore, mintViewId, isValidViewId} from '../tabletop/viewer-identity.js';
 import {createFogMemoryStore, indexedMemoryBackend} from '../tabletop/fog_memory_store.js';
-import {createPlay} from './play-client.js?v=menuspeed7f2';
-import {installTouch} from './play-touch.js';
+import {armTips} from '../tabletop/dom.js?v=onesheet4';
+import {createPlay} from './play-client.js?v=onesheet4';
+import {installTouch} from './play-touch.js?v=onesheet4';
 
+armTips();
 const params = new URLSearchParams(location.search);
 const storage = name => { try {return window[name];} catch {return null;} };
 let viewId=params.get('view');
@@ -17,7 +19,11 @@ params.set('view',viewId);
 history.replaceState(null,'',`/play?${params}`);
 let client;
 const map=document.getElementById('map');
-const board=createBoard(map,{onCellClick:cell=>client?.tap(cell),onTokenClick:id=>{
+// The panels under the map change its height: what is in the middle of the view stays there.
+let middle={x:0,y:0};
+new ResizeObserver(()=>board.centerOn(middle.x,middle.y)).observe(map);
+const board=createBoard(map,{onView:v=>{middle={x:(map.clientWidth/2-v.x)/(CELL*v.zoom)-.5,y:(map.clientHeight/2-v.y)/(CELL*v.zoom)-.5};},
+  onCellClick:cell=>client?.tap(cell),onTokenClick:id=>{
   const actor=client?.state?.presentation?.actors.find(a=>a.entity_id===id);
   const object=client?.state?.objects?.find(o=>o.id===id);
   client?.tap(actor?.position || object,id);

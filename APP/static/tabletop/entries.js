@@ -1,7 +1,7 @@
 // One reading of the buttons the server compiled for a character: which rows are one ability, where the ability
 // belongs, what it costs and does, and why it cannot be used now. DESIGN.md ("Showing a character in a fight") holds
 // the rules in words. No drawing here, and no button id is ever rebuilt: a way always holds the server's own rows.
-import {attackSource, chipAsk, chipChoice, chipLabel, groupAttackRows, readAttack, variantChoiceLabel} from "./attack-groups.js?v=variants1";
+import {attackSource, chipAsk, chipChoice, chipLabel, groupAttackRows, readAttack} from "./attack-groups.js?v=variants1";
 
 export const ECONOMY_LABELS = {ACTION: "Action", BONUS_ACTION: "Bonus Action", REACTION: "Reaction", NONE: "No action", FREE: "Free", MOVE: "Move"};
 export const SECTIONS = [["attacks", "Attacks"], ["actions", "Actions"], ["bonus", "Bonus Actions"], ["reactions", "Reactions"],
@@ -25,8 +25,9 @@ export function idName(id) {
 }
 
 /**
- * [{key, name, section, ways, tools, options}] in the server's order, basic actions last.
- * ways: the choices of one ability. tools: draw, stow and pick up of a weapon. options: what changes its next use.
+ * [{key, name, section, ways, tools, options}] in the server's order.
+ * ways: the choices of one ability, each {label, choice, version, rows}. tools: draw, stow and pick up of a weapon.
+ * options: what changes its next use.
  */
 export function buildEntries(buttons, hidden = new Set()) {
   const combat = buttons.filter(isCombat);
@@ -35,28 +36,32 @@ export function buildEntries(buttons, hidden = new Set()) {
   const rows = combat.filter(b => !hidden.has(b.copy_of || b.id) || needed.has(attackSource(b)));
   const entries = new Map(), attacks = new Map(); // attacks: a weapon's or strike's own id -> the entry it is part of
   const isAttack = b => b.group === "attacks" && !b.parent && !b.attack_modifier;
-  const strikes = groupAttackRows(rows.filter(isAttack)).map(group => {
+  const isFree = b => readAttack(attackSource(b)).free;
+  const usual = groupAttackRows(rows.filter(b => isAttack(b) && !isFree(b)));
+  const strikes = [...usual, ...groupAttackRows(rows.filter(b => isAttack(b) && isFree(b)))].map(group => {
     const label = group.baseRow.label.replace(/\s*×\d+$/, "");
     const [, name = label.endsWith(" Attack") ? label : group.name, kind, note] = /^(.+?) (attack|thrown)(?: \((.+)\))?$/.exec(label) || [];
     return {group, name, note: note || (kind === "thrown" ? "thrown" : "")};
   });
-  // "Shove: Prone" and "Shove: Push 5 ft" are one ability with two ways; so are a strike and its longer reach.
+  // "Shove: Prone" and "Shove: Push 5 ft" are one ability with two choices; so are a strike and its longer reach.
+  const nameOf = b => b.variant?.base_label || byId.get(b.variant_of)?.label || b.label;
   const heads = new Map();
-  for (const label of [...strikes.map(s => s.name), ...rows.filter(b => !isAttack(b)).map(b => b.label)]) {
-    heads.set(head(label), (heads.get(head(label)) || 0) + 1);
+  for (const name of new Set([...strikes.map(s => s.name), ...rows.filter(b => !isAttack(b) && !b.parent).map(nameOf)])) {
+    heads.set(head(name), (heads.get(head(name)) || 0) + 1);
   }
+  const entryOf = (key, name, section) => {
+    if (!entries.has(key)) entries.set(key, {key, name, section, ways: [], tools: [], options: []});
+    return entries.get(key);
+  };
   for (const {group, name, note} of strikes) {
-    const family = heads.get(head(name)) > 1 && head(name);
-    const key = `attack:${family || name}`, own = capital(family ? name.slice(family.length + 2) : note);
-    if (!entries.has(key)) entries.set(key, {key, name: family || name, group, tools: [], options: [], ways: [],
-      section: sectionOf(group.rows.find(row => row.economy === "ACTION") || group.rows[0])});
-    attacks.set(group.key, entries.get(key));
+    const family = heads.get(head(name)) > 1 && head(name), section = sectionOf(group.rows.find(row => row.economy === "ACTION") || group.rows[0]);
+    const entry = entryOf(`${section}:${family || name}`, family || name, section), own = capital(family ? name.slice(family.length + 2) : note);
+    entry.group ||= group;
+    if (!attacks.has(group.key)) attacks.set(group.key, entry);
     for (const chip of group.chips) {
-      const base = chip.mode.addOn && group.chips.find(c => !c.mode.addOn && ["batter", "thrown", "variant"].every(k => c.mode[k] === chip.mode[k]));
-      const plain = chipLabel(group, chip);
-      const label = base && (chip.mode.batter || chip.mode.thrown) ? `${chipLabel(group, base)} ${plain}` : plain;
-      entries.get(key).ways.push({key: `${group.key} ${chip.key}`, rows: chip.rows, addOn: Boolean(chip.mode.addOn),
-        label: !own ? label : label === "Attack" ? own : `${own}: ${label}`});
+      const base = chip.mode.addOn ? group.chips.find(c => !c.mode.addOn && ["batter", "thrown", "variant"].every(k => c.mode[k] === chip.mode[k])) : chip;
+      const label = base ? chipLabel(group, base) : "Attack";
+      addWay(entry.ways, !own ? label : label === "Attack" ? own : `${own}: ${label}`, chip.mode.addOn ? versionOf(chip.rows[0]) : "", chip.rows);
     }
   }
   const later = [];
@@ -66,28 +71,38 @@ export function buildEntries(buttons, hidden = new Set()) {
     const source = attackSource(b);
     const grip = b.variant?.choices?.[0]?.axis === "grip", pickup = source.endsWith(".pickup");
     const weapon = attacks.get(readAttack(grip ? b.variant.base_key : source.replace(/\.pickup$/, "")).family);
-    if ((grip || pickup) && weapon) { addWay(weapon.tools, grip ? variantChoiceLabel(b) : "Pick up", b); continue; }
-    const family = heads.get(head(b.label)) > 1 ? head(b.label) : heads.get(b.label) > 1 ? b.label : "";
-    const base = b.variant_of && !b.variant && [...entries.values()].find(e => e.ways.some(w => w.rows.some(row => row.id === b.variant_of)));
-    if (base) { base.ways.push({key: b.id, label: `+ ${b.modifier.name}`, rows: [b], addOn: true}); continue; }
-    const key = b.variant?.base_key || (family ? `${b.economy}:${family}` : source || b.id);
-    if (!entries.has(key)) entries.set(key, {key, name: b.variant?.base_label || family || b.label, section: sectionOf(b), ways: [], tools: [], options: []});
-    addWay(entries.get(key).ways, b.variant ? variantChoiceLabel(b) : family && family !== b.label ? b.label.slice(family.length + 2) : b.label, b);
+    if ((grip || pickup) && weapon) { addWay(weapon.tools, grip ? b.variant.choices[0].label : "Pick up", "", [b]); continue; }
+    const name = nameOf(b), family = heads.get(head(name)) > 1 ? head(name) : heads.has(name) ? name : "";
+    const {economy} = byId.get(b.variant_of) || b;
+    addWay(entryOf(`${economy}:${family || name}`, family || name, sectionOf(b)).ways,
+      family && family !== name ? name.slice(family.length + 2) : "", versionOf(b), [b]);
   }
   const all = [...entries.values()];
   for (const b of later) {
     const owner = attacks.get(readAttack(b.parent || attackSource(byId.get(b.variant_of))).family) || all.find(e => e.ways.some(w => w.rows.some(row => attackSource(row) === b.parent)));
-    const label = b.label.startsWith(`${owner?.name}: `) ? b.label.slice(owner.name.length + 2) : b.label;
-    if (owner) owner.options.push({key: b.id, label, rows: [b]}); // each is a switch of its own: never merged
-    else all.push({key: b.id, name: b.label, section: sectionOf(b), ways: [{key: b.id, label: b.label, rows: [b]}], tools: [], options: []});
+    // The switch of one improvement is the same switch on every choice of the ability.
+    if (owner) addWay(owner.options, b.modifier?.name || (b.label.startsWith(`${owner.name}: `) ? b.label.slice(owner.name.length + 2) : b.label), "", [b]);
+    else addWay(entryOf(b.id, b.label, sectionOf(b)).ways, "", "", [b]);
   }
-  const basic = e => e.ways[0]?.rows[0].group === "basic";
-  return [...all.filter(e => !basic(e)), ...all.filter(basic)];
+  for (const {ways} of entries.values()) {
+    const choices = new Set(ways.map(way => way.choice)).size;
+    for (const way of ways) way.label = choices > 1 ? way.choice || "Standard" : way.version || way.choice || "Standard";
+  }
+  return [...entries.values()];
 }
 
-function addWay(ways, label, row) {
-  const same = ways.find(way => way.label === label);
-  if (same) same.rows.push(row); else ways.push({key: label, label, rows: [row]});
+/** What a row adds to the plain ability: an improvement, or another way to pay. */
+const versionOf = b => b.variant?.choices?.map(part => part.label).join(" + ") || b.variant_of && b.modifier?.name || "";
+
+function addWay(ways, choice, version, rows) {
+  const same = ways.find(way => way.choice === choice && way.version === version);
+  if (same) same.rows.push(...rows); else ways.push({choice, version, label: choice, rows});
+}
+
+/** The versions to pick from before the choice, or none: with one choice only, its versions are the buttons themselves. */
+export function versionsOf(entry) {
+  const versions = [...new Set(entry.ways.map(way => way.version))];
+  return versions.length > 1 && new Set(entry.ways.map(way => way.choice)).size > 1 ? versions : [];
 }
 
 /** The one rule for "can this be used now?": returns row => "" when it can, else the reason in words. */
@@ -134,12 +149,15 @@ export function copiesOf(entry, refuse) {
   return [refuse.carried ? rows.filter(row => refuse.carried.has(copySource(row))).length : rows.length, rows.length];
 }
 
+/** Whether a press does nothing but spend: the table runs none of the ability's lines. */
+export const byHand = row => row.detail?.gm_riders > 0 && row.tags?.length === 0;
+
 /** What a row does as [kind, words], always in this order. The action type is named only where the section does not. */
 export function facts(row, section = "") {
   const d = row.detail || {};
   const usual = sectionOf(row) === section || (section === "attacks" && row.economy === "ACTION");
   return [["hit", d.to_hit && `${d.to_hit.replace("-", "−")} to hit`], ["save", d.save], ["damage", d.damage], ["range", d.range],
     ["area", d.area], ["attacks", d.attacks > 1 && `${d.attacks} attacks`], ["cost", d.cost],
-    ["type", !usual && row.kind !== "combo" && ECONOMY_LABELS[row.economy]], ["when", row.modifier?.precondition && `only ${row.modifier.precondition}`],
-    ["partly", d.gm_riders > 0 && "Partly automated"]].filter(([, words]) => words);
+    ["type", !usual && row.kind !== "combo" && ECONOMY_LABELS[row.economy]], ["when", row.modifier?.precondition],
+    ["by-hand", byHand(row) && "Not automated"]].filter(([, words]) => words);
 }

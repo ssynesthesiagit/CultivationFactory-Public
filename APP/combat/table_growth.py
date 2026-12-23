@@ -188,8 +188,7 @@ def arts_of(sheet: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def art_sources(sheet: dict[str, Any]) -> list[dict[str, Any]]:
-    """Creation-supported native actions plus authenticated sources already
-    sealed in this character's constructed Arts. No arbitrary authored actions."""
+    """The native actions of the character's Paths as the rules print them today, and the sources of its own Arts."""
     sources = {}
     have = ta.known(sheet)
     if have["cl"] < 15:
@@ -197,22 +196,10 @@ def art_sources(sheet: dict[str, Any]) -> list[dict[str, Any]]:
     for pid in have["paths"]:
         for source in native_sources(pid, path_cl(sheet, pid)):
             sources[source["record_id"]] = copy.deepcopy(source)
-    # Existing constructed sources preserve the exact creation adapters for
-    # specialized Subpaths, without manufacturing another implementation.
+    # A specialized Subpath source is known only through the Art that was built on it.
     for art in arts_of(sheet):
-        if not isinstance(art, dict) or not art.get("construction") or art.get("table_growth_label"):
-            continue
-        # Projection adds acquisition packets and refinement history to the
-        # pure construction. Compare its canonical fields, not those extra
-        # earned-history views, when recovering a sealed source candidate.
-        canonical = construct_immortal_art(art_authority(), art["construction"]["request"])
-        if any(art.get(key) != value for key, value in canonical.items()):
-            reject("A sealed Immortal Art no longer matches its construction rules.")
-        compile_immortal_art(art_authority(), canonical)
-        source = canonical["source"]
-        pid = source.get("owning_path_id")
-        if pid in have["paths"] and source.get("acquired_at_cl", 99) <= have["cl"]:
-            sources.setdefault(source["record_id"], copy.deepcopy(source))
+        if art.get("source"):
+            sources.setdefault(art["source"]["record_id"], copy.deepcopy(art["source"]))
     return list(sources.values())
 
 

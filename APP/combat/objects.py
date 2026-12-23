@@ -336,7 +336,7 @@ def object_actions(info: dict[str, Any]) -> list[Any] | None:
                           "object_weapon": dict(typed["weapon"]), "object_weapon_source": _id, "object_weapon_group": group, "object_melee": not typed.get("range_ft"), "mundane": typed.get("mundane"),
                           "numbers": dict(typed.get("numbers") or {}), "duration": {"kind": "instant"}, "riders": [],
                           "source": "object_attack", **({"aspect": typed["aspect"]} if typed.get("aspect") else {})},
-                "expected_damage": 0, "player_only": True, "object_attack": True,
+                "expected_damage": 0, "player_only": True, "object_attack": True, "basic": True,
                 "description": f"Use your Action to make {name} attacks against a reachable object or structure, applying its defenses and damage rules."}
         reach = int((row.range_ft if row is not None else None) or 5)
         label = "Attack an object" if len(best) == 1 else f"Attack an object: {name}"

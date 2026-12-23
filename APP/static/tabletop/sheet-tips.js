@@ -1,21 +1,25 @@
-// The words behind the character sheet's hover cards, loaded with the first pointer or focus (dom.js armTips).
-import "../sheet_view_model.js?v=sol192";
-import {actionHoverText, actionTipCard, additionalRuleText, renderTipCard, rulesTextFor} from "./rules.js?v=onesheet1";
+// The words behind the character sheet's hover cards (dom.js loadTips).
+import "../sheet_view_model.js?v=ui5";
+import {actionHoverText, actionTipCard, additionalRuleText, renderTipCard, rulesTextFor} from "./rules.js?v=onesheet4";
+import {byHand} from "./entries.js?v=onesheet4";
 import {glossaryDefinitions, installGlossary, resourceText} from "./newcomer.js?v=olddata1";
-import {bindTipTargets, createHoverCard} from "./hovercard.js?v=barheight-3";
+import {bindTipTargets, createHoverCard} from "./hovercard.js?v=barheight-4";
 
-installGlossary();
-bindTipTargets(createHoverCard({doc: document, win: window}), document, {glossary: text => glossaryDefinitions(text, false)});
+export function bindCards() {
+  installGlossary();
+  bindTipTargets(createHoverCard({doc: document, win: window}), document, {glossary: text => glossaryDefinitions(text, false)});
+}
 
 const View = globalThis.TianxiaSheetViewModel;
 
 // Lines of rules text the engine cannot apply yet are skipped by the fight; no person has to rule on them.
-const partly = n => n > 0 ? `Partly automated: the table runs the roll, damage and movement; ${n} extra effect line${n === 1 ? " isn't" : "s aren't"} automated yet and the fight skips ${n === 1 ? "it" : "them"}.` : "";
+const notRun = (row, n = row.detail?.gm_riders) => byHand(row) ? "Not automated: the table spends its action and cost, and runs none of its effects."
+  : n > 0 ? `Partly automated: the table runs the roll, damage and movement; ${n} extra effect line${n === 1 ? " isn't" : "s aren't"} automated yet and the fight skips ${n === 1 ? "it" : "them"}.` : "";
 
 function rowOptions({row, sheet}) {
   const rules = rulesTextFor(sheet, row), change = row.modifier || {};
   const more = change.description && additionalRuleText(rules, change.description);
-  return {rules, extra: [more && `${change.name}: ${more}`, change.precondition && `Only when: ${change.precondition}`].filter(Boolean), note: partly(row.detail?.gm_riders)};
+  return {rules, extra: [more && `${change.name}: ${more}`, change.precondition && `Only when: ${change.precondition}`].filter(Boolean), note: notRun(row)};
 }
 
 const ability = tip => [{label: tip.ability.name, hover: tip.ability.hover}, {rules: tip.ability.text || "", note: tip.note}];

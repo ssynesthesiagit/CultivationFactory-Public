@@ -699,11 +699,6 @@ class TabletopMenuRead(StrictModel):
     menu: StrictBool = True  # false: the answer shows the committed table, and the client reads the menu afterwards
 
 
-class TabletopVersionRequest(TabletopCompositionRequest):
-    sources: list[str] = Field(default_factory=list, max_length=64)
-    menu_read: TabletopMenuRead | None = None
-
-
 class TabletopActRequest(StrictModel):
     candidate_id: str = Field(min_length=1, max_length=120)
     decision_id: str = Field(min_length=1, max_length=240)

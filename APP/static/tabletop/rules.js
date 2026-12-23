@@ -2,7 +2,7 @@
 // All content becomes text nodes; printed rules never become executable HTML.
 import {layoutText} from "./presentation.js?v=mmx104r2";
 import {variantActionLabel} from "./attack-groups.js?v=variants1";
-import {ECONOMY_LABELS} from "./entries.js?v=onesheet1";
+import {ECONOMY_LABELS} from "./entries.js?v=onesheet4";
 
 // The server's read-only history projection owns evidence-to-player wording.
 // Never toast raw evidence, and never cut a reminder through a rule sentence.
@@ -74,7 +74,7 @@ export function ruleSummary(text) {
   const lines = cleanRules(text).split("\n").map(line => line.trim());
   // A complete printed effect line, not a character-count cut through a rule.
   const line = lines.find(line => line && !/^(?:#|\||---|(?:Bonus )?Action$|Reaction$|Passive$|(?:\*\*)?(?:Action|Action Type|Activation|Trigger|Range|Area|Target|Duration|Cost|Requires|Prerequisite|Use Limit|Talent Type|Timing Detail|Time|Required Components)\s*:)/i.test(line));
-  return stripMarks(line || lines.find(line => line && !line.startsWith("#"))).replace(/^- /, "");
+  return stripMarks(line || lines.find(line => line && !/^[#|]/.test(line)) || "").replace(/^- /, "");
 }
 
 export function actionSummary(row, {includeRule = true} = {}) {

@@ -17,7 +17,7 @@
 
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body.tt-app { margin: 0; background: var(--bg); color: var(--text); font: calc(14px * var(--cf-text-scale, 1))/1.4 var(--font); overflow: hidden;
+body.tt-app { --dock: max(28vh, 236px); margin: 0; background: var(--bg); color: var(--text); font: calc(14px * var(--cf-text-scale, 1))/1.4 var(--font); overflow: hidden;
   display: grid; grid-template-rows: auto 1fr auto; }
 button, select, input { font: inherit; color: inherit; }
 a { color: var(--accent); }
@@ -31,7 +31,8 @@ a { color: var(--accent); }
 .tt-brand span { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--accent); border-radius: 6px; margin-right: 4px; }
 .tt-title { display: grid; min-width: 160px; max-width: 320px; }
 .tt-title strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tt-initiative { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; overflow-x: auto; flex: 1; min-width: 0; }
+/* The turn order stands beside the title; the tools have the rows below, so they can never squeeze it out. */
+.tt-initiative { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; overflow-x: auto; flex: 1 1 280px; min-width: 0; }
 .tt-initiative li button { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--panel); cursor: pointer; white-space: nowrap; }
 .tt-initiative li.is-current button { border-color: var(--accent); box-shadow: 0 0 0 2px var(--glow); }
@@ -41,7 +42,7 @@ a { color: var(--accent); }
 .tt-init-dot { overflow: hidden; }
 .tt-init-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tt-initiative .tt-init-dot { width: 34px; height: 34px; }
-.tt-top-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.tt-top-tools { display: flex; align-items: center; gap: 6px; flex: 1 1 100%; flex-wrap: wrap; }
 .tt-tool[hidden] { display: none !important; }
 .tt-tool { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--line);
   background: var(--panel); cursor: pointer; text-decoration: none; color: var(--text); font-size: calc(13px * var(--cf-text-scale, 1)); }
@@ -57,7 +58,7 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .tt-main { display: grid; grid-template-columns: 270px 1fr 320px; min-height: 0; }
 .tt-app.panels-hidden .tt-main { grid-template-columns: 0 1fr 0; }
 .tt-app.panels-hidden .tt-left, .tt-app.panels-hidden .tt-right { display: none; }
-.tt-left, .tt-right { overflow-y: auto; padding: 8px; display: grid; gap: 8px; align-content: start; background: var(--panel); }
+.tt-left, .tt-right { overflow-y: auto; padding: 8px; display: grid; gap: 8px; align-content: start; grid-template-columns: minmax(0, 1fr); background: var(--panel); }
 .tt-left { border-right: 1px solid var(--line); }
 .tt-right { border-left: 1px solid var(--line); grid-template-rows: 1fr; }
 .tt-card { border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); padding: 10px; }
@@ -206,17 +207,11 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .tt-mini-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
 .tt-mini-portrait { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 800 calc(17px * var(--cf-text-scale, 1)) var(--font-display);
   border: 3px solid var(--team, var(--accent)); background: var(--panel); }
-.tt-mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
-.tt-stat { border: 1px solid var(--line); border-radius: 8px; padding: 4px 2px; text-align: center; background: var(--panel); }
-.tt-stat b { display: block; font: 800 calc(18px * var(--cf-text-scale, 1)) var(--font-display); }
-.tt-stat span { font-size: calc(10px * var(--cf-text-scale, 1)); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.tt-bar { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--cf-shadow) 40%, transparent); overflow: hidden; margin: 2px 0 6px; }
-.tt-bar i { display: block; height: 100%; background: var(--ok); }
-.tt-bar.res i { background: var(--accent-2); }
-.tt-pills { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
-.tt-pill { font-size: calc(11px * var(--cf-text-scale, 1)); padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); }
-.tt-pill.is-used { opacity: .45; text-decoration: line-through; }
-.tt-pill.is-condition { border-color: color-mix(in srgb, var(--cf-debuff) 70%, transparent); background: var(--cf-debuff-bg); color: var(--cf-debuff-text); }
+.tt-inspector .numbers { gap: var(--space-1) var(--space-3); }
+.tt-inspector .number { padding: 0; }
+.tt-inspector .number b { font-size: var(--text-lg); }
+.tt-inspector .number-hp { flex: 1 0 100%; }
+.tt-inspector .pips { margin-top: var(--space-2); }
 .tt-mini-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .tt-roster { display: grid; gap: 4px; }
 .tt-roster button { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; padding: 5px 6px; border-radius: 8px;
@@ -258,56 +253,40 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .tt-feed-lines li { background: var(--panel-2); }
 
 /* ---------- action bar */
-/* Expanded cards scroll here, never grow the bar over the map (including the mobile sticky bar). */
-.tt-actionbar { border-top: 1px solid var(--line); background: linear-gradient(var(--panel), var(--panel-2)); padding: 8px 12px; min-height: min(96px, 40vh); max-height: 40vh;
-  display: flex; gap: 12px; align-items: stretch; overflow-x: auto; overflow-y: auto; }
+/* The bar keeps its height, so the map never moves under the pointer; what does not fit scrolls inside it. */
+.tt-actionbar { display: flex; gap: 12px; align-items: stretch; min-width: 0; min-height: 72px; max-height: 40vh; overflow: auto; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--panel); }
+.tt-dock { display: flex; flex: 1; flex-direction: column; min-width: 0; height: var(--dock); }
+.tt-dock-head { display: flex; gap: var(--space-2) var(--space-4); align-items: center; }
+.tt-dock-head > strong { font: 700 var(--text-md)/1.2 var(--font-display); }
+.tt-dock-head > .turn { flex: 1; flex-wrap: nowrap; }
+.tt-dock-head > .turn > [role="status"] { min-width: 0; }
+.tt-dock-head > :empty { display: none; }
+.tt-dock-controls { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.tt-dock-controls .btn.is-on { border-color: var(--cf-accent); background: var(--cf-chip); color: var(--cf-chip-text); }
+.tt-dock-controls .btn.is-over { color: var(--cf-danger-text); }
+.tt-dock .tools-row { padding: var(--space-1) 0; }
+.tt-dock .sections { gap: var(--space-3); }
+.tt-dock .sections h2 { margin-bottom: var(--space-1); font-size: var(--text-sm); }
+.tt-dock-body { flex: 1; min-height: 0; overflow-y: auto; }
+.tt-dock .tools-row { background: var(--panel); }
+.tt-dock .entry { background: var(--panel-2); }
 .tt-ab-who { display: grid; gap: 4px; align-content: center; min-width: 190px; }
 .tt-ab-who strong { font: 700 calc(16px * var(--cf-text-scale, 1)) var(--font-display); }
-/* Keep groups at their content height: horizontal scrolling stays here, vertical scrolling belongs to the bar. */
-.tt-ab-groups { display: flex; gap: 10px; flex: 1; min-width: 0; overflow-x: auto; align-self: flex-start; }
-/* A scroller's children keep their content width: a group that shrinks below its nowrap row lets the next group paint over it. */
-.tt-ab-group { display: grid; gap: 4px; align-content: start; flex: 0 0 auto; }
+.tt-ab-groups { display: grid; gap: var(--space-2); padding-top: var(--space-2); }
+.tt-ab-group { display: grid; gap: 4px; }
 .tt-ab-group h3 { margin: 0; font-size: calc(10px * var(--cf-text-scale, 1)); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
-.tt-ab-buttons { display: flex; gap: 6px; flex-wrap: nowrap; }
-.tt-action-card { display: grid; align-content: start; gap: 2px; }
-.tt-action-rules { font-size: calc(11px * var(--cf-text-scale, 1)); max-width: 210px; }
-.tt-action-rules summary { cursor: pointer; color: var(--muted); }
-.tt-action-rules[open] { position: fixed; z-index: 100; bottom: 150px; left: 16px; width: min(600px, calc(100vw - 48px)); max-width: none; max-height: 60vh; overflow: auto; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; font-size: calc(13px * var(--cf-text-scale, 1)); }
-/* ATTACKLIST1 (owner-approved): one card per weapon in the Attacks section -- identical copies merged -- with the
-   weapon's modes and add-ons as chips under it. A chip clicks the exact button the table compiled. */
-.tt-attack-group, .tt-ab-buttons > .action-variant-group { min-width: 200px; flex: 0 0 auto; }
-.tt-attack-group { gap: 3px; }
+.tt-ab-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.tt-ab-buttons > .action-variant-group { min-width: 200px; flex: 0 0 auto; }
 .tt-ab-buttons > .action-variant-group > summary { overflow-wrap: normal; }
-.tt-attack-head { display: grid; gap: 1px; }
-.tt-attack-head b { font-size: calc(13px * var(--cf-text-scale, 1)); }
-.tt-attack-head small { color: var(--muted); font-size: calc(11px * var(--cf-text-scale, 1)); }
-.tt-attack-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.tt-attack-chips .tt-btn.tt-chip { display: flex; align-items: baseline; gap: 5px; min-width: 0; max-width: none; padding: 3px 8px; border-radius: 999px; }
-.tt-chip b { font-size: calc(12px * var(--cf-text-scale, 1)); }
-.tt-chip small { font-size: calc(10.5px * var(--cf-text-scale, 1)); }
-.tt-chip.is-attack { border-color: color-mix(in srgb, var(--danger) 70%, var(--line)); }
-.tt-chip.is-variant { border-style: dashed; margin-left: 0; }
-.tt-attack-ask { flex-basis: 100%; display: grid; gap: 4px; padding: 6px 8px; border: 1px dashed var(--accent); border-radius: 9px; }
-.tt-attack-ask p { margin: 0 0 2px; font-size: calc(11.5px * var(--cf-text-scale, 1)); }
-.tt-attack-ask .tt-btn { min-width: 0; max-width: none; }
 .rule-table { border-collapse: collapse; width: 100%; }
 .rule-table th, .rule-table td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; }
 .tt-btn { display: grid; gap: 1px; min-width: 110px; max-width: 170px; padding: 6px 9px; border-radius: 9px; cursor: pointer; text-align: left;
   border: 1px solid var(--line-strong); background: linear-gradient(var(--panel-2), var(--panel)); box-shadow: 0 2px 0 color-mix(in srgb, var(--cf-shadow) 35%, transparent); }
 .tt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
-/* An optional modifier's choice ("+ Water Whip") sits right after its ability, smaller and dashed. */
-.tt-btn.is-variant { min-width: 90px; border-style: dashed; margin-left: -4px; font-size: .92em; }
-.tt-btn.is-variant b { color: var(--accent); }
 .tt-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
 .tt-btn:disabled { opacity: .38; cursor: not-allowed; }
 .tt-btn b { font-size: calc(13px * var(--cf-text-scale, 1)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tt-btn small { font-size: calc(11px * var(--cf-text-scale, 1)); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tt-btn.is-attack { border-color: color-mix(in srgb, var(--danger) 70%, var(--line)); }
-.tt-btn.is-bonus { border-color: color-mix(in srgb, var(--accent-2) 70%, var(--line)); }
-.tt-btn.is-combo { border-style: dashed; }
-.tt-btn.is-active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--glow); }
-.tt-btn.is-end { background: var(--cf-accent); color: var(--cf-on-accent); border-color: var(--cf-accent); min-width: 120px; align-content: center; text-align: center; }
-.tt-btn.is-end small { color: var(--cf-on-accent-soft); }
 .tt-ab-auto { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .tt-ab-auto input[type=range] { width: 120px; }
 
@@ -351,12 +330,6 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .tt-saved-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
 .tt-saved .tt-saved-delete { padding: 6px 10px; color: var(--danger); }
 
-/* Always-on-top mini sheet (Document Picture-in-Picture window) */
-body.tt-pip { display: block; overflow-y: auto; padding: 10px; }
-.tt-pip-head { display: grid; gap: 4px; margin-bottom: 6px; }
-.tt-pip-head strong { font: 700 calc(18px * var(--cf-text-scale, 1)) var(--font-display); }
-.tt-pip-buttons { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; }
-.tt-pip-buttons .tt-btn { max-width: none; }
 .tt-token-face { letter-spacing: -.02em; }
 .tt-token-face:is([data-long]) { font-size: 16px; }
 .tt-bg-floor { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -479,17 +452,20 @@ body.tt-app { grid-template-columns: minmax(0, 1fr); }
 .tt-main { grid-template-columns: minmax(180px, 270px) minmax(0, 1fr) minmax(200px, 320px); min-width: 0; }
 .tt-left, .tt-right, .tt-feed-card, .tt-feed, .tt-stage { min-width: 0; }
 .tt-feed li { overflow-wrap: anywhere; }
-.tt-actionbar { min-width: 0; }
 @media (max-width: 900px) {
-  body.tt-app { overflow-y: auto; grid-template-rows: auto auto auto; height: auto; min-height: 100%; }
+  body.tt-app { --dock: 45vh; overflow-y: auto; grid-template-rows: auto auto auto; height: auto; min-height: 100%; }
   .tt-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(55vh, 70vh) auto auto; }
   .tt-stage { order: 1; }
   .tt-right { order: 2; max-height: 45vh; border-left: 0; border-top: 1px solid var(--line); }
   .tt-left { order: 3; max-height: 45vh; border-right: 0; border-top: 1px solid var(--line); }
-  .tt-actionbar { position: sticky; bottom: 0; z-index: 5; flex-wrap: wrap; }
-  .tt-ab-who { flex: 1 1 0; min-width: 0; }
-  /* Give the horizontally scrolling actions a full row, not the space between the actor and End turn. */
-  .tt-ab-groups { flex: 1 0 100%; order: 1; }
+  .tt-actionbar { position: sticky; bottom: 0; z-index: 5; max-height: 50vh; }
+  .tt-dock-head { flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+  .tt-dock-head > strong { flex: 1; min-width: 0; }
+  .tt-dock-head > .turn { display: contents; }
+  .tt-dock-head > .turn > b { display: none; }
+  .tt-dock-head > :is(span, .tt-dock-controls) { flex-basis: 100%; order: 2; }
+  .tt-top-tools { flex-wrap: nowrap; overflow-x: auto; }
+  .tt-top-tools > * { flex: none; }
 }
 
 /* The log's "back to the newest entries" button (owner 2026-09-27, like a chat's). */
@@ -509,8 +485,8 @@ body.tt-app { grid-template-columns: minmax(0, 1fr); }
 .tt-card-cond-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* ---------- Items panel */
-.tt-items { position: fixed; z-index: 40; left: 50%; bottom: 118px; transform: translateX(-50%); width: min(520px, calc(100vw - 24px));
-  max-height: 55vh; overflow-y: auto; padding: 10px 12px; box-shadow: 0 10px 30px color-mix(in srgb, var(--cf-shadow) 55%, transparent); }
+.tt-items { position: fixed; z-index: 40; left: 50%; bottom: calc(var(--dock) + 26px); transform: translateX(-50%); width: min(520px, calc(100vw - 24px));
+  max-height: 50vh; overflow-y: auto; padding: 10px 12px; box-shadow: 0 10px 30px color-mix(in srgb, var(--cf-shadow) 55%, transparent); }
 .tt-items-head { display: flex; align-items: baseline; gap: 10px; }
 .tt-items-head .tt-card-title { margin: 0; }
 .tt-items-head [data-close] { margin-left: auto; }
@@ -522,18 +498,11 @@ body.tt-app { grid-template-columns: minmax(0, 1fr); }
   padding: 3px 6px; border-radius: 6px; background: var(--panel-2); }
 .tt-items-list li.is-dropped { opacity: .75; border: 1px dashed var(--line-strong); }
 .tt-items-list li .tt-tool { padding: 2px 10px; font-size: calc(12px * var(--cf-text-scale, 1)); }
-.tt-items-list .tt-modifier-row label { grid-column: 1 / -1; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px; }
-.tt-modifier-row select { min-width: 0; width: 100%; }
-.tt-btn.is-over small { color: var(--danger); font-weight: 700; }
 .tt-items-list li.is-active { outline: 1px solid var(--accent); border-radius: 6px; }
 /* A move on its way: the path and a pulsing outline at the destination until the fight answers (owner 2026-09-28). */
 .tt-mark-path.is-pending { stroke-dasharray: 0.18 0.12; opacity: 0.95; }
 .tt-mark-pending { fill: none; stroke: var(--accent); stroke-width: 0.07; stroke-dasharray: 0.22 0.12; animation: tt-pending 0.9s ease-in-out infinite; }
 @keyframes tt-pending { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.tt-choices-loading { display: flex; align-items: center; gap: .6rem; color: var(--accent); font-weight: 600; }
-.tt-choices-spinner { width: 1rem; height: 1rem; flex: 0 0 1rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: tt-choices-spin .8s linear infinite; }
-@keyframes tt-choices-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .tt-choices-spinner { animation: none; } }
 
 /* Who plays a character: two buttons, the current one marked (owner 2026-09-29) */
 .tt-control { display: inline-flex; gap: 4px; margin-left: 6px; }
@@ -550,8 +519,8 @@ body.tt-app { grid-template-columns: minmax(0, 1fr); }
 body.is-working, body.is-working * { cursor: progress !important; }
 body.is-working #ttRound::after { content: " · working…"; opacity: 0.8; }
 /* Working (AI step / pending action): a subtle cue, not a curtain. */
-:is(#ttActionBar, #ttItems, #ttShape, #ttViewport, #ttInspector, #ttHint) { transition: opacity 220ms ease, filter 220ms ease; }
-body.is-working :is(#ttActionBar, #ttItems, #ttShape, #ttViewport, #ttInspector, #ttHint) { pointer-events: none; opacity: 0.93; filter: saturate(0.85); }
+:is(#ttActionBar, #ttItems, #ttViewport, #ttInspector, #ttHint) { transition: opacity 220ms ease, filter 220ms ease; }
+body.is-working :is(#ttActionBar, #ttItems, #ttViewport, #ttInspector, #ttHint) { pointer-events: none; opacity: 0.93; filter: saturate(0.85); }
 /* A place choice is asked while the fight is still working the action that raised it, and a teleport is asked
    that way by definition (the question travels back inside the same request), so the two surfaces the picker needs
    -- the board it lit squares up on, and the hint holding the way out -- have to be live again. Restoring them is
@@ -608,12 +577,6 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
 @keyframes tt-afterimage-shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
 @media (prefers-reduced-motion: reduce) { .tt-token.is-afterimage .tt-token-face { animation: none; } }
 
-/* A condition pill is coloured by what it does to the creature carrying it: a drawback red, a help green, a note for play grey. The table decides which
-   (combat/condition_tone.py) and sends it with the condition, so the panel, the hover card and the sheet agree. */
-.tt-pill.is-condition.is-harmful { border-color: color-mix(in srgb, var(--cf-debuff) 70%, transparent); background: var(--cf-debuff-bg); color: var(--cf-debuff-text); }
-.tt-pill.is-condition.is-beneficial,
-.tt-pill.is-condition.is-buff { border-color: color-mix(in srgb, var(--cf-buff) 70%, transparent); background: var(--cf-buff-bg); color: var(--cf-buff-text); }
-.tt-pill.is-condition.is-neutral { border-color: var(--muted); background: transparent; color: var(--muted); }
 
 /* A choice riding the reaction prompt (Exploit, Footwork): one button per option, or checkboxes for choose-N. */
 .tt-choice-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 50vh; overflow-y: auto; }
@@ -623,8 +586,6 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
 .tt-reaction-entry h3 { margin: 0 0 8px; }
 .tt-reaction-entry select { max-width: 100%; }
 .tt-reaction-entry [data-reaction-choice] { margin-bottom: 10px; }
-.is-choice-active { outline: 2px solid var(--cf-info); outline-offset: -2px; }
-.choice-active-tag { display: inline-block; margin-left: .5em; padding: .1em .4em; border-radius: 4px; background: var(--cf-info-bg); color: var(--cf-info-text); font-size: calc(11px * var(--cf-text-scale, 1)); font-weight: 700; }
 .tt-space-scroll { overflow: auto; max-height: 18rem; }
 .tt-space-grid { display: grid; gap: 2px; width: max-content; margin: .5rem auto; }
 .tt-space { width: 2.5rem; height: 2.5rem; border: 1px solid var(--line-strong); background: var(--cf-tile); color: var(--text); font-size: .7rem; padding: 0; }
@@ -682,12 +643,6 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
   .tt-pick-face { width: 56px; height: 56px; }
 }
 
-/* ---------- Turn order gets its own full-width row under the top bar (2026-10-06: with the Night Lacquer tool buttons the strip
-   was squeezed to zero width, so the owner could not see the turn order or whose turn it was). */
-.tt-top { flex-wrap: wrap; }
-.tt-initiative { order: 10; flex: 1 1 100%; }
-.tt-initiative:empty { display: none; }
-
 /* End-of-fight summary (fight-summary.js) */
 .tt-summary { position: relative; }
 .tt-sum-highlights { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
@@ -725,7 +680,3 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
 .tt-concentration-line { color: var(--accent); cursor: help; }
 
 
-.tt-attack-chip-tree { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.tt-attack-addons { margin-left: 12px; }
-.tt-attack-addon-choices { display: flex; flex-wrap: wrap; gap: 4px; }
-.tt-attack-addon-choices[hidden] { display: none; }

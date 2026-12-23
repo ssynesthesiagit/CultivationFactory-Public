@@ -24,7 +24,7 @@ function actor(id = 'tabik', controller = 'MANUAL', x = 0) {
   return {entity_id: id, display_name: id === 'tabik' ? 'Tabik' : 'Ally', controller,
     primary_combatant: true, active: true, team_index: 0, position: {x, y: 0, z: 0},
     hit_points: {current: 20, maximum: 20}, speed_ft: 30, movement_remaining_ft: 30,
-    defenses: [], resources: [], conditions: [], turn_state: {action: true, bonus_action: true}};
+    defenses: [{defense_id: 'defense:armor_class', value: 12}], resources: [], conditions: [], turn_state: {action: true, bonus_action: true}};
 }
 function menu(actions = [], moves = []) {
   return {manual: true, actor_id: 'tabik', decision_id: 'decision', state_version: 1,

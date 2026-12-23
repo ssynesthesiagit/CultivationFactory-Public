@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
 import json
 from pathlib import Path
 from typing import Any
@@ -40,22 +39,19 @@ def overlay_constructed_art_display(
                 display = render_constructed_art_display(row, projected_kind=kind)["display_projection"]
                 displays[record_id] = display
             if result is snapshot:
-                result = deepcopy(snapshot)
-            result[section][index]["record_text"] = display["full_description"]
-    if displays:
-        for section, rows in (snapshot.get("selected_record_sections") or {}).items():
-            if not isinstance(rows, list):
-                continue
-            for index, row in enumerate(rows):
-                display = displays.get(row.get("record_id")) if isinstance(row, dict) else None
-                if display is None:
-                    continue
-                if result is snapshot:
-                    result = deepcopy(snapshot)
-                result["selected_record_sections"][section][index].update(
-                    one_line_description=display["short_description"],
-                    full_description=display["full_description"],
-                )
+                result = dict(snapshot)
+            if result[section] is rows:
+                result[section] = list(rows)
+            result[section][index] = {**row, "record_text": display["full_description"]}
+    sections = snapshot.get("selected_record_sections")
+    if displays and sections:
+        def shown(row: Any) -> Any:
+            display = displays.get(row.get("record_id")) if isinstance(row, dict) else None
+            return row if display is None else {
+                **row, "one_line_description": display["short_description"], "full_description": display["full_description"]}
+
+        result = {**result, "selected_record_sections": {
+            section: [shown(row) for row in rows] if isinstance(rows, list) else rows for section, rows in sections.items()}}
     return result
 
 
@@ -102,17 +98,18 @@ def current_rules_text(record_id: str, name: str) -> str | None:
 
 
 def overlay_owner_current_rules(snapshot: Any) -> Any:
-    """Give every rules row today's printed text. Display copies only: ids, hashes and sealed artifacts stay."""
+    """Give every rules row today's printed text. Only the rows it writes are copied; ids, hashes and sealed artifacts stay."""
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("selected_record_sections"), dict):
         return snapshot
     from character_sheet.build_provenance import present_build_provenance
     from factory_authoring.record_display import OLDER_VERSION_LINE
 
-    result = deepcopy(snapshot)
-    for kind in RULES_TEXT_SECTIONS:
-        for row in result["selected_record_sections"].get(kind) or []:
-            text = current_rules_text(str(row.get("record_id") or ""), str(row.get("display_name") or ""))
-            text = text or OLDER_VERSION_LINE
-            summary = next((line for line in text.split("\n") if line.strip() and line[0] not in "#|"), "")
-            row.update(full_description=text, one_line_description=summary, full_description_source="printed_rules")
-    return present_build_provenance(result)
+    def printed(row: dict[str, Any]) -> dict[str, Any]:
+        text = current_rules_text(str(row.get("record_id") or ""), str(row.get("display_name") or ""))
+        text = text or OLDER_VERSION_LINE
+        summary = next((line for line in text.split("\n") if line.strip() and line[0] not in "#|"), "")
+        return {**row, "full_description": text, "one_line_description": summary, "full_description_source": "printed_rules"}
+
+    sections = dict(snapshot["selected_record_sections"])
+    sections.update({kind: [printed(row) for row in sections[kind]] for kind in RULES_TEXT_SECTIONS if sections.get(kind)})
+    return present_build_provenance({**snapshot, "selected_record_sections": sections})

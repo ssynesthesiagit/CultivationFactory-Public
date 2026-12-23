@@ -6,7 +6,7 @@
   <title>Tianxia Character Factory</title>
 <link rel="stylesheet" href="/static/themes.css?v=ui4">
 <script src="/static/appearance-boot.js?v=ui4"></script>
-<link rel="stylesheet" href="/static/styles.css?v=ui4">
+<link rel="stylesheet" href="/static/styles.css?v=ui5">
 </head>
 <body>
 <a class="skip-link" href="#ownerWorkspace">Skip to the active character-creation workspace</a>
@@ -573,10 +573,9 @@
 
       <article id="ownerNextActionCard" class="owner-next-action-card sheet-section owner-review-section"><h4 id="ownerNextActionTitle">Describe a character first</h4><p id="ownerNextActionText">Your next step appears here.</p><section id="ownerNextActionBlocker" class="owner-next-action-blocker" aria-live="polite" hidden><strong id="ownerNextActionBlockerCode"></strong><p id="ownerNextActionBlockerRecord" hidden></p><p id="ownerNextActionBlockerMessage"></p><p id="ownerNextActionBlockerRecovery"></p></section><button id="ownerNextActionButton" class="primary-action" type="button">Go to that step</button></article>
 
-      <details id="ownerSheetPreviewHostSection" class="owner-advanced-disclosure owner-review-section">
-        <summary><span>Saved character sheet</span><small>After you finalize</small></summary>
-        <div class="button-row"><button id="ownerPreviewOpenCharacters" type="button">Open in Character Sheets</button></div>
-        <div id="ownerSheetPreviewHost" class="owner-sheet-preview-host owner-character-sheet" aria-live="polite"></div>
+      <details id="ownerSheetPreviewHostSection" class="owner-advanced-disclosure owner-review-section" hidden>
+        <summary><span>Saved character sheet</span></summary>
+        <div id="ownerSheetPreviewHost" class="owner-character-sheet" aria-live="polite"></div>
       </details>
 
       <details id="ownerExportSection" class="owner-advanced-disclosure owner-review-section">
@@ -1178,7 +1177,7 @@
           <button id="xiangPrepareAdvancement" type="button">Prepare Advancement Request</button>
           <p id="xiangContinuationStatus" class="friendly-status">Select a character first.</p>
         </section>
-        <section id="gmExportPanel" class="gm-export-panel" hidden><h3>Game Master package</h3><p id="factoryWorkspaceExplanation"></p><div class="button-row"><button id="prepareFactoryWorkspace" type="button">Prepare workspace</button><button id="authorGmTactical" type="button">Write Game Master notes with local AI</button><button id="issueGmRatificationChallenge" type="button">Start approval</button><button id="ratifyGmAuthoring" type="button" disabled>Approve these notes</button></div><pre id="factoryWorkspaceResult" class="compact-technical">Nothing prepared yet.</pre><h4>Character file</h4><p id="gmExportExplanation"></p><div class="button-row"><button id="gmExportCharacter" class="primary-action" type="button">Save character file</button><a id="gmExportDownload" class="button-link" hidden>Download character file</a></div><pre id="gmExportResult" class="compact-technical">Nothing saved yet.</pre></section>
+        <section id="gmExportPanel" class="gm-export-panel" hidden><h3>Game Master package</h3><details><summary>Dao and Game Master notes</summary><div id="gmGuidance"></div></details><p id="factoryWorkspaceExplanation"></p><div class="button-row"><button id="prepareFactoryWorkspace" type="button">Prepare workspace</button><button id="authorGmTactical" type="button">Write Game Master notes with local AI</button><button id="issueGmRatificationChallenge" type="button">Start approval</button><button id="ratifyGmAuthoring" type="button" disabled>Approve these notes</button></div><pre id="factoryWorkspaceResult" class="compact-technical">Nothing prepared yet.</pre><h4>Character file</h4><p id="gmExportExplanation"></p><div class="button-row"><button id="gmExportCharacter" class="primary-action" type="button">Save character file</button><a id="gmExportDownload" class="button-link" hidden>Download character file</a></div><pre id="gmExportResult" class="compact-technical">Nothing saved yet.</pre></section>
       </details>
     </section>
     </details>
@@ -1418,15 +1417,15 @@
 <script src="/static/aspect_talent_logic.js?v=w5-p1r-primary-character-creation"></script>
 <link rel="stylesheet" href="/static/tabletop/hovercard.css?v=sol192">
 <script type="module">
-  import {bindTipTargets, createHoverCard} from "/static/tabletop/hovercard.js?v=barheight-3";
-  import {renderTipCard} from "/static/tabletop/rules.js?v=onesheet1";
+  import {bindTipTargets, createHoverCard} from "/static/tabletop/hovercard.js?v=barheight-4";
+  import {renderTipCard} from "/static/tabletop/rules.js?v=onesheet4";
   window.TianxiaRenderTipCard = renderTipCard;
   bindTipTargets(createHoverCard(), document, {selector: ".owner-rail-stats [data-tip]"});
 </script>
-<script src="/static/sheet_view_model.js?v=sol192"></script>
+<script src="/static/sheet_view_model.js?v=ui5"></script>
 <script src="/static/complete_request_save.js?v=rec1-p1cr5-browser-download-4"></script>
 <script src="/static/character_search.js?v=r24"></script>
-<script src="/static/app.js?v=ui4"></script>
+<script src="/static/app.js?v=ui5"></script>
 <script src="/static/appearance-settings.js?v=ui2"></script>
 </body>
 </html>

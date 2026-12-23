@@ -4,9 +4,9 @@
 //
 // Channel "tianxia-tabletop"
 //   sends    sheet-hello, button {button_id, button}, roll {label, expression, result}, settings-pending/-saved/-flushed, sheet-closed
-//   handles  actor (the fight's live state), result {ok, message}, draft-states, fight-closed, settings-flush
-import {createCharacterSheet} from "./character-sheet.js?v=onesheet1";
-import {armTips, h, icon, put} from "./dom.js?v=onesheet1";
+//   handles  actor (the fight's live state), result {ok, message}, fight-closed, settings-flush
+import {createFight, createVitals, drawChecks} from "./character-sheet.js?v=onesheet4";
+import {armTips, h, icon, put} from "./dom.js?v=onesheet4";
 import {playerError, sheetLoadMessage} from "./error-text.js?v=olddata1";
 import {PresetQueue} from "./preset-queue.mjs?v=live-b3";
 
@@ -16,7 +16,7 @@ const projectId = params.get("project") || "";
 const $ = id => document.getElementById(id);
 const url = path => `/api/tabletop/characters/${encodeURIComponent(projectId)}/${path}`;
 
-let sheet = null, view = null;
+let sheet = null, vitals = null, view = null; // view: the turn and the fight
 let actor = null;      // the fight's live state of this character; null without a fight
 let looking = true;    // no table has answered yet
 const onLive = [];     // what the opened tabs repaint with each new state of the fight
@@ -37,15 +37,21 @@ async function send(address, body) {
 }
 
 function draw() {
-  view = createCharacterSheet(sheet, {press, presets});
+  vitals = createVitals(sheet, press);
+  view = createFight(sheet, {press, presets});
+  vitals.update(actor);
   view.update(actor, looking);
-  $("numbers").replaceChildren(view.numbers);
-  $("state").replaceChildren(view.state);
+  $("numbers").replaceChildren(vitals.numbers);
+  $("state").replaceChildren(vitals.state);
   $("turn").replaceChildren(view.turn);
-  $("checks-list").replaceChildren(...view.checks);
+  $("checks-list").replaceChildren(...drawChecks(sheet, press));
   $("panel-fight").replaceChildren(view.fight);
   paintName();
   paintLive();
+  const {open} = sheet.choices;
+  $("open-choices").hidden = !open.length;
+  $("open-choices").replaceChildren(`Not chosen yet: ${open.map(row => row.name).join(", ")}. `,
+    h("button", {type: "button", class: "btn", onclick: () => void openTab("grow", true)}, "Choose in Grow"));
   const {starting_loadout: start, armor_note: armor} = sheet.summary;
   $("equipment").replaceChildren(...[["Starting equipment", start?.note], ["Armor", armor]].filter(([, text]) => text)
     .map(([title, text]) => h("section", null, h("h2", null, title), h("p", {class: "muted"}, text))));
@@ -166,6 +172,7 @@ const hello = () => post({type: "sheet-hello", project_id: projectId, sheet_id: 
 function show(live) {
   actor = live;
   looking = false;
+  vitals.update(actor);
   view.update(actor);
   paintLive();
   for (const paint of onLive) paint();
@@ -179,7 +186,7 @@ function greet() {
 }
 
 function connect() {
-  channel = new BroadcastChannel("tianxia-tabletop");
+  channel = new BroadcastChannel(params.get("channel") || "tianxia-tabletop");
   channel.addEventListener("message", event => hear(event.data));
   greet();
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !actor) hello(); });
@@ -201,9 +208,6 @@ function hear(message) {
   if (message.type === "actor") {
     presets.acceptRefresh(message.match_id, message.state_version);
     show(message);
-  } else if (message.type === "draft-states" && actor?.match_id === message.match_id) {
-    actor.button_states = message.button_states || {};
-    view.settings();
   } else if (message.type === "fight-closed" && actor?.match_id === message.match_id) {
     show(null);
   } else if (message.type === "result") {
@@ -224,8 +228,8 @@ const page = {h, $, fetchJson, toast, press, url, send, projectId: () => project
   reloadSheet: async () => { sheet = await fetchJson(url("sheet")); await page.redraw(); }};
 const opened = {}; // tab -> what draws it again, once its module has loaded
 const TABS = {
-  abilities: async () => (await import("./sheet-abilities.js?v=onesheet1")).initAbilities(page),
-  setup: async () => (await import("./sheet-setup.js?v=onesheet1")).initSetup(page),
+  abilities: async () => (await import("./sheet-abilities.js?v=onesheet4")).initAbilities(page),
+  setup: async () => (await import("./sheet-setup.js?v=onesheet4")).initSetup(page),
   items: async () => { const items = await import("./items.js"); items.initItems(page); return items.renderItems; },
   grow: async () => { const grow = await import("./grow.js"); grow.initGrow(page); return grow.loadGrow; },
   notes: async () => { const notes = await import("./notes.js"); notes.initNotes(page); return notes.loadNotes; },
@@ -263,10 +267,10 @@ const loadPictures = () => pictures ||= import("./portrait.js").then(module => {
 
 async function main() {
   armTips();
-  if (params.get("pick") === "1" || !projectId) return (await import("./sheet-list.js?v=onesheet1")).showList(page,
+  if (params.get("pick") === "1" || !projectId) return (await import("./sheet-list.js?v=onesheet4")).showList(page,
     projectId || params.get("pick") === "1" ? "Choose a character to open their sheet in this window:" : "Open this sheet from the combat table, or choose a character:");
   try { sheet = await fetchJson(url("sheet")); }
-  catch (error) { return (await import("./sheet-list.js?v=onesheet1")).showList(page, sheetLoadMessage(error)); }
+  catch (error) { return (await import("./sheet-list.js?v=onesheet4")).showList(page, sheetLoadMessage(error)); }
   draw();
   wireTabs();
   for (const type of ["pointerenter", "focusin", "dragenter"]) $("portrait").addEventListener(type, loadPictures, {once: true});
