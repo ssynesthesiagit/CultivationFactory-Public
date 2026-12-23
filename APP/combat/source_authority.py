@@ -8,6 +8,8 @@ separate; sheets without recorded per-feature authority are unchanged.
 
 def stamp_source_levels(node, levels):
     """Stamp typed numbers recursively from a feature -> owning-Path CL map."""
+    if not levels:
+        return
     if isinstance(node, list):
         for child in node:
             stamp_source_levels(child, levels)

@@ -6,7 +6,8 @@ is visible, as before; dynamic obscurement remains the caller's separate rule.
 Crosses include their tips: adjacent crosses join without diagonal pinholes.
 All geometry uses integer cross products, including altitude at intersection.
 """
-from .sight_lines import clear
+from .sight_lines import clear, meets_anything
+from .space import ray as spatial_ray
 CELL_POLICY = 'cell-v1'
 CROSS_POLICY = 'cross-v1'
 
@@ -94,17 +95,21 @@ def collinear_span_hit(origin, delta, low, high, altitude, dz, bottom, top):
     return max(a,b) >= bottom and (top is None or min(a,b) < top)
 
 
-def terrain_visible(grid, start, end, ray, *, near_endpoint=True):
+def terrain_visible(grid, start, end, ray=None, *, near_endpoint=True):
     """Terrain spans only; no actor, zone, sense or ability special cases.
 
     near_endpoint=True is creature sight: an endpoint's own terrain is visible at its near surface (a wall being
     targeted, or the square a creature stands in). Light rays pass False: an endpoint that is a wall is geometry like
     any other, so light stops at the wall instead of reaching through it.
     """
-    if not clear(grid, start, end, near_endpoint=near_endpoint):
-        return False
     if not roofs_visible(grid, start, end):
         return False
+    if not meets_anything(grid, start, end):
+        return True
+    if not clear(grid, start, end, near_endpoint=near_endpoint):
+        return False
+    if ray is None:
+        ray = spatial_ray(start, end) if start.z or end.z else grid.ray_cells(start, end)
     endpoints = {(start.x, start.y), (end.x, end.y)}
     for cell in ray[1:-1]:
         x, y = cell[:2]
@@ -227,11 +232,14 @@ def segment_clear(grid, start, end, *, physical=False, obscured_cells=(), screen
 def _segment_clear(grid, start, end, *, physical, obscured_cells, screens=False):
     """The ray itself, for segment_clear; all exact slab policies stay here."""
     from .sight_lines import remaining_spans
-    if not clear(grid, start, end, physical=physical, screens=screens):
-        return False
     if grid.roof_ray_blocked(start,end,sight=not physical):
         return False
     if not physical and not roofs_visible(grid, start, end):
+        return False
+    squares = all(type(value) is int for value in (start.x, start.y, end.x, end.y))
+    if squares and not meets_anything(grid, start, end):
+        return True
+    if not clear(grid, start, end, physical=physical, screens=screens):
         return False
     cells = grid.blocked if physical else grid.blocked | grid.opaque
     # A segment can only meet cells inside its XY bounding box. The old scan
@@ -242,7 +250,7 @@ def _segment_clear(grid, start, end, *, physical, obscured_cells, screens=False)
     x0, x1 = floor(min(start.x, end.x)), ceil(max(start.x, end.x))
     y0, y1 = floor(min(start.y, end.y)), ceil(max(start.y, end.y))
     box_area = (x1 - x0 + 1) * (y1 - y0 + 1)
-    if all(type(value) is int for value in (start.x, start.y, end.x, end.y)):
+    if squares:
         # The supercover contains every cell touched by an integer-centred XY
         # segment, including corner contacts. The exact slab test below still
         # excludes grazes and applies altitude; do not scan its entire rectangle.

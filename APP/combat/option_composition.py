@@ -123,6 +123,10 @@ def nest_attack_choices(menu, engine, out):
             for child in value:
                 yield from attacks(child)
 
+    offered = [group for group in (menu or {}).get("actions", []) if group.get("options")
+               and (composition_spec(engine.action_catalog.get(group["source_definition_id"])) or {}).get("attacks")]
+    if not offered:
+        return
     parents = []
     for action in engine.action_catalog.values():
         p = action.parameters or {}
@@ -132,12 +136,9 @@ def nest_attack_choices(menu, engine, out):
         profiles = list(attacks(typed.get("effects") or []))
         if profiles:
             parents.append((action, profiles))
-    for group in (menu or {}).get("actions", []):
-        action = engine.action_catalog.get(group["source_definition_id"])
-        spec = composition_spec(action)
-        scope = (spec or {}).get("attacks")
-        if not scope or not group.get("options"):
-            continue
+    for group in offered:
+        action = engine.action_catalog[group["source_definition_id"]]
+        scope = composition_spec(action)["attacks"]
         actor = engine.state.actors.get(action.owner_id)
         if actor is None:
             continue

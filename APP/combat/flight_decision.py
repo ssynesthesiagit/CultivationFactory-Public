@@ -18,7 +18,7 @@ ai_tactics.annotate_flight). Tested in test_ai_mastermind_budget_and_bench.py.
 """
 from __future__ import annotations
 
-from copy import copy, deepcopy
+from copy import copy
 from dataclasses import dataclass
 
 from .gate2_runtime_models import CandidateKind
@@ -66,7 +66,7 @@ def query_copy(engine):
     """
     view = copy(engine)
     view.state = engine.state.model_copy(deep=True)
-    view.grid = deepcopy(engine.grid)
+    view.grid = copy(engine.grid)  # walls replace a grid's tables, never edit them, so the tables are shared
     view.events = list(engine.events)
     view.rolls = list(engine.rolls)
     view.roller = copy(engine.roller)
@@ -203,6 +203,24 @@ def _expiry_family(row, checkpoint):
     return 2
 
 
+def _clocked(row):
+    """Whether any native sweep can ever end this row at a turn boundary (_expiry_due answers False for every other)."""
+    from .effect_endings import NATIVE_SOURCE_START, NATIVE_HOLDER_END, NATIVE_SOURCE_TURN, parse, parse_round
+    name = row.expires_on
+    return (name in _LEGACY_EXPIRIES['START_OF_TURN'] or name in _LEGACY_EXPIRIES['END_OF_TURN']
+            or name in {NATIVE_SOURCE_START, NATIVE_HOLDER_END} or str(name or '').startswith(NATIVE_SOURCE_TURN + ':')
+            or parse(name) is not None or parse_round(name) is not None)
+
+
+def _snapshot(state, actor_id):
+    """This state as it stands now: the forecast only ever moves its clocks and the flyer's own rows."""
+    actors = {key: other.model_copy() for key, other in state.actors.items()}
+    flyer = actors[actor_id]
+    actors[actor_id] = flyer.model_copy(update={
+        field: dict(getattr(flyer, field)) for field in ('conditions', 'modifiers', 'turn_flags')})
+    return state.model_copy(update={'actors': actors})
+
+
 def _expiry_can_fall(view, actor, field, keys):
     """Whether any native same-phase removal order could lose support.
 
@@ -273,6 +291,9 @@ def _expiry_plan(view, actor_id, air_position, *, budget=None):
     if required(view, actor):
         return None  # already unsupported is not a predicted expiry
 
+    clocked = {field: [key for key, row in getattr(actor, field).items() if _clocked(row)]
+               for field in ('conditions', 'modifiers')}
+
     def boundary(checkpoint):
         for family in range(3):
             # The native TURN_* event settles before the named expiry hooks.
@@ -280,10 +301,10 @@ def _expiry_plan(view, actor_id, air_position, *, budget=None):
                 return True
             for field in ('conditions', 'modifiers'):
                 records = getattr(actor, field)
-                expired = sorted(key for key, row in records.items()
-                                 if _expiry_family(row, checkpoint) == family
-                                 and _expiry_due(view, actor, row, checkpoint))
-                if _expiry_can_fall(view, actor, field, expired):
+                expired = sorted(key for key in clocked[field] if key in records
+                                 and _expiry_family(records[key], checkpoint) == family
+                                 and _expiry_due(view, actor, records[key], checkpoint))
+                if expired and _expiry_can_fall(view, actor, field, expired):
                     return True
                 for key in expired:
                     del records[key]
@@ -325,7 +346,7 @@ def _expiry_plan(view, actor_id, air_position, *, budget=None):
             allowance = profile(view, actor).speed_ft
             budgets.append(allowance)
             if allowance > 0:
-                states.append(view.state.model_copy(deep=True))
+                states.append(_snapshot(view.state, actor_id))
         if boundary('END_OF_TURN'):
             return _Expiry(tuple(budgets), tuple(states))
     return None
@@ -484,14 +505,13 @@ def _route_safety(view, actor, routes, *, budget=None):
     """
     from .candidate_knowledge import perceived_ids, query
     from .space import point
-    routes = tuple(routes)
-    positions, flight_starts = {}, set()
-    for _, destination, path, flying in routes:
-        positions[point(destination)] = destination
-        if flying:
-            for position in path:
-                positions[point(position)] = position
-            flight_starts.update(point(position) for position in path[:-1])
+    rows, positions, flight_starts = [], {}, set()
+    for key, destination, path, flying in routes:
+        end, cells = point(destination), [point(position) for position in path] if flying else []
+        rows.append((key, end, cells))
+        positions[end] = destination
+        positions.update(zip(cells, path))
+        flight_starts.update(cells[:-1])
     checks = {}
     permitted = perceived_ids(view)
     from .read_queries import read_frame
@@ -511,19 +531,21 @@ def _route_safety(view, actor, routes, *, budget=None):
             projected.state = view.state.model_copy(update={'actors': {**view.state.actors, actor.entity_id: mover}})
             checks[key] = _position_safety(projected, mover, key in flight_starts)
     out = {}
-    for key, destination, path, flying in routes:
-        needed = [point(destination)] + ([point(position) for position in path] if flying else [])
-        if not all(position in checks for position in needed):
+    falls = {cell for cell, (fall, _) in checks.items() if fall}
+    starts = {cell: checks[cell][1] for cell in flight_starts if cell in checks}
+    grounded = {cell for cell, flight in starts.items() if not flight.speed_ft}
+    capped = {cell for cell, flight in starts.items() if not flight.can_ascend}
+    for key, end, cells in rows:
+        if end not in checks or not all(cell in checks for cell in cells):
             # Unchecked geometry is unevaluated, not proven dangerous: it carries
             # no fall/block verdict, so the controller prices it as unevaluated.
             out[key] = dict(_UNEVALUATED_ROUTE)
             continue
-        path_fall = flying and any(checks[point(position)][0] for position in path[1:])
-        blocked = flying and any(not checks[point(previous)][1].speed_ft
-                                 or (endpoint.z > previous.z
-                                     and not checks[point(previous)][1].can_ascend)
-                                 for previous, endpoint in zip(path, path[1:]))
-        out[key] = {'evaluated': True, 'fall_required': checks[point(destination)][0],
+        path_fall = not falls.isdisjoint(cells[1:])
+        blocked = bool(grounded or capped) and any(
+            previous in grounded or (following[2] > previous[2] and previous in capped)
+            for previous, following in zip(cells, cells[1:]))
+        out[key] = {'evaluated': True, 'fall_required': checks[end][0],
                     'path_requires_fall': path_fall, 'path_blocked': blocked}
     return out
 

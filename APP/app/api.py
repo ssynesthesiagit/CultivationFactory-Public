@@ -134,6 +134,7 @@ from app.models import (
     CombatPreEncounterDraftPreviewRequest,
     CombatPreEncounterDraftDiscardRequest,
     CombatCreateMatchRequest,
+    CombatFactoryLineupRequest,
     CombatFactoryMatchRequest,
     QuickBuildRequest,
     OwnerItemSpecRequest,
@@ -3516,6 +3517,10 @@ def create_app(
     @app.post("/api/combat/factory-matches")
     def combat_factory_match_create(body: CombatFactoryMatchRequest) -> dict[str, Any]:
         return combat.create_factory_match(**body.model_dump())
+
+    @app.post("/api/combat/factory-matches/prepare", status_code=204)
+    def combat_factory_match_prepare(body: CombatFactoryLineupRequest) -> None:
+        combat.prepare_factory_match(body.project_ids)
 
     def journey_call(call):
         try:

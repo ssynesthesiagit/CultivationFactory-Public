@@ -18,6 +18,7 @@ from collections import OrderedDict
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
@@ -264,6 +265,12 @@ def _safe_zip_name(path: Path, root: Path) -> str:
     return str(path.relative_to(root)).replace(os.sep, "/")
 
 
+@lru_cache(maxsize=1024)
+def _fight_folder(userdata_root: Path, match_id: str) -> Path:
+    """The saved fight's folder, found and checked once: finding it reads the list of every saved fight."""
+    return Gate3MatchStore(userdata_root, match_id).match_dir
+
+
 class CombatService:
     """Application-facing Gate 5 integration over the accepted Gate 2–Gate 4 stack."""
 
@@ -284,7 +291,10 @@ class CombatService:
         self._dao_policies: dict[str, dict[str, Any] | None] = {}
         # What is worked out from one saved state of a fight (legal candidates, the decision menu); see _state_key.
         self._derived: OrderedDict[tuple[str, Any], dict[str, Any]] = OrderedDict()
+        self._metadata_docs: dict[str, tuple] = {}  # each fight's settings file, parsed once per saved version
+        self._pictures: OrderedDict[str, tuple] = OrderedDict()  # each open fight's last saved step, for drawing
         self._derived_lock = threading.Lock()
+        self._lineup_lock = threading.Lock()
         self._fight_host_guard = threading.Lock()
         self._fight_host_ref = None
         self._standalone_fights = None
@@ -1350,7 +1360,7 @@ class CombatService:
                 match_id=match_id,
                 status_code=404,
             )
-        return Gate3MatchStore(self.userdata_root, match_id).match_dir
+        return _fight_folder(self.userdata_root, match_id)
 
     def _metadata_path(self, match_id: str) -> Path:
         return self._match_dir(match_id) / "FactoryIntegration.json"
@@ -1375,13 +1385,19 @@ class CombatService:
             try:
                 if path.is_symlink() or not path.is_file():
                     raise ValueError("saved integration metadata is not a regular file")
+                saved = path.stat()
+                version = (saved.st_ino, saved.st_mtime_ns, saved.st_size)
+                kept = self._metadata_docs.get(match_id)
+                if kept is not None and kept[0] == version:
+                    return dict(kept[1])
                 doc = json.loads(path.read_text(encoding="utf-8"))
                 if not isinstance(doc, dict) or doc.get("schema") != INTEGRATION_SCHEMA or doc.get("match_id") != match_id:
                     raise ValueError("metadata identity mismatch")
                 modes = doc.get("participant_control_modes")
                 if not isinstance(modes, dict) or any(not isinstance(key, str) or value not in CONTROL_MODES for key, value in modes.items()):
                     raise ValueError("saved participant control modes are invalid")
-                return doc
+                self._metadata_docs[match_id] = version, doc
+                return dict(doc)
             except Exception as exc:
                 raise self._error(
                     UNSUPPORTED_CODE,
@@ -1804,10 +1820,9 @@ class CombatService:
     _DERIVED_LIMIT = 8
 
     def _fingerprint(self, match_id: str) -> tuple[Any, ...]:
-        """The journal's identity: size, inode and its last 512 bytes.
+        """The journal's identity: size, inode and its last 64 KB, so a long fight costs no more to check than a new one.
 
-        Appends change the size and an atomic replace changes the inode, which is every write the engine makes. A
-        same-size rewrite in place whose final 512 bytes stayed byte-identical would not show here (combat/table_state_cache.py).
+        Appends change the size and an atomic replace changes the inode, which is every write the engine makes.
         """
         match_dir = self._match_dir(match_id)
         parts: list[Any] = []
@@ -1816,14 +1831,8 @@ class CombatService:
             with journal_path.open("rb") as journal:
                 descriptor = os.fstat(journal.fileno())
                 size = descriptor.st_size
-                # Size, inode and tail bytes miss a same-length rewrite of an
-                # earlier record. Hash the whole append-only journal so any
-                # prefix change invalidates compact/snapshot cache keys and the
-                # saved-state boundary checks that reuse this identity.
-                digest = hashlib.sha256()
-                for chunk in iter(lambda: journal.read(65536), b""):
-                    digest.update(chunk)
-                parts.append((size, descriptor.st_ino, digest.hexdigest()))
+                journal.seek(max(0, size - 65536))
+                parts.append((size, descriptor.st_ino, journal.read()))
         except OSError:
             parts.append(None)
         for name in self._FINGERPRINT_FILES:
@@ -1894,10 +1903,10 @@ class CombatService:
             return None
         # Conditions/setup created by the commit can grant new player-owned
         # choices. Refresh this derived control set just as a cold load does.
-        engine.typed_ask_reactors = self._ask_reactors(metadata, session)
+        self.refresh_execution_controls(session, metadata)
         state = engine.state
         engine._cf_state_key = (fingerprint, state.state_version, state.event_sequence, state.roll_counter)
-        engine._cf_read_state_sha256 = canonical_state_sha256(state)
+        engine._cf_read_state_sha256 = expected_hash
         return session
 
     def _derived_get(self, key: tuple[str, Any], name: Any) -> Any:
@@ -2213,12 +2222,28 @@ class CombatService:
         Unfinished writes or unavailable checkpoints use normal recovery/loading.
         """
         from .snapshot_read import load
+        kept = self._pictures.get(match_id)
+        if kept is not None and kept[0] == self._picture_inputs(match_id):
+            return kept[1]
         try:
             session = load(self, match_id)
         except (OSError, CombatGate1Error, ValueError, KeyError, TypeError, AttributeError):
             # Keep the ordinary loader's recovery and public diagnostic mapping.
             session = None
         return session or self._load_session(match_id)
+
+    def _picture_inputs(self, match_id):
+        path = self._metadata_path(match_id)
+        return self._fingerprint(match_id), path.stat().st_mtime_ns if path.exists() else None
+
+    def keep_picture(self, session):
+        """Keep the step just saved for the pages that draw it, so no page loads the fight or waits for the next step."""
+        from .snapshot_read import PresentationSession, picture
+        mid = session.match_id
+        self._pictures.pop(mid, None)
+        self._pictures[mid] = (self._picture_inputs(mid), PresentationSession(mid, picture(session.engine)))
+        while len(self._pictures) > 4:
+            self._pictures.popitem(last=False)
 
     def recover_match(self, match_id: str) -> Gate4PersistentSession | None:
         """Apply pending repair before a caller samples the saved fight."""
@@ -2305,7 +2330,7 @@ class CombatService:
                        for actor in session.engine.state.actors.values() for c in actor.conditions.values())):
             # Only a fight with an Ask me character reads its control modes here (reading a legacy match's metadata
             # writes it, and loading must stay read-only).
-            session.engine.typed_ask_reactors = self._ask_reactors(metadata, session)
+            session.engine.typed_ask_reactors = self._ask_reactors(metadata, session, choice_reactors)
 
     def _reconstructed_inputs(self, engine):
         """Pure load/recovery inputs, without recursively opening persistence."""
@@ -2362,18 +2387,13 @@ class CombatService:
         return (bool(condition.data.get("choice_owner")) or bar_choice_owner(engine, actor, condition) is True
                 or step_choice_owner(engine, actor, condition) is True)
 
-    def _ask_reactors(self, metadata: dict[str, Any], session: Gate4PersistentSession) -> frozenset[str]:
+    def _ask_reactors(self, metadata: dict[str, Any], session: Gate4PersistentSession,
+                      choice_reactors: set[str]) -> frozenset[str]:
         """Owner 2026-09-26 (step 16): the Factory fighters set to Ask me that a player controls in this fight. Their
         reactions pause the fight for an answer (combat/typed_reactions.py _consent); an AI-controlled one reacts as
         Auto. Empty for every other fight, so AI steps there run once, as before."""
         rows = getattr(session.engine, "typed_reaction_rows", {}) or {}
         passives = getattr(session.engine, "typed_passive_rows", {}) or {}
-        from .choice_checkpoints import zone_choice_owners
-        from .needle import manual_inline_choice_owners
-        from .technique_interception import choosers
-        from .save_context import potential_targets
-        choice_reactors = {*zone_choice_owners(session.engine), *manual_inline_choice_owners(session.engine),
-                           *choosers(session.engine), *potential_targets(session.engine)}
         return frozenset(actor_id for actor_id in session.engine.state.actors
                          if (actor_id in choice_reactors or any(task.actor_id == actor_id for task in session.engine.state.setup_tasks)
                              or any(row.get("ask") for row in rows.get(actor_id, []))
@@ -3070,6 +3090,44 @@ class CombatService:
 
         return TabletopMapStore(self.userdata_root / "combat_maps", self.source_root / "combat" / "maps")
 
+    def prepare_factory_match(self, project_ids: list[str]) -> None:
+        """Build the chosen fighters while the player is still on the setup page, so Start finds them ready."""
+        self._lineup([FACTORY_ACTOR_PREFIX + pid for pid in project_ids])
+
+    def _lineup(self, actor_ids: list[str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        """Every fighter's sheet and compiled bundle, each knowing the others' weapons (it may take one up)."""
+        from factory_authoring.owner_items import OwnerItemStore
+
+        from .factory_compiler import prepare_fight_equipment
+        from .tabletop import ButtonStore, TabletopError
+
+        given = OwnerItemStore(self.userdata_root / "owner_items")  # items the owner gave (Items tab)
+        buttons = ButtonStore(self.userdata_root / "tabletop_buttons")
+        sheets, equipment, choices, bundles = {}, {}, {}, []
+        with self._lineup_lock:  # Start waits for a line-up still being prepared instead of building it beside it
+            for aid in actor_ids:
+                pid = aid[len(FACTORY_ACTOR_PREFIX):]
+                try:
+                    settings = buttons.get(pid)
+                except TabletopError:  # A character unknown to the button store has no saved choices.
+                    settings = {}
+                sheets[aid] = sheet = self._factory_owner_sheet(pid, table_settings=settings)
+                choices[aid] = settings
+                attuned = settings.get("attuned")
+                equipment[aid] = prepare_fight_equipment(
+                    sheet, actor_id=aid, owner_items=given.items(pid), left_behind=settings.get("left_behind"),
+                    attuned=attuned if isinstance(attuned, list) else None,
+                )
+            for aid, kit in equipment.items():
+                settings = choices[aid]
+                others = [weapon for owner, other_kit in equipment.items() if owner != aid for weapon in other_kit.weapons]
+                bundles.append(self._compile_factory(
+                    aid[len(FACTORY_ACTOR_PREFIX):], sheet=sheets[aid], actor_id=aid, equipment=kit, held_weapons=others,
+                    powering=settings.get("powering") or {}, reaction_plan=settings.get("reactions") or None,
+                    granted_aspects=settings.get("granted_aspects") or None, summon_plan=settings.get("summons") or None,
+                ))
+        return sheets, bundles
+
     def create_factory_match(
         self, *, project_ids: list[str], opponent_actor_ids: list[str] | None = None,
         neutral_actor_ids: list[str] | None = None,
@@ -3084,8 +3142,6 @@ class CombatService:
         saved with the match, so a resumed or replayed fight uses exactly them.
         Factory fighters default to the local AI driven by their Dao policy.
         """
-        from .factory_compiler import prepare_fight_equipment
-        from .tabletop import ButtonStore, TabletopError
         from .limits import MAX_FIGHTERS_PER_SIDE
 
         if not project_ids:
@@ -3095,10 +3151,6 @@ class CombatService:
             raise self._error("COMBAT_UI_DATA_INVALID", f"Each team can have at most {MAX_FIGHTERS_PER_SIDE} fighters.",
                               subsystem="combat.factory", retry_safe=True,
                               recommended_action=f"Choose no more than {MAX_FIGHTERS_PER_SIDE} fighters for each team.")
-        from factory_authoring.owner_items import OwnerItemStore
-
-        given = OwnerItemStore(self.userdata_root / "owner_items")  # items the owner gave (Items tab)
-        buttons = ButtonStore(self.userdata_root / "tabletop_buttons")
         factory_ids = [FACTORY_ACTOR_PREFIX + pid for pid in project_ids]
         opponents = list(opponent_actor_ids or ())
         neutrals = list(neutral_actor_ids or [])
@@ -3114,34 +3166,8 @@ class CombatService:
             raise self._error("COMBAT_UI_DATA_INVALID", "An opponent is not a known fighter.", subsystem="combat.factory",
                               retry_safe=True, recommended_action="Choose opponents from the combat catalog or your finished characters.",
                               details={"unknown": unknown})
-        sheets = {}
-        equipment = {}
-        choices = {}
-        for aid in factory_ids + factory_foes + factory_neutrals:
-            pid = aid[len(FACTORY_ACTOR_PREFIX):]
-            try:
-                settings = buttons.get(pid)
-            except TabletopError:  # A character unknown to the button store has no saved choices.
-                settings = {}
-            sheet = self._factory_owner_sheet(pid, table_settings=settings)
-            sheets[aid] = sheet
-            choices[aid] = settings
-            attuned = settings.get("attuned")
-            equipment[aid] = prepare_fight_equipment(
-                sheet, actor_id=aid, owner_items=given.items(pid), left_behind=settings.get("left_behind"),
-                attuned=attuned if isinstance(attuned, list) else None,
-            )
-
-        bundles = []
-        for aid, kit in equipment.items():
-            settings = choices[aid]
-            others = [weapon for owner, other_kit in equipment.items() if owner != aid for weapon in other_kit.weapons]
-            bundle = self._compile_factory(
-                aid[len(FACTORY_ACTOR_PREFIX):], sheet=sheets[aid], actor_id=aid, equipment=kit, held_weapons=others,
-                powering=settings.get("powering") or {}, reaction_plan=settings.get("reactions") or None,
-                granted_aspects=settings.get("granted_aspects") or None, summon_plan=settings.get("summons") or None,
-            )
-            bundles.append(self._with_prefight(bundle, prefight))
+        sheets, bundles = self._lineup(factory_ids + factory_foes + factory_neutrals)
+        bundles = [self._with_prefight(bundle, prefight) for bundle in bundles]
         from .relations import NEUTRAL_TEAM
         teams = {**{aid: "team:factory" for aid in factory_ids}, **{aid: "team:opponents" for aid in opponents},
                  **{aid: NEUTRAL_TEAM for aid in neutrals}}
@@ -4753,7 +4779,7 @@ class CombatService:
                 else:
                     # Internally generated observed candidates already validate
                     # this exact state. Reuse them only for acceptance, with a
-                    # full-state hash guard; execution keeps its real roster.
+                    # check that nothing has happened since; execution keeps its real roster.
                     from .candidate_knowledge import prepared_binding
                     with prepared_binding(session.engine, candidates):
                         session.execute_controller_choice(choice, controller=controller, policy_library=self.policies)

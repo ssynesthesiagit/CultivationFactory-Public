@@ -162,7 +162,7 @@ def terrain_reading(name: str, rule: dict[str, Any]) -> dict[str, Any]:
 #
 # * "cell:cover"  -- gate2_grid.SquareGrid.cover_bonus gives +2 to the TARGET's Armor Class when a
 #   SIMPLE_COVER cell lies strictly BETWEEN the two (the ray's own endpoints are excluded), and
-#   gate2_engine/directional_cover only consults terrain cover for a ranged attack. So standing in
+#   gate2_engine only consults terrain cover for a ranged attack. So standing in
 #   the cover square is worth nothing, and a sword fight at arm's length is unaffected.
 # * "cell:hazard" -- gate2_engine.Gate2Engine._resolve_qi_hazard: a creature whose footprint touches
 #   a Qi-hazard square makes a DC 12 Dexterity save, takes 1d4 damage on a failure, and is stamped

@@ -169,7 +169,6 @@ def _flank_positions(engine, actor, known_actors, foes, candidates, own_frame):
 def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=None):
     """Own-sheet and current cover receipt, using only the projected known roster."""
     from .target_knowledge import located
-    from .directional_cover import tactical_cover
     tier = effective_tier(actor, getattr(engine, "ai_tier_overrides", {}))
     condition_definitions = {}
     if tier == "MASTERMIND":
@@ -178,13 +177,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     foes = [a for a in known_actors if a.active and relation(engine, actor, a) == ENEMY
             and located(engine, actor, engine.state.actors[a.entity_id])]
     nearest = min(foes, key=lambda a: (_distance(actor.position, a.position), a.entity_id), default=None)
-    # Cover is a geometric estimate, not knowledge of an opponent's hidden
-    # weapon list. Supply a generic sight-line descriptor instead of asking
-    # attack_provenance to inspect that creature's build.
-    from .attack_provenance import describe
-    line = describe(engine, nearest, {"range_ft": 10000, "parameters": {}},
-                    "ai:perceived_line") if nearest else None
-    cover = tactical_cover(engine, nearest, actor, actor.position, (line,)) if nearest else 0
+    # Cover is a geometric estimate, not knowledge of an opponent's hidden weapon list.
+    cover = engine.grid.cover_bonus(nearest.position, actor.position) if nearest else 0
     from . import loadout
     actions = {}
     offered = {c.source_definition_id for c in candidates if c.actor_id == actor.entity_id}

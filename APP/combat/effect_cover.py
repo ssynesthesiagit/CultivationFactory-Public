@@ -42,17 +42,6 @@ def covered_levels(attacker, target, current, cover):
     return None
 
 
-def restricted_wall_cover(engine, attacker, target, ray):
-    attack = ray.get('attack')
-    if not ray.get('ranged') or not attack or attack['delivery'] != 'weapon':
-        return None
-    cells = engine.__dict__.get('_cover_ranged_weapon', set())
-    if not cells:
-        return None
-    crossed = {tuple(row['cell']) for row in ray.get('crossed_edges') or ()}
-    return 5 if cells & crossed else None
-
-
 def rays(engine, origins, targets, *, purpose='attack'):
     grid = engine.grid
     for a in sorted({point(cell) for cell in origins}):
@@ -88,20 +77,8 @@ def terrain_bonus(engine, origins, targets, *, purpose='attack', deep=False):
                 rays(engine, origins, targets, purpose=purpose)), default=0)
 
 
-def ability_cover(engine, source, target, context):
-    """Shared per-ray ability cover for actual attacks and explicit queries.
-
-    The caller combines replies by maximum with terrain, then takes the least
-    covered clear ray. Legacy scalar attack cover remains the caller's floor.
-    """
-    context = {**context, 'origin_cells': context.get('origin_cells') or [context['start']]}
-    wall = restricted_wall_cover(engine, source, target, context)
-    return [] if wall is None else [wall]
-
-
 def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', target_cells=None):
     """Return {bonus: 0|2|5, blocked: bool}; empty origins are unknown, never inferred."""
-    from .directional_cover import crossed_edges
     if purpose not in ('attack', 'effect'):
         raise ValueError('cover purpose must be attack or effect')
     origins = tuple(sorted({point(cell) for cell in origin_cells}))
@@ -116,14 +93,8 @@ def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', ta
               if actor.active and actor.entity_id not in (source_actor_id, target.entity_id)
               for cell in engine._actor_volume(actor)} if purpose == 'effect' else set()
     for a, b, ray in selected:
-        context = {'start': list(point(a)), 'end': list(point(b)), 'crossed_edges': crossed_edges(point(a), point(b)),
-                   'purpose': purpose, 'ranged': purpose == 'attack', 'source_actor_id': source_actor_id,
-                   'origin_cells': [list(cell) for cell in origins]}
-        answers = ability_cover(engine, source, target, context)
-        if any(type(v) is not int or v not in (0, 2, 5) for v in answers):
-            raise ValueError('effect cover must be 0, 2 or 5')
         body = 2 if any(point(cell) in bodies for cell in ray[1:-1]) else 0
-        values.append(max([ray_bonus(engine, ray, deep=True), body, *answers]))
+        values.append(max(ray_bonus(engine, ray, deep=True), body))
     bonus = min(values, default=0)
     # Aura cover is attack-only protection; do not silently broaden it to saves.
     if purpose == 'attack' and source is not None:

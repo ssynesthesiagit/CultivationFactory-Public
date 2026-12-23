@@ -7,7 +7,7 @@ import json
 
 
 def install_display_rules(tmp_path, monkeypatch, rules):
-    from combat import status_text
+    from combat import factory_compiler, status_text
     from factory_authoring import record_display
 
     data = tmp_path / "display"
@@ -21,3 +21,4 @@ def install_display_rules(tmp_path, monkeypatch, rules):
         (data / name).write_text(json.dumps(value))
     monkeypatch.setattr(record_display, "DATA", data)
     monkeypatch.setattr(status_text, "RULES_TEXT_PATH", data / "rules_text.json")
+    monkeypatch.setattr(factory_compiler, "_COMPILED", type(factory_compiler._COMPILED)())  # kept answers hold the real text

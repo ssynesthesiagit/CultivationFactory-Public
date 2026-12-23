@@ -162,6 +162,7 @@ def test_stream_resume_deduplicates_catch_up_and_closes_on_disconnect(tmp_path, 
     seats = app.state.agent_seats
     seats.background = False
     table = seats.table
+    monkeypatch.setattr(table, '_schedule_menu', lambda *_: None)  # 'menu-ready' is published by hand below
     match_id = fixture(table.combat, tmp_path, 2, 'FIGHT-STREAM-RESUME')
     command = end_turn(table, match_id)
     before = journal_feed.last_sequence(table._match_dir(match_id))

@@ -1161,9 +1161,7 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
         )
         self._record_roll(roll)
         resolved_roll_id = roll.roll_id
-        from .directional_cover import cover_bonus
-        attack_cover = cover_bonus(self, actor, target, ranged=ranged, base=declaration_cover)
-        effective_ac = target.armor_class + self._ac_modifier(target) + attack_cover
+        effective_ac = target.armor_class + self._ac_modifier(target) + declaration_cover
         natural = roll.natural_result or 0
         hit = natural != 1 and (natural == 20 or roll.total >= effective_ac)
         self._append_event(

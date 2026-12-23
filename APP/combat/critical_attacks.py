@@ -399,6 +399,7 @@ def settings(actions: list[Any]) -> list[Any]:
         for group in groups:
             stem = item + ".rider." + hashlib.sha256(group["id"].encode()).hexdigest()[:8]
             payments = payment_choices(group)
+            rule = description(group)
             fields = {"option": [(o["id"], o["label"]) for o in group["options"]],
                       "payment": [(key, price(p)) for key, p in payments.items()],
                       "damage": [(kind, kind.title()) for kind in damage_types([row for option in group["options"] for row in option["effects"]])]}
@@ -410,7 +411,7 @@ def settings(actions: list[Any]) -> list[Any]:
                     setting_text = (f"Turn {group['name']} on or off for {action.display_name}. Choosing is free and stays until changed. "
                                    "It applies only on a qualifying hit; pay the chosen cost for each use. A miss costs nothing. "
                                    "CP means Cultivation Points, paid from your Path resource. "
-                                   + description(group))
+                                   + rule)
                     added.append(ActionDefinition(source_definition_id=f"{stem}.{field}.{value}", display_name=f"{group['name']}: {label}",
                         owner_id=action.owner_id, economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
                         parameters={"typed": {"effects": [{"type": "attack_modifier_setting", **spec}], "numbers": typed.get("numbers") or {},
@@ -774,6 +775,10 @@ def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str
         if spec and group.get("options"):
             choices[action.source_definition_id] = group["options"][0]["candidate_id"]
             group["shape"] = spec["family"]
+    settings_of: dict = {}
+    for action in engine.action_catalog.values():
+        if spec := action.parameters.get("attack_modifier_setting"):
+            settings_of.setdefault((spec["family"], spec["modifier"]), []).append(action)
     for action in engine.action_catalog.values():
         typed = action.parameters.get("typed") or {}
         modifiers = typed.get("attack_modifier_loadout") or []
@@ -789,8 +794,7 @@ def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str
         if action.parameters.get("requires_held_weapon") and source not in _possessed_families(engine, actor):
             continue  # A borrowed action names one exact physical weapon, as before.
         for modifier in modifiers:
-            settings_ = [a for a in engine.action_catalog.values() if (a.parameters.get("attack_modifier_setting") or {}).get("family") == item
-                         and a.parameters["attack_modifier_setting"]["modifier"] == modifier["id"]]
+            settings_ = settings_of.get((item, modifier["id"]), ())
             toggle = next((a for a in settings_ if a.parameters["attack_modifier_setting"]["field"] == "on"), None)
             if toggle is None:
                 continue  # an Opportunity Attack uses the existing off-turn Ask-me flow

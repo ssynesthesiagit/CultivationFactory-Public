@@ -727,6 +727,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     # every incoming edge; all native fit, price and veto checks still run.
     positions = {}
     def position(cell):
+        cell = cell[:3]
         if cell not in positions:
             positions[cell] = Position(x=cell[0], y=cell[1], z=cell[2])
         return positions[cell]
@@ -737,36 +738,33 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
                                for size in range(1, len(axes)) for selected in combinations(axes, size))
     difficult = engine._hostile_difficult_cells(actor)
     from .falling import supported
-    # Flight's terrain, occupied-volume and ordinary surcharge price depends
-    # only on its destination in this unchanged query. Reuse that base across
-    # the up to 26 incoming edges; elevation providers still price each actual
-    # segment. Execution continues through the unmodified per-step function.
+    # A flown step's price is its destination's terrain plus one flat charge for changing height. Execution
+    # prices each step through step_cost.
     fly_prices = {}
-    flight_drag = engine._drag_multiplier(actor) if mode == 'fly' else 1
     def search_cost(previous, destination):
         if mode != 'fly':
-            return step_cost(engine, actor, previous, destination, mode, difficult,
+            return step_cost(engine, actor, position(previous), position(destination), mode, difficult,
                              passage_difficult=passage_difficult)
-        # The destination-only base never includes an edge term; the flown edge's elevation price is added per
-        # real (previous, destination) pair.
-        key = point(destination)
+        key = destination[:3]
         if key not in fly_prices:
             # Inside the search's own repriced() context, which already fixes the exemption for every edge.
-            fly_prices[key] = _step_cost(engine, actor, destination, destination, mode, difficult,
-                                         passage_difficult)
-        return fly_prices[key] + elevation_surcharge(engine, actor, previous, destination, mode) * flight_drag
+            square = position(key)
+            fly_prices[key] = _step_cost(engine, actor, square, square, mode, difficult, passage_difficult)
+        return fly_prices[key] + (climbing if previous[2] != key[2] else 0)
     def search():
+        steps = tuple((delta, corners[delta]) for delta in neighbors if delta[2] <= 0 or capability.can_ascend)
+        roofs = engine.grid.roof_surfaces
         while queue:
             spent, cell = heapq.heappop(queue)
             if spent != costs[cell] or spent >= budget:
                 continue
             if mode == "walk" and not supported(engine, actor, position(cell)):
                 continue
-            for delta in neighbors:
-                if delta[2] > 0 and not capability.can_ascend:
-                    continue
-                nxt = (cell[0] + delta[0], cell[1] + delta[1], cell[2] + delta[2])
-                if not fits(nxt):
+            x, y, z = cell[:3]
+            around = [((x + delta[0], y + delta[1], z + delta[2]), corner) for delta, corner in steps]
+            open_air = all([fits(nxt) for nxt, _ in around])  # then every corner a diagonal crosses is clear too
+            for nxt, corner in around:
+                if not open_air and not fits(nxt):
                     continue
                 if crossing is not None:
                     phase = crossing.phase(nxt, cell[3])
@@ -775,16 +773,13 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
                     nxt = (*nxt, phase)
                 if edge_allowed is not None and not edge_allowed(position(cell), position(nxt)):
                     continue
-                previous, destination = position(cell), position(nxt)
-                cost = search_cost(previous, destination)
-                if spent + cost > (edge_limit(previous, destination) if edge_limit else budget):
+                total = spent + search_cost(cell, nxt)
+                if (total > (edge_limit(position(cell), position(nxt)) if edge_limit else budget)
+                        or costs.get(nxt, total) < total):
                     continue
-                if costs.get(nxt, budget+1) < spent+cost or not fits(nxt):
+                if not open_air and not all(fits((x + dx, y + dy, z + dz)) for dx, dy, dz in corner):
                     continue
-                if any(not fits((cell[0] + dx, cell[1] + dy, cell[2] + dz))
-                       for dx, dy, dz in corners[delta]):
-                    continue
-                if engine.grid.roof_surfaces and engine.grid.roof_step_blocked(cell[:3], nxt[:3], footprint):
+                if roofs and engine.grid.roof_step_blocked(cell[:3], nxt[:3], footprint):
                     continue
                 # Source-owned boundaries gate every mode, not just walking: a flying
                 # creature still cannot pass a wall or a sub-width opening.
@@ -792,17 +787,19 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
                     continue
                 if fears and blocking_source(engine, actor, position(cell), position(nxt), sources=fears):
                     continue
-                if costs.get(nxt) == spent + cost:
+                if costs.get(nxt) == total:
                     predecessors[nxt].add(cell)
                 else:
-                    costs[nxt], parents[nxt], predecessors[nxt] = spent+cost, cell, {cell}
-                    heapq.heappush(queue, (spent+cost, nxt))
+                    costs[nxt], parents[nxt], predecessors[nxt] = total, cell, {cell}
+                    heapq.heappush(queue, (total, nxt))
     # Search never moves this actor. Its current-square terrain exemption is
     # fixed for the entire read-only search, including elevation providers.
     # Walking keeps its existing per-step repricing path.
     from contextlib import nullcontext
     from .motion import repriced
     with repriced(engine, actor) if mode == 'fly' else nullcontext():
+        climbing = (elevation_surcharge(engine, actor, position((0, 0, 0)), position((0, 0, 1)), mode)
+                    * engine._drag_multiplier(actor)) if mode == 'fly' else 0
         search()
     # Cost strictly increases along every edge. Keep all cost-optimal parents,
     # then minimize horizontal travel independently of flight's 3D price.
@@ -823,7 +820,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
             if chosen[0] != start or chosen[-1] != cell or any(a not in predecessors.get(b, ()) for a, b in zip(chosen, chosen[1:])):
                 raise ValueError('Route selection must use an equal-cost native path')
             chain = list(reversed(chosen))
-        path = tuple(Position(x=p[0], y=p[1], z=p[2]) for p in reversed(chain))
+        path = tuple(position(p) for p in reversed(chain))
         if path[-1] not in result or costs[cell] < result[path[-1]][1]:
             result[path[-1]] = (path, costs[cell], mode)
     if requested is None:

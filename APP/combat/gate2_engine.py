@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from .relations import relation, ALLY, ENEMY
-from .read_queries import candidate_pass, read_frame
+from .read_queries import candidate_pass, memo, read_frame
 
 import copy
 import json
@@ -47,11 +47,9 @@ from .action_geometry import record_for
 from .action_legality import deny
 from .area_knowledge import origin_allowed, preview_engine
 from .area_safety import preview
-from .attack_provenance import ranged_attacks
 from .attack_reach import maximum as attack_maximum
 from .candidate_knowledge import roster
 from .creature_passage import geometry
-from .directional_cover import tactical_cover
 from .dynamic_size import CATEGORIES, current_category, steps
 from .falling import supported
 from .mounts import shared_space
@@ -65,7 +63,7 @@ from .recipients import allowed
 from .resource_labels import resource_name
 from .roof_movement import profile as climbing_profile, valid_drop
 from .shot_geometry import receipt as shot_receipt
-from .space import point, volume
+from .space import point, saved_cell, volume
 from .target_knowledge import Knowledge, actors_for, knowledge
 from .targeting import aim_requires_line_of_effect, line_of_effect, remembered_square_label
 from .typed_executor import _area_targets, presence
@@ -1657,6 +1655,9 @@ class Gate2Engine:
 
     def _drag_multiplier(self, actor: ActorState) -> int:
         """Each foot of movement costs 1 extra foot while dragging, unless the creature is two or more sizes smaller."""
+        return memo(self, ('drag_multiplier', id(actor)), lambda: (actor, self._drag_price(actor)))[1]
+
+    def _drag_price(self, actor: ActorState) -> int:
         rank = CATEGORIES.index(current_category(self, actor)) + steps(self, actor, "act", {"carrying"})
         return 2 if any(CATEGORIES.index(current_category(self, other)) > rank - 2
                         for other, _ in self._dragged_by(actor)) else 1
@@ -1790,7 +1791,6 @@ class Gate2Engine:
         fears = fear_sources(self, actor)
         reaction_cache = {}  # discarded after this one actor's movement query
         opportunity_cache = {}  # projected eligibility, one unchanged actor/menu only
-        ranged_threats = {}  # immutable descriptors, scoped to this observed-actor query
         zone_hazard = None if price_only else hazard_test(self, actor)
         hazard_by_cell = {}  # one movement query, shared path prefixes only
         def dangerous(position):
@@ -1830,7 +1830,7 @@ class Gate2Engine:
                                                route_bound, passage)):
                 continue
             metadata = {
-                "compressed_path": [p.model_dump(mode="json") for p in self.grid.compress_path(path)],
+                "compressed_path": [saved_cell(p) for p in self.grid.compress_path(path)],
                 "reaction_exposure": self._movement_reaction_exposure(actor, path, cache=reaction_cache),
                 "hazard_exposure": self._path_intersects_cells(
                     actor, path[1:], self.grid.qi_hazard
@@ -1858,10 +1858,7 @@ class Gate2Engine:
             if tactical and hostiles:
                 # Factory fighters' AI weighs cover and being surrounded (fixture fights unchanged).
                 nearest = min(hostiles, key=lambda h: self.grid.distance_ft(destination, h.position))
-                if nearest.entity_id not in ranged_threats:
-                    ranged_threats[nearest.entity_id] = tuple(ranged_attacks(self, nearest))
-                metadata["cover_from_nearest_hostile"] = tactical_cover(
-                    self, nearest, actor, destination, ranged_threats.get(nearest.entity_id))
+                metadata["cover_from_nearest_hostile"] = self.grid.cover_bonus(nearest.position, destination)
                 metadata["adjacent_hostiles"] = sum(1 for h in hostiles if self.grid.distance_ft(destination, h.position) <= 5)
             out.append(self._candidate(
                 CandidateKind.MOVE, actor, SYSTEM_MOVE,
@@ -2177,7 +2174,7 @@ class Gate2Engine:
         identity = self._candidate_identity(kind, actor, source_definition_id, target_ids, destination)
         decision_id = identity['decision_id']
         if (metadata or {}).get('explicit_movement_path'):
-            identity['movement_path'] = [p.model_dump(mode='json') for p in path]
+            identity['movement_path'] = [saved_cell(p) for p in path]
             identity['movement_mode'] = metadata.get('movement_mode', 'walk')
         origin = identity.get('effect_origin')
         if origin:
@@ -2215,7 +2212,7 @@ class Gate2Engine:
             "actor_id": actor.entity_id,
             "source_definition_id": source_definition_id,
             "target_ids": list(target_ids),
-            "destination": destination.model_dump(mode="json") if destination else None,
+            "destination": saved_cell(destination) if destination else None,
             "state_version": self.state.state_version,
         }
         origin = record_for(self, actor, source_definition_id)
@@ -4076,10 +4073,6 @@ class Gate2Engine:
             if self._has_condition(target, NO_HALF_COVER):
                 cover = 0
         cover = max(cover, spec.get("declaration_cover", 0))
-        from .directional_cover import cover_bonus
-        from .attack_provenance import describe
-        cover = cover_bonus(self, actor, target, ranged=spec.get("range_ft") is not None,
-                            base=cover, attack=describe(self, actor, spec, source_id))
         from .shot_geometry import reduce_cover
         cover = reduce_cover(self, actor, target, cover)
         return cover, target.armor_class + cover + self._ac_modifier(target)

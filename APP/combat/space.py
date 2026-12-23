@@ -30,6 +30,8 @@ def surface_point(waypoint, cell):
 def point(cell):
     if isinstance(cell, Position):
         return cell.x, cell.y, cell.z
+    if type(cell) is tuple and len(cell) == 3:
+        return cell
     return (cell[0], cell[1], cell[2] if len(cell) > 2 else 0)
 
 
@@ -39,6 +41,11 @@ def position(cell):
     if any(isinstance(v, Fraction) and v.denominator != 1 for v in (x,y,z)):
         return SurfacePoint(x,y,z)
     return Position(x=x, y=y, z=z)
+
+
+def saved_cell(cell):
+    """A Position exactly as a fight file stores it: ground height is left out."""
+    return {'x': cell.x, 'y': cell.y, 'z': cell.z} if cell.z else {'x': cell.x, 'y': cell.y}
 
 
 def projection(cell):
@@ -99,7 +106,7 @@ def effect_ray(start, end):
 def surface_ray(start, end):
     """Exact voxels crossed by a surface-ended segment, for cover consumers.
 
-    effect_cover and directional_cover use this for transient face origins.
+    effect_cover uses this for transient face origins.
     Boundary-only cells are excluded; tied crossings enter only the next voxel.
     An endpoint on a face belongs to the cell on the interior of the segment.
     """

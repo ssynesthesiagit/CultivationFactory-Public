@@ -346,7 +346,9 @@ class SquareGrid:
         b: Position | tuple[int, int],
     ) -> int:
         """The native cell metric is independent of a particular map instance."""
-        return max(abs(left - right) for left, right in zip(point(a), point(b)))
+        ax, ay, az = point(a)
+        bx, by, bz = point(b)
+        return max(abs(ax - bx), abs(ay - by), abs(az - bz))
 
     def distance_ft(
         self,
@@ -364,7 +366,8 @@ class SquareGrid:
         right = {point(cell) for cell in b_cells}
         if not left or not right:
             raise ValueError("distance requires two non-empty cell sets")
-        return min(self.distance_cells(a, b) for a in left for b in right)
+        return min(max(abs(ax - bx), abs(ay - by), abs(az - bz))
+                   for ax, ay, az in left for bx, by, bz in right)
 
     def distance_between_cell_sets_ft(
         self,
@@ -733,8 +736,7 @@ class SquareGrid:
         if key not in known:
             # General terrain seam: finite spans use the actual segment height,
             # including dynamic object/wall spans; infinite cells keep their raster.
-            known[key] = not self.roof_ray_blocked(start, end, sight=True) and terrain_visible(
-                self, start, end, spatial_ray(start, end) if start.z or end.z else self.ray_cells(start, end))
+            known[key] = not self.roof_ray_blocked(start, end, sight=True) and terrain_visible(self, start, end)
         if not known[key]:
             return False
         if not obscured_cells:
@@ -797,7 +799,10 @@ class SquareGrid:
         )
 
     def cover_bonus(self, start: Position, end: Position) -> int:
-        return max(self.roof_cover_bonus(start, end), (
+        roof = self.roof_cover_bonus(start, end)
+        if not self.cover:
+            return roof
+        return max(roof, (
             2
             if any(
                 self.terrain_at(cell, "SIMPLE_COVER")

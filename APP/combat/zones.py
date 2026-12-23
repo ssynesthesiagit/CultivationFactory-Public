@@ -213,6 +213,10 @@ def sync_walls(engine: Any, *, excluded_zone_ids: tuple[str, ...] = ()) -> None:
     whenever a zone appears, ends or a creature moves, and when a saved fight is loaded (the grid is rebuilt from the
     map then; the walls come back from the fight's zones)."""
     grid = engine.grid
+    walls = [zone for zone in typed_zones(engine) if zone.trigger_profile.get("wall") and zone.zone_id not in excluded_zone_ids]
+    if not walls and engine.__dict__.get('_bare_grid') is grid:
+        return  # no wall stood on this grid last time and none does now
+    engine._bare_grid = None if walls else grid
     from .sight_lines import bind, source, cross_segments
     line_sources = []
     from copy import deepcopy
@@ -277,7 +281,6 @@ def sync_walls(engine: Any, *, excluded_zone_ids: tuple[str, ...] = ()) -> None:
     deep: set[tuple[int, int]] = set()  # Three-Quarters Cover (Dune Wall, Wind Wall; gate4_engine _cover_bonus_actor_to_actor)
     wall_cost: dict[tuple[int, int], int] = {}  # what an ability-made wall's own squares cost to cross, kept apart from the
     # map's ground so a terrain exemption can discount one without erasing the other (combat/motion.py wall_traversal_cost)
-    walls = [zone for zone in typed_zones(engine) if zone.trigger_profile.get("wall") and zone.zone_id not in excluded_zone_ids]
     if walls:
         occupied = {cell for actor in engine.state.actors.values() if actor.active
                     for cell in grid.footprint_cells(actor.position, engine._footprint(actor.entity_id))}
@@ -1422,6 +1425,14 @@ def hidden_from(engine: Any, viewer: ActorState, target: ActorState, *, sight_on
         or any(_blocks(engine, zone, viewer, target, sight_only=sight_only) for zone in _heavy(engine))),
         refs=(viewer, target))
 
+
+
+def hides_squares(engine: Any, viewer: ActorState) -> bool:
+    """Whether any area could keep a square from this viewer (hidden_from): darkness, a heavy cloud, an obscuring wall,
+    or an area that bars this viewer's sight."""
+    return bool(_heavy(engine)
+                or any((zone.trigger_profile.get("wall") or {}).get("obscures") for zone in typed_zones(engine))
+                or any(condition.condition_id == CONDITION for condition in viewer.conditions.values()))
 
 
 def observer_blocked(engine: Any, viewer: ActorState, target: ActorState, *, sight_only: bool = False) -> bool:

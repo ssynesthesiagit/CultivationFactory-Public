@@ -42,6 +42,7 @@ test("fight setup caps each side at ten and disables the add button", async () =
     providerList: {state: {unavailable: false}},
     document: {createElement: tag => new Element(tag)}, $: () => host,
     api: async path => path.endsWith("factory-characters") ? [{project_id: "hero", display_name: "Hero"}] : {maps: [], builtin: []},
+    setTimeout: () => 0, clearTimeout: () => {},
     escapeHtml: value => value, updatePresetSaveButtons: () => {},
     // "+ Add fighter" also opens the fighter picker (OPUSUI2); closing it here picks nobody, the slot stays.
     fighterPicker: {open() {}, fillSlotFace() {}}, applyPick() {},

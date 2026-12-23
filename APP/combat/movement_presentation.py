@@ -4,6 +4,7 @@ Used by TabletopService; candidate destinations remain the sole permission to
 move. Cards are transient presentation data, never saved in a fight.
 """
 from .gate2_runtime_models import Position
+from .movement_explanations import describer
 from .read_queries import pure
 
 
@@ -43,7 +44,8 @@ def for_menu(engine, menu, names):
     if engine is None or not menu or not menu.get('manual'):
         return None
     actor_id = menu['actor_id']
-    summary = reading(engine.movement_explanation(actor_id), names)
+    explain = describer(engine, actor_id)
+    summary = reading(explain(None), names)
     directional = any(r['code'] in {'FRIGHTENED_CLOSER', 'DIFFICULT_TERRAIN'} for r in summary['reasons'])
     legal = {(m['destination']['x'], m['destination']['y']) for m in menu['moves']}
     legal.update((row[0], row[1]) for row in menu.get('movement_grid', ()))
@@ -51,7 +53,7 @@ def for_menu(engine, menu, names):
     for y in range(engine.grid.height):
         for x in range(engine.grid.width):
             allowed = (x, y) in legal
-            explanation = engine.movement_explanation(actor_id, Position(x=x, y=y)) if directional else summary
+            explanation = explain(Position(x=x, y=y)) if directional else summary
             # A nonblocking fear restriction belongs on the token, not a square
             # moving away from the source. Terrain costs apply on legal squares too.
             reasons = [r for r in explanation['reasons']

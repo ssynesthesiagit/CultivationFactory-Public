@@ -37,6 +37,7 @@ from .concentration import concentrating_on
 from .read_queries import pure, shared_query
 from .gate2_runtime_models import Position
 from .shot_geometry import sight
+from .sight_lines import answers
 from .terrain_occlusion import segment_clear
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "senses.json"
@@ -368,12 +369,8 @@ def sees_hidden(engine: Any, viewer: Any, seen: Any) -> bool:
 
 
 def _condition_query_key(actor: Any) -> tuple[Any, ...]:
-    """Capture the full condition inputs used by permission hooks, not just their ids."""
-    return tuple(sorted(
-        (str(condition_id), str(getattr(condition, "source_definition_id", "")),
-         json.dumps(getattr(condition, "data", None) or {}, sort_keys=True, default=str))
-        for condition_id, condition in actor.conditions.items()
-    ))
+    """The conditions it stands under: a pass only reads, and holds the creature, so each row stands for its contents."""
+    return tuple((condition_id, id(condition)) for condition_id, condition in actor.conditions.items())
 
 
 def _footprint_query_key(engine: Any, actor: Any) -> tuple[Any, ...]:
@@ -659,6 +656,50 @@ def perceives_object(engine, viewer, obj):
     return False
 
 
+def floor_rays(grid: Any, origins: Any, clear: Any, **options: Any) -> tuple[tuple[int, int], ...]:
+    """The floor squares, row by row, that one of these eyes has a clear ray to. Only the walls decide it, so every
+    creature that ever looks from the same squares shares the answer (sight_lines.answers)."""
+    known, key = answers(grid), ("floor_rays", clear.__name__, _cells_key(origins), *options)
+    if key not in known:
+        eyes = [Position(x=x, y=y, z=z) for x, y, z in _cells_key(origins)]
+        found = []
+        for y in range(grid.height):
+            for x in range(grid.width):
+                floor = Position(x=x, y=y)
+                if any(clear(grid, eye, floor, **options) for eye in eyes):
+                    found.append((x, y))
+        known[key] = tuple(found)
+    return known[key]
+
+
+def _line_of_sight(grid: Any, eye: Any, floor: Any) -> bool:
+    return grid.line_of_sight(eye, floor)
+
+
+def floor_seen(engine: Any, viewer: Any) -> tuple[tuple[int, int], ...]:
+    """The floor squares this creature sees, row by row: ``perceives`` for every square's probe.
+
+    A bare square has no conditions, so only the walls, the light and the areas that hide something tell one square
+    from another. The walls answer first, for all squares at once; the rest is asked only where there is any."""
+    from . import lighting, zones
+
+    if not viewer.active or not engine._on_battlefield(viewer):
+        return ()
+    elevated = viewer.position.z or engine.grid.finite_heights
+    body = (engine._actor_volume if elevated else engine._actor_cells)(viewer)
+    if viewer.position.z:
+        eyes = [(x, y, viewer.position.z) for x, y in engine._actor_cells(viewer)]
+        squares = floor_rays(engine.grid, eyes, segment_clear, screens=True)
+    else:
+        squares = floor_rays(engine.grid, body, _line_of_sight)
+    blinded = set(rules().get("blinded_conditions") or ())
+    if (viewer.position.z or lighting.declared(engine) or zones.hides_squares(engine, viewer)
+            or any(condition.condition_id in blinded for condition in viewer.conditions.values())):
+        return tuple(cell for cell in squares
+                     if perceives(engine, viewer, cell_probe(Position(x=cell[0], y=cell[1]))))
+    return squares
+
+
 @pure
 def perception(engine: Any, viewer: Any) -> dict[str, Any]:
     """Public tabletop projection for one viewer, built on ``perceives``.
@@ -702,8 +743,7 @@ def perception(engine: Any, viewer: Any) -> dict[str, Any]:
         sensed[target.entity_id] = reasons or ["allied_location" if target.team_id == viewer.team_id
                                               else "known_location"]
     result = {
-        "cells": [[x, y] for y in range(engine.grid.height) for x in range(engine.grid.width)
-                  if assess(engine, viewer, cell_subject(Position(x=x, y=y)), purpose="visual_sight")["allowed"]],
+        "cells": [[x, y] for x, y in floor_seen(engine, viewer)],
         "creatures": creatures,
         "sensed_creatures": sensed,
     }
@@ -715,11 +755,7 @@ def perception(engine: Any, viewer: Any) -> dict[str, Any]:
         from .terrain_occlusion import sight_geometry
         origins = [Position(x=x, y=y, z=viewer.position.z) for x,y in engine._actor_cells(viewer)]
         seen = {tuple(c) for c in result['cells']}
-        limits = []
-        for y in range(engine.grid.height):
-            for x in range(engine.grid.width):
-                if (x,y) not in seen and any(segment_clear(engine.grid, origin, Position(x=x,y=y)) for origin in origins):
-                    limits.append([x,y,0])
+        limits = [[x, y, 0] for x, y in floor_rays(engine.grid, origins, segment_clear) if (x, y) not in seen]
         geometry = sight_geometry(engine.grid)
         tops = {(r['x'],r['y'],r['top_ft']) for r in geometry['roofs']}
         tops.update((r['x'],r['y'],r['top_ft']) for r in geometry['volumes']

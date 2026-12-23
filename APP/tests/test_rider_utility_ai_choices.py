@@ -58,7 +58,7 @@ def _bundle(mids, *, hints: bool = True, cl: int = 12):
     saved = compiler._with_rider_utility
     compiler._with_rider_utility = lambda row: row
     try:
-        return compiler.compile_character(sheet(mids, cl=cl), actor_id=ME)
+        return compiler._compile_character(sheet(mids, cl=cl), actor_id=ME)  # not the kept answer of the run with hints
     finally:
         compiler._with_rider_utility = saved
 

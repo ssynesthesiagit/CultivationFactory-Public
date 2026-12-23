@@ -17,12 +17,10 @@ def prepared_binding(engine, candidates):
     """Reuse one internally validated menu for unchanged-state acceptance only.
 
     Callers supply generated candidates, never external payloads. This does not
-    scope execution geometry or replace an engine function. Any state change,
-    including an unversioned in-transaction change, invalidates the menu.
+    scope execution geometry or replace an engine function. Every change of a
+    fight records an event or a roll, and that ends the menu.
     """
-    from .canonical import canonical_sha256
-    digest = canonical_sha256(engine.state.model_dump(mode='json'))
-    token = _BINDING.set((engine, digest, tuple(candidates)))
+    token = _BINDING.set((engine, _moment(engine.state), tuple(candidates)))
     try:
         yield
     finally:
@@ -31,12 +29,14 @@ def prepared_binding(engine, candidates):
 
 def binding_candidates(engine):
     """Return the unchanged engine's prepared menu, otherwise regenerate."""
-    from .canonical import canonical_sha256
     value = _BINDING.get()
-    if (value is not None and value[0] is engine
-            and value[1] == canonical_sha256(engine.state.model_dump(mode='json'))):
+    if value is not None and value[0] is engine and value[1] == _moment(engine.state):
         return value[2]
     return None
+
+
+def _moment(state):
+    return state.state_version, state.event_sequence, state.roll_counter
 
 
 @contextmanager
