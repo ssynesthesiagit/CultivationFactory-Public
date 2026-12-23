@@ -91,7 +91,6 @@
      "duration": "one_minute"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

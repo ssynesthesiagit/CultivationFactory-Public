@@ -754,8 +754,7 @@
      "conditions": [
       "blinded"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:107"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -765,11 +764,53 @@
       "piercing",
       "bludgeoning"
      ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "brush_sovereign_incarnation",
+     "applies_to": "self",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:107"
+     "free_use": [
+      {
+       "of": [
+        "Ink Step"
+       ],
+       "once": "turn",
+       "costless": true
+      }
+     ],
+     "range_for": {
+      "tianxia.talent.ink.combat_strokes_mobility#ink_step": 60
+     }
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "INK_BASE_INK_LASH"
+     ],
+     "while": "brush_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "slashing",
+       "psychic"
+      ],
+      "effects": [
+       {
+        "type": "target_cover_ignored",
+        "applies_to": "target",
+        "duration": "this_attack"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.blacksmith.the_first_hammer_that_named_iron_immortal_craft_sundering_miracle": {
    "text_sha256": "c1744671fc3c7a91c4bfab79a51058c407f3dc067afb7390c3dbb5e351f6dd81",

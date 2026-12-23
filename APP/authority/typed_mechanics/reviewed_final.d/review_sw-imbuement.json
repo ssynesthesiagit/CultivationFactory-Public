@@ -1537,7 +1537,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:73"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

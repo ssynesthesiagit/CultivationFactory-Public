@@ -541,7 +541,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:122",
      "origin": "model_v2"
     },
     {
@@ -552,14 +551,12 @@
       "frightened",
       "dream_sleep"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:122"
+     "duration": "one_minute"
     },
     {
      "type": "stance",
      "name": "Dream-Sovereign Incarnation",
-     "rounds": 10,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:122"
+     "rounds": 10
     },
     {
      "type": "condition",
@@ -571,8 +568,23 @@
       "flight_hover": 1,
       "dream_creature_passage": 1,
       "label": "Dream-Sovereign Incarnation: Fly 60 feet and Hover; cross creatures as difficult terrain, stop in a free space."
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:122"
+     }
+    },
+    {
+     "type": "state",
+     "name": "dream_sovereign_incarnation",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "free_use": [
+      {
+       "of": [
+        "Lucid Escape, Waking Dream Passage & Dreamwalk"
+       ],
+       "once": "turn",
+       "keep_economy": true,
+       "costless": true
+      }
+     ]
     }
    ],
    "options": null,
@@ -600,7 +612,33 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DREAM_DREAM_NEEDLE"
+     ],
+     "while": "dream_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "on_hit": [
+       {
+        "type": "condition",
+        "condition": "drowsy",
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "condition_data": {
+         "speed_delta": -10
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.dreams.dream_that_swallows_the_waking_world": {
    "text_sha256": "1e958d56fa93a58264f829be2892f40e753ed2887a58d673f8921d078e0a5568",

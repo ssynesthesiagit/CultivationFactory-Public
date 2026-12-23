@@ -1592,8 +1592,16 @@
      "type": "condition",
      "condition": "illusion_sovereign",
      "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:112"
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "sovereign_illusion_incarnation",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -1639,7 +1647,31 @@
    "target": null,
    "text_sha256": "62f0b960b81297352574b53522299802d037bdae86cfbfae395955be45964f8d",
    "name": "Sovereign Illusion Incarnation *(Phantom Subterfuge Apex — Grounded)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_ILLUSION_PHANTOM_STING"
+     ],
+     "while": "sovereign_illusion_incarnation",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "False Premise",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#world_of_false_premises": {
    "effects": [

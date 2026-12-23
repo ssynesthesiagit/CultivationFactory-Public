@@ -186,8 +186,16 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:155",
      "origin": "model_v2"
+    },
+    {
+     "type": "state",
+     "name": "incarnation_of_the_living_forge",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "activation": {
@@ -212,7 +220,35 @@
     "kind": "minutes"
    },
    "name": "Incarnation of the Living Forge *(Craft Engine Apex — Grounded Master)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "BLACKSMITH_BASE_FORGE_STRIKE"
+     ],
+     "while": "incarnation_of_the_living_forge",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "fire",
+       "force"
+      ],
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "Forge Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.blood.blood_emperor_incarnation_vital_tide_apex": {
    "text_sha256": "87b079ef6c43095790a73d116753d887b6430b8876e74235ed2e38b4a95e15d5",
@@ -233,7 +269,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
      "origin": "reviewed"
     },
     {
@@ -247,7 +282,6 @@
      "distance_ft": 20,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
      "origin": "reviewed",
      "triggers": [
       {
@@ -259,7 +293,6 @@
         {
          "type": "if_bloodied",
          "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
          "origin": "reviewed",
          "effects": [
           {
@@ -269,7 +302,6 @@
            "duration": {
             "kind": "until_start_of_your_next_turn"
            },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
            "origin": "reviewed"
           },
           {
@@ -277,7 +309,6 @@
            "applies_to": "enemies_in_area",
            "ability": "con",
            "dc": "technique_save_dc",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
            "origin": "reviewed",
            "on_fail": [
             {
@@ -300,19 +331,16 @@
              "distance_ft": 0,
              "on": "",
              "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
              "origin": "reviewed"
             },
             {
              "type": "regain_half_dealt",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
              "origin": "reviewed"
             }
            ],
            "on_success": [
             {
              "type": "half_damage",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
              "origin": "reviewed"
             }
            ]
@@ -331,14 +359,12 @@
       "poisoned"
      ],
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
      "origin": "reviewed"
     },
     {
      "type": "stance",
      "name": "Blood Emperor Incarnation",
      "rounds": 10,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
      "origin": "reviewed"
     },
     {
@@ -346,8 +372,16 @@
      "applies_to": "self",
      "sense": "bloodsense",
      "range_ft": 120,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:130",
      "origin": "reviewed"
+    },
+    {
+     "type": "state",
+     "name": "blood_emperor_incarnation",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "area": {
@@ -377,7 +411,25 @@
     "kind": "minutes"
    },
    "automation_coverage": "CORE_WITH_RIDERS",
-   "name": "Blood Emperor Incarnation *(Vital-Tide Apex — Blood-Step)*"
+   "name": "Blood Emperor Incarnation *(Vital-Tide Apex — Blood-Step)*",
+   "upgrades": [
+    {
+     "of": [
+      "BLOOD_BASE_BLOOD_THREAD"
+     ],
+     "while": "blood_emperor_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "damage_types": [
+       "necrotic",
+       "piercing"
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.blood.scarlet_mist_form_blood_river_passage#scarlet_mist_form": {
    "text_sha256": "59fa6608f32f1fd69fe9a0259d5908a445866a8084592012f2ed55a9c9ce011f",

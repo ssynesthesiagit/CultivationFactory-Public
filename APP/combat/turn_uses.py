@@ -271,7 +271,8 @@ and once used is gone for the turn (or the round).  It is declared on the talent
 
 A declaration may add ``"costless": true`` (the copy costs nothing) and ``"keep_economy": true`` (the copy keeps the ability's own
 Action/Bonus Action) for "use Empty Step once per turn without spending CP or Stamina" (rider lane C4: Void's Court of the Empty
-Horizon and Void-Sovereign Incarnation); such a copy is named "... (no cost)". Without them a copy is as before.
+Horizon and Void-Sovereign Incarnation); such a copy is named "... (no cost)". ``"economy": "bonus_action"`` makes the copy that ("use Dirty Trick as a Bonus Action"), and
+``"once": null`` leaves it unlimited. ``range_for`` also sets how far a teleport goes. Without them a copy is as before.
 
 At compile time each named ability of the character (an option of a choose-one ability, "Lightning Lash: Arc", counts as that
 ability) gets a sibling action with no economy ("... (free)") that costs what the ability costs and does what it does.  Every
@@ -340,7 +341,7 @@ def declarations(info: dict[str, Any]) -> list[dict[str, Any]]:
 
 def _live(engine: Any, actor: Any, grant: dict[str, Any]) -> bool:
     """Whether this grant is running and still has its once-per limit free."""
-    if actor.turn_flags.get(_flag(engine, grant)):
+    if grant["once"] and actor.turn_flags.get(_flag(engine, grant)):
         return False
     if grant.get("always"):
         gate = grant.get("requires")
@@ -369,14 +370,16 @@ def _free_copies(info: dict[str, Any]) -> list[Any] | None:
             feet = (spec.get("range_for") or {}).get(typed.get("source"))
             if feet is not None:
                 typed["range_ft"] = int(feet)
+                typed["effects"] = [{**row, "distance_ft": int(feet)} if row.get("type") == "teleport" else row for row in typed.get("effects") or []]
             # "without spending CP or Stamina" (Void's Empty Step in a Court or Incarnation): the same economy, no cost.
             costless, keep = bool(spec.get("costless")), bool(spec.get("keep_economy"))
+            economy = action.economy if keep else EconomyKind(spec["economy"].upper()) if spec.get("economy") else EconomyKind.NONE
             made.append(action.model_copy(update={
                 "source_definition_id": f"{action.source_definition_id}+free{index}",
-                "display_name": f"{name} ({'no cost' if costless and keep else 'free'})",
-                "economy": action.economy if keep else EconomyKind.NONE, **({"costs": ()} if costless else {}),
+                "display_name": f"{name} ({'no cost' if costless and keep else spec['economy'].replace('_', ' ') if spec.get('economy') else 'free'})",
+                "economy": economy, **({"costs": ()} if costless else {}),
                 "range_ft": int(feet) if feet is not None else action.range_ft,
-                "parameters": {**action.parameters, "typed": typed, "free_use": {"state": spec["state"], "once": spec.get("once") or "turn",
+                "parameters": {**action.parameters, "typed": typed, "free_use": {"state": spec["state"], "once": spec.get("once", "turn"),
                                                                   "key": f"{spec.get('mechanic') or spec.get('key') or 'free_use'}:{index}", "of": wanted,
                                                                   "source_record": spec["source_record"],
                                                                   **({"always": True} if spec.get("always") else {}),

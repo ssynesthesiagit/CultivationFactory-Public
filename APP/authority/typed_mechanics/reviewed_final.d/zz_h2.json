@@ -51,8 +51,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "f8d125387d6fb1ed600ed71b3a14f57a8d550557b87dda2b211935da8e6df3d1",
-   "coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "f8d125387d6fb1ed600ed71b3a14f57a8d550557b87dda2b211935da8e6df3d1"
   },
   "tianxia.talent.retribution.core_retribution_arts#reflexive_preparation": {
    "text_sha256": "199dc9bf02ef6f5c7391c50d2b3c3225d717144ca5e8cb26cc21e5d52b795aaa",
@@ -72,7 +71,6 @@
      "origin": "auto_h2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "modifier": {
     "effects": [],
     "group": "Focus",
@@ -133,7 +131,6 @@
      }
     ]
    },
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "passive",
     "modifies": "Counterstrike",

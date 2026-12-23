@@ -779,5 +779,113 @@
         }
       }
     ]
+  },
+  "insight.elemental-mastery": {
+    "source_id": "insight.elemental-mastery",
+    "name": "Elemental Mastery",
+    "options": [
+      {
+        "id": "acid",
+        "name": "Acid",
+        "grants": {}
+      },
+      {
+        "id": "cold",
+        "name": "Cold",
+        "grants": {}
+      },
+      {
+        "id": "fire",
+        "name": "Fire",
+        "grants": {}
+      },
+      {
+        "id": "lightning",
+        "name": "Lightning",
+        "grants": {}
+      },
+      {
+        "id": "necrotic",
+        "name": "Necrotic",
+        "grants": {}
+      },
+      {
+        "id": "poison",
+        "name": "Poison",
+        "grants": {}
+      },
+      {
+        "id": "radiant",
+        "name": "Radiant",
+        "grants": {}
+      },
+      {
+        "id": "thunder",
+        "name": "Thunder",
+        "grants": {}
+      }
+    ]
+  },
+  "insight.internal-weapon-scripture": {
+    "source_id": "insight.internal-weapon-scripture",
+    "name": "Internal Weapon Scripture",
+    "options": [
+      {
+        "id": "sword",
+        "name": "Sword",
+        "grants": {}
+      },
+      {
+        "id": "saber",
+        "name": "Saber",
+        "grants": {}
+      },
+      {
+        "id": "spear",
+        "name": "Spear",
+        "grants": {}
+      },
+      {
+        "id": "staff",
+        "name": "Staff",
+        "grants": {}
+      },
+      {
+        "id": "polearm",
+        "name": "Polearm",
+        "grants": {}
+      },
+      {
+        "id": "bow",
+        "name": "Bow",
+        "grants": {}
+      },
+      {
+        "id": "chain",
+        "name": "Chain",
+        "grants": {}
+      }
+    ]
+  },
+  "insight.refined-natural-weapon": {
+    "source_id": "insight.refined-natural-weapon",
+    "name": "Refined Natural Weapon",
+    "options": [
+      {
+        "id": "bludgeoning",
+        "name": "Bludgeoning",
+        "grants": {}
+      },
+      {
+        "id": "piercing",
+        "name": "Piercing",
+        "grants": {}
+      },
+      {
+        "id": "slashing",
+        "name": "Slashing",
+        "grants": {}
+      }
+    ]
   }
 }

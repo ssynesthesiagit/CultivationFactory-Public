@@ -245,6 +245,11 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
             return False
     if line.get("by") and not _related(owner, actor, line["by"]) or line.get("on") and not _related(owner, subject, line["on"]):
         return False
+    if line.get("near_summon"):  # {"summon": group, "within_ft": from the event's subject}
+        from .summons import nearest
+
+        if nearest(engine, owner, line["near_summon"]["summon"], subject, line["near_summon"].get("within_ft")) is None:
+            return False
     for limit, who in (("within_ft", subject), ("by_within_ft", actor)):
         if line.get(limit) and engine._distance_actor_to_actor(owner, who) > line[limit]:
             return False

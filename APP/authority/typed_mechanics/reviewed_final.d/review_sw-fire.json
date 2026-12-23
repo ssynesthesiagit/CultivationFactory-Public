@@ -948,7 +948,6 @@
       "flight_hover": 1,
       "label": "Fire-Sovereign Incarnation: Fly Speed 80 feet and Hover for 1 minute"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:201",
      "origin": "model_v2"
     },
     {
@@ -964,7 +963,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:201",
      "origin": "model_v2"
     },
     {
@@ -982,7 +980,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:201",
      "origin": "model_v2"
     },
     {
@@ -1005,8 +1002,16 @@
      "distance_ft": 0,
      "on": "Ignite",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:201",
      "origin": "model"
+    },
+    {
+     "type": "state",
+     "name": "fire_sovereign_form",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -1071,7 +1076,22 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "FIRE_BASE_IGNITE"
+     ],
+     "while": "fire_sovereign_form",
+     "strike": {
+      "dice": [
+       6,
+       12
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.fire.fire_ward": {
    "text_sha256": "3155eafd0f1f4bce1b4f07a19c143be9987ac329678db0177bd11375317f3464",

@@ -39,7 +39,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -80,7 +79,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -198,7 +196,6 @@
     "text_sha256": "a016b4753cd22a50afeeacd43fbdf13f15999c00a33f95460cd919ec659e9635"
    },
    "split_of": "TAL_YIN_MARKING_A_CREATURE",
-   "coverage": "CORE_WITH_RIDERS",
    "typing_status": "checked",
    "structure_source": "reviewed",
    "text_sha256": "a016b4753cd22a50afeeacd43fbdf13f15999c00a33f95460cd919ec659e9635"

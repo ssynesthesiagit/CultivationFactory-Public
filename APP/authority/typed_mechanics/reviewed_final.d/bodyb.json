@@ -1163,8 +1163,22 @@
        "reading": "Enemies inside have Disadvantage on Concentration saves."
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:81",
      "origin": "reviewed"
+    },
+    {
+     "type": "state",
+     "name": "resonant_measure",
+     "applies_to": "self",
+     "duration": "concentration",
+     "free_use": [
+      {
+       "of": [
+        "Resonant Note"
+       ],
+       "once": "turn",
+       "costless": true
+      }
+     ]
     }
    ],
    "options": null,
@@ -1650,15 +1664,13 @@
      "type": "speed",
      "applies_to": "self",
      "flat": 20,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
+     "duration": "one_minute"
     },
     {
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
+     "duration": "one_minute"
     },
     {
      "type": "immunity",
@@ -1667,8 +1679,7 @@
       "thunder",
       "psychic"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
+     "duration": "one_minute"
     },
     {
      "type": "condition",
@@ -1680,8 +1691,7 @@
        "deafened",
        "charmed"
       ]
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
+     }
     },
     {
      "type": "extra_damage",
@@ -1703,8 +1713,7 @@
       "limit": "once_per_turn",
       "named": false,
       "trigger": "hit"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
+     }
     },
     {
      "type": "zone",
@@ -1772,8 +1781,16 @@
         }
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:105"
+     ]
+    },
+    {
+     "type": "state",
+     "name": "symphony_of_heaven_and_earth",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -1820,7 +1837,22 @@
    "target": null,
    "text_sha256": "30c29f16f00d0b7664b0f229606b08406474d28f066ef08adc1389f07caad8af",
    "name": "Symphony of Heaven and Earth *(Court Maestro Apex — Grounded)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "MUSIC_BASE_RESONANT_NOTE"
+     ],
+     "while": "symphony_of_heaven_and_earth",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "targets": 2
+     }
+    }
+   ]
   },
   "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#wall_of_smoke": {
    "text_sha256": "ea90add858c2c180d4b07cd04537e14b2af5ae9c62830e96eb0d4ae32c55ec08",

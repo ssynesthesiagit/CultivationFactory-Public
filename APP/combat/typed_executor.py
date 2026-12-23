@@ -4157,7 +4157,7 @@ def teleport_blocked(actor: ActorState, *, unwilling: bool = False) -> bool:
 
 
 def teleport_subject(ctx: Context, actor: ActorState, destination: Any, *, movement_context: str = "WILLING", unwilling: bool = False, forced: bool | None = None,
-                     settlement_source_id: str | None = None, settlement_feature_id: str | None = None) -> None:
+                     settlement_source_id: str | None = None, settlement_feature_id: str | None = None, past: tuple[str, ...] = ()) -> None:
     """Shared self/subject landing; ctx.actor owns payment, actor owns footprint and gates.
 
     Destination providers validate reach and the controller's sight. This commits
@@ -4165,6 +4165,7 @@ def teleport_subject(ctx: Context, actor: ActorState, destination: Any, *, movem
     Derived hops may supply their own public settlement source/feature identity
     for distance receipts while retaining the triggering intent and its context.
     Omitted identities retain the executing context's source and action feature.
+    ``past``: creatures whose space it may land in (they change places with it).
     """
     engine = ctx.engine
     # Every teleport adapter, including direct extension calls, observes the
@@ -4180,7 +4181,7 @@ def teleport_subject(ctx: Context, actor: ActorState, destination: Any, *, movem
         ctx.rider(f'{ctx.action.display_name} was weakened: the chosen teleport destination is beyond the remaining {maximum} feet it allows, so no teleport occurs.')
         return
     if destination == start or not engine.grid.volume_legal(destination, footprint=engine._footprint(actor),
-                                                             occupied_cells=engine._occupied_volumes_except(actor.entity_id)):
+                                                             occupied_cells=engine._occupied_volumes_except(actor.entity_id, ignore_actor_ids=past)):
         return  # the chosen destination is now occupied or illegal: the user stays put
     if actor is ctx.actor:
         gate_ctx = ctx

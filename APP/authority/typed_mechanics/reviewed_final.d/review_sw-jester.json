@@ -993,6 +993,15 @@
      "sense": "truesight",
      "range_ft": 60,
      "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "karma_sovereign_form",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -1023,7 +1032,25 @@
    "target": null,
    "text_sha256": "798ae0828968edbd641a0b83b122a092955c7f050461bd4d92a8c31c36bf696a",
    "name": "Karma-Sovereign Incarnation *(Court Arbiter Apex — Grounded)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_KARMA_SETTLE_MINOR_ACCOUNT"
+     ],
+     "while": "karma_sovereign_form",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "psychic",
+       "radiant"
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.karma.karmic_sight_action_60_ft_conc_10_min_1_cp": {
    "effects": [
@@ -1254,7 +1281,6 @@
      "distance_ft": 60,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:110",
      "origin": "model_v2",
      "inside": [
       {
@@ -1296,7 +1322,6 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:110",
          "origin": "model_v2"
         }
        ]
@@ -1310,8 +1335,22 @@
      "duration": {
       "kind": "until_removed"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:110",
      "origin": "structure"
+    },
+    {
+     "type": "state",
+     "name": "hall_of_returning_breath",
+     "applies_to": "self",
+     "duration": "concentration",
+     "free_use": [
+      {
+       "of": [
+        "Mend the Pulse"
+       ],
+       "once": null,
+       "economy": "bonus_action"
+      }
+     ]
     }
    ],
    "options": null,

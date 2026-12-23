@@ -361,7 +361,6 @@
     "concentration": false
    },
    "target": null,
-   "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#unbroken_preparation": {

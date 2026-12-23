@@ -341,7 +341,6 @@
      }
     }
    ],
-   "coverage": "FULL",
    "modifier": null,
    "use_limit": null,
    "duration": {
@@ -354,7 +353,6 @@
   "foundation.mud_lotus_dantian_v0_2A.generate_lotus_dew": {
    "text_sha256": "2efd2f4759179f1dbe236bb07bc3107ae6caac801ccdbeadd06eab90c553b6b2",
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "no_action",
     "requirement": null,
@@ -379,7 +377,6 @@
   "foundation.mud_lotus_dantian_v0_2A.mud_lotus_reserve": {
    "text_sha256": "165bd4dcdc2cde07d6050bd8d54e0eeda38a979a82278e9a1ad89752cfbe31d6",
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "passive",
     "requirement": null,

@@ -171,6 +171,8 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
         if spec.get("optional"):
             row["optional"] = True
         record = mechanics.get(mechanic_id)
+        if record and record.get("picked"):  # what the character chose for this ability (factory_compiler.with_picks)
+            spec = json.loads(json.dumps(spec).replace("$pick", record["picked"]))
         if block == "damage_soak":
             row.update(max_spend=_number(spec.get("max_spend", "pb"), pb=pb, key_mod=key_mod), die=int(spec.get("die") or 10),
                        minimum_damage=int(spec.get("minimum_damage") or 1))
@@ -3356,6 +3358,15 @@ def _commit_damage_reduction_values(engine, actor, protected, row, pending, redu
     if reduced == 0:
         rest = [*rest, *(e for e in row.get('effects') or []
                          if isinstance(e, dict) and e.get('only_if_zero') and e not in rest)]
+    taker = next((e for e in rest if isinstance(e, dict) and e.get("type") == "summon_takes"), None)
+    if taker:  # what was taken off lands on the reactor's own creature, all of it or half
+        from .summons import nearest
+
+        rest = [e for e in rest if e is not taker]
+        share = (pending - reduced) // (2 if taker.get("half") else 1)
+        engine._commit_damage(nearest(engine, actor, taker["summon"], protected, taker.get("within_ft")), share,
+                              str(getattr(engine, "_typed_pending_damage_type", None) or "UNTYPED"), row["feature_id"], actor.entity_id,
+                              None, reaction_depth=1)
     if reduced < pending and any(isinstance(e, dict) and e.get("type") == "defer_damage" for e in row.get("effects") or []):
         from .deferred_damage import defer
         defer(engine, protected, pending - reduced, row["feature_id"], actor.entity_id, row["name"])
@@ -4053,13 +4064,22 @@ def on_save(engine: Any, target: Any, ability: str, dc: int, roll: Any, source_i
     return roll
 
 
+def _takes_the_attack(row: dict[str, Any]) -> bool:
+    return any(effect.get("type") == "redirect_attack" for effect in row.get("effects") or [])
+
+
 def ally_attacked_rows(engine: Any, target: Any, attacker: Any, spec: dict[str, Any], *, takes_the_attack: bool = False):
     """(reactor, row) for every "an ally is targeted by an attack roll" row that may answer this attack now.
-    ``takes_the_attack``: only the rows whose reactor becomes the target (combat/attack_declaration.py); else all others."""
+    ``takes_the_attack``: only the rows whose reactor becomes the target (combat/attack_declaration.py), and the target's own
+    that put a creature of its own there; else all others."""
     ranged = spec.get("range_ft") is not None and int(spec.get("range_ft") or 0) > 5
+    for row in _ordered_generic_rows(engine, target.entity_id, "attacked") if takes_the_attack else ():
+        if (_takes_the_attack(row) and _attack_ok(engine, target, row, attacker, target, spec, ranged) and _can_trigger(engine, target, row)
+                and _generic_affordable(engine, target, row)):
+            yield target, row
     for bystander in _ally_candidates(engine, target):
         for row in _ordered_generic_rows(engine, bystander.entity_id, "ally_attacked"):
-            if takes_the_attack != any(e.get("type") == "redirect_attack" for e in row.get("effects") or []):
+            if takes_the_attack != _takes_the_attack(row):
                 continue
             if not _ally_row_ok(engine, bystander, attacker, target, row):
                 continue  # not this creature's reaction to make (team, mark, reach), or kept for a marked creature
@@ -4118,7 +4138,7 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
         on_event(engine, {"kind": "attacked", "actor": attacker, "subject": target, "ranged": ranged, "source_id": spec.get("source_definition_id")})
     for row in _ordered_generic_rows(engine, target.entity_id, "attacked"):
         try:
-            if (row.get("after") == "roll") != after_roll:
+            if (row.get("after") == "roll") != after_roll or _takes_the_attack(row):
                 continue
             if row.get("after") == "attack":
                 continue  # "after the triggering act resolves": on_attack_resolved (audit F10)

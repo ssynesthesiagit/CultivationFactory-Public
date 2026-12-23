@@ -1,4 +1,5 @@
 [
+ {"id": "BLACKSMITH_BASE_FORGE_STRIKE", "numbers": [20], "reason": "CL cap: characters stop at CL 20"},
  {"id": "BRUTE_BASE_SHOVE_ASIDE", "numbers": [2, 3, 4, 6, 10, 15], "reason": "its damage dice are Brutal Shove's, by Realm, 12_brute.md:28"},
  {"id": "DREAMS_BASE_DREAM_SEED", "numbers": [10], "reason": "Drowsy: Speed reduced by 10 feet, 19_dreams.md:21"},
  {"id": "ICE_BASE_CRYSTALLIZE_PATH", "numbers": [5], "reason": "crossing one Lattice space, a 5-foot square, 36_ice.md:21"},
@@ -16,6 +17,7 @@
  {"id": "TRAP_BASE_TRIPWIRE", "numbers": [10, 15], "reason": "a trap covers 1, 2, 3 and 4 squares by Realm (cultivation levels 1, 5, 10 and 15), 74_trap.md:22"},
  {"id": "WEATHER_BASE_CLOUD_SHROUD", "numbers": [15], "reason": "the fourth die comes with the Nascent Soul Realm at cultivation level 15, 82_weather.md:36"},
  {"id": "WEATHER_BASE_SKY_MANTLE", "numbers": [15, 30], "reason": "Wind Mantle: Speed +10, +15, +20 and +30 ft by Realm, 82_weather.md:23"},
+ {"id": "insight.anchor-between-heaven-and-earth", "numbers": [999], "reason": "engine value for stopping a push entirely"},
  {"id": "insight.folded-reflexes", "numbers": [20], "reason": "distance of the base ability it uses, Fold Step, 67_space.md:33"},
  {"id": "insight.plague-physician", "numbers": [25], "reason": "30 feet less the 5-foot touch of Purging Breath, 18_disease.md:60"},
  {"id": "tianxia.path.spirit_awakening.feature.domain_manifestation", "numbers": [10], "reason": "Heavy Soul: Speed reduced by 10 feet, 06_spirit_awakening.md:21"},
@@ -77,6 +79,8 @@
  {"id": "tianxia.talent.life.the_unbroken_spring_sutra", "numbers": [8], "reason": "the extra healing die is Mend the Pulse's d8, 43_life.md:35"},
  {"id": "tianxia.talent.lightning.sovereign_thunder_techniques#formation_extinguishing_edict", "numbers": [100], "reason": "a shattered area does not come back: 100 rounds outlast any fight, 44_lightning.md:124"},
  {"id": "tianxia.talent.protection.absolute_adaptation_anti_magic_sanctuary#sanctuary_without_borders", "numbers": [15, 20, 25, 30, 40], "reason": "a Ward's radius is 20, 25, 30 and 40 ft by Realm, 52_protection.md:22"},
+ {"id": "tianxia.talent.puppetry.core_stagecraft_substitutions#puppet_drinks_the_blow", "numbers": [500], "reason": "engine value for a Tension Mark on any creature in the fight"},
+ {"id": "tianxia.talent.puppetry.puppet_screen_substitute_reaction", "numbers": [500], "reason": "engine value for a Tension Mark on any creature in the fight"},
  {"id": "tianxia.talent.qiweaving.meridian_grammar_counterweave", "numbers": [30], "reason": "60 feet less the 30 it is added to, 54_qiweaving.md:28-29"},
  {"id": "tianxia.talent.scoundrel.sovereign_heists#steal_ongoing_technique", "numbers": [30], "reason": "30 ft with Empty-Sleeve Hand, 59_scoundrel.md:22"},
  {"id": "tianxia.talent.shield.core_shield_mastery#seal_the_breach", "numbers": [5], "reason": "placed beside the user, and the wall is one 5-foot square thick, 62_shield.md"},

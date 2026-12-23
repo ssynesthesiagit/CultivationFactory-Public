@@ -74,7 +74,6 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2937"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

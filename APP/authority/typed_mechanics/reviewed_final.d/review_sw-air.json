@@ -1253,10 +1253,6 @@
        "once": "turn"
       }
      ],
-     "range_for": {
-      "AIR_BASE_WIND_LASH": 300
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:186",
      "applies_to": "self"
     },
     {
@@ -1269,7 +1265,6 @@
       "flight_hover": 1,
       "label": "Sky-Sovereign Incarnation: Fly Speed 80 feet and Hover for 1 minute"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:186",
      "origin": "model_v2"
     }
    ],
@@ -1309,7 +1304,28 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "AIR_BASE_WIND_LASH"
+     ],
+     "while": "sky_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ]
+     },
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 300
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting": {
    "text_sha256": "71fc00feba9ccf86d53db083635c4e80fb9a2822e157e9f308fbfbf9f8ee410f",
@@ -2270,7 +2286,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2943,7 +2958,6 @@
     }
    ],
    "min_cl": 5,
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3123,7 +3137,6 @@
      ]
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3253,7 +3266,6 @@
      ]
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3438,7 +3450,6 @@
      ]
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

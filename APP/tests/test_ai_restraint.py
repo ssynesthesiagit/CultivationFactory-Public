@@ -41,7 +41,7 @@ def summon_engine(talents, **plan):
 ROOT = Path(__file__).resolve().parents[1]
 STAY = {CandidateKind.END_TURN, CandidateKind.HOLD_POSITION}
 CORPSE_SERVANT = ("tianxia.talent.death.corpse_servant_corpse_command", "corpse_servant")
-PAINTED_FORMATION = ("tianxia.talent.ink.ten_thousand_illustrated_soldiers", "painted_formation")
+PAINTED_FORMATION = ("tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#ten_thousand_illustrated_soldiers", "painted_formation")
 
 
 class Candidate:

@@ -58,7 +58,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -94,7 +93,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -159,7 +157,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -199,7 +196,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

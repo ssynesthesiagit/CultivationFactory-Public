@@ -61,7 +61,6 @@
     "concentration": false
    },
    "target": null,
-   "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#powerful_counter": {
@@ -114,7 +113,6 @@
     "concentration": false
    },
    "target": null,
-   "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_RETRIBUTION_SET_UP": {
@@ -159,7 +157,6 @@
     "concentration": false
    },
    "target": null,
-   "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "CORE_WITH_RIDERS"
   }
  }

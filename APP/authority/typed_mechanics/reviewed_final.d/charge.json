@@ -1369,8 +1369,16 @@
       "fire"
      ],
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:108",
      "origin": "model_v2"
+    },
+    {
+     "type": "state",
+     "name": "immortal_winter_crucible",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -1398,7 +1406,21 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "name": "Immortal Winter Crucible *(Glacial Architect Apex — Frost-Bridge Stride)*"
+   "name": "Immortal Winter Crucible *(Glacial Architect Apex — Frost-Bridge Stride)*",
+   "upgrades": [
+    {
+     "of": [
+      "ICE_BASE_SHARD_NEEDLE"
+     ],
+     "while": "immortal_winter_crucible",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line": {
    "target": null,

@@ -39,7 +39,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:100",
      "origin": "model_v2"
     },
     {
@@ -55,7 +54,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:100",
      "origin": "model_v2"
     },
     {
@@ -73,12 +71,20 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:100",
      "origin": "model_v2"
     },
     {
      "type": "mark",
      "mark": "Volcano-Sovereign Incarnation",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "state",
+     "name": "volcano",
      "applies_to": "self",
      "duration": {
       "kind": "minutes",
@@ -112,7 +118,22 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "0cd2056fce66c2809a9c265182946b02af7518c1f8b5943b4a1a79a685c495ca"
+   "text_sha256": "0cd2056fce66c2809a9c265182946b02af7518c1f8b5943b4a1a79a685c495ca",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_MAGMA_MAGMA_GLOB"
+     ],
+     "while": "volcano",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ]
+     }
+    }
+   ]
   }
  }
 }

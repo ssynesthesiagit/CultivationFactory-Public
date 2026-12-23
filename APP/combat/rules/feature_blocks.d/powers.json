@@ -338,6 +338,182 @@
    "with": "unarmed",
    "after": "unarmed",
    "ability_damage": true
+  },
+  "insight.lightning-god-disciple": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Lightning-God Reflex: reroll",
+     "rolls": "save",
+     "who": "self",
+     "abilities": [
+      "DEX"
+     ],
+     "while": "lgd_reflex",
+     "op": "reroll",
+     "limit": "fight",
+     "uses": 1,
+     "costs": [
+      {}
+     ]
+    }
+   ]
+  },
+  "insight.armored-meridian-circulation": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [],
+     "against": [
+      "prone"
+     ],
+     "requires": [
+      "armored"
+     ]
+    }
+   ]
+  },
+  "insight.sword-tribulation-survivor": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [],
+     "against": [
+      "frightened",
+      "disarmed"
+     ]
+    }
+   ]
+  },
+  "insight.legacy-dao-anchor": {
+   "block": "foundations3_vessel",
+   "abilities": [],
+   "against": [
+    "unwilling_spatial_transport"
+   ]
+  },
+  "insight.void-touched-core": {
+   "block": "foundations3_vessel",
+   "abilities": [],
+   "against": [
+    "unwilling_spatial_transport"
+   ]
+  },
+  "insight.formation-collapse-survivor": {
+   "block": "foundations3_vessel",
+   "abilities": [],
+   "against": [
+    "unwilling_spatial_transport"
+   ]
+  },
+  "insight.legacy-karmic-debt": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Karmic Debt",
+     "rolls": [
+      "save"
+     ],
+     "op": "succeed",
+     "limit": "fight"
+    }
+   ]
+  },
+  "insight.formation-smasher-palm": {
+   "block": "object_damage",
+   "on": "attack",
+   "weapon": "unarmed",
+   "needs": [
+    "temporary_barrier"
+   ],
+   "multiplier": 3,
+   "forbids": [
+    "artifact",
+    "immortal",
+    "immortal_material",
+    "secret_protection",
+    "world_law_barrier",
+    "indestructible"
+   ],
+   "label": "Formation-Smasher Palm",
+   "also": [
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "weapon": "unarmed",
+     "needs": [
+      "formation_anchor"
+     ],
+     "multiplier": 3,
+     "forbids": [
+      "artifact",
+      "immortal",
+      "immortal_material",
+      "secret_protection",
+      "world_law_barrier",
+      "indestructible"
+     ],
+     "label": "Formation-Smasher Palm"
+    }
+   ]
+  },
+  "insight.legacy-sword-spirit-companion": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Sword Spirit",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "limit": "fight"
+    }
+   ]
+  },
+  "insight.no-rout-commander": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "No Rout Commander",
+     "who": "ally",
+     "range_ft": 30,
+     "against": [
+      "frightened"
+     ],
+     "costs": [
+      {
+       "momentum_mark": 1
+      }
+     ],
+     "then": {
+      "always": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "toward",
+        "distance_ft": 10
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "insight.elemental-fusion-body": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "$pick"
+     ]
+    }
+   ]
   }
  }
 }

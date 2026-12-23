@@ -3828,7 +3828,6 @@
     "concentration": false
    },
    "target": null,
-   "coverage": "FULL",
    "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.life.revitalizing_thread_conc_1_min": {
@@ -5338,8 +5337,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
-   "coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -5746,8 +5744,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
-   "coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -8282,7 +8279,6 @@
     "concentration": false
    },
    "target": null,
-   "coverage": "RIDERS_ONLY",
    "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.retribution.headfake_guard": {
@@ -8379,8 +8375,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "coverage": "CORE_WITH_RIDERS"
+   "target": null
   },
   "tianxia.talent.retribution.sovereign_counter_timing#two_answers_within_one_breath": {
    "text_sha256": "6672df72724056be652112c9831e429a761b75bb9d1ab296a483d9017898b32e",
@@ -8686,7 +8681,6 @@
      "condition": "none",
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:118",
      "origin": "model_v2",
      "area": {
       "shape": "emanation",
@@ -8695,6 +8689,15 @@
      },
      "follows_owner": true,
      "difficult": "hostile"
+    },
+    {
+     "type": "state",
+     "name": "incarnation_of_the_patient_mountain",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "activation": {
@@ -8720,7 +8723,43 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "EARTH_BASE_WEIGHT_SEEKING_CLOD"
+     ],
+     "while": "incarnation_of_the_patient_mountain",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ],
+      "on_hit": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "duration": "instant"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation": {
    "text_sha256": "f3dec67cb70756a24a535d65a66c62f22c4437ca2d62c3feee096e5e38385c36",
@@ -8987,7 +9026,6 @@
     "concentration": false
    },
    "target": null,
-   "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "RIDERS_ONLY"
   }
  }

@@ -412,6 +412,24 @@ def test_an_edge_that_takes_a_save_to_cross():
             assert not any(c.kind == "MOVE" and c.destination and (c.destination.x, c.destination.y) in inside for c in f.e.legal_candidates())
 
 
+def test_the_edge_goes_with_the_creature_it_protects():
+    from combat.zones import follow
+
+    for button, die, nearest in (("Aegis: Impedance", 1, 10), ("Aegis: Impedance", 20, 5), ("Aegis: Impedance, 10 ft", 1, 15)):
+        f = Fight(["PROTECTION_BASE_AEGIS", T + "protection.impedance_aegis_or_ward"], cl=10, qi=20)
+        ready(f.e)
+        use(f.e, button, ALLY)
+        f.ally.position = f.ally.position.model_copy(update={"x": 7, "y": 9})
+        follow(f.e, f.ally)
+        f.foe.position = f.foe.position.model_copy(update={"x": 11, "y": 9})
+        script(f.e, [die] * 4)
+        f.e.state.current_actor_id = FOE
+        apart = lambda at: f.e.grid.distance_ft(at, f.ally.position)
+        step = min((c for c in f.e.legal_candidates() if c.kind == "MOVE" and c.destination), key=lambda c: apart(c.destination))
+        use(f.e, step.display_name, actor_id=FOE)
+        assert apart(f.foe.position) == nearest, (button, die)
+
+
 def test_shield_face_covers_one_side():
     shield = T + "shield."
     cover = shield + "flexible_cover_face_action_bonus_action_if_expending_focus"

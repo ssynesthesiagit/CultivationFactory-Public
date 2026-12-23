@@ -2467,7 +2467,6 @@
    "text_sha256": "8620ac28e6cffe88972bf02d38979670f000274d89c2e963d0a41d30600402ee",
    "modifier": null,
    "effects": [],
-   "coverage": "FULL",
    "typing_status": "checked",
    "structure_source": "reviewed",
    "activation": {

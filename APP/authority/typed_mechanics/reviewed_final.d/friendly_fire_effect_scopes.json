@@ -1356,7 +1356,6 @@
        "on": "",
        "duration": "until_end_of_turn",
        "becomes": 0,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
        "origin": "reviewed",
        "expires_on": "END_OF_CURRENT_TURN"
       }
@@ -1376,30 +1375,13 @@
      "distance_ft": 30,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
      "origin": "model_v2"
     },
     {
-     "type": "teleport",
+     "type": "state",
+     "name": "spatial_domain",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 15,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
-     "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "mode": "teleport",
-     "distance_ft": 15,
-     "within_range": false,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:81",
-     "origin": "parser"
+     "duration": "concentration"
     }
    ],
    "activation": {
@@ -1441,7 +1423,32 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Free Blink",
+     "state": "spatial_domain",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 15
+     },
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 15
+      },
+      {
+       "type": "response_use",
+       "group": "free_blink",
+       "name": "Free Blink",
+       "per": "turn"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.space.spatial_domain.nascent_soul": {
    "text_sha256": "2fc57c89be8f0d54035fb9d2b70d98130bd8ea6ea7710de6986ea15e7f44f6e7",
@@ -1457,22 +1464,13 @@
      "distance_ft": 60,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:101",
      "origin": "model_v2"
     },
     {
-     "type": "teleport",
+     "type": "state",
+     "name": "spatial_domain",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:102",
-     "origin": "model_v2"
+     "duration": "concentration"
     }
    ],
    "activation": {
@@ -1500,7 +1498,31 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Free Blink",
+     "state": "spatial_domain",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 30
+      },
+      {
+       "type": "response_use",
+       "group": "free_blink",
+       "name": "Free Blink",
+       "per": "turn"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.scoundrel.core_conceptual_robberies#everything_in_the_wrong_place": {
    "text_sha256": "a7f81be1cc9ed1ae8ab5c63009d61adc83aa5baba549588005473d14d80882ac",

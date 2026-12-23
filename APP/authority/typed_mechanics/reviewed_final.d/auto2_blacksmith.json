@@ -56,8 +56,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
-   "coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.blacksmith.seven_hammer_revision_quench": {
    "text_sha256": "2d0a43d82a9505fae4858a473068a644ef92458708f3d72fc9b519a65a443481",

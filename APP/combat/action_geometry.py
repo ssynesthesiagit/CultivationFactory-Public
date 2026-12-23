@@ -84,8 +84,16 @@ def volume(engine, actor):
     return {coordinates(point(engine, actor))} if row else engine._actor_volume(actor)
 
 
+def choices(engine, actor, action):
+    """Every place this action may start from: the user's own body (None) first, unless a row says "only" the others do."""
+    rows = ((action.parameters or {}).get('typed') or {}).get('effects') or ()
+    own = [] if any(row.get('type') == 'origin_choice' and row.get('only') for row in rows) else [None]
+    return [*own, *origins(engine, actor, action)]
+
+
 def origins(engine, actor, action):
-    """Other places this action may start from: each "origin_choice" row offers every creature bearing the user's mark."""
+    """Other places this action may start from: each "origin_choice" row offers every creature bearing the user's mark, or
+    every creature of its "summon" group (combat/summons.py) within the reach of the user's command."""
     from .senses import perceives
     from .typed_executor import bears_mark
     out = []
@@ -93,14 +101,23 @@ def origins(engine, actor, action):
         if row.get('type') != 'origin_choice':
             continue
         for other in engine.state.actors.values():
-            if other is actor or not other.active or not bears_mark(other, actor.entity_id, row.get('mark')):
+            if other is actor or not other.active:
+                continue
+            if row.get('summon'):
+                mine = other.summon or {}
+                if mine.get('owner') != actor.entity_id or mine['group'] != row['summon']:
+                    continue
+                reach_ft = mine['command_range_ft']
+            elif bears_mark(other, actor.entity_id, row.get('mark')):
+                reach_ft = int(row.get('reach_ft') or 0)
+            else:
                 continue
             # Reach is measured from the user's own body, whatever origin is active.
             flat = not (actor.position.z or other.position.z)
             feet = engine.grid.distance_between_cell_sets_ft(
                 engine._actor_cells(actor) if flat else engine._actor_volume(actor),
                 engine._actor_cells(other) if flat else engine._actor_volume(other))
-            if feet > int(row.get('reach_ft') or 0) or not perceives(engine, actor, other):
+            if feet > reach_ft or not perceives(engine, actor, other):
                 continue
             record = {'id': other.entity_id, 'label': other.display_name,
                       'position': {'x': other.position.x, 'y': other.position.y, 'z': other.position.z}}

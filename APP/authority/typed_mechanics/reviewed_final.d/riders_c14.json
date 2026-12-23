@@ -135,7 +135,6 @@
     "text": "a Formation node, ward, Barrier, or non-Secret ongoing effect, or a Construct/creature"
    },
    "text_sha256": "e39db74bb5b09065924a527551dafa8a835a289fc4b935586ee31657ceaff9e5",
-   "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.pressure_points.core_meridian_arts#technique_closing_point": {
@@ -229,7 +228,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:101"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -283,7 +281,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -508,7 +505,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -627,7 +623,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -736,7 +731,6 @@
      "origin": "model"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -787,7 +781,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -840,7 +833,6 @@
     "text": "Until destroyed or dismissed"
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

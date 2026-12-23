@@ -147,7 +147,6 @@
      "origin": "parser"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -885,7 +884,24 @@
    "options": [
     {
      "label": "Cleanse an ally",
-     "effects": []
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "poisoned",
+        "blinded",
+        "frightened"
+       ],
+       "select": "any",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Cultivation Check"
+       },
+       "on_success": "end"
+      }
+     ]
     },
     {
      "label": "Purifying ray",
@@ -903,15 +919,29 @@
           "sides": 8
          },
          "dice_by_cl": [
-          [1, 10, 4, 8],
-          [11, 16, 6, 8],
-          [17, 20, 8, 8]
+          [
+           1,
+           10,
+           4,
+           8
+          ],
+          [
+           11,
+           16,
+           6,
+           8
+          ],
+          [
+           17,
+           20,
+           8,
+           8
+          ]
          ],
          "formula": "none",
          "damage_types": [
           "radiant"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:63"
+         ]
         },
         {
          "type": "disadvantage",
@@ -924,12 +954,10 @@
            "group": "attack",
            "kind": "attack"
           }
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:63"
+         }
         }
        ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:63"
+       "on_miss": []
       }
      ]
     }
@@ -962,7 +990,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "86713742cec3f8dda7f67e4bde3e1a206ee5322f7726ab1b845920410377b7c2"
+   "text_sha256": "86713742cec3f8dda7f67e4bde3e1a206ee5322f7726ab1b845920410377b7c2",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.searing_halo_aura_bonus_action_conc_1_min_1_cp": {
    "effects": [
@@ -1738,8 +1767,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "851a8c4b86a4a9d394851b59d88f398c24ea5d6d8acd5d4454c0328933394a9b",
-   "coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "851a8c4b86a4a9d394851b59d88f398c24ea5d6d8acd5d4454c0328933394a9b"
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#dug_in_blow": {
    "effects": [
@@ -1812,8 +1840,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "e47bc0a7388ab4187a2c63e050fa972fbf8cacc45aecb586e01e631150350f6a",
-   "coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "e47bc0a7388ab4187a2c63e050fa972fbf8cacc45aecb586e01e631150350f6a"
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#haymaker": {
    "effects": [

@@ -33,7 +33,10 @@ def rules() -> dict[str, Any]:
 
 
 def _value(formula: Any, names: dict[str, int]) -> int:
-    """A number or a formula of pb, cl, key, atk, dc and the summoner's ability modifiers str..cha ("12+pb", "5*cl+key")."""
+    """A number or a formula of pb, cl, key, atk, dc and the summoner's ability modifiers str..cha ("12+pb", "5*cl+key"),
+    or a list of [from this CL, value] rows, lowest CL first."""
+    if isinstance(formula, list):
+        formula = [value for level, value in formula if names["cl"] >= level][-1]
     if isinstance(formula, (int, float)):
         return int(formula)
     text = str(formula or "0").replace(" ", "")
@@ -58,7 +61,7 @@ def _tamer(ids: list[str], mechanics: dict[str, Any], names: list[str]) -> bool:
 
 def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, creature: dict[str, Any], source_id: str,
                      source: dict[str, Any], names: dict[str, int], cl: int, pb: int, extra: list[dict[str, Any]],
-                     table: dict[str, Any], owner_saves: dict[str, int] | None = None, reaction_ask: bool = False) -> dict[str, Any]:
+                     table: dict[str, Any], owned: set[str], owner_saves: dict[str, int] | None = None, reaction_ask: bool = False) -> dict[str, Any]:
     scores = {ability: int((creature.get("scores") or {}).get(ability, 10)) for ability in ABILITIES}
     mods = {ability: _mod(score) for ability, score in scores.items()}
     ac = _value(creature["ac"], names) + sum(int(row.get("ac") or 0) for row in extra)
@@ -203,7 +206,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         entity_id=entity_id, display_name=creature["name"], team_id="team:factory", primary_combatant=False, owner_id=owner_id,
         creature_types=printed_creature_types(creature),
         **({"size_category": str(creature["size_category"]).capitalize()} if creature.get("size_category") else {}),
-        armor_class=ac, maximum_hp=hp, speed_ft=int(creature.get("speed") or 30),
+        armor_class=ac, maximum_hp=hp, speed_ft=_value(creature.get("speed") or 30, names),
         fly_speed_ft=int(creature.get("fly_speed_ft") or 0), climb_speed_ft=int(creature.get("climb_speed_ft") or 0),
         swim_speed_ft=int(creature.get("swim_speed_ft") or 0), burrow_speed_ft=int(creature.get("burrow_speed_ft") or 0),
         hover=bool(creature.get("hover")), initiative_bonus=mods["DEX"],
@@ -236,7 +239,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                    # assets created by your Way of Death talents"); unlike a family, all of them may be out at once.
                    **({"command_group": source["command_group"], "command_group_name": source.get("command_group_name") or source["command_group"]}
                       if source.get("command_group") else {}),
-                   "command": source.get("command", "bonus_action"), "command_range_ft": int(source.get("command_range_ft") or 60),
+                   "command": source.get("command", "bonus_action"), "command_range_ft": int(source.get("command_range_ft") or 60) + sum(_value(row.get("command_range_ft") or 0, names) for row in extra),
                    **({"attack_command": attack_command} if attack_command else {}),
                    "range_ft": int(source.get("range_ft") or 30), "concentration": bool(source.get("concentration")),
                    # The printed lifetime this source gives its creature, as one word: "ends_with_summoner" means its
@@ -249,7 +252,14 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                    **({"size": str(creature["size"]).lower()} if creature.get("size") else {}),
                    **({"light": dict(creature["light"])} if creature.get("light") else {}),  # the table draws its glow
                    **({"footprint": str(creature["footprint"])} if creature.get("footprint") else {}),  # a Large non-mount (Grave Formation)
-                   "expected_damage": max([int(row.parameters.get("expected_damage") or 0) for row in attacks] or [0])},
+                   # A creature that only moves (a puppet: its owner strikes from its space) takes no action of its own.
+                   **({"moves_only": True} if creature.get("moves_only") else {}),
+                   # Several of one kind, raised one by one, and how many may be out: an ability's row counts when it is
+                   # owned, and one with "while" only while that state runs.
+                   **({"limit": [{key: row[key] for key in ("count", "while") if key in row} for row in source["limit"]
+                                 if row.get("ability", source_id) in owned]} if source.get("limit") else {}),
+                   "expected_damage": max([int(row.parameters.get("expected_damage") or 0) for row in attacks]
+                                          or [_value(creature.get("worth") or 0, names)])},
     }
 
 
@@ -279,7 +289,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
         creature = table["creatures"][source["creature"]]
         if source.get("name"):
             creature = {**creature, "name": source["name"]}
-        most = _value(source.get("count", 1), names)
+        most = max([_value(source.get("count", 1), names), *(row["count"] for row in source.get("limit") or [] if row.get("ability") in owned)])
         count = max(0, min(most, int(counts.get(key, most))))
         groups.append((key, source_id, source, creature, count))
         options["groups"].append({"group": key, "name": creature["name"], "count": count, "max": most,
@@ -288,7 +298,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
         if source.get("arrives") == "action":
             summoning[source_id] = {"group": key, "concentration": bool(source.get("concentration")),
                                     **({"placement_range_ft": int(source["range_ft"])}
-                                       if source.get("choose_visible_space") and count == 1 else {})}
+                                       if source.get("choose_visible_space") and (count == 1 or source.get("limit")) else {})}
     groups = _within_control_limits(groups, table, names, counts, options)
     if _tamer(ids, mechanics, table.get("tamer_talents") or []):
         chosen = plan["beasts"] if "beasts" in plan else (table.get("tamer_default") or [])
@@ -314,7 +324,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
             entity_id = f"{owner_id}.summon.{key}.{index + 1}"
             bundle = _creature_bundle(owner_id=owner_id, short=short, entity_id=entity_id, group=key, creature=creature,
                                       source_id=source.get("ability") or source_id, source=source, names=names, cl=cl, pb=pb, extra=extra,
-                                      table=table.get("companion_dice_by_cl") or {"1": "1d8"}, owner_saves=owner_saves or mods,
+                                      table=table.get("companion_dice_by_cl") or {"1": "1d8"}, owned=owned, owner_saves=owner_saves or mods,
                                       reaction_ask=reaction_ask)
             if count > 1:
                 bundle["actor_template"]["display_name"] = f"{creature['name']} {index + 1}"
@@ -509,6 +519,14 @@ def owned_by(engine: Any, owner_id: str, group: str | None = None) -> list[Actor
             and (group is None or group in (actor.summon["group"], actor.summon.get("family"), actor.summon.get("command_group")))]
 
 
+def nearest(engine: Any, owner: ActorState, group: str, who: ActorState, within_ft: int | None = None) -> ActorState | None:
+    """The summoner's creature of the group closest to ``who``, within that distance (without one: anywhere its commands reach)."""
+    feet = {creature.entity_id: engine._distance_actor_to_actor(who, creature) for creature in owned_by(engine, owner.entity_id, group)
+            if creature.active and creature is not who}
+    return engine.state.actors[min(feet, key=feet.get)] if feet and min(feet.values()) <= (
+        within_ft or engine.state.actors[min(feet, key=feet.get)].summon["command_range_ft"]) else None
+
+
 def commandable(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
     """The group's creatures a command now reaches: on the map, not yet commanded this round, within range.
 
@@ -543,6 +561,9 @@ def on_turn_start(engine: Any, actor: ActorState) -> bool:
             return True
         if record["command"] == "mount":  # ridden independently, or riderless: it acts as it likes
             return False
+    if record.get("moves_only"):
+        actor.action_available = False
+        return not record["commanded"]
     if record["command"] == "free" or record["commanded"]:
         return False
     default_companion_movement(engine, actor)
@@ -588,12 +609,26 @@ def _leave(engine: Any, creature: ActorState, status: str, reason: str, *, log: 
                          payload={"owner": creature.summon["owner"], "reason": reason, **({"log": log} if log else {})})
 
 
+def called(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
+    """The group's creatures the next call brings: all of them, or one more where a "limit" says how many may be out
+    (past the limit the first one out is raised anew)."""
+    creatures = owned_by(engine, owner.entity_id, group)
+    if not creatures or not creatures[0].summon.get("limit"):
+        return creatures
+    from .typed_executor import active
+
+    out = [creature for creature in creatures if creature.active]
+    waiting = [creature for creature in creatures if not creature.active]
+    limit = max(row["count"] for row in creatures[0].summon["limit"] if not row.get("while") or active(engine, owner, row["while"]))
+    return waiting[:1] if len(out) < limit else out[:1]
+
+
 def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Position | None = None,
            *, destination: Position | None = None, action: Any = None) -> list[str]:
     """Bring the group's creatures onto the map beside the summoner (toward ``near``, e.g. the nearest foe), fresh.
     Calling one that is already out calls it again ("only one Painted Beast may be active at a time")."""
     arrived: list[str] = []
-    for creature in owned_by(engine, owner.entity_id, group):
+    for creature in called(engine, owner, group):
         if destination is not None:
             from .cell_placement import legal
             if action is None or not legal(engine, owner, action, destination):

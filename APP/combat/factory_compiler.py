@@ -1485,7 +1485,8 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
     thing each, "checks" adds skills its check may use, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it starts at."""
     changed: dict[str, Any] = {}
     buttons: dict[str, list[dict[str, Any]]] = {}
-    owned = [upgrade for key in ids for upgrade in (mechanics.get(key) or {}).get("upgrades") or [] if cl >= upgrade.get("from_cl", 0)]
+    owned = [upgrade for key in ids for upgrade in (mechanics.get(key) or {}).get("upgrades") or []
+             if cl >= upgrade.get("from_cl", 0) and not upgrade.get("while")]  # those: while_active
     # What replaces a part of an ability comes first, so whatever adds to that part adds to the new one.
     for target, upgrade in sorted(((target, upgrade) for upgrade in owned for target in upgrade["of"] if target in ids), key=lambda row: "set" not in row[1]):
         record = changed.setdefault(target, copy.deepcopy(mechanics[target]))
@@ -1513,6 +1514,72 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         record["options"] = [*(record.get("options") or []), *({**option, "effects": _joined(act, option["effects"])} for option in options)]
         record["effects"] = standing  # every button does all of the act; what answers an event stays the record's own
     return {**mechanics, **changed} if changed else mechanics
+
+
+def _form_strike(effects: list[dict[str, Any]], strike: dict[str, Any]) -> list[dict[str, Any]]:
+    """An ability's effects with the damage a form gives it ("Shadow Bolt deals 5d10 + key mod"): its ``dice`` and ``damage_types``,
+    what a hit or a failed save does besides (``on_hit``), what applies to the whole of it (``effects``), how many ``attacks`` it
+    makes and how many ``targets`` it takes (``within_ft``: of the first)."""
+    effects = copy.deepcopy(effects)
+    struck = next((row for row in _walk(effects) if row.get("type") in ("attack", "save")), None)
+    damage = next((row for row in _walk(effects) if row.get("type") == "damage"), None)
+    if not struck and not damage:
+        return effects  # a choice that deals none
+    hit = struck["on_hit" if struck["type"] == "attack" else "on_fail"] if struck else effects
+    if damage is None:
+        hit.insert(0, damage := {"type": "damage", "applies_to": "target"})
+    damage.pop("dice_by_cl", None)
+    damage.update(dice=dict(zip(("count", "sides"), strike["dice"])), formula="key_ability_modifier",
+                  damage_types=strike.get("damage_types") or damage["damage_types"])
+    hit.extend(copy.deepcopy(strike.get("on_hit") or []))
+    if strike.get("attacks"):
+        struck["count"] = strike["attacks"]
+    if strike.get("targets"):
+        effects[effects.index(struck)] = {"type": "extra_targets", "count": strike["targets"], "who": "hostile", "prefer": "all_hostile",
+                                          "effects": [struck], **({"within_ft_of_first": strike["within_ft"]} if strike.get("within_ft") else {})}
+    return [*copy.deepcopy(strike.get("effects") or []), *effects]
+
+
+def with_picks(ids: list[str], mechanics: dict[str, Any], sheet: dict[str, Any]) -> dict[str, Any]:
+    """The owned records with "$pick" ("$PICK" in capitals) filled in: what the character chose for this ability on the sheet
+    (rules/feature_build_choices.json), or for the one ``pick_of`` names."""
+    from character_creation.feature_choices import contracts, picked
+
+    filled = {}
+    for key in ids:
+        record = mechanics.get(key) or {}
+        asked = record.get("pick_of") or key
+        if asked in contracts():
+            pick = picked(sheet, asked)
+            filled[key] = {**json.loads(json.dumps(record).replace("$pick", pick).replace("$PICK", pick.upper())), "picked": pick}
+    return {**mechanics, **filled}
+
+
+def while_active(ids: list[str], mechanics: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
+    """The owned abilities with what an ability offers only while it runs beside them.
+
+    Each ``while_active`` row is an ability of its own ("while active, as your Action ..."): the ``state`` it needs on its user, its
+    ``name``, and its own economy, cost, range, area, limit and effects. An owned ability a form makes free or quicker is
+    ``free_use`` (turn_uses) instead. An ``upgrades`` row with ``while`` changes an owned ability only in that state: the state
+    offers the changed one (``strike``: _form_strike, ``set``: other parts of the record) in place of the usual one."""
+    beside: dict[str, Any] = {}
+    changed: dict[str, Any] = {}
+    for key in ids:
+        for row in (mechanics.get(key) or {}).get("while_active") or []:
+            beside[f"{key}+{re.sub('[^a-z0-9]+', '_', row['name'].lower())}"] = {
+                **mechanics[key], **dict.fromkeys(("cost", "use_limit", "range", "area", "target", "options", "upgrades", "answers", "while_active")),
+                "duration": {"kind": "instant"}, "part_of": key, **row, "activation": {"economy": row["economy"], "button": row["economy"] == "no_action"}}
+        for row in (mechanics.get(key) or {}).get("upgrades") or []:
+            for target in row["of"] if row.get("while") else ():
+                if target not in ids:
+                    continue
+                usual, own = mechanics[target], {**mechanics[target], **(row.get("set") or {}), "form_of": target, "state": row["while"]}
+                if row.get("strike"):
+                    own.update(effects=_form_strike(usual["effects"], row["strike"]), options=[
+                        {**option, "effects": _form_strike(option["effects"], row["strike"])} for option in usual.get("options") or []] or None)
+                beside[f"{target}+{row['while']}"] = own
+                changed[target] = {**usual, "unless_state": row["while"]}
+    return [*ids, *beside], {**mechanics, **changed, **beside}
 
 
 def offer_riders(ids: list[str], mechanics: dict[str, Any], primary: str, pools: Any, foundation_resource: Any) -> tuple[dict[str, Any], set[str]]:
@@ -2483,7 +2550,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # earned occurrence and its sheet projection). Ownership is an ordered set;
     # occurrence-sensitive providers still read the original owner sheet.
     ids = list(dict.fromkeys(ids))
-    mechanics, offered = offer_riders(ids, upgraded(ids, mechanics, int(numbers["cl"])), primary, pools, foundation_resource)
+    mechanics = with_picks(ids, mechanics, owner_sheet)
+    ids, mechanics = while_active(ids, upgraded(ids, mechanics, int(numbers["cl"])))
+    mechanics, offered = offer_riders(ids, mechanics, primary, pools, foundation_resource)
     owner_sheet, skill_features = compiled_skill_sheet(owner_sheet, ids, mechanics, mods, pb, diagnostics)
     stats = owner_sheet["ability_scores_and_statistics"]
     # Every other named pool the character's abilities use (owner 2026-09-26); from here on the Foundation's pool
@@ -2886,7 +2955,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 # costs or requires the Reaction (combat/typed_reactions.py).
                 compiled = _generic_reaction(mechanic_id, mechanic, pb=pb, numbers=source_numbers, primary=primary, pools=pools,
                                              diagnostics=diagnostics, powering=powering, foundation_resource=foundation_resource,
-                                             free=True)
+                                             free=True, option_pick=((reaction_plan or {}).get("options") or {}).get(mechanic_id))
                 if compiled is not None:
                     rows, extra, choice_entry = compiled
                     for index, row in enumerate(rows):
@@ -3372,7 +3441,16 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     for command in summon_rules.owner_actions(creatures, owner_id=actor_id, short=short, numbers=numbers):
         actions.append(command if command.parameters["expected_damage"] else
                        command.model_copy(update={"parameters": {**command.parameters, "inert": True}}))
-    for row in actions:
+    sources = [str((row.parameters.get("typed") or {}).get("source") or "") for row in actions]  # read first: two rows may share one ``typed``
+    for row, source in zip(actions, sources):
+        typed, part = row.parameters.get("typed"), mechanics.get(source) or {}
+        if part.get("part_of"):  # its card is the whole ability's
+            typed.update(option_of=part["part_of"], option_label=part["name"])
+        if part.get("state"):
+            row.parameters["requires_condition"] = "condition:typed.state." + part["state"]
+            typed["source"] = part.get("form_of") or typed["source"]
+        if part.get("unless_state"):
+            row.parameters["requires_absent_condition"] = "condition:typed.state." + part["unless_state"]
         # Owner 2026-09-26 (step 11): an ability combat runs nothing for (Talisman Recall's bare save, Qi Sensing's
         # text) is kept off the AI's menu (combat/gate4_context.py); a player still sees and can use it.
         typed = row.parameters.get("typed")
@@ -6964,6 +7042,8 @@ def option_scopes(options, info):
     Used by select and Drunken Style; owning grants and weapon properties follow
     exactly the same precedence as ordinary compiler attack selection.
     """
+    from character_creation.feature_choices import picked
+
     allowed = list(options)
     if info["kind"] == "weapon":
         from factory_authoring.starting_kits import _authorities
@@ -6982,8 +7062,11 @@ def option_scopes(options, info):
     scopes = [(info["source"], allowed)]
     for grant in grants():
         if grant["owner"] in info["owned_ids"] and grant["attack_kind"] == info["kind"]:
-            allowed.extend(a for a in grant["abilities"] if a not in allowed)
-            scopes.append((grant["scope"], grant["abilities"]))
+            if grant.get("scope"):
+                allowed.extend(a for a in grant["abilities"] if a not in allowed)
+                scopes.append((grant["scope"], grant["abilities"]))
+            elif in_group({"weapon": True, "source": info["source"]}, grant.get("weapon_group") or picked(info["owner_sheet"], grant["owner"])):
+                allowed.append(path_keys.recorded_keys(info["owner_sheet"])[grant["key_of"]])
     return allowed, scopes
 
 
@@ -7002,7 +7085,7 @@ def aspect_numbers(action, info):
     source = str(typed.get("source") or "")
     modifier = str((typed.get("modifier") or {}).get("id") or "")
     for grant in grants():
-        if grant["owner"] not in info["owned_ids"]:
+        if grant["owner"] not in info["owned_ids"] or not grant.get("scope"):
             continue
         # Typed source namespaces identify the Aspect; the training grant supplies
         # its ability for its talents and Unarmed Strike control options.

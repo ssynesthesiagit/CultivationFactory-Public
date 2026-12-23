@@ -63,8 +63,8 @@ def menu(features):
 
 
 def owed(sheet):
-    """The owned features that take a build pick and have none recorded: Path features, and from Core Formation the one
-    Refined expression of a Foundation that has the player choose it."""
+    """The owned features that take a build pick and have none recorded: Path features, Insights, and from Core Formation
+    the one Refined expression of a Foundation that has the player choose it."""
     from non_aspect_authority.foundation_features import expression_choice
     from non_aspect_authority.foundation_mechanics import stage_at
 
@@ -74,8 +74,15 @@ def owed(sheet):
     owned = list(paths.get("path_feature_record_ids") or [])
     if stage_at(foundation.get("stage"), cl) in ("Refined", "Perfected"):
         owned.append(expression_choice(foundation.get("foundation_id")))
+    owned += (sheet.get("aspects_and_talents") or {}).get("cultivation_insight_record_ids") or []
     built = paths.get("feature_build_choices") or {}
     return [key for key in owned if key in contracts() and key not in built]
+
+
+def picked(sheet, feature_id):
+    """What the character chose for this feature, by option id; the first printed option until the choice is made."""
+    built = (sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {}
+    return (built.get(feature_id) or {}).get("choice") or contracts()[feature_id]["options"][0]["id"]
 
 
 def creation_features(path_ids):

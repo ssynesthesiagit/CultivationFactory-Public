@@ -5,7 +5,6 @@
    "text_sha256": "41558f76d19ef0e1068fe7f567dcb2da913df25100bb805f7b6bda2ef32b3703",
    "effects": [],
    "manual_inline_choice": true,
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -222,7 +221,6 @@
      "flat": 3,
      "damage_types": [],
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:103",
      "origin": "reviewed"
     },
     {
@@ -236,7 +234,6 @@
       "slashing"
      ],
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:103",
      "origin": "reviewed"
     },
     {
@@ -249,8 +246,16 @@
       "poisoned"
      ],
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:103",
      "origin": "reviewed"
+    },
+    {
+     "type": "state",
+     "name": "incense_body_of_the_vanishing_witness_subterfuge_mist",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -280,7 +285,22 @@
    },
    "target": null,
    "text_sha256": "06ae54b819e218a7660c679190634a3b9420289c22eea33722e475bf481d505b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_SMOKE_CINDER_WISP"
+     ],
+     "while": "incense_body_of_the_vanishing_witness_subterfuge_mist",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "targets": 2
+     }
+    }
+   ]
   },
   "tianxia.talent.smoke.sovereign_smoke_arts#ashen_lung_seals_the_dragon_cry": {
    "effects": [
@@ -1663,15 +1683,13 @@
      "type": "speed",
      "applies_to": "self",
      "flat": 20,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:106"
+     "duration": "one_minute"
     },
     {
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:106"
+     "duration": "one_minute"
     },
     {
      "type": "immunity",
@@ -1682,8 +1700,7 @@
      "conditions": [
       "deafened"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:106"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -1692,8 +1709,16 @@
       "psychic",
       "force"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:106"
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "sound_sovereign_form",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -1724,7 +1749,25 @@
    "target": null,
    "text_sha256": "6178daa73ac8a9a765eac9008731ec91462d1b863fbf525fc2047d81abd7ce71",
    "name": "Sound-Sovereign Incarnation *(Resonance Apex — Grounded Bell)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_SOUND_RESONANT_NOTE"
+     ],
+     "while": "sound_sovereign_form",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "thunder"
+      ],
+      "targets": 2
+     }
+    }
+   ]
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note": {
    "effects": [

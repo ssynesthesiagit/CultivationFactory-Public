@@ -6,8 +6,7 @@
     {
      "type": "state",
      "name": "ninefold_adamant_body",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:90"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -19,15 +18,13 @@
       "poison",
       "lightning"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:90"
+     "duration": "one_minute"
     },
     {
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 4,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:93"
+     "duration": "one_minute"
     }
    ],
    "modifier": null,
@@ -55,7 +52,26 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_METAL_NEEDLE_FLICK"
+     ],
+     "while": "ninefold_adamant_body",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "piercing",
+       "slashing"
+      ],
+      "attacks": 2
+     }
+    }
+   ]
   },
   "tianxia.talent.earth.patient_roadmaker_buried_trace_1_min_out_of_combat": {
    "text_sha256": "8368b32db16c590f95ba95ac21df1770f8296f5c19c368115bb7d6e50fade61a",

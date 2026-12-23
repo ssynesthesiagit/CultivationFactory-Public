@@ -934,6 +934,9 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         reasons = {"gm_respec": "GM score reset", "level_increase": "level increase", "insight_selection": "Insight ability increase"}
         out["ability_scores_and_statistics"]["table_adjustment_note"] = "Ability scores adjusted at the table: " + "; ".join(
             f"{reasons.get(row['reason'], 'score change')} at cultivation level {row['cl']}" for row in table["abilities"]) + "."
+    if table["insights"] or table["immortal_arts"]:
+        from .table_growth import project
+        project(out, table)
     if table["feature_picks"]:
         # Build picks made at the table for owned features that have none recorded (a character levelled before the
         # pick existed). Only owned features with a pick option are applied; the same resolver as level-up.
@@ -944,9 +947,6 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         picks = {key: value for key, value in table["feature_picks"].items() if key in owed}
         built.update(resolve_feature_choices([{"canonical_id": key, "display_name": key} for key in owed], picks,
                                              required=False, existing=built))
-    if table["insights"] or table["immortal_arts"]:
-        from .table_growth import project
-        project(out, table)
     out.setdefault("table_advancement", {})["applied"] = {"aspects": [row["id"] for row in table["aspects"]],
                                                          "talents": [row["id"] for row in table["talents"]],
                                                          "forged": [row["technique"].get("technique_id") for row in table["forged"]],

@@ -793,6 +793,31 @@ def rolled_burn(ctx: Any, eff: dict[str, Any]) -> None:
                                       "label": f"{eff.get('name') or ctx.action.display_name}: {burn} {kind.title()} damage at the start of its next turn"})
 
 
+def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
+    """The user changes places with its target, or with its own nearest creature of the "summon" group."""
+    from .summons import nearest
+    from .typed_executor import teleport_subject
+
+    me = ctx.actor
+    other = nearest(ctx.engine, me, eff["summon"], me, eff.get("within_ft")) if eff.get("summon") else next(iter(ctx.targets_for(eff)), None)
+    if other is None:
+        return
+    there, here = other.position, me.position
+    teleport_subject(ctx, me, there, past=(other.entity_id,))
+    if me.position == there:
+        teleport_subject(ctx, other, here)
+
+
+def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
+    """Runs the effects on the user's own nearest creature of the "summon" group ("your vessel absorbs PB damage")."""
+    from .summons import nearest
+    from .typed_executor import run_effects
+
+    creature = nearest(ctx.engine, ctx.actor, eff["summon"], ctx.actor, eff.get("within_ft"))
+    if creature:
+        run_effects(ctx.on_hit_context(creature), eff["effects"])
+
+
 def origin_choice(ctx: Any, row: dict[str, Any]) -> None:
     """ORIGINCHOICE1 (Karpal 2026-12-11): read by action_geometry.origins when the menu is built; nothing to run."""
 
@@ -1043,6 +1068,8 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "persist_without_concentration": persist,
     "piercing_area": piercing_area,
     "origin_choice": origin_choice,
+    "swap_places": swap_places,
+    "on_summon": on_summon,
     "spend_pool_scaled": resource_costs.spend_pool_scaled,
     "light": light_sources.light_effect,
     "printed_light_toggle": light_sources.state_light_toggle,

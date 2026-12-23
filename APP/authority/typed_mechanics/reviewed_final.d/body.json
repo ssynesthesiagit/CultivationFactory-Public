@@ -68,7 +68,6 @@
      ]
     }
    ],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

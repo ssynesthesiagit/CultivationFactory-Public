@@ -559,6 +559,15 @@
        ]
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "lotus_garden",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "area": {
@@ -570,7 +579,25 @@
     "kind": "self",
     "feet": 0
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWERS_PETAL_DART"
+     ],
+     "while": "lotus_garden",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "slashing",
+       "poison"
+      ]
+     }
+    }
+   ]
   },
   "TAL_KARMA_SEVER_THE_KARMIC_THREAD": {
    "text_sha256": "b45aafddf36fa2461a4db44017588fbc1dbc9ca548020663140faf3a2e03a8c6",
