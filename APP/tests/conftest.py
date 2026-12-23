@@ -27,7 +27,7 @@ def pytest_configure(config):
 # inject a fake client/transport instead. This blocks the connection
 # immediately -- callers that already handle a refused connection (both of
 # the above do) degrade gracefully; nothing should rely on reaching it.
-_BLOCKED_LIVE_MODEL_PORTS = {11448, 11434}
+_BLOCKED_LIVE_MODEL_PORTS = {11448, 11434, 8187, 8188}  # the last two are the Story's
 _real_socket_connect = socket.socket.connect
 _real_socket_connect_ex = socket.socket.connect_ex
 

@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from .catalog_queries import owned_actions
+
 AUGMENTS = "condition:typed.augments"
 
 
@@ -68,7 +70,7 @@ def hidden(engine: Any, actor: Any) -> set[str]:
         out |= every - allowed
     # General targeting variants share their original action's availability.
     # They cannot bypass a chosen augment loadout or create duplicate families.
-    out |= {action.source_definition_id for action in engine.action_catalog.values()
+    out |= {action.source_definition_id for action in owned_actions(engine, actor.entity_id)
             if (action.parameters or {}).get('targeting_variant_of') in out}
     return out
 

@@ -7,7 +7,8 @@ from pathlib import Path
 import random
 import re
 
-from factory_authoring import names
+from factory_authoring import names, starting_kits
+from weapon_requirements import owned_weapon_requirements
 
 APP = Path(__file__).resolve().parents[1]
 BOOK = APP / "authority" / "bible" / "01_cultivators_handbook"
@@ -19,9 +20,9 @@ SKILLS = {
     "Perception": "WIS", "Survival": "WIS", "Deception": "CHA", "Intimidation": "CHA", "Performance": "CHA", "Persuasion": "CHA"}
 SPREADS = ((15, 14, 13, 12, 10, 8), (15, 15, 13, 10, 10, 8), (14, 14, 14, 12, 10, 8), (15, 13, 13, 12, 10, 10),
            (13, 13, 13, 12, 12, 12), (15, 15, 15, 8, 8, 8))  # 27 points each
+COST = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
 COINS = {"CC": 1, "ST": 10, "GT": 100}
 PURSE = {"Destitute": (1, 6, 1), "Poor": (2, 6, 1), "Modest": (1, 4, 10), "Comfortable": (2, 6, 10), "Wealthy": (4, 6, 10), "Rich": (1, 4, 100)}
-SIMPLE = ("short spear", "hatchet", "iron-shod staff", "belt knife", "club", "sickle", "light hammer")
 CRAFTS = ("Alchemist's Supplies", "Calligrapher's Supplies", "Carpenter's Tools", "Cartographer's Tools", "Cook's Utensils", "Jeweler's Tools",
           "Leatherworker's Tools", "Mason's Tools", "Painter's Supplies", "Smith's Tools", "Tinker's Tools", "Weaver's Tools", "Woodcarver's Tools")
 LOOSE = (  # what the backgrounds leave open, and what it can turn out to be
@@ -47,6 +48,11 @@ def backgrounds() -> list[dict]:
             "equipment": [part.strip() for part in re.split(r",\s*(?![^(]*\))", re.sub(r"[`*]", "", line["Equipment"]))],
             "origins": [part.strip() for part in line["Suggested Origins"].split(",")]})
     return rows
+
+
+def slug(name: str) -> str:
+    """How the game's records spell a name."""
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
 def raised(past: dict) -> str:
@@ -87,8 +93,7 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     first = chance.sample(past["abilities"], 2)
     order = first + chance.sample([key for key in ABILITIES if key not in first], 4)
     bought = dict(zip(order, chance.choice(SPREADS)))
-    rise = chance.choice(({first[0]: 2}, {first[0]: 1, first[1]: 1}))
-    scores = {key: bought[key] + rise.get(key, 0) for key in ABILITIES}
+    scores = {key: bought[key] + 2 * (key == first[0]) for key in ABILITIES}
     known = insights()
     insight = known[chance.choice([name for name in past["origins"] if name in known] or list(known))]
     trades = _trades(past["trades"])
@@ -98,32 +103,40 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     name = names.generate(chance.randrange(2**40), style=chance.choice(("classic", "double", "double", "compound")), lean=lean, avoid=taken)
     count, sides, worth = PURSE[past["wealth"]]
     printed = re.search(r"purse.*?\((\S+) (\w+)\)", "; ".join(past["equipment"]))  # two backgrounds bring a purse of their own
-    hp = max(1, 6 + mod(scores["CON"]))
     return {
         "region": region_key, "name": name["name"], "hanzi": name["hanzi"], "meaning": name["meaning"], "lean": lean,
         "age": chance.randint(16, 24), "home": chance.choice(land["homes"]), "reason": chance.choice(land["reasons"]),
         "background": past["name"], "wealth": past["wealth"], "abilities": scores,
-        "bought": bought, "rise": rise, "rises": past["abilities"],  # what the birth page needs to spend the points anew
+        "bought": bought, "rise": first[0], "rises": past["abilities"],  # what the birth page needs to spend the points anew
         "trained": list(dict.fromkeys(trained)),
-        "insight": {"name": insight["name"], "text": insight["text"]}, "equipment": _gear(past["equipment"], trades),
-        "coin": roll(printed[1])[0] * COINS[printed[2]] if printed else roll(f"{count}d{sides}")[0] * worth, "hp": hp, "max_hp": hp, "level": 0}
+        "insight": {"name": insight["name"], "text": insight["text"]}, "equipment": _gear(past["name"], trades),
+        "coin": roll(printed[1])[0] * COINS[printed[2]] if printed else roll(f"{count}d{sides}")[0] * worth}
 
 
-@lru_cache(maxsize=1)
-def kits() -> dict[str, tuple[str, str]]:
-    """The Path Starting Kits as the Bible prints them: the gear bundle and the coin of each path."""
-    text = (BOOK / "12_economy_equipment_and_treasures.md").read_text(encoding="utf-8").split("## Path Starting Kits", 1)[1].split("\n---", 1)[0]
-    return {path: (gear, coin) for path, gear, coin in re.findall(r"^\| \*\*(.+?)\*\* \| (.+) \| \*\*(.+?)\*\* \|$", text, re.M)}
+def raised_by(data: dict) -> str:
+    """The ability that the background raised by 2: without it, the scores are what 27 points buy."""
+    past = next(row for row in backgrounds() if row["name"] == data["background"])
+    return next(key for key in past["abilities"] if sum(COST.get(score - 2 * (each == key), 99) for each, score in data["abilities"].items()) == 27)
 
 
-def kit(path: str) -> dict:
-    """What a new disciple may take: the gear bundle with its choices made and the purse that belongs to it, or the coin."""
-    printed, coin = kits()[path]
-    parts = printed.replace("*", "").split("; ")
-    arms = [re.split(r",\s*(?:or\s+)?", listed) for listed in re.findall(r"weapon \((.+?)\)", "; ".join(parts))]
-    gear = [chance.choice(re.split(r" or (?![^(]*\))", part)) for part in parts[:-1]]  # an "or" inside brackets belongs to the brackets
-    gear = [chance.choice(arms[0]) if "weapon" in item else re.sub(r"^1 ", "", item) for item in gear]
-    return {"gear": [item[0].upper() + item[1:] for item in gear], "purse": parts[-1], "coin": coin}
+def kits(path: str) -> dict[str, str]:
+    """What the path lets a new disciple choose from: its gear, or the coin to buy their own."""
+    return {option: starting_kits.path_kit_summary("tianxia.path." + slug(path), option).replace(" or any listed weapon", " or another weapon, whichever suits your arts") for option in starting_kits.PATH_OPTIONS}
+
+
+def kit(background: str, path: str, option: str, held: list[str], talents: list[str], aspects: list[str]) -> tuple[list[str], str, dict[str, int]]:
+    """The gear and the coin of the path, a weapon among it that suits the arts, and what was picked at each of the choices in it and in the background's gear."""
+    path_id = "tianxia.path." + slug(path)
+    gear, picks = starting_kits.path_kit_summary(path_id, option).split("; "), {}
+    ask = lambda: starting_kits.choice_menus("tianxia.background." + slug(background), path_id, option, requirements=owned_weapon_requirements(talents, aspects), picks=picks)
+    for number in range(len(ask())):
+        menu = ask()[number]
+        mine = [index for index in menu["allowed_indices"] if menu["options"][index] in held]
+        pick = picks[menu["choice_id"]] = mine[0] if mine else chance.choice(menu["allowed_indices"])
+        whose, _, at = menu["choice_id"].partition(":")
+        if whose == "path":
+            gear[int(at)] = menu["options"][pick]
+    return gear[:-1], gear[-1].split(" to ")[0], picks
 
 
 def _settled(named: str) -> str:
@@ -141,21 +154,19 @@ def _trades(listed: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
-def _gear(listed: list[str], trades: list[str]) -> list[str]:
+def _gear(background: str, trades: list[str]) -> list[str]:
     """The background's equipment with its choices made. Its purse is counted in the coin instead."""
+    key = "tianxia.background." + slug(background)
+    open_ = {menu["choice_id"]: menu["options"] for menu in starting_kits.choice_menus(key, "tianxia.path.body_refining")}
     out = []
-    for item in listed:
-        last = item.split()[-1]
-        item = re.sub(r"^1 ", "", chance.choice(item.split(" or ")))
-        item = re.sub(r"([\w']+)/([\w']+)", lambda pair: chance.choice(pair.groups()), item)
-        if item.endswith("'s"):
-            item += f" {last}"
-        if "weapon" in item:
-            item = chance.choice(SIMPLE)
-        if item == "Artisan's Tool":
-            item = next((one for one in trades if one in CRAFTS), CRAFTS[0])
-        if not item.startswith("purse"):
-            out.append(item[0].upper() + item[1:])
+    for index, entry in enumerate(starting_kits.background_kit(key)["entries"]):
+        if entry["kind"] == "coin":
+            continue
+        if options := open_.get(f"background:{index}"):
+            item = next((one for one in options if one.replace("’", "'") in trades), None) or chance.choice(options)
+        else:
+            item = re.sub(r"([\w']+)/([\w']+)", lambda pair: chance.choice(pair.groups()), chance.choice(re.sub(r"^(1|an?) ", "", entry["printed"]).split(" or ")))
+        out.append(item[0].upper() + item[1:])
     return out
 
 
@@ -172,20 +183,45 @@ def roll(dice: str) -> tuple[int, str]:
     return max(0, sum(fell) + extra), " + ".join(map(str, fell)) + (f" {extra:+d}" if extra else "")
 
 
-def key(who: dict) -> str:
-    """The ability a cultivator's path rests on; of several, the best."""
-    return max({"Body Refining": ("STR", "DEX", "CON"), "Qi Cultivation": ("INT", "CHA"), "Spirit Awakening": ("WIS",)}[who["path"]], key=who["abilities"].get)
+# The body
+
+REALMS = ("Mortal Realm", "Foundation Realm", "Core Formation Realm", "Nascent Soul Realm", "Immortal Realm")  # five levels each, only the first has four
+RUNGS = ("first", "second", "third", "fourth", "fifth")
 
 
-def check(who: dict, skill: str, difficulty: str, edge: str = "") -> dict:
-    """A d20 test. ``who`` is the character's sheet; ``skill`` is a skill or an ability."""
-    number = re.search(r"\d+", difficulty)
+def rung(level: int) -> str:
+    """How people say a level: the second level of the Mortal Realm."""
+    return f"the {RUNGS[level % 5 if level > 4 else level - 1]} level of the {REALMS[level // 5]}"
+
+
+def key(data: dict) -> str:
+    """The ability that somebody's path will rest on when they wake; of several, the best."""
+    return max({"Body Refining": ("STR", "DEX", "CON"), "Qi Cultivation": ("INT", "CHA"), "Spirit Awakening": ("WIS",)}[data["path"]], key=data["abilities"].get)
+
+
+def body(data: dict) -> dict:
+    """What a mortal is, and whoever has only just awakened: no art answers them until their qi has settled."""
+    return {"level": 0, "pb": 0, "hp": max(1, 6 + mod(data["abilities"]["CON"])), "die": 6, "pool": "", "most": 0, "key": "", "scores": data["abilities"], "skills": {}, "arts": [], "open": []}
+
+
+def trained(one: dict) -> list[str]:
+    """The skills, as the sheet of a cultivator has them, and the trades and languages."""
+    return [*(one["body"]["skills"] or [skill for skill in one["data"]["trained"] if skill in SKILLS]), *(trade for trade in one["data"]["trained"] if trade not in SKILLS)]
+
+
+def hp(one: dict) -> int:
+    return one["body"]["hp"] - one["data"].get("hurt", 0)
+
+
+def check(one: dict, skill: str, difficulty: str, edge: str = "") -> dict:
+    """A d20 test. ``skill`` is a skill or an ability."""
+    has, number = one["body"], re.search(r"\d+", difficulty)
     dc = int(number[0]) if number else next((value for word, value in EASE.items() if word in difficulty.lower()), 13)
     named = next((name for name in SKILLS if name.lower() == skill.strip().lower()), None)
-    if skill == "Cultivation" and who["level"]:
+    if skill == "Cultivation" and has["level"]:
         named = skill
-    ability = key(who) if named == "Cultivation" else SKILLS.get(named) or next((each for each in ABILITIES if skill.strip().upper().startswith(each)), "WIS")
-    bonus = mod(who["abilities"][ability]) + (2 if who["level"] and named in (*who["trained"], "Cultivation") else 0)  # a mortal's proficiency bonus is +0
+    ability = has["key"] if named == "Cultivation" else SKILLS.get(named) or next((each for each in ABILITIES if skill.strip().upper().startswith(each)), "WIS")
+    bonus = has["skills"].get(named, mod(has["scores"][ability]) + (has["pb"] if named == "Cultivation" else 0))
     tilt = "advantage" if edge.lower().startswith("adv") else "disadvantage" if edge.lower().startswith("dis") else ""
     fell = [chance.randint(1, 20) for _ in range(2 if tilt else 1)]
     kept = (max if tilt == "advantage" else min)(fell)
@@ -193,61 +229,57 @@ def check(who: dict, skill: str, difficulty: str, edge: str = "") -> dict:
             "total": kept + bonus, "edge": tilt, "passed": kept + bonus >= dc}
 
 
-def hurt(who: dict, amount: int) -> str:
+def hurt(one: dict, amount: int) -> str:
     """Take damage. Returns what became of them: "", "dying" or "dead"."""
-    left = who["hp"] - amount
-    who["hp"] = max(0, left)
+    data, most, left = one["data"], one["body"]["hp"], hp(one) - amount
+    data["hurt"] = most - max(0, left)
     if left > 0:
         return ""
-    if who.get("dying") or -left >= who["max_hp"]:
-        bad = who.get("dying", {}).get("bad", 0) + 1
-        if -left >= who["max_hp"] or bad >= 3:
-            who.pop("dying", None)
+    if data.get("dying") or -left >= most:
+        bad = data.get("dying", {}).get("bad", 0) + 1
+        if -left >= most or bad >= 3:
+            data.pop("dying", None)
             return "dead"
-        who["dying"]["bad"] = bad
+        data["dying"]["bad"] = bad
         return "dying"
-    who["dying"] = {"good": 0, "bad": 0}
+    data["dying"] = {"good": 0, "bad": 0}
     return "dying"
 
 
-def awaken(who: dict, path: str, aspect: str) -> None:
-    """The first level: a path, an Aspect, its hit die and a proficiency bonus of +2."""
-    die = 12 if path == "Body Refining" else 8
-    hp = max(1, die + mod(who["abilities"]["CON"]))
-    who.update(level=1, path=path, aspect=aspect, die=die, hit_die=1, hp=hp, max_hp=hp)
+def heal(one: dict, amount: int) -> None:
+    one["data"]["hurt"] = max(0, one["data"].get("hurt", 0) - amount)
+    one["data"].pop("dying", None)
 
 
-def heal(who: dict, amount: int) -> None:
-    who["hp"] = min(who["max_hp"], who["hp"] + amount)
-    who.pop("dying", None)
-
-
-def cling(who: dict) -> dict:
+def cling(one: dict) -> dict:
     """One death saving throw."""
-    fell, state = chance.randint(1, 20), who["dying"]
+    fell, state = chance.randint(1, 20), one["data"]["dying"]
     if fell == 20:
-        heal(who, 1)
+        heal(one, 1)
         return {"die": fell, "end": "awake"}
     state["good" if fell >= 10 else "bad"] += 2 if fell == 1 else 1
     if state["bad"] >= 3:
-        who.pop("dying")
+        del one["data"]["dying"]
         return {"die": fell, "end": "dead"}
     if state["good"] >= 3:
-        who.pop("dying")
+        heal(one, 1)
         return {"die": fell, "end": "stable"}
     return {"die": fell, "end": "", **state}
 
 
-def rest(who: dict, long: bool) -> str:
+def rest(one: dict, long: bool) -> None:
+    """A night brings everything back. An hour brings what the hit dice give, and half of a body's strength, twice a day, or a little qi, once."""
+    data, has = one["data"], one["body"]
     if long:
-        who.update(hp=who["max_hp"], hit_die=1)
-        return "all wounds"
-    if who.get("hit_die", 1) and who["hp"] < who["max_hp"]:
-        total, _ = roll(f"1d{who.get('die', 6)}{mod(who['abilities']['CON']):+d}")
-        who["hit_die"] = 0
-        heal(who, max(1, total))
-        return f"{max(1, total)} hit points"
-    return "nothing"
+        data.update(hurt=0, dice=0, spent=0, breaths=0)
+        return
+    while data.get("hurt") and data.get("dice", 0) < max(1, has["level"]):
+        data["dice"] = data.get("dice", 0) + 1
+        heal(one, max(1, roll(f"1d{has['die']}{mod(has['scores']['CON']):+d}")[0]))
+    strong = has["pool"] == "Stamina"
+    if has["pool"] and data.get("breaths", 0) < (2 if strong else 1):
+        data["breaths"] = data.get("breaths", 0) + 1
+        data["spent"] = max(0, data.get("spent", 0) - (has["most"] // 2 if strong else has["level"]))
 
 
 def coins(amount: int) -> str:

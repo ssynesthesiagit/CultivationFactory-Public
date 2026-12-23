@@ -1915,6 +1915,7 @@ class CharacterBuilderService:
         generation_route: str = "player",
         gear_preference_ids: list[str] | None = None,
         autogen_seed: str | None = None,
+        autogen_answers: dict[str, list[str]] | None = None,
         feature_choices: dict[str, str] | None = None,
         acquisition_choices: dict[str, str] | None = None,
     ) -> dict[str, Any]:
@@ -2086,6 +2087,8 @@ class CharacterBuilderService:
             if not seeded_picker.valid_seed(autogen_seed):
                 raise FoundryError("CHARACTER_SHEET_AUTOGEN_SEED_INVALID", "A seed is 1-64 letters, digits, dots, dashes, colons or underscores.")
             user_locks.append({"field": seeded_picker.SEED_LOCK_FIELD, "value": autogen_seed})
+            if autogen_answers:
+                user_locks.append({"field": seeded_picker.ANSWERS_LOCK_FIELD, "value": autogen_answers})
         # A Defensive Discipline (and any other CL1 build choice) answered at creation is recorded on the sheet. A
         # client that sends answers must answer every pick its locked Paths offer, so a form can never half-answer;
         # the same resolver as level-up rejects unknown, non-owned or non-offered picks before anything is saved. A

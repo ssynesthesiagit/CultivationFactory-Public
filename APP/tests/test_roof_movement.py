@@ -239,6 +239,16 @@ def test_climbing_costs_include_difficult_terrain_without_a_climb_speed():
     assert flight.step_cost(engine, actor, b, Position(x=3, y=5, z=2), 'climb') == 10
 
 
+def test_a_walk_past_an_ally_is_offered_at_the_price_it_is_charged():
+    engine, actor = engine_at_wall()
+    ally = next(a for a in engine.state.actors.values() if a is not actor)
+    ally.team_id, ally.position, ally.transformed_size_category = actor.team_id, Position(x=8, y=9), 'Huge'
+    actor.position = Position(x=11, y=10)  # the ally's three squares lie across the way west
+    routes = flight.reachable(engine, actor)
+    for path, cost, mode in routes.values():
+        assert native_path_cost(engine, actor, path, mode=mode) == cost
+
+
 def test_supported_approach_uses_existing_walking_only_surcharge():
     from combat import mounts
     engine, actor = engine_at_wall()

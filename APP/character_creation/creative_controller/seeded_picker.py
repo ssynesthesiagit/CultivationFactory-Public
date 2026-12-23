@@ -36,6 +36,7 @@ from .linear_prompt import (
 
 SEED_PATTERN = re.compile(r"^[A-Za-z0-9._:-]{1,64}$")
 SEED_LOCK_FIELD = "character_creation.autogen_seed"
+ANSWERS_LOCK_FIELD = "character_creation.autogen_answers"  # {step id: choice ids} decided before the walk; the seed answers the rest
 
 _SURNAMES = (
     "Bai", "Chen", "Du", "Fang", "Gu", "Han", "He", "Hua", "Jiang", "Lan", "Lei", "Li", "Lin", "Liu", "Lu",
@@ -139,6 +140,15 @@ def choose_option(seed: str, menu: StepMenu, *, prefer_insights: bool = False) -
             return option.option_id
         ticket -= weight
     return pool[-1].option_id
+
+
+def decided_option(menu: StepMenu, request: Mapping[str, Any]) -> StepOption | None:
+    """The option that was decided before the walk, or the way to the page it is on."""
+    answers = request.get("autogen_answers") or {}
+    if menu.step_id not in answers:
+        return None
+    here = [option for option in menu.options if option.is_continuation or list(option.choice_ids) == answers[menu.step_id]]
+    return min(here, key=lambda option: option.is_continuation, default=None)
 
 
 def _lean_to_insight_branch(menu: StepMenu, picks: list[StepOption]) -> list[StepOption]:

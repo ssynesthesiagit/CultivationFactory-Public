@@ -7192,11 +7192,11 @@ class CharacterCreationExecutionService:
                     else:
                         option_id = parse_linear_step_response(selected, menu)
                         from character_creation.insight_build_policy import recommended_build_option
-                        preferred = recommended_build_option(menu, model_choice=True)
+                        preferred = seeded_picker.decided_option(menu, request) or recommended_build_option(menu, model_choice=True)
                         if preferred is not None:
                             # Membership validation comes first; automatic
                             # routes share the same mechanical quality policy.
-                            # Explicit owner choices were applied before this menu.
+                            # What was decided before the walk goes before it.
                             option_id = preferred.option_id
                 except Exception as exc:
                     if not provider_call_done:
@@ -8573,6 +8573,11 @@ class CharacterCreationExecutionService:
         # A seeded autogeneration project: the walk answers every step from the seed.
         if autogen_seed:
             request["autogen_seed"] = autogen_seed
+            answers = next((row.get("value") for row in (project.get("user_locks") or []) if row.get("field") == seeded_picker.ANSWERS_LOCK_FIELD), None)
+            if answers:
+                request["autogen_answers"] = answers
+                if answers.get("manual_collection") == []:  # they own no manuals yet
+                    del request["server_owned_authority"]["manual_collection"]
         if provider_selection is not None:
             request["provider_selection"] = dict(provider_selection)
         # Talents gated by a structure the walk cannot model ("Spear-Heart",

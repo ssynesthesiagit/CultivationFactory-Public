@@ -696,7 +696,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     if actor.position.z and engine.grid.roof_surfaces and mode == "fly":
         walking.update(_roof_walking(engine, actor, walk_budget, path_selector=path_selector,
                                      crossing=crossing, edge_allowed=edge_allowed, edge_limit=walk_limit))
-    if requested is not None and mode == "walk" and not actor.position.z:
+    if mode == "walk" and not actor.position.z:
         return walking
     if not budget:
         return walking if requested is None else {}

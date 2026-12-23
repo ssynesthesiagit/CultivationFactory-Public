@@ -9,19 +9,20 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import models, mortal
+from .body import Bodies
 from .table import Table
 
 STATIC = Path(__file__).parent / "static"
 
 
-def register_story_routes(app: FastAPI, *, settings) -> None:
+def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
     opened: list[Table] = []
     lock = Lock()
 
     def table() -> Table:
         with lock:
             if not opened:
-                opened.append(Table(Path(settings.data_dir) / "story"))
+                opened.append(Table(Path(settings.data_dir) / "story", Bodies(app.state, tabletop)))
             return opened[0]
 
     app.mount("/story/static", StaticFiles(directory=STATIC), name="story-static")

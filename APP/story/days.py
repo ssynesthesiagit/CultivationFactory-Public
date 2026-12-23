@@ -98,15 +98,22 @@ def _meeting(world: World, land: dict, at: int, told: dict[int, list[str]]) -> N
     begun = lambda other: 3 if world.bond(one["id"], other["id"]) or world.bond(other["id"], one["id"]) else 1  # what has begun goes on
     other = mortal.chance.choices(others, [begun(other) * (SELDOM if "spirit" in other["data"] else 1) for other in others])[0]
     score = world.bond(one["id"], other["id"])
-    if score <= GRUDGE and "spirit" not in {**one["data"], **other["data"]} and mind.does(one, "weaker", score) == 0:
+    if score <= GRUDGE and "spirit" not in {**one["data"], **other["data"]} and not _needed(world, land, other) and mind.does(one, "weaker", score) == 0:
         world.change(one["id"], hidden=f"{one['hidden']} Killed {other['name']}.".strip())
         world.change(other["id"], "Killed, and nobody has been named for it", state="dead")
+        world.bodies.end(other)
         world.happened(text := f"{other['name']} was found dead in the water under the lock wall.", place=one["place"], region=land["key"], reach="town", about=(one["id"], other["id"]), at=at)
     else:
         happens(world, deal := _deal(world, one, other), at)
         text = deal["text"]
     for who in (one, other):
         told.setdefault(who["id"], []).append(text)
+
+
+def _needed(world: World, land: dict, one: dict) -> bool:
+    """Whoever takes in the climbers, keeps the books, or is out on an errand with a player does not die on the side."""
+    keep = [land["host"].split(",")[0], *(kind.get("clerk") for kind in land["standing"].values())]
+    return one["name"] in keep or bool(world.things("kind='player' AND state='' AND json_extract(data,'$.errand.mate')=?", one["id"]))
 
 
 def _deal(world: World, one: dict, other: dict) -> dict:
