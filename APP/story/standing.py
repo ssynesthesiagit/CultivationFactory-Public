@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, dao, mind, mortal, realm, treasures, trial
+from . import arts, dao, days, mind, mortal, realm, treasures, trial
 from .world import DAY, HOUR, clock_label
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -39,10 +39,11 @@ PARTS = (
     "This passage lets it come out, close and concrete, and it wants something of {name} that costs them whichever way they go.",
     "This passage brings it to a head. {mate} has a will of their own, and they {how}. Stop at the moment before {name} decides.",
     "This passage settles it: what comes of what {name} does now, for whoever is in it. Stop there; you will be asked for the rest.")
+RIVAL = " {rival} has come for it as well, by another way, and they {act}."
 FIND = " In the middle of it something comes to light that nobody has written down yet, and {mate} sees it too. Show it up close and call it by its name: {what}"
 THEN = "Now the end of it, 60 words at most: {end}."
 SCHOOL = " From now on they belong to a school, {name}: {about} Show who or what brought them to it. {comes}"
-TAKES = """You read what a player says their character does and answer one question: which of these things does the character take on or buy by it? NOTHING if they only ask about it, look at it, think about it, steal it, or do something else.
+TAKES = """You read what a player says their character does and answer one question: which of these things does the character take on, buy or do by it? NOTHING if they only ask about it, look at it, think about it, steal it, or do something else.
 
 """ + "\n\n".join(f"The things: {things}\nWhat they do: {does}\nAnswer: {answer}" for things, does, answer in (
     ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I tell the clerk I'll count the lamps", "Count the lamps on Reed Street"),
@@ -51,7 +52,11 @@ TAKES = """You read what a player says their character does and answer one quest
     ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I sign for the night with the widow", "Sit with the widow until morning"),
     ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I walk to Reed Street to look at the lamps", "NOTHING"),
     ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I ask who bought the last weather vane", "NOTHING"),
-    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I slip the vane up my sleeve while nobody looks", "NOTHING")))
+    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I slip the vane up my sleeve while nobody looks", "NOTHING"),
+    ("Count the lamps on Reed Street; Copper Weather Vane; The Lantern Races", "I go to the races", "The Lantern Races"),
+    ("Count the lamps on Reed Street; Copper Weather Vane; Sell Jade Comb; Sell Horn Lantern", "I sell the comb for whatever it brings", "Sell Jade Comb"),
+    ("Count the lamps on Reed Street; Copper Weather Vane; Sell Jade Comb; Sell Horn Lantern", "I ask what it would bring if I sold the lantern", "NOTHING")))
+SELLS = re.compile(r"\b(?:sell|sold|trade|pawn|barter)", re.I)
 RECORDS = """{name} was in the middle of this: {title}. Only if {name} gave it up, ran off from it or betrayed it, one more line:
 LEFT | why"""
 
@@ -72,7 +77,14 @@ def errands(region: str, kind: str) -> dict[str, dict]:
 
 
 def _open(scene) -> dict[str, dict]:
-    return errands(scene.land["key"], of(scene)["errands"])
+    return errands(scene.land["key"], of(scene)["errands"]) | (errands(scene.land["key"], "openings") if "pay" in of(scene) else {})
+
+
+def opening(scene, at: int) -> dict:
+    """What opens for one day in this season."""
+    every, season = list(errands(scene.land["key"], "openings").values()), at // DAY // days.SEASON
+    random.Random(scene.world.reign).shuffle(every)
+    return every[season % len(every)]
 
 
 def home(scene) -> bool:
@@ -83,9 +95,10 @@ def home(scene) -> bool:
 
 def board(scene) -> list[dict]:
     """The three errands on offer. Duties and jobs are new every day; the ways stay until they have been tried, or whoever knows one is gone."""
-    data, world, every = scene.actor["data"], scene.world, list(_open(scene).values())
+    data, world, every = scene.actor["data"], scene.world, list(errands(scene.land["key"], of(scene)["errands"]).values())
     random.Random(f"{scene.actor['id']} {world.now // DAY if of(scene).get('pay') else ''}").shuffle(every)
-    return [one for one in every if one["title"] not in data.get("served", []) and (not one["who"] or not world.named(one["who"], "person")["state"])][:3]
+    today = [opening(scene, world.now)] if "pay" in of(scene) and days.great(world.now) == "opening" else []
+    return [one for one in today + every if one["title"] not in data.get("served", []) and (not one["who"] or not world.named(one["who"], "person")["state"])][:3 + len(today)]
 
 
 def offers(scene) -> str:
@@ -94,23 +107,28 @@ def offers(scene) -> str:
         return ""
     rows = [f"- {one['title']} ({one['place']}{', ' * ('pay' in kind) + _worth(kind, one)}): {one['about']}" for one in board(scene)]
     if "unit" in kind:
+        if mine := treasures.among(scene.items(scene.actor["id"])):
+            rows.append(f"{kind['clerk']} buys what {scene.actor['name']} has, for half its price: " + ", ".join(f"{item['name']} ({_half(scene, item)} {kind['unit']})" for item in mine))
         rows.append("For sale there this week: " + ", ".join(f"{one['name']} ({one['cost']} {kind['unit']})" for one in shelf(scene)))
     return kind["offers"].format(**kind) + "\n" + "\n".join(rows)
 
 
-def meant(scene, words: str, ask) -> tuple[str, str] | None:
-    """The errand that the player's own words take on, or what they buy: the kind of turn it is, and its name. Told as a story alone, nothing would come of it."""
+def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
+    """The errand that the player's own words take on, or what they buy or sell, or whatever ``more`` there is today: the kind of turn it is, and its name.
+    Told as a story alone, nothing would come of it."""
     kind = of(scene)
     if not kind or not home(scene) or scene.actor["data"].get("errand"):
         return None
     every = {one["title"]: ("errand", f"{one['title']} {one['place']} duty job errand") for one in board(scene)}
     if "unit" in kind:
-        every |= {one["name"]: ("buy", f"{one['name']} buy") for one in shelf(scene) if one["cost"] <= _has(scene)}
+        every |= {one["name"]: ("buy", f"{one['name']} buy") for one in shelf(scene) if one["cost"] <= has(scene)}
+        every |= {f"Sell {item['name']}": ("sell", item["name"]) for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
+    every |= more
     said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and"}
     if not any(said & set(re.findall(r"\w+", names.lower())) for _, names in every.values()):
         return None
     name = ask(TAKES, f"The things: {'; '.join(every)}\nWhat they do: {words}\nAnswer:", "root ::= " + " | ".join(json.dumps(one, ensure_ascii=False) for one in ("NOTHING", *every)))
-    return (every[name][0], name) if name in every else None
+    return (every[name][0], name.removeprefix("Sell ")) if name in every else None
 
 
 # An errand
@@ -130,7 +148,11 @@ def take(scene, marks: list[dict], title: str) -> str:
     one["data"]["served"] = [*one["data"].get("served", []), title][-len(every) // (2 if "pay" in kind else 1):]
     scene.on_go(marks, errand["place"])
     world.change(mate["id"], place=scene.place["id"])
-    one["data"]["errand"]["find"] = treasures.perhaps(world, treasures.FOUND[errand["danger"]], one["body"]["level"], scene.place["id"], scene.land["key"])
+    if opens := title in errands(scene.land["key"], "openings"):
+        days.over(world, kind["sale"]["at"], world.now // DAY)
+    one["data"]["errand"]["find"] = treasures.perhaps(world, 1 if opens else treasures.FOUND[errand["danger"]], one["body"]["level"], scene.place["id"], scene.land["key"])
+    if opens and (others := [other for other in days.able(world, scene.land, scene.place["id"]) if other["id"] != mate["id"]]):
+        one["data"]["errand"]["rival"] = mortal.chance.choice(others)["id"]
     pay = f" It pays {_worth(kind, errand)}." if "pay" in kind else ""
     return (f"({one['name']} {kind['took'].format(**kind)}: {title}. {errand['about']} {mate['name']} {kind['along']}.{pay} It is {clock_label(world.now)}. Write how the two of them come to "
             f"{errand['place']} and begin, what it is like, and at the end the first small sign that something is wrong. What is wrong, known to you alone: {wrong})")
@@ -147,6 +169,9 @@ def now(scene) -> str:
     if find:  # it is where they are by now
         with world.saving():
             world.change(there["id"], holder=scene.place["id"])
+            if rival := world.thing(on.get("rival")):
+                find += RIVAL.format(rival=rival["name"], act=mind.HOW[mind.does(rival, "weaker", world.bond(rival["id"], one["id"]))])
+                world.change(rival["id"], place=scene.place["id"])
     return "(" + (FRAME + PARTS[on["part"] - 1] + find).format(**on | {"name": one["name"], "mate": mate["name"], "about": _open(scene)[on["title"]]["about"], "how": how, "what": find and treasures.told([there])}) + ")"
 
 
@@ -218,7 +243,7 @@ def after(scene, called: list[list[str]], stumbles: int) -> list[dict]:
 
 # What merit and money buy
 
-def _has(scene) -> int:
+def has(scene) -> int:
     """What the character can pay with here."""
     data, unit = scene.actor["data"], of(scene).get("unit")
     return 0 if not unit else data.get("merit", 0) if unit == "merit" else data["coin"] // mortal.COINS[unit]
@@ -240,9 +265,14 @@ def swallow(scene, marks: list[dict]) -> str:
             f"Write what it tastes of, what it does in the body, in the image of {way['nature']}, and who has been watching.)")
 
 
+def worth(scene) -> int:
+    """How many gold taels the unit is worth that is paid with here."""
+    return 4 if of(scene)["unit"] == "merit" else 1
+
+
 def shelf(scene) -> list[dict]:
-    """What else is for sale this week: something to use up, a wonder and a weapon, each until it is sold. Gold taels are the price, and a merit is worth four."""
-    kind, world, unit = of(scene), scene.world, 4 if of(scene)["unit"] == "merit" else 1
+    """What else is for sale this week: something to use up, a wonder and a weapon, each until it is sold."""
+    kind, world, unit = of(scene), scene.world, worth(scene)
     week = random.Random(f"{world.reign} {kind['at']} {world.now // DAY // 7}")
     every, there = [treasures.draw(week, scene.actor["body"]["level"], each) for each in treasures.KINDS], treasures.there(world)
     every[0]["data"]["uses"] = 1  # sold one by one
@@ -268,6 +298,22 @@ def buy(scene, marks: list[dict], name: str) -> str:
     scene.on_time(marks, "20 minutes")
     return (f"({one['name']} has bought this at {kind['at']} for {this['cost']} {kind['unit']}, and has it now: {name}. {this['about']} It is {clock_label(world.now)}. "
             f"Write how it changes hands, whose it was before, what it looks like up close, and who has seen that {one['name']} can pay for such a thing.)")
+
+
+def _half(scene, item: dict) -> int:
+    return treasures.price(item) // worth(scene) // 2
+
+
+def sell(scene, marks: list[dict], name: str) -> str:
+    """One of the character's treasures, for half of what it is worth. Whoever keeps the counter has it then."""
+    world, one, kind = scene.world, scene.actor, of(scene)
+    item = next(each for each in treasures.among(scene.items(one["id"])) if each["name"] == name)
+    paid, clerk = _half(scene, item), world.named(kind["clerk"], "person")
+    pay(scene, marks, paid, name)
+    world.change(item["id"], f"Sold by {one['name']} to {clerk['name']}", holder=clerk["id"])
+    scene.on_time(marks, "20 minutes")
+    return (f"({one['name']} has sold this to {clerk['name']} at {kind['at']} for {paid} {kind['unit']}: {name}. {item['about']} It is {clock_label(world.now)}. "
+            f"Write how {clerk['name']} looks it over, what is said about where it comes from, and where it goes.)")
 
 
 def study(scene, marks: list[dict], question: str, meaning) -> str:
@@ -383,10 +429,11 @@ def view(scene) -> dict | None:
     one, data, level = scene.actor, scene.actor["data"], scene.actor["body"]["level"]
     on, here, unit, able = data.get("errand"), home(scene), kind.get("unit"), ripe(one)
     shown = lambda errand: {key: errand[key] for key in ("title", "about", "place", "hours", "danger", "who")} | {"pay": _worth(kind, errand)}
-    has = _has(scene)
+    mine = has(scene)
     return {"kind": data["trial"], "at": kind["at"], "home": here, "merit": data.get("merit", 0), "heat": data.get("heat", 0), "light": data.get("light", []), "ripe": able and ({"gate": mortal.REALMS[(level + 1) // 5]} if mortal.gate(level) and "open" not in data else scene.world.bodies.ahead(one)),
             "attained": data.get("attained", 0), "needed": thresholds()[level] if 0 < level < TOP else 0,
             "errand": on and {"title": on["title"], "about": _open(scene)[on["title"]]["about"], "mate": scene.world.thing(on["mate"])["name"]},
             "board": [shown(errand) for errand in board(scene)] if here and not on else [], "books": kind.get("books"), "chamber": kind.get("chamber"),
-            "costs": {what: {"text": f"{cost} {unit}", "can": has >= cost} for what, cost in kind.get("costs", {}).items()},
-            "shelf": [{"name": each["name"], "text": treasures.text(each), "cost": {"text": f"{each['cost']} {unit}", "can": has >= each["cost"]}} for each in shelf(scene)] if here and unit else []}
+            "costs": {what: {"text": f"{cost} {unit}", "can": mine >= cost} for what, cost in kind.get("costs", {}).items()},
+            "shelf": [{"name": each["name"], "text": treasures.text(each), "cost": {"text": f"{each['cost']} {unit}", "can": mine >= each["cost"]}} for each in shelf(scene)] if here and unit else [],
+            "buys": {item["name"]: f"{_half(scene, item)} {unit}" for item in treasures.among(scene.items(one["id"]))} if here and unit else {}}

@@ -215,7 +215,7 @@ async function main() {
     await ctx.loadPrefight(entry, entry.buffs, ['cast', `setup-choice:example_charge:${savedValues}`]);
     assert.deepEqual(json(entry.setupChoices.example_charge), expected);
     assert.deepEqual(json(ctx.serializePrefight(entry)), ['cast', `setup-choice:example_charge:${expected.join(',')}`]);
-    const rendered = entry.buffs.children[0].children.filter(row => row.children?.[1]?.children?.length);
+    const rendered = entry.buffs.children[0].children.filter(row => row.children?.[1]?.value);
     assert.deepEqual(rendered.map(row => Number(row.children[1].value)), expected);
     assert.ok(textIn(entry.buffs).some(text => /Saved setup choices were updated/.test(text)));
     assert.ok(textIn(entry.buffs).includes(current.help), 'help rendered from declaration as plain text');

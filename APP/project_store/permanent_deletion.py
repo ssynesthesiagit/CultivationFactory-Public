@@ -201,17 +201,10 @@ class PermanentProjectDeletion:
                 refuse("Character approval evidence belongs to another project; deletion or restore is unsafe.")
         return schema, {name: list(rows.values()) for name, rows in owned.items() if rows}
 
-    def require_allowed(self, conn, project_id, schema):
+    def require_allowed(self, conn, project_id):
         row = conn.execute("SELECT * FROM projects WHERE project_id=?", (project_id,)).fetchone()
         if row is None:
             refuse("No character project has that ID.", status=404)
-        archived = "character_library_archives" in schema and conn.execute("SELECT 1 FROM character_library_archives WHERE project_id=?", (project_id,)).fetchone()
-        lifecycle = conn.execute("SELECT persistence_state FROM character_builder_project_lifecycle WHERE project_id=?", (project_id,)).fetchone()
-        state = lifecycle[0] if lifecycle else None
-        finalized = conn.execute("SELECT 1 FROM character_creation_runs WHERE project_id=? AND status='CLEAN_AND_FINALIZED'", (project_id,)).fetchone()
-        status = str(row["status"]) if "status" in row.keys() else ""
-        if not archived and (state not in {"temporary", "saved_draft"} or finalized or status in {"active", "finished", "completed"}):
-            refuse("Archive a finished or active character before deleting it permanently.")
         active = conn.execute("SELECT 1 FROM character_creation_runs WHERE project_id=? AND status NOT IN ('CLEAN_AND_FINALIZED','CANCELLED','REVISED')", (project_id,)).fetchone()
         if active:
             refuse("Cancel or finish this character's active build before deleting it permanently.")
@@ -370,7 +363,7 @@ class PermanentProjectDeletion:
         try:
             with self.db.transaction() as conn:
                 schema, rows = self.snapshot(conn, project_id)
-                self.require_allowed(conn, project_id, schema)
+                self.require_allowed(conn, project_id)
                 roots = self.paths(project_id, rows)
                 backup, manifest = self.backup(project_id, schema, rows, roots)
                 stage = self.checked(f"backups/deleted-characters/.delete-{uuid.uuid4().hex}")

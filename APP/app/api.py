@@ -3208,6 +3208,8 @@ def create_app(
     def delete_character_library_project(project_id: str, body: dict[str, Any]) -> dict[str, Any]:
         if body.get("confirm_project_id") != project_id:
             raise FoundryError("PROJECT_DELETE_CONFIRMATION_REQUIRED", "Confirm the exact character project before deleting it.", status_code=400)
+        if name := app.state.living_in_story(project_id):
+            raise FoundryError("PROJECT_LIVES_IN_STORY", f"{name} lives in The Story. Delete the life there.", status_code=409)
         return deletion_queue.request(project_id, requested_by=principal.principal_id, confirmation=body["confirm_project_id"])
 
     @app.post("/api/character-library/{project_id}/undo-delete")

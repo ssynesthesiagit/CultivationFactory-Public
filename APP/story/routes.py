@@ -32,6 +32,13 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         """The world that something is in."""
         return worlds()[thing // SPAN]
 
+    def living(project: str) -> str | None:
+        """Whose character this is in The Story, while that life goes on."""
+        every = worlds() if folder.exists() else []
+        return next((one["name"] for game in every for one in game.world.things("kind='player' AND state!='gone'") if one["data"].get("project") == project), None)
+
+    app.state.living_in_story = living
+
     app.mount("/story/static", StaticFiles(directory=STATIC), name="story-static")
 
     @app.get("/story", include_in_schema=False)

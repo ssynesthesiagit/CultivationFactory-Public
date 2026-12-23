@@ -31,8 +31,18 @@
   ],
   "standing": {
     "refused": {"page": "Becoming sectless", "errands": "ways", "at": "Three Lanterns House"},
-    "sectless": {"page": "Living without papers", "errands": "jobs", "at": "The Green Lamp", "clerk": "Granny Moth", "books": "The Dead Letter Room", "chamber": "The Dry Cistern", "mates": ["Wen the Kite", "Half-Ear Rong", "Seamstress Cao"]},
-    "disciple": {"page": "Granary disciples", "errands": "duties", "at": "Merit Hall", "clerk": "Ledger Uncle Bo", "books": "Scripture Pavilion", "chamber": "The Spirit Chambers", "mat": "Disciples' Terrace"}
+    "sectless": {"page": "Living without papers", "errands": "jobs", "at": "The Green Lamp", "clerk": "Granny Moth", "books": "The Dead Letter Room", "chamber": "The Dry Cistern", "mates": ["Wen the Kite", "Half-Ear Rong", "Seamstress Cao"],
+      "bouts": {"name": "Low Water", "at": "The Old Lock", "hour": 22, "host": "the Wet Rope", "comer": "Loose cultivator without papers, come up the canal on a salt boat",
+        "about": "A lock chamber that the town gave up, deep as a house and green to the rim, is drained for one night. The Wet Rope hangs lamps down the walls and takes the bets. Two go down the ladder, and the sluice is opened a hand's breadth when they begin, so whoever takes long fights in water to the chest.",
+        "between": "They have an hour on an upturned boat, with a bottle that somebody hands them"},
+      "sale": {"name": "The Sleeve Sale", "at": "The Green Lamp", "hour": 23, "host": "Granny Moth", "comer": "Loose cultivator without papers, come up the canal on a salt boat",
+        "about": "Things that nobody could sell by daylight, one after the other on an upturned bucket. No figure is said aloud: whoever bids puts a hand into Granny Moth's sleeve and presses it on her fingers, and she goes from sleeve to sleeve until one is left. Then she says what the last but one had offered, so that both have to live with it."}},
+    "disciple": {"page": "Granary disciples", "errands": "duties", "at": "Merit Hall", "clerk": "Ledger Uncle Bo", "books": "Scripture Pavilion", "chamber": "The Spirit Chambers", "mat": "Disciples' Terrace",
+      "bouts": {"name": "The Threshing", "at": "The Threshing Floor", "hour": 12, "host": "Elder Fan", "comer": "Outer disciple from another terrace", "healed": true,
+        "about": "A round floor of black stone with a rope around it, and the whole outer sect on the steps of the terrace above. Each is weighed on the rice scale before a bout and after it, and Elder Fan has the difference written down. Whoever goes down is called chaff and sweeps the floor.",
+        "between": "The dispensary closes their wounds with cold paste and gives them a bowl of broth, and an hour later they are whole again"},
+      "sale": {"name": "The Chaff Sale", "at": "Merit Hall", "hour": 20, "host": "Ledger Uncle Bo", "comer": "Outer disciple from another terrace",
+        "about": "After the lamps are called in, what was left behind by disciples who are no longer on the roll is sold over the counter. Ledger Uncle Bo reads out each thing with the name it belonged to, and leaves a pause where people might ask. They bid by laying merit tallies on the rice scale, until nobody lays another."}}
   },
   "hunters": [
     "an inspector of the Jade Curtain, a green cap with excellent manners, who mentions one of their relatives by name",
@@ -74,6 +84,8 @@
     {"name": "The Count Tower", "in": "White Lotus Cloud Granary", "about": "A drum on a scaffold of black wood. A thousand people step, bend and eat to it."},
     {"name": "The Lower Terraces", "in": "White Lotus Cloud Granary", "about": "Wet rice to the horizon, step below step, under a drizzle that is only what runs off from above."},
     {"name": "The Seventh Fence", "in": "White Lotus Cloud Granary", "about": "Here the lit terraces end. A rope, a row of paper seals, a guard who stands with their back to it, and above it rice that is harvested at night."},
+    {"name": "The Threshing Floor", "in": "White Lotus Cloud Granary", "about": "A round floor of black stone on a terrace of its own, worn hollow in the middle, with a rope around it and a rice scale beside the gap. In autumn it is used for grain."},
+    {"name": "The Old Lock", "in": "Baizha", "about": "A lock chamber behind the drying sheds that the town gave up, deep as a house, with a rotten gate, an iron ladder and black water that belongs to the Wet Rope."},
     {"name": "The Tow Road", "about": "The road along the canal, beaten hard by oxen, with a shrine at every lock and somebody's bundle in every ditch."},
     {"name": "Nine Stoves", "about": "A rice village half a day up the canal: nine smoking roofs, one well, and dogs that have stopped barking."}
   ],

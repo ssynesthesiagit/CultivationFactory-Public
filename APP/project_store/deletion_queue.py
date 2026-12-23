@@ -181,10 +181,6 @@ class ProjectDeletionQueue:
                 return {"project_id": project_id, "queued": True}
             if conn.execute("SELECT 1 FROM projects WHERE project_id=?", (project_id,)).fetchone() is None:
                 refuse("No character project has that ID.", status=404)
-            archived = conn.execute("SELECT 1 FROM character_library_archives WHERE project_id=?", (project_id,)).fetchone()
-            lifecycle = conn.execute("SELECT persistence_state FROM character_builder_project_lifecycle WHERE project_id=?", (project_id,)).fetchone()
-            if not archived and (not lifecycle or lifecycle[0] not in {"temporary", "saved_draft"}):
-                refuse("Archive a finished or active character before deleting it permanently.")
             conn.execute(f"""INSERT INTO {TABLE}(project_id,requested_by,requested_at,confirmation,status)
                 VALUES(?,?,?,?,'queued') ON CONFLICT(project_id) DO UPDATE SET
                 requested_by=excluded.requested_by,requested_at=excluded.requested_at,

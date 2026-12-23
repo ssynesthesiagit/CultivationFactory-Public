@@ -121,7 +121,7 @@ test("in-place library updates preserve deferred-delete controls and disclosures
   const main = card.querySelector(".card-main");
   const advanced = card.querySelector(".character-card-advanced");
   advanced.open = true;
-  assert.match(flatten(card), /Delete permanently/);
+  assert.match(flatten(card), /Delete/);
   assert.equal(main.getAttribute("role"), "button");
   const queued = {...character, deletion_status: "queued", deletion_reason: "Hidden until restart"};
   assert.equal(sandbox.gmUpdateCharacterLibraryCard(card, queued), card);
@@ -130,14 +130,14 @@ test("in-place library updates preserve deferred-delete controls and disclosures
   assert.match(flatten(card), /Undo delete/);
   assert.match(flatten(card), /Hidden until restart/);
   assert.match(flatten(card), /Will be deleted when the Factory next restarts/);
-  assert.doesNotMatch(flatten(card.querySelector(".character-card-actions")), /Delete permanently|Resume draft|Continue build/);
+  assert.doesNotMatch(flatten(card.querySelector(".character-card-actions")), /Delete|Resume draft|Continue build/);
   assert.equal(main.getAttribute("role"), null);
   assert.equal(main.onclick, null);
   assert.equal(main.onkeydown, null);
   sandbox.gmUpdateCharacterLibraryCard(card, character);
   assert.equal(main.getAttribute("role"), "button");
   assert.equal(typeof main.onclick, "function");
-  assert.match(flatten(card), /Delete permanently/);
+  assert.match(flatten(card), /Delete/);
   assert.doesNotMatch(flatten(card), /Undo delete|Hidden until restart/);
   assert.equal(advanced.open, true);
 });

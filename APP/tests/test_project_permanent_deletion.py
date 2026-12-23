@@ -143,7 +143,7 @@ def test_restore_preserves_library_revision_and_future_trigger_updates(fresh_db)
 
 
 @pytest.mark.parametrize("state,status,archived,allowed", [
-    ("completed", "CLEAN_AND_FINALIZED", False, False),
+    ("completed", "CLEAN_AND_FINALIZED", False, True),
     ("completed", "CLEAN_AND_FINALIZED", True, True),
     ("saved_draft", "WAITING_FOR_RESPONSE", False, False),
 ])
@@ -161,9 +161,3 @@ def test_eligibility(fresh_db, state, status, archived, allowed):
         assert not (fresh_db.settings.data_dir / "backups/deleted-characters").exists()
 
 
-def test_active_project_requires_archive(fresh_db):
-    store = seed(fresh_db, state="saved_draft")
-    with fresh_db.transaction() as conn:
-        conn.execute("UPDATE projects SET status='active' WHERE project_id='00000000-0000-4000-8000-000000000001'")
-    with pytest.raises(FoundryError):
-        store.delete_project_permanently("00000000-0000-4000-8000-000000000001")

@@ -7908,23 +7908,20 @@ function gmBuildCharacterLibraryCardActions(card, character) {
     }, false));
     return;
   }
-  const persistence = (character.lifecycle || character.builder_lifecycle || {}).persistence_state;
-  if (character.archived_at || persistence === "temporary" || persistence === "saved_draft") {
-    actions.appendChild(recoveryActionButton("Delete permanently", async () => {
-      const displayName = card.querySelector(".character-card-name").textContent;
-      if (!window.confirm(`Delete “${displayName}” permanently when the Factory next restarts? This hides the character now and removes this character and its build history at the next restart. Until then, choose “Show archived and hidden characters” and “Undo delete” to cancel. A complete backup is kept in backups/deleted-characters and can be restored by the owner.`)) return;
-      try {
-        await api(`/api/character-library/${encodeURIComponent(character.project_id)}/delete-permanently`, {
-          method: "POST", body: JSON.stringify({confirm_project_id: character.project_id}),
-        });
-        if (selectedProject === character.project_id) {
-          selectedProject = null;
-          clearNode(document.getElementById("ownerCharacterSheet"));
-        }
-        await loadProjects();
-      } catch (error) { window.alert(error.message || "The character could not be deleted."); }
-    }, false));
-  }
+  actions.appendChild(recoveryActionButton("Delete", async () => {
+    const displayName = card.querySelector(".character-card-name").textContent;
+    if (!window.confirm(`Delete “${displayName}”? It disappears now and is gone for good when the game next restarts. Until then “Show deleted characters” can bring it back.`)) return;
+    try {
+      await api(`/api/character-library/${encodeURIComponent(character.project_id)}/delete-permanently`, {
+        method: "POST", body: JSON.stringify({confirm_project_id: character.project_id}),
+      });
+      if (selectedProject === character.project_id) {
+        selectedProject = null;
+        clearNode(document.getElementById("ownerCharacterSheet"));
+      }
+      await loadProjects();
+    } catch (error) { window.alert(error.message || "The character could not be deleted."); }
+  }, false));
 }
 
 function gmCreateCharacterLibraryCard(character) {
@@ -8060,7 +8057,7 @@ let showArchivedLibraryCharacters = false;
 document.getElementById("showArchivedCharacters").onclick = async () => {
   showArchivedLibraryCharacters = !showArchivedLibraryCharacters;
   const button = document.getElementById("showArchivedCharacters");
-  button.textContent = showArchivedLibraryCharacters ? "Hide archived and hidden characters" : "Show archived and hidden characters";
+  button.textContent = showArchivedLibraryCharacters ? "Hide deleted characters" : "Show deleted characters";
   button.setAttribute("aria-pressed", String(showArchivedLibraryCharacters));
   await renderCharacterLibrary();
 };
