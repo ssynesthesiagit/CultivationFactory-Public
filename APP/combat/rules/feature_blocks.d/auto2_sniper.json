@@ -1,8 +1,10 @@
 {
   "features": {
     "TAL_SNIPER_FAR_SHOT": {
-      "block": "sniper_precision",
-      "kind": "far"
+      "block": "attack_mode_removal",
+      "remove": [
+        "DISADVANTAGE:long_range"
+      ]
     },
     "tianxia.talent.sniper.perfect_shot_bonus_action_expend_focus": {
       "block": "sniper_precision",

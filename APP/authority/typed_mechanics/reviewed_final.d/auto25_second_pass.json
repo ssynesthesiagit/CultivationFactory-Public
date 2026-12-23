@@ -13,7 +13,51 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DRUNKEN_STYLE_REELING_STEP"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "off_rhythm",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ],
+        "on_success": []
+       },
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 15,
+        "distance_by_cl": [
+         [
+          1,
+          4,
+          15
+         ],
+         [
+          5,
+          20,
+          25
+         ]
+        ],
+        "label": "Reeling Step",
+        "no_oa_from_target": true
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.drunken_style.chaos_step_awakening_realm_evolution": {
    "text_sha256": "66f758b92797f870a999da10fa83c854ce424a3af0f76507975b133ad416aeed",

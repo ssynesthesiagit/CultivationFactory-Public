@@ -108,27 +108,16 @@
    "text_sha256": "4d2b35549f686b3d71718aba71aea965ee3be70426945158af8840c7ab90be30",
    "effects": [
     {
-     "type": "shield_skate",
+     "type": "speed",
      "applies_to": "self",
      "flat": 20,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:53",
-     "effects": [
-      {
-       "type": "speed",
-       "applies_to": "self",
-       "flat": 20,
-       "formula": "none",
-       "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:53"
-      }
-     ]
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "condition",
+     "condition": "ignore_difficult",
+     "applies_to": "self",
+     "duration": "until_end_of_turn"
     }
    ],
    "cost": [],
@@ -138,12 +127,17 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When moving down an incline or taking the Dash action"
+    "trigger": "When moving down an incline or taking the Dash action",
+    "requires_shield": true
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "self"
    }
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#riding_the_falling_star": {

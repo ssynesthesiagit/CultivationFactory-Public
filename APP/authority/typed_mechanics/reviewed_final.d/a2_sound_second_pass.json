@@ -37,15 +37,17 @@
   "tianxia.talent.sound.tremor_listening_silent_step_between_notes#silent_step_between_notes": {
    "text_sha256": "6f53be582c1410e3a6827836a8066addfbf45518090b1cb1e22394f2bd9d3efe",
    "activation": {
-    "economy": "passive"
+    "economy": "no_action",
+    "trigger_reading": {
+     "kind": "own_action",
+     "action": "dodge"
+    }
    },
    "effects": [
     {
      "type": "movement",
      "applies_to": "self",
-     "distance_ft": 5,
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:58"
+     "distance_ft": 5
     }
    ],
    "modifier": null,
@@ -56,7 +58,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   }
  }
 }

@@ -13,9 +13,6 @@
         }
       ],
       "text_sha256": "ef51318d3a854daa0117b733321385a897ce53debd61b6c5d13666e2a61029f0"
-    },
-    "tianxia.talent.sound.tremor_listening_silent_step_between_notes#silent_step_between_notes": {
-      "block": "sound_silent_step"
     }
   }
 }

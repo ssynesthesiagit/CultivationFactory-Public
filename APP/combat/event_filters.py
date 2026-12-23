@@ -106,8 +106,18 @@ def _holds_state(engine: Any, owner: Any, name: str) -> bool:
     return active(engine, owner, name) is not None
 
 
+def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
+    """The line's limits on the owner alone: they hold or not whatever the event is."""
+    return not (line.get("while") and not _holds_state(engine, owner, line["while"])
+                or line.get("own_turn") and engine.state.current_actor_id != owner.entity_id
+                or line.get("walked_ft") and walked_ft(engine, owner) < line["walked_ft"]
+                or line.get("self") and not _in_state(engine, owner, owner, line["self"]))
+
+
 def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -> bool:
     """Whether the event is one the line names."""
+    if not ready(engine, owner, line):
+        return False
     actor, subject = event.get("actor"), event.get("subject") or event.get("actor")
     if line.get("by") and not _related(owner, actor, line["by"]) or line.get("on") and not _related(owner, subject, line["on"]):
         return False
@@ -124,8 +134,6 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
                 or line.get("of") and typed.get("source") not in line["of"] \
                 or line.get("scoped") and not (wanted.get("weapon") and attack or typed.get("aspect") in wanted["aspects"]):
             return False
-    if line.get("while") and not _holds_state(engine, owner, line["while"]):
-        return False
     if line.get("melee") and event.get("ranged"):
         return False
     if line.get("types") and str(event.get("damage_type") or "").lower() not in line["types"]:
@@ -133,12 +141,6 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     if line.get("against") and not set(line["against"]) & {str(name).lower() for name in event.get("against") or ()}:
         return False
     if line.get("abilities") and str(event.get("ability") or "").upper()[:3] not in line["abilities"]:
-        return False
-    if line.get("own_turn") and engine.state.current_actor_id != owner.entity_id:
-        return False
-    if line.get("walked_ft") and walked_ft(engine, owner) < line["walked_ft"]:
-        return False
-    if line.get("self") and not _in_state(engine, owner, owner, line["self"]):
         return False
     if line.get("subject") and not _in_state(engine, owner, subject, line["subject"]):
         return False

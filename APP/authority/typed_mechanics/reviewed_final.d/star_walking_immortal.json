@@ -24,7 +24,15 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp"
+     ],
+     "plus_ft": 20
+    }
+   ]
   }
  }
 }

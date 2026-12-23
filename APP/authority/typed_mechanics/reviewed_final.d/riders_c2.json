@@ -3591,7 +3591,7 @@
     "text_sha256": "6c171b81d9747ae1e1fce260a3f9a51fdd8e527fe3f0fbd913897ac3c85b9cb5"
    },
    "activation": {
-    "economy": "bonus_action",
+    "economy": "passive",
     "trigger": "Dropping a meaningful enemy (CR ≥ ½ CL, or any real combatant) to 0 HP",
     "requirement": null,
     "source": "model_v2"
@@ -3607,9 +3607,24 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "cl",
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "by": "self",
+     "on": "enemy"
+    }
+   ],
    "text_sha256": "6c171b81d9747ae1e1fce260a3f9a51fdd8e527fe3f0fbd913897ac3c85b9cb5",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.berserker.great_destroyer_ruin": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -20,10 +20,6 @@
       "block": "hidden_eye",
       "kind": "stealth_surge"
     },
-    "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#adroit_focus": {
-      "block": "hidden_eye",
-      "kind": "adroit_focus"
-    },
     "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft": {
       "block": "hidden_eye",
       "kind": "cooperative_stealth"
@@ -39,10 +35,6 @@
     "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#empirical_tracker": {
       "block": "hidden_eye",
       "kind": "empirical_tracker"
-    },
-    "tianxia.talent.the_hidden_eye.heaven_keeps_no_secret_from_the_patient_eye_absolute_exposure_assassination_mark": {
-      "block": "hidden_eye",
-      "kind": "patient_eye"
     },
     "TAL_THE_HIDDEN_EYE_MAGICAL_COGNIZANCE": {
       "block": "hidden_eye",

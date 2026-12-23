@@ -9,7 +9,41 @@
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb"
+      },
+      {
+       "type": "if_marked",
+       "mark": "Stellar Mark",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "aspects": [
+      "tianxia.aspect.stars"
+     ],
+     "types": [
+      "radiant",
+      "force",
+      "cold"
+     ],
+     "limit": "once_per_turn"
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,
@@ -24,7 +58,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.seven-star-battle-rhythm": {
    "text_sha256": "d3d1df1c242f7152071dacedc0cd2d242593630ad88d55f9cc8761a44796198d",
@@ -34,7 +68,28 @@
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "effects": [
+      {
+       "type": "roll_modifier",
+       "applies_to": "self",
+       "roll": "attack",
+       "amount": 1,
+       "consume": "next",
+       "duration": "until_end_of_turn"
+      }
+     ],
+     "by": "self",
+     "watcher": "self",
+     "of": [
+      "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp",
+      "tianxia.talent.stars.comets_anchors_seven_star_steps#seven_star_step"
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,
@@ -49,7 +104,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

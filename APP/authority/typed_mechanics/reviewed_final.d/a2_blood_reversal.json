@@ -4,18 +4,49 @@
   "insight.legacy-blood-reversal": {
    "text_sha256": "13ff64739ea8f727be8f8a62a10825bfd81904caa45ce53737d1fb80fd0d26ff",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "aspects": [
+        "tianxia.aspect.blood"
+       ]
+      }
+     },
+     {
+      "kind": "own_save_failed",
+      "where": {
+       "aspects": [
+        "tianxia.aspect.blood"
+       ]
+      }
+     }
+    ]
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "healing",
+     "applies_to": "self",
+     "formula": "pb+key"
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
-   "use_limit": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -24,7 +55,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   }
  }
 }

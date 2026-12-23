@@ -157,42 +157,29 @@
    "text_sha256": "b9b618ee126477fca751e76a4a859f00c53b801dda2bf72f0f496b3279d88da4",
    "effects": [
     {
-     "type": "pull_back_safely",
-     "applies_to": "self",
-     "expires_on": "START_OF_SOURCE_NEXT_TURN",
-     "label": "weapon pulled back safely",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:51",
-     "origin": "reviewed"
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "of": [
+      "tianxia.mortal.weapon.jie_bian",
+      "tianxia.mortal.weapon.liu_xing_chui",
+      "tianxia.mortal.weapon.san_jie_gun"
+     ],
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "side": "target"
+       },
+       "on": "Opportunity Attacks against you",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
     }
    ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "attacker",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:51",
-      "flat": 0,
-      "formula": "none",
-      "on": "the next opportunity attack against you",
-      "origin": "model_v2",
-      "roll_target": null,
-      "type": "disadvantage"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_attack",
-    "source": "model_v2",
-    "targets": [],
-    "when": "miss"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,

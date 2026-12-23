@@ -3731,30 +3731,8 @@
   },
   "tianxia.talent.shield.projected_shield_face_returning_shield_disc#projected_shield_face": {
    "text_sha256": "592e3a6a0e44e58c90bbdbcd9ec783c670072639185918db4c344a5d5ea47b7f",
-   "effects": [
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:61"
-    }
-   ],
-   "modifier": {
-    "add_range_ft": 15,
-    "area_size_ft": 15,
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Cover Ally",
-     "Flexible Cover",
-     "Active Defense"
-    ],
-    "when": "use"
-   },
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": "Active Defense, Deflect, Cover Ally, Flexible Cover",
@@ -3767,7 +3745,27 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_SHIELD_COVER_ALLY"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "trigger": "any ally within your melee reach",
+       "requirement": "Wielding a Shield",
+       "source": "riders_lane9",
+       "trigger_reading": {
+        "kind": "ally_attacked",
+        "range_ft": 15
+       }
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.shield.greater_deflect_focus": {
    "text_sha256": "1d492fd6bd841ae4f414fe3d0bd6d16916bf71c33a5ecfc3808a5fbeb405ab44",

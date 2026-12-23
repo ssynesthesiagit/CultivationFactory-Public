@@ -16,10 +16,6 @@
    "block": "warleader_known",
    "talent": "command_responses"
   },
-  "tianxia.talent.warleader.core_shouts_morale_miracles#master_s_presence": {
-   "block": "warleader_known",
-   "talent": "master_s_presence"
-  },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#ordered_retreat": {
    "block": "warleader_known",
    "talent": "ordered_retreat"

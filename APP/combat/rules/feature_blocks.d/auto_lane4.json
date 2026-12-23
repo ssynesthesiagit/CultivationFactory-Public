@@ -1,8 +1,16 @@
 {
   "features": {
     "tianxia.talent.air.breath_braced_body_sleeve_fan_method_breath_current": {
-      "block": "lane4_save",
-      "kind": "braced_body"
+      "block": "save_bonus",
+      "abilities": [
+        "STR",
+        "DEX"
+      ],
+      "against": [
+        "forced_movement",
+        "prone"
+      ],
+      "bonus": "pb"
     },
     "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture#perfect_posture": {
       "block": "lane4_save",

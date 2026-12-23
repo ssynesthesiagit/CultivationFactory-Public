@@ -600,3 +600,9 @@ APP/tests/test_foundation_states.py	Each one-minute Perfected Foundation state a
 APP/tests/test_hit_rider_powers.py	powers that add damage, a condition or a choice to a hit do so in a real fight	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d/powers.json
 APP/tests/test_guard_powers.py	powers that answer an attack or an ally in danger change the damage or outcome by the printed amount	APP/combat/typed_reactions.py; reviewed_final.d
 APP/tests/test_hit_rider_powers_2.py	the second table of powers that ride on a hit, a kill, a save or a spent mark does what the Bible prints in a real fight	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_events.py	pools, marks and bonuses that hold at an event or in a state fire in a real fight and only then	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_forms.py	powers that hold while a form or aura is up do what the Bible prints, and stop without it	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_moves.py	powers that move someone move them the printed feet at the printed moment	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_traditions.py	Spirit Tradition features fire at their printed price in a real fight	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_upgrades.py	abilities that change another ability change it by the printed amount	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_weapons.py	weapon, stance and save passives give the printed numbers in a real fight	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d

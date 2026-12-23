@@ -1416,19 +1416,120 @@
        "origin": "reviewed"
       },
       {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "ability checks using one chosen ability",
-       "duration": "concentration",
-       "roll_target": null,
+       "type": "choose_effects",
+       "name": "Marked by the Ledger",
+       "count": 1,
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:89",
-       "origin": "reviewed"
+       "options": [
+        {
+         "label": "Strength checks",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "STR"
+            ]
+           },
+           "duration": "concentration",
+           "on": "Strength checks",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:89"
+          }
+         ]
+        },
+        {
+         "label": "Dexterity checks",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "DEX"
+            ]
+           },
+           "duration": "concentration",
+           "on": "Dexterity checks",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:89"
+          }
+         ]
+        },
+        {
+         "label": "Constitution checks",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "CON"
+            ]
+           },
+           "duration": "concentration",
+           "on": "Constitution checks",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:89"
+          }
+         ]
+        },
+        {
+         "label": "Intelligence checks",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "INT"
+            ]
+           },
+           "duration": "concentration",
+           "on": "Intelligence checks",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:89"
+          }
+         ]
+        },
+        {
+         "label": "Wisdom checks",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "WIS"
+            ]
+           },
+           "duration": "concentration",
+           "on": "Wisdom checks",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:89"
+          }
+         ]
+        },
+        {
+         "label": "Charisma checks",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "CHA"
+            ]
+           },
+           "duration": "concentration",
+           "on": "Charisma checks",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:89"
+          }
+         ]
+        }
+       ]
       }
      ],
      "type": "save",

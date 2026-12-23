@@ -8,10 +8,6 @@
       "block": "weapons_talent",
       "kind": "iron_against_iron"
     },
-    "tianxia.talent.weapons.soft_weapon_discipline": {
-      "block": "weapons_talent",
-      "kind": "soft_weapon_discipline"
-    },
     "tianxia.talent.weapons.foundation_arsenal_mastery#shifting_grip_scripture": {
       "block": "weapons_talent",
       "kind": "shifting_grip_scripture"

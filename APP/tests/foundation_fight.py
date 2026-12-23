@@ -59,12 +59,12 @@ class Fight:
     def me_hits(self, button="Unarmed Strike"): self._strike(15, button); self.show("I hit")
     def me_misses(self): self.foe.armor_class = 40; self._strike(2); self.foe.armor_class = 10; self.show("I miss")
     def me_uses(self, name, target=None): self.e.state.current_actor_id = ME; ready(self.e); use(self.e, name, target); self.show("I use " + name)
-    def foe_hits(self, damage=24, kind="SLASHING", who=ME, die=19, reach=5):
+    def foe_hits(self, damage=24, kind="SLASHING", who=ME, die=19, reach=5, source="test:attack"):
         self.me.reaction_available = True; self.e.state.current_actor_id = FOE; script(self.e, [die, 4])
-        spec = {"attack_bonus": 40 if die > 2 else -40, "damage": DiceSpec(count=1, sides=4, modifier=damage - 4), "damage_type": kind, "reach_ft": reach}
+        spec = {"attack_bonus": 40 if die > 2 else -40, "damage": DiceSpec(count=1, sides=4, modifier=damage - 4), "damage_type": kind, "reach_ft": reach, "source_definition_id": source}
         i = ActionIntent(intent_id="x", decision_id="d", candidate_id="c", state_version=self.e.state.state_version, actor_id=FOE, target_ids=(who,))
         self.e._active_intent = i
-        hit = self.e._resolve_attack_spec(self.foe, self.e.state.actors[who], spec, i, source_definition_id="test:attack", attack_index=1)
+        hit = self.e._resolve_attack_spec(self.foe, self.e.state.actors[who], spec, i, source_definition_id=source, attack_index=1)
         if not hit: typed_reactions.on_attack_missed(self.e, self.foe, self.e.state.actors[who], spec, i)
         self.e._active_intent = None; self.show(f"foe attacks {who.split('.')[-1]} for {damage} {kind}" if die > 2 else "foe misses")
     def foe_misses(self, who=ME): self.foe_hits(who=who, die=2)

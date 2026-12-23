@@ -271,14 +271,22 @@
    "target": null,
    "effects": [
     {
-     "type": "ac_bonus",
+     "type": "if_creature_kind",
      "applies_to": "ally",
-     "flat": 2,
-     "formula": "none",
-     "on": "your undead",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:106",
-     "origin": "reviewed"
+     "kinds": [
+      "undead"
+     ],
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "ally",
+       "flat": 2,
+       "formula": "none",
+       "on": "your undead",
+       "duration": "one_minute",
+       "origin": "reviewed"
+      }
+     ]
     },
     {
      "type": "resistance",
@@ -293,7 +301,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:107",
      "origin": "reviewed"
     },
     {
@@ -311,7 +318,6 @@
      "distance_ft": 0,
      "on": "death saving throws",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:107",
      "origin": "reviewed"
     },
     {
@@ -349,32 +355,27 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:107",
            "origin": "reviewed"
           },
           {
            "type": "mark",
            "mark": "Grave Mark",
            "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:107",
            "origin": "reviewed"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:107",
            "origin": "reviewed"
           }
          ],
-         "origin": "reviewed",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:107"
+         "origin": "reviewed"
         }
        ]
       }
      ],
      "follows_owner": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:104",
      "origin": "reviewed",
      "inside": [
       {
@@ -387,7 +388,8 @@
      ]
     }
    ],
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#deathly_passage": {
    "text_sha256": "05e7804acfd5b9a4ba765785ccf80d44b9db36bf307bf3cec0886e61d4c42c56",

@@ -1568,21 +1568,42 @@
    "modifier": null,
    "effects": [
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:76"
+     "type": "spend_mark",
+     "mark": "Burden Mark",
+     "applies_to": "attacker"
     },
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:77",
-     "origin": "reviewed"
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ]
+    },
+    {
+     "type": "roll_modifier",
+     "applies_to": "attacker",
+     "roll": "attack",
+     "mode": "DISADVANTAGE",
+     "consume": "next"
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "reaction",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a marked creature hits with a weapon attack"
+    "trigger": "When a marked creature hits with a weapon attack",
+    "trigger_reading": [
+     {
+      "kind": "hit",
+      "requires_mark": "Burden Mark",
+      "where": {
+       "weapon": true
+      }
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -1592,7 +1613,8 @@
    },
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
-   ]
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp": {
    "effects": [

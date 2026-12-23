@@ -29,12 +29,28 @@
   "insight.red-execution-discipline": {
    "text_sha256": "53e8f25f4631c7b211c2428a968247e76600855d9631c9f76d69f7c5e73417a6",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": [
+     {
+      "kind": "any_drop_to_zero",
+      "where": {
+       "on": "enemy"
+      },
+      "requires_mark": "Execution Mark"
+     }
+    ]
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:core.martial_focus",
+     "flat": 1
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,
@@ -49,7 +65,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "insight.resonance-breaker": {
    "text_sha256": "1f40c4a2eebd36a89660e825c167c2360ad564db1c1587dc8b71eb05435c7181",

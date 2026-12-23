@@ -1,9 +1,5 @@
 {
  "features": {
-  "tianxia.talent.beastmastery.ten_thousand_beast_procession_tamer_sovereign_form": {
-   "block": "beastmastery_pack",
-   "kind": "procession"
-  },
   "tianxia.talent.beastmastery.call_across_the_wild_worlds_sovereign_pack_mind": {
    "block": "beastmastery_pack",
    "kind": "sovereign_pack_mind"

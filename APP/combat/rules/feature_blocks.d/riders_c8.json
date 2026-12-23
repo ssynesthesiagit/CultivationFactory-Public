@@ -18,15 +18,6 @@
    "kind": "ancestral_ascension",
    "keeps_compiling": true
   },
-  "tianxia.tradition.spirit.black_current_walker.feature.turn_the_pursuer": {
-   "block": "spirit_tradition",
-   "kind": "turn_the_pursuer"
-  },
-  "tianxia.tradition.spirit.black_current_walker.feature.no_bank_holds_the_river": {
-   "block": "spirit_tradition",
-   "kind": "no_bank_holds_the_river",
-   "keeps_compiling": true
-  },
   "tianxia.tradition.spirit.black_current_walker.feature.procession_of_the_black_river": {
    "block": "spirit_tradition",
    "kind": "procession_of_the_black_river",
@@ -36,10 +27,6 @@
    "block": "spirit_tradition",
    "kind": "wick_of_the_self",
    "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.candlemaker.feature.last_flame": {
-   "block": "spirit_tradition",
-   "kind": "last_flame"
   },
   "tianxia.tradition.spirit.candlemaker.feature.thousand_year_lantern": {
    "block": "spirit_tradition",
@@ -65,8 +52,13 @@
    "kind": "turn_the_compass"
   },
   "tianxia.tradition.spirit.compass_breaking_hand.feature.no_fixed_compass": {
-   "block": "spirit_tradition",
-   "kind": "no_fixed_compass"
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10
+    }
+   ]
   },
   "tianxia.tradition.spirit.compass_breaking_hand.feature.heaven_has_no_fixed_north": {
    "block": "spirit_tradition",
@@ -82,10 +74,6 @@
    "block": "spirit_tradition",
    "kind": "stolen_dreams"
   },
-  "tianxia.tradition.spirit.dreamweaver.feature.dream_stitch": {
-   "block": "spirit_tradition",
-   "kind": "dream_stitch"
-  },
   "tianxia.tradition.spirit.dreamweaver.feature.unreality_bites_back": {
    "block": "spirit_tradition",
    "kind": "unreality_bites_back"
@@ -93,14 +81,6 @@
   "tianxia.tradition.spirit.dreamweaver.feature.eternal_dream_refuge": {
    "block": "spirit_tradition",
    "kind": "eternal_dream_refuge"
-  },
-  "tianxia.tradition.spirit.echo_scribe.feature.written_rebuke": {
-   "block": "spirit_tradition",
-   "kind": "written_rebuke"
-  },
-  "tianxia.tradition.spirit.echo_step_disciple.feature.echo_counter": {
-   "block": "spirit_tradition",
-   "kind": "echo_counter"
   },
   "tianxia.tradition.spirit.echo_step_disciple.feature.pursuit_without_distance": {
    "block": "spirit_tradition",
@@ -119,45 +99,116 @@
    "block": "spirit_tradition",
    "kind": "the_scales_do_not_tremble"
   },
-  "tianxia.tradition.spirit.fate_reader.feature.nudge_consequence": {
-   "block": "spirit_tradition",
-   "kind": "nudge_consequence"
-  },
   "tianxia.tradition.spirit.fate_reader.feature.borrowed_ending": {
    "block": "spirit_tradition",
    "kind": "borrowed_ending"
   },
-  "tianxia.tradition.spirit.grief_eater.feature.taste_of_sorrow": {
-   "block": "spirit_tradition",
-   "kind": "taste_of_sorrow"
-  },
-  "tianxia.tradition.spirit.halo_eater.feature.taste_the_radiance": {
-   "block": "spirit_tradition",
-   "kind": "taste_the_radiance"
-  },
-  "tianxia.tradition.spirit.halo_eater.feature.stolen_benediction": {
-   "block": "spirit_tradition",
-   "kind": "stolen_benediction"
-  },
-  "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.root_soul_gate": {
-   "block": "spirit_tradition",
-   "kind": "root_soul_gate"
-  },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.sacral_soul_gate": {
-   "block": "spirit_tradition",
-   "kind": "sacral_soul_gate"
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Sacral Reorientation",
+     "abilities": [
+      "DEX",
+      "WIS",
+      "CHA"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "resonance": 2
+      }
+     ],
+     "reaction": true,
+     "limit": "round"
+    }
+   ]
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.solar_soul_gate": {
-   "block": "spirit_tradition",
-   "kind": "solar_soul_gate"
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "PSYCHIC"
+     ]
+    },
+    {
+     "kind": "save_advantage",
+     "abilities": [
+      "WIS",
+      "CHA",
+      "INT"
+     ],
+     "against": [
+      "charmed",
+      "frightened"
+     ]
+    }
+   ],
+   "keeps_compiling": true
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.heart_soul_gate": {
-   "block": "spirit_tradition",
-   "kind": "heart_soul_gate"
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Heart Attunement",
+     "who": "ally",
+     "range_ft": 30,
+     "against": [
+      "charmed",
+      "frightened"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "key_mod"
+     ],
+     "costs": [
+      {
+       "resonance": 2
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "success": [
+       {
+        "type": "damage",
+        "applies_to": "self",
+        "formula": "double_pb",
+        "damage_types": [
+         "psychic"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "keeps_compiling": true
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.crown_soul_gate": {
-   "block": "spirit_tradition",
-   "kind": "crown_soul_gate"
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Crown Opening",
+     "abilities": [
+      "INT",
+      "WIS",
+      "CHA"
+     ],
+     "op": "succeed",
+     "costs": [
+      {
+       "resonance": 2
+      }
+     ],
+     "limit": "round",
+     "while": "crown_opening"
+    }
+   ],
+   "keeps_compiling": true
   },
   "tianxia.tradition.spirit.knot_weaver.feature.red_thread_sense": {
    "block": "spirit_tradition",
@@ -184,10 +235,6 @@
    "block": "spirit_tradition",
    "kind": "name_what_is_near",
    "keeps_compiling": true
-  },
-  "tianxia.tradition.spirit.law_of_near_and_far.feature.make_the_blow_far": {
-   "block": "spirit_tradition",
-   "kind": "make_the_blow_far"
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.gentle_knife": {
    "block": "spirit_tradition",
@@ -219,21 +266,9 @@
    "block": "spirit_tradition",
    "kind": "first_molt"
   },
-  "tianxia.tradition.spirit.soul_warden_necromancer.feature.soul_harvest": {
-   "block": "spirit_tradition",
-   "kind": "soul_harvest"
-  },
-  "tianxia.tradition.spirit.soulstring_dancer.feature.threaded_step": {
-   "block": "spirit_tradition",
-   "kind": "threaded_step"
-  },
   "tianxia.tradition.spirit.soulstring_dancer.feature.marionette_defense": {
    "block": "spirit_tradition",
    "kind": "marionette_defense"
-  },
-  "tianxia.tradition.spirit.sovereign_will.feature.break_their_will": {
-   "block": "spirit_tradition",
-   "kind": "break_their_will"
   },
   "tianxia.tradition.spirit.sovereign_will.feature.hegemon_s_domain": {
    "block": "spirit_tradition",
@@ -243,17 +278,41 @@
    "block": "spirit_tradition",
    "kind": "knife_between_thoughts"
   },
-  "tianxia.tradition.spirit.unwritten_footprint.feature.no_trace_returns": {
-   "block": "spirit_tradition",
-   "kind": "no_trace_returns"
-  },
   "tianxia.tradition.spirit.well_of_hours.feature.ripple_of_before": {
-   "block": "spirit_tradition",
-   "kind": "ripple_of_before"
-  },
-  "tianxia.tradition.spirit.well_of_hours.feature.borrowed_second": {
-   "block": "spirit_tradition",
-   "kind": "borrowed_second"
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Before the Bell",
+     "rolls": [
+      "check"
+     ],
+     "skills": [
+      "perception",
+      "insight"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "resonance": 1
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "always": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.time_debt",
+        "flat": 1,
+        "formula": "none"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.well_of_hours.feature.refuse_the_moment": {
    "block": "spirit_tradition",

@@ -1,13 +1,5 @@
 {
   "features": {
-    "tianxia.talent.lightning.ozone_reading_arc_primer": {
-      "block": "arc_upgrade",
-      "for": [
-        "lash"
-      ],
-      "range_ft": 10,
-      "conductive_becomes_charged": true
-    },
     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt": {
       "block": "charge_realm",
       "arc_range_ft": 15,

@@ -7,19 +7,17 @@
     {
      "type": "on_event",
      "event": "spend_mark",
-     "watcher": "self",
-     "mark": "Burden Mark",
-     "limit": "once_per_round",
-     "same_surface": true,
      "effects": [
       {
        "type": "rider_step",
        "distance_ft": 5,
-       "no_oa_from_target": true,
-       "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:965"
+       "no_oa_from_target": true
       }
      ],
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:965"
+     "watcher": "self",
+     "mark": "Burden Mark",
+     "limit": "once_per_round",
+     "same_surface": true
     }
    ],
    "modifier": null,
@@ -37,7 +35,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden": {
    "text_sha256": "a16a48997537c05507653876ad5d368469d5c8116113a7a65d05964224587251",

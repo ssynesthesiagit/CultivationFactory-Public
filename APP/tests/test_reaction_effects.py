@@ -282,7 +282,10 @@ def test_guard_step_waits_for_the_final_miss(replacement):
     """
     engine = _guard_step_engine()
     reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
-    reactor.reaction_available = True
+    reactor.reaction_available, engine.state.current_actor_id = True, FOE
+    for fighter, x in ((reactor, 5), (attacker, 6)):  # in the open: there is room to step away
+        fighter.position = fighter.position.model_copy(update={"x": x, "y": 5})
+    before = (reactor.position.x, reactor.position.y)
     later = {}
     if replacement == "correction":
         later["correct_ac_miss"] = lambda total, armor_class: armor_class + 100
@@ -292,5 +295,4 @@ def test_guard_step_waits_for_the_final_miss(replacement):
         engine, attacker, reactor, {"range_ft": None, "attack_name": "Test Strike"},
         total=14, natural=15, effective_ac=13, **later)
     assert hit is (replacement != "none")
-    moved = [e for e in engine.events if e.event_type == "MOVEMENT_GRANTED" and e.actor_id == REACTOR]
-    assert bool(moved) is (replacement == "none")
+    assert ((reactor.position.x, reactor.position.y) != before) is (replacement == "none")

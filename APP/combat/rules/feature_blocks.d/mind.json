@@ -27,10 +27,6 @@
     "tianxia.talent.unmaking.sovereign_ruin_arts#black_star_vessel": {
       "block": "unmaking",
       "kind": "black_star_vessel"
-    },
-    "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#identify_rhythms": {
-      "block": "hidden_eye",
-      "kind": "identify_rhythms"
     }
   }
 }

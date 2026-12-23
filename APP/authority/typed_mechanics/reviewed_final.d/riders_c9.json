@@ -124,7 +124,7 @@
    },
    "target": null,
    "text_sha256": "490f68877a5fa3ea6862f5c161cbf13ddcf99e220a87ca879addf7b5bb9b0fbc",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "notes": [
     "Not typed in this row: Breath-Braced Body (authority/bible/02_aspects_of_the_dao/01_air.md:83).",
     "Not typed in this row: Sleeve-Fan Method (authority/bible/02_aspects_of_the_dao/01_air.md:84)."

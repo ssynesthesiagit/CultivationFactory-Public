@@ -2590,39 +2590,48 @@
    "text_sha256": "27baedbaf588901e0e3808b54083f300c6bfeb0c8e9cb49d5c8d93958d6b07a6",
    "effects": [
     {
+     "type": "state",
+     "name": "false_opening",
+     "label": "False Opening",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn"
+    },
+    {
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": -2,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:53",
-     "origin": "model_v2"
+     "duration": "until_start_of_next_turn"
     },
     {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:53",
-     "origin": "model_v2"
+     "type": "on_event",
+     "event": "missed",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ],
+     "on": "self",
+     "by": "enemy",
+     "watcher": "self",
+     "limit": "once_per_round",
+     "while": "false_opening"
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "At the start of your turn",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "button": true
    },
    "range": null,
    "area": null,
@@ -2634,7 +2643,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.pratfall_exit_dancing_fool_pratfall#pratfall_exit": {
    "text_sha256": "77e77be69137596fa4b56dc5ab8aab91027f3b3b6abf79b9b1e6013d0d318aac",

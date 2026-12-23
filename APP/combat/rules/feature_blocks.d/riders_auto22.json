@@ -9,11 +9,6 @@
    "block": "auto22_death",
    "kind": "soul_hook",
    "keeps_compiling": true
-  },
-  "tianxia.talent.death.court_of_the_ninth_grave_death_domain": {
-   "block": "auto22_death",
-   "kind": "court",
-   "keeps_compiling": true
   }
  }
 }

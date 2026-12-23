@@ -55,6 +55,8 @@ from tests.table_act_support import act
 from tests.worker2_support import (ALLY, FOE, OWNER, candidate, reload,
                                     settle, turn)
 
+STEP = 'choice:needle.rider_step'
+
 DRAGON = 'dragon_wind_vessel_v0_2E'
 DREAM = 'dream_mirror_soul_anchor_v0_2B'
 TYRANT = 'heaven_tyrant_body_v0_2D'
@@ -238,22 +240,16 @@ def test_momentum_guard_reduces_triggering_damage(tmp_path):
 def test_storm_marrow_guard_moves_after_the_guard(tmp_path):
     """Storm-Marrow Guard: after Momentum Guard reduces the triggering damage,
     move 5 feet (10 for thunder damage) without provoking the damaging creature."""
-    for damage_type, expected in (('FIRE', 5), ('THUNDER', 10)):
+    for damage_type, expected, square in (('FIRE', 5, (2, 5)), ('THUNDER', 10, (1, 4))):
         combat, table, mid = _fight(tmp_path / damage_type.lower(), DRAGON, 'Dragon-Wind Momentum', stage='Refined',
                                      held=1, foe_actions=[_strike('Foe Strike', FOE, damage=20,
                                                                    damage_type=damage_type)])
         turn(table, mid, FOE)
-        base = reload(tmp_path / damage_type.lower(), mid).state.actors[OWNER].movement_remaining_ft
-        settle(table, mid, candidate(combat, mid, 'Foe Strike', target=OWNER).candidate_id,
-               picks={'reaction:typed.' + MOMENTUM_GUARD: 'first'})
-        engine = reload(tmp_path / damage_type.lower(), mid)
-        owner = engine.state.actors[OWNER]
-        assert owner.movement_remaining_ft == base + expected, (damage_type, owner.movement_remaining_ft)
-        # The storm-marrow move is an ordinary movement grant the
-        # owner spends like any other; only the damaging creature
-        # gets no opportunity attack from it.
-        assert not owner.turn_flags.get('oa_free_ft'), damage_type
-        assert owner.turn_flags.get('spark_step_ignore_oa_from') == FOE, damage_type
+        prompts = settle(table, mid, candidate(combat, mid, 'Foe Strike', target=OWNER).candidate_id,
+                         picks={'reaction:typed.' + MOMENTUM_GUARD: 'first', STEP: 'cell:%d,%d' % square})
+        assert f'up to {expected} feet' in json.dumps(prompts[-1]), damage_type
+        owner = reload(tmp_path / damage_type.lower(), mid).state.actors[OWNER]
+        assert (owner.position.x, owner.position.y) == square, damage_type
 
 
 # ==================================================================== Dream-Mirror
@@ -279,20 +275,17 @@ def test_generate_mirror_trace_gains_on_miss_and_fades(tmp_path):
 def test_mirror_step_reflex_moves_after_the_guard(tmp_path):
     """Mirror-Step Reflex: when Mirror Trace is spent on False-Image Guard,
     after the damage reduction resolves the anchor moves up to 10 feet
-    without provoking opportunity attacks (an ordinary movement grant the
-    owner spends like any other)."""
+    without provoking opportunity attacks."""
     combat, table, mid = _fight(tmp_path, DREAM, 'Mirror Trace', stage='Refined',
                                  held=1, foe_actions=[_strike('Foe Strike', FOE, damage=20)])
     turn(table, mid, FOE)
-    base = reload(tmp_path, mid).state.actors[OWNER].movement_remaining_ft
-    settle(table, mid, candidate(combat, mid, 'Foe Strike', target=OWNER).candidate_id,
-           picks={'reaction:typed.' + FALSE_IMAGE_GUARD: 'first'})
+    prompts = settle(table, mid, candidate(combat, mid, 'Foe Strike', target=OWNER).candidate_id,
+                     picks={'reaction:typed.' + FALSE_IMAGE_GUARD: 'first', STEP: 'cell:1,4'})
     engine = reload(tmp_path, mid)
     owner = engine.state.actors[OWNER]
     assert owner.resources[TRACE] == 0, 'the guard spent the Mirror Trace'
-    assert owner.movement_remaining_ft == base + 10, 'the Reflex grants the 10-foot step'
-    assert int(owner.turn_flags.get('oa_free_ft') or 0) == 10, \
-        'the step does not provoke opportunity attacks'
+    assert (owner.position.x, owner.position.y) == (1, 4), 'the Reflex moves it 10 feet'
+    assert 'No opportunity attacks are provoked' in json.dumps(prompts[-1])
     assert _committed(engine, OWNER)[-1].payload['hp_damage'] \
         == _committed(engine, OWNER)[-1].payload['rolled_or_pending_damage'] - 4 - 2, \
         'the guard reduced the damage by PB + key ability modifier'

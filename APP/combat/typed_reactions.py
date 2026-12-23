@@ -310,6 +310,8 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
             # Movement passives (owner 2026-09-28): combat/motion.py reads them.
             passives.extend({**row, "block": "motion", **{key: value for key, value in rule.items() if key != "block"}}
                             for rule in spec.get("rules") or [] if isinstance(rule, dict) and rule.get("kind"))
+            if spec.get("keeps_compiling"):
+                continue
         elif block != "already_applied":
             from .attack_modes import compile_removal
             from .critical_attacks import _compile as critical_block
@@ -2064,6 +2066,14 @@ def _generic_kind_ok(row: dict[str, Any], *, ranged: bool, melee: bool) -> bool:
     return True
 
 
+def _attack_ok(engine: Any, owner: Any, row: dict[str, Any], attacker: Any, target: Any, spec: dict[str, Any], ranged: bool) -> bool:
+    """Whether the row answers this attack: its reach, and the ``where`` line of its trigger."""
+    from .event_filters import fits
+
+    return _generic_kind_ok(row, ranged=ranged, melee=not ranged) and (not row.get("where") or fits(
+        engine, owner, row["where"], {"actor": attacker, "subject": target, "source_id": spec.get("source_definition_id"), "ranged": ranged}))
+
+
 def _once_key(row: dict[str, Any]) -> str | None:
     """A printed "once per turn"/"once per round" on a generic row (owner 2026-09-26: a free resource
     generator has no Reaction to cap it)."""
@@ -2678,6 +2688,10 @@ def _can_trigger(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
         return False  # "a creature you can hear ...": a Deafened reactor never hears it (2024)
     if not _generic_resource_ok(actor, row) or _once_used(engine, actor, row):
         return False
+    from .event_filters import ready
+
+    if not ready(engine, actor, row.get("where") or {}):
+        return False
     if row.get("requires_condition") and not any(c.condition_id == row["requires_condition"] for c in actor.conditions.values()):
         return False  # e.g. Deathless Guard: only while the servant is Guarding (combat/summons.py)
     if _row_refused(engine, actor, row):
@@ -2881,7 +2895,7 @@ def _offer_ally_hit(engine: Any, target: Any, attacker: Any, spec: dict[str, Any
                 continue  # not this creature's reaction to make (team, mark, reach), or kept for a marked creature
             outcome = None
             try:
-                if _skipped_by_critical(natural, row, int(spec.get("critical_threshold", 20))) or not _generic_kind_ok(row, ranged=ranged, melee=not ranged) or not _can_trigger(engine, bystander, row):
+                if _skipped_by_critical(natural, row, int(spec.get("critical_threshold", 20))) or not _attack_ok(engine, bystander, row, attacker, target, spec, ranged) or not _can_trigger(engine, bystander, row):
                     continue
                 if not _generic_affordable(engine, bystander, row) or not _generic_in_range(engine, bystander, target, row, subject=target, source=attacker):
                     continue
@@ -3058,7 +3072,7 @@ def _on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any]
     for row in _ordered_generic_rows(engine, target.entity_id, "hit"):
         outcome = None
         try:
-            if _skipped_by_critical(natural, row, int(spec.get("critical_threshold", 20))) or not _generic_kind_ok(row, ranged=ranged, melee=not ranged) or not _can_trigger(engine, target, row):
+            if _skipped_by_critical(natural, row, int(spec.get("critical_threshold", 20))) or not _attack_ok(engine, target, row, attacker, target, spec, ranged) or not _can_trigger(engine, target, row):
                 continue
             if not _generic_affordable(engine, target, row) or not _generic_in_range(engine, target, attacker, row, subject=target, source=attacker):
                 continue
@@ -3980,7 +3994,7 @@ def _offer_ally_attacked(engine: Any, target: Any, attacker: Any, spec: dict[str
             if not _ally_row_ok(engine, bystander, attacker, target, row):
                 continue  # not this creature's reaction to make (team, mark, reach), or kept for a marked creature
             try:
-                if not _generic_kind_ok(row, ranged=ranged, melee=not ranged) or not _can_trigger(engine, bystander, row):
+                if not _attack_ok(engine, bystander, row, attacker, target, spec, ranged) or not _can_trigger(engine, bystander, row):
                     continue
                 if not _generic_affordable(engine, bystander, row) or not _generic_in_range(engine, bystander, target, row, subject=target, source=attacker):
                     continue
@@ -4027,7 +4041,7 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
                 continue
             if row.get("after") == "attack":
                 continue  # "after the triggering act resolves": on_attack_resolved (audit F10)
-            if not _generic_kind_ok(row, ranged=ranged, melee=not ranged) or not _can_trigger(engine, target, row):
+            if not _attack_ok(engine, target, row, attacker, target, spec, ranged) or not _can_trigger(engine, target, row):
                 continue
             if not declaration_priority_ok(engine, target, attacker, row, ranged=ranged):
                 continue
@@ -4104,7 +4118,7 @@ def on_attack_resolved(engine: Any, attacker: Any, target: Any, spec: dict[str, 
     ranged = spec.get("range_ft") is not None and int(spec.get("range_ft") or 0) > 5
     for row in _ordered_generic_rows(engine, target.entity_id, "attacked"):
         try:
-            if row.get("after") != "attack" or not _generic_kind_ok(row, ranged=ranged, melee=not ranged) or not _can_trigger(engine, target, row):
+            if row.get("after") != "attack" or not _attack_ok(engine, target, row, attacker, target, spec, ranged) or not _can_trigger(engine, target, row):
                 continue
             if not _generic_affordable(engine, target, row) or not _generic_in_range(engine, target, attacker, row, subject=target, source=attacker) or not _subject_ok(engine, target, attacker, row):
                 continue
@@ -4147,7 +4161,7 @@ def _offer_ally_missed(engine: Any, target: Any, attacker: Any, spec: dict[str, 
             if not _ally_row_ok(engine, bystander, attacker, target, row):
                 continue  # not this creature's reaction to make (team, mark, reach), or kept for a marked creature
             try:
-                if not _generic_kind_ok(row, ranged=ranged, melee=not ranged) or not _can_trigger(engine, bystander, row):
+                if not _attack_ok(engine, bystander, row, attacker, target, spec, ranged) or not _can_trigger(engine, bystander, row):
                     continue
                 if not _generic_affordable(engine, bystander, row) or not _generic_in_range(engine, bystander, target, row, subject=target, source=attacker):
                     continue
@@ -4182,7 +4196,7 @@ def on_attack_missed(engine: Any, attacker: Any, target: Any, spec: dict[str, An
             if not _subject_ok(engine, target, attacker, row):
                 continue  # not answerable (denied, Silenced, mark, reach), or kept for a marked creature (step 15)
             try:
-                if not _generic_kind_ok(row, ranged=ranged, melee=not ranged) or not _can_trigger(engine, target, row):
+                if not _attack_ok(engine, target, row, attacker, target, spec, ranged) or not _can_trigger(engine, target, row):
                     continue
                 if not _generic_affordable(engine, target, row) or not _generic_in_range(engine, target, attacker, row, subject=target, source=attacker):
                     continue
@@ -4205,7 +4219,7 @@ def on_attack_missed(engine: Any, attacker: Any, target: Any, spec: dict[str, An
                 _log_bad_row(engine, target, attacker, row, exc)
     for row in _ordered_generic_rows(engine, target.entity_id, "missed", attacker):
         try:
-            if not _generic_kind_ok(row, ranged=ranged, melee=not ranged) or not _can_trigger(engine, target, row):
+            if not _attack_ok(engine, target, row, attacker, target, spec, ranged) or not _can_trigger(engine, target, row):
                 continue
             if not _generic_affordable(engine, target, row) or not _generic_in_range(engine, target, attacker, row, subject=target, source=attacker):
                 continue
@@ -4458,7 +4472,7 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
 
 
 def on_own_event(engine: Any, actor: Any, other: Any | None, kind: str, *, ranged: bool | None = None,
-                 accept: Any = None, source_id: str | None = None, action_name: str | None = None) -> None:
+                 accept: Any = None, source_id: str | None = None, action_name: str | None = None, against: Any = None) -> None:
     """The character's own act: "after you
     hit", "when you reduce a creature to 0 HP", "when a creature fails a saving throw against you" -- mostly a
     Aspect's or Foundation's resource generation. Every eligible free row fires (each has its own once-per
@@ -4468,7 +4482,7 @@ def on_own_event(engine: Any, actor: Any, other: Any | None, kind: str, *, range
     from .event_filters import fits
     from .typed_executor import bears_mark, run_watches
 
-    event = {"kind": kind, "actor": actor, "subject": other or actor, "source_id": source_id, "ranged": ranged}
+    event = {"kind": kind, "actor": actor, "subject": other or actor, "source_id": source_id, "ranged": ranged, "against": against}
     _expire_marks(engine)
     run_watches(engine, actor, other, kind)  # later gains registered by an ability's use (Demon Mark's Devoured Essence)
     reacted = False
@@ -4917,7 +4931,7 @@ def after_d20(engine: Any, roller: Any, roll_kind: str, *, success: bool, natura
     if not success:
         on_own_event(engine, roller, other, "own_d20_fail")
     elif roll_kind == "save":
-        on_own_event(engine, roller, other, "own_save_succeeded",
+        on_own_event(engine, roller, other, "own_save_succeeded", against=conditions,
                      accept=lambda row: _roll_limits_ok({**row, "rolls": []}, "save", ability, conditions))
 
 

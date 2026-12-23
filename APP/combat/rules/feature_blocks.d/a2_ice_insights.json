@@ -1,11 +1,6 @@
 {
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
   "features": {
-    "insight.winter-tempered-body": {
-      "block": "ice_insights",
-      "covers": [],
-      "text_sha256": "5a5653cd251e00159d19929cff9bb73e151a759d02435064ee22e61fdbdbc67f"
-    },
     "insight.shatter-without-waste": {
       "block": "ice_insights",
       "text_sha256": "564352f2f3492a8e0ac2ed7f1a4c54374ed592dfafb915f0ef3c2eefd83f9e52"

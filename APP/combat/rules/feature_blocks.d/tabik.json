@@ -73,10 +73,6 @@
    "block": "flowing_river",
    "kind": "response"
   },
-  "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus#reed_in_storm": {
-   "block": "flowing_river",
-   "kind": "reed_in_storm"
-  },
   "tianxia.path.qi_cultivation.feature.domain_armament": {
    "block": "qi_path",
    "kind": "domain_armament"

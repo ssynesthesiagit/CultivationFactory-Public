@@ -6,26 +6,34 @@
    "modifier": null,
    "effects": [
     {
-     "ability": "none",
+     "type": "rider_step",
      "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
      "distance_ft": 5,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:63",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "movement"
+     "no_oa": true
+    },
+    {
+     "type": "if_condition",
+     "condition": "off_rhythm",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true
+      }
+     ]
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature misses you with a melee attack"
+    "trigger": "When a creature misses you with a melee attack",
+    "trigger_reading": {
+     "kind": "missed",
+     "melee_only": true
+    }
    },
    "cost": [],
    "duration": {
@@ -33,7 +41,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#staggering_shove": {
    "text_sha256": "8b5b5b5fc89a4783b6f68c52cc6895c2310ef9ac716bcb2975dbc7e9e15b87f3",
