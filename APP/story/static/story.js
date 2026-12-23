@@ -239,7 +239,7 @@ function show() {
 function choices() {
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [];
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : [view.fight && !view.fight.match && blows(), ...offered.map(text => choice(text, last))].filter(Boolean)));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.fight && !view.fight.match && blows(), ...offered.map(text => choice(text, last))].filter(Boolean)));
   document.querySelector("#say").placeholder = offered.length ? "Or do something else" : "What do you do?";
 }
 
@@ -326,6 +326,18 @@ function reading() {
   turn();
   return form;
 }
+
+/** After Heaven's storm: the Foundation that the new realm stands on, and what else the level brings. */
+function forming() {
+  const reach = reaching(view.standing.ripe);
+  const form = el("form", { className: "reading", onsubmit: event => { event.preventDefault(); send("settle", `${reach.text()} | ${form.querySelector("[name=form]:checked").value}`); } },
+    el("p", { className: "dao" }, "The storm is over, and something in you is open and waits for a form."),
+    el("fieldset", {}, el("legend", {}, "This will be your Foundation. You choose it once."), view.standing.ripe.foundations.map((one, at) => el("label", { className: "way plain" }, el("input", { type: "radio", name: "form", value: one.id, checked: !at }),
+      el("span", {}, el("strong", {}, one.name), el("span", {}, one.about), el("span", { className: "muted" }, `${one.saying} Grade: ${one.grade}.`.trim()), does(one))))),
+    reach.all, el("button", { className: "primary" }, "Let it take this form"));
+  return form;
+}
+const does = one => el("details", {}, el("summary", {}, "What it does"), one.does.map(each => el("p", {}, el("strong", {}, `${each.name}. `), each.text)));
 const PATHS = { "Body Refining": { pool: "Stamina", means: "Flesh and bone become the weapon." }, "Qi Cultivation": { pool: "Qi", means: "You breathe in the world's qi and shape it." }, "Spirit Awakening": { pool: "Resonance", means: "The soul wakes, and you hear things." } };
 const hexagram = lines => el("span", { className: "hexagram", ariaHidden: "true" }, lines.map(whole => el("i", { className: whole ? "" : "broken" })).reverse());
 
@@ -359,10 +371,11 @@ function drawn(lines) {
 }
 const passage = text => el("div", { className: "passage" }, ...prose(text));
 const said = (who, text) => el("p", { className: "said" }, view.others.length ? el("strong", {}, `${[view.you, ...view.others].find(one => one.id === who)?.name || ""} `) : null, text);
+const sentence = text => text[0].toUpperCase() + text.slice(1);
 function rolled(roll) {
   return el("div", { className: `roll ${roll.passed ? "passed" : "failed"}` }, el("span", { className: "die" }, icon("die"), el("b", {}, roll.kept)),
     el("p", {}, el("strong", {}, `${roll.skill} ${roll.total}, needed ${roll.dc}. ${roll.passed ? "Success." : "Failure."}`), " ",
-      roll.text.split("At stake: ")[1], roll.dice.length > 1 ? ` Rolled ${roll.dice.join(" and ")} with ${roll.edge}.` : ""));
+      sentence(roll.text.split("At stake: ")[1]), roll.dice.length > 1 ? ` Rolled ${roll.dice.join(" and ")} with ${roll.edge}.` : ""));
 }
 
 /** Paragraphs in which every person, place and thing you know can be opened. */
@@ -415,13 +428,14 @@ function composer() {
     el("p", { className: "tally" }, `Successes ${you.dying.good} of 3. Failures ${you.dying.bad} of 3.`), button("Hold on", () => send("cling", ""), "primary")];
   else if (you.trial === "weighing") inside = [el("p", {}, you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."), button("Hear what it says", () => send("weigh", ""), "primary")];
   else if (view.fight?.match) inside = [blows()];
-  else if (you.trial === "offered") inside = [];
+  else if (you.trial === "offered" || "open" in you) inside = [];
   document.querySelector("#composer").hidden = Boolean(inside);
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
-  const climb = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand;
-  climb.hidden = you.state === "dead" || !errand && !you.vow && (you.trial !== "climbing" || !event);
+  const climb = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
+  climb.hidden = you.state === "dead" || !errand && !you.vow && !storm?.part && (you.trial !== "climbing" || !event);
   climb.replaceChildren(...errand ? [el("strong", {}, `${STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${errand.mate}.`]
+    : storm ? [el("strong", {}, `Heaven's storm, the ${["", "first", "second", "last"][storm.part]} of three. `), "What it holds against you is true. Own it, and you roll twice and keep the better one. Turn from it, and you keep the worse.", storm.failed ? " One answer has not held. If another fails, the gate shuts." : ""]
     : you.vow ? [el("strong", {}, "Your qi is settling. "), "In a minute or two your arts answer you. The story goes on until then."]
     : [el("strong", {}, `The trial, ${event} of 6. `), "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent down.` : ""]);
   instead.replaceChildren(...(inside || []));
@@ -471,19 +485,19 @@ const STANDING = {
 const HEAT = [[0, "Nobody is looking for you."], [1, "There is talk about you."], [6, "People are asking for you by name."], [14, "You are hunted."]];
 function standing() {
   const { kind, merit, heat, attained, needed, ripe, home, errand, board, costs, light, books, chamber } = view.standing, { level, purse } = view.you, words = STANDING[kind];
-  const free = home && !errand && !document.querySelector("#composer").hidden;
+  const free = home && !errand && !view.you.storm && !document.querySelector("#composer").hidden;
   const bought = (text, { can, text: price }, act) => { const one = button(`${text}, ${price}`, act); one.disabled = !can; return one; };
-  const reach = ripe && free && reaching(ripe);
+  const reach = ripe && free && !ripe.gate && reaching(ripe), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
   const question = el("input", { id: "question", required: true, autocomplete: "off", placeholder: "Who drowned the magistrate?" });
   return [kind === "refused" ? el("p", {}, "Qi can be reached without a sect. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : purse), kind === "disciple" ? " merit" : ""),
-    needed ? el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}`) : el("p", {}, level ? "The next step is the Foundation Realm." : "Your qi is settling."),
+    needed ? el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}`) : el("p", {}, level ? "The next step is the Core Formation Realm." : "Your qi is settling."),
     needed ? el("progress", { max: needed, value: attained, ariaLabel: "Attainment" }) : null,
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
   errand ? el("section", { className: "group" }, el("h3", {}, `${words.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, words.with(errand.mate))) : null,
-  ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for level ${level + 1}`), reach.all,
-    el("p", {}, `It takes ten hours and one roll. Failing costs half of your attainment, and sometimes blood.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}`),
+  ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm, and three things step out of it that know what you have done. Each wants an answer. Rest first."),
+    el("p", {}, `It takes ten hours and one roll${ripe.gate ? " against 20" : ""}. Failing costs half of your attainment, and sometimes blood.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}`),
     el("p", { className: "muted" }, "Where nothing disturbs you, you roll twice and keep the better one."),
-    el("div", { className: "act-row" }, button(words.mat, () => send("rise", `mat | ${reach.text()}`)), bought(chamber, costs.chamber, () => send("rise", `chamber | ${reach.text()}`)))) : null,
+    el("div", { className: "act-row" }, button(words.mat, () => goes("mat")), bought(chamber, costs.chamber, () => goes("chamber")))) : null,
   errand ? null : group(words.board, board.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about),
     el("p", { className: "muted" }, `${one.place}, ${one.hours} hours. ${one.pay && `${one.pay}. `}${["", "Quiet work.", "It may turn ugly.", "People have died of it."][one.danger]}`),
     free && button(words.take, () => send("errand", one.title)))), words.empty),
@@ -505,9 +519,10 @@ function reaching({ arts, schools, scores, insights }) {
 /** What the character can do with qi, and what they can practise. */
 const art = (one, ...acts) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name), one.cost ? ` ${one.cost} ${view.arts.pool.name}` : ""), el("p", {}, one.text), ...acts));
 function arts(idle) {
-  const { known, practice, open, insights, method } = view.arts;
+  const { known, practice, open, insights, method, foundation } = view.arts;
   return [group("What you can do", known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),
     el("p", { className: "muted" }, `Your scripture is the ${method}.`),
+    foundation && el("section", { className: "group" }, el("h3", {}, `Foundation: ${foundation.name}`), el("p", {}, foundation.about), does(foundation)),
     ...insights.map(one => el("section", { className: "group" }, el("h3", {}, `Insight: ${one.name}`), el("p", {}, one.text))),
     idle && practice > 0 && open.length ? el("section", { className: "group" }, el("h3", {}, "What you could learn"),
       el("p", { className: "muted" }, `Practice takes days, and a roll decides whether it was enough. You can still learn ${practice} this way before your next level.`),
@@ -515,7 +530,7 @@ function arts(idle) {
 }
 
 function you() {
-  const one = view.you, idle = !document.querySelector("#composer").hidden && one.trial !== "climbing" && !one.errand;
+  const one = view.you, idle = !document.querySelector("#composer").hidden && one.trial !== "climbing" && !one.errand && !one.storm;
   return [el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, [...one.hanzi].map(sign => el("span", {}, sign))),
     el("div", {}, el("h2", {}, one.name), el("p", {}, `${one.background}, ${one.age}`), el("p", {}, one.level ? `${one.path}, level ${one.level}` : one.path ? `${one.path}, only just awake` : "Mortal, level 0"))),
   view.way ? el("section", { className: "group my-way" }, hexagram(one.wrong ? view.way.dark : view.way.lines), el("div", {}, el("h3", {}, one.aspect), el("p", {}, one.dao), el("p", { className: "muted" }, view.way.principle))) : null,

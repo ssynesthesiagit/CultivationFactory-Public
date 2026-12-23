@@ -189,6 +189,11 @@ REALMS = ("Mortal Realm", "Foundation Realm", "Core Formation Realm", "Nascent S
 RUNGS = ("first", "second", "third", "fourth", "fifth")
 
 
+def gate(level: int) -> bool:
+    """Does a new realm begin after this level?"""
+    return level % 5 == 4
+
+
 def rung(level: int) -> str:
     """How people say a level: the second level of the Mortal Realm."""
     return f"the {RUNGS[level % 5 if level > 4 else level - 1]} level of the {REALMS[level // 5]}"
