@@ -4,172 +4,11 @@ import {readFileSync} from "node:fs";
 import vm from "node:vm";
 import {retainMenuInspection} from "./assisted-menu.js";
 import {expandMovementGrid} from "./movement-grid.js";
-import {renderVariantGroups} from "./attack-groups.js";
-import {reconcileBar} from "./kept-bar.js";
 
-// Minimal DOM with the tree, class and text the real renderers read back.
-function makeDocument() {
-  const registry = new Map();
-  class El {
-    constructor(tag) { this.tagName = tag; this.children = []; this.parentNode = null; this.className = ""; this.textContent = ""; this.innerHTMLValue = ""; this.dataset = {}; this.style = {}; this.attributes = {}; this.hidden = false; }
-    setAttribute(name, value) {
-      this.attributes[name] = String(value);
-      if (name === "id") registry.set(String(value), this);
-    }
-    hasAttribute(name) { return name in this.attributes; }
-    addEventListener() {}
-    remove() { if (this.parentNode) this.parentNode.children = this.parentNode.children.filter((c) => c !== this); }
-    prepend(node) { if (node instanceof El) { node.parentNode = this; this.children.unshift(node); } }
-    get nextElementSibling() {
-      if (!this.parentNode) return null;
-      const siblings = this.parentNode.children.filter((c) => c instanceof El);
-      const at = siblings.indexOf(this);
-      return at === -1 ? null : (siblings[at + 1] ?? null);
-    }
-    get classList() { return {add: (...c) => { this.className = [this.className, ...c].filter(Boolean).join(" "); }, remove() {}, toggle() {}, contains: c => this.className.split(" ").includes(c)}; }
-    set innerHTML(markup) {
-      this.children = [];
-      const tags = [...String(markup).matchAll(/<(\w+)(?:\s+class="([^"]*)")?>/g)];
-      for (const [, tag, cls] of tags) { const el = new El(tag); el.className = cls || ""; el.parentNode = this; this.children.push(el); }
-    }
-    get innerHTML() { return this.innerHTMLValue; }
-    get lastChild() { return this.children[this.children.length - 1] ?? null; }
-    appendChild(node) {
-      if (node instanceof El) { node.parentNode = this; this.children.push(node); } else if (node != null && node !== false) this.children.push(String(node));
-      return node;
-    }
-    querySelectorAll(selector) {
-      // Each compound term is a class (".x"), an attribute presence check ("[x]") or a tag name; every term must match.
-      const terms = selector.match(/\.[\w-]+|\[[\w-]+\]|^[a-zA-Z][\w-]*/g) || [];
-      const matches = el => terms.every((term) => term.startsWith(".") ? el.className.split(" ").includes(term.slice(1))
-        : term.startsWith("[") ? el.hasAttribute(term.slice(1, -1)) : el.tagName === term);
-      const out = [];
-      const walk = node => { for (const child of node.children) if (child instanceof El) { if (matches(child)) out.push(child); walk(child); } };
-      walk(this);
-      return out;
-    }
-    querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
-  }
-  return {createElement: tag => new El(tag), El, getElementById: id => registry.get(id) ?? null};
-}
-
-test("the table action bar draws no picker: pickers live in the ability's Options panel, as Darkness's talents do", () => {
-  const source = readFileSync(new URL("./tabletop.js", import.meta.url), "utf8");
-  const slice = (from, to) => {
-    const start = source.indexOf(from);
-    assert.notEqual(start, -1, `${from} must exist`);
-    const end = source.indexOf(to, start);
-    assert.notEqual(end, -1, `${to} must follow it`);
-    return source.slice(start, end);
-  };
-  // The real code from renderActionBar: makeButton, the sheetButtons filter, inSection, drawButton, the section loop and
-  // the Other list (tabletop.js makeButton..extra). Free helpers are stubbed. The Move group is skipped: it needs
-  // layout the stub lacks and nothing in the picker code reads it.
-  const pickerSrc = `${slice("  const sections = [", "  const html = document")}${slice("  const makeButton = (label", "  const moveGroup")}${slice("  const optionRows = draftOptionRows", "  // An ability's choices")}`;
-  const drawTable = new Function("env", `
-    const {document, renderVariantGroups, sheet, menu, actor, app, groups, used, hidden, rulesTextFor, buttonDetail, actionHoverText, reasonFor, actionTipCard, actionRules, actionSummary, additionalRuleText, markActive, runButton, bindPress} = env;
-    const draftOptionRows = () => [];
-    const html = document.createElement("div");
-    html.className = "tt-ab-groups";
-    ${pickerSrc}
-    return {html};
-  `);
-
-  const {createElement} = makeDocument();
-  const document = {createElement};
-  const combat = source => ({source_definition_id: source});
-  const sheetButtons = [
-    {id: "act:cultivate", label: "Cultivate Blossom", kind: "combat", group: "actions", combat: combat("cultivate")},
-    {id: "act:pick.medicinal", label: "Blossom: Medicinal Blossom (1 CP)", kind: "combat", group: "actions", tags: ["choice"], parent: "cultivate", combat: combat("pick.medicinal")},
-    {id: "act:pick.thorned", label: "Blossom: Thorned Bloom (2 CP)", kind: "combat", group: "actions", tags: ["choice"], parent: "cultivate", combat: combat("pick.thorned")},
-    {id: "act:dash", label: "Dash", kind: "combat", group: "actions", combat: combat("dash")},
-  ];
-  const menu = {actor_id: "blossom-1", actions: ["cultivate", "pick.medicinal", "pick.thorned", "dash"].map(source => ({source_definition_id: source, label: source}))};
-  const {html} = drawTable({
-    document, renderVariantGroups, sheet: {buttons: sheetButtons, layout: {hidden: []}}, menu, actor: {display_name: "Blossom"},
-    app: {state: {}}, groups: new Map(menu.actions.map(group => [group.source_definition_id, group])), used: new Set(), hidden: new Set(),
-    rulesTextFor: () => "", buttonDetail: () => "", actionHoverText: () => "", reasonFor: () => "", actionTipCard: () => null,
-    actionRules: () => document.createElement("div"), actionSummary: () => "", additionalRuleText: () => "", markActive: () => {}, runButton: () => {}, bindPress: () => {},
-  });
-  const labelOf = card => card.children[0]?.children[0]?.textContent ?? "";
-  const pickerLabels = ["Blossom: Medicinal Blossom (1 CP)", "Blossom: Thorned Bloom (2 CP)"];
-  const everyLabel = html.querySelectorAll(".tt-action-card").map(labelOf);
-  assert.deepEqual(everyLabel, ["Cultivate Blossom", "Dash"], "only the ability and its unrelated neighbour are bar buttons");
-  assert.equal(html.querySelectorAll(".tt-option-children").length, 0, "no nested column in the bar");
-  for (const label of pickerLabels) {
-    assert.equal(everyLabel.includes(label), false, `${label} is not a bar button`);
-  }
-});
-
-test("the table action bar restores a hidden ability's cast button when it has a picker (owner 2026-10-13)", () => {
-  const source = readFileSync(new URL("./tabletop.js", import.meta.url), "utf8");
-  const slice = (from, to) => {
-    const start = source.indexOf(from);
-    assert.notEqual(start, -1, `${from} must exist`);
-    const end = source.indexOf(to, start);
-    assert.notEqual(end, -1, `${to} must follow it`);
-    return source.slice(start, end);
-  };
-  const filterSrc = slice("  const hidden = new Set(sheet?.layout?.hidden", "  const sections = [")
-    + slice("  const neededAsParent = new Set((sheet?.buttons", "  const inSection =");
-  const buildSheetButtons = new Function("sheet", `const menu = {actor_id: "hero"}; const draftOptionRows = () => [];\n${filterSrc}\nreturn sheetButtons;`);
-  const sheetButtons = [
-    {id: "act:cultivate", label: "Cultivate Blossom", kind: "combat", group: "actions", combat: {source_definition_id: "cultivate"}},
-    {id: "act:pick.medicinal", label: "Blossom: Medicinal Blossom (1 CP)", kind: "combat", group: "actions", parent: "cultivate", combat: {source_definition_id: "pick.medicinal"}},
-    {id: "act:dash", label: "Dash", kind: "combat", group: "actions", combat: {source_definition_id: "dash"}},
-  ];
-  const built = buildSheetButtons({buttons: sheetButtons, layout: {hidden: ["act:cultivate"]}});
-  assert.deepEqual(built.map(row => row.id).sort(), ["act:cultivate", "act:dash"],
-    "Cultivate Blossom casts from the bar again because its picker still needs it; the picker itself stays off the bar");
-});
-
-test("the bar keeps a whole hidden family off: parent and child both hidden (review r1, finding 1)", () => {
-  const source = readFileSync(new URL("./tabletop.js", import.meta.url), "utf8");
-  const slice = (from, to) => {
-    const start = source.indexOf(from);
-    assert.notEqual(start, -1, `${from} must exist`);
-    const end = source.indexOf(to, start);
-    assert.notEqual(end, -1, `${to} must follow it`);
-    return source.slice(start, end);
-  };
-  const filterSrc = slice("  const hidden = new Set(sheet?.layout?.hidden", "  const sections = [")
-    + slice("  const neededAsParent = new Set((sheet?.buttons", "  const inSection =");
-  const buildSheetButtons = new Function("sheet", `const menu = {actor_id: "hero"}; const draftOptionRows = () => [];\n${filterSrc}\nreturn sheetButtons;`);
-  const sheetButtons = [
-    {id: "act:cultivate", label: "Cultivate Blossom", kind: "combat", group: "actions", combat: {source_definition_id: "cultivate"}},
-    {id: "act:pick.medicinal", label: "Blossom: Medicinal Blossom (1 CP)", kind: "combat", group: "actions", parent: "cultivate", combat: {source_definition_id: "pick.medicinal"}},
-    {id: "act:dash", label: "Dash", kind: "combat", group: "actions", combat: {source_definition_id: "dash"}},
-  ];
-  // The owner hid the whole family from the bar: the ability and its one picker.
-  const built = buildSheetButtons({buttons: sheetButtons, layout: {hidden: ["act:cultivate", "act:pick.medicinal"]}});
-  assert.deepEqual(built.map(row => row.id), ["act:dash"], "a hidden child names no requirement, so the family stays off the bar");
-});
-
-test("the bar does not restore a hidden ability for an unrelated hidden row", () => {
-  const source = readFileSync(new URL("./tabletop.js", import.meta.url), "utf8");
-  const slice = (from, to) => {
-    const start = source.indexOf(from);
-    assert.notEqual(start, -1, `${from} must exist`);
-    const end = source.indexOf(to, start);
-    assert.notEqual(end, -1, `${to} must follow it`);
-    return source.slice(start, end);
-  };
-  const filterSrc = slice("  const hidden = new Set(sheet?.layout?.hidden", "  const sections = [")
-    + slice("  const neededAsParent = new Set((sheet?.buttons", "  const inSection =");
-  const buildSheetButtons = new Function("sheet", `const menu = {actor_id: "hero"}; const draftOptionRows = () => [];\n${filterSrc}\nreturn sheetButtons;`);
-  const sheetButtons = [
-    {id: "act:cultivate", label: "Cultivate Blossom", kind: "combat", group: "actions", combat: {source_definition_id: "cultivate"}},
-    {id: "act:pick.medicinal", label: "Blossom: Medicinal Blossom (1 CP)", kind: "combat", group: "actions", parent: "cultivate", combat: {source_definition_id: "pick.medicinal"}},
-    {id: "act:dash", label: "Dash", kind: "combat", group: "actions", combat: {source_definition_id: "dash"}},
-  ];
-  const built = buildSheetButtons({buttons: sheetButtons, layout: {hidden: ["act:dash"]}});
-  assert.deepEqual(built.map(row => row.id).sort(), ["act:cultivate"], "Dash is hidden on the bar; Cultivate Blossom was never hidden and needs no restoring");
-});
-
-// BARSCROLL1: an unchanged poll must not rebuild the action bar, and a real rebuild must keep the groups scroller.
+// An unchanged poll must not redraw the action bar.
 // render() kept the received menu by reference. Opening a lazy group writes into that same row (useGroup,
-// expandSource, retainMenuInspection), so the next identical poll no longer matched, the bar rebuilt, and the
-// scroller snapped back to the start. These run the real render, renderObservedState and keepActionBar from tabletop.js.
+// expandSource, retainMenuInspection), so the next identical poll must still match. This runs
+// the real render and renderObservedState from tabletop.js.
 const barScrollSource = readFileSync(new URL("./tabletop.js", import.meta.url), "utf8");
 function barScrollFunction(name) {
   const start = barScrollSource.search(new RegExp(`(?:async )?function ${name}\\(`));
@@ -195,15 +34,15 @@ function barScrollHarness(app) {
     $: () => ({textContent: "", innerHTML: "", classList, querySelector: () => null}),
     requestAnimationFrame() {},
     board: {setRoofView() {}, setMap() {}, fit() {}, setRemembered() {}},
-    modelOwner: () => false, isManualActor: () => true, isGMView: () => false, teamIndex: () => 0, serverDriving: () => false,
+    modelOwner: () => false, isManualActor: () => true, isGMView: () => false, teamIndex: () => 0, serverDriving: () => false, pausedNote: () => "",
     actorById: id => (app.state?.presentation?.actors || []).find(actor => actor.entity_id === id) || null,
     mapFromState: () => ({width: 2, height: 2, walls: [], objects: [], trees: [], decor: [], background: {url: ""},
       cells: {blocked: [0, 0, 0, 0], sight: [0, 0, 0, 0]}, centerlineCells: [], floors: []}),
     wallSightCells: () => [], opacityGrid: () => [], rememberFog: () => [],
-    reconcileViewerIdentity: () => false, reconcileOptionDraft() {}, broadcastDraftStates() {}, invalidateTargeting() {},
+    reconcileViewerIdentity: () => false, reconcileOptionDraft() {}, invalidateTargeting() {},
     renderZones() {}, renderTokens() {}, renderInitiative() {}, renderRoster() {}, renderInspector() {},
-    renderItemsPanel() {}, renderShapePanel() {}, scheduleAutoPlay() {}, renderHighlights() {}, broadcastActors() {},
-    renderPip() {}, scheduleSeatPoll() {}, requestDeferredMenu() {}, keepActionBar() {},
+    renderItemsPanel() {}, scheduleAutoPlay() {}, renderHighlights() {}, broadcastActors() {},
+    renderPip() {}, scheduleSeatPoll() {}, requestDeferredMenu() {},
     maybeOpenFightSummary() {}, // render() calls it after a fight ends; this fight is open, so it does nothing
     renderActionBar() { counts.actionBar++; },
   });
@@ -213,7 +52,7 @@ function barScrollHarness(app) {
 
 test("an unchanged poll does not rebuild the action bar after a lazy group was opened", () => {
   const app = {matchId: "m1", state: null, menu: null, receivedState: null, selected: new Set(), fog: "all",
-    movePositions: new Map(), lastSequence: 0, seatStatus: null};
+    movePositions: new Map(), docks: new Map(), lastSequence: 0, seatStatus: null};
   const {ctx, counts} = barScrollHarness(app);
   ctx.render(barScrollPoll(5));
   assert.equal(counts.actionBar, 1, "the first render draws the bar once");
@@ -222,55 +61,8 @@ test("an unchanged poll does not rebuild the action bar after a lazy group was o
   counts.actionBar = 0;
   ctx.renderObservedState(barScrollPoll(5));
   ctx.renderObservedState(barScrollPoll(5));
-  assert.equal(counts.actionBar, 0, "an unchanged poll must not rebuild the bar (the groups scroller would snap back)");
+  assert.equal(counts.actionBar, 0, "an unchanged poll must not rebuild the bar");
   ctx.renderObservedState(barScrollPoll(6));
   assert.equal(counts.actionBar, 1, "a real change still redraws the bar");
   assert.equal(app.menu.actions[0].options.length, 1, "the opened group stays open across a real change");
-});
-
-test("a free choice that redraws the bar keeps the groups scroller where the player left it", () => {
-  const element = className => ({className, scrollTop: 0, scrollLeft: 0, childNodes: [],
-    querySelector(selector) { return selector === ".tt-ab-groups" ? this.childNodes.find(node => node.className === "tt-ab-groups") || null : null; },
-    querySelectorAll(selector) {
-      assert.notEqual(selector, "button", "different signatures must not take the copySelection path");
-      return [];
-    },
-    cloneNode() { return {querySelectorAll: () => [], innerHTML: this.childNodes.map(node => node.className + node.childNodes.map(child => child.className).join()).join()}; },
-    replaceChildren(...nodes) { this.childNodes = nodes; }});
-  const live = element("tt-actionbar");
-  const oldGroups = element("tt-ab-groups");
-  oldGroups.scrollLeft = 240;
-  live.childNodes = [oldGroups];
-  const ctx = vm.createContext({
-    $: () => live,
-    document: {createElement: () => element("")},
-    renderActionBar: async probe => { const groups = element("tt-ab-groups"); groups.childNodes = [element("new-control")]; probe.childNodes = [groups]; },
-    reconcileBar,
-  });
-  vm.runInContext(barScrollFunction("keepActionBar"), ctx);
-  return ctx.keepActionBar().then(() => {
-    const groups = live.childNodes.find(node => node.className === "tt-ab-groups");
-    assert.notEqual(groups, oldGroups, "the redraw replaced the scroller");
-    assert.equal(groups.scrollLeft, 240, "the scroll position survives the rebuild");
-  });
-});
-
-test("a bar that waits for its menu keeps the player's place in the groups scroller", async () => {
-  const groupsOf = bar => bar.childNodes.find(node => node.className === "tt-ab-groups") || null;
-  const bar = {className: "tt-actionbar", childNodes: [], groupsScroll: undefined, html: "",
-    querySelector(selector) { return selector === ".tt-ab-groups" ? groupsOf(this) : {textContent: ""}; },
-    replaceChildren(...nodes) { this.childNodes = nodes; },
-    set innerHTML(value) { this.html = value; }, get innerHTML() { return this.html; }};
-  bar.childNodes = [{className: "tt-ab-groups", scrollLeft: 240}];
-  const env = {$: () => bar, app: {menu: null, state: {menu_pending: true}},
-    presentation: () => ({current_actor_id: "hero"}), currentViewer: () => ({ready: true}),
-    actorById: () => ({display_name: "Hero"}), modelOwner: () => null, serverDriving: () => false,
-    isManualActor: () => true, automaticSlot: () => false};
-  // The waiting bar drops its scroller for the loading line; the place stays on the bar for the menu that returns.
-  const run = new Function(...Object.keys(env), "let menuLoadingTimer = null; let menuLoadingActor = 'hero'; "
-    + barScrollFunction("renderActionBar") + "\nreturn renderActionBar;")(...Object.values(env));
-  await run();
-  assert.match(bar.innerHTML, /Loading your choices/);
-  assert.equal(groupsOf(bar), null, "the waiting bar has no scroller");
-  assert.equal(bar.groupsScroll, 240, "the player's place is remembered while the bar waits");
 });

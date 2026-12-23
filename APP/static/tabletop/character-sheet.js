@@ -1,40 +1,50 @@
-// The one character sheet. It draws a character once and then writes only what an action changed.
+// The one character sheet, in three parts that a page places where it needs them: vitals (key numbers, resources, conditions),
+// checks, and the fight (the turn and everything the character can do). Each is drawn once; an action rewrites only what it
+// changed. `sheet` is what /api/tabletop/characters/<id>/sheet sends, or {buttons} for a creature without a character sheet;
+// `actor` is its live state in a fight (live-state.js), or null; press(row, element) runs a button.
 // What each button is, costs and refuses is read in entries.js; DESIGN.md ("Showing a character in a fight") has the rules.
 import {attackSource, attackTally, readAttack} from "./attack-groups.js?v=variants1";
-import {h, icon, put, signed} from "./dom.js?v=onesheet1";
-import {buildEntries, copiesOf, facts, idName, readWay, refuser, SECTIONS, UNSAID} from "./entries.js?v=onesheet1";
+import {h, icon, put, signed} from "./dom.js?v=onesheet4";
+import {buildEntries, copiesOf, facts, idName, readWay, refuser, SECTIONS, UNSAID, versionsOf} from "./entries.js?v=onesheet4";
 
 const words = text => String(text || "").trim().toLowerCase();
 const PASSIVE = [["perception", "Perception"], ["investigation", "Investigation"], ["insight", "Insight"]];
 const DEFENCES = [["resistances", "Resists", "good"], ["immunities", "Immune to", "good"], ["vulnerabilities", "Vulnerable to", "bad"], ["reductions", "Reduces", "good"]];
-// A pick an ability remembers for its next use is not a condition of the character.
-const NOT_A_CONDITION = /\.(shaping|augments|dropped_item|unburdened|[a-z_]+_(?:choice|pick)|destruction_(?:blast|tether)_type|open_the_gate)$/;
 
-/**
- * Draw `sheet` (what /api/tabletop/characters/<id>/sheet sends).
- * press(row, element) runs a button; presets keeps the choices an attack remembers (preset-queue.mjs).
- * Returns the parts to place on the page, update(actor, looking) for the fight's live state (null: no fight), and sent(row).
- */
-export function createCharacterSheet(sheet, {press, presets}) {
-  const summary = sheet.summary, buttons = sheet.buttons, byId = new Map(buttons.map(b => [b.id, b]));
-  const library = new Map((sheet.library?.groups || []).flatMap(g => [...(g.entries || []), ...(g.aspects || []).flatMap(a => a.entries)]).map(item => [item.id, item]));
-  let actor = null, refuse = refuser(null, byId), shown = "all", query = "";
-  const spent = new Map(); // attacks of a weapon this sheet sent since its Attack action was last free
-  const roll = (id, attrs, ...kids) => h("button", {type: "button", ...attrs, onclick: event => press(byId.get(id), event.currentTarget)}, ...kids);
+const roller = (buttons, press) => (id, attrs, ...kids) =>
+  h("button", {type: "button", ...attrs, onclick: event => press(buttons.find(b => b.id === id), event.currentTarget)}, ...kids);
+
+/** What is left of the turn: {node, update(actor)}. A Reaction is spent on other creatures' turns, so it shows on every turn. */
+export function createPips() {
+  const node = h("span", {class: "pips"});
+  let drawn = "";
+  return {node, update(actor) {
+    const turn = actor?.turn, mine = Boolean(turn?.is_current);
+    const list = !actor ? [] : [...(mine ? [["Action", turn.action], ["Bonus Action", turn.bonus_action]] : []), ["Reaction", turn.reaction],
+      ...(mine ? [[`${turn.movement_ft} ft of movement`, turn.movement_ft > 0]] : [])];
+    if (drawn !== (drawn = JSON.stringify(list))) node.replaceChildren(...list.map(([label, left]) =>
+      h("span", {class: left ? "pip" : "pip is-spent"}, label, h("span", {class: "sr-only"}, left ? " left" : " used"))));
+  }};
+}
+
+/** Key numbers, and the row of resources, conditions and defences: {numbers, state, update(actor)}. */
+export function createVitals(sheet, press) {
+  const summary = sheet.summary, buttons = sheet.buttons, roll = roller(buttons, press);
+  let actor = null;
 
   // ---------------------------------------------------------------- key numbers
   const hp = {now: h("b"), of: h("span"), temp: h("small"), meter: h("i")};
   const ac = h("b"), speed = h("b"), speedNote = h("small");
   const carrying = sheet.carrying;
   const number = (label, value, ...rest) => [h("span", null, label), value, ...rest];
+  const own = summary && [roll("roll:initiative", {class: "number", title: "Roll initiative"}, number("Initiative", h("b", null, signed(summary.initiative)))),
+    h("div", {class: "number"}, number("Technique attack", h("b", null, signed(summary.technique_attack_bonus)))),
+    h("div", {class: "number"}, number("Technique save", h("b", null, `DC ${summary.technique_save_dc ?? "—"}`)))];
   const numbers = h("div", {class: "numbers"},
     h("div", {class: "number number-hp", role: "group", "aria-label": "Hit points"}, h("span", null, "Hit points"),
       h("span", null, hp.now, hp.of, hp.temp), h("span", {class: "meter", "aria-hidden": "true"}, hp.meter)),
-    h("button", {type: "button", class: "number", "data-tip-click": "", tip: () => ({armor: summary.armor_breakdown, actor})}, number("Armor Class", ac)),
-    h("div", {class: "number", tabindex: 0, tip: speedTip}, number("Speed", h("span", null, speed, " ft"), speedNote)),
-    roll("roll:initiative", {class: "number", title: "Roll initiative"}, number("Initiative", h("b", null, signed(summary.initiative)))),
-    h("div", {class: "number"}, number("Technique attack", h("b", null, signed(summary.technique_attack_bonus)))),
-    h("div", {class: "number"}, number("Technique save", h("b", null, `DC ${summary.technique_save_dc ?? "—"}`))));
+    h("button", {type: "button", class: "number", "data-tip-click": "", tip: () => ({armor: summary?.armor_breakdown, actor})}, number("Armor Class", ac)),
+    h("div", {class: "number", tabindex: 0, tip: speedTip}, number("Speed", h("span", null, speed, " ft"), speedNote)), own);
 
   function speedTip() {
     const lines = [`Speed ${actor?.speed_ft ?? summary.speed_ft} ft.`];
@@ -59,39 +69,50 @@ export function createCharacterSheet(sheet, {press, presets}) {
   }
 
   // ---------------------------------------------------------------- resources, conditions, defences
-  const state = h("div", {class: "state", "aria-label": "Resources, conditions and defences"});
+  const state = h("div", {class: "state", "aria-label": "Resources, creatures, conditions and defences"});
   let stateDrawn = "";
 
   function pools() {
     const live = actor?.resources || [];
-    const own = summary.resources?.length ? summary.resources : summary.resource ? [summary.resource] : [];
+    const own = summary?.resources?.length ? summary.resources : summary?.resource ? [summary.resource] : [];
     // A pool the fight does not track shows full; the first one is always the fight's own.
     return [...live, ...own.filter((pool, i) => !(i === 0 && live.length) && !live.some(r => words(r.display_name) === words(pool.name)))
       .map(pool => ({display_name: pool.name, current: pool.maximum, maximum: pool.maximum}))];
   }
 
   function paintState() {
-    const conditions = (actor?.conditions || []).filter(c => !NOT_A_CONDITION.test(c.condition_id));
-    const drawn = JSON.stringify([pools(), conditions, actor?.damage_defenses]);
+    const conditions = actor?.conditions || [];
+    const creatures = actor?.creatures || [];
+    const drawn = JSON.stringify([pools(), creatures, conditions, actor?.damage_defenses]);
     if (drawn === stateDrawn) return;
     stateDrawn = drawn;
     const chip = (tone, tip, text) => h("span", {class: `chip chip-${tone}`, tabindex: 0, tip}, text);
+    const gauge = (row, tip) => h("span", {class: "pool", tabindex: 0, tip}, row.display_name, h("b", null, `${row.current}/${row.maximum}`),
+      h("span", {class: "meter", "aria-hidden": "true"}, h("i", {style: {"--fill": row.maximum ? row.current / row.maximum : 0}})));
     state.replaceChildren(
-      ...pools().map(pool => h("span", {class: "pool", tabindex: 0, tip: () => ({resource: pool, buttons})}, pool.display_name, h("b", null, `${pool.current}/${pool.maximum}`),
-        h("span", {class: "meter", "aria-hidden": "true"}, h("i", {style: {"--fill": pool.maximum ? pool.current / pool.maximum : 0}})))),
+      ...pools().map(pool => gauge(pool, () => ({resource: pool, buttons}))),
+      ...creatures.map(creature => gauge(creature, creatureTip(creature))),
       ...conditions.map(c => chip(c.tone === "beneficial" ? "good" : c.tone === "neutral" ? "plain" : "bad", () => ({condition: c}), c.display_name)),
       ...DEFENCES.flatMap(([key, label, tone]) => (actor?.damage_defenses?.[key] || []).map(row => chip(tone, () => defenceTip(key, row), `${label} ${row.damage_type || row.condition}`))));
   }
+
+  const creatureTip = c => [`${c.display_name}: ${c.current} of ${c.maximum} hit points, Armor Class ${c.armor_class}, Speed ${c.speed_ft} ft.`,
+    c.conditions.length && `${c.conditions.join(", ")}.`].filter(Boolean).join("\n");
 
   function defenceTip(key, row) {
     return [[row.source ? `From ${row.source}` : "Innate to this creature", row.until, row.note].filter(Boolean).join(". ") + ".",
       key === "resistances" && "A particular attack may ignore or pierce this: that is checked when the attack lands."].filter(Boolean).join("\n");
   }
 
-  // ---------------------------------------------------------------- checks, saves, skills
+  return {numbers, state, update(live) { actor = live; paintNumbers(); paintState(); }};
+}
+
+/** Ability checks and saves, skills and passive senses. */
+export function drawChecks(sheet, press) {
+  const summary = sheet.summary, buttons = sheet.buttons, roll = roller(buttons, press);
   const keyAbilities = new Map((summary.path_key_abilities || []).map(row => [row.key_ability, row.path]));
   if (!keyAbilities.size && summary.key_ability) keyAbilities.set(summary.key_ability, "");
-  const checks = [
+  return [
     h("table", {class: "abilities"},
       h("thead", null, h("tr", null, ["Ability", "Score", "Check", "Save"].map(name => h("th", {scope: "col"}, name)))),
       h("tbody", null, summary.abilities.map(a => {
@@ -109,29 +130,38 @@ export function createCharacterSheet(sheet, {press, presets}) {
     h("dl", {class: "senses"}, [["Proficiency bonus", signed(summary.proficiency_bonus)], ...PASSIVE.map(([key, name]) => [`Passive ${name}`, summary.passive[key] ?? "—"])]
       .map(([name, value]) => h("div", null, h("dt", null, name), h("dd", null, value)))),
   ];
+}
+
+/**
+ * The turn, and everything the character can do. `presets` keeps the choices an attack remembers (preset-queue.mjs).
+ * {turn, fight, update(actor, looking), sent(row), layout(saved), settings(), byId, library, refusal(row), known(row)}
+ */
+export function createFight(sheet, {press, presets}) {
+  const buttons = sheet.buttons, byId = new Map(buttons.map(b => [b.id, b]));
+  const library = new Map((sheet.library?.groups || []).flatMap(g => [...(g.entries || []), ...(g.aspects || []).flatMap(a => a.entries)]).map(item => [item.id, item]));
+  let actor = null, refuse = refuser(null, byId), shown = "all", query = "";
+  const spent = new Map(); // attacks of a weapon this sheet sent since its Attack action was last free
 
   // ---------------------------------------------------------------- turn bar
-  const turnTitle = h("b"), turnNote = h("span", {role: "status"}), pips = h("span", {class: "pips"});
+  const turnTitle = h("b"), turnNote = h("span", {role: "status"}), pips = createPips();
   const endTurn = h("button", {type: "button", class: "btn btn-accent", hidden: true, onclick: event => press(byId.get("turn:end"), event.currentTarget)}, "End turn");
   const filters = h("div", {class: "filters", role: "group", "aria-label": "Show a section"});
   const search = h("input", {type: "search", class: "input", placeholder: "Find an ability", "aria-label": "Find an ability", oninput: () => { query = words(search.value); arrange(); }});
-  let pipsDrawn = "";
 
   function paintTurn(looking) {
     const turn = actor?.turn, mine = Boolean(turn?.is_current), asked = mine && actor.pending_choice;
     put(turnTitle, looking ? "Looking for the table…" : !actor ? "No fight is open" : mine ? turn.manual ? "Your turn" : "Your turn, played by the table" : "Not this character’s turn");
     put(turnNote, looking ? "" : !actor ? "Checks, saves and skills roll here. The other buttons wait for a fight on the table."
-      : !asked ? "" : asked.prompt ? `The table is waiting for you to choose ${asked.prompt}. Answer it on the table.`
-        : "The table asked a question. Answer it on the table first.");
+      : turn.waiting ? "Loading your choices…" : !asked ? "" : asked.prompt ? `Choose ${asked.prompt} on the table first.` : "Answer the question on the table first.");
     turnNote.classList.toggle("is-asking", Boolean(asked));
+    turnNote.classList.toggle("is-loading", Boolean(turn?.waiting));
     endTurn.hidden = !mine;
-    const list = mine ? [["Action", turn.action], ["Bonus Action", turn.bonus_action], ["Reaction", turn.reaction], [`${turn.movement_ft} ft of movement`, turn.movement_ft > 0]] : [];
-    if (pipsDrawn !== (pipsDrawn = JSON.stringify(list))) pips.replaceChildren(...list.map(([label, left]) =>
-      h("span", {class: left ? "pip" : "pip is-spent"}, label, h("span", {class: "sr-only"}, left ? " left" : " used"))));
+    endTurn.disabled = Boolean(turn?.waiting);
+    pips.update(actor);
   }
 
   // ---------------------------------------------------------------- entries
-  let entries = [], pinned = [];
+  let own = [], entries = [], pinned = [], found = ""; // own: the character's; entries: with what the fight offers besides
   const list = h("div", {class: "sections"});
   const sections = new Map(SECTIONS.map(([key, title]) => {
     const part = {title, count: h("span", {class: "count"}), ready: h("div", {class: "entries"}), later: h("div", {class: "entries"}), laterCount: h("span"), order: ""};
@@ -143,7 +173,7 @@ export function createCharacterSheet(sheet, {press, presets}) {
   const strip = h("div", {class: "pinned", role: "group", "aria-label": "Pinned buttons"});
 
   function layout({hidden = [], pinned: pins = []}) {
-    entries = buildEntries(buttons, new Set(hidden)).map(drawEntry);
+    own = buildEntries(buttons, new Set(hidden)).map(drawEntry);
     pinned = pins.map(id => byId.get(id)).filter(Boolean).map(row => {
       const way = {rows: [row]};
       way.node = h("button", {type: "button", class: "btn way", style: row.color && {"--tint": row.color}, tip: () => rowTip(way.now.row, way), onclick: () => use(way)}, row.label);
@@ -151,12 +181,27 @@ export function createCharacterSheet(sheet, {press, presets}) {
     });
     strip.replaceChildren(...pinned.map(way => way.node));
     strip.hidden = !pinned.length;
+    found = "";
+    place(own);
+    update(actor);
+  }
+
+  function place(all) {
+    entries = all;
     for (const part of sections.values()) part.order = "";
     const reactions = automaticReactions(entries);
     list.replaceChildren(...[...sections].filter(([key]) => entries.some(e => e.section === key) || key === "reactions" && reactions).map(([, part]) => part.node));
     if (reactions) sections.get("reactions").node.append(reactions);
     filters.replaceChildren(...[...list.children].map(node => [...sections.values()].find(part => part.node === node).filter));
-    update(actor);
+  }
+
+  // What the fight offers besides the character's own buttons (live-state.js menuRows): a door in reach, a weapon picked up.
+  function paintFound() {
+    const rows = actor?.menu_rows || [];
+    if (found === (found = rows.map(row => row.id).join())) return;
+    byId.clear();
+    for (const row of [...buttons, ...rows]) byId.set(row.id, row);
+    place([...own, ...buildEntries(rows).map(drawEntry)]);
   }
 
   // The reactions the table uses by itself, so that a player sees every reaction the character has.
@@ -188,58 +233,74 @@ export function createCharacterSheet(sheet, {press, presets}) {
 
   function drawEntry(entry) {
     const {ways, tools, options, section} = entry;
-    const all = ways.map(way => facts(way.rows[0], section));
-    const common = all[0].filter(([kind, text]) => all.every(list => list.some(([k, t]) => k === kind && t === text)));
     entry.live = h("small", {class: "entry-live"});
     entry.why = h("small", {class: "why"});
-    entry.search = words([entry.name, ...ways.map(way => way.label), ...all.flat().map(([, text]) => text)].join(" "));
-    const steps = entry.ways[0].rows[0].steps?.map(step => step.roll ? `${step.label || "Roll"} ${step.roll}` : byId.get(step.button)?.label || step.button);
-    const title = [h("span", {class: "entry-name"}, entry.name, entry.live), h("span", {class: "facts"}, steps ? steps.join(", then ") : factLine(common)), entry.why];
+    entry.facts = h("span", {class: "facts"});
+    entry.search = words([entry.name, ...ways.map(way => `${way.label} ${way.version} ${facts(way.rows[0], section).map(([, text]) => text).join(" ")}`)].join(" "));
+    const {steps, color} = ways[0].rows[0];
+    entry.steps = steps?.map(step => step.roll ? `${step.label || "Roll"} ${step.roll}` : byId.get(step.button)?.label || step.button);
+    const title = [h("span", {class: "entry-name"}, entry.name, entry.live), entry.facts, entry.why];
     const parts = [h("button", {type: "button", class: "icon-btn about", "data-tip-click": "", "aria-label": `About ${entry.name}`, tip: () => rowTip(ways[0].now.row, ways[0])}, icon("info"))]; // shown where there is no pointer to hover with
     if (ways.length === 1) parts.push(wayButton(entry, ways[0], "entry-head way", ...title));
     else {
-      const button = way => wayButton(entry, way, "way way-chip", way.label, h("span", {class: "facts"}, factLine(facts(way.rows[0], section).filter(([kind, text]) => !common.some(([k, t]) => k === kind && t === text)))));
-      const addOns = ways.filter(way => way.addOn), fold = addOns.length > 2;
-      parts.push(h("div", {class: "entry-head"}, ...title), h("div", {class: "ways", role: "group", "aria-label": `Ways to use ${entry.name}`}, ways.filter(way => !fold || !way.addOn).map(button)));
-      if (fold) parts.push(h("details", null, h("summary", null, `Add-ons (${addOns.length})`), h("div", {class: "ways"}, addOns.map(button))));
+      const versions = versionsOf(entry);
+      entry.version = versions.includes("") ? "" : versions[0];
+      parts.push(h("div", {class: "entry-head"}, ...title));
+      if (versions.length) parts.push(h("label", {class: "version"}, "Version", h("select", {onchange: event => { entry.version = event.target.value; paintFacts(entry); }}, versions.map(version => h("option", {value: version, selected: version === entry.version}, version || "Plain")))));
+      parts.push(h("div", {class: "ways", role: "group", "aria-label": `Ways to use ${entry.name}`}, ways.map(way => {
+        way.facts = h("span", {class: "facts"});
+        return wayButton(entry, way, "way way-chip", way.label, way.facts);
+      })));
     }
     if (tools.length) parts.push(h("div", {class: "tools"}, tools.map(way => wayButton(entry, way, "way tool", way.label))));
     if (options.length) {
       entry.active = h("span", {class: "active-names"});
       parts.push(h("details", {class: "options"}, h("summary", null, "Options", entry.active), h("div", null, options.map(way => drawOption(entry, way)))));
     }
-    entry.node = h("article", {class: "entry", style: steps && entry.ways[0].rows[0].color && {"--tint": entry.ways[0].rows[0].color}}, parts);
+    entry.node = h("article", {class: "entry", style: steps && color && {"--tint": color}}, parts);
     entry.ask = null;
     return entry;
+  }
+
+  // What a press now does, on each button only what sets it apart. A form changes the numbers of an ability while it lasts.
+  function paintFacts(entry) {
+    const drawn = [entry.version, ...entry.ways.map(way => way.now.row.id)].join();
+    if (entry.drawn === drawn) return;
+    entry.drawn = drawn;
+    const ways = entry.ways.filter(way => entry.version === undefined || way.version === entry.version), all = ways.map(way => facts(way.now.row, entry.section));
+    const has = (list, [kind, text]) => list.some(([k, t]) => k === kind && t === text), common = all[0].filter(fact => all.every(list => has(list, fact)));
+    entry.facts.replaceChildren(...entry.steps ? [entry.steps.join(", then ")] : factLine(common));
+    if (entry.ways.length > 1) entry.ways.forEach(way => { way.node.hidden = !ways.includes(way); });
+    if (entry.ways.length > 1) ways.forEach((way, i) => way.facts.replaceChildren(...factLine(all[i].filter(fact => !has(common, fact)))));
   }
 
   // What changes an ability's next use: a pick (augment, area, form) or a switch of an attack with its own settings.
   function drawOption(entry, way) {
     const row = way.rows[0];
+    const cost = row.detail?.cost || "";
     const about = row.attack_modifier ? `${row.detail?.cost || "Free"} on a hit; a miss costs nothing.`
-      : row.shape ? `For your next ${row.shape.zone_name} area${row.shape.default ? " (the usual one)" : ""}.` : row.augment ? "Any number can be on." : row.detail?.cost || "";
-    const button = wayButton(entry, way, "way tool", several(row) ? `${way.label} (${byId.get(row.variant_of).label})` : way.label);
+      : row.shape ? `For your next ${row.shape.zone_name} area${row.shape.default ? " (the usual one)" : ""}.` : row.augment ? [cost, "Any number can be on."].filter(Boolean).join(". ") : cost;
+    const button = wayButton(entry, way, "way tool", way.label);
     way.selects = (row.attack_modifier ? modifierRow(row.id)?.selectors || [] : []).map(selector => {
       const node = h("select", {"aria-label": `${way.label}: ${selector.label}`, onchange: () => {
-        presets.edit(presetKey(row.id, selector.field), node.value, picked(row.id, selector.field), actor?.match_id || "");
+        for (const {id} of way.rows) presets.edit(presetKey(id, selector.field), optionOf(id, selector.field, node.value), picked(id, selector.field), actor?.match_id || "");
       }});
       return {field: selector.field, node, label: h("label", null, selector.label, node)};
     });
     return h("div", {class: "option"}, button, about && h("small", null, about), way.selects.map(s => s.label));
   }
-  // A switch belongs to one attack row: name that attack when the ability has several.
-  const several = row => row.attack_modifier && buttons.filter(b => b.attack_modifier && b.label === row.label).length > 1;
   const modifierRow = id => (actor?.attack_modifier_rows || sheet.attack_modifier_rows || []).find(row => row.button_id === id);
   const presetKey = (id, field) => `${actor?.match_id || ""}|${id}/${field}`;
-  const picked = (id, field) => {
-    const selector = modifierRow(id)?.selectors.find(s => s.field === field);
-    return selector?.options.find(o => o.value === selector.current)?.button_id;
-  };
+  const selectorOf = (id, field) => modifierRow(id)?.selectors.find(s => s.field === field);
+  const optionOf = (id, field, value) => selectorOf(id, field)?.options.find(o => o.value === value)?.button_id;
+  const picked = (id, field) => optionOf(id, field, selectorOf(id, field)?.current);
 
   // ---------------------------------------------------------------- live state of the entries
+  const isOn = row => actor?.button_states?.[row.id]?.active === true || modifierRow(row.id)?.on === true;
+
   function paintWay(way) {
     way.now = readWay(way, refuse);
-    const {row, refusal} = way.now, on = actor?.button_states?.[row.id]?.active === true || modifierRow(row.id)?.on === true;
+    const {refusal} = way.now, on = way.rows.some(isOn);
     if (way.refusal !== refusal) {
       way.refusal = refusal;
       way.node.classList.toggle("is-refused", Boolean(refusal));
@@ -261,7 +322,8 @@ export function createCharacterSheet(sheet, {press, presets}) {
     entry.tools.forEach((way, i) => { way.node.hidden = refuse.waiting ? true : tools.length ? !tools.includes(way) : i > 0; });
     entry.options.forEach(way => { paintWay(way); paintSelects(way); });
     if (entry.active) put(entry.active, entry.options.filter(way => way.on).map(way => way.label).join(", "));
-    entry.usable = usable || entry.tools.some(way => !way.now.refusal) || entry.options.some(way => !way.now.refusal);
+    paintFacts(entry);
+    entry.usable = usable; // drawing a weapon or setting an option is not using the ability
     const reasons = new Set(entry.ways.map(way => way.now.refusal));
     put(entry.why, usable || refuse.waiting ? "" : [...reasons].find(text => text !== UNSAID) || UNSAID);
     put(entry.live, liveLine(entry));
@@ -279,10 +341,10 @@ export function createCharacterSheet(sheet, {press, presets}) {
 
   function paintSelects(way) {
     for (const {field, node} of way.selects || []) {
-      const row = way.rows[0], options = modifierRow(row.id)?.selectors.find(s => s.field === field)?.options || [];
-      const drawn = options.map(o => o.button_id + o.label).join();
-      if (node.drawn !== drawn) { node.drawn = drawn; node.replaceChildren(...options.map(o => h("option", {value: o.button_id}, o.label))); }
-      const value = presets.value(presetKey(row.id, field), picked(row.id, field)) ?? "";
+      const {id} = way.rows[0], options = selectorOf(id, field)?.options || [];
+      const drawn = options.map(o => o.value + o.label).join();
+      if (node.drawn !== drawn) { node.drawn = drawn; node.replaceChildren(...options.map(o => h("option", {value: o.value}, o.label))); }
+      const chosen = presets.value(presetKey(id, field), picked(id, field)), value = options.find(o => o.button_id === chosen)?.value ?? "";
       if (node.value !== value) node.value = value;
     }
   }
@@ -313,7 +375,13 @@ export function createCharacterSheet(sheet, {press, presets}) {
 
   function use(way, entry) {
     if (way.now.ask && entry) { ask(entry, entry.ask?.way === way ? null : way); return; }
-    press(way.now.row, way.node);
+    press(way.rows.length > 1 && entry?.options.includes(way) ? switchAll(way) : way.now.row, way.node);
+  }
+
+  // One switch of an ability with several choices sets it on each of them.
+  function switchAll(way) {
+    const on = way.rows.some(isOn), rows = way.rows.filter(row => isOn(row) === on && !refuse(row));
+    return {kind: "combo", label: way.label, steps: rows.map(row => ({button: row.id}))};
   }
 
   // With several attacks in the Attack action, the first press asks how to spend them.
@@ -334,6 +402,7 @@ export function createCharacterSheet(sheet, {press, presets}) {
   }
 
   function sent(row) {
+    if (row.kind === "combo") return;
     const read = readAttack(attackSource(row)), key = spentKey(read.family);
     if (!read.rest && !read.begin) spent.delete(key);
     else spent.set(key, Math.min(row.detail?.attacks || 1, read.begin ? 1 : (spent.get(key) || 0) + 1));
@@ -341,20 +410,21 @@ export function createCharacterSheet(sheet, {press, presets}) {
 
   function update(live, looking = false) {
     actor = live;
+    paintTurn(looking);
+    fight.inert = Boolean(actor?.turn.waiting); // the last choices stay in view until the new ones are known
+    if (fight.inert) return;
     refuse = refuser(actor, byId);
     fight.classList.toggle("is-waiting", Boolean(refuse.waiting));
-    paintNumbers();
-    paintState();
-    paintTurn(looking);
+    paintFound();
     entries.forEach(paintEntry);
     pinned.forEach(paintWay);
     arrange();
   }
 
-  const turn = h("div", {class: "turn"}, turnTitle, pips, turnNote, endTurn);
+  const turn = h("div", {class: "turn"}, turnTitle, pips.node, turnNote, endTurn);
   const fight = h("div", {class: "fight"}, h("div", {class: "tools-row"}, filters, search), strip, list);
   layout(sheet.layout || {});
-  return {numbers, state, checks, turn, fight, byId, library, update, sent, layout,
+  return {turn, fight, byId, library, update, sent, layout,
     refusal: row => refuse(row), known: row => refuse.known(row),
     // A saved setting changes only the settings on show.
     settings: () => entries.forEach(entry => entry.options.forEach(way => { paintWay(way); paintSelects(way); }))};

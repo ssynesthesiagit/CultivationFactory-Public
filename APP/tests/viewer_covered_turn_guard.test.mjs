@@ -95,7 +95,7 @@ async function manualTurn({manual = true, sheet = false} = {}) {
   const {app} = window.tabletop;
   if (manual) await until(() => app.menu?.end_turn, 'the manual turn is on screen');
   else await until(() => app.state && !app.menu, 'the table is on screen without the fighter action bar');
-  const button = label => dom.querySelectorAll('#ttActionBar button').find(node => node.querySelector('b')?.textContent === label);
+  const button = label => dom.querySelectorAll('#ttActionBar button').find(node => !node.hidden && node.children[0]?.textContent === label);
   // A "write" is the submitted act or automatic-run start, the thing the covered guards must stop.
   const writes = () => calls.filter(call => call.body && /\/act$|\/automatic-run$/.test(call.path));
   const toasts = () => dom.querySelector('#ttToasts').children.map(node => node.textContent);
@@ -125,7 +125,7 @@ test('covered Space does not end a manual turn or cancel its open choice; a visi
   const h = await manualTurn();
   const endTurn = h.button('End turn');
   assert.ok(endTurn, 'the turn offers a visible End turn button');
-  h.press(h.button('Strike'));                    // the real useGroup choice for this attack
+  void window.tabletop.useGroup(h.app.menu.actions[0]);                    // the real useGroup choice for this attack
   await until(() => h.app.targeting && h.app.pendingChoice, 'the table waits for a target');
   const targeting = h.app.targeting, choice = h.app.pendingChoice;
 
@@ -152,6 +152,7 @@ test('a visible Space still ends the turn once', async () => {
   await until(() => h.writes().length === 1, 'Space ends the turn when the view is available');
   assert.equal(h.writes()[0].body.candidate_id, h.endTurn);
   assert.deepEqual(h.writes().map(call => call.path), [`/api/tabletop/matches/${h.app.matchId}/act`]);
+  await until(() => !h.app.busy, 'the turn is settled before the next page opens');
 });
 
 // actOnce() runs for the button on screen as well as for the keyboard, so a covered
@@ -159,7 +160,7 @@ test('a visible Space still ends the turn once', async () => {
 test('a covered End turn button writes nothing and leaves the open question exactly as it was', async () => {
   const h = await manualTurn();
   const endTurn = h.button('End turn');
-  h.press(h.button('Strike'));
+  void window.tabletop.useGroup(h.app.menu.actions[0]);
   await until(() => h.app.targeting && h.app.pendingChoice, 'the table waits for a target');
   const targeting = h.app.targeting, choice = h.app.pendingChoice;
 

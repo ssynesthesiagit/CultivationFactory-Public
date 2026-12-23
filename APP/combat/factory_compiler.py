@@ -2916,7 +2916,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="SELF",
         parameters={"typed": {"effects": [{"type": "escape_grapple"}], "numbers": {**numbers, "escape_bonus": escape_bonus},
                               "duration": {"kind": "instant"}, "riders": []},
-                    "expected_damage": 1, "requires_condition": "condition:typed.grappled"},
+                    "expected_damage": 1, "requires_condition": "condition:typed.grappled", "basic": True},
     ))
 
     # Getting through a wall (owner 2026-09-27, combat/rules/terrain.json "breach"): offered only beside one it may try
@@ -2929,7 +2929,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             parameters={"typed": {"effects": [{"type": "wall_breach", "result": result}],
                                   "numbers": {**numbers, "check_bonus": check_bonus(skill)},
                                   "duration": {"kind": "instant"}, "riders": []},
-                        "expected_damage": 0, "requires_wall": result},
+                        "expected_damage": 0, "requires_wall": result, "basic": True},
         ))
 
     built: dict[str, dict[str, Any]] = {}  # built key -> the action being built (modifiers change it below)
@@ -3416,7 +3416,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="ALLY_OR_SELF", range_ft=5,
         parameters={"typed": {"effects": [{"type": "remove_condition", "condition": "burning", "applies_to": "target_or_self"}],
                               "numbers": numbers, "duration": {"kind": "instant"}, "riders": []},
-                    "expected_damage": 0, "target_requires_condition": "condition:typed.burning"}))
+                    "expected_damage": 0, "target_requires_condition": "condition:typed.burning", "basic": True}))
     # Talents that change the Unarmed Strike or its Grapple and Shove options (owner 2026-09-28: the Iron Fist Form talents
     # found nothing to change -- those actions are built here, after the other abilities' modifiers).
     actions, core_rows = _core_modifier_pass([*actions, opportunity], owned, mechanics, primary, pools, automated=set(blocks["automated"]),

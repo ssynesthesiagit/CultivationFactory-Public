@@ -1,14 +1,15 @@
 """Deploy-safe table assets (owner 2026-10-21, after a stale cached table client broke a fight).
 
 Every table page and ES module is served with a per-deploy version: each relative (or /static/) module import and each
-.js/.css asset link in tabletop/*.html and tabletop/*.js gets ``?v=<build>``. The build id changes whenever the server
-code, the table files or the server process change, so a reload never mixes old and new files.
+.js/.css asset link in the pages and modules of tabletop/ and play/ gets ``?v=<build>``. The build id changes whenever
+the server code, those files or the server process change, so a reload never mixes old and new files. Both folders are
+stamped because they share modules: two addresses for one module would load it twice.
 
 Every API response carries ``X-Factory-Build: <build>``. A table page compares it with its own build (its module URL's
 ``?v=``) and reloads itself with a banner when they differ (APP/static/tabletop/build-check.js).
 
 Source files keep their plain ``?v=`` tags; the stamp is applied only when the file is served. Users of this module:
-APP/app/api.py (the tabletop middleware and the /tabletop page).
+APP/app/api.py (the tabletop middleware and the /tabletop and /play pages).
 """
 from __future__ import annotations
 
@@ -18,7 +19,8 @@ import re
 from pathlib import Path
 
 BUILD_HEADER = "X-Factory-Build"
-TABLE_DIR = Path("static") / "tabletop"
+PAGES = {"/tabletop": "tabletop/tabletop.html", "/play": "play/play.html"}
+TABLE_DIRS = ("tabletop", "play")
 
 # import ... from "./x.js?v=y"  |  import("/static/tabletop/x.js")  |  import "./x.js"
 _MODULE_SPEC = re.compile(r'''(\b(?:from|import)\s*\(?\s*)(["'])((?:\.{1,2}/|/static/)[^"'\n?]*?\.m?js)(?:\?[^"'\n]*)?\2''')
@@ -51,7 +53,7 @@ def stamp_source(text: str, build: str, suffix: str) -> str:
 def compute_build(app_dir: Path, nonce: str) -> str:
     """Build id: APP/app/*.py, the table files and a per-process nonce (restarts count as a deploy)."""
     digest = hashlib.sha256(nonce.encode())
-    for path in sorted((app_dir / "app").glob("*.py")) + sorted((app_dir / TABLE_DIR).rglob("*")):
+    for path in sorted((app_dir / "app").glob("*.py")) + [f for d in TABLE_DIRS for f in sorted((app_dir / "static" / d).rglob("*"))]:
         if path.is_file() and (path.suffix in _TABLE_SUFFIXES or path.suffix == ".py"):
             digest.update(str(path.relative_to(app_dir)).encode())
             digest.update(path.read_bytes())
@@ -84,14 +86,12 @@ class StaticBuild:
         """A Response for a table page or module path, or None when the path is not one of ours."""
         from fastapi.responses import Response  # local import keeps this module importable without FastAPI
 
-        table_root = (self.app_dir / TABLE_DIR).resolve()
-        if url_path == "/tabletop":
-            target = table_root / "tabletop.html"
-        elif url_path.startswith("/static/tabletop/"):
-            target = (self.static_dir / url_path[len("/static/"):]).resolve()
-        else:
+        name = PAGES.get(url_path) or url_path.removeprefix("/static/")
+        if not name.startswith(tuple(f"{d}/" for d in TABLE_DIRS)):
             return None
-        if target.suffix not in _TABLE_SUFFIXES or not target.is_relative_to(table_root) or not target.is_file():
+        target = (self.static_dir / name).resolve()
+        if (target.suffix not in _TABLE_SUFFIXES or not target.is_file()
+                or not any(target.is_relative_to(self.static_dir / d) for d in TABLE_DIRS)):
             return None
         body, etag = self._stamped(target)
         headers = {"Cache-Control": "no-cache", BUILD_HEADER: self.build, "ETag": etag, "Vary": "Accept-Encoding"}

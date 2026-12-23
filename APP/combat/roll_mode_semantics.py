@@ -55,6 +55,21 @@ def require_roll_target(effect, source_id=None):
     return target
 
 
+def roll_words(effect):
+    """The roll an Advantage or Disadvantage row changes, for its label: the printed words, else what the row names."""
+    if effect.get("on"):
+        return effect["on"]
+    roll = effect["roll_target"]
+    once = roll.get("next") or roll.get("first")
+    names = {"STR": "Strength", "DEX": "Dexterity", "CON": "Constitution", "INT": "Intelligence", "WIS": "Wisdom", "CHA": "Charisma"}
+    plain = {"forced_movement": "forced movement", "curse": "curses"}
+    subject = ", ".join(names.get(row, row) for row in roll.get("abilities") or roll.get("checks") or [])
+    roll_name = {"check": "check", "death_save": "death saving throw", "concentration": "Concentration saving throw",
+                 "opportunity_attack": "Opportunity Attack"}.get(roll["kind"], "saving throw")
+    against = ", ".join(plain.get(row, row.title()) for row in roll.get("against") or [])
+    return " ".join(filter(None, ["the next" if once else "", subject, roll_name if once else f"{roll_name}s", against and f"against {against}"]))
+
+
 def roll_mode_harmful(effect, source_id=None):
     """Incoming Advantage harms; incoming Disadvantage protects. Outgoing is inverse."""
     target = require_roll_target(effect, source_id)

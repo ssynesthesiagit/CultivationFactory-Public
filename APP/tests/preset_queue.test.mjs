@@ -243,13 +243,13 @@ test('cached sheet restoration reannounces pending edits and blocks actions unti
     const sync=new Function('app','refresh','crypto','actorById',fragment+channelCode+';return {pendingPresets,synchronizePresets};')(
       app,async()=>{refreshed++;},{randomUUID:()=>`flush-${++uuid}`},()=>null);
     const setup=new Function('projectId','sheet','presets','post','BroadcastChannel','document','window',
-      'setTimeout','setInterval','clearTimeout','clearInterval','view','paintLive','onLive','HELLO_WAIT_MS','REHELLO_MS','crypto',
+      'setTimeout','setInterval','clearTimeout','clearInterval','view','paintLive','onLive','HELLO_WAIT_MS','REHELLO_MS','crypto','params',
       'let channel, sheetId="original", helloTimer, rehelloTimer, looking, actor={match_id:"fight"}; '+lifecycle+
       ';connect(); return ()=>sheetId;');
     restoredId=()=> 'original';
     restoredId=setup('project',{actor_id:'me'},q,message=>channel.postMessage({actor_id:'me',...message}),function(){return channel;},
       {addEventListener:()=>{}},{addEventListener:(type,fn)=>events.set(type,fn)},
-      ()=>1,()=>2,()=>{},()=>{},{update(){}},()=>{},[],1,1,{randomUUID:()=>`restored-${++uuid}`});
+      ()=>1,()=>2,()=>{},()=>{},{update(){}},()=>{},[],1,1,{randomUUID:()=>`restored-${++uuid}`},new Map());
     if(pendingBeforeHide) q.edit('rider','before-hide','old','fight');
     events.get('pagehide')({persisted:true});
     assert.equal(sync.pendingPresets.size,0,'suspended sheet releases its old pending identity');

@@ -47,7 +47,8 @@ export function memoryStorage(initial = []) {
 export function actor(id, position, extra = {}) {
   return {entity_id:id, display_name:id, controller:'MANUAL', team_index:0,
     primary_combatant:true, active:true, position, conditions:[],
-    footprint:{width_cells:1,height_cells:1}, hit_points:{current:10,maximum:10}, ...extra};
+    footprint:{width_cells:1,height_cells:1}, hit_points:{current:10,maximum:10}, speed_ft:30,
+    defenses:[{defense_id:'defense:armor_class',value:12}], ...extra};
 }
 export const OUT = {x:20,y:15}, IN = {x:4,y:4};
 const village = JSON.parse(readFileSync(new URL('../combat/maps/builtin-willow-village-compound.json', import.meta.url), 'utf8'));

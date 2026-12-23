@@ -3,14 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {controlOf, decisionsHtml, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving} from '../static/tabletop/seats.js';
-import {actionTipCard} from '../static/tabletop/rules.js';
 import {resolveViewerIdentity} from '../static/tabletop/viewer-identity.js';
-import {bindPress} from '../static/tabletop/kept-bar.js?v=speedreuse2-3';
-import {roofLevelsAt} from '../static/tabletop/flight-ui.js';
 import {renderFightSetup} from '../static/tabletop/fight-setup-prompt.js';
-import {economySections, economyPills} from '../static/tabletop/action-economy.js';
-import * as assisted from '../static/tabletop/assisted-menu.js';
-import {renderVariantGroups} from '../static/tabletop/attack-groups.js?v=variants1';
 import {renderBindings} from './render_bindings.mjs';
 
 // These controller/lifecycle fixtures explicitly choose GM presentation. The
@@ -65,16 +59,16 @@ test('decision log: newest first, built-in alternative when different, fallbacks
 // The real table code: a model's turn shows "is deciding…" and never this player's menu.
 test('action bar on a model turn shows who decides, not the menu', async () => {
   const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
-  const from = source.indexOf('async function renderActionBar(');
+  const from = source.indexOf('function renderActionBar(');
   const to = source.indexOf('\n}', from) + 2;
   const el = () => ({listeners: {}, textContent: '', addEventListener(t, f) { this.listeners[t] = f; }});
   const bar = {html: '', parts: {}, set innerHTML(v) { this.html = v; this.parts = {}; }, get innerHTML() { return this.html; },
     querySelector(sel) { return (this.parts[sel] ||= el()); }};
   const app = {seatStatus: status, providers, menu: {actor_id: 'a', actions: [{label: 'Strike'}]}};
   const p = {match_id: 'm', current_actor_id: 'a', actors: [{entity_id: 'a', display_name: 'Ana'}]};
-  const render = new Function('$', 'app', 'presentation', 'actorById', 'modelOwner', 'providerLabel', 'openSeatLog', 'serverDriving', 'toggleAIPlayback', 'currentViewer', 'bindPress',
-    'let menuLoadingTimer = null; let menuLoadingActor = null; ' + source.slice(from, to) + '\nreturn renderActionBar;')(
-    () => bar, app, () => p, id => p.actors.find(a => a.entity_id === id), modelOwner, providerLabel, () => {}, serverDriving, () => {}, currentViewer, bindPress);
+  const render = new Function('$', 'app', 'presentation', 'actorById', 'modelOwner', 'providerLabel', 'openSeatLog', 'serverDriving', 'toggleAIPlayback', 'currentViewer',
+    source.slice(from, to) + '\nreturn renderActionBar;')(
+    () => bar, app, () => p, id => p.actors.find(a => a.entity_id === id), modelOwner, providerLabel, () => {}, serverDriving, () => {}, currentViewer);
   await render();
   assert.equal(bar.parts.strong.textContent, 'Ana');
   assert.equal(bar.parts['.tt-muted'].textContent, 'is deciding… (played by My <API>)');
@@ -99,12 +93,12 @@ function lifecycle(states, {postFails = 0, readFails = 0, actionBarDOM = false} 
   };
   const timers = new Map(); let nextTimer = 1;
   const dom = actionBarDOM ? actionBarDocument() : null;
-  const asked = [], posts = [], tipRows = [], usedGroups = [];
+  const asked = [], posts = [], usedGroups = [];
   const app = {seatStatus: {seats: {a: {control: 'MODEL', provider_id: 'api'}}, status: 'IDLE'}, busy: false, menu: null,
-    matchId: 'm', state: states[0], fog: 'off', lastSequence: states[0].last_sequence ?? 0, promptInFlight: null, seatPoll: null};
+    matchId: 'm', state: states[0], fog: 'off', lastSequence: states[0].last_sequence ?? 0, promptInFlight: null, seatPoll: null, docks: new Map()};
   let reads = 0, renders = 0, failReads = readFails, failPosts = postFails, server = 0;
   const env = {
-    bindPress, app, presentation: () => app.state?.presentation, serverDriving, enc: encodeURIComponent,
+    app, pausedNote: () => '', presentation: () => app.state?.presentation, serverDriving, enc: encodeURIComponent,
     ...renderBindings,
     currentViewer, reconcileViewerIdentity:()=>false,
     document: dom?.document || {hidden: false}, $: () => dom?.bar,
@@ -125,24 +119,19 @@ function lifecycle(states, {postFails = 0, readFails = 0, actionBarDOM = false} 
     render: state => { renders++; app.state = state; app.menu = state.menu || null; env.renderActionBar(); fns.scheduleSeatPoll(); },
   };
   if (dom) {
-    // Exercise the actual human action-bar builder. Only its
-    // data helpers and DOM platform are substituted; no renderer is stubbed.
-    const helpers = {...env, ...assisted, modelOwner, actionTipCard: (row, options) => {
-        tipRows.push(row); return actionTipCard(row, options);
-      }, automaticSlot: () => false, movementLeft: () => '30 ft',
-      board: {map: null}, roofLevelsAt, economySections, economyPills,
-      sheetFor: async () => null, layoutText: text => text, cleanRules: text => text, costTag: () => 'Action',
-      renderVariantGroups, renderFightSetup, useGroup(group) { usedGroups.push(group); }};
-    env.renderActionBar = new Function(...Object.keys(helpers),
-      'let menuLoadingTimer = null; let menuLoadingActor = null; ' + piece('moveHeight') + '\n' + piece('appendActionBarRankedChoice')
-      + '\n' + piece('draftOptionRows') + '\n' + piece('renderActionBar', true) + '\nreturn renderActionBar;')(...Object.values(helpers));
+    // The real bar; the fighter's own turn (its dock) stands for itself.
+    const controls = dom.document.createElement('div');
+    controls.className = 'tt-dock';
+    const helpers = {...env, modelOwner, automaticSlot: () => false, renderFightSetup, useGroup(group) { usedGroups.push(group); },
+      dockFor: () => ({node: controls, note: {}, controls, ranked: {}, view: {update() {}}}), dockControls: () => [], assist() {}, liveOf: actor => actor};
+    env.renderActionBar = new Function(...Object.keys(helpers), piece('renderActionBar') + '\nreturn renderActionBar;')(...Object.values(helpers));
   }
   let fns;
   fns = new Function(...Object.keys(env), ['let refreshSequence = 0; let deferredMenuRead = null;', piece('appendReactionAnswer'), piece('scheduleSeatPoll'), piece('resumeServerPrompt'), piece('renderObservedState'),
     piece('eventsThroughState', true), piece('refresh', true), piece('pollTable', true), piece('resumePendingAction', true), 'return {scheduleSeatPoll, resumeServerPrompt, refresh, pollTable};'].join('\n'))(...Object.values(env));
   const settle = () => new Promise(r => setTimeout(r, 0));
   const tick = async () => { const [id, fn] = timers.entries().next().value || []; if (!fn) return false; timers.delete(id); await fn(); await settle(); return true; };
-  return {app, fns, timers, asked, posts, tipRows, usedGroups, tick, settle, dom, renderActionBar: env.renderActionBar, advance: () => { server++; }, get reads() { return reads; }, get renders() { return renders; }};
+  return {app, fns, timers, asked, posts, usedGroups, tick, settle, dom, renderActionBar: env.renderActionBar, advance: () => { server++; }, get reads() { return reads; }, get renders() { return renders; }};
 }
 
 // Minimal DOM platform for the real renderer: node replacement drops focus,
@@ -283,29 +272,6 @@ test('idle observation keeps an unchanged human menu without cancelling its targ
   assert.equal(h.timers.size, 1);
 });
 
-test('idle human polls preserve action focus and bar scroll without inline rules', async () => {
-  const state = {presentation: {terminal: false, current_actor_id: 'me', actors: [{entity_id: 'me', display_name: 'Player'}]},
-    menu: {actor_id: 'me', manual: true, moves: [], actions: [{source_definition_id: 'ability', label: 'Strike', description: 'Strike one creature.', options: []}]}};
-  const h = lifecycle([state, JSON.parse(JSON.stringify(state))], {actionBarDOM: true});
-  await h.fns.refresh(); await h.settle();
-  const button = h.dom.bar.querySelector('.tt-action-card').querySelector('button');
-  assert.equal(typeof button.tipCard, 'function');
-  assert.equal(h.dom.bar.querySelector('details'), null);
-  button.focus(); h.dom.bar.scrollTop = 83;
-  h.advance();
-  for (let tick = 0; tick < 4; tick++) {
-    h.app.seatStatus.paused = tick % 2 === 0;
-    await h.tick(); await h.fns.pollTable(); await h.settle();
-    assert.equal(h.dom.bar.querySelector('.tt-action-card').querySelector('button'), button);
-    assert.equal(h.dom.bar.querySelector('details'), null);
-    assert.equal(h.dom.document.activeElement, button);
-    assert.equal(h.dom.bar.scrollTop, 83);
-    assert.equal(h.dom.bar.querySelector('.tt-ab-who .tt-muted').textContent,
-      h.app.seatStatus.paused ? 'Your turn · AI turns Paused' : 'Your turn');
-  }
-  assert.equal(h.renders, 1);
-});
-
 test('fight setup is visible in the real action bar, activates its group, and leaves when complete', async () => {
   const group = {source_definition_id: 'system:combat.fight_setup', options: [{candidate_id: 'setup-choice'}]};
   const state = {presentation: {terminal: false, current_actor_id: 'me', actors: [
@@ -329,18 +295,7 @@ test('fight setup is visible in the real action bar, activates its group, and le
   h.advance();  // the server has finished the setup and sends the ordinary turn
   await h.fns.refresh(); await h.settle();
   assert.notEqual(h.dom.bar.children[0]?.getAttribute('aria-label'), 'Fight setup');
-  assert.ok(h.dom.bar.querySelector('.tt-action-card'), 'ordinary turn controls return');
-});
-
-test('sheetless no-action uses have their own section and retain the card activation', async () => {
-  const state = {presentation: {terminal: false, current_actor_id: 'me', actors: [{entity_id: 'me', display_name: 'Player'}]},
-    menu: {actor_id: 'me', manual: true, moves: [], actions: [{source_definition_id: 'response', label: 'Shelter',
-      economy: 'NONE', description: 'Shelter an ally without an action.', options: []}]}};
-  const h = lifecycle([state], {actionBarDOM: true});
-  await h.fns.refresh(); await h.settle();
-  assert.equal(h.tipRows.find(row => row.label === 'Shelter')?.economy, 'NONE');
-  const all = node => [node, ...node.children.flatMap(all)];
-  assert.ok(all(h.dom.bar).some(node => node.html?.includes('<h3>No action</h3>')));
+  assert.equal(h.dom.bar.children[0].className, 'tt-dock', 'ordinary turn controls return');
 });
 
 test('pollTable opens a follow-up prompt with a retained human menu and an empty event feed', async () => {
@@ -377,7 +332,7 @@ test('Pause posts the fight flag and refreshes; Play resumes through the server-
 
 test('paused model and built-in turns show Paused and wire the same Play control', async () => {
   const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
-  const from = source.indexOf('async function renderActionBar(');
+  const from = source.indexOf('function renderActionBar(');
   const piece = source.slice(from, source.indexOf('\n}', from) + 2);
   for (const id of ['a', 'b']) {
     const parts = {};
@@ -385,11 +340,11 @@ test('paused model and built-in turns show Paused and wire the same Play control
     const app = {seatStatus: {...status, paused: true}, providers, menu: null};
     const actor = {entity_id: id, display_name: id};
     const toggle = () => {};
-    const env = {bindPress, $: () => bar, app, presentation: () => ({current_actor_id: id}), actorById: () => actor, currentViewer,
+    const env = {$: () => bar, app, presentation: () => ({current_actor_id: id}), actorById: () => actor, currentViewer,
       modelOwner, serverDriving, providerLabel, openSeatLog() {}, toggleAIPlayback: toggle,
       isManualActor: () => false, automaticSlot: () => false, autoStep() {}, setControl() {},
       renderFightSetup, useGroup() {}};  // no setup owners here: the fight-setup path is covered by the lifecycle test above
-    const render = new Function(...Object.keys(env), 'let menuLoadingTimer = null; let menuLoadingActor = null; ' + piece + '\nreturn renderActionBar;')(...Object.values(env));
+    const render = new Function(...Object.keys(env), piece + '\nreturn renderActionBar;')(...Object.values(env));
     await render();
     assert.equal(parts['.tt-muted'].textContent, 'Paused');
     assert.match(bar.innerHTML, /Play AI turns/);

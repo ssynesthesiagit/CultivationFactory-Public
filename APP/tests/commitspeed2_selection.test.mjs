@@ -9,7 +9,7 @@ import {modelOwner, controlOf} from '../static/tabletop/seats.js';
 import {heightFeet, flightText} from '../static/tabletop/flight-ui.js';
 import {fogViewers} from '../static/tabletop/fog_view.js';
 import {renderInformation} from '../static/tabletop/information.js';
-import {economyPills} from '../static/tabletop/action-economy.js';
+import {h} from '../static/tabletop/dom.js';
 import {retainMenuInspection} from '../static/tabletop/assisted-menu.js';
 import {combineLightPayloads} from '../static/tabletop/light_layer.js';
 import {renderBindings} from './render_bindings.mjs';
@@ -35,7 +35,7 @@ function harness(fog = 'own') {
   // The DOM stub disables browser timers; Node's test runner still needs its own.
   Object.assign(globalThis, {setTimeout: nativeTimeout, setInterval: nativeInterval});
   const board = createBoard(document.getElementById('ttViewport'));
-  const app = {matchId: 'm', selected: new Set(), fog, lastSequence: 0, seatStatus: {seats: {}}, busy: false};
+  const app = {matchId: 'm', selected: new Set(), fog, lastSequence: 0, seatStatus: {seats: {}}, busy: false, docks: new Map()};
   const roster = ['a', 'b', 'c'].map((id, index) => ({entity_id: id, display_name: `Fighter ${id.toUpperCase()}`,
     controller: 'MANUAL', active: true, position: {x: index + 1, y: 1}, conditions: [],
     hit_points: {current: 10 + index, maximum: 20}, speed_ft: 30, movement_remaining_ft: 30}));
@@ -59,13 +59,13 @@ function harness(fog = 'own') {
     tableObjectTokens: () => [], roofAudience: () => [], fogGeometry: () => ({}), rememberFog: () => null,
     fogAudience: () => fogViewers(app.fog, roster, {owned: roster, selected: app.selected}),
     shownCondition: () => false, projectOf: () => null, concentrationCard: () => '', movementLeft: () => '',
-    hoverCard: {isOpen: false}, TianxiaSheetViewModel: {armorBreakdown: () => '', armorCard: () => ({})},
-    renderTipCard: noop, openSeatLog: noop, playedByWord: () => 'You',
-    economyPills,
+    openSeatLog: noop, playedByWord: () => 'You',
+    h, loadedSheet: () => null, NO_SHEET: {}, liveOf: row => row, pausedNote: () => '',
+    createVitals: () => ({numbers: h('div'), state: h('div'), update: noop}), createPips: () => ({node: h('div'), update: noop}),
     TEAM_COLORS: ['red'], TEAM_HEX: ['red'],
   };
   const ui = Function(...Object.keys(bindings),
-    ['escapeHtml', 'pct', 'render', 'reconcileOptionDraft', 'renderTokens', 'renderInspector', 'selectActor', 'onTokenClick']
+    ['escapeHtml', 'render', 'reconcileOptionDraft', 'renderTokens', 'renderInspector', 'selectActor', 'onTokenClick']
       .map(piece).join('\n') + '\nreturn {render, selectActor, onTokenClick};')(...Object.values(bindings));
   const state = (actor, pending = false, manual = true, version = 1) => ({last_sequence: version,
     presentation: {match_id: 'm', display_name: 'Selection test', round_number: 1,
@@ -76,8 +76,8 @@ function harness(fog = 'own') {
     assert.deepEqual([...app.selected], [id]);
     for (const actor of roster) assert.equal(board.tokenNode(actor.entity_id).classList.contains('is-selected'),
       actor.entity_id === id, `token ${actor.entity_id}`);
-    assert.equal(document.querySelector('#ttInspector h2').textContent, `Fighter ${id.toUpperCase()}`);
-    assert.match(document.querySelector('#ttInspector').innerHTML, new RegExp(`HP ${roster.find(a => a.entity_id === id).hit_points.current} / 20`));
+    assert.equal(document.querySelector('#ttInspector h2').firstChild.textContent, `Fighter ${id.toUpperCase()}`);
+    assert.equal(app.inspected.id, id);
   }
   ui.render(state('a'));
   return {app, ui, state, selected, board, viewer, information};

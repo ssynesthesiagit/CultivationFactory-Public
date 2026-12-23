@@ -34,7 +34,7 @@ def fight(tmp_path, talents=(), *, band=None, flight=False, foe_at=None, equal=F
     if foe_hp is not None:
         docs[1]["ability_scores_and_statistics"]["hit_points"]["maximum"] = foe_hp
     if band is not None:
-        docs[0]["advancement_history"] = {"all_owner_locks": [{"field": "power_band", "value": band}]}
+        docs[0]["advancement_history"] = {"levels": [], "all_owner_locks": [{"field": "power_band", "value": band}]}
     bundles = []
     for aid, doc in zip((OWNER, FOE), docs):
         folder = tmp_path / "portable_characters" / aid.removeprefix("actor:factory.")

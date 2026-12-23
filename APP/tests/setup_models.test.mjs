@@ -55,7 +55,7 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
   // An explicit GM binding preserves the setup-only cases' original view. The
   // final player case selects a real stored binding instead of default-GM hacks.
   const viewer = realLoader ? createTableHarness({matchId: 'new', gm: true, initialize: false}) : null;
-  const app = viewer?.app || {selected: new Set(), fog: 'GM', lastSequence: 0};
+  const app = viewer?.app || {docks: new Map(), selected: new Set(), fog: 'GM', lastSequence: 0};
   app.providers = providers;
   const ctx = vm.createContext({URLSearchParams, builderBuilt: false, refreshSequence: 0, seatReadSequence: 0, feedFollow: {}, compactStatePath,
     preferenceStorage: {getItem: () => null},

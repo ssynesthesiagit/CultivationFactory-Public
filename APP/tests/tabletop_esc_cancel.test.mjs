@@ -437,66 +437,60 @@ test('a submitted choice follows the saved prompt instead of its old preparation
 // Cover both the target picker and shortcuts that could submit a late preview.
 for (const mode of ['picker', 'single', 'preferred']) {
   test(`Escape cancels the initial ${mode} composition preview and drops its late continuation`, async () => {
-    for (const panelOpen of [false, true]) {
-      const h = harness(), preview = deferred(), replacement = deferred(), requests = [];
-      const originalMenu = h.app.menu;
-      h.app.showShape = panelOpen ? 'breath' : null;
-      h.app.optionDraft = {dirty: true, revision: 1,
-        matches: (menu, matchId) => menu === originalMenu && matchId === 'm',
-        request: source => ({...originalMenu, source_definition_id: source, request_id: 'draft-request'})};
-      const group = {source_definition_id: 'breath', label: 'Breath',
-        options: [{candidate_id: 'plain-breath', target_ids: ['enemy']}]};
-      const native = {source_definition_id: 'system:end-turn',
-        options: [{candidate_id: 'end-turn', target_ids: []}]};
-      originalMenu.actions = h.app.state.menu.actions = [group, native];
-      const options = [{candidate_id: 'draft-breath', target_ids: ['enemy']},
-        ...(mode === 'single' ? [] : [{candidate_id: 'draft-other', target_ids: ['other']}])];
-      h.context.api = async (path, request) => {
-        requests.push({path, body: request?.body});
-        return path.endsWith('/composition/preview') ? preview.promise : replacement.promise;
-      };
-      let settled = false;
-      const pending = h.context.useGroup(group, {preferTargets: mode === 'preferred' ? ['enemy'] : []})
-        .then(result => { settled = true; return result; });
-      await until(() => requests.length === 1);
-      assert.equal(h.app.busy, true);
-      assert.equal(h.classes.has('is-working'), true);
-      assert.equal(h.classes.has('is-ability-choice'), true, 'loading Cancel remains clickable while working');
-      assert.equal(h.context.abilityChoiceActive(), true, 'initial preview owns a cancellable choice even without a panel');
-      const hint = h.nodes.get('#ttHint');
-      assert.equal(hint.hidden, false, 'loading preview exposes Cancel');
-      h.escape();
-      
-      
-      assert.equal(h.app.busy, false, 'Cancel releases busy before the preview replies');
-      await until(() => settled);
-      assert.equal(await pending, false);
-      assert.equal(hint.hidden, true);
-      assert.equal(h.app.abilityChoice, null);
-      assert.equal(h.app.showShape, null);
-      // A native action remains usable even while the old preview is in flight.
-      const nextAction = h.context.useGroup(native);
-      await until(() => requests.some(row => row.path.endsWith('/act')));
-      const nextChoice = h.app.abilityChoice;
-      preview.resolve({menu: {...originalMenu, state_version: 2,
-        actions: [{...group, options}]}});
-      await tick();
-      assert.equal(h.app.composedAction, undefined, 'late preview cannot install a composed action');
-      assert.equal(h.app.targeting, null, 'late preview cannot reopen targeting');
-      assert.equal(h.app.mapPick, undefined);
-      assert.equal(h.app.listPick, undefined);
-      assert.equal(h.app.abilityChoice, nextChoice, 'late cleanup preserves the replacement choice');
-      assert.equal(h.app.busy, true);
-      assert.equal(h.classes.has('is-working'), true);
-      assert.match(h.nodes.get('#ttHint').firstChild.textContent, /Applying/);
-      assert.equal(requests.length, 2, 'only the preview and the replacement; no cancelled prepare or act');
-      assert.equal(requests[1].body.candidate_id, 'end-turn');
-      replacement.resolve({status: 'COMMITTED', events: {}, state: {menu: null}});
-      assert.equal(await nextAction, true);
-      assert.equal(requests.length, 2, 'only the replacement action submits');
-      assert.equal(h.app.busy, false);
-      assert.equal(h.app.abilityChoice, null);
-    }
+    const h = harness(), preview = deferred(), replacement = deferred(), requests = [];
+    const originalMenu = h.app.menu;
+    h.app.optionDraft = {dirty: true, revision: 1,
+      matches: (menu, matchId) => menu === originalMenu && matchId === 'm',
+      request: source => ({...originalMenu, source_definition_id: source, request_id: 'draft-request'})};
+    const group = {source_definition_id: 'breath', label: 'Breath',
+      options: [{candidate_id: 'plain-breath', target_ids: ['enemy']}]};
+    const native = {source_definition_id: 'system:end-turn',
+      options: [{candidate_id: 'end-turn', target_ids: []}]};
+    originalMenu.actions = h.app.state.menu.actions = [group, native];
+    const options = [{candidate_id: 'draft-breath', target_ids: ['enemy']},
+      ...(mode === 'single' ? [] : [{candidate_id: 'draft-other', target_ids: ['other']}])];
+    h.context.api = async (path, request) => {
+      requests.push({path, body: request?.body});
+      return path.endsWith('/composition/preview') ? preview.promise : replacement.promise;
+    };
+    let settled = false;
+    const pending = h.context.useGroup(group, {preferTargets: mode === 'preferred' ? ['enemy'] : []})
+      .then(result => { settled = true; return result; });
+    await until(() => requests.length === 1);
+    assert.equal(h.app.busy, true);
+    assert.equal(h.classes.has('is-working'), true);
+    assert.equal(h.classes.has('is-ability-choice'), true, 'loading Cancel remains clickable while working');
+    assert.equal(h.context.abilityChoiceActive(), true, 'initial preview owns a cancellable choice');
+    const hint = h.nodes.get('#ttHint');
+    assert.equal(hint.hidden, false, 'loading preview exposes Cancel');
+    h.escape();
+    assert.equal(h.app.busy, false, 'Cancel releases busy before the preview replies');
+    await until(() => settled);
+    assert.equal(await pending, false);
+    assert.equal(hint.hidden, true);
+    assert.equal(h.app.abilityChoice, null);
+    // A native action remains usable even while the old preview is in flight.
+    const nextAction = h.context.useGroup(native);
+    await until(() => requests.some(row => row.path.endsWith('/act')));
+    const nextChoice = h.app.abilityChoice;
+    preview.resolve({menu: {...originalMenu, state_version: 2,
+      actions: [{...group, options}]}});
+    await tick();
+    assert.equal(h.app.composedAction, undefined, 'late preview cannot install a composed action');
+    assert.equal(h.app.targeting, null, 'late preview cannot reopen targeting');
+    assert.equal(h.app.mapPick, undefined);
+    assert.equal(h.app.listPick, undefined);
+    assert.equal(h.app.abilityChoice, nextChoice, 'late cleanup preserves the replacement choice');
+    assert.equal(h.app.busy, true);
+    assert.equal(h.classes.has('is-working'), true);
+    assert.match(h.nodes.get('#ttHint').firstChild.textContent, /Applying/);
+    assert.equal(requests.length, 2, 'only the preview and the replacement; no cancelled prepare or act');
+    assert.equal(requests[1].body.candidate_id, 'end-turn');
+    replacement.resolve({status: 'COMMITTED', events: {}, state: {menu: null}});
+    assert.equal(await nextAction, true);
+    assert.equal(requests.length, 2, 'only the replacement action submits');
+    assert.equal(h.app.busy, false);
+    assert.equal(h.app.abilityChoice, null);
   });
 }
 

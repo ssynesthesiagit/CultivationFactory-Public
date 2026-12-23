@@ -21,7 +21,6 @@ NODE_TESTS = [
 # query strings yet. Declare the resources used by these offline harnesses so
 # their CI snapshot contains the same modules as the working tree.
 CACHE_BUSTED_RESOURCES = [
-    "static/tabletop/active.js",
     "static/tabletop/art-kit.js",
     "static/tabletop/decor-place.js",
     "static/tabletop/feed-presentation.js",

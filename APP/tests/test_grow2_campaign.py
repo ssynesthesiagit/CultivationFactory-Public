@@ -77,7 +77,7 @@ def sheet(cl=15, path="qi_cultivation"):
             "armor_class": {"base_value": 15}, "hit_points": {"maximum": 100},
             "speed": {"walking_ft": 30}, "technique_save_dc": 8 + pb + 4, "technique_attack_bonus": pb + 4,
             "primary_resource": {"name": resource, "maximum": 30, "build_state_current": 30}},
-        "aspects_and_talents": {}, "selected_record_sections": {},
+        "aspects_and_talents": {}, "selected_record_sections": {}, "advancement_history": {"levels": []}, "equipment": [],
     }
 
 
@@ -221,9 +221,9 @@ def test_existing_sealed_art_history_does_not_disable_source_menu(single):
         base["immortal_arts"] = base["immortal_arts"][0]
     assert growth.art_menu(base)["known"] == 1
     assert any(row["id"] == ART["source_record_id"] for row in growth.art_menu(base)["sources"])
-    growth.arts_of(base)[0]["activation_cp"] += 1
-    with pytest.raises(FoundryError, match="no longer matches"):
-        growth.art_sources(base)
+    # The Art quotes the rules of the day it was made; the menu offers today's.
+    growth.arts_of(base)[0]["source"]["published_text"] = "Older words."
+    assert "Older words." not in [row["published_text"] for row in growth.art_sources(base)]
 
 
 def test_secondary_path_uses_real_sheet_attainment_and_its_own_key_ability():

@@ -23,7 +23,7 @@ Rules and where each comes from
     mounted, you must make the same save." A rider that is itself pushed, pulled or teleported off the mount's space is no
     longer mounted.
   * The mount's own actions (5.5e): under its rider's control it Dash, Disengages or Dodges once per turn, offered as
-    Mount: Dash / Mount: Disengage / Mount: Dodge; the rider's own Dash and Disengage stand down while so mounted.
+    Your mount: Dash / Your mount: Disengage / Your mount: Dodge; the rider's own Dash and Disengage stand down while so mounted.
 
 The STRIPALL cut removed this module's Beastmastery/Rider-Package ability behaviour (Skillful Riding, Mounted
 Maneuvers, Skirmish Rider, Run Down/Overrun, Trampling Line, Shared Saddle Rhythm, Mounted Offense, Acrobatic
@@ -627,9 +627,9 @@ def mount_actions(info: dict[str, Any]) -> list[Any] | None:
     return [make("up", "Mount", "up", [{"type": "mount_up"}], kind="ALLY_OR_SELF", reach=5),
             make("down", "Dismount", "down", [{"type": "mount_down"}], requires_condition=MOUNTED),
             *(make(key, name, role, [{"type": "mount_do", "do": what}], requires_condition=MOUNTED)
-              for key, name, role, what in (("dash", "Mount: Dash", "dash", "dash"),
-                                           ("disengage", "Mount: Disengage", "disengage", "disengage"),
-                                           ("dodge", "Mount: Dodge", "dodge", "dodge")))]
+              for key, name, role, what in (("dash", "Your mount: Dash", "dash", "dash"),
+                                           ("disengage", "Your mount: Disengage", "disengage", "disengage"),
+                                           ("dodge", "Your mount: Dodge", "dodge", "dodge")))]
 
 
 def compile_mount_block(block: str, spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any]) -> list[dict[str, Any]] | None:
