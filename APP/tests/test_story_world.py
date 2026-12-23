@@ -33,7 +33,7 @@ def play(tmp_path, monkeypatch):
         asked, left = prompts, script
 
         def born(self, *answers, party=None):
-            return self._run(answers or ("A gate.", "TIME | 5 minutes"), lambda: self.game.begin(mortal.draw("empire"), party))
+            return self._run(answers or ("A gate.", "A cart.", "TIME | 5 minutes"), lambda: self.game.begin(mortal.draw("empire"), party))
 
         def act(self, who, *answers, kind="you", text="I act."):
             self._run(answers, lambda: self.game.play(who["party"], who["player"], text, kind))
@@ -127,8 +127,9 @@ def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(pla
 
 
 def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play):
-    who = play.born("A gate. A bunk is 2 CC.", "CHOICE | I knock.\nCHOICE | I climb the wall.", "TIME | 5 minutes\nCOIN | you | -2 CC | a bunk")
+    who = play.born("A gate.", "A bunk is 2 CC.", "CHOICE | I knock.\nCHOICE | I climb the wall.", "TIME | 5 minutes\nCOIN | you | -2 CC | a bunk")
     seen = play.game.view(who["party"], who["player"])
+    assert seen["lines"][0]["text"] == "A gate.\n\nA bunk is 2 CC."  # the scene, and then what happens in it
     assert seen["lines"][0]["data"] == {"who": who["player"], "choices": ["I knock.", "I climb the wall."]}
     assert "COIN" not in str(seen["lines"]) and not [line for line in seen["lines"] if line["kind"] == "mark"]  # a price is not yet a payment
     fixed = play.act(who, "I did charge you twice.\nCOIN | you | +2 CC | charged twice", kind="ask")

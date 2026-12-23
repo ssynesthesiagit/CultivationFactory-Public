@@ -67,16 +67,14 @@ class Table:
         opened = world.one("SELECT 1 FROM line WHERE party=? LIMIT 1", party_id)
         if opened:
             there = " and ".join(one["name"] for one in gm.Scene(world, party_id, who).living if one["id"] != who)
-            self.play(party_id, who, f"(A new character joins the party: {life['name']}, a stranger until now, arrives where {there} is. Write only this "
-                      f"arrival, as {life['name']} sees it: something nobody has described yet, and then {there}.)", kind="open")
+            self.play(party_id, who, f"{life['name']} notices {there}, a stranger until now: how {there} looks and what is going on around them, never what they say or think.", kind="open")
         else:
             told = world.setting("stirrings") or []
             all_of_them = mortal.region(life["region"])["stirrings"]
             stir = mortal.chance.choice([one for one in all_of_them if one not in told] or all_of_them)
             with world.saving():
                 world.set("stirrings", [*told, stir])
-            self.play(party_id, who, f"(Open the story: {life['name']} has just arrived and looks for a bed before the trial. Set the place and what "
-                      f"brings them, then let this be going on around them: {stir})", kind="open")
+            self.play(party_id, who, f"{stir} It ends with one of them turning to {life['name']}.", kind="open")
         return {"party": party_id, "player": who}
 
     def delete(self, player_id: int) -> None:
@@ -262,7 +260,8 @@ class Table:
         one, rolls = scene.actor, []
         climbing = one["data"]["trial"] == "climbing"
         base = f"{scene.story()}\n\nRECORDS\n\n{scene.records(text, self._meaning(text, scene))}\n\nNOW\n"
-        action = f"> {one['name']}: {text}" if kind in ("you", "ask") else text
+        action = f"> {one['name']}: {text}" if kind in ("you", "ask") else f"({one['name']} has just arrived.)" if kind == "open" else text
+        first = {"name": one["name"], "place": scene.place["name"], "sect": scene.land["sect"], "gate": scene.land["gate"], "text": text}
 
         fate = {"dead": f" {one['name']} is killed here. Write how it happens and who is left standing.",
                 "dying": f" {one['name']} goes down, bleeding, and can do nothing more."}
@@ -270,6 +269,8 @@ class Table:
         def order() -> str:
             if kind == "ask":
                 return gm.ASIDE
+            if kind == "open":
+                return gm.ARRIVE.format(**first)
             return (("Answer with a CHECK line alone, or write the passage. " if kind == "you" and not rolls else "Write the passage now. ")
                     + (trial.rule(scene, rolls) if climbing else
                        f"80 words at most. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
@@ -282,11 +283,12 @@ class Table:
 
         while True:
             asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + "\n\n" + order()
-            passage, called = gm.split(models.ask(model, scene.system(), [asked], show, shape="" if kind == "ask" else gm.TOLD_OR_CHECK if kind == "you" and not rolls else gm.TOLD))
+            passage, called = gm.split(models.ask(model, scene.system(), [asked], show, shape="" if kind == "ask" else gm.ARRIVED if kind == "open" else gm.TOLD_OR_CHECK if kind == "you" and not rolls else gm.TOLD))
             if passage:
-                if climbing and kind != "ask" and not (rolls and rolls[0]["left"]) and (then := trial.then(scene, rolls)):
+                then = gm.MOMENT.format(**first) if kind == "open" else trial.then(scene, rolls) if climbing and kind != "ask" and not (rolls and rolls[0]["left"]) else ""
+                if then:
                     told = passage + "\n\n"
-                    passage = told + gm.split(models.ask(model, scene.system(), [asked, passage, then], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.TOLD))[0]
+                    passage = told + gm.split(models.ask(model, scene.system(), [asked, passage, then], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0]
                 return asked, passage, called, rolls
             call = next((row for row in called if row[0] == "CHECK"), None)
             if rolls or not call:
