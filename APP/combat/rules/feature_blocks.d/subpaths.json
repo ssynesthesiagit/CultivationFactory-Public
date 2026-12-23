@@ -3,14 +3,6 @@
   "tianxia.subpath.body.bojutsu.feature.sweeping_strike": {
    "block": "already_applied"
   },
-  "tianxia.tradition.spirit.echo_step_disciple.feature.afterimage_edge": {
-   "block": "echo_step_disciple",
-   "kind": "strike_from_the_echo"
-  },
-  "tianxia.subpath.qi.devil_heart_second_furnace.feature.demon_seed_overdraw": {
-   "block": "devil_heart_second_furnace",
-   "kind": "demon_seed_overdraw"
-  },
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.inner_sea_awakening": {
    "block": "defense",
    "defenses": [

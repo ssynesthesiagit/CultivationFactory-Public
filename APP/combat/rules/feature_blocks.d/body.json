@@ -1,32 +1,5 @@
 {
   "features": {
-    "TAL_IRON_FIST_MERCIFUL_HAND": {
-      "block": "body_merciful_hand"
-    },
-    "tianxia.talent.iron_fist.meridian_lock_meridian_prereq_meridian_sealing_palm": {
-      "block": "body_meridian_lock"
-    },
-    "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#iron_elbow_clinch": {
-      "block": "body_dragon_step_clinch"
-    },
-    "TAL_BERSERKER_BONE_BREAKER": {
-      "block": "gu_berserker_exertion"
-    },
-    "TAL_BERSERKER_BELL_RINGER": {
-      "block": "gu_berserker_exertion",
-      "bell_runtime": 1
-    },
-    "tianxia.talent.berserker.cultivation_sunder_exertion_ruin": {
-      "block": "gu_berserker_exertion",
-      "covers": [
-        "Secret Inheritances;",
-        "artifacts;",
-        "Formation cores;"
-      ]
-    },
-    "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#two_currents_meet": {
-      "block": "flowing_river"
-    },
     "TAL_BERSERKER_BERSERK": {
       "block": "defense",
       "defenses": [

@@ -3087,16 +3087,13 @@ class Gate2Engine:
                 with activation(self, actor, action, candidate, intent, response=reaction_depth > 0) as (declared, chosen, canceled):
                     if canceled:
                         return False
-                    adjusted = dict(spec)
-                    adjusted['range_ft'], adjusted['reach_ft'] = declared.range_ft, declared.reach_ft
+                    spec['range_ft'], spec['reach_ft'] = declared.range_ft, declared.reach_ft
                     redirected = self.state.actors[chosen.target_ids[0]]
                     if redirected is not target:
-                        adjusted.pop('target_check', None)
-                    hit = self._resolve_attack_spec(actor, redirected, adjusted, intent,
+                        spec.pop('target_check', None)
+                    return self._resolve_attack_spec(actor, redirected, spec, intent,
                         reaction_depth=reaction_depth, source_definition_id=source_definition_id,
                         attack_index=attack_index, notify=notify)
-                    spec.update(adjusted)
-                    return hit
             from .target_knowledge import location_missed
             if location_missed(self, actor, target, source_definition_id, attack_index):
                 return False
@@ -3240,7 +3237,7 @@ class Gate2Engine:
             total = attack_roll.total + attack_penalty
             cover, effective_ac = self._attack_defense(actor, target, spec, source_definition_id)
             natural = attack_roll.natural_result or 0
-            automatic_hit = natural >= critical_threshold
+            automatic_hit = natural >= min(critical_threshold, 20)
             provisional_hit = critical_attacks.hits(natural, total, effective_ac, critical_threshold)
             self._append_event("ATTACK_ROLLED", source_definition_id, actor_id=actor.entity_id, target_ids=(target.entity_id,), payload={
                 **attack_roll.model_dump(mode="json"),

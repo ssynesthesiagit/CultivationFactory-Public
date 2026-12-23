@@ -1,8 +1,5 @@
 {
  "features": {
-  "tianxia.talent.pressure_points.core_meridian_arts#technique_closing_point": {
-   "block": "shi_pp_seal"
-  },
   "tianxia.talent.axes.mountain_felling_axe_body_sovereign_incarnation": {
    "block": "object_damage",
    "on": "attack",

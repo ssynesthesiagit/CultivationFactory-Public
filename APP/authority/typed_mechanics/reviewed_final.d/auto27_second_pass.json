@@ -46,7 +46,7 @@
    },
    "target": null,
    "text_sha256": "fb961922f5eb10114010806afc335d652bb91a747d476602b8756cb675a1c764",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

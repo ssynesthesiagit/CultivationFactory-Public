@@ -14,7 +14,6 @@
     },
     "insight.fall-seven-ways": {
       "block": "passive_traits",
-      "text_sha256": "f9a5b1464694b73855b567cfec09251592a9227cb1caf1d8fcf83f8669bf445f",
       "passive_traits": [
         {
           "kind": "standing_cost",

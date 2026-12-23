@@ -124,7 +124,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "ae4f50a7ef6c7ac10e25c1c002500e831011769583ae83bd214d3933735d0eca",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_BRUTE_GREATER_BRUTE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1480,7 +1480,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "ae8402e0267d3a2a32a7c413ecf9cb0d9e0b2fc90947898e5b12504298a3250c",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.guardian.assist_the_line_zone": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

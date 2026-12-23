@@ -1,8 +1,0 @@
-{
-  "schema": "TianxiaFoundry.FeatureBlocks.v1",
-  "features": {
-    "tianxia.talent.yin.patient_moon_method_1_round": {
-      "block": "yin_patient_moon"
-    }
-  }
-}

@@ -2504,9 +2504,9 @@ def resolve_attack_damage(ctx: Context, effect: dict[str, Any]) -> tuple[Any, li
 
 
 def _attack_weapon(ctx: Context, effect: dict[str, Any]) -> str | None:
-    """The weapon this attack is made with (its base id); None when it is not a weapon attack."""
+    """The weapon or Unarmed Strike this attack is made with (its base id); None when it is neither."""
     from .weapon_delivery import is_weapon_hit, weapon_identity
-    return weapon_identity(ctx.engine, ctx.action.source_definition_id, ctx.typed, getattr(ctx.action, 'parameters', None), owner_id=getattr(ctx.action, 'owner_id', None)) if is_weapon_hit(ctx, effect) else None
+    return weapon_identity(ctx.engine, ctx.action.source_definition_id, ctx.typed, getattr(ctx.action, 'parameters', None), owner_id=getattr(ctx.action, 'owner_id', None)) if effect.get("attack_kind") == "unarmed" or is_weapon_hit(ctx, effect) else None
 
 
 def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
@@ -4688,7 +4688,7 @@ def ac_field(effect: dict[str, Any]) -> str:
 
 def block_ac_bonus(ctx: Context, effect: dict[str, Any]) -> None:
     from .typed_reactions import reaction_defense_amount
-    value = int(effect.get("amount") or effect_flat(effect, ctx.numbers))
+    value = int(effect.get("amount") or effect_flat(effect, ctx.numbers) + ctx.formula(effect.get("formula")))
     effect = {**effect, "amount": reaction_defense_amount(ctx.engine, ctx.actor, {"feature_id": ctx.source}, value), "flat": 0}
     if effect.get("duration") == "triggering_attack":
         from .attack_provenance import grant
@@ -4738,7 +4738,7 @@ def block_speed(ctx: Context, effect: dict[str, Any]) -> None:
     if mode is not None and mode not in MODES:
         raise ValueError("A Speed modifier requires a native movement mode")
     effect = {**effect, "movement_mode": mode}
-    amount = effect.get("amount") if effect.get("amount") is not None else effect.get("flat")
+    amount = effect.get("amount") if effect.get("amount") is not None else effect_flat(effect, ctx.numbers)
     if effect.get("halved"):
         _modifier(ctx, effect, "speed_halved", 1, harmful=True)
         return

@@ -14,10 +14,6 @@
           }
         ]
       }
-    },
-    "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus#patient_water": {
-      "block": "flowing_river",
-      "kind": "patient_water"
     }
   }
 }

@@ -24,7 +24,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.poise-tempered-presence": {
    "text_sha256": "4192e802acfefc4c92b960638a47f7d34e383265b7cb51859cc0f206d3b07c58",
@@ -94,7 +94,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#perfect_entrance": {
    "text_sha256": "d4827411acc42a6cbc329edc023f7428558165553b1bf668aeff3349936a1458",

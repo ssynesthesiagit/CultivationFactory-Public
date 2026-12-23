@@ -24,7 +24,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.ruin-safe-grip": {
    "text_sha256": "edde9b79fdb6bacd5a76506cbf6104fb204cb98a3322d9a0693125d08d64c1d7",
@@ -49,7 +49,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

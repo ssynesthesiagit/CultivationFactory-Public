@@ -57,7 +57,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.ice-sure-footwork": {
    "text_sha256": "c45c2fe216869c94c2eee45bd54b856de7c9cf6244f09f92d928839eba41b9af",
@@ -82,7 +82,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.lattice-scholar": {
    "text_sha256": "7ca43beb15df6b68e1eaa11e53d81805572de00016bd5ad4956244723fe4483b",
@@ -107,7 +107,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#palace_where_footsteps_become_walls": {
    "text_sha256": "d1736fe652d6ccf1f6511cdc9c7bd18e0798e62e1134df3df637da2bf0d163d8",
@@ -132,7 +132,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#world_fang_icefall": {
    "text_sha256": "d4acd17f842dde1a2f4ebbda076fee3f583736124a12e6c8bc94013e9efef127",

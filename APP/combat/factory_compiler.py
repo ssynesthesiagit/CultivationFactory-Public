@@ -1467,11 +1467,22 @@ def _foundation_feature_ids(owner_sheet: dict[str, Any]) -> list[str]:
 _AMOUNTS = ("damage", "extra_damage", "damage_modifier", "temp_hp", "healing")
 
 
+def _joined(base: list[dict[str, Any]], extra: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The ability's own effects and an added option's: what the option does is part of what a failed save costs."""
+    base, extra = copy.deepcopy(base), copy.deepcopy(extra)
+    if base and base[0]["type"] == "save":
+        base[0]["on_fail"] = [*base[0]["on_fail"], *extra]
+        return base
+    return [*base, *extra]
+
+
 def upgraded(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
-    distance it moves or the Speed it gives, "effects" adds effects, and "set" replaces parts of the record (its range, cost, use limit ...)."""
+    distance it moves or the Speed it gives, "effects" adds effects, "options" adds buttons that do the ability with one more
+    thing each, and "set" replaces parts of the record (its range, cost, use limit ...)."""
     changed: dict[str, Any] = {}
+    buttons: dict[str, list[dict[str, Any]]] = {}
     for key in ids:
         for upgrade in (mechanics.get(key) or {}).get("upgrades") or []:
             for target in upgrade["of"]:
@@ -1488,6 +1499,13 @@ def upgraded(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
                     moves = next(effect for effect in record["effects"] if effect["type"] in ("movement", "speed"))
                     moves["distance_ft" if moves["type"] == "movement" else "flat"] += upgrade["plus_ft"]
                 record["effects"] = [*record["effects"], *copy.deepcopy(upgrade.get("effects") or [])]
+                if upgrade.get("options"):
+                    buttons.setdefault(target, []).extend(upgrade["options"])
+    for target, options in buttons.items():
+        record = changed[target]
+        record["options"] = [*(record.get("options") or []),
+                             *({**option, "effects": _joined(record["effects"], option["effects"])} for option in options)]
+        record["effects"] = []  # every button does all of it
     return {**mechanics, **changed} if changed else mechanics
 
 
@@ -2837,7 +2855,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         action_numbers = source_numbers
         if potency and (any(resource == potency["resource_id"] for resource, _ in costs) or mechanic.get("path_id") == potency.get("path_id")):
             action_numbers = {**source_numbers, "potency": potency["bonus_value"]}  # e.g. Qi Technique Potency
-        if len(options) >= 2:
+        if len(options) >= 2 or options and not mechanic.get("effects"):
             # A "Choose one" ability (owner 2026-09-26, tools/type_options.py + factory_authoring
             # .typed_structure.build_options): one action per printed option, sharing the base
             # ability's economy/cost/range/area/limits; the all-options action is never compiled, so
@@ -5090,7 +5108,8 @@ def _opportunity_attack(actions: list[ActionDefinition], short: str, actor_id: s
         typed = {"effects": [{"type": "attack", "attack_kind": "unarmed", "count": 1, "on_hit": [{"type": "damage", "weapon_damage": True}]}],
                  "numbers": {**numbers, "attack_bonus": pb + strength},
                  "weapon": unarmed_strike_weapon(strength),
-                 "duration": {"kind": "instant"}, "range_ft": None, "riders": [], "source": "unarmed_strike"}
+                 "duration": {"kind": "instant"}, "range_ft": None, "riders": [], "source": "unarmed_strike",
+                 "opportunity_of": f"action:typed.{short}.natural.unarmed_strike"}
         reach, expected = 5, 1 + strength
     return ActionDefinition(source_definition_id=f"action:typed.{short}.opportunity_attack", display_name="Opportunity Attack",
                             owner_id=actor_id, economy=EconomyKind.REACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",

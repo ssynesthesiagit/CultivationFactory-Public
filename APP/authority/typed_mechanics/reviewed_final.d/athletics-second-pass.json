@@ -70,7 +70,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
    ]

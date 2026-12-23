@@ -404,7 +404,7 @@
    },
    "target": null,
    "text_sha256": "6d71af73bc8b6d7da6555bd2a39476b8421ce51732786f5adf7a945f4c6cc939",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sniper.core_precision_arts#severing_the_flight_line": {
    "effects": [

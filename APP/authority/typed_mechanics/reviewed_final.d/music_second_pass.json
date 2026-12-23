@@ -24,7 +24,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.legacy-musical-resonance": {
    "text_sha256": "2ba1dd5746e699d5c7a924db9da30f2297c55a04289910630cce728f8bb03015",

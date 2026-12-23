@@ -41,7 +41,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.meridian-pincer-method": {
    "text_sha256": "3d7649ba2b60fcf001d625bf0a25cbd22e911a9865e32e300a6431dd7177399d",
@@ -192,7 +192,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.logging-breath-body": {
    "text_sha256": "818c57e52aa930426222315f81944d2bcaeaedad796c7865286ea8eea52a278f",

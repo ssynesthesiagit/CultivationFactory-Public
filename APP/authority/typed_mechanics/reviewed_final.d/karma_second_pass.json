@@ -19,7 +19,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "after": null,
    "min_cp_cost": null
   },
@@ -41,7 +41,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "after": null,
    "min_cp_cost": null
   },

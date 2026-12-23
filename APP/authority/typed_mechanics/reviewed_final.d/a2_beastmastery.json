@@ -21,7 +21,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beastmastery.focusing_connection_bonus_action": {
    "text_sha256": "7d7837b14055c4fbfaacee8fee56de768ce07b6ce9965eb9f05db49e81eb1e09",

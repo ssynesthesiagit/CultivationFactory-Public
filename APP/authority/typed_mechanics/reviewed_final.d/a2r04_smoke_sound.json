@@ -67,7 +67,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#soul_echo_hearing": {
    "text_sha256": "41df2cad218652b1b32e0f04b1df3bb8ec36624cbeadada3e6aeadd72d1735d7",

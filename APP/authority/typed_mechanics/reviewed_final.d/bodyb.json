@@ -40,7 +40,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.athletics.multiple_motions_whirlwind_flip_focus#multiple_motions": {
    "text_sha256": "7097e428fe6b9baec4e311ee73653ec01fe1890b86f2d8e15d8e49163644f44e",

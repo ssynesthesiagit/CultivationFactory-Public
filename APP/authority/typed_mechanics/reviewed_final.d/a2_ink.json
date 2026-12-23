@@ -32,7 +32,7 @@
    ],
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.brush-armed-guard": {
    "activation": {
@@ -65,7 +65,7 @@
    ],
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

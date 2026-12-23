@@ -1,9 +1,0 @@
-{
-  "features": {
-    "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#empty_cup_stance": {
-      "block": "drunken_empty_cup",
-      "keeps_compiling": true,
-      "dodge_reeling": true
-    }
-  }
-}

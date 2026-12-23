@@ -338,7 +338,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.scoundrel.double_dip_expend_focus": {
    "text_sha256": "1fa79f51e65d3054f4fe219eeb64e15e87ba3d9d237e655ace74dceb0fa815c3",

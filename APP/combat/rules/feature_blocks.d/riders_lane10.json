@@ -1,113 +1,10 @@
 {
   "features": {
-    "tianxia.talent.the_piercing_needle.bind_weapon_guard": {
-      "block": "needle",
-      "kind": "bind_weapon"
-    },
-    "tianxia.talent.the_piercing_needle.core_needle_arts#meridian_sealing_bind": {
-      "block": "needle",
-      "kind": "meridian_sealing_bind"
-    },
-    "tianxia.talent.the_piercing_needle.traitorous_blade_guard": {
-      "block": "needle",
-      "kind": "traitorous_blade"
-    },
-    "tianxia.talent.the_piercing_needle.guard_thrust_arts#vacuum_cut": {
-      "block": "needle",
-      "kind": "vacuum_cut"
-    },
-    "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#no_space_between_thought_and_steel": {
-      "block": "needle",
-      "kind": "no_space"
-    },
-    "tianxia.talent.the_piercing_needle.core_needle_arts#vacuum_slice": {
-      "block": "needle",
-      "kind": "vacuum_slice"
-    },
-    "tianxia.talent.force.immovable_anchor_pressure_sense#immovable_anchor": {
-      "block": "force",
-      "kind": "immovable_anchor"
-    },
-    "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage": {
-      "block": "force",
-      "kind": "kinetic_reservoir"
-    },
-    "tianxia.talent.force.barriers_counters_movement#recoil_ward": {
-      "block": "force",
-      "kind": "recoil_ward"
-    },
     "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#meridian_of_impact": {
       "block": "object_damage",
       "on": "technique",
       "extra_die": true,
       "label": "Meridian of Impact"
-    },
-    "tianxia.talent.shadow.core_shadow_arts#shadowless_reversal": {
-      "block": "shadow",
-      "kind": "shadowless_reversal"
-    },
-    "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_exchange": {
-      "block": "shadow",
-      "kind": "shadow_exchange"
-    },
-    "tianxia.talent.shadow.core_shadow_arts#long_road_between_lanterns": {
-      "block": "shadow",
-      "kind": "long_road"
-    },
-    "tianxia.talent.destruction.blast_type_refinements#breaching_proof": {
-      "block": "destruction",
-      "kind": "breaching",
-      "keeps_compiling": true,
-      "object_damage_bonus": [
-        {
-          "count": 2
-        }
-      ]
-    },
-    "tianxia.talent.destruction.blast_type_refinements#hammer_through_the_line": {
-      "block": "destruction",
-      "kind": "hammer",
-      "keeps_compiling": true,
-      "single_collision_die": true
-    },
-    "tianxia.talent.destruction.blast_type_refinements#ruinous_interruption": {
-      "block": "destruction",
-      "kind": "ruinous",
-      "keeps_compiling": true
-    },
-    "tianxia.talent.destruction.blast_type_refinements#break_the_guard": {
-      "block": "destruction",
-      "kind": "break_guard",
-      "keeps_compiling": true
-    },
-    "tianxia.talent.destruction.blast_type_refinements#ashen_denial": {
-      "block": "destruction",
-      "kind": "ashen"
-    },
-    "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#calamity_chain_reaction": {
-      "block": "destruction",
-      "kind": "chain"
-    },
-    "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#catastrophe_engine": {
-      "block": "destruction",
-      "kind": "engine"
-    },
-    "tianxia.talent.destruction.heaven_cracking_release_world_ending_line#heaven_cracking_release": {
-      "block": "destruction",
-      "kind": "cracking"
-    },
-    "tianxia.talent.destruction.ruin_that_remembers": {
-      "block": "destruction",
-      "kind": "ruin_trace"
-    },
-    "TAL_MONKEY_STYLE_IMPROVISED_MASTER": {
-      "block": "monkey",
-      "kind": "improvised_master",
-      "keeps_compiling": true
-    },
-    "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage": {
-      "block": "monkey",
-      "kind": "staff_sage"
     },
     "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff": {
       "block": "object_damage",
@@ -119,18 +16,6 @@
       ],
       "label": "Heaven-Uprooting Staff"
     },
-    "tianxia.talent.disease.spreading_infection_1_round_2_cp": {
-      "block": "disease",
-      "kind": "spreading"
-    },
-    "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence": {
-      "block": "poison",
-      "kind": "virulent_presence"
-    },
-    "tianxia.talent.the_piercing_needle.the_one_opening_beneath_heaven_duelist_single_target_execution": {
-      "block": "needle",
-      "kind": "one_opening"
-    },
     "tianxia.talent.music.choruses_echoes_counter_harmonies#shattering_chorus": {
       "block": "object_damage",
       "on": "technique",
@@ -139,11 +24,6 @@
         "fragile"
       ],
       "label": "Shattering Chorus"
-    },
-    "tianxia.talent.radiance.expose_false_form_mark_revelation_1_cp_on_dawnmark": {
-      "block": "radiance",
-      "kind": "expose_false_form",
-      "expose_checks": true
     }
   }
 }

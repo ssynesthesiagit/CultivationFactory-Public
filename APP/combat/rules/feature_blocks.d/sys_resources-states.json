@@ -1,165 +1,61 @@
 {
  "features": {
-  "tianxia.talent.warleader.layered_orders_tactical_mastery#layered_orders": {
-   "block": "warleader_known",
-   "talent": "layered_orders"
-  },
-  "tianxia.talent.warleader.sovereign_command_immortal_legions#sovereign_command": {
-   "block": "warleader_known",
-   "talent": "ten_thousand_banners_doctrine"
-  },
-  "tianxia.talent.warleader.layered_orders_tactical_mastery#war_drum_cadence": {
-   "block": "warleader_known",
-   "talent": "war_drum_cadence"
-  },
-  "WARLEADER_BASE_MOMENTUM_MARKS#command_responses": {
-   "block": "warleader_known",
-   "talent": "command_responses"
-  },
-  "tianxia.talent.warleader.layered_orders_tactical_mastery#ordered_retreat": {
-   "block": "warleader_known",
-   "talent": "ordered_retreat"
-  },
-  "tianxia.talent.warleader.sovereign_command_immortal_legions#imperial_mandate_of_the_living_line": {
-   "block": "warleader_known",
-   "talent": "imperial_mandate_of_the_living_line"
-  },
-  "tianxia.talent.warleader.sovereign_command_immortal_legions#general_s_soul_standard": {
-   "block": "warleader_known",
-   "talent": "general_s_soul_standard"
-  },
-  "tianxia.talent.warleader.reactive_position_1_mark": {
-   "block": "warleader_known",
-   "talent": "reactive_position"
-  },
-  "tianxia.talent.warleader.battlefield_coordination_1_mark": {
-   "block": "warleader_known",
-   "talent": "battlefield_coordination"
-  },
-  "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned": {
-   "block": "damage_sharing",
-   "kind": "take_the_blow",
-   "range_ft": 30,
-   "rounding": "down",
-   "temp_hp": "pb"
-  },
-  "tianxia.talent.karma.grace_exchange_oathcraft#oath_of_mutual_defense": {
-   "block": "damage_sharing",
-   "kind": "mutual_defense",
-   "range_ft": 60,
-   "rite_cp": 3
-  },
   "tianxia.tradition.spirit.mercy_flayer.feature.painless_martyr": {
-   "block": "damage_sharing",
-   "kind": "divide_the_blow",
-   "range_ft": 30,
-   "rounding": "down",
-   "floor": "pb",
-   "cost": [
+   "block": "d20_rewrite",
+   "rules": [
     {
-     "resource": "resonance",
-     "amount": 5
-    }
-   ],
-   "also": [
-    {
-     "block": "d20_rewrite",
-     "rules": [
+     "name": "Carry the Failure",
+     "who": "ally",
+     "range_ft": 30,
+     "abilities": [
+      "INT",
+      "WIS",
+      "CHA"
+     ],
+     "costs": [
       {
-       "name": "Carry the Failure",
-       "who": "ally",
-       "range_ft": 30,
-       "abilities": [
-        "INT",
-        "WIS",
-        "CHA"
-       ],
-       "costs": [
-        {
-         "resonance": 5
-        }
-       ],
-       "reaction": true
+       "resonance": 5
       }
      ],
-     "keeps_compiling": true
+     "reaction": true
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "tianxia.tradition.spirit.grief_eater.feature.shared_burden": {
-   "block": "damage_sharing",
-   "kind": "divide_the_pain",
-   "range_ft": 30,
-   "rounding": "up",
-   "unreduced": true,
-   "types": [
-    "PSYCHIC",
-    "NECROTIC",
-    "FORCE"
-   ],
-   "cost": [
+   "block": "d20_rewrite",
+   "rules": [
     {
-     "resource": "resonance",
-     "amount": 4
-    },
-    {
-     "resource": "sorrow burden",
-     "amount": 2
-    }
-   ],
-   "also": [
-    {
-     "block": "d20_rewrite",
-     "rules": [
+     "name": "Carry the Echo",
+     "who": "ally",
+     "range_ft": 30,
+     "abilities": [
+      "INT",
+      "WIS",
+      "CHA"
+     ],
+     "costs": [
       {
-       "name": "Carry the Echo",
-       "who": "ally",
-       "range_ft": 30,
-       "abilities": [
-        "INT",
-        "WIS",
-        "CHA"
-       ],
-       "costs": [
-        {
-         "resonance": 4
-        },
-        {
-         "sorrow_burden": 2
-        }
-       ],
-       "reaction": true,
-       "then": {
-        "always": [
-         {
-          "type": "speed",
-          "applies_to": "self",
-          "flat": -10,
-          "duration": "until_end_of_next_turn"
-         }
-        ]
-       }
+       "resonance": 4
+      },
+      {
+       "sorrow_burden": 2
       }
      ],
-     "keeps_compiling": true
+     "reaction": true,
+     "then": {
+      "always": [
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": -10,
+        "duration": "until_end_of_next_turn"
+       }
+      ]
+     }
     }
-   ]
-  },
-  "tianxia.talent.qiweaving.quiet_the_flaw_turbulence_reaction_1_cp": {
-   "block": "qi_turbulence",
-   "kind": "quiet"
-  },
-  "tianxia.talent.qiweaving.friend_in_the_storm_turbulence": {
-   "block": "qi_turbulence",
-   "kind": "friend"
-  },
-  "TAL_KARMA_RECORD_THE_DEED": {
-   "block": "karma_ledger",
-   "kind": "record"
-  },
-  "tianxia.talent.karma.ledger_seal_scripture_realm_evolution": {
-   "block": "karma_ledger",
-   "kind": "seal"
+   ],
+   "keeps_compiling": true
   }
  }
 }

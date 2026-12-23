@@ -131,7 +131,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.wrestling-body-adept": {
    "text_sha256": "09bb8bd50cc4275ea9d639884ff5350f455d9be1f11a5d057bb0d258a3895d61",

@@ -1,9 +1,0 @@
-{
-  "features": {
-    "tianxia.talent.drunken_style.chaos_step_awakening_realm_evolution": {
-      "block": "drunken_step_benefit",
-      "kind": "chaos_step_awakening",
-      "keeps_compiling": true
-    }
-  }
-}

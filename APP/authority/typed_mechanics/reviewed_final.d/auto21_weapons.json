@@ -83,7 +83,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.weapons.iron_against_iron": {
    "text_sha256": "ffc3cf0e7f8e0319f5df084a846d75e2d0be4cad4fb28788558c02ca3c9f256d",
@@ -252,7 +252,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.weapons.core_formation_cl_10#weapon_breaking_retort": {
    "text_sha256": "8ca58137586366efb4290a2b2837880012b4a22676d382438a3f9f2b72b89540",

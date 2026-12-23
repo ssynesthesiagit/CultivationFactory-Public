@@ -226,8 +226,8 @@ TYPED_ROWS_VS_BIBLE = [
     ("TAL_SPIRIT_COMPANIONS_COVENANT_BOND", "02_aspects_of_the_dao/69_spirit_companions.md", "Covenant Bond", None, ("parked",)),
     # FULLCOV1: stamped FULL (its reviewed_final row carried riders: []
     # before that field was stripped). The Bible entry is a ### heading
-    # (01_air.md:71), so this row pins coverage and GM lines, not a bullet.
-    ("tianxia.talent.air.feather_fall_breath_sky_step", "02_aspects_of_the_dao/01_air.md", "Feather-Fall Breath", None, ("full_stamped",)),
+    # (01_air.md:57), so this row pins coverage and GM lines, not a bullet.
+    ("tianxia.talent.air.cutting_wind_cutting", "02_aspects_of_the_dao/01_air.md", "Cutting Wind", None, ("full_stamped",)),
 ]
 
 _typed_mechanics_cache = None

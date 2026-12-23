@@ -328,7 +328,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.helicopter_descent_technique": {
    "text_sha256": "b5420765c14d4d05f980a55e66db848f4d5e280cc4fafea85bfaf223f716adc5",
@@ -366,7 +366,7 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.flash_step_motion": {
    "text_sha256": "28302db13fa578a4988e3a84607dffa597352519afcd99b9c7f0ae6c90031c82",
@@ -614,7 +614,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
    ]

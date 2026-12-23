@@ -1170,7 +1170,8 @@
     "concentration": false,
     "kind": "special",
     "text": "Until the end of the target's next turn"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

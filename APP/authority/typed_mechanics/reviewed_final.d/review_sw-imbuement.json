@@ -2,7 +2,62 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "IMBUEMENT_BASE_FRAY_MANDATE": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "duration": "instant"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "duration": "instant"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -58,7 +113,7 @@
    },
    "target": null,
    "text_sha256": "f62b62db8576bedda7cfb911fcdd41cc4d1fac894646dcb961a63bd098f4b63b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.imbuement.court_of_ten_thousand_mandates_domain": {
    "effects": [
@@ -115,13 +170,48 @@
   "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#reverse_the_weight_of_heaven": {
    "effects": [
     {
-     "type": "save",
-     "applies_to": "creatures_in_area",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
+     "type": "extra_targets",
+     "count": 10,
+     "who": "hostile",
+     "sight": false,
+     "range_ft": 120,
+     "prefer": "all_hostile",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 10,
+          "sides": 10
+         },
+         "damage_types": [
+          "force",
+          "bludgeoning"
+         ],
+         "duration": "instant"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "restrained",
+         "duration": "concentration"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "duration": "instant"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -136,11 +226,7 @@
     "kind": "feet",
     "feet": 120
    },
-   "area": {
-    "shape": "cube",
-    "size_ft": 10,
-    "centered_on_self": false
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -155,7 +241,9 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
+   "target": {
+    "text": "One creature in each of the ten 10-foot cubes; more creatures standing together share a cube."
+   },
    "text_sha256": "e3adde33912ac3b2c4eda4e70c45c09d19f430eea43ed84c32cea4a5f233bd43",
    "automation_coverage": "CORE_WITH_RIDERS"
   },
@@ -1653,279 +1741,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.paired_mandate_families#elemental_mantle": {
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Elemental Mantle",
-     "effects": [],
-     "vessel": "weapon",
-     "choose": {
-      "prompt": "choose the element",
-      "choices": [
-       {
-        "id": "acid",
-        "label": "Acid",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "once_extra_dice": {
-           "count_by_cl": [
-            [
-             1,
-             4,
-             1
-            ],
-            [
-             5,
-             10,
-             2
-            ],
-            [
-             11,
-             16,
-             3
-            ],
-            [
-             17,
-             20,
-             4
-            ]
-           ],
-           "count": 1,
-           "sides": 6,
-           "type": "acid"
-          },
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:49"
-         }
-        ]
-       },
-       {
-        "id": "cold",
-        "label": "Cold",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "once_extra_dice": {
-           "count_by_cl": [
-            [
-             1,
-             4,
-             1
-            ],
-            [
-             5,
-             10,
-             2
-            ],
-            [
-             11,
-             16,
-             3
-            ],
-            [
-             17,
-             20,
-             4
-            ]
-           ],
-           "count": 1,
-           "sides": 6,
-           "type": "cold"
-          },
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:49"
-         }
-        ]
-       },
-       {
-        "id": "fire",
-        "label": "Fire",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "once_extra_dice": {
-           "count_by_cl": [
-            [
-             1,
-             4,
-             1
-            ],
-            [
-             5,
-             10,
-             2
-            ],
-            [
-             11,
-             16,
-             3
-            ],
-            [
-             17,
-             20,
-             4
-            ]
-           ],
-           "count": 1,
-           "sides": 6,
-           "type": "fire"
-          },
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:49"
-         }
-        ]
-       },
-       {
-        "id": "lightning",
-        "label": "Lightning",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "once_extra_dice": {
-           "count_by_cl": [
-            [
-             1,
-             4,
-             1
-            ],
-            [
-             5,
-             10,
-             2
-            ],
-            [
-             11,
-             16,
-             3
-            ],
-            [
-             17,
-             20,
-             4
-            ]
-           ],
-           "count": 1,
-           "sides": 6,
-           "type": "lightning"
-          },
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:49"
-         }
-        ]
-       },
-       {
-        "id": "necrotic",
-        "label": "Necrotic",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "once_extra_dice": {
-           "count_by_cl": [
-            [
-             1,
-             4,
-             1
-            ],
-            [
-             5,
-             10,
-             2
-            ],
-            [
-             11,
-             16,
-             3
-            ],
-            [
-             17,
-             20,
-             4
-            ]
-           ],
-           "count": 1,
-           "sides": 6,
-           "type": "necrotic"
-          },
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:49"
-         }
-        ]
-       },
-       {
-        "id": "radiant",
-        "label": "Radiant",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "once_extra_dice": {
-           "count_by_cl": [
-            [
-             1,
-             4,
-             1
-            ],
-            [
-             5,
-             10,
-             2
-            ],
-            [
-             11,
-             16,
-             3
-            ],
-            [
-             17,
-             20,
-             4
-            ]
-           ],
-           "count": 1,
-           "sides": 6,
-           "type": "radiant"
-          },
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:49"
-         }
-        ]
-       },
-       {
-        "id": "thunder",
-        "label": "Thunder",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "once_extra_dice": {
-           "count_by_cl": [
-            [
-             1,
-             4,
-             1
-            ],
-            [
-             5,
-             10,
-             2
-            ],
-            [
-             11,
-             16,
-             3
-            ],
-            [
-             17,
-             20,
-             4
-            ]
-           ],
-           "count": 1,
-           "sides": 6,
-           "type": "thunder"
-          },
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:49"
-         }
-        ]
-       }
-      ]
-     }
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1944,7 +1760,189 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "a841c2ea06a98e1806b6a5b32def67411d1df0c6c9d23cbd34592f9ba8b65bd2"
+   "text_sha256": "a841c2ea06a98e1806b6a5b32def67411d1df0c6c9d23cbd34592f9ba8b65bd2",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Elemental Mantle",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "ally",
+           "duration": "concentration",
+           "deferred": true,
+           "on_hit_bonus": {
+            "trigger": "hit",
+            "limit": "once_per_turn",
+            "bound": false,
+            "named": false,
+            "clause": "",
+            "attach_to_attack": true
+           },
+           "dice": {
+            "count": 1,
+            "sides": 6
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             6
+            ],
+            [
+             5,
+             10,
+             2,
+             6
+            ],
+            [
+             11,
+             16,
+             3,
+             6
+            ],
+            [
+             17,
+             20,
+             4,
+             6
+            ]
+           ],
+           "damage_types": [
+            "acid",
+            "cold",
+            "fire",
+            "lightning",
+            "necrotic",
+            "radiant",
+            "thunder"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Elemental Fray",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Elemental Fray",
+         "options": [
+          {
+           "label": "Acid",
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "acid"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Cold",
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "cold"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Fire",
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "fire"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Lightning",
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "lightning"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Necrotic",
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "necrotic"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Radiant",
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "radiant"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Thunder",
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "thunder"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.ink.seals_scripts#living_seal_script": {
    "effects": [],

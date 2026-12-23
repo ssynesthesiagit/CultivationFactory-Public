@@ -67,7 +67,7 @@
     ]
    },
    "text_sha256": "54e57d089d35a632e7fa3f46b57a4f8fed615f34aa825b52193147cf3218a1f1",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dancing_display": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -129,7 +129,8 @@
      }
     ]
    },
-   "text_sha256": "e53612ae8fd98e79de30ef4bf88900f96f90b8af044b667fa90cdb50ea1c0e9b"
+   "text_sha256": "e53612ae8fd98e79de30ef4bf88900f96f90b8af044b667fa90cdb50ea1c0e9b",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dizzying_combination": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -226,7 +227,8 @@
      }
     ]
    },
-   "text_sha256": "f61d0811ab8e45873aac6170d8648bde64f6e20df9be6d0c0c8026324349e152"
+   "text_sha256": "f61d0811ab8e45873aac6170d8648bde64f6e20df9be6d0c0c8026324349e152",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#defensive_whirl": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -331,7 +333,7 @@
     ]
    },
    "text_sha256": "246506725ab7581b38a90ef05e4b37dcc2fba5a0b794692c7f536a8f33f3b7e3",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

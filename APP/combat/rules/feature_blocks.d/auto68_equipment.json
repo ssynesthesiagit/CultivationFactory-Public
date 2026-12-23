@@ -1,19 +1,19 @@
 {
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
   "features": {
-    "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness": {
-      "block": "lane9_equipment",
-      "kind": "iron_rain_area",
-      "keeps_compiling": true
-    },
-    "tianxia.talent.equipment.breath_aligned_armor": {
-      "block": "lane9_equipment",
-      "kind": "breath_aligned"
-    },
     "tianxia.talent.equipment.robes_concealment_reactive_guard#reinforced_robes": {
       "block": "defense",
       "defenses": [
-        {"kind": "ac_calculation", "base": 10, "ability": "DEX", "amount": "key_mod", "requires": ["unarmored", "no_shield"]}
+        {
+          "kind": "ac_calculation",
+          "base": 10,
+          "ability": "DEX",
+          "amount": "key_mod",
+          "requires": [
+            "unarmored",
+            "no_shield"
+          ]
+        }
       ]
     }
   }

@@ -405,7 +405,7 @@ def suppress_folded_sibling(ctx: Any, row: dict[str, Any]) -> bool | None:
 # roll_modifiers(); the condition carries the printed deadline (effect_expiry), so a held record
 # ends when its state ends and a saved fight reloads it unchanged (plain strings, numbers, lists).
 ROLL_RECORD = "condition:typed.roll_modifier"
-ROLLS = frozenset({"attack", "damage", "save", "check"})
+ROLLS = frozenset({"attack", "damage", "save", "check", "critical"})
 
 
 def _names(value: Any) -> list[str]:
@@ -474,7 +474,7 @@ def _record(row: dict[str, Any]) -> dict[str, Any]:
               "scope": dict(row.get("scope") or {}), "expires": str(row.get("expires") or "")}
     if rolls:
         record["rolls"] = rolls
-    for key in ("amount", "mode", "label", "once_per_turn", "against", "damage_types"):
+    for key in ("amount", "mode", "label", "once_per_turn", "against", "damage_types", "lowest"):
         if row.get(key) is not None:
             record[key] = row[key]
     return record
@@ -496,11 +496,19 @@ def apply(ctx: Any, row: dict[str, Any]) -> None:
     """Hold one roll-modifier record on its subject for its printed deadline."""
     from .typed_executor import _default_subject, effect_expiry
 
+    if row.get("formula"):
+        row = {**row, "amount": ctx.formula(row["formula"])}
     record = _record(row)
     for subject in _default_subject(ctx, row, harmful=_harmful(row)):
         expires = effect_expiry(ctx, row, subject, condition=True)
         ctx.engine._apply_condition(subject, ROLL_RECORD, ctx.source, ctx.actor.entity_id,
                                     expires_on=expires, data={**record, "expires": record["expires"] or expires or ""})
+
+
+def critical_ranges(attacker: Any, weapon: str | None) -> list[int]:
+    """The critical ranges a lasting "critical" row gives this weapon's attacks: 19 for "crits on 19-20", 21 for "cannot"."""
+    rows = [held.data or {} for held in attacker.conditions.values() if held.condition_id == ROLL_RECORD]
+    return [int(row["lowest"]) for row in rows if row.get("roll") == "critical" and _record_matches(row, None, None, None, None, weapon)]
 
 
 def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = None, *, target: str | None = None,

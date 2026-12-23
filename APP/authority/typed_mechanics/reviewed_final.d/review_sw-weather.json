@@ -516,7 +516,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wrestling.impale_opening_strike_tackle#impale": {
    "text_sha256": "aaafda8fe127b4bf0123f1b5bb4fa2a83fe46aa93c1fa3424570fd8fe1ea74ad",

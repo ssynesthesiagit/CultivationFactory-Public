@@ -383,7 +383,7 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:67"
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#reeling_silk_body": {
    "effects": [],

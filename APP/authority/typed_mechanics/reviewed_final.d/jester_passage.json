@@ -4,7 +4,7 @@
   "tianxia.talent.jester.pratfall_exit_dancing_fool_pratfall#dancing_fool": {
    "text_sha256": "77e77be69137596fa4b56dc5ab8aab91027f3b3b6abf79b9b1e6013d0d318aac",
    "effects": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "modifier": {
     "effects": [],
     "group": "",

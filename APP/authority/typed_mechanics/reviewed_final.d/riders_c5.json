@@ -643,158 +643,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Clarify",
-     "effects": [],
-     "vessel": "creature",
-     "choose": {
-      "name": null,
-      "prompt": "choose the ability",
-      "choices": [
-       {
-        "id": "INT",
-        "label": "Intelligence",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "INT"
-           ],
-           "preview": {
-            "kind": "check",
-            "group": "intelligence checks"
-           }
-          },
-          "type": "advantage",
-          "applies_to": "target",
-          "on": "Intelligence checks",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
-         },
-         {
-          "type": "d20_floor",
-          "applies_to": "target",
-          "floor": 10,
-          "once": true,
-          "optional": true,
-          "abilities": [
-           "INT"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
-         }
-        ]
-       },
-       {
-        "id": "WIS",
-        "label": "Wisdom",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "WIS"
-           ],
-           "preview": {
-            "kind": "check",
-            "group": "wisdom checks"
-           }
-          },
-          "type": "advantage",
-          "applies_to": "target",
-          "on": "Wisdom checks",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
-         },
-         {
-          "type": "d20_floor",
-          "applies_to": "target",
-          "floor": 10,
-          "once": true,
-          "optional": true,
-          "abilities": [
-           "WIS"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
-         }
-        ]
-       },
-       {
-        "id": "CHA",
-        "label": "Charisma",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "CHA"
-           ],
-           "preview": {
-            "kind": "check",
-            "group": "charisma checks"
-           }
-          },
-          "type": "advantage",
-          "applies_to": "target",
-          "on": "Charisma checks",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
-         },
-         {
-          "type": "d20_floor",
-          "applies_to": "target",
-          "floor": 10,
-          "once": true,
-          "optional": true,
-          "abilities": [
-           "CHA"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Cloud",
-     "effects": [
-      {
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "INT",
-         "WIS",
-         "CHA"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "intelligence, wisdom, and charisma checks"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "on": "Intelligence, Wisdom, and Charisma checks",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:53"
-      },
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "concentration",
-        "next": false,
-        "preview": {
-         "kind": "save",
-         "group": "concentration saving throws"
-        }
-       },
-       "on": "Concentration saving throws"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -803,7 +652,167 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "8f5cd097ba7425014e93fb16bc2a733cd09ef81062c79f3984eb89899ed3a145",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Clarify",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Clarify",
+         "options": [
+          {
+           "label": "Intelligence",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "INT"
+              ],
+              "preview": {
+               "kind": "check",
+               "group": "intelligence checks"
+              }
+             },
+             "type": "advantage",
+             "applies_to": "ally",
+             "on": "Intelligence checks",
+             "duration": "concentration"
+            },
+            {
+             "type": "d20_floor",
+             "applies_to": "ally",
+             "floor": 10,
+             "once": true,
+             "optional": true,
+             "abilities": [
+              "INT"
+             ],
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Wisdom",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "WIS"
+              ],
+              "preview": {
+               "kind": "check",
+               "group": "wisdom checks"
+              }
+             },
+             "type": "advantage",
+             "applies_to": "ally",
+             "on": "Wisdom checks",
+             "duration": "concentration"
+            },
+            {
+             "type": "d20_floor",
+             "applies_to": "ally",
+             "floor": 10,
+             "once": true,
+             "optional": true,
+             "abilities": [
+              "WIS"
+             ],
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Charisma",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "CHA"
+              ],
+              "preview": {
+               "kind": "check",
+               "group": "charisma checks"
+              }
+             },
+             "type": "advantage",
+             "applies_to": "ally",
+             "on": "Charisma checks",
+             "duration": "concentration"
+            },
+            {
+             "type": "d20_floor",
+             "applies_to": "ally",
+             "floor": 10,
+             "once": true,
+             "optional": true,
+             "abilities": [
+              "CHA"
+             ],
+             "duration": "concentration"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Cloud",
+       "effects": [
+        {
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "INT",
+           "WIS",
+           "CHA"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "intelligence, wisdom, and charisma checks"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "Intelligence, Wisdom, and Charisma checks",
+         "duration": "concentration"
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "concentration",
+          "next": false,
+          "preview": {
+           "kind": "save",
+           "group": "concentration saving throws"
+          }
+         },
+         "on": "Concentration saving throws",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.paired_mandate_families#physique_and_weakness": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -835,112 +844,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Physique",
-     "effects": [],
-     "vessel": "creature",
-     "choose": {
-      "name": null,
-      "prompt": "choose the ability",
-      "choices": [
-       {
-        "id": "STR",
-        "label": "Strength",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "STR"
-           ],
-           "preview": {
-            "kind": "check",
-            "group": "strength checks"
-           }
-          },
-          "type": "advantage",
-          "applies_to": "target",
-          "on": "Strength checks",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:54"
-         }
-        ]
-       },
-       {
-        "id": "DEX",
-        "label": "Dexterity",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "DEX"
-           ],
-           "preview": {
-            "kind": "check",
-            "group": "dexterity checks"
-           }
-          },
-          "type": "advantage",
-          "applies_to": "target",
-          "on": "Dexterity checks",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:54"
-         }
-        ]
-       },
-       {
-        "id": "CON",
-        "label": "Constitution",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "CON"
-           ],
-           "preview": {
-            "kind": "check",
-            "group": "constitution checks"
-           }
-          },
-          "type": "advantage",
-          "applies_to": "target",
-          "on": "Constitution checks",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:54"
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Weakness",
-     "effects": [
-      {
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "STR",
-         "DEX",
-         "CON"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "strength, dexterity, and constitution checks"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "on": "STR, DEX, and CON checks",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:54"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -949,7 +853,120 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "15caabeda711de0531f03e9bfb759797774229cbc254b96d52056045791e28c9",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Physique",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Physique",
+         "options": [
+          {
+           "label": "Strength",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "STR"
+              ],
+              "preview": {
+               "kind": "check",
+               "group": "strength checks"
+              }
+             },
+             "type": "advantage",
+             "applies_to": "ally",
+             "on": "Strength checks",
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Dexterity",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "DEX"
+              ],
+              "preview": {
+               "kind": "check",
+               "group": "dexterity checks"
+              }
+             },
+             "type": "advantage",
+             "applies_to": "ally",
+             "on": "Dexterity checks",
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Constitution",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "CON"
+              ],
+              "preview": {
+               "kind": "check",
+               "group": "constitution checks"
+              }
+             },
+             "type": "advantage",
+             "applies_to": "ally",
+             "on": "Constitution checks",
+             "duration": "concentration"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Weakness",
+       "effects": [
+        {
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "STR",
+           "DEX",
+           "CON"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "strength, dexterity, and constitution checks"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "STR, DEX, and CON checks",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.paired_mandate_families#fortify_and_expose": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -981,301 +998,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Fortify",
-     "effects": [],
-     "vessel": "creature",
-     "choose": {
-      "prompt": "choose the saving throw",
-      "choices": [
-       {
-        "id": "STR",
-        "label": "Strength",
-        "effects": [
-         {
-          "type": "save_proficiency",
-          "applies_to": "target",
-          "already_proficient": 2,
-          "abilities": [
-           "STR"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       },
-       {
-        "id": "DEX",
-        "label": "Dexterity",
-        "effects": [
-         {
-          "type": "save_proficiency",
-          "applies_to": "target",
-          "already_proficient": 2,
-          "abilities": [
-           "DEX"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       },
-       {
-        "id": "CON",
-        "label": "Constitution",
-        "effects": [
-         {
-          "type": "save_proficiency",
-          "applies_to": "target",
-          "already_proficient": 2,
-          "abilities": [
-           "CON"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       },
-       {
-        "id": "INT",
-        "label": "Intelligence",
-        "effects": [
-         {
-          "type": "save_proficiency",
-          "applies_to": "target",
-          "already_proficient": 2,
-          "abilities": [
-           "INT"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       },
-       {
-        "id": "WIS",
-        "label": "Wisdom",
-        "effects": [
-         {
-          "type": "save_proficiency",
-          "applies_to": "target",
-          "already_proficient": 2,
-          "abilities": [
-           "WIS"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       },
-       {
-        "id": "CHA",
-        "label": "Charisma",
-        "effects": [
-         {
-          "type": "save_proficiency",
-          "applies_to": "target",
-          "already_proficient": 2,
-          "abilities": [
-           "CHA"
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56"
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Expose",
-     "effects": [],
-     "choose": {
-      "prompt": "choose the saving throw",
-      "choices": [
-       {
-        "id": "STR",
-        "label": "Strength",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "against": [],
-           "abilities": [
-            "STR"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "the next strength saving throw"
-           },
-           "inside": {
-            "saves": [
-             "STR"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "the next Strength saving throw",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       },
-       {
-        "id": "DEX",
-        "label": "Dexterity",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "against": [],
-           "abilities": [
-            "DEX"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "the next dexterity saving throw"
-           },
-           "inside": {
-            "saves": [
-             "DEX"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "the next Dexterity saving throw",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       },
-       {
-        "id": "CON",
-        "label": "Constitution",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "against": [],
-           "abilities": [
-            "CON"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "the next constitution saving throw"
-           },
-           "inside": {
-            "saves": [
-             "CON"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "the next Constitution saving throw",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       },
-       {
-        "id": "INT",
-        "label": "Intelligence",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "against": [],
-           "abilities": [
-            "INT"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "the next intelligence saving throw"
-           },
-           "inside": {
-            "saves": [
-             "INT"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "the next Intelligence saving throw",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       },
-       {
-        "id": "WIS",
-        "label": "Wisdom",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "against": [],
-           "abilities": [
-            "WIS"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "the next wisdom saving throw"
-           },
-           "inside": {
-            "saves": [
-             "WIS"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "the next Wisdom saving throw",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       },
-       {
-        "id": "CHA",
-        "label": "Charisma",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "against": [],
-           "abilities": [
-            "CHA"
-           ],
-           "preview": {
-            "kind": "save",
-            "group": "the next charisma saving throw"
-           },
-           "inside": {
-            "saves": [
-             "CHA"
-            ]
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "the next Charisma saving throw",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:56",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       }
-      ]
-     }
-    }
-   ],
+   "effects": [],
    "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1284,7 +1007,297 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "d02f819a171da5e45f7831c18550e4381ae2ccfa3686f1ca94122e8a77df5f6f",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Fortify",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Fortify",
+         "options": [
+          {
+           "label": "Strength",
+           "effects": [
+            {
+             "type": "save_proficiency",
+             "applies_to": "ally",
+             "already_proficient": 2,
+             "abilities": [
+              "STR"
+             ],
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Dexterity",
+           "effects": [
+            {
+             "type": "save_proficiency",
+             "applies_to": "ally",
+             "already_proficient": 2,
+             "abilities": [
+              "DEX"
+             ],
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Constitution",
+           "effects": [
+            {
+             "type": "save_proficiency",
+             "applies_to": "ally",
+             "already_proficient": 2,
+             "abilities": [
+              "CON"
+             ],
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Intelligence",
+           "effects": [
+            {
+             "type": "save_proficiency",
+             "applies_to": "ally",
+             "already_proficient": 2,
+             "abilities": [
+              "INT"
+             ],
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Wisdom",
+           "effects": [
+            {
+             "type": "save_proficiency",
+             "applies_to": "ally",
+             "already_proficient": 2,
+             "abilities": [
+              "WIS"
+             ],
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Charisma",
+           "effects": [
+            {
+             "type": "save_proficiency",
+             "applies_to": "ally",
+             "already_proficient": 2,
+             "abilities": [
+              "CHA"
+             ],
+             "duration": "concentration"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Expose",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Expose",
+         "options": [
+          {
+           "label": "Strength",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "save",
+              "next": true,
+              "against": [],
+              "abilities": [
+               "STR"
+              ],
+              "preview": {
+               "kind": "save",
+               "group": "the next strength saving throw"
+              },
+              "inside": {
+               "saves": [
+                "STR"
+               ]
+              }
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "the next Strength saving throw",
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Dexterity",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "save",
+              "next": true,
+              "against": [],
+              "abilities": [
+               "DEX"
+              ],
+              "preview": {
+               "kind": "save",
+               "group": "the next dexterity saving throw"
+              },
+              "inside": {
+               "saves": [
+                "DEX"
+               ]
+              }
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "the next Dexterity saving throw",
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Constitution",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "save",
+              "next": true,
+              "against": [],
+              "abilities": [
+               "CON"
+              ],
+              "preview": {
+               "kind": "save",
+               "group": "the next constitution saving throw"
+              },
+              "inside": {
+               "saves": [
+                "CON"
+               ]
+              }
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "the next Constitution saving throw",
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Intelligence",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "save",
+              "next": true,
+              "against": [],
+              "abilities": [
+               "INT"
+              ],
+              "preview": {
+               "kind": "save",
+               "group": "the next intelligence saving throw"
+              },
+              "inside": {
+               "saves": [
+                "INT"
+               ]
+              }
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "the next Intelligence saving throw",
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Wisdom",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "save",
+              "next": true,
+              "against": [],
+              "abilities": [
+               "WIS"
+              ],
+              "preview": {
+               "kind": "save",
+               "group": "the next wisdom saving throw"
+              },
+              "inside": {
+               "saves": [
+                "WIS"
+               ]
+              }
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "the next Wisdom saving throw",
+             "duration": "concentration"
+            }
+           ]
+          },
+          {
+           "label": "Charisma",
+           "effects": [
+            {
+             "roll_target": {
+              "kind": "save",
+              "next": true,
+              "against": [],
+              "abilities": [
+               "CHA"
+              ],
+              "preview": {
+               "kind": "save",
+               "group": "the next charisma saving throw"
+              },
+              "inside": {
+               "saves": [
+                "CHA"
+               ]
+              }
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "the next Charisma saving throw",
+             "duration": "concentration"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.paired_mandate_families#quicken_and_slow": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1316,87 +1329,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Quicken",
-     "effects": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat_by_cl": [
-        [
-         1,
-         4,
-         10
-        ],
-        [
-         5,
-         10,
-         15
-        ],
-        [
-         11,
-         16,
-         20
-        ],
-        [
-         17,
-         20,
-         25
-        ]
-       ],
-       "flat": 10,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:52"
-      }
-     ],
-     "vessel": "creature"
-    },
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Slow",
-     "effects": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "halved": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:52"
-      }
-     ],
-     "augment": "blocks Dash and Reactions (1 CP)",
-     "cost": [
-      [
-       "cp",
-       1
-      ]
-     ],
-     "augment_effects": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "halved": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:52"
-      },
-      {
-       "type": "condition",
-       "condition": "no_dash",
-       "applies_to": "target",
-       "condition_data": {
-        "rule": {
-         "no_dash": true
-        },
-        "label": "Cannot take the Dash action (Slow)"
-       }
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1404,7 +1337,111 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "7adf083cdbc772faa403dcfda635fa23d5217bbd0468370ec7a26cd435bfb0f4"
+   "text_sha256": "7adf083cdbc772faa403dcfda635fa23d5217bbd0468370ec7a26cd435bfb0f4",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Quicken",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "ally",
+         "flat_by_cl": [
+          [
+           1,
+           4,
+           10
+          ],
+          [
+           5,
+           10,
+           15
+          ],
+          [
+           11,
+           16,
+           20
+          ],
+          [
+           17,
+           20,
+           25
+          ]
+         ],
+         "flat": 10,
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Slow",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "halved": true,
+         "duration": "concentration"
+        },
+        {
+         "type": "paid_option",
+         "name": "Slow: 1 CP to also stop its Dash and Reactions",
+         "ways": [
+          [
+           {
+            "resource_id": "resource:core.qi",
+            "amount": 1
+           }
+          ],
+          [
+           {
+            "resource_id": "resource:core.stamina",
+            "amount": 1
+           }
+          ],
+          [
+           {
+            "resource_id": "resource:core.resonance",
+            "amount": 1
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "no_dash",
+           "applies_to": "target",
+           "duration": "concentration",
+           "condition_data": {
+            "rule": {
+             "no_dash": true
+            },
+            "label": "Cannot take the Dash action (Slow)"
+           }
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "concentration"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.paired_mandate_families#harden_and_brittle": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1436,45 +1473,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Harden (armor or shield)",
-     "effects": [
-      {
-       "type": "rider_damage_state",
-       "name": "Harden",
-       "applies_to": "target",
-       "own_turn_start": [
-        {
-         "type": "temp_hp",
-         "applies_to": "target",
-         "formula": "pb",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:48"
-        }
-       ]
-      }
-     ],
-     "vessel": "creature"
-    },
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Brittle (construct or armor)",
-     "effects": [
-      {
-       "type": "suppress_resistance",
-       "applies_to": "target",
-       "damage_types": [
-        "bludgeoning",
-        "piercing",
-        "slashing"
-       ]
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1483,7 +1482,77 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c66fb95beef64ff11589b012cb10821d3a4e2b6909f49dcaafb7780e75ff6c87",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Harden",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "ally",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "duration": "concentration"
+        },
+        {
+         "type": "rider_damage_state",
+         "name": "Harden",
+         "applies_to": "target",
+         "duration": "concentration",
+         "own_turn_start": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Brittle",
+       "effects": [
+        {
+         "type": "suppress_resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "duration": "concentration"
+        },
+        {
+         "type": "vulnerability",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "next_only": true,
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.paired_mandate_families#lighten_and_burden": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1515,37 +1584,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Burden",
-     "effects": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -10,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:51"
-      },
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "Athletics",
-         "Acrobatics"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "athletics and acrobatics checks"
-        }
-       },
-       "on": "Athletics and Acrobatics checks"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1553,7 +1592,73 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "1bb6701c3945e0d495535e4f3df2343d9690dbed8e90b867b7a46c8199dfd38e"
+   "text_sha256": "1bb6701c3945e0d495535e4f3df2343d9690dbed8e90b867b7a46c8199dfd38e",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Lighten",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "ally",
+         "duration": "concentration",
+         "on": "Strength (Athletics) checks to jump or climb",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Athletics"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "strength (athletics) checks to jump or climb"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Burden",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "duration": "concentration"
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Athletics",
+           "Acrobatics"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "athletics and acrobatics checks"
+          }
+         },
+         "on": "Athletics and Acrobatics checks",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.paired_mandate_families#sharpen_and_dull": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1585,108 +1690,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Sharpen",
-     "effects": [],
-     "vessel": "weapon",
-     "choose": {
-      "name": "Sharpen",
-      "prompt": "choose what the sharpened weapon does",
-      "choices": [
-       {
-        "id": "critical",
-        "label": "a critical hit on a 19 or 20",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "critical_lowest": 19,
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:47"
-         }
-        ]
-       },
-       {
-        "id": "damage",
-        "label": "extra damage equal to your Proficiency Bonus once per turn",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "once_damage_bonus": "@pb",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:47"
-         }
-        ]
-       },
-       {
-        "id": "silvered",
-        "label": "Silvered for overcoming Resistance or Immunity",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "materials": [
-           "silvered"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "cold_iron",
-        "label": "Cold iron for overcoming Resistance or Immunity",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "materials": [
-           "cold_iron"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "jade_edged",
-        "label": "Jade-edged for overcoming Resistance or Immunity",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "materials": [
-           "jade_edged"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "blessed_bronze",
-        "label": "Counts as silvered, jade, or cold iron",
-        "effects": [
-         {
-          "type": "vessel_rule",
-          "materials": [
-           "blessed_bronze"
-          ]
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Dull",
-     "effects": [
-      {
-       "type": "vessel_rule",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:47"
-      },
-      {
-       "type": "vessel_rule",
-       "reduce_damage": "@pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:47"
-      }
-     ],
-     "vessel": "weapon"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1695,7 +1699,87 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "f8c1288d4fe89dde7d4e350099f5ba586af28143bcae028c0163a5adaa11abec",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Sharpen: critical hits on 19-20",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "roll": "critical",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "lowest": 19
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Sharpen: extra damage once per turn",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "roll": "damage",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "amount": "pb",
+           "once_per_turn": "sharpen"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Dull",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "roll": "damage",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "amount": "-pb",
+           "once_per_turn": "dull"
+          },
+          {
+           "type": "roll_modifier",
+           "roll": "critical",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "lowest": 21
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.paired_mandate_families#tempered_equipment": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1727,43 +1811,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Temper (weapon)",
-     "effects": [
-      {
-       "type": "vessel_rule",
-       "magic_bonus": "@half_pb",
-       "magic_channels": [
-        "attack",
-        "damage"
-       ],
-       "magical": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:46"
-      }
-     ],
-     "vessel": "weapon"
-    },
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Temper (armor)",
-     "effects": [
-      {
-       "type": "vessel_rule",
-       "magic_bonus": "@half_pb",
-       "magic_channels": [
-        "ac"
-       ],
-       "magical": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:46"
-      }
-     ],
-     "vessel": "armor"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1772,7 +1820,97 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "8eea69e2183eeb1d6d8501d2eb3b0b4cc5a0d1d99ffdcc09da4061481ce4dc49",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Temper a weapon",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "roll": "attack",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "amount": "half_pb"
+          },
+          {
+           "type": "roll_modifier",
+           "roll": "damage",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "amount": "half_pb"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Temper armor or a shield",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "ally",
+         "formula": "half_pb",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Untemper a weapon",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "roll": "attack",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "amount": "-half_pb"
+          },
+          {
+           "type": "roll_modifier",
+           "roll": "damage",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "amount": "-half_pb"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Untemper armor",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "formula": "0-half_pb",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.guided_vessel_venom_retuning": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1804,21 +1942,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Treacherous Shot",
-     "effects": [
-      {
-       "type": "vessel_rule",
-       "attack_mode": "DISADVANTAGE",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:71"
-      }
-     ],
-     "vessel": "ranged_weapon"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1826,7 +1950,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "c670a6a16f7034eacb88f51bf676ff896310fad424ea66d7fddbedce7e959fc6"
+   "text_sha256": "c670a6a16f7034eacb88f51bf676ff896310fad424ea66d7fddbedce7e959fc6",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.imbuement.paired_mandate_families#reflex_edict": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1858,19 +1983,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Lagging Reflex",
-     "effects": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "target"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1878,7 +1991,27 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "dcbcc60e24f3949442986e29efe6f5490b741570046f5ea0e49eed3d5f1f46f7"
+   "text_sha256": "dcbcc60e24f3949442986e29efe6f5490b741570046f5ea0e49eed3d5f1f46f7",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Lagging Reflex",
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.paired_mandate_families#quiet_and_resound": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1910,55 +2043,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Quiet",
-     "effects": [
-      {
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "Stealth"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "dexterity (stealth) checks"
-        }
-       },
-       "type": "advantage",
-       "applies_to": "target",
-       "on": "Dexterity (Stealth) checks",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:50"
-      }
-     ],
-     "vessel": "creature"
-    },
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Resound",
-     "effects": [
-      {
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "Stealth"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "dexterity (stealth) checks"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "on": "Dexterity (Stealth) checks",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:50"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1967,7 +2052,65 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "3b1a69e3b8619daf2d6c187cd10916a96c0e7bbc99f48cf6f31adae8f141c2d4",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Quiet",
+       "effects": [
+        {
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Stealth"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "dexterity (stealth) checks"
+          }
+         },
+         "type": "advantage",
+         "applies_to": "ally",
+         "on": "Dexterity (Stealth) checks",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Resound",
+       "effects": [
+        {
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Stealth"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "dexterity (stealth) checks"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "Dexterity (Stealth) checks",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.paired_mandate_families#suppress_function": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1999,56 +2142,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Still Tongue",
-     "effects": [
-      {
-       "type": "condition",
-       "condition": "silenced",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:57"
-      }
-     ]
-    },
-    {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Seal Sense",
-     "effects": [],
-     "choose": {
-      "prompt": "choose the sense",
-      "choices": [
-       {
-        "id": "blinded",
-        "label": "Blinded",
-        "effects": [
-         {
-          "type": "condition",
-          "condition": "blinded",
-          "applies_to": "target",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:57"
-         }
-        ]
-       },
-       {
-        "id": "deafened",
-        "label": "Deafened",
-        "effects": [
-         {
-          "type": "condition",
-          "condition": "deafened",
-          "applies_to": "target",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:57"
-         }
-        ]
-       }
-      ]
-     }
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -2056,7 +2150,69 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "d11b40e739896ecf94066f82c94959b4c9c15e1a036a07a1b6bdee9d64e497c1"
+   "text_sha256": "d11b40e739896ecf94066f82c94959b4c9c15e1a036a07a1b6bdee9d64e497c1",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Still Tongue",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "silenced",
+         "applies_to": "target",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Seal Sense",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Seal Sense",
+         "options": [
+          {
+           "label": "Blinded",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "blinded",
+             "applies_to": "target",
+             "duration": "concentration",
+             "repeat_save": {
+              "ability": "WIS",
+              "when": "end"
+             }
+            }
+           ]
+          },
+          {
+           "label": "Deafened",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "deafened",
+             "applies_to": "target",
+             "duration": "concentration",
+             "repeat_save": {
+              "ability": "WIS",
+              "when": "end"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.rebel_vessel_animate_minor_vessel_fray": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2072,36 +2228,92 @@
     "text_sha256": "43590ef7f66fd24a27c92edb2501185e69c150c9d2ce767d7ad814fe60bb816d"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
    "area": null,
-   "target": null,
+   "target": {
+    "text": "One creature you can see within range."
+   },
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "minutes",
+    "amount": 10,
+    "concentration": true
    },
    "effects": [
     {
-     "type": "mandate_option",
-     "side": "fray",
-     "label": "Rebel Vessel (weapon)",
-     "effects": [
+     "type": "save",
+     "applies_to": "target",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_success": [],
+     "on_fail": [
       {
-       "type": "vessel_rule",
-       "attack_mode": "DISADVANTAGE",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:76"
+       "type": "choose_effects",
+       "name": "Rebel Vessel",
+       "options": [
+        {
+         "label": "Its weapon fights it (Disadvantage on that weapon's attacks)",
+         "effects": [
+          {
+           "type": "chosen_weapon",
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "roll": "attack",
+             "consume": "until_expiry",
+             "duration": "concentration",
+             "applies_to": "target",
+             "mode": "DISADVANTAGE"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Its armor Grapples it",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "grappled",
+           "duration": "concentration",
+           "action_escape": {
+            "ability": "STR_OR_DEX",
+            "name": "Rebel Vessel"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Its held item leaps away",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "disarmed"
+          }
+         ]
+        }
+       ]
       }
-     ],
-     "vessel": "weapon",
-     "save": "dex"
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -2111,7 +2323,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "43590ef7f66fd24a27c92edb2501185e69c150c9d2ce767d7ad814fe60bb816d"
+   "text_sha256": "43590ef7f66fd24a27c92edb2501185e69c150c9d2ce767d7ad814fe60bb816d",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#true_tempering_command": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2143,37 +2356,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Temper + Hungry Edge",
-     "effects": [
-      {
-       "type": "vessel_rule",
-       "attack_bonus": "@half_pb",
-       "damage_bonus": "@half_pb",
-       "once_damage_bonus": "key",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:93"
-      }
-     ],
-     "vessel": "weapon"
-    },
-    {
-     "type": "mandate_option",
-     "side": "imbue",
-     "label": "Temper + Guardian Shell",
-     "effects": [
-      {
-       "type": "vessel_rule",
-       "ac_bonus": "@half_pb",
-       "reduce_incoming": "@pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:93"
-      }
-     ],
-     "vessel": "armor"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -2181,7 +2364,70 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "4e6e1c3063e5ce2337476dac67977942977bc94146fb7546a1740ad3627fadb2"
+   "text_sha256": "4e6e1c3063e5ce2337476dac67977942977bc94146fb7546a1740ad3627fadb2",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Temper a weapon: Hungry Edge",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "roll": "attack",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "amount": "half_pb"
+          },
+          {
+           "type": "roll_modifier",
+           "roll": "damage",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "amount": "half_pb"
+          },
+          {
+           "type": "roll_modifier",
+           "roll": "damage",
+           "consume": "until_expiry",
+           "duration": "concentration",
+           "applies_to": "target",
+           "formula": "key_ability_modifier",
+           "once_per_turn": "hungry_edge"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Temper armor: Guardian Shell",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "ally",
+         "formula": "half_pb",
+         "duration": "concentration"
+        },
+        {
+         "type": "damage_reduction",
+         "applies_to": "ally",
+         "formula": "pb",
+         "once_per_round": true,
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "IMBUEMENT_BASE_PLACE_MANDATE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2273,7 +2519,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "4af57fcd1f6db973655a420804d3769842893d7802f48831d67f9a1a78d383fe",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.imbuement.qi_written_mandate_automatic_realm_evolution_at_cl_5": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2289,10 +2535,11 @@
     "text_sha256": "4c35e8d5021da721dfc9911a559bfc1c31307d020a8474f633e54720878a33be"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "button": true
    },
    "header_economy": false,
    "cost": [],
@@ -2305,7 +2552,18 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "persist_without_concentration",
+     "name": "Qi-Written Mandate",
+     "technique": [
+      "IMBUEMENT_BASE_PLACE_MANDATE",
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "cp": 2,
+     "rounds": 10
+    }
+   ],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -2313,7 +2571,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "4c35e8d5021da721dfc9911a559bfc1c31307d020a8474f633e54720878a33be"
+   "text_sha256": "4c35e8d5021da721dfc9911a559bfc1c31307d020a8474f633e54720878a33be",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.imbuement.touch_carried_mandate_1_cp_on_weapon_unarmed_spell_hit": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2354,7 +2613,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "3a597ff9f063eff0d7562a2fd22b12b0d405aa90c2fca36320e8f6fe68e9a17b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "IMBUEMENT_BASE_COUNTER_MANDATE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3146,7 +3405,8 @@
      }
     ]
    },
-   "text_sha256": "17d1f686f7c4f7c652110529230a62b7ea8d4d5fbf6d12abb27c7389f1e4b4a0"
+   "text_sha256": "17d1f686f7c4f7c652110529230a62b7ea8d4d5fbf6d12abb27c7389f1e4b4a0",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.blood.heart_seizing_grip_forbidden_thread": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

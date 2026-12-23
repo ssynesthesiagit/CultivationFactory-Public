@@ -19,7 +19,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#identify_rhythms": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -113,7 +113,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_THE_HIDDEN_EYE_ASSASSINATE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -136,7 +136,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.stealth_surge_research_stalker": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -183,7 +183,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -240,7 +240,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#physical_examination": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -273,7 +274,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.heaven_keeps_no_secret_from_the_patient_eye_absolute_exposure_assassination_mark": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

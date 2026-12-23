@@ -55,6 +55,7 @@
  {"id": "tianxia.talent.gravity.heaven_s_weight", "numbers": [999], "reason": "engine value for a Fly Speed of 0"},
  {"id": "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#black_star_grip", "numbers": [100000], "reason": "engine value for \"no limit\": the grapple holds at any distance"},
  {"id": "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#glacier_wall", "numbers": [30], "reason": "six contiguous 5-foot panels, 36_ice.md:71"},
+ {"id": "tianxia.talent.imbuement.qi_written_mandate_automatic_realm_evolution_at_cl_5", "numbers": [10], "reason": "1 minute is 10 rounds, 38_imbuement.md:64"},
  {"id": "tianxia.talent.imbuement.sovereign_of_the_true_name_of_things_sovereign_realm_evolution_form", "numbers": [90], "reason": "120 feet less the 30 it is added to, 38_imbuement.md:29"},
  {"id": "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#sweeping_kick", "numbers": [8, 12, 15], "reason": "the Iron Fist Die by Realm, 40_iron_fist.md:21"},
  {"id": "tianxia.talent.iron_fist.meridian_sealing_palm_meridian_expend_focus_on_hit_vs_opened_foe", "numbers": [6, 12], "reason": "the Iron Fist Die by Realm, 40_iron_fist.md:21"},

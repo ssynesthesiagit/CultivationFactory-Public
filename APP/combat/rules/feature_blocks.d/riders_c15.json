@@ -1,8 +1,5 @@
 {
  "features": {
-  "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#prisoner_s_bell": {
-   "block": "prisoners_bell"
-  },
   "tianxia.talent.guardian.adamant_guardian_incarnation_sovereign_form": {
    "block": "reaction_economy",
    "grant": "extra",
@@ -101,16 +98,6 @@
     "DISADVANTAGE:obscured"
    ],
    "range_ft": 30
-  },
-  "tianxia.talent.pressure_points.core_meridian_arts#reversing_pulse": {
-   "block": "reversing_pulse",
-   "range_ft": 30
-  },
-  "TAL_YIN_WOUND_THAT_REFUSES_DAWN": {
-   "block": "wound_that_refuses_dawn"
-  },
-  "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force": {
-   "block": "diminish_recovery"
   },
   "tianxia.talent.force.returning_impact_counter_augment": {
    "block": "reaction_economy",
