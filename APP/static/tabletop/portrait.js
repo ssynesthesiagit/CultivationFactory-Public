@@ -128,14 +128,6 @@ export function initTokens(options) {
   deps.$("portrait-gen")?.addEventListener("click", (event) => { event.stopPropagation(); void quickAnima(); });
 }
 
-export function showToken() {
-  const url = deps?.sheet()?.token_url;
-  const portrait = deps?.$("portrait");
-  if (!portrait) return;
-  portrait.style.backgroundImage = url ? `url("${url}")` : "";
-  portrait.classList.toggle("has-token", Boolean(url));
-}
-
 export function openToken(start = null) {
   const sheet = deps.sheet() || {};
   return openPictureDialog({ projectId: deps.projectId(), info: sheet, start, onSaved: () => deps.reloadSheet() });

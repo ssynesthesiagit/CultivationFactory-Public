@@ -26,7 +26,7 @@ import {concentrationCard} from "./concentration.js?v=sol179";
 import {renderInformation} from "./information.js?v=bloodsense-1";
 import {layoutText} from "./presentation.js?v=mmx104r2";
 import {glossaryDefinitions, installGlossary, resourceText} from "./newcomer.js?v=olddata1";
-import { cleanRules, actionHoverText, actionTipCard, renderTipCard, rulesTextFor, riderNotice, additionalRuleText } from "./rules.js?v=sol192";
+import { cleanRules, actionHoverText, actionTipCard, renderTipCard, rulesTextFor, riderNotice, additionalRuleText } from "./rules.js?v=onesheet1";
 import {bindTipTargets, createHoverCard} from "./hovercard.js?v=barheight-3";
 import {decisionChanged} from "./pending-decision.js?v=live-b3";
 import {offerSavedFightRemoval} from "../saved_fight_unavailable.js?v=p20261010-06";
@@ -4503,7 +4503,7 @@ function actorMessage(actor) {
     // The table's one open choice, so the sheet tells the player what the table is waiting for
     // instead of leaving a button that looks dead (owner playtest 2026-10-03 23:01). null once the
     // choice is answered, cancelled, replaced or lost with the fight; "prompt" is the plain phrase
-    // the sheet reads out (sheet.js renderLive).
+    // the sheet reads out (character-sheet.js).
     pending_choice: app.pendingChoice || (app.state?.pending_action ? {kind: "question"} : null),
     legal_button_ids: legal,
     unavailable_reasons: reasons,

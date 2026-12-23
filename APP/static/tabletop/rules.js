@@ -1,8 +1,8 @@
 // Shared, read-only rule presentation for action help and the sheet library.
 // All content becomes text nodes; printed rules never become executable HTML.
 import {layoutText} from "./presentation.js?v=mmx104r2";
-import {RESOURCE_RULES} from "./newcomer-data.js?v=olddata1";
 import {variantActionLabel} from "./attack-groups.js?v=variants1";
+import {ECONOMY_LABELS} from "./entries.js?v=onesheet1";
 
 // The server's read-only history projection owns evidence-to-player wording.
 // Never toast raw evidence, and never cut a reminder through a rule sentence.
@@ -18,17 +18,6 @@ export function cleanRules(text) {
   return String(text || "").replace(/<[^>]+>/g, "")
     .split("\n").filter(line => !/^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:Factory [\w -]+|Recommended Factory Realization|Split Review Decision|Split Candidate Buckets|Typing Status|Structure Source)\s*(?:\*\*)?\s*:/i.test(line))
     .join("\n").trim();
-}
-
-// Older payloads can repeat identical paragraphs in contextual and printed help.
-export function uniqueRuleBlocks(text) {
-  const seen = new Set();
-  return String(text || "").split(/\n\s*\n/).filter(block => {
-    const key = block.trim().toLowerCase().replace(/\s+/g, " ");
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  }).join("\n\n");
 }
 
 export function additionalRuleText(own, extra) {
@@ -84,44 +73,8 @@ function libraryTextFor(sheet, row) {
 export function ruleSummary(text) {
   const lines = cleanRules(text).split("\n").map(line => line.trim());
   // A complete printed effect line, not a character-count cut through a rule.
-  const line = lines.find(line => line && !/^(?:#|\||---|(?:\*\*)?(?:Action Type|Activation|Range|Area|Target|Duration|Cost|Prerequisite|Talent Type|Timing Detail|Time|Required Components)\s*:)/i.test(line));
-  return stripMarks(line || lines.find(line => line && !line.startsWith("#")));
-}
-
-export function renderRules(text, h, inline) {
-  const lines = cleanRules(text).split("\n");
-  const blocks = [];
-  let list = null;
-  const cells = line => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trimEnd();
-    if (!line.trim()) { list = null; continue; }
-    if (line.trim().startsWith("|") && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1] || "")) {
-      list = null;
-      const head = cells(line);
-      const body = [];
-      i += 2;
-      while (i < lines.length && lines[i].trim().startsWith("|")) {
-        body.push(h("tr", null, ...cells(lines[i]).map(cell => h("td", null, ...inline(cell)))));
-        i++;
-      }
-      i--;
-      blocks.push(h("table", {class: "rule-table"},
-        h("thead", null, h("tr", null, ...head.map(cell => h("th", {scope: "col"}, ...inline(cell))))),
-        h("tbody", null, ...body)));
-      continue;
-    }
-    const heading = line.match(/^(#{1,6})\s+(.*)$/);
-    const bullet = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/);
-    if (heading) { list = null; blocks.push(h("p", {class: "lib-h"}, ...inline(heading[2]))); }
-    else if (bullet) {
-      if (!list) { list = h("ul", {class: "lib-ul"}); blocks.push(list); }
-      list.append(h("li", null, ...inline(bullet[1])));
-    } else { list = null; blocks.push(h("p", null, ...inline(line.trim()))); }
-  }
-  const cpText = (RESOURCE_RULES.CP || []).map(row => row.text).join("\n\n");
-  if (/\bCP\b/.test(cleanRules(text)) && cpText) blocks.unshift(h("p", {class: "rule-glossary"}, cpText));
-  return h("div", {class: "lib-text"}, ...blocks);
+  const line = lines.find(line => line && !/^(?:#|\||---|(?:Bonus )?Action$|Reaction$|Passive$|(?:\*\*)?(?:Action|Action Type|Activation|Trigger|Range|Area|Target|Duration|Cost|Requires|Prerequisite|Use Limit|Talent Type|Timing Detail|Time|Required Components)\s*:)/i.test(line));
+  return stripMarks(line || lines.find(line => line && !line.startsWith("#"))).replace(/^- /, "");
 }
 
 export function actionSummary(row, {includeRule = true} = {}) {
@@ -138,7 +91,6 @@ export function actionSummary(row, {includeRule = true} = {}) {
 // Metadata is compared FIELD BY FIELD and by its COMPLETE value: a printed "Range: 15 feet"
 // never hides this button's "5 feet", and a printed Bonus Action never hides a Reaction
 // option's own activation. Two facts with one label but different values both survive.
-export const ECONOMY_LABELS = {ACTION: "Action", BONUS_ACTION: "Bonus Action", REACTION: "Reaction", NONE: "No action", FREE: "Free", MOVE: "Move"};
 const FIELD_ALIASES = {
   action: ["action", "action type", "activation", "type", "casting time"],
   cost: ["cost"], range: ["range"], area: ["area"], save: ["save", "saving throw"], damage: ["damage"],

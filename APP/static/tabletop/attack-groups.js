@@ -5,7 +5,7 @@
 // "Batter: ...", each "(one attack; choose the rest)" -- so a fighter with a Jian, a Xi Jian and four javelins produced
 // about fifty rows and no weapon could be found among them.
 //
-// This module is the shared reading of those rows for both surfaces, the pop-out sheet's Actions tab (sheet.js) and
+// This module is the shared reading of those rows for both surfaces, the character sheet (entries.js) and
 // the table's action bar (tabletop.js): one group per weapon (or per non-weapon source), identical copies merged, and
 // the weapon's modes and add-ons as chips under it. It never invents, renames or rewrites an id: every chip carries the
 // exact "act:" source id the server compiled, so the table still receives the same button it received before this file

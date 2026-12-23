@@ -136,36 +136,19 @@ test('each pick posts a draft-states message for the draft creature only', () =>
   assert.equal(h.posted[0].button_states['act:greater'].active, true);
 });
 
-// Sheet-side handler: sheet.js receives "draft-states" messages posted by
-// broadcastDraftStates in tabletop.js and must re-mark only this actor's rows.
-// Extract the handler body from sheet.js and verify it scopes by actor_id/match_id.
-const sheetSource = readFileSync(new URL('../static/tabletop/sheet.js', import.meta.url), 'utf8');
-const dsMarker = sheetSource.indexOf('msg.type === "draft-states"');
-assert.ok(dsMarker > 0, 'draft-states handler exists in sheet.js');
-const dsOpen = sheetSource.indexOf('{', dsMarker);
-const applyCall = sheetSource.indexOf('applyLegal();', dsOpen);
-assert.ok(applyCall > 0, 'draft-states handler calls applyLegal');
-const dsClose = sheetSource.indexOf('}', applyCall);
-const handleDraftStates = new Function('state', 'msg', 'applyLegal', sheetSource.slice(dsOpen + 1, dsClose));
-
-test('the sheet-side draft-states handler updates button_states and re-marks for the matching actor', () => {
-  let reMarked = false;
-  const applyLegal = () => { reMarked = true; };
-  const actor = {actor_id: 'me', match_id: 'match', button_states: {'act:plain': {active: true}}};
-  const msg = {type: 'draft-states', actor_id: 'me', match_id: 'match',
-    button_states: {'act:pure': {active: true}, 'act:plain': {active: false}}};
-  handleDraftStates({actor}, msg, applyLegal);
-  assert.equal(actor.button_states, msg.button_states);
-  assert.equal(reMarked, true);
-});
-
-test('the sheet-side draft-states handler ignores messages for other actors or stale matches', () => {
-  let reMarked = false;
-  const applyLegal = () => { reMarked = true; };
-  const actor = {actor_id: 'me', match_id: 'match', button_states: {'act:plain': {active: true}}};
-  handleDraftStates({actor}, {type: 'draft-states', actor_id: 'other', match_id: 'match', button_states: {}}, applyLegal);
-  assert.equal(reMarked, false);
-  handleDraftStates({actor}, {type: 'draft-states', actor_id: 'me', match_id: 'other-match', button_states: {}}, applyLegal);
-  assert.equal(reMarked, false);
-  assert.deepEqual(actor.button_states, {'act:plain': {active: true}});
+// The sheet's side: hear() in sheet.js takes the table's draft states for its own character and fight only.
+test('the sheet applies draft states for its own character in this fight only', () => {
+  const source = readFileSync(new URL('../static/tabletop/sheet.js', import.meta.url), 'utf8');
+  const at = source.indexOf('function hear(message) {');
+  const actor = {match_id: 'match', button_states: {'act:plain': {active: true}}};
+  let marked = 0;
+  const hear = new Function('sheet', 'actor', 'view', `${source.slice(at, source.indexOf('\n}\n', at) + 2)}\nreturn hear;`)(
+    {actor_id: 'me'}, actor, {settings: () => { marked++; }});
+  const button_states = {'act:pure': {active: true}, 'act:plain': {active: false}};
+  hear({type: 'draft-states', actor_id: 'other', match_id: 'match', button_states});
+  hear({type: 'draft-states', actor_id: 'me', match_id: 'other-match', button_states});
+  assert.equal(marked, 0);
+  hear({type: 'draft-states', actor_id: 'me', match_id: 'match', button_states});
+  assert.equal(marked, 1);
+  assert.equal(actor.button_states, button_states);
 });

@@ -132,7 +132,7 @@ function lifecycle(states, {postFails = 0, readFails = 0, actionBarDOM = false} 
       }, automaticSlot: () => false, movementLeft: () => '30 ft',
       board: {map: null}, roofLevelsAt, economySections, economyPills,
       sheetFor: async () => null, layoutText: text => text, cleanRules: text => text, costTag: () => 'Action',
-      renderVariantGroups, renderFightSetup, useGroup(group) { usedGroups.push(group); }, renderRules: (text, h) => h('p', {}, text)};
+      renderVariantGroups, renderFightSetup, useGroup(group) { usedGroups.push(group); }};
     env.renderActionBar = new Function(...Object.keys(helpers),
       'let menuLoadingTimer = null; let menuLoadingActor = null; ' + piece('moveHeight') + '\n' + piece('appendActionBarRankedChoice')
       + '\n' + piece('draftOptionRows') + '\n' + piece('renderActionBar', true) + '\nreturn renderActionBar;')(...Object.values(helpers));

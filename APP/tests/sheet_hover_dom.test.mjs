@@ -1,9 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import vm from 'node:vm';
 import fixture from './sheet_hover_render_source.cjs';
-import {actionHoverText, actionTipCard, additionalRuleText, cleanRules, stripMarks, uniqueRuleBlocks} from '../static/tabletop/rules.js';
-import {layoutText} from '../static/tabletop/presentation.js';
+import {actionHoverText} from '../static/tabletop/rules.js';
 import {glossaryDefinitions, installGlossary, resourceText} from '../static/tabletop/newcomer.js';
 import {bindTipTargets, createHoverCard} from '../static/tabletop/hovercard.js';
 
@@ -51,14 +49,31 @@ class Element {
   contains(k) { return k === this || this.children.some(c => c instanceof Element && c.contains(k)); }
   getBoundingClientRect() { return {left: 20, top: 80, right: 690, bottom: 130, width: 670, height: 50}; }
 }
-function setup(overrides = {}) {
+function makeDocument() {
   const doc = new Element();
   doc.createElement = tag => new Element(tag); doc.createTextNode = text => String(text);
   doc.body = new Element(); doc.documentElement = new Element(); doc.append(doc.body);
   doc.getElementById = () => null;
-  const ctx = vm.createContext({document: doc, Node: Element, actionHoverText, actionTipCard, additionalRuleText, cleanRules, stripMarks, uniqueRuleBlocks, layoutText, overrides});
-  vm.runInContext(fixture.source, ctx);
-  const row = vm.runInContext('actionRow({...row, ...overrides})', ctx); doc.body.append(row);
+  return doc;
+}
+// The words and cards of the sheet's rows, from the module the page loads (it binds the page's own document).
+globalThis.document = makeDocument();
+globalThis.window = {innerWidth: 1100, innerHeight: 900};
+const {tipText, tipCard} = await import('../static/tabletop/sheet-tips.js');
+// A row as dom.js h() gives it its card.
+function makeRow(overrides = {}) {
+  const tip = {row: {...fixture.row, ...overrides}, sheet: null};
+  const row = new Element('button'), text = new Element('span'), name = new Element('b'), cost = new Element('span');
+  name.textContent = tip.row.label; cost.textContent = tip.row.detail.cost;
+  text.append(name, cost); row.append(text);
+  Object.assign(row.dataset, {tip: '', tipFrom: 'tipText'});
+  row.tipText = () => tipText(tip);
+  row.tipCard = (doc, options) => tipCard(tip, doc, options);
+  return row;
+}
+function setup(overrides = {}) {
+  const doc = makeDocument();
+  const row = makeRow(overrides); doc.body.append(row);
   installGlossary(doc);
   const card = createHoverCard({doc, win: {innerWidth: 1100, innerHeight: 900}, setTimer: () => 1, clearTimer() {}});
   // Same binding as sheet.js/tabletop.js: glossary help lives in the one app card.
@@ -95,7 +110,7 @@ test('rendered Lantern Parade card states each effect, action, cost and duration
     assert.equal(full.split(part).length - 1, 1, `printed ${part}: ${text}`);
   }
   assert.equal(text.split('Partly automated:').length - 1, 1, text);
-  assert.equal(row.dataset.tip.split('Partly automated:').length - 1, 1, 'plain hover retains the same warning');
+  assert.equal(row.tipText().split('Partly automated:').length - 1, 1, 'plain hover retains the same warning');
 });
 test('shared table card preserves distinct modifier, refusal and reaction help without repeating rules', () => {
   const text = actionHoverText({...fixture.row, economy: 'REACTION'}, {extra: ['Only when: holding a chain.', 'You have no action left.']});
@@ -106,7 +121,7 @@ test('shared table card preserves distinct modifier, refusal and reaction help w
     modifier: {name: 'Chain Guard', description: 'Keep one hand free.', precondition: 'holding a chain.'}});
   fire('pointerover', row);
   for (const reading of ['Chain Guard: Keep one hand free.', 'Only when: holding a chain.', 'Partly automated:']) {
-    assert.equal(row.dataset.tip.split(reading).length - 1, 1, reading);
+    assert.equal(row.tipText().split(reading).length - 1, 1, reading);
     assert.equal(card.node.textContent.split(reading).length - 1, 1, reading);
   }
 });
@@ -185,9 +200,7 @@ test('SOL211: one popup after 3 sheet render(s), even with glossary and a map ca
   mapCard.open({trigger: token, build: node => { node.textContent = 'Map creature'; }});
   let current = row;
   for (let i = 1; i < 3; i++) {
-    const ctx = vm.createContext({document: doc, Node: Element, actionHoverText, actionTipCard, cleanRules, stripMarks, uniqueRuleBlocks, layoutText});
-    vm.runInContext(fixture.source, ctx);
-    current = vm.runInContext('actionRow(row)', ctx);
+    current = makeRow();
     parent.replaceChildren(current);
     installGlossary(doc);
     bindTipTargets(card, doc, {setTimer: fn => { fn(); return 1; }, clearTimer() {}, glossary: text => glossaryDefinitions(text, false)});

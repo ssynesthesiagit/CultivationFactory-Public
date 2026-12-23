@@ -4,12 +4,8 @@ import {readFileSync} from "node:fs";
 import vm from "node:vm";
 import {retainMenuInspection} from "./assisted-menu.js";
 import {expandMovementGrid} from "./movement-grid.js";
-import {groupOptionRows} from "./option-groups.js";
 import {renderVariantGroups} from "./attack-groups.js";
 import {reconcileBar} from "./kept-bar.js";
-import {unavailableRowsHidden} from "./sheet-polish.js";
-
-const sheetSource = row => row.combat?.source_definition_id;
 
 // Minimal DOM with the tree, class and text the real renderers read back.
 function makeDocument() {
@@ -57,41 +53,6 @@ function makeDocument() {
   return {createElement: tag => new El(tag), El, getElementById: id => registry.get(id) ?? null};
 }
 
-function extractFunction(source, header, endMarker) {
-  const from = source.indexOf(header);
-  assert.notEqual(from, -1, `${header} must exist`);
-  return source.slice(from, source.indexOf(endMarker, from));
-}
-
-test("the sheet Actions list draws each picker once, indented under its ability", () => {
-  const source = readFileSync(new URL("./sheet.js", import.meta.url), "utf8");
-  const {El, createElement} = makeDocument();
-  const h = (tag, attrs, ...kids) => {
-    const el = new El(tag);
-    el.className = attrs?.class || "";
-    for (const kid of kids.flat()) el.appendChild(kid);
-    return el;
-  };
-  const actionRow = button => { const row = h("div", {class: "arow"}); row.textContent = button.label; return row; };
-  const actionGroupSection = new Function("h", "groupOptionRows", "actionRow", "reactionRows", "reactionsNote", "norm", "document", "renderVariantGroups",
-    `${extractFunction(source, "function actionGroupSection(g, items)", "\nfunction renderActions()")}\nreturn actionGroupSection;`)(
-    h, groupOptionRows, actionRow, () => [], () => "", value => String(value).toLowerCase(), {createElement}, renderVariantGroups);
-  const items = [
-    {id: "act:cultivate", label: "Cultivate Blossom", combat: {source_definition_id: "cultivate"}},
-    {id: "act:pick.medicinal", label: "Blossom: Medicinal Blossom (1 CP)", parent: "cultivate", combat: {source_definition_id: "pick.medicinal"}},
-    {id: "act:pick.thorned", label: "Blossom: Thorned Bloom (2 CP)", parent: "cultivate", combat: {source_definition_id: "pick.thorned"}},
-    {id: "act:dash", label: "Dash", combat: {source_definition_id: "dash"}},
-  ];
-  const section = actionGroupSection({key: "actions", title: "Actions"}, items);
-  const rows = section.querySelectorAll(".arow");
-  for (const label of ["Cultivate Blossom", "Blossom: Medicinal Blossom (1 CP)", "Blossom: Thorned Bloom (2 CP)", "Dash"]) {
-    assert.equal(rows.filter(row => row.textContent === label).length, 1, `${label} is drawn once`);
-  }
-  const indented = section.querySelectorAll(".arow-child").map(wrapper => wrapper.children[0].textContent);
-  assert.deepEqual(indented, ["Blossom: Medicinal Blossom (1 CP)", "Blossom: Thorned Bloom (2 CP)"]);
-  assert.equal(rows.find(row => row.textContent === "Dash").parentNode.className.includes("arow-child"), false, "an unrelated ability is not indented");
-});
-
 test("the table action bar draws no picker: pickers live in the ability's Options panel, as Darkness's talents do", () => {
   const source = readFileSync(new URL("./tabletop.js", import.meta.url), "utf8");
   const slice = (from, to) => {
@@ -138,62 +99,6 @@ test("the table action bar draws no picker: pickers live in the ability's Option
   for (const label of pickerLabels) {
     assert.equal(everyLabel.includes(label), false, `${label} is not a bar button`);
   }
-});
-
-test("the sheet keeps a picker top-level when its ability is not in the list", () => {
-  const source = readFileSync(new URL("./sheet.js", import.meta.url), "utf8");
-  const {El, createElement} = makeDocument();
-  const h = (tag, attrs, ...kids) => { const el = new El(tag); el.className = attrs?.class || ""; for (const kid of kids.flat()) el.appendChild(kid); return el; };
-  const actionRow = button => { const row = h("div", {class: "arow"}); row.textContent = button.label; return row; };
-  const actionGroupSection = new Function("h", "groupOptionRows", "actionRow", "reactionRows", "reactionsNote", "norm", "document", "renderVariantGroups",
-    `${extractFunction(source, "function actionGroupSection(g, items)", "\nfunction renderActions()")}\nreturn actionGroupSection;`)(
-    h, groupOptionRows, actionRow, () => [], () => "", value => String(value).toLowerCase(), {createElement}, renderVariantGroups);
-  const section = actionGroupSection({key: "actions", title: "Actions"},
-    [{id: "act:pick.poison", label: "Seed damage: Poison", parent: "gone", combat: {source_definition_id: "pick.poison"}}]);
-  assert.equal(section.querySelectorAll(".arow-child").length, 0);
-  assert.equal(section.querySelectorAll(".arow").filter(row => row.textContent === "Seed damage: Poison").length, 1);
-});
-
-test("the sheet restores a hidden ability's row when its picker is still shown (owner 2026-10-13)", () => {
-  const source = readFileSync(new URL("./sheet.js", import.meta.url), "utf8");
-  const groupButtons = new Function("state", `${extractFunction(source, "function groupButtons(key)", "\nfunction renderFilters")}\nreturn groupButtons;`)({
-    buttons: [
-      {id: "act:cultivate", group: "actions", label: "Cultivate Blossom", combat: {source_definition_id: "cultivate"}},
-      {id: "act:pick.medicinal", group: "actions", label: "Blossom: Medicinal Blossom (1 CP)", parent: "cultivate", combat: {source_definition_id: "pick.medicinal"}},
-      {id: "act:dash", group: "actions", label: "Dash", combat: {source_definition_id: "dash"}},
-    ],
-    // The owner's old layout hid "Cultivate Blossom" itself (from before its picker moved under it); the picker was never hidden.
-    hidden: new Set(["act:cultivate"]),
-  });
-  const ids = groupButtons("actions").map(row => row.id);
-  assert.deepEqual(ids.sort(), ["act:cultivate", "act:dash", "act:pick.medicinal"], "the hidden ability is restored because its picker still needs it");
-});
-
-test("the sheet keeps a whole hidden family hidden: parent and child both hidden (review r1, finding 1)", () => {
-  const source = readFileSync(new URL("./sheet.js", import.meta.url), "utf8");
-  const groupButtons = new Function("state", `${extractFunction(source, "function groupButtons(key)", "\nfunction renderFilters")}\nreturn groupButtons;`)({
-    buttons: [
-      {id: "act:cultivate", group: "actions", label: "Cultivate Blossom", combat: {source_definition_id: "cultivate"}},
-      {id: "act:pick.medicinal", group: "actions", label: "Blossom: Medicinal Blossom (1 CP)", parent: "cultivate", combat: {source_definition_id: "pick.medicinal"}},
-      {id: "act:dash", group: "actions", label: "Dash", combat: {source_definition_id: "dash"}},
-    ],
-    // The owner hid the whole family: the ability and its one picker. Neither should come back.
-    hidden: new Set(["act:cultivate", "act:pick.medicinal"]),
-  });
-  assert.deepEqual(groupButtons("actions").map(row => row.id), ["act:dash"],
-    "a hidden child names no requirement, so the family stays fully hidden");
-});
-
-test("the sheet still hides an ability with no children", () => {
-  const source = readFileSync(new URL("./sheet.js", import.meta.url), "utf8");
-  const groupButtons = new Function("state", `${extractFunction(source, "function groupButtons(key)", "\nfunction renderFilters")}\nreturn groupButtons;`)({
-    buttons: [
-      {id: "act:dash", group: "actions", label: "Dash", combat: {source_definition_id: "dash"}},
-      {id: "act:hide", group: "actions", label: "Hide", combat: {source_definition_id: "hide"}},
-    ],
-    hidden: new Set(["act:hide"]),
-  });
-  assert.deepEqual(groupButtons("actions").map(row => row.id), ["act:dash"]);
 });
 
 test("the table action bar restores a hidden ability's cast button when it has a picker (owner 2026-10-13)", () => {
@@ -259,56 +164,6 @@ test("the bar does not restore a hidden ability for an unrelated hidden row", ()
   ];
   const built = buildSheetButtons({buttons: sheetButtons, layout: {hidden: ["act:dash"]}});
   assert.deepEqual(built.map(row => row.id).sort(), ["act:cultivate"], "Dash is hidden on the bar; Cultivate Blossom was never hidden and needs no restoring");
-});
-
-test("updateUnavailableRows keeps an illegal parent visible for an available child, hides an unrelated illegal row, and the toggle still reveals it (review r1, finding 2)", () => {
-  const sheetSource = readFileSync(new URL("./sheet.js", import.meta.url), "utf8");
-  const {El, createElement, getElementById} = makeDocument();
-  const h = (tag, attrs, ...kids) => {
-    const el = new El(tag);
-    for (const [name, value] of Object.entries(attrs || {})) {
-      if (name === "class") el.className = value || "";
-      else if (value != null && value !== false) el.setAttribute(name, value);
-    }
-    for (const kid of kids.flat()) if (kid != null && kid !== false) el.appendChild(kid);
-    return el;
-  };
-  // A stub actionRow that still produces the real shape updateUnavailableRows reads: a button carrying
-  // data-button-id, starting illegal exactly where applyLegal would have left it.
-  const actionRow = (button) => {
-    const row = h("button", {class: `arow${button.illegal ? " is-illegal" : ""}`});
-    row.setAttribute("data-button-id", button.id);
-    row.textContent = button.label;
-    return row;
-  };
-  const actionGroupSection = new Function("h", "groupOptionRows", "actionRow", "reactionRows", "reactionsNote", "norm", "document", "renderVariantGroups",
-    `${extractFunction(sheetSource, "function actionGroupSection(g, items)", "\nfunction renderActions()")}\nreturn actionGroupSection;`)(
-    h, groupOptionRows, actionRow, () => [], () => "", value => String(value).toLowerCase(), {createElement}, renderVariantGroups);
-  const items = [
-    // Cultivate Blossom is illegal this turn (its Action is spent), but its picker stays available.
-    {id: "act:cultivate", label: "Cultivate Blossom", illegal: true, combat: {source_definition_id: "cultivate"}},
-    {id: "act:pick.medicinal", label: "Blossom: Medicinal Blossom (1 CP)", parent: "cultivate", combat: {source_definition_id: "pick.medicinal"}},
-    // Dash is illegal and has no children: an ordinary unavailable row, unaffected by the header exemption.
-    {id: "act:dash", label: "Dash", illegal: true, combat: {source_definition_id: "dash"}},
-  ];
-  const section = actionGroupSection({key: "actions", title: "Actions"}, items);
-  const actionList = createElement("div");
-  actionList.setAttribute("id", "action-list");
-  actionList.appendChild(section);
-  const $ = (id) => getElementById(id);
-  const state = {connected: true, showUnavailable: false};
-  const updateUnavailableRows = new Function("$", "h", "state", "unavailableRowsHidden",
-    `${extractFunction(sheetSource, "function updateUnavailableRows()", "\nfunction economyPips")}\nreturn updateUnavailableRows;`)(
-    $, h, state, unavailableRowsHidden);
-  updateUnavailableRows();
-  const byLabel = (label) => actionList.querySelectorAll("[data-button-id]").find((row) => row.textContent === label);
-  assert.equal(byLabel("Cultivate Blossom").hidden, false, "the illegal parent stays visible because its picker still needs it");
-  assert.equal(byLabel("Blossom: Medicinal Blossom (1 CP)").hidden, false, "the available child is never hidden");
-  assert.equal(byLabel("Dash").hidden, true, "an unrelated illegal row with no children still hides");
-  state.showUnavailable = true;
-  updateUnavailableRows();
-  assert.equal(byLabel("Dash").hidden, false, "the unavailable-rows toggle still reveals a hidden row");
-  assert.equal(byLabel("Cultivate Blossom").hidden, false, "the parent header was never hidden, so toggling leaves it visible");
 });
 
 // BARSCROLL1: an unchanged poll must not rebuild the action bar, and a real rebuild must keep the groups scroller.

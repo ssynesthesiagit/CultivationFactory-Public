@@ -5,7 +5,7 @@ import { test } from "node:test";
 
 const staticRoot = new URL("../static/tabletop/", import.meta.url);
 const rules = await import(new URL("rules.js", staticRoot));
-const { cleanRules, ruleSummary, renderRules, actionSummary, actionHoverText, reactionHelp, rulesTextFor, uniqueRuleBlocks } = rules;
+const { cleanRules, ruleSummary, renderReadableRules, actionSummary, reactionHelp, rulesTextFor } = rules;
 
 function h(tag, attrs, ...kids) {
   return {tag, attrs, kids: kids.flat(Infinity), append(...nodes) { this.kids.push(...nodes); },
@@ -23,12 +23,13 @@ test("library strips routing/review metadata, preserves rule headings and render
   assert.equal(ruleSummary(text), "Release a wave of spiritual authority.");
   assert.doesNotMatch(cleanRules(text), /Factory|internals|CORE_WITH_RIDERS/);
   assert.match(cleanRules(text), /# Domain Pressure/);
-  const node = renderRules(text, h, line => [line]);
+  const document = {createElement: tag => h(tag, {}), createTextNode: text => text};
+  const node = renderReadableRules(document, text);
   assert.equal(find(node, "table").length, 1);
   assert.equal(find(node, "th").length, 2);
   assert.equal(find(node, "td").length, 4);
   assert.match(node.textContent, /30 feet/);
-  const hostile = renderRules('<img src=x onerror="bad()">A safe rule.', h, line => [line]);
+  const hostile = renderReadableRules(document, '<img src=x onerror="bad()">A safe rule.');
   assert.equal(hostile.textContent, "A safe rule.");
   assert.equal(find(hostile, "img").length, 0);
 });
@@ -77,27 +78,14 @@ test("reaction help remains in action summaries even when the cost warning takes
   actor.resources[0].current = 2;
   assert.equal(context.reasonFor(actor, reaction), "");
   assert.equal([summary, context.reasonFor(actor, reaction)].join("\n").split("Ask me").length - 1, 1);
-
-  // Exercise the shipped sheet button renderer, not a copy of its hover expression.
-  const sheet = readFileSync(new URL("sheet.js", staticRoot), "utf8");
-  const sheetContext = vm.createContext({h, actionSummary, actionHoverText, actionTipCard: rules.actionTipCard, reactionHelp, uniqueRuleBlocks, economyLabel: value => value,
-    GROUP_NAMES: {}, describe: b => b.description, hitCell: () => ""});
-  vm.runInContext(sheet.slice(sheet.indexOf("function actionRow("), sheet.indexOf("// Hover text", sheet.indexOf("function actionRow("))), sheetContext);
-  const button = sheetContext.actionRow(reaction);
-  assert.equal(button.attrs.title.split("Ask me").length - 1, 1);
-  assert.match(button.attrs.title, /automatic reactions/);
 });
 
-test("floating action disclosure contains the complete rules and library snippets hide metadata", () => {
+test("floating action disclosure contains the complete rules", () => {
   const document = {createElement: tag => h(tag, {}), createTextNode: text => text};
   const text = "A printed rule. ".repeat(100) + "Final duration and cost.";
   const node = rules.actionTipCard({label: "Action: affect one creature.", description: text})(document);
   assert.equal(find(node, "summary")[0].textContent, "Rules");
   assert.match(node.textContent, /Final duration and cost\.$/);
-  const sheet = readFileSync(new URL("sheet.js", staticRoot), "utf8");
-  const snippets = vm.createContext({cleanRules, h, norm: text => String(text || "").toLowerCase(), highlight: text => [text]});
-  vm.runInContext(sheet.slice(sheet.indexOf("function snippet("), sheet.indexOf("function libCard(")), snippets);
-  assert.equal(snippets.snippet({name: "Talent", text: "Factory Routing: secret_id\nA printed rule."}, "secret_id"), null);
 });
 
 // The service roster test pipes owner library rows here without retaining private fixtures.
@@ -107,7 +95,7 @@ if (process.argv.includes("--roster")) {
   for (const entry of entries) {
     const clean = cleanRules(entry.text);
     assert.doesNotMatch(clean, /^\s*(?:\*\*)?Factory [\w -]+:/im, entry.name);
-    const node = renderRules(entry.text, h, line => [line]);
+    const node = renderReadableRules({createElement: tag => h(tag, {}), createTextNode: text => text}, entry.text);
     assert.doesNotMatch(node.textContent, /Factory Routing:/, entry.name);
     if (/^\s*\|.*\n\s*\|\s*:?-{3,}/m.test(clean)) {
       assert.ok(find(node, "table").length, entry.name);

@@ -1252,7 +1252,7 @@ function onClick(event) {
       preview = null;
       forge = { name: "", base_form: "", primary_talent_id: "", secondary_talent_ids: [], augment_ids: [], drawback_ids: [], choices: {} };
       await deps.reloadSheet();
-      deps.toast("ok", `${result.technique.name} forged`, "It is on the Actions tab and in new fights.", 2600);
+      deps.toast("ok", `${result.technique.name} forged`, "It is on the Fight tab and in new fights.", 2600);
     });
   }
 }

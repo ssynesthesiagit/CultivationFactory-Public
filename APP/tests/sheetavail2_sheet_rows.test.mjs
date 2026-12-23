@@ -1,156 +1,69 @@
-// SHEETAVAIL2: every row the table refuses is greyed with the server's own words, whatever kind of row it is.
-// Owner report: the "Capoeira Spin: stand and make one Unarmed Strike" Bonus Action row looked usable while the
-// character was standing, and clicking it failed (the server answered no_engine_issued_candidate). The sheet reads
-// the table's unavailable_reasons map (static/tabletop/tabletop.js actorMessage), so a row is greyed once the table
-// names a reason for it -- and this test pins that single rule for action rows: it depends on the row being the
-// table's own "act:<source>" button, never on the row's kind or on any one ability. The real sheet.js applyLegal and
-// activate run against a tiny fake DOM.
+// The character sheet's one reading of the server's buttons (static/tabletop/entries.js): which rows are one ability,
+// which row a press sends, and why it cannot be used now. The reasons are always the server's own words when it has any.
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import vm from "node:vm";
-import {unavailableRowsHidden} from "../static/tabletop/sheet-polish.js";
-import {readAttack} from "../static/tabletop/attack-groups.js";
+import {buildEntries, facts, readWay, refuser, UNSAID} from "../static/tabletop/entries.js";
 
-const sheetSource = fs.readFileSync(new URL("../static/tabletop/sheet.js", import.meta.url), "utf8");
 const PRONE = "You must be Prone to use this.";
-const CAPOEIRA = "act:action:typed.test.sheetavail2.capoeira_spin";
-const TECHNIQUE = "act:action:typed.test.sheetavail2.technique";
-const UNDEFINED_ROW = "act:action:typed.test.sheetavail2.not_in_by_id";
-const END_TURN = "turn:end";
+const id = name => `act:action:typed.test.sheetavail2.${name}`;
+const button = (name, label, more = {}) => ({id: id(name), label, kind: "combat", group: "actions", economy: "ACTION",
+  combat: {source_definition_id: id(name).slice(4)}, detail: {}, ...more});
+const attack = (name, label, more = {}) => button(name, label, {group: "attacks", detail: {to_hit: "+5", damage: "1d6 + 3", range: "5 ft", attacks: 1}, ...more});
+const actor = (more = {}) => ({match_id: "match:test", legal_button_ids: [], unavailable_reasons: {}, weapon_copies: [],
+  turn: {is_current: true, manual: true, action: true, bonus_action: true, reaction: true}, ...more});
+const names = entries => entries.map(entry => entry.name);
+const labels = ways => ways.map(way => way.label);
 
-class Element {
-  constructor(tag = "div") {
-    this.tagName = tag; this.children = []; this.dataset = {}; this.attributes = {}; this.hidden = false;
-    this.className = ""; this.style = {setProperty() {}};
-    this.classList = {
-      toggle: (name, force) => {
-        const classes = new Set(this.className.split(/\s+/).filter(Boolean));
-        if (force) classes.add(name); else classes.delete(name);
-        this.className = [...classes].join(" ");
-      },
-      contains: name => this.className.split(/\s+/).includes(name),
-    };
-  }
-  append(...children) { this.children.push(...children); }
-  prepend(child) { this.children.unshift(child); }
-  createElement(tag) { return new Element(tag); }
-  set textContent(value) { this.children = [String(value)]; }
-  get textContent() { return this.children.map(child => child instanceof Element ? child.textContent : child).join(""); }
-  setAttribute(name, value) { this.attributes[name] = String(value); }
-  removeAttribute(name) { delete this.attributes[name]; }
-  getAttribute(name) { return this.attributes[name] ?? null; }
-  hasAttribute(name) { return name in this.attributes; }
-  get nextElementSibling() { return null; }
-  addEventListener(name, fn) { this[`on${name}`] = fn; }
-  remove() {}
-  querySelectorAll(selector) {
-    const result = [];
-    for (const child of this.children) {
-      if (!(child instanceof Element)) continue;
-      const hasButtonId = selector.includes("[data-button-id]");
-      const illegal = selector.includes(".is-illegal");
-      const toggle = selector === ".unavailable-toggle";
-      if ((toggle && child.classList.contains("unavailable-toggle")) ||
-          (!toggle && hasButtonId && child.dataset.buttonId && (!illegal || child.classList.contains("is-illegal")))) result.push(child);
-      result.push(...child.querySelectorAll(selector));
-    }
-    return result;
-  }
-  querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
-}
-
-function harness({legal = [], reasons = {}} = {}) {
-  const row = (id, tip = null) => {
-    const button = new Element("button");
-    button.dataset.buttonId = id;
-    if (tip != null) {
-      button.dataset.tip = tip;
-      button.tipCard = doc => {
-        const card = doc.createElement("div");
-        card.className = "tc";
-        card.append(doc.createElement("p"));
-        return card;
-      };
-    }
-    return button;
-  };
-  const rows = [
-    row(CAPOEIRA, "Capoeira Spin: stand and make one Unarmed Strike\nBonus Action, only if you started this turn Prone."),
-    row(TECHNIQUE, "A technique row"),
-    row(UNDEFINED_ROW),
-    row(END_TURN, "End turn"),
-  ];
-  const list = new Element("div");
-  list.append(...rows);
-  const state = {
-    connected: true, legal: new Set(legal), unavailable: reasons, showUnavailable: true,
-    actor: {actor_id: "actor:test.owner", match_id: "match:test"},
-    sheet: {actor_id: "actor:test.owner"},
-    byId: new Map([
-      [CAPOEIRA, {id: CAPOEIRA, kind: "combat", label: "Capoeira Spin: stand and make one Unarmed Strike"}],
-      // A row kind the availability rule must not care about: the table's id, not its kind, makes it an action row.
-      [TECHNIQUE, {id: TECHNIQUE, kind: "technique", label: "A technique row"}],
-      [END_TURN, {id: END_TURN, kind: "system", label: "End Turn"}],
-    ]),
-  };
-  const toasts = [];
-  const posted = [];
-  const context = vm.createContext({
-    state, Node: Element, WeakMap, Set, Map, unavailableRowsHidden, readAttack,
-    document: {createElement: tag => new Element(tag), querySelectorAll: () => rows},
-    localStorage: {getItem: () => null, setItem() {}},
-    $: id => id === "action-list" ? list : null,
-    markActive() {},
-    toast: (...args) => toasts.push(args),
-    presetQueue: {flush: async () => {}},
-    post: message => posted.push(message),
-    pulse() {},
-  });
-  const extract = (start, end) => {
-    const from = sheetSource.indexOf(start); const to = sheetSource.indexOf(end, from + start.length);
-    assert.ok(from >= 0 && to > from, `Missing source boundary: ${start}`);
-    return sheetSource.slice(from, to);
-  };
-  vm.runInContext([
-    "const isCombatish = b => b && (b.kind === 'combat' || b.kind === 'combo');",
-    extract("function h(tag, attrs, ...kids)", "function icon("),
-    extract("function comboLegal(b)", "function economyPips("),
-    extract("function attackStateKey(family)", "function attackUsable("),
-    extract("async function activate(", "async function doRoll("),
-  ].join("\n"), context);
-  return {rows, list, state, toasts, posted, applyLegal: () => vm.runInContext("applyLegal()", context),
-          activate: (id, el) => vm.runInContext("activate", context)(id, el)};
-}
-
-test("the same row is usable, and sends, once the character is Prone and the table lists it", async () => {
-  const ui = harness({legal: [CAPOEIRA, END_TURN], reasons: {}});
-  ui.applyLegal();
-  const [capoeira] = ui.rows;
-  assert.equal(capoeira.classList.contains("is-legal"), true);
-  assert.equal(capoeira.classList.contains("is-illegal"), false);
-  assert.equal(capoeira.getAttribute("aria-description"), null);
-  assert.doesNotMatch(capoeira.dataset.tip, /Not available/);
-  await ui.activate(CAPOEIRA, capoeira);
-  assert.equal(ui.toasts.length, 0);
-  assert.equal(ui.posted.length, 1);
-  assert.equal(ui.posted[0].button_id, CAPOEIRA);
+test("a row says why it cannot be used: the server's reason first, whatever kind of row it is", () => {
+  const spin = button("capoeira_spin", "Capoeira Spin", {economy: "BONUS_ACTION"}), technique = button("technique", "A technique", {kind: "technique"});
+  const dash = button("dash", "Dash"), roll = {id: "roll:athletics", kind: "roll", label: "Athletics"};
+  const refuse = refuser(actor({legal_button_ids: [dash.id], unavailable_reasons: {[spin.id]: PRONE, [technique.id]: PRONE}}), new Map());
+  assert.deepEqual([spin, technique, dash, roll].map(refuse), [PRONE, PRONE, "", ""]);
+  assert.equal(refuse.known(spin), PRONE, "known before the press, so it is not sent");
+  const spent = refuser(actor({turn: {is_current: true, manual: true, action: false, bonus_action: true, reaction: true}}), new Map());
+  assert.equal(spent(dash), "Action already used this turn.");
+  assert.equal(spent(spin), UNSAID);
+  assert.equal(spent.known(spin), "", "the table is asked, and answers why");
 });
 
-test("the rule is the table's id, not the row's kind: another kind of action row is greyed the same way", () => {
-  const ui = harness({legal: [END_TURN], reasons: {[TECHNIQUE]: PRONE, [UNDEFINED_ROW]: PRONE}});
-  ui.applyLegal();
-  const [, technique, undefinedRow] = ui.rows;
-  for (const row of [technique, undefinedRow]) {
-    assert.equal(row.classList.contains("is-illegal"), true);
-    assert.equal(row.getAttribute("aria-description"), `Not available: ${PRONE}`);
-  }
+test("without a fight, or on another turn, every row says so and a skill still rolls", () => {
+  const dash = button("dash", "Dash"), roll = {id: "roll:athletics", kind: "roll", label: "Athletics"};
+  const none = refuser(null, new Map()), other = refuser(actor({legal_button_ids: [dash.id], turn: {is_current: false, manual: true}}), new Map());
+  assert.equal(none(dash), "No fight is open on the table for this character.");
+  assert.equal(other(dash), "It is not this character’s turn.");
+  assert.equal(none(roll) + other(roll), "");
 });
 
-test("Turn: End stays out of the refusal wording when the table lists it", () => {
-  const ui = harness({legal: [END_TURN], reasons: {[CAPOEIRA]: PRONE}});
-  ui.applyLegal();
-  const endTurn = ui.rows[3];
-  assert.equal(endTurn.classList.contains("is-legal"), true);
-  assert.equal(endTurn.getAttribute("aria-description"), null);
+test("one ability is listed once, with its choices as its ways", () => {
+  const entries = buildEntries([attack("fan", "Fan attack"), attack("fan#thrown", "Fan thrown (30 ft)"),
+    button("shove.prone", "Shove: Prone"), button("shove.push", "Shove: Push 5 ft"), button("dash", "Dash", {group: "basic"}),
+    button("dodge", "Hidden Step"), {id: "turn:end", label: "End turn", kind: "system"}], new Set([id("dodge")]));
+  assert.deepEqual(names(entries), ["Fan", "Shove", "Dash"]);
+  assert.equal(entries[0].ways.length, 2);
+  assert.deepEqual(labels(entries[1].ways), ["Prone", "Push 5 ft"]);
+});
+
+test("a choice belongs to its ability, and keeps it on the list when only the ability is hidden", () => {
+  const rows = [button("cultivate", "Cultivate Blossom"), button("pick", "Cultivate Blossom: Thorned", {parent: id("cultivate").slice(4)})];
+  const entries = buildEntries(rows, new Set([rows[0].id]));
+  assert.deepEqual(names(entries), ["Cultivate Blossom"]);
+  assert.deepEqual(labels(entries[0].options), ["Thorned"]);
+  assert.deepEqual(buildEntries(rows, new Set(rows.map(row => row.id))), [], "hiding both hides the ability");
+  assert.deepEqual(names(buildEntries([rows[1]])), ["Cultivate Blossom: Thorned"], "without its ability it stands by itself");
+});
+
+test("a press uses the copy of a weapon that is still carried", () => {
+  const first = attack("fan", "Fan attack", {copies: 2}), second = attack("fan.copy2", "Fan attack", {copies: 2, copy_of: first.id});
+  const [entry] = buildEntries([first, second]);
+  assert.equal(entry.ways.length, 1);
+  const refuse = refuser(actor({legal_button_ids: [second.id], weapon_copies: [second.combat.source_definition_id]}), new Map());
+  const now = readWay(entry.ways[0], refuse);
+  assert.equal(now.row.id, second.id);
+  assert.equal(now.refusal, "");
+});
+
+test("facts keep one order, and name the action type only where the section does not", () => {
+  const strike = attack("palm", "Palm attack", {detail: {to_hit: "-1", damage: "1d4", range: "5 ft", attacks: 2, cost: "1 Qi"}});
+  assert.deepEqual(facts(strike, "attacks").map(([, words]) => words), ["−1 to hit", "1d4", "5 ft", "2 attacks", "1 Qi"]);
+  assert.deepEqual(facts(button("guard", "Guard", {economy: "REACTION"}), "attacks"), [["type", "Reaction"]]);
 });

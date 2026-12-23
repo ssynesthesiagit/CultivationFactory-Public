@@ -1,6 +1,6 @@
 // Synthetic, network-free bar fixture shared by the Node contract and the lead-only browser check.
 // Runs the shipped bar renderers; only service/state dependencies are substituted.
-import {actionHoverText, actionTipCard, rulesTextFor, additionalRuleText, cleanRules, renderRules, renderTipCard, actionSummary} from '../static/tabletop/rules.js';
+import {actionHoverText, actionTipCard, rulesTextFor, additionalRuleText, cleanRules, renderTipCard, actionSummary} from '../static/tabletop/rules.js';
 import {layoutText} from '../static/tabletop/presentation.js';
 import {attackGroupView, groupAttackRows, renderVariantGroups} from '../static/tabletop/attack-groups.js';
 import {economySections, economyPills} from '../static/tabletop/action-economy.js';
@@ -48,7 +48,7 @@ export async function renderBarFixture(document, bar, source, hover, crowd = [],
     reasonFor: () => '', buttonBlock: () => '', draftOptionRows: () => extras.options || [], markActive() {}, menuInspectionKey: () => 'synthetic',
     appendActionBarRankedChoice: (bar, menu, {html}) => bar.appendChild(html),
     bindPress, renderFightSetup, actionHoverText, actionTipCard, rulesTextFor, additionalRuleText, cleanRules,
-    renderRules, renderTipCard, actionSummary,
+    renderTipCard, actionSummary,
     layoutText, attackGroupView, groupAttackRows, renderVariantGroups, economySections, economyPills,
     pressButton: row => pressed.push(row.id), useGroup: row => pressed.push(row.source_definition_id),
     actOnce: id => pressed.push(id),

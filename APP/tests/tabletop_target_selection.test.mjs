@@ -192,25 +192,6 @@ test("Escape on the hint-bar list uses the same cancellation as its Cancel butto
   assert.deepEqual(calls, [], "a stale Cancel handler cannot spend anything");
 });
 
-test("Ask me hides the preset mode; automatic plans keep it", () => {
-  const sheet = readFileSync(new URL("../static/tabletop/sheet.js", import.meta.url), "utf8");
-  const start = sheet.indexOf("function renderReactions()");
-  let rendered;
-  const context = {
-    state: {sheet: {reaction_plan: {mode: "ask", order: ["menu"], choices: [
-      {id: "menu", name: "Menu reaction", options: ["First", "Second"], option: 1}]}}},
-    $: id => id === "reactions-panel" ? {replaceChildren: tree => { rendered = tree; }} : null,
-    h: (tag, attrs, ...children) => ({tag, attrs, children})};
-  runInNewContext(sheet.slice(start, sheet.indexOf("// Companions", start)), context);
-  const countPreset = tree => tree && typeof tree === "object"
-    ? (tree.attrs?.class?.includes("reaction-option") ? 1 : 0) + (tree.children || []).reduce((n, c) => n + countPreset(c), 0) : 0;
-  context.renderReactions();
-  assert.equal(countPreset(rendered), 0);
-  context.state.sheet.reaction_plan.mode = "auto";
-  context.renderReactions();
-  assert.equal(countPreset(rendered), 1);
-});
-
 test("an illegal current selection opens the picker instead of using the old target", async () => {
   const {app, calls, context} = harness();
   context.onTokenClick("unrelated-token", {shiftKey: false});

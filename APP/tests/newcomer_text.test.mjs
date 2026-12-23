@@ -13,7 +13,6 @@ import {renderTipCard} from '../static/tabletop/rules.js';
 import {effectText, durationText} from '../static/tabletop/zone-text.js';
 import {MARK_DURATIONS} from '../static/tabletop/zone-text-data.js';
 import {zoneTooltip, zoneLook} from '../static/tabletop/zones.js';
-import {liveStats} from '../static/tabletop/live-stats.mjs';
 import {concentrationCard} from '../static/tabletop/concentration.js';
 import {economyPills} from '../static/tabletop/action-economy.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js?v=rel6-2';
@@ -256,7 +255,7 @@ test('every canonical duration uses the engine deadline in player language', () 
   for (const expiry of Object.values(rules.durations).filter(Boolean)) assert.ok(known.has(expiry), expiry);
 });
 
-// Minimal element for the sheet's h() helper; renderDefenses only builds rows and reads their dataset.
+// Minimal element for the inspector.
 class Rendered {
   constructor(tag) { this.tagName = tag; this.children = []; this.dataset = {}; this.attributes = {}; this.style = {setProperty(prop, v) { this[prop] = v; }}; this.className = ''; }
   append(...kids) { this.children.push(...kids); }
@@ -265,7 +264,7 @@ class Rendered {
   addEventListener() {}
 }
 
-test('actual table and sheet resource renderers explain changing amounts without mutating the actor', () => {
+test('the table inspector explains resource amounts without mutating the actor', () => {
   function body(file, name) {
     const source = fs.readFileSync(new URL(`../static/tabletop/${file}`, import.meta.url), 'utf8');
     const start = source.indexOf(`function ${name}(`);
@@ -278,55 +277,30 @@ test('actual table and sheet resource renderers explain changing amounts without
     get childNodes() {return this.children;}, ownerDocument: {createElement: tag => new Rendered(tag)}};}
   const nodes = new Map();
   const $ = key => {if (!nodes.has(key)) nodes.set(key, node()); return nodes.get(key);};
-  const defenses = new Rendered('div');
-  nodes.set('defenses', defenses);
   const actor = {display_name: 'Test', hit_points: {current: 10, maximum: 20},
     conditions: [{condition_id: 'condition:typed.internal_secret_condition'}],
     resources: [{resource_id: 'resource:core.qi', display_name: 'Qi', current: 7, maximum: 51}]};
   const before = JSON.stringify(actor);
-  const context = vm.createContext({$, resourceText, liveStats, concentrationCard, flightText, heightFeet, economyPills, Node: Rendered,
+  const context = vm.createContext({$, resourceText, concentrationCard, flightText, heightFeet, economyPills, Node: Rendered,
     document: {querySelector: () => null, createElement: tag => new Rendered(tag)}, app: {selected: new Set(['test'])}, actorById: () => actor,
     // renderInspector() also paints the private-findings panel (information.js) for the current view.
     currentViewer: () => ({status: 'gm', ready: true}), isOwnedActor: () => false, actors: () => [actor],
     projectOf: () => null, unseenByViewers: () => false, TEAM_COLORS: ['blue'], teamIndex: () => 0, initials: () => 'T',
     shownCondition: () => true, conditionTone: () => 'neutral', conditionText: () => '', isManualActor: () => true,
-    state: {summary: {resources: [{name: 'Qi', maximum: 51}], hit_points: actor.hit_points}, sheet: {},
-      actor: {...actor, hp: actor.hit_points}, connected: true, buttons: []},
-    showToken() {},
-    norm: value => String(value).toLowerCase(), clamp01: n => Math.max(0, Math.min(1, n)),
-    applyLegal() {},
     // Model seats (seats.js): no model plays this actor.
     ...seats, openSeatPicker() {}, openSeatLog() {},
 
-    // The inspector's AC card and the shared card it refreshes (tabletop.js/sheet.js module bindings).
+    // The inspector's AC card and the shared card it refreshes (tabletop.js module bindings).
     TianxiaSheetViewModel, renderTipCard, hoverCard: {isOpen: false, trigger: null}, tableTipTargets: {show() {}},
-    sheetHoverCard: {isOpen: false, trigger: null}, sheetTipTargets: {show() {}}, sheetFor: async () => null,
+    sheetFor: async () => null,
     armorTipCard: () => () => null, board: {centerOn() {}}});
   vm.runInContext(['escapeHtml', 'pct', 'renderInspector'].map(name => body('tabletop.js', name)).join('\n') +
-    body('information.js', 'renderInformation') + '\n' +
-    ['h', 'renderHeader', 'resourcePools', 'poolRows', 'renderDefenses', 'renderLive'].map(name => body('sheet.js', name)).join('\n'), context);
+    body('information.js', 'renderInformation'), context);
   context.renderInspector();
   assert.match($('#ttInspector').innerHTML, /data-tip="Qi: 7 current \/ 51 maximum/);
   assert.match($('#ttInspector').innerHTML, />Condition<\/span>/);
   assert.doesNotMatch($('#ttInspector').innerHTML, /internal_secret_condition/);
   assert.match($('#ttInspector').innerHTML, /Short [Rr]est/);
-  // The sheet's Resources list: real rows, each tooltip from resourceText, spent amounts refreshed by renderLive.
-  const rows = () => {
-    const found = [];
-    const walk = el => { for (const child of el.children) if (child instanceof Rendered) { if (child.className === 'res-row') found.push(child); walk(child); } };
-    walk(defenses);
-    return found;
-  };
-  const textOf = el => typeof el === 'string' ? el : el.children.map(textOf).join('');
-  context.renderLive();
-  assert.equal(rows().length, 1);
-  assert.match(rows()[0].dataset.tip, /7 current \/ 51 maximum/);
-  assert.equal(textOf(rows()[0].children[0]), 'Qi44 spent');
-  actor.resources[0].current = 2;
-  context.renderLive();
-  assert.match(rows()[0].dataset.tip, /2 current \/ 51 maximum/);
-  assert.equal(textOf(rows()[0].children[0]), 'Qi49 spent');
-  actor.resources[0].current = 7;
   assert.equal(JSON.stringify(actor), before);
 });
 

@@ -323,15 +323,13 @@ test("refresh, idle polling, and an action after a server upgrade all remove sta
 
 test("a closed table disconnects only the pop-out sheet for that saved fight", () => {
   const sheetSource = readFileSync(new URL("../static/tabletop/sheet.js", import.meta.url), "utf8");
-  const state = {sheet: {actor_id: "actor:old"}, actor: {match_id: "old-fight"}, connected: true, legal: new Set(["act:old"])};
-  const ctx = createContext({state, renderActions() {}, renderLive() {}});
-  runInContext(declaration("onMessage", sheetSource), ctx);
-  ctx.onMessage({type: "fight-closed", actor_id: "actor:old", match_id: "other-fight"});
-  assert.equal(state.connected, true);
-  ctx.onMessage({type: "fight-closed", actor_id: "actor:old", match_id: "old-fight"});
-  assert.equal(state.connected, false);
-  assert.equal(state.actor, null);
-  assert.equal(state.legal.size, 0);
+  const shown = [];
+  const ctx = createContext({sheet: {actor_id: "actor:old"}, actor: {match_id: "old-fight"}, show: live => shown.push(live)});
+  runInContext(declaration("hear", sheetSource), ctx);
+  ctx.hear({type: "fight-closed", actor_id: "actor:old", match_id: "other-fight"});
+  assert.deepEqual(shown, []);
+  ctx.hear({type: "fight-closed", actor_id: "actor:old", match_id: "old-fight"});
+  assert.deepEqual(shown, [null], "the sheet goes back to showing no fight");
 });
 
 const combatSource = readFileSync(new URL("../static/app.js", import.meta.url), "utf8");

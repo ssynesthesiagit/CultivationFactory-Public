@@ -83,9 +83,32 @@ Text never sits on a drawing. A new look needs its own `--cf-scene`, `--cf-rule`
 - **Disclosures:** optional or technical detail sits behind one plain triangle line, closed at first.
 - **Character card:** name, state, date, then text actions. The selected card gets the shell frame.
 - **Sheet:** name and facts on a lacquer plate on top, portrait, key numbers and section list on the left, one section on the right.
+- **Fight sheet** (the pop-out): name plate, key numbers, one line of resources and conditions, the turn strip, then the
+  abilities. Checks and skills stand beside them; under 860 px they get a tab. See the next section.
 - **Icons:** inline SVG symbols from `index.html`, never emoji.
 - **Motion:** an answer to a click: light crosses the menu strip once, a button sinks by one pixel. The one exception is the
   Story's first page, where the gate and its picture fade in once. Nothing loops, and all of it is off under Reduce motion.
+
+## Showing a character in a fight
+
+One set of rules for every place that shows a character's abilities. `entries.js` reads the server's buttons,
+`character-sheet.js` draws them, `sheet-tips.js` holds the words of the cards.
+
+- **Name:** the server's label. One ability is one entry; its ways (thrown, longer reach, an added Talent) are buttons
+  inside it, and copies of one weapon are one entry marked ×2.
+- **Order:** Attacks, Actions, Bonus Actions, Reactions, No action, Combos. Inside a section the server's order, the actions
+  everybody has last. On the character's turn what can be used stands first; the rest waits in one closed line per section.
+- **Facts:** to hit, save, damage, range, area, attacks, cost, always in that order. The action type is written only where
+  the section does not already say it.
+- **Action types:** Action, Bonus Action, Reaction, No action, Free, Move. No other words for them.
+- **Uses left:** numbers, as "2/3" on the resource and "1 of 2 attacks left" on the attack.
+- **Greyed:** only when the ability cannot be used now, and then its reason is written on it or on the line that holds
+  it. The server's reason first; then "already used this turn"; then "press it to see why". On another creature's turn
+  nothing is greyed one by one: the turn strip says it once.
+- **Click:** uses it. The table asks for a target. An Attack action with several attacks first asks how to spend them.
+- **Hover card:** the ability's one rules card from the game's data, with the reason on top when it is greyed. Hover, keyboard
+  focus and, on touch, the small "i" open the same card.
+- **A change redraws only what it changed.**
 
 ## The Story
 
