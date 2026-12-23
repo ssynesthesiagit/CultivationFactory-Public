@@ -28,8 +28,11 @@ const ICONS = {
   down: "M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z",
   trash: "M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z",
   close: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
+  search: "M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z",
   ok: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z",
   error: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z",
+  sheet: "M6 2h9l5 5v15H4V2h2zm0 2v16h12V8h-4V4H6zm2 7h8v2H8v-2zm0 4h8v2H8v-2z",
+  person: "M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4.4 0 8 1.8 8 4v2H4v-2c0-2.2 3.6-4 8-4z",
   info: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 6v7h2v-7h-2zm0-3v2h2V7h-2z",
 };
 
@@ -51,13 +54,14 @@ export function put(node, text) {
   if (node.shown !== text) { node.shown = text; node.textContent = text; }
 }
 
-export async function loadTips() { return tips = await import("./sheet-tips.js?v=onesheet4"); }
+async function loadTips() { return tips = await import("./sheet-tips.js?v=tablelook1"); }
 
-/** For a page without hover cards of its own: load them with the first pointer or focus, then answer the event that asked for them. */
-export function armTips() {
+/** The words of the hover cards come with the first pointer or focus, and then answer the event that asked for them. */
+export function armTips(card) {
   const load = async event => {
     for (const type of ["pointerover", "focusin"]) document.removeEventListener(type, load);
-    (await loadTips()).bindCards();
+    (await loadTips()).bindCards(card);
+    if (event.pointerType === "touch" && !event.target.closest?.("[data-tip-click]")) return; // a tap has its own answer
     if (event.target.isConnected && event.target.matches?.(":hover, :focus")) event.target.dispatchEvent(new event.constructor(event.type, event));
   };
   for (const type of ["pointerover", "focusin"]) document.addEventListener(type, load);

@@ -1,15 +1,14 @@
 """Deploy-safe table assets (owner 2026-10-21, after a stale cached table client broke a fight).
 
 Every table page and ES module is served with a per-deploy version: each relative (or /static/) module import and each
-.js/.css asset link in the pages and modules of tabletop/ and play/ gets ``?v=<build>``. The build id changes whenever
-the server code, those files or the server process change, so a reload never mixes old and new files. Both folders are
-stamped because they share modules: two addresses for one module would load it twice.
+.js/.css asset link in the pages and modules of tabletop/ gets ``?v=<build>``. The build id changes whenever
+the server code, those files or the server process change, so a reload never mixes old and new files.
 
 Every API response carries ``X-Factory-Build: <build>``. A table page compares it with its own build (its module URL's
 ``?v=``) and reloads itself with a banner when they differ (APP/static/tabletop/build-check.js).
 
 Source files keep their plain ``?v=`` tags; the stamp is applied only when the file is served. Users of this module:
-APP/app/api.py (the tabletop middleware and the /tabletop and /play pages).
+APP/app/api.py (the tabletop middleware and the /tabletop page).
 """
 from __future__ import annotations
 
@@ -19,8 +18,8 @@ import re
 from pathlib import Path
 
 BUILD_HEADER = "X-Factory-Build"
-PAGES = {"/tabletop": "tabletop/tabletop.html", "/play": "play/play.html"}
-TABLE_DIRS = ("tabletop", "play")
+PAGES = {"/tabletop": "tabletop/tabletop.html"}
+TABLE_DIRS = ("tabletop",)
 
 # import ... from "./x.js?v=y"  |  import("/static/tabletop/x.js")  |  import "./x.js"
 _MODULE_SPEC = re.compile(r'''(\b(?:from|import)\s*\(?\s*)(["'])((?:\.{1,2}/|/static/)[^"'\n?]*?\.m?js)(?:\?[^"'\n]*)?\2''')

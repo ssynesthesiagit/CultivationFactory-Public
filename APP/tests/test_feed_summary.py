@@ -150,7 +150,7 @@ def test_talents_and_reactions_say_what_happened_and_who_caused_it():
     entries = render([rows], open=True)
     assert visible(entries) == [
         "Round 1 · Tessa Marr's turn",
-        "Tessa Marr → Test Foe: Test Volley.\n"
+        "Test Volley → Test Foe.\n"
         "Spent 3 Stamina (29 left).\n"
         "Hollis Brandt spent 4 Resonance (51 left).\n"
         "Hollis Brandt used Test Tax against Tessa Marr.\n"
@@ -163,7 +163,7 @@ def test_talents_and_reactions_say_what_happened_and_who_caused_it():
     ]
     # What the default entry leaves out is still one of its detailed lines: the reminder, the offer that changed
     # nothing, and what the condition does.
-    volley = next(entry for entry in entries if entry["text"].startswith("Tessa Marr → Test Foe: Test Volley."))
+    volley = next(entry for entry in entries if entry["text"].startswith("Test Volley → Test Foe."))
     detail = {row["event_sequence"]: row["summary"] for row in rows if row["event_sequence"] in volley["sequences"]}
     assert any(REMINDER in line for line in detail.values())
     assert "Test Tax reduces the Temporary Hit Points Tessa Marr would gain from 4 to 0." in detail.values()
@@ -183,18 +183,18 @@ def test_default_log_is_one_entry_per_action_with_every_row_behind_it():
     texts = visible(entries)
     assert texts[0] == "Round 3 · Aster Vale's turn"
     barrage = texts[1]
-    assert barrage == ("Aster Vale → Bram Holt: Test Barrage + Test Shot.\nSpent 2 Qi (5 left).\n"
+    assert barrage == ("Test Barrage + Test Shot → Bram Holt.\nSpent 2 Qi (5 left).\n"
                        "Aster Vale hit Decoy Image instead of Bram Holt.\nBram Holt lost Decoy Image.")
     assert any("decoy image instead (the image is gone)." in line for line in entries[1]["lines"])
     assert "Test Shot: the primary attack had Advantage; the Test Barrage follow-up was forgone." in entries[1]["lines"]
     assert texts[2] == "Round 3 · Bram Holt's turn"
     assert texts[3] == "Bram Holt moved 15 ft."
     # Cai's reaction remains part of Bram's strike, not a separate entry.
-    assert texts[4] == ("Bram Holt → Aster Vale: Test Strike.\nHit with Advantage.\n"
+    assert texts[4] == ("Test Strike → Aster Vale.\nHit with Advantage.\n"
                         "Cai Lin used Test Parry against Aster Vale; Damage reduced by 3.\n"
                         "6 slashing damage (14 HP left).")
-    assert texts[5] == "Bram Holt → Aster Vale: Test Strike.\nMissed."
-    assert texts[6] == "Bram Holt → Aster Vale: Test Burst.\nAster Vale failed the save (DC 13).\nAster Vale gained Prone."
+    assert texts[5] == "Test Strike → Aster Vale.\nMissed."
+    assert texts[6] == "Test Burst → Aster Vale.\nAster Vale failed the save (DC 13).\nAster Vale gained Prone."
     assert len(texts) == 7
     assert entries[-1]["hidden"] and entries[-1]["lines"] == ["Detailed breakdown was not recorded for this event."]
     # Damage and rolls keep the feed's colours.
@@ -223,9 +223,9 @@ def test_an_action_split_across_two_fetches_ends_as_one_entry():
     entries = render([first, second])
     split = visible(entries)
     assert len(split) == len(whole)
-    strike = next(entry for entry in entries if entry["text"].startswith("Bram Holt → Aster Vale: Test Strike.\nHit"))
+    strike = next(entry for entry in entries if entry["text"].startswith("Test Strike → Aster Vale.\nHit"))
     assert len(strike["sequences"]) == 4
     # The second fetch cannot see the headline, so its damage clause names the source, actor and target.
-    assert strike["text"] == ("Bram Holt → Aster Vale: Test Strike.\nHit with Advantage.\n"
+    assert strike["text"] == ("Test Strike → Aster Vale.\nHit with Advantage.\n"
                               "Cai Lin used Test Parry against Aster Vale; Damage reduced by 3.\n"
                               "Test Strike: Bram Holt dealt 6 slashing damage to Aster Vale (14 HP left).")

@@ -27,7 +27,7 @@ function harness(reply = async () => ({actions: []})) {
     enc: encodeURIComponent, currentViewer: () => ({ready: true}),
     api: async (url, options) => {requests.push({url, options}); return reply(url, options);},
     act: async id => {calls.push(id); return true;},
-    toast: text => messages.push(text), renderHighlights() {}, renderActionBar() {},
+    toast: text => { messages.push(text); }, renderHighlights() {}, renderActionBar() {},
     broadcastActors: () => broadcasts.push(app.pendingChoice),
     hint: text => {context.hintText = text; if (!text) hintNode.replaceChildren();},
     $: () => hintNode, document: {createElement: tag => new Element(tag), body: new Element('body')}};

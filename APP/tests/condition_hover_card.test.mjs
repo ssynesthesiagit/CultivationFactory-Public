@@ -11,9 +11,9 @@ const end = source.indexOf("\n  function setTokens(", start);
 assert.ok(start >= 0 && end > start, "hover-card renderer boundaries exist");
 
 for (const [tone, name, color] of [
-  ["beneficial", "Dodge", "--cf-buff"],
-  ["harmful", "Lethargic", "--cf-debuff"],
-  ["neutral", "Concentration", "--muted"],
+  ["beneficial", "Dodge", "--cf-buff-bg"],
+  ["harmful", "Lethargic", "--cf-debuff-bg"],
+  ["neutral", "Concentration", "--cf-chip"],
 ]) {
   test(`hover card renders ${name} and applicable ${tone} CSS`, () => {
     const card = {node: {style: {}, classList: {toggle() {}}, offsetHeight: 40}};
@@ -36,7 +36,7 @@ for (const [tone, name, color] of [
     let declarations = "";
     for (const match of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
       const selectors = match[1].replace(/\/\*[\s\S]*?\*\//g, "").split(",").map(s => s.trim());
-      if (selectors.includes(".tt-card-cond") || selectors.includes(`.tt-card-cond-row.${rowClass} .tt-card-cond`)) {
+      if (selectors.includes(".tt-card-cond") || selectors.includes(`.${rowClass} > .tt-card-cond`)) {
         declarations = match[2];
       }
     }

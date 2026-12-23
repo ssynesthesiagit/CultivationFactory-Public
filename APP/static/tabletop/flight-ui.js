@@ -51,7 +51,7 @@ export function routeText(move, height = move.destination.z ?? 0) {
   if (mode === 'Jump down') return `Jump down from height ${height * 5} ft. The route to the edge costs ${move.cost_ft} ft of movement.`
     + ' Fall to the first support below. Falling can cause damage and knock you prone.';
   return `${mode} to height ${height * 5} ft above the battlefield floor. Costs ${move.cost_ft} ft of movement.`
-    + (mode === 'Climb' ? ' The quoted cost includes climbing.' : '');
+    + (mode === 'Climb' ? ' The quoted cost includes climbing.' : '') + (move.hazard_exposure ? ' The way there crosses a known hazard.' : '');
 }
 
 export function movementControl(flying, current, canJumpDown, onChange) {

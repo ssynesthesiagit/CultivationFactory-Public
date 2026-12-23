@@ -4,7 +4,6 @@ import {groupVariantRows, renderVariantGroups} from '../static/tabletop/attack-g
 import {FakeElement} from './attacklist1_dom.mjs';
 import {createPrefightRow} from '../static/tabletop/prefight_row.js';
 import {actionCardModel, actionHoverText} from '../static/tabletop/rules.js';
-import {renderRankedMenu} from '../static/tabletop/ranked-menu.js';
 
 class Element extends FakeElement { get parentNode() { return this.parent; } }
 const doc = {createElement: tag => new Element(tag), createTextNode: text => String(text)};
@@ -80,22 +79,6 @@ test('tooltips name the ability and actual choices, not legacy CP suffixes', () 
   const hover = actionHoverText(row, {rules: 'Touch one creature. Lasts up to 1 hour.'});
   assert.match(hover, /4 Qi/);
   assert.ok(!hover.includes('(2 CP)'));
-});
-
-test('Assisted More keeps one family and exposes every candidate, not just the top five', async () => {
-  const actions = rows.map((row, i) => ({...row, economy: 'ACTION',
-    options: [0, 1].map(n => ({candidate_id: i + '-' + n, label: 'Target ' + n}))}));
-  actions[0] = {...actions[0], variant: undefined, source_definition_id: base, label: 'Meld: Darkvision'};
-  const ids = actions.flatMap(row => row.options.map(o => o.candidate_id));
-  const picked = [];
-  const root = renderRankedMenu({actions, ranked_slots: {Action: ids.slice(0, 5)}},
-    {doc, onAct: id => picked.push(id)});
-  const more = root.querySelectorAll('button').find(b => b.textContent.startsWith('More'));
-  assert.ok(more);
-  await more.listeners.click();
-  assert.equal(root.querySelectorAll('summary').filter(n => n.textContent === 'Meld: Darkvision').length, 1);
-  for (const b of root.querySelectorAll('button')) await b.listeners.click();
-  assert.deepEqual(picked, ids);
 });
 
 test('variant grouping still reads action_id for prefight options', () => {

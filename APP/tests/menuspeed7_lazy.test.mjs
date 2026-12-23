@@ -9,7 +9,7 @@ function harness(api) {
   const app = {matchId:'fight', menu:{actor_id:'actor', decision_id:'decision', state_version:1}};
   const submissions = [], notices = [];
   const bindings = {app, api, URLSearchParams, enc:encodeURIComponent,
-    toast: text => notices.push(text), refuseCoveredView: () => false,
+    toast: text => { notices.push(text); }, refuseCoveredView: () => false,
     actOnce: id => {submissions.push(id); return true;}};
   const use = Function(...Object.keys(bindings), `${code}; return useGroup;`)(...Object.values(bindings));
   return {app, use, submissions, notices};

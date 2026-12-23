@@ -1,6 +1,6 @@
 // Expand compact server endpoint quotes only at the browser presentation edge.
 // These local handles are never submitted as candidate IDs. Only the desktop table
-// asks for compact states (tabletop.js); /play and other clients receive full moves.
+// asks for compact states (tabletop.js); other clients receive full moves.
 // A row is [x, y, z, cost_ft, movement_mode, can_jump_down, known_hazard].
 export function compactStatePath(path) {
   if (!/^\/api\/tabletop\/matches\/[^/]+\/state(?:\?|$)/.test(path) || /[?&]compact=/.test(path)) return path;

@@ -4,8 +4,8 @@
 // `actor` is its live state in a fight (live-state.js), or null; press(row, element) runs a button.
 // What each button is, costs and refuses is read in entries.js; DESIGN.md ("Showing a character in a fight") has the rules.
 import {attackSource, attackTally, readAttack} from "./attack-groups.js?v=variants1";
-import {h, icon, put, signed} from "./dom.js?v=onesheet4";
-import {buildEntries, copiesOf, facts, idName, readWay, refuser, SECTIONS, UNSAID, versionsOf} from "./entries.js?v=onesheet4";
+import {h, icon, put, signed} from "./dom.js?v=tablelook1";
+import {ASKED, buildEntries, copiesOf, facts, idName, readWay, refuser, SECTIONS, UNSAID, versionsOf} from "./entries.js?v=tablelook1";
 
 const words = text => String(text || "").trim().toLowerCase();
 const PASSIVE = [["perception", "Perception"], ["investigation", "Investigation"], ["insight", "Insight"]];
@@ -21,9 +21,9 @@ export function createPips() {
   return {node, update(actor) {
     const turn = actor?.turn, mine = Boolean(turn?.is_current);
     const list = !actor ? [] : [...(mine ? [["Action", turn.action], ["Bonus Action", turn.bonus_action]] : []), ["Reaction", turn.reaction],
-      ...(mine ? [[`${turn.movement_ft} ft of movement`, turn.movement_ft > 0]] : [])];
+      ...(mine ? [[`${turn.movement_ft} ft`, turn.movement_ft > 0]] : [])];
     if (drawn !== (drawn = JSON.stringify(list))) node.replaceChildren(...list.map(([label, left]) =>
-      h("span", {class: left ? "pip" : "pip is-spent"}, label, h("span", {class: "sr-only"}, left ? " left" : " used"))));
+      h("span", {class: left ? "pip" : "pip is-spent"}, label, h("span", {class: "sr-only"}, `${label.endsWith(" ft") ? " of movement" : ""}${left ? " left" : " used"}`))));
   }};
 }
 
@@ -59,7 +59,7 @@ export function createVitals(sheet, press) {
     const max = actor?.hp.maximum ?? summary.hit_points.maximum, now = actor?.hp.current ?? max, temp = actor?.hp.temporary || 0;
     put(hp.now, now);
     put(hp.of, ` / ${max}`);
-    put(hp.temp, temp ? `+${temp} temporary` : "");
+    put(hp.temp, temp ? `+${temp} temp` : "");
     hp.meter.style.setProperty("--fill", max ? Math.min(1, now / max) : 0);
     numbers.firstChild.classList.toggle("is-low", now <= max / 4);
     put(ac, actor?.armor_class ?? summary.armor_class ?? "—");
@@ -71,6 +71,10 @@ export function createVitals(sheet, press) {
   // ---------------------------------------------------------------- resources, conditions, defences
   const state = h("div", {class: "state", "aria-label": "Resources, creatures, conditions and defences"});
   let stateDrawn = "";
+  // What helps and stays as it is all fight long (a held item, a sense, a resistance) waits behind one chip.
+  const steady = h("button", {type: "button", class: "chip chip-good", "aria-expanded": "false", title: "Lasting benefits: show or hide them", onclick: () => {
+    steady.setAttribute("aria-expanded", String(state.classList.toggle("is-open")));
+  }});
 
   function pools() {
     const live = actor?.resources || [];
@@ -86,14 +90,18 @@ export function createVitals(sheet, press) {
     const drawn = JSON.stringify([pools(), creatures, conditions, actor?.damage_defenses]);
     if (drawn === stateDrawn) return;
     stateDrawn = drawn;
-    const chip = (tone, tip, text) => h("span", {class: `chip chip-${tone}`, tabindex: 0, tip}, text);
+    const chip = (tone, tip, text, lasts) => h("span", {class: `chip chip-${tone}${lasts ? " is-steady" : ""}`, tabindex: 0, tip}, text);
     const gauge = (row, tip) => h("span", {class: "pool", tabindex: 0, tip}, row.display_name, h("b", null, `${row.current}/${row.maximum}`),
       h("span", {class: "meter", "aria-hidden": "true"}, h("i", {style: {"--fill": row.maximum ? row.current / row.maximum : 0}})));
+    const chips = [
+      ...conditions.map(c => chip(c.tone === "beneficial" ? "good" : c.tone === "neutral" ? "plain" : "bad", () => ({condition: c}), c.display_name, c.steady)),
+      ...DEFENCES.flatMap(([key, label, tone]) => (actor?.damage_defenses?.[key] || []).map(row => chip(tone, () => defenceTip(key, row), `${label} ${row.damage_type || row.condition}`, tone === "good" && !row.until)))];
+    const lasting = chips.filter(node => node.classList.contains("is-steady"));
+    put(steady, `+${lasting.length}`);
     state.replaceChildren(
       ...pools().map(pool => gauge(pool, () => ({resource: pool, buttons}))),
       ...creatures.map(creature => gauge(creature, creatureTip(creature))),
-      ...conditions.map(c => chip(c.tone === "beneficial" ? "good" : c.tone === "neutral" ? "plain" : "bad", () => ({condition: c}), c.display_name)),
-      ...DEFENCES.flatMap(([key, label, tone]) => (actor?.damage_defenses?.[key] || []).map(row => chip(tone, () => defenceTip(key, row), `${label} ${row.damage_type || row.condition}`))));
+      ...chips.filter(node => !lasting.includes(node)), ...lasting.length ? [steady, ...lasting] : []);
   }
 
   const creatureTip = c => [`${c.display_name}: ${c.current} of ${c.maximum} hit points, Armor Class ${c.armor_class}, Speed ${c.speed_ft} ft.`,
@@ -146,7 +154,8 @@ export function createFight(sheet, {press, presets}) {
   const turnTitle = h("b"), turnNote = h("span", {role: "status"}), pips = createPips();
   const endTurn = h("button", {type: "button", class: "btn btn-accent", hidden: true, onclick: event => press(byId.get("turn:end"), event.currentTarget)}, "End turn");
   const filters = h("div", {class: "filters", role: "group", "aria-label": "Show a section"});
-  const search = h("input", {type: "search", class: "input", placeholder: "Find an ability", "aria-label": "Find an ability", oninput: () => { query = words(search.value); arrange(); }});
+  const search = h("input", {type: "search", class: "input", placeholder: "Find an ability", "aria-label": "Find an ability", oninput: () => { query = words(search.value); shown = "all"; arrange(); }});
+  const nothing = h("p", {class: "nothing", role: "status", hidden: true});
 
   function paintTurn(looking) {
     const turn = actor?.turn, mine = Boolean(turn?.is_current), asked = mine && actor.pending_choice;
@@ -170,17 +179,34 @@ export function createFight(sheet, {press, presets}) {
     part.node = h("section", {"aria-label": title}, h("h2", null, title), part.ready, part.fold);
     return [key, part];
   }));
-  const strip = h("div", {class: "pinned", role: "group", "aria-label": "Pinned buttons"});
+  const best = h("section", {class: "suggested", "aria-label": "Suggested"}, h("h2", null, "Suggested"), h("div", {class: "entries"}));
+  const strip = createStrip("Pinned buttons"), quick = createStrip("Your next few abilities");
+
+  const entryOf = row => entries.find(entry => entry.ways.some(way => way.rows.includes(row))) || row;
+
+  // Buttons that stand apart from the list.
+  function createStrip(label) {
+    const node = h("div", {class: "pinned", role: "group", "aria-label": label, hidden: true});
+    let ways = [], shown = null;
+    const update = () => ways.forEach(paintWay);
+    return {node, update, show(rows) {
+      if (shown === (shown = rows.map(row => row.id).join())) return;
+      ways = rows.map(row => {
+        const way = {rows: [row]}, ways = entryOf(row).ways || [], own = ways.length > 1 && ways.find(each => each.rows.includes(row)).label;
+        const said = [own, ...facts(row).filter(([kind]) => ["range", "cost"].includes(kind)).map(([, text]) => text)].filter(Boolean);
+        way.node = h("button", {type: "button", class: "btn way", style: row.color && {"--tint": row.color}, tip: () => rowTip(way.now.row, way), onclick: () => use(way)}, h("span", null, row.label), h("small", null, said.join(" · ")));
+        return way;
+      });
+      node.replaceChildren(...ways.map(way => way.node));
+      node.hidden = !rows.length;
+      update();
+    }};
+  }
 
   function layout({hidden = [], pinned: pins = []}) {
     own = buildEntries(buttons, new Set(hidden)).map(drawEntry);
-    pinned = pins.map(id => byId.get(id)).filter(Boolean).map(row => {
-      const way = {rows: [row]};
-      way.node = h("button", {type: "button", class: "btn way", style: row.color && {"--tint": row.color}, tip: () => rowTip(way.now.row, way), onclick: () => use(way)}, row.label);
-      return way;
-    });
-    strip.replaceChildren(...pinned.map(way => way.node));
-    strip.hidden = !pinned.length;
+    pinned = pins.map(id => byId.get(id)).filter(Boolean);
+    strip.show(pinned);
     found = "";
     place(own);
     update(actor);
@@ -241,7 +267,8 @@ export function createFight(sheet, {press, presets}) {
     entry.steps = steps?.map(step => step.roll ? `${step.label || "Roll"} ${step.roll}` : byId.get(step.button)?.label || step.button);
     const title = [h("span", {class: "entry-name"}, entry.name, entry.live), entry.facts, entry.why];
     const parts = [h("button", {type: "button", class: "icon-btn about", "data-tip-click": "", "aria-label": `About ${entry.name}`, tip: () => rowTip(ways[0].now.row, ways[0])}, icon("info"))]; // shown where there is no pointer to hover with
-    if (ways.length === 1) parts.push(wayButton(entry, ways[0], "entry-head way", ...title));
+    const ready = tools.map(way => wayButton(entry, way, "way tool", way.label)); // drawing and stowing a weapon
+    if (ways.length === 1) parts.push(wayButton(entry, ways[0], "entry-head", ...title, h("span", {class: "press"}, section === "attacks" ? "Attack" : "Use")));
     else {
       const versions = versionsOf(entry);
       entry.version = versions.includes("") ? "" : versions[0];
@@ -250,24 +277,25 @@ export function createFight(sheet, {press, presets}) {
       parts.push(h("div", {class: "ways", role: "group", "aria-label": `Ways to use ${entry.name}`}, ways.map(way => {
         way.facts = h("span", {class: "facts"});
         return wayButton(entry, way, "way way-chip", way.label, way.facts);
-      })));
+      }), ready));
     }
-    if (tools.length) parts.push(h("div", {class: "tools"}, tools.map(way => wayButton(entry, way, "way tool", way.label))));
+    if (tools.length && ways.length === 1) parts.push(h("div", {class: "tools"}, ready));
     if (options.length) {
       entry.active = h("span", {class: "active-names"});
       parts.push(h("details", {class: "options"}, h("summary", null, "Options", entry.active), h("div", null, options.map(way => drawOption(entry, way)))));
     }
     entry.node = h("article", {class: "entry", style: steps && color && {"--tint": color}}, parts);
     entry.ask = null;
+    entry.best = false;
     return entry;
   }
 
   // What a press now does, on each button only what sets it apart. A form changes the numbers of an ability while it lasts.
   function paintFacts(entry) {
-    const drawn = [entry.version, ...entry.ways.map(way => way.now.row.id)].join();
+    const drawn = [entry.version, entry.best, ...entry.ways.map(way => way.now.row.id)].join();
     if (entry.drawn === drawn) return;
     entry.drawn = drawn;
-    const ways = entry.ways.filter(way => entry.version === undefined || way.version === entry.version), all = ways.map(way => facts(way.now.row, entry.section));
+    const ways = entry.ways.filter(way => entry.version === undefined || way.version === entry.version), all = ways.map(way => facts(way.now.row, entry.best ? "" : entry.section));
     const has = (list, [kind, text]) => list.some(([k, t]) => k === kind && t === text), common = all[0].filter(fact => all.every(list => has(list, fact)));
     entry.facts.replaceChildren(...entry.steps ? [entry.steps.join(", then ")] : factLine(common));
     if (entry.ways.length > 1) entry.ways.forEach(way => { way.node.hidden = !ways.includes(way); });
@@ -323,8 +351,9 @@ export function createFight(sheet, {press, presets}) {
     entry.options.forEach(way => { paintWay(way); paintSelects(way); });
     if (entry.active) put(entry.active, entry.options.filter(way => way.on).map(way => way.label).join(", "));
     paintFacts(entry);
-    entry.usable = usable; // drawing a weapon or setting an option is not using the ability
     const reasons = new Set(entry.ways.map(way => way.now.refusal));
+    entry.usable = usable; // drawing a weapon or setting an option is not using the ability
+    entry.asked = reasons.has(ASKED);
     put(entry.why, usable || refuse.waiting ? "" : [...reasons].find(text => text !== UNSAID) || UNSAID);
     put(entry.live, liveLine(entry));
     if (entry.ask && !entry.ask.way.now.ask) ask(entry, null);
@@ -349,13 +378,28 @@ export function createFight(sheet, {press, presets}) {
     }
   }
 
-  // On your turn the abilities you can use stand first; the rest of a section waits, with its reasons, in one fold.
+  // In Assisted turns the fight ranks what can be done (live-state.js): the best few abilities stand above the list.
+  function suggested() {
+    return (actor?.suggested || []).flatMap(({ids, most}) => [...new Set(ids.map(id => entries.find(e => e.usable && e.section !== "free" && e.ways.some(way => way.rows.some(row => row.id === id)))))]
+      .filter(Boolean).slice(0, most));
+  }
+
+  // On your turn the abilities you can use stand first; the rest of a section waits, with its reasons, in one fold. A section
+  // with nothing to use stands after the others.
   function arrange() {
-    const folding = !refuse.waiting && !query;
+    const folding = !refuse.waiting && !query, few = folding && shown === "all" ? suggested() : [];
+    let hits = 0;
+    for (const entry of entries) if (entry.best !== (entry.best = few.includes(entry))) paintFacts(entry);
+    const top = best.lastChild;
+    if (few.length !== top.children.length || few.some((entry, i) => entry.node !== top.children[i])) top.replaceChildren(...few.map(e => e.node));
+    best.hidden = !few.length;
     for (const [key, part] of sections) {
       const own = entries.filter(e => e.section === key && (!query || e.search.includes(query)));
-      const ready = folding ? own.filter(e => e.usable) : own, later = folding ? own.filter(e => !e.usable) : [];
-      put(part.count, refuse.waiting ? own.length : own.filter(e => e.usable).length);
+      const now = folding ? own.filter(e => e.usable || e.asked) : own, ready = now.filter(e => !e.best), later = folding ? own.filter(e => !now.includes(e)) : [];
+      const count = now.length;
+      hits += own.length;
+      put(part.count, count);
+      part.filter.hidden = !count && shown !== key;
       part.filter.setAttribute("aria-pressed", String(shown === key));
       const order = `${ready.map(e => e.key)}|${later.map(e => e.key)}`;
       if (order !== part.order) {
@@ -364,10 +408,13 @@ export function createFight(sheet, {press, presets}) {
         part.later.replaceChildren(...later.map(e => e.node));
         part.fold.hidden = !later.length;
       }
+      part.node.classList.toggle("is-idle", folding && !count);
       const reasons = new Set(later.map(e => e.why.shown));
-      put(part.laterCount, `${later.length}${ready.length ? " more" : ""} not usable now${reasons.size === 1 && !reasons.has(UNSAID) ? `: ${[...reasons][0]}` : ""}`);
-      part.node.hidden = shown !== "all" && shown !== key || Boolean(query) && !own.length;
+      put(part.laterCount, `${count ? `${later.length} more` : `${part.title}, ${later.length}`} not usable now${reasons.size === 1 && !reasons.has(UNSAID) ? `: ${[...reasons][0]}` : ""}`);
+      part.node.hidden = shown !== "all" && shown !== key || Boolean(query) && !own.length || Boolean(count) && !ready.length && !later.length;
     }
+    nothing.hidden = !query || hits > 0;
+    put(nothing, `No ability matches “${search.value.trim()}”.`);
   }
 
   // ---------------------------------------------------------------- pressing
@@ -417,14 +464,22 @@ export function createFight(sheet, {press, presets}) {
     fight.classList.toggle("is-waiting", Boolean(refuse.waiting));
     paintFound();
     entries.forEach(paintEntry);
-    pinned.forEach(paintWay);
+    strip.update();
+    quick.update();
     arrange();
   }
 
+  // The few that a small screen keeps in reach: pinned, suggested, used last, then the first of the list. One for each ability.
+  function showQuick(recent, most) {
+    const firstOf = list => list.filter(entry => entry.usable).map(entry => entry.ways.find(way => !way.now.refusal).now.row);
+    const shown = new Set(), next = row => row && !refuse(row) && !shown.has(entryOf(row)) && shown.add(entryOf(row));
+    quick.show([...pinned, ...firstOf(entries.filter(entry => entry.best)), ...recent.map(id => byId.get(id)), ...firstOf(entries)].filter(next).slice(0, most));
+  }
+
   const turn = h("div", {class: "turn"}, turnTitle, pips.node, turnNote, endTurn);
-  const fight = h("div", {class: "fight"}, h("div", {class: "tools-row"}, filters, search), strip, list);
+  const fight = h("div", {class: "fight"}, h("div", {class: "tools-row"}, filters, h("label", {class: "search"}, icon("search"), search)), strip.node, nothing, best, list);
   layout(sheet.layout || {});
-  return {turn, fight, byId, library, update, sent, layout,
+  return {turn, fight, byId, library, update, sent, layout, quick: quick.node, showQuick, entries: () => entries,
     refusal: row => refuse(row), known: row => refuse.known(row),
     // A saved setting changes only the settings on show.
     settings: () => entries.forEach(entry => entry.options.forEach(way => { paintWay(way); paintSelects(way); }))};

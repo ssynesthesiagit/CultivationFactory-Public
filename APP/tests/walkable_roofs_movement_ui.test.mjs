@@ -21,7 +21,7 @@ const selectByLabel = (document, label) => document.querySelectorAll('select')
   .find(select => select.getAttribute('aria-label') === label) || null;
 
 function harness({flying = true} = {}) {
-  const document = installDOM('<body><div id="ttActionBar"></div></body>');
+  const document = installDOM('<body><div id="ttActionBar"></div><div id="ttMoving"></div></body>');
   const actor = {entity_id: 'a', display_name: 'Rooftop walker', position: p(3),
     altitude_ft: 10, fly_speed_ft: flying ? 30 : 0, on_roof: true, active: true};
   const edge = {candidate_id: 'native-edge', destination: p(1), path: [p(3), p(2), p(1)],
@@ -45,8 +45,8 @@ function harness({flying = true} = {}) {
     setMovementExplanation: value => { h.explanation = value; }};
   // The bar's own part of a turn is under test; the character's abilities stand empty.
   const {h: make} = tabletopBindings, controls = make('div');
-  const dock = {note: make('span'), controls, ranked: make('div'), view: {update() {}}, node: make('div', null, controls)};
-  const bindings = {...tabletopBindings, dockFor: () => dock, assist() {}, liveOf: row => row, pausedNote: () => '', app, document, board, refreshSequence: 0, menuInspectionKey,
+  const dock = {note: make('span'), controls, view: {update() {}}, node: make('div')};
+  const bindings = {...tabletopBindings, phone: {on: false, quick() {}}, playsHere: () => true, dockFor: () => dock, liveOf: row => row, pausedNote: () => '', app, document, board, refreshSequence: 0, menuInspectionKey,
     $: selector => document.querySelector(selector), enc: value => value,
     currentViewer: () => ({ready: h.ready}),
     presentation: () => ({current_actor_id: 'a'}), actorById: () => actor,

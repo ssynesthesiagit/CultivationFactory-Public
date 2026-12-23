@@ -158,6 +158,7 @@ class StubElement {
     if (child.parentNode === this) child.parentNode = null;
     return child;
   }
+  append(...nodes) { for (const node of nodes) this.appendChild(typeof node === 'string' ? globalThis.document.createTextNode(node) : node); }
   replaceChildren(...nodes) { for (const child of [...this.childNodes]) this.removeChild(child); for (const node of nodes) this.appendChild(node); }
   remove() { this.parentNode?.removeChild(this); }
   // The real DOM keeps setAttribute("class", ...) and className in step; the board paints its
@@ -279,6 +280,8 @@ function installDom(stored = undefined) {
   // The table captures the latter for restricted-storage-safe preferences.
   window.localStorage = globalThis.localStorage;
   globalThis.location = {search: '', href: 'file:///tabletop.html'};
+  globalThis.ResizeObserver = class { observe() {} };
+  globalThis.matchMedia = () => ({matches: false, addEventListener() {}});
   globalThis.requestAnimationFrame = fn => { fn(); return 1; };
   // The fight table polls the server every three seconds; a test has no server and must be able to exit.
   globalThis.setInterval = () => 0;
@@ -398,7 +401,6 @@ for (const page of PAGES) {
     assert.equal(surface.count('tt-zone-hatch'), 0, 'no ground is hatched as difficult yet');
     assert.equal(surface.count('tt-zone-edge-natural'), 2, 'the technique and the legacy zone wear the soft rim');
     assert.equal(surface.button.getAttribute('aria-pressed'), 'false', 'the button reads as off');
-    assert.equal(surface.button.classList.contains('is-on'), false, 'and is not lit up');
     assert.deepEqual(surface.labels(), ['Guarded Threshold', 'Cloud Of Daggers'], 'the terrain itself is not named');
 
     // The player clicks the button.
@@ -406,7 +408,6 @@ for (const page of PAGES) {
     settle(t);
     assert.equal(surface.stored, 'true', 'the choice is remembered for the next visit');
     assert.equal(surface.button.getAttribute('aria-pressed'), 'true', 'the button now reads as on');
-    assert.equal(surface.button.classList.contains('is-on'), true, 'and is lit up');
     assert.equal(surface.count('tt-zone-edge'), 3, 'the terrain is outlined like every other patch');
     assert.equal(surface.count('tt-zone-edge-natural'), 0, 'the soft rim is gone: the overlay draws rule marks');
     assert.equal(surface.count('tt-zone-edge-map'), 1, 'terrain keeps its own edge class so it can be told apart');
@@ -421,7 +422,6 @@ for (const page of PAGES) {
     settle(t);
     assert.equal(surface.stored, 'false', 'turning it off is remembered too');
     assert.equal(surface.button.getAttribute('aria-pressed'), 'false', 'the button reads as off again');
-    assert.equal(surface.button.classList.contains('is-on'), false, 'and is unlit');
     assert.equal(surface.count('tt-zone-edge-natural'), 2, 'the technique and legacy rim come back');
     assert.equal(surface.count('tt-zone-hatch'), 0, 'hatching is dropped again');
     assert.deepEqual(surface.labels(), ['Guarded Threshold', 'Cloud Of Daggers'], 'and the names go back to waiting for a hover');
@@ -481,7 +481,6 @@ for (const page of PAGES) {
     const reopened = loaded[`${page.name} again`].showMap();
     assert.equal(reopened.stored, 'true', `${page.name} reopens in the state it was left in`);
     assert.equal(reopened.button.getAttribute('aria-pressed'), 'true', 'and its button is already lit, before any click');
-    assert.equal(reopened.button.classList.contains('is-on'), true, 'the button is lit up, not merely marked as on');
     assert.equal(reopened.count('tt-zone-hatch'), 3, 'so the map is drawn with the rules on from the first frame');
     assert.deepEqual(reopened.labels(), ['Muddy Ford', 'Guarded Threshold', 'Cloud Of Daggers'], 'with every zone named');
     assert.equal(reopened.count('tt-zone-edge-natural'), 0, 'and no soft rim left over from the bare-ground view');

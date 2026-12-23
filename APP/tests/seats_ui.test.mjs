@@ -51,7 +51,7 @@ test('decision log: newest first, built-in alternative when different, fallbacks
   assert.ok(html.indexOf('took too long') < html.indexOf('Ana plans'));
   assert.match(html, /The built-in AI would have chosen: Dash/);
   assert.match(html, /m1 · 2\.3 s · 812 tokens/);
-  assert.match(html, /class="is-fallback"/);
+  assert.match(html, /class="tt-tile is-fallback"/);
   assert.doesNotMatch(html, /candidate/);
   assert.match(decisionsHtml([]), /No model decisions yet/);
 });
@@ -388,10 +388,10 @@ test('whole-turn planning overrides a compact or tiny model; a saved override is
 test('fight setup offers installed models and splits a model choice into AI + model seat', async () => {
   const {setupControlHtml, splitSetupControl, MODEL_PREFIX} = await import('../static/tabletop/seats.js');
   const html = setupControlHtml([{id: 'haiku55', label: 'Claude Haiku 5.5'}, {id: 'x"<', label: 'Bad <name>'}]);
-  assert.match(html, /<option value="MANUAL">Manual — you choose<\/option><option value="SUGGESTED">Assisted — ranked choices, you choose<\/option><option value="LOCAL_AUTO">Auto — AI chooses<\/option>/);
+  assert.match(html, /<option value="MANUAL">You<\/option><option value="SUGGESTED">You, with suggestions<\/option><option value="LOCAL_AUTO">AI, following their Dao<\/option>/);
   assert.match(html, /<option value="MODEL:haiku55">Claude Haiku 5\.5<\/option>/);
   assert.doesNotMatch(html, /Bad <name>/);
-  assert.equal(setupControlHtml([]), '<option value="MANUAL">Manual — you choose</option><option value="SUGGESTED">Assisted — ranked choices, you choose</option><option value="LOCAL_AUTO">Auto — AI chooses</option>');
+  assert.equal(setupControlHtml([]), '<option value="MANUAL">You</option><option value="SUGGESTED">You, with suggestions</option><option value="LOCAL_AUTO">AI, following their Dao</option>');
   assert.match(setupControlHtml([{id: 'internal-code'}]), />Installed model 1<\/option>/);
   assert.doesNotMatch(setupControlHtml([{id: 'internal-code'}]), />internal-code</);
   assert.deepEqual(splitSetupControl(MODEL_PREFIX + 'haiku55'), {mode: 'LOCAL_AUTO', provider: 'haiku55'});

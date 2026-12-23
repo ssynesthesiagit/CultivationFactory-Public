@@ -97,6 +97,7 @@ export class Element {
   append(...nodes) { nodes.forEach(n => this.appendChild(n)); }
   prepend(...nodes) { const children = this.children; this.children = []; this.append(...nodes, ...children); }
   replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
+  after(...nodes) { const {parentNode} = this, next = parentNode.children[parentNode.children.indexOf(this) + 1]; nodes.forEach(node => parentNode.insertBefore(node, next)); }
   get firstChild() { return this.children[0]; }
   get lastChild() { return this.children.at(-1); }
   // Native DOM nodes expose the same child list as childNodes (a string child was
@@ -104,6 +105,10 @@ export class Element {
   get childNodes() { return this.children; }
   remove() { if (this.parentNode) this.parentNode.children = this.parentNode.children.filter(n => n !== this); }
   matches(s) { return simple(s)(this); }
+  isEqualNode(other) {
+    const shape = node => [node.tagName, node.attributes, node.className, node.textContent, (node.children || []).map(shape)];
+    return JSON.stringify(shape(this)) === JSON.stringify(shape(other));
+  }
   querySelectorAll(selector) {
     const result = [], matches = compiled(selector);
     const walk = n => { for (const child of n.children) { if (matches(child)) result.push(child); walk(child); } };
@@ -190,6 +195,7 @@ export class Element {
   // (board.js zoneMask) runs to completion. The bytes are never asserted on.
   toDataURL() { return 'data:image/png;base64,'; }
   setPointerCapture() {}
+  scrollIntoView() {}
   releasePointerCapture() {}
   showModal() { this.open = true; }
   close() { this.open = false; }
@@ -208,6 +214,7 @@ export function installDOM(html) {
   // (fog memory, appearance preferences), so the stub must match.
   const window = {document, history, innerWidth: 800, innerHeight: 600, localStorage, addEventListener() {}};
   Object.assign(globalThis, {document, window, history, localStorage, location: {search: ''},
+    ResizeObserver: class { observe() {} }, matchMedia: () => ({matches: false, addEventListener() {}}),
     confirm: () => true, requestAnimationFrame: () => 0, cancelAnimationFrame() {},
     setInterval: () => 0, setTimeout: () => 0});
   return document;

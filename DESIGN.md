@@ -6,8 +6,8 @@ listed under Ornament, and is done well there. Forms, lists, tables and rules te
 
 Colours, font names and the size and spacing scales live only in `APP/static/themes.css`. Components live in
 `APP/static/styles.css`; the pop-out sheet, the map editor and the Story have their own small sheets on the same
-tokens. The fight table, the phone play page and the fight view inside the app (`data-surface="table"`) keep their own
-colours and are not part of this system.
+tokens, and so does the fight table. The one thing with colours of its own is the map: ground,
+light and creatures look the same in every look.
 
 ## Palette
 
@@ -48,6 +48,8 @@ Where it goes, and nowhere else:
 - Under a page title: the band.
 - The Story's first page: the gate with the look's picture inside it. An empty Character Sheets page: the gate.
 - A character's name plate, the pop-out sheet and the map editor: lacquer with a thin shell edge below.
+- The fight table: one sheet of lacquer behind the turn order and the fighter's plate, a shell edge round the map where it
+  meets them, and the shell strip on the creature whose turn it is.
 - The portrait and the selected character card: a thin shell frame.
 - The style cards in Settings: each look's own picture.
 
@@ -117,12 +119,39 @@ One set of rules for every place that shows a character's abilities. `entries.js
 - **Hover card:** the ability's one rules card from the game's data, with the reason on top when it is greyed. Hover, keyboard
   focus and, on touch, the small "i" open the same card.
 - **A change redraws only what it changed.**
-- **On the table** the bar under the board, the panel of the chosen creature and the pop-out are the same sheet; items keep their own
-  panel. Moving, aiming and heights belong to the table and stand beside the turn strip.
-- **On a phone** (`/play`) nothing covers the map while a square or a target is asked: the sheet and the questions stand
-  under it, and what can be tapped is lit on it. In a question the answers stand above the long rules text.
+- **One way to use it:** the whole card is the button, and it still shows one ("Attack", "Use", "Draw") where the other cards
+  have theirs.
+- **Nothing usable in a section:** the section waits below the others as one closed line. A section with nothing in it is left out.
+- **Finding one:** the section names stand in one row that fades at the side where more follows; the glass opens the search.
+- **Answers to a moment** (a Reaction the table offers by itself) say "Used when its moment comes." and have no button.
+- **The panel on the table and the pop-out** are the same sheet.
 - **Outside a fight** the Character Sheets page and the builder show the same page (`/tabletop/sheet`) in a frame. What a
   character is made of stands on it; only the Game Master notes, saving and exports are beside it.
+
+## The fight table
+
+The map is the page. Everything else stands round it, or at its edge when it belongs to the map.
+
+- **On top**, one line: the round, the creatures in the order they act, the menu. A press on a creature selects it, brings it
+  to the middle of the map and opens its card.
+- **At the side**, one panel for the fighter you play: name plate, resources and conditions, what is left of the turn with End
+  turn, the abilities, and the story of the fight at the foot. While somebody else acts it says who, and the controls for
+  AI turns stand there. The abilities get the room: conditions beyond the first few wait behind "+3", and the story keeps to
+  its last lines until it is opened.
+- **On the map**, only what belongs to the map: moving and items at the lower left, zoom at the lower right, the card of a
+  creature you picked at the upper right, a question about a square or a target at the top.
+- **The menu** holds what is not needed every turn: what you see, what the map shows, other pages, the look.
+- **The story** is one short entry per action under the heading of the turn, so the creature acting is not named again.
+  "All details" shows every roll.
+- **A question in a window** has a title plate, then the answers as tiles, then what the ability does. A Reaction opens over the
+  side panel, so the map it asks about stays in view.
+- **A question on the map** is two short lines at the top: whose it is, what it costs, how to answer. "What this does" opens
+  the rest. The area under the pointer is bright; the squares it can start from are quiet.
+- **Motion:** light crosses the turn order once when the turn passes and a meter glides to its new value, each under 200 ms.
+- **On a phone** the same page is laid out by `phone.css` and `phone.js`, played with one thumb. Tap a lit square to move; tap a
+  foe for the best attacks at that distance, each with its way, range and cost, then tap one. Everything else is the sheet, one button away. The map, the
+  fighter's own line and End turn always stay; one panel at a time opens over the rest, and never over the map while a square
+  or a target is asked. Everything tappable is 44 px or more. `/play` leads here.
 
 ## The Story
 

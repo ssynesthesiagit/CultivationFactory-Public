@@ -5,8 +5,8 @@
 // Channel "tianxia-tabletop"
 //   sends    sheet-hello, button {button_id, button}, roll {label, expression, result}, settings-pending/-saved/-flushed, sheet-closed
 //   handles  actor (the fight's live state), result {ok, message}, fight-closed, settings-flush
-import {createFight, createVitals, drawChecks} from "./character-sheet.js?v=onesheet4";
-import {armTips, h, icon, put} from "./dom.js?v=onesheet4";
+import {createFight, createVitals, drawChecks} from "./character-sheet.js?v=tablelook1";
+import {armTips, h, icon, put} from "./dom.js?v=tablelook1";
 import {playerError, sheetLoadMessage} from "./error-text.js?v=olddata1";
 import {PresetQueue} from "./preset-queue.mjs?v=live-b3";
 
@@ -228,8 +228,8 @@ const page = {h, $, fetchJson, toast, press, url, send, projectId: () => project
   reloadSheet: async () => { sheet = await fetchJson(url("sheet")); await page.redraw(); }};
 const opened = {}; // tab -> what draws it again, once its module has loaded
 const TABS = {
-  abilities: async () => (await import("./sheet-abilities.js?v=onesheet4")).initAbilities(page),
-  setup: async () => (await import("./sheet-setup.js?v=onesheet4")).initSetup(page),
+  abilities: async () => (await import("./sheet-abilities.js?v=tablelook1")).initAbilities(page),
+  setup: async () => (await import("./sheet-setup.js?v=tablelook1")).initSetup(page),
   items: async () => { const items = await import("./items.js"); items.initItems(page); return items.renderItems; },
   grow: async () => { const grow = await import("./grow.js"); grow.initGrow(page); return grow.loadGrow; },
   notes: async () => { const notes = await import("./notes.js"); notes.initNotes(page); return notes.loadNotes; },
@@ -267,10 +267,10 @@ const loadPictures = () => pictures ||= import("./portrait.js").then(module => {
 
 async function main() {
   armTips();
-  if (params.get("pick") === "1" || !projectId) return (await import("./sheet-list.js?v=onesheet4")).showList(page,
+  if (params.get("pick") === "1" || !projectId) return (await import("./sheet-list.js?v=tablelook1")).showList(page,
     projectId || params.get("pick") === "1" ? "Choose a character to open their sheet in this window:" : "Open this sheet from the combat table, or choose a character:");
   try { sheet = await fetchJson(url("sheet")); }
-  catch (error) { return (await import("./sheet-list.js?v=onesheet4")).showList(page, sheetLoadMessage(error)); }
+  catch (error) { return (await import("./sheet-list.js?v=tablelook1")).showList(page, sheetLoadMessage(error)); }
   draw();
   wireTabs();
   for (const type of ["pointerenter", "focusin", "dragenter"]) $("portrait").addEventListener(type, loadPictures, {once: true});

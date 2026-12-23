@@ -18,7 +18,6 @@ export const renderBindings = Object.freeze({
   renderTokens: noop,
   renderZones: noop,
   renderInitiative: noop,
-  renderRoster: noop,
   renderInspector: noop,
   renderActionBar: noop,
   renderItemsPanel: noop,
@@ -28,4 +27,9 @@ export const renderBindings = Object.freeze({
   renderPip: noop,
   scheduleSeatPoll: noop,
   requestDeferredMenu: noop,
+  phone: Object.freeze({on: false, update: noop}),  // a computer
+  playsHere: () => true,
+  playedBy: () => 'you',
+  showNewest: noop,
+  sheetFor: noop,
 });

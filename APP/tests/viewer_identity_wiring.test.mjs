@@ -54,6 +54,16 @@ test('the shipped My fighters controls bind checked fighters and Open another pl
   assert.equal(fresh.currentViewer().status,'unbound');
 });
 
+test('a phone gets the menu when its fighters are picked after the menu has arrived, and loses it for another fighter',()=>{
+  const state={...tableState(pair()),menu:{manual:true,actor_id:'A'}};
+  const h=createTableHarness({roster:pair(),state,onPhone:true});
+  assert.equal(h.app.menu,null,'nobody is picked yet');
+  h.savePlayerView(['A']);
+  assert.equal(h.app.menu?.actor_id,'A');
+  h.savePlayerView(['B']);
+  assert.equal(h.app.menu,null);
+});
+
 test('unbound, stale and missing seat information stay fully covered and hide every creature',()=>{
   for (const options of [{}, {boundIds:['missing']}, {boundIds:['A','missing']}, {boundIds:['A'],seats:null}]) {
     const h = createTableHarness({roster:pair(),...options});

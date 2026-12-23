@@ -42,7 +42,7 @@ export function createFightStream({poll, seatStatus, events, changed,
           wake(payload);
         }
         else if (kind === 'events') await events(payload);
-        else await changed(payload);
+        else await changed(payload, kind);
       }).catch(() => { if (version === generation && source === live) fail(); });
     }
     for (const kind of ['events', 'seat-status', 'menu-ready', 'fight-changed'])

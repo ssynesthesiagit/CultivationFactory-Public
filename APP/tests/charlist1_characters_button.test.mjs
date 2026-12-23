@@ -1,4 +1,4 @@
-// CHARLIST1: the table's top bar has a Characters button that opens the pop-out sheet window on the
+// CHARLIST1: the table's menu has a Characters button that opens the pop-out sheet window on the
 // character list (?pick=1), so any saved character's sheet is reachable in and out of a fight.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -21,7 +21,7 @@ function fnSource(source, startMarker) {
   return between(source, startMarker, "\n}\n") + "\n}\n";
 }
 
-test("the top bar has an always-enabled Characters button beside Fights", () => {
+test("the menu has an always-enabled Characters button beside Fights", () => {
   const button = tabletopHtml.match(/<button\b[^>]*id="ttCharacters"[^>]*>/);
   assert.ok(button, "tabletop.html has a button with id ttCharacters");
   const tag = button[0];
@@ -30,9 +30,9 @@ test("the top bar has an always-enabled Characters button beside Fights", () => 
   assert.ok(tag.includes('title="Open a character sheet — pick any saved character"'), tag);
   assert.doesNotMatch(tag, /\bdisabled\b/);
   // Focusable keyboard control, no global hotkey was added.
-  const tools = between(tabletopHtml, '<div class="tt-top-tools">', '<select id="ttTheme"');
+  const tools = between(tabletopHtml, 'id="ttMenu"', '<select id="ttTheme"');
   assert.ok(tools.includes('id="ttCharacters"'));
-  assert.ok(tools.indexOf('id="ttCharacters"') < tools.indexOf('id="ttLobbyOpen"'));
+  assert.ok(tools.indexOf('id="ttLobbyOpen"') < tools.indexOf('id="ttCharacters"'));
   assert.equal(tools.match(/id="ttCharacters"/g).length, 1);
   // Nothing disables it later (it works in and out of a fight, player and Game Master views).
   assert.doesNotMatch(tabletopSource, /\$\("#ttCharacters"\)[^\n]*\.disabled/);

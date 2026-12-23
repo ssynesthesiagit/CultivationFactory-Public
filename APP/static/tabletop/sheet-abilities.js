@@ -1,6 +1,6 @@
 // The Abilities tab: everything the character has, each listed once, with its rules and how the table handles it.
-import {idName} from "./entries.js?v=onesheet4";
-import {actionCardModel, cleanRules, renderReadableRules, renderTipCard, ruleSummary} from "./rules.js?v=onesheet4";
+import {idName} from "./entries.js?v=tablelook1";
+import {actionCardModel, cleanRules, renderReadableRules, renderTipCard, ruleSummary} from "./rules.js?v=tablelook1";
 import {layoutText} from "./presentation.js?v=mmx104r2";
 
 const STATUS = {

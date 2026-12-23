@@ -40,7 +40,7 @@ function harness() {
   const context = {app, sent, rendered, reads, console, decisionChanged,
     crypto: {randomUUID: () => 'draft-request'}, chooseLocalOption: () => false,
     $: id => { if (id === '#ttReaction') return dialog; if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id); },
-    decisionText: () => '', spaceGrid: () => '', resumeViewerDialogs() {},
+    decisionText: () => '', paragraph: () => '', rulesText: () => '', howMany: () => '', playsHere: () => true, spaceGrid: () => '', resumeViewerDialogs() {},
     document: {addEventListener(event, fn) { listeners[event] = fn; },
       body: {classList: {add: (...names) => names.forEach(name => classes.add(name)),
         remove: (...names) => names.forEach(name => classes.delete(name))}}},
@@ -141,7 +141,7 @@ test('production poll shows Cancel only during the delayed manual menu request, 
   const banner = h.nodes.get('#ttHint');
   assert.equal(banner.hidden, false, 'a manual player can cancel a pending menu read');
   assert.match(banner.firstChild.textContent, /Loading your turn choices/);
-  assert.match(banner.innerHTML, /Cancel \(Esc\)/);
+  assert.match(banner.innerHTML, /Cancel<kbd> \(Esc\)/);
   assert.equal(typeof banner.lastChild.click, 'function');
   // Polls coalesce with the pending read; they must not start another request.
   await h.context.pollTable();

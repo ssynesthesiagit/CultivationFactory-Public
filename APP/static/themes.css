@@ -40,14 +40,6 @@
 @font-face { font-family: "Cinzel"; font-style: normal; font-weight: 600; font-display: swap; src: url("/static/fonts/cinzel-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Cinzel"; font-style: normal; font-weight: 700; font-display: swap; src: url("/static/fonts/cinzel-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Cinzel"; font-style: normal; font-weight: 700; font-display: swap; src: url("/static/fonts/cinzel-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 400; font-display: swap; src: url("/static/fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 400; font-display: swap; src: url("/static/fonts/space-grotesk-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("/static/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("/static/fonts/space-grotesk-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 600; font-display: swap; src: url("/static/fonts/space-grotesk-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 600; font-display: swap; src: url("/static/fonts/space-grotesk-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("/static/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("/static/fonts/space-grotesk-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/static/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/static/fonts/cormorant-garamond-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 700; font-display: swap; src: url("/static/fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -352,57 +344,10 @@
 
 /* ------------------------------------------------------------------ player options (Settings > Appearance) */
 
-/* The fight table and the phone play page (<html data-surface="table">) and the app's own fight view are designed as one with their maps and
-   tokens, so they keep their own Night Lacquer ground, fonts and corner sizes. :where() keeps this block level with
-   a style block: the heading-font choice below still wins. */
-:where([data-surface="table"]):root[data-theme="lacquer"],
-:root[data-theme="lacquer"] [data-surface="table"] {
-  --cf-bg: #121214; --cf-bg-deep: #0a0a0c; --cf-panel: #1b1b1f; --cf-panel-2: #202025; --cf-tile: #232329;
-  --cf-input: #17171a; --cf-line: #2c2c33; --cf-line-strong: #4a4a52; --cf-text: #ece7df; --cf-muted: #b3aca2;
-  --cf-faint: #8a847b; --cf-accent: #c8402f; --cf-accent-hover: #b5392a; --cf-accent-text: #f08a76;
-  --cf-on-accent: #fff4ee; --cf-on-accent-soft: #fff4ee; --cf-chip: #3a1d18; --cf-chip-text: #f6a593;
-  --cf-link: #f08a76; --cf-link-hover: #ffb4a6; --cf-focus: #ff9e88; --cf-gold: #d4a957;
-  --cf-gold-text: #f0d08a; --cf-info: #7fa7d9; --cf-info-bg: #1a2433; --cf-info-text: #b9d2f0; --cf-ok: #5fb88a;
-  --cf-ok-bg: #18332a; --cf-ok-text: #9fe0bd; --cf-warn: #e0b04f; --cf-warn-bg: #3d3218; --cf-warn-text: #f0d08a;
-  --cf-danger: #e05a46; --cf-danger-bg: #4a1e18; --cf-danger-text: #ffb4a6; --cf-debuff: #e05a46;
-  --cf-debuff-bg: #4a1e18; --cf-debuff-text: #ffb4a6; --cf-buff: #5fb88a; --cf-buff-bg: #18332a;
-  --cf-buff-text: #9fe0bd; --cf-deep-bg: #0f0f11; --cf-deep-panel: #17171a; --cf-deep-panel-2: #1e1e23;
-  --cf-deep-line: #2c2c33; --cf-deep-text: #ece7df; --cf-deep-muted: #b3aca2;
-  --cf-deep-gold: #d4a957; --cf-deep-info: #8fb5e3; --cf-deep-ok: #7fd0a4; --cf-deep-danger: #ff8f7d;
-  --cf-shadow: #000000; --cf-scrim: #050506; --cf-font-display: "Cinzel", "Trajan Pro", Georgia, serif;
-  --cf-font-body: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-}
-
-:where([data-surface="table"]):root[data-theme="celestial"],
-:root[data-theme="celestial"] [data-surface="table"] {
-  --cf-bg: #0e1430; --cf-bg-deep: #090e24; --cf-panel: #151d40; --cf-panel-2: #18214a; --cf-tile: #1c2550;
-  --cf-input: #111838; --cf-line: #26305c; --cf-line-strong: #3d4a86; --cf-text: #e9ecfb; --cf-muted: #b2b9dd;
-  --cf-faint: #8a92bd; --cf-accent: #d9b25b; --cf-accent-hover: #e6c477; --cf-accent-text: #e3bf6f;
-  --cf-on-accent: #14100a; --cf-on-accent-soft: #3b3420; --cf-chip: #2a2a4a; --cf-chip-text: #ecc97c;
-  --cf-link: #e3bf6f; --cf-link-hover: #f2d79a; --cf-focus: #f2d79a;
-}
-:where([data-surface="table"]):root[data-theme="ember"],
-:root[data-theme="ember"] [data-surface="table"] {
-  --cf-bg: #1a1310; --cf-bg-deep: #120d0b; --cf-panel: #241a15; --cf-panel-2: #2a1f19; --cf-tile: #2e221c;
-  --cf-input: #1f1612; --cf-line: #3a2a22; --cf-line-strong: #5a4233; --cf-text: #f3e6da; --cf-muted: #c9b3a2;
-  --cf-faint: #9c8676; --cf-accent: #e0823c; --cf-accent-hover: #ec9555; --cf-accent-text: #f0a060;
-  --cf-on-accent: #1a1006; --cf-on-accent-soft: #422711; --cf-chip: #3d2617; --cf-chip-text: #f4b27a;
-  --cf-link: #f0a060; --cf-link-hover: #ffc490; --cf-focus: #ffc490;
-}
-:where([data-surface="table"]):root[data-theme="classic"],
-:root[data-theme="classic"] [data-surface="table"] {
-  --cf-bg: #f4efdf; --cf-bg-deep: #e9e2cd; --cf-panel: #fffdf6; --cf-panel-2: #f9f5e8; --cf-tile: #efe9d6;
-  --cf-input: #fffef9; --cf-line: #d8d1be; --cf-line-strong: #8f8d7c; --cf-text: #1d2924; --cf-muted: #5e665f;
-  --cf-faint: #656a5e; --cf-accent: #1f5b47; --cf-accent-hover: #2d7560; --cf-accent-text: #1f5b47;
-  --cf-on-accent: #ffffff; --cf-on-accent-soft: #dbe9e3; --cf-chip: #e2eee7; --cf-chip-text: #1f5b47;
-  --cf-link: #1f5b47; --cf-link-hover: #133b2e; --cf-font-display: Georgia, "Times New Roman", serif;
-  --cf-font-body: "Segoe UI", Inter, system-ui, sans-serif;
-}
-
 /* Heading font override: appearance-boot.js sets data-heading-font on <html>. */
-:root[data-heading-font="cinzel"], :root[data-heading-font="cinzel"] [data-surface] { --cf-font-display: "Cinzel", "Trajan Pro", Georgia, serif; }
-:root[data-heading-font="cormorant"], :root[data-heading-font="cormorant"] [data-surface] { --cf-font-display: "Cormorant Garamond", Garamond, Georgia, serif; }
-:root[data-heading-font="marcellus"], :root[data-heading-font="marcellus"] [data-surface] { --cf-font-display: "Marcellus", Optima, Georgia, serif; }
+:root[data-heading-font="cinzel"] { --cf-font-display: "Cinzel", "Trajan Pro", Georgia, serif; }
+:root[data-heading-font="cormorant"] { --cf-font-display: "Cormorant Garamond", Garamond, Georgia, serif; }
+:root[data-heading-font="marcellus"] { --cf-font-display: "Marcellus", Optima, Georgia, serif; }
 
 /* Text size: rem-based pages grow with it; the table, sheet and map editor write every text size as
    calc(Npx * var(--cf-text-scale, 1)). Only glyphs drawn inside a map token (its letters, badges, the
@@ -415,7 +360,6 @@
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px;
 }
 @media (max-width: 860px) { :root { --text-sm: 1rem; --text-xs: .875rem; --text-2xl: 1.75rem; --text-xl: 1.5rem; } }
-[data-surface="table"] { --cf-radius-sm: 8px; --cf-radius: 10px; --cf-radius-lg: 14px; }
 :root[data-text-size="large"] { font-size: 112.5%; --cf-text-scale: 1.125; }
 :root[data-text-size="xlarge"] { font-size: 125%; --cf-text-scale: 1.25; }
 

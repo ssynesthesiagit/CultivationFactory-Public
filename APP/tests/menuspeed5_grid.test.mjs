@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {expandMovementGrid, compactStatePath} from '../static/tabletop/movement-grid.js';
 import {expandTableTexts} from '../static/tabletop/table-text-pool.js';
-import {slotRows} from '../static/tabletop/ranked-menu.js';
+import {routeText} from '../static/tabletop/flight-ui.js';
 
 test('compact movement keeps all squares, heights, prices and alternative modes', () => {
   const grid = [[1, 2, 0, 5, 'walk', false], [1, 2, 1, 10, 'fly', true], [1, 2, 0, 10, 'jump', false]];
@@ -45,7 +45,6 @@ test('layer rows keep the known-hazard warning on each expanded route', () => {
   ]}});
   assert.equal(menu.moves.find(m => m.destination.x === 1).hazard_exposure, true);
   assert.equal(menu.moves.find(m => m.destination.x === 3).hazard_exposure, false);
-  const rendered = slotRows(menu).Movement;
-  assert.match(rendered[0].detail, /known hazard/);
-  assert.doesNotMatch(rendered[1].detail, /known hazard/);
+  assert.match(routeText(menu.moves.find(m => m.destination.x === 1)), /known hazard/);
+  assert.doesNotMatch(routeText(menu.moves.find(m => m.destination.x === 3)), /known hazard/);
 });

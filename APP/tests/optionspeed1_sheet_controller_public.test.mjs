@@ -96,7 +96,7 @@ function harness({menu = MENU, currentActor = TABIK, state = true, shapes = SHAP
   ];
   const app = {
     matchId: "m1", busy: false, selected: new Set(), lastTarget: null, targeting: null, hoverTarget: null,
-    pendingChoice: null, fog: "off", lastSequence: 0, showMoves: true, docks: new Map(),
+    pendingChoice: null, fog: "off", lastSequence: 0, showMoves: true, docks: new Map(), chips: new Map(),
     channel: {postMessage: message => posts.push(message)},
     state: state ? {menu, shapes, pending_action: null, objects: [],
                     presentation: {actors, current_actor_id: currentActor, terminal: false}} : null,
@@ -145,7 +145,7 @@ function harness({menu = MENU, currentActor = TABIK, state = true, shapes = SHAP
     menuReadFor: () => ({}), readTableState: async () => { throw new Error("test stops after replacing the fight"); }, openLobby() {},
   };
   runInNewContext("let refreshSequence = 0; let seatReadSequence = 0;", context);
-  for (const name of ["refuseCoveredView", "closeChoice", "invalidateTargeting", "reconcileOptionDraft", "render", "closeLoadedFight", "handleUnavailableFight", "loadMatch", "actOnce", "pendingChoiceText", "refusalFor", "draftOptionRows", "chooseLocalOption", "runButton", "useGroup",
+  for (const name of ["refuseCoveredView", "closeChoice", "invalidateTargeting", "reconcileOptionDraft", "menuHere", "render", "closeLoadedFight", "handleUnavailableFight", "loadMatch", "actOnce", "pendingChoiceText", "refusalFor", "draftOptionRows", "chooseLocalOption", "runButton", "useGroup",
                       "tokenIdsKey", "rememberedTokenIds", "targetChoiceAt", "takeTargetChoice",
                       "cancelTargeting", "pickTarget", "onCellClick", "broadcastActors"]) {
     runInNewContext(declaration(name), context);
@@ -366,7 +366,7 @@ test("the sheet is told the choice is open, then told it is finished", async () 
   context.useGroup(PLACEMENT);
   const whileOpen = context.lastChoiceOnChannel();
   assert.ok(whileOpen, "the open choice reaches the channel");
-  assert.match(whileOpen.prompt, /a creature or object or a centre square for Darkness/);
+  assert.match(whileOpen.prompt, /a creature or object or a square for Darkness/);
 
   await context.pickTarget(FOE);
   assert.equal(context.lastChoiceOnChannel(), null, "and the closing reaches it too");

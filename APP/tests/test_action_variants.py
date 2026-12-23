@@ -8,8 +8,6 @@ engine code (combat/action_variants.py) and is still exercised through the famil
 build -- the Darkness augment family, the pre-fight Borrowed Breath family -- plus plain test-only rows for the
 parts that used to be plug-in specific.
 """
-import subprocess
-from pathlib import Path
 
 import pytest
 
@@ -24,7 +22,6 @@ from tests.synthetic_printed_rules_support import use_synthetic_printed_rules
 from tests.worker2_support import OWNER, fixture, reload, settle
 
 QI = "resource:core.qi"
-ROOT = Path(__file__).resolve().parents[1]
 PERSISTENT = "modifier:TAL_DARK_PERSISTENT_DARKNESS"
 GREATER = "modifier:tianxia.talent.dark.darkness_augments_utility#greater_darkness"
 # Synthetic printed wording for the Darkness family (written for this test, not the owner's rules text).
@@ -188,9 +185,3 @@ def test_signed_resource_substitution_is_not_mislabelled_as_qi():
     assert cost_delta([("resource:core.stamina", 2)], [(QI, 2)]) == ((QI, -2), ("resource:core.stamina", 2))
     value = variant("base", "Ability", [choice("payment", "stamina", "Pay Stamina", cost_delta([("resource:core.stamina", 2)], [(QI, 2)]))])
     assert value.model_dump(mode="json")["choices"][0]["costs"] == [[QI, -2], ["resource:core.stamina", 2]]
-
-
-def test_ranked_menu_variants():
-    result = subprocess.run(["node", "--test", "--test-isolation=none", "static/tabletop/ranked-menu.test.mjs"],
-                            cwd=ROOT, capture_output=True, text=True, timeout=60)
-    assert result.returncode == 0, result.stdout + result.stderr

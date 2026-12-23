@@ -91,7 +91,7 @@ test("card words read plainly", () => {
 
 // ---------------------------------------------------------------- the real builder, old dropdown vs picker
 class Element {
-  constructor(tag) { this.tag = tag; this.children = []; this.handlers = {}; this.value = ""; this.attributes = {}; this.dataset = {}; }
+  constructor(tag) { this.tag = tag; this.children = []; this.handlers = {}; this.value = ""; this.attributes = {}; this.dataset = {}; this.style = {setProperty() {}}; }
   set innerHTML(value) {
     this.children = [];
     if (value.startsWith("<h4>")) {
@@ -139,7 +139,7 @@ async function builder() {
   const code = source.slice(source.indexOf("async function buildFightBuilder()"), source.indexOf("// Both team and whole-setup saves"));
   vm.runInContext(code, context);
   await vm.runInContext("buildFightBuilder()", context);
-  const create = host.children.at(-1).children.find(element => element.textContent === "Create fight");
+  const create = host.children.at(-1).children.flatMap(element => element.children).find(element => element.textContent === "Create fight");
   return {sides, posts, loads, picker, create};
 }
 const faceOf = entry => entry.slot.children.find(element => element.className === "tt-slot-face");

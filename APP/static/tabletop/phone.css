@@ -1,0 +1,148 @@
+/* The table on a small screen: loaded only there (tabletop.html holds the one media query, which phone.js reads too).
+   From top to bottom: turn order, what just happened, the map, you, and the few buttons a thumb needs. Everything else is a
+   panel that slides over the lower half of the map; body[data-drawer] names the one that is open. */
+.tt-phone { display: revert; }
+body.tt-table { --pad: var(--space-2); grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); height: 100dvh; font-size: var(--text-sm); -webkit-tap-highlight-color: transparent;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.tt-table > .tt-main, .tt-table.panels-hidden > .tt-main { position: relative; grid: minmax(0, 1fr) auto / minmax(0, 1fr); }
+.tt-table .tt-stage { grid-area: 1 / 1; display: grid; grid: minmax(0, 1fr) auto / minmax(0, 1fr); border: 0; border-radius: 0; }
+.tt-side { grid-area: 2 / 1; }
+#ttViewport { position: relative; }
+.tt-app :is(.btn, .tt-tool, .icon-btn, .filter, .tt-check, .way-chip, .way.tool, .tt-hint button, .input, select, .tt-link, summary) { min-height: 44px; }
+.tt-app .icon-btn { min-width: 44px; }
+
+/* ---------- turn order and menu */
+.tt-table > .tt-top { gap: var(--space-2); min-height: 0; padding: 0 var(--pad); }
+.tt-top > .tt-brand, .tt-initiative li:not(.is-current) button > span:last-child, #ttInitiative .meter { display: none; }
+.tt-round { font-size: var(--text-md); }
+.tt-initiative { scrollbar-width: none; }
+.tt-initiative li { flex: none; min-width: 44px; }
+.tt-initiative li.is-current { flex: 0 1 auto; min-width: 7.5rem; }
+.tt-initiative button { min-height: 44px; padding: var(--space-1); }
+.tt-top > #ttMenuOpen { min-width: 44px; padding: 0; gap: 0; font-size: 0; }
+.tt-menu { inset: calc(env(safe-area-inset-top) + 54px) var(--pad) auto; width: auto; max-height: calc(100dvh - 70px); }
+#ttPip, #ttViewerAnother { display: none; }
+
+/* ---------- what just happened */
+#ttSaid { min-height: 44px; padding: 0 var(--space-3); border: solid var(--cf-panel); border-width: 3px 0; background: var(--cf-panel); color: var(--cf-text); line-height: 19px; text-align: left; font-size: var(--text-sm); overflow: hidden; }
+#ttSaid:empty { visibility: hidden; }
+#ttSaid:not(:has(*)) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+#ttSaid > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ttSaid > span { color: var(--muted); }
+
+/* ---------- panels */
+body:not([data-drawer="log"]) .tt-story, body:not([data-drawer="aim"]) #ttAim, body:not([data-drawer="list"]) .tt-dock-body, body:not([data-drawer="look"]) #ttInspector,
+body:not([data-drawer="you"]) :is(#ttFighterState, .tt-plate-tools, .tt-plate .number:not(.number-hp)), .tt-map-tools, #ttStoryOpen { display: none !important; }
+.tt-table :is(.tt-story, .tt-corner, .tt-aim, .tt-dock-body) { position: absolute; z-index: 5; inset: auto 0 0; max-height: 72%; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2) var(--pad) var(--space-3);
+  border: 0; border-top: 1px solid var(--cf-line-strong); border-radius: 14px 14px 0 0; background: var(--cf-panel); box-shadow: 0 -8px 24px color-mix(in srgb, var(--cf-shadow) 40%, transparent); animation: tt-rise-in 160ms ease-out; }
+.tt-table .tt-story { inset: 0 0 auto; z-index: 7; height: 72%; overflow: hidden; border-radius: 0 0 14px 14px; animation-name: tt-drop-in; }
+.tt-table .tt-corner:not(:has(> #ttItems)):is(body:not([data-drawer="look"]) *) { display: none; }
+.tt-corner > .tt-look { width: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+@keyframes tt-rise-in { from { transform: translateY(24px); opacity: 0; } }
+@keyframes tt-drop-in { from { transform: translateY(-24px); opacity: 0; } }
+
+/* ---------- you, and the bar */
+.tt-table .tt-side > .tt-plate { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0 var(--space-1); padding: 0 var(--space-3); }
+.tt-plate > .tt-plate-more { grid-area: 1 / 1 / 1 / -1; align-self: stretch; padding: 0; border: 0; background: none; }
+.tt-plate-head .tt-face { grid-area: 1 / 1; width: 32px; height: 32px; font-size: var(--text-xs); }
+.tt-table .tt-plate h2 { grid-area: 1 / 2 / 1 / 6; padding-left: var(--space-1); font-size: var(--text-md); line-height: 44px; }
+.tt-table .tt-side .number-hp { grid-area: 1 / 6 / 1 / -1; }
+.tt-table .tt-side .number-hp > span:nth-child(2) { white-space: nowrap; }
+.tt-plate .number-hp > span:first-child { position: absolute; clip-path: inset(50%); }
+.tt-plate .tt-plate-tools { grid-area: 2 / 1 / 2 / -1; }
+.tt-table .tt-side > .tt-plate .number:not(.number-hp) { grid-area: 3 / span 2; }
+.tt-side-body { position: relative; z-index: 6; flex: none; padding: 0 var(--pad) var(--space-2); overflow: visible; border-width: 2px 0 0; }
+#ttFighterState { max-height: 34dvh; overflow-y: auto; }
+.tt-ab-who { display: flex; min-height: 44px; padding: 0; gap: var(--space-2); align-items: center; }
+.tt-ab-auto { flex-wrap: nowrap; }
+.tt-ab-auto > .tt-tool { flex: 1; }
+.tt-ab-auto > :is([data-step], label), .tt-moving > .btn:first-child, .tt-flight-now, body:not([data-drawer="list"], :has(#ttItems)) .tt-dock-items { display: none; }
+.tt-dock { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tt-dock > .turn, .tt-moving { display: contents; }
+.tt-dock .turn > .pips { order: -2; flex: 1 0 100%; min-height: 24px; margin-bottom: calc(-1 * var(--space-2)); align-items: center; }
+.tt-dock .pips { flex-wrap: nowrap; gap: 0 var(--space-3); white-space: nowrap; }
+.tt-dock > .pinned { order: -1; flex: 0 0 calc(100% + 2 * var(--pad)); flex-wrap: nowrap; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); overflow-x: auto; scrollbar-width: none; }
+.tt-dock > .pinned[hidden] { display: none; }
+.pinned > .btn { display: grid; align-content: center; max-width: min(44vw, 176px); height: 46px; padding: 3px var(--space-2); font-size: var(--text-sm); line-height: 19px; text-align: left; }
+.pinned > .btn > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tt-dock > .btn, .tt-dock-items, .tt-dock .turn > .btn { flex: 1 1 0; min-height: 48px; font-weight: 700; }
+.tt-dock-items, .tt-flight-control { order: 1; }
+.tt-dock .turn > .btn { order: 2; }
+.tt-flight-control { position: relative; padding: 0; }
+.tt-flight-control > span { position: absolute; top: 4px; left: 9px; pointer-events: none; color: var(--muted); font-size: 11px; line-height: 14px; white-space: nowrap; }
+.tt-flight-control > select { width: 106px; height: 48px; padding: 16px 4px 2px; font-size: 16px; }
+.tt-dock .turn > .is-unsure, .tt-dock .turn > .is-unsure:hover { border: 1px solid var(--cf-warn-text); background: var(--cf-warn-bg); color: var(--cf-warn-text); line-height: 1.2; }
+
+/* ---------- every ability */
+.tt-table .tt-dock-body { bottom: 100%; max-height: 62dvh; background: var(--cf-bg); }
+.tt-dock-body .fight > .pinned { display: none; }
+.tt-dock .tools-row { position: sticky; top: calc(-1 * var(--space-2)); z-index: 1; background: var(--cf-bg); }
+.tt-dock .search .input { font-size: 16px; } /* a smaller field makes the phone zoom in */
+.tt-dock .search:not(:focus-within, :has(input:not(:placeholder-shown))) .input { width: 44px; }
+.tt-dock-body .entry-head { min-height: 44px; }
+.tt-dock-body .sections { display: flex; flex-direction: column; }
+.tt-dock-body section:not(:has(> :not(details) .entry-head)) { order: 1; } /* nothing ready there: last */
+
+/* ---------- one fighter, and what reaches it */
+.tt-table .tt-aim { grid-area: 1 / 1; position: relative; align-self: end; max-height: 62%; }
+#ttAim > header { display: flex; gap: var(--space-2); align-items: center; }
+#ttAim > header > div { flex: 1; min-width: 0; display: grid; }
+#ttAim > header small { color: var(--muted); font-size: var(--text-xs); }
+#ttAim > header .tt-face { width: 36px; height: 36px; flex: none; }
+.tt-aim-body { display: grid; gap: var(--space-2); }
+.tt-aim-body > p { margin: 0; }
+.tt-aim-body details { display: grid; }
+.tt-aim-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px var(--space-3); width: 100%; min-height: 52px; margin-bottom: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--cf-radius); background: var(--panel-2); text-align: left; }
+.tt-aim-card + .tt-aim-card { margin-top: 0; }
+.tt-aim-body details > .tt-aim-card { margin-top: var(--space-2); }
+.tt-aim-damage { color: var(--muted); font-size: var(--text-xs); }
+.tt-aim-damage b { color: var(--text); font-size: var(--text-md); }
+.tt-aim-card > .facts { grid-column: 1 / -1; }
+.facts > .is-advantage { color: var(--cf-buff-text); }
+.facts > .is-disadvantage { color: var(--cf-debuff-text); }
+.tt-aim-ways { grid-column: 1 / -1; display: flex; overflow-x: auto; margin: 0 calc(-1 * var(--space-3)); padding: 0 var(--space-3); scrollbar-width: none; gap: var(--space-2); }
+.tt-aim-places { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tt-aim-places h3 { flex-basis: 100%; margin: var(--space-1) 0 0; color: var(--muted); font-size: var(--text-xs); }
+
+/* ---------- questions and answers. A question takes the place of the bar, so the map stays free to tap. */
+.tt-hint { position: static; transform: none; width: auto; max-width: none; max-height: 40dvh; overflow-y: auto; border-top: 2px solid var(--cf-gold); border-radius: 0; box-shadow: none; }
+.tt-hint > span { flex: 1 1 100%; }
+.tt-hint kbd { display: none; }
+.tt-hint button { flex: 1 1 auto; min-width: 40%; justify-content: center; }
+.tt-hint .tt-use-here { border-color: transparent; background: var(--cf-accent); color: var(--cf-on-accent); font-weight: 700; }
+.tt-hint.is-waiting { position: absolute; top: var(--space-2); transform: translateX(-50%); flex-wrap: nowrap; width: max-content; max-width: 94%; padding: 0 0 0 var(--space-3); border: 1px solid var(--cf-line-strong); border-radius: 999px; }
+.tt-hint.is-waiting > * { flex: none; min-width: 0; border: 0; }
+.tt-main:has(#ttHint:not([hidden], .is-waiting)) .tt-side { display: none; }
+.tt-toasts { top: var(--space-2); right: var(--pad); bottom: auto; left: var(--pad); max-width: none; pointer-events: none; }
+.tt-dialog { --pad: var(--space-3); width: 100vw; max-width: 100vw; max-height: 94dvh; margin-bottom: 0; padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); border-radius: 14px 14px 0 0; }
+.tt-dialog.tt-picker { width: 100vw; height: 94dvh; }
+.tt-dialog[open] { animation-name: tt-rise-in; }
+.tt-dialog-close .tt-tool { width: 44px; margin-top: -4px; }
+.tt-dialog :is(select, input:is([type="search"], [type="number"], :not([type]))), .tt-dialog label:has(> input), .tt-dialog summary, .tt-answers > .tt-tool, .tt-reaction-entry > .tt-primary { min-height: 44px; }
+.tt-dialog summary { padding-block: 10px; }
+.tt-answers > .tt-tool { flex: 1 1 auto; justify-content: center; }
+.tt-picker-field { flex: 1 1 40%; }
+.tt-picker-field > select { flex: 1; min-width: 0; }
+.tt-reaction { max-height: 75dvh; }
+.tt-lobby > :last-child { order: -1; } /* a phone mostly joins a fight: those first */
+.tt-lobby, .tt-teams, .tt-builder-foot { grid-template-columns: minmax(0, 1fr); }
+.tt-slot > .tt-tool { width: 44px; }
+.tt-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ---------- the map: brighter squares to step on, and fighters outside the picture */
+.tt-mark-move { fill: rgba(95, 184, 232, .3); stroke: rgba(150, 212, 245, .85); }
+.tt-board.is-gliding { transition: transform 180ms ease-out; }
+.tt-edges > button { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 4px; border: 0; background: none; }
+.tt-edges .tt-face { width: 36px; height: 36px; box-shadow: 0 2px 8px var(--cf-shadow); }
+
+/* ---------- on its side: the map on the left, everything else in a column on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.tt-table { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 330px; }
+  .tt-table > .tt-main, .tt-table.panels-hidden > .tt-main { grid: minmax(0, 1fr) / minmax(0, 1fr) auto; grid-column: 1 / -1; }
+  .tt-side { grid-area: 1 / 2; width: 330px; }
+  #ttSaid { border-width: 8px 0; }
+  .tt-side-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; }
+  .tt-table .tt-dock-body { inset: 0 0 60px; max-height: none; }
+  .tt-table .tt-aim { grid-area: 1 / 2; width: 330px; align-self: stretch; z-index: 8; max-height: none; border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .tt-app :is(.tt-story, .tt-corner, #ttAim, .tt-dock-body, .tt-reaction) { animation: none; } .tt-board.is-gliding { transition: none; } }
