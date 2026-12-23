@@ -68,6 +68,14 @@ def test_leaving_things_behind_starts_the_fight_lighter_and_without_their_attack
     assert not any(".weapon.bi_shou" in (row if isinstance(row, dict) else row.model_dump())["source_definition_id"] for row in rows)
 
 
+def test_magic_armour_left_at_home_takes_the_armour_it_was_made_from_along():
+    lamellar = {"name": "Lamellar +1", "chassis": {"item_id": "tianxia.mortal.armor.lacquered_lamellar", "armor_category": "heavy", "armor_class": "16", "weight": "45 lb."}}
+    sheet = {**_sheet(), "equipment": [{"starting_kit": {**KIT, "resolved_treasure_armor": lamellar}}]}
+    assert compile_character(sheet, actor_id=ME)["carrying"]["over"]
+    light = compile_character(sheet, actor_id=ME, left_behind=["treasure_armor"])["carrying"]
+    assert not light["over"] and not any("lamellar" in row["item_id"] for row in light["items"])
+
+
 def test_a_thrown_weapon_lands_at_the_target_space():
     # ENGPUSH272 (Bible tianxia.talent.weapons.weapon_thrower_s_sleeve): "When you miss
     # with a thrown weapon, you may mark where it lands." The landing itself is general

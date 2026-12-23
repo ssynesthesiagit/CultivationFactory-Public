@@ -1,4 +1,5 @@
 """Viewer presence over HTTP, using a synthetic match and no model or browser."""
+from combat.busy import busy
 from tests.factory_character_support import factory_match
 import time
 from pathlib import Path
@@ -32,6 +33,9 @@ def test_activity_tracks_browser_polls_and_finished_matches_without_side_effects
         # Server-owned presentation is not evidence of a browser watching.
         table.state(mid, include_menu=False)
         table.events(mid, 0)
+        assert client.get("/api/tabletop/activity").json() == []
+        with busy():  # a design or a painting keeps an update waiting, and only while it runs
+            assert client.get("/api/tabletop/activity").json() == [{"match_id": None, "seconds_since_change": 0, "finished": False}]
         assert client.get("/api/tabletop/activity").json() == []
 
         for path in ("state?compact=true", "events?after=0", "seat-status"):

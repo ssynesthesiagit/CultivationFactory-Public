@@ -428,20 +428,25 @@ def _worn_armor_key(carried: list[dict[str, Any]], kit: dict[str, Any] | None = 
 def _leave_behind(kit: dict[str, Any], owner_items: list[dict[str, Any]], keys: Any) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """The kit and given items without what the owner leaves behind for this fight (owner 2026-09-27, the sheet's
     Items tab): kit items by key (item id, or id.N for a second of the same), "treasure_weapon", "treasure_armor",
-    "given.N"."""
+    "given.N". A treasure is the kit item it was made from, refined, so that item stays behind with it."""
     drop = {str(key) for key in keys or []}
     if not drop:
         return kit, owner_items
-    kit = dict(kit)
+    kit, refined = dict(kit), []
     for slot, key in (("resolved_treasure_weapon", "treasure_weapon"), ("resolved_treasure_armor", "treasure_armor")):
         if key in drop:
-            kit.pop(slot, None)
+            refined.append(((kit.pop(slot, None) or {}).get("chassis") or {}).get("item_id"))
     purchases = kit.get("resolved_treasure_purchases") or {}
     if purchases.get("wondrous"):
         kit["resolved_treasure_purchases"] = {**purchases, "wondrous": [{**row, "_left": True} if f"wondrous.{index}" in drop and isinstance(row, dict) else row
                                                                          for index, row in enumerate(purchases["wondrous"])]}
     kept, seen = [], {}
     for item in kit.get("items") or []:
+        if item and item.get("item_id") in refined:
+            refined.remove(item["item_id"])
+            if int(item.get("quantity") or 1) == 1:
+                continue
+            item = {**item, "quantity": int(item["quantity"]) - 1}
         item_id = str((item or {}).get("item_id") or (item or {}).get("name") or "item")
         seen[item_id] = seen.get(item_id, 0) + 1
         if (item.get("combat_item_key") or (item_id if seen[item_id] == 1 else f"{item_id}.{seen[item_id]}")) not in drop:

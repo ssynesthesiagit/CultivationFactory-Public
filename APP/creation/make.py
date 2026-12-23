@@ -14,6 +14,7 @@ from character_creation.starting_proficiency_authority import (
     build_starting_proficiency_choice_contract,
     validate_starting_proficiency_choices,
 )
+from combat.factory_compiler import equipment_list
 from non_aspect_authority.foundation_mechanics import FOUNDATION_MECHANICS_PACK_VERSION
 from non_aspect_authority.method_mechanics import METHOD_MECHANICS_PACK_VERSION
 from non_aspect_authority.service import _TRUSTED_INITIAL_CREATION_BOUNDARY
@@ -158,6 +159,21 @@ def learn_method(rules: Rules, project_id: str, plan: dict[str, Any]) -> str:
     )["evidence_id"]
 
 
+def _pack(table: Any, project_id: str) -> None:
+    """What stays at home when the character goes to a fight: body armour it does not wear, and, while the load is still more than
+    it can carry, its ordinary gear, the heaviest first."""
+    carrying = equipment_list(table.combat._factory_owner_sheet(project_id))
+    spare = [row for row in carrying["items"] if row["kind"] == "armor" and not row["worn"] and not row.get("shield")]
+    gear = [row for row in carrying["items"] if row["kind"] == "item" and not row.get("treasure") and ".weapon." not in row["item_id"]]
+    load, home = float(carrying["weight_lb"]) - sum(float(row["weight_lb"]) for row in spare), spare
+    for row in sorted(gear, key=lambda row: -float(row["weight_lb"])):
+        if load <= carrying["capacity_lb"]:
+            break
+        load -= float(row["weight_lb"])
+        home.append(row)
+    table.buttons.save_left_behind(project_id, sorted(row["key"] for row in home))
+
+
 def make(app_state: Any, rules: Rules, draft: dict[str, Any]) -> str:
     choices, db = draft["choices"], rules.db
     projects = app_state.projects
@@ -183,6 +199,8 @@ def make(app_state: Any, rules: Rules, draft: dict[str, Any]) -> str:
     app_state.projections._build_for_character_creation(project_id, stage2_service=events, choice_snapshot=snapshot, force=True)
     with tempfile.TemporaryDirectory(prefix="creation-") as output:
         app_state.production_release.compile(project_id, output_root=Path(output), register=True)
-    app_state.agent_seats.table.buttons.save_advancement(project_id, grown(rules, draft, project_id)[1])
+    table = app_state.agent_seats.table
+    table.buttons.save_advancement(project_id, grown(rules, draft, project_id)[1])
+    _pack(table, project_id)
     projects.mark_builder_completed(project_id)
     return project_id

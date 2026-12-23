@@ -19,8 +19,13 @@ that one compile. The compile takes minutes, so this file is marked slow.
 """
 from __future__ import annotations
 
+import json
+import re
+from pathlib import Path
+
 import pytest
 
+from combat.action_text import _outcome
 from tools.empty_card_inventory import inventory
 
 
@@ -50,6 +55,9 @@ def _picker_only(body: str) -> bool:
     return rest.endswith(".") and rest.count(".") <= 1
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 @pytest.fixture(scope="module")
 def full_cards() -> list[dict]:
     """The one authoritative sheet: a single synthetic character owning every typed record, compiled once.
@@ -75,3 +83,22 @@ def test_no_card_body_is_only_the_picker_sentence(full_cards):
     thin = sorted(_tail(row["id"]) for row in full_cards
                   if row["body_origin"] != "none" and _picker_only(row["body"]))
     assert thin == [], "these cards only say which option they pick, with no rule behind it: " + ", ".join(thin)
+
+
+def test_every_effect_in_the_records_can_be_put_into_words():
+    """A sheet prints each effect; an amount written as a word ("half_speed", "pb") must read as words too."""
+    records = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_text())["mechanics"]
+    numbers = {"numbers": {"pb": 4, "cl": 10, "key_mod": 3, "save_dc": 15}}
+
+    def said(node):
+        if isinstance(node, dict):
+            if node.get("type"):
+                yield _outcome(node, numbers)
+            node = list(node.values())
+        if isinstance(node, list):
+            for each in node:
+                yield from said(each)
+
+    raw = [text for text in said(records) if re.search(r"half_|2\*|_speed|_up\b", str(text))]
+    assert not raw
+    assert _outcome({"type": "movement", "distance_ft": "half_speed"}, numbers) == "it moves up to half its Speed"
