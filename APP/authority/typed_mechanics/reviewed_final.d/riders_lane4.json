@@ -1280,28 +1280,66 @@
   },
   "tianxia.talent.metal.conductor_s_palm_reaction_1_cp": {
    "text_sha256": "50b47b17f0a250514051f7097911ff49898b0e595501b8efc2132eab9a9d2a32",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "dice": {
-      "count": 1,
-      "sides": 10
-     },
-     "formula": "key+cl",
-     "on": "reduce the triggering damage"
+     "label": "Catch the projectile",
+     "answers": [
+      "hit"
+     ],
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "dice": {
+        "count": 1,
+        "sides": 10
+       },
+       "formula": "key+cl",
+       "on": "reduce the triggering damage"
+      }
+     ]
+    },
+    {
+     "label": "Turn the blow",
+     "answers": [
+      "missed"
+     ],
+     "effects": [
+      {
+       "type": "redirect_miss",
+       "range_ft": 5
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "Redirect a melee metal weapon attack that misses you into another enemy within 5 feet, or catch a metal projectile",
+    "trigger": "A melee metal weapon attack misses you, or a metal projectile hits you",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger_reading": {
-     "kind": "unsupported"
-    }
+    "source": "reviewed",
+    "trigger_reading": [
+     {
+      "kind": "hit",
+      "ranged_only": true,
+      "where": {
+       "of": [
+        "weapon"
+       ]
+      }
+     },
+     {
+      "kind": "missed",
+      "melee_only": true,
+      "where": {
+       "of": [
+        "weapon"
+       ]
+      }
+     }
+    ],
+    "modifies": null
    },
    "range": {
     "kind": "self",
@@ -1322,7 +1360,8 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.metal.core_metal_supremacy#dissonant_bell_break": {
    "text_sha256": "a792cb3bb7f5f0814ad46dd4e6784611eebe48a9129cf786d7b51b460a276ae7",

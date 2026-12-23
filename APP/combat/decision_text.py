@@ -725,11 +725,10 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
     metadata = {}
     if engine is not None:
         from .d20_rewrite import decision_text as rewrite_text
-        from .typed_reactions import payment_text
         from .typed_reactions import mode_text
         from .alternative_payments import description as spend_text
         for result in (describe(engine, context, rules), rewrite_text(engine, context, rules),
-                       payment_text(engine, context, rules), mode_text(engine, context, rules),
+                       mode_text(engine, context, rules),
                        spend_text(engine, context, rules)):
             if isinstance(result, dict):
                 metadata.update(result)

@@ -931,14 +931,31 @@
   },
   "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#laughing_qi_misdirection": {
    "text_sha256": "e8086297ebcc892bd5c6d30ead17231777e3fedef54e5c0b6c51f2ba467bb089",
-   "effects": [],
+   "effects": [
+    {
+     "type": "redirect_miss",
+     "otherwise": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 15,
+       "no_oa": true
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "trigger": "When an Off-Rhythm creature misses you with an attack roll",
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "missed",
+     "requires_mark": "Off-Rhythm"
+    },
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -946,8 +963,7 @@
     [
      {
       "resource": "martial_focus",
-      "amount": 1,
-      "amount_formula": null
+      "amount": 1
      }
     ]
    ],
@@ -958,7 +974,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#strike_from_the_missing_step": {
    "text_sha256": "1ca7b435bf46b3f62c0e3e7de71a11043e8bf4094ece37ce5cb724f30b08af2b",

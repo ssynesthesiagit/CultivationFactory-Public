@@ -152,3 +152,46 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
                                  payload={"checkpoint": "ATTACK_DECLARED", "protects": ally.entity_id})
             return {"source_id": row["feature_id"], "target_id": bystander.entity_id}
     return None
+
+
+# --- A missed attack turned on another creature ---
+# "Redirect the exact same attack roll against another creature": an answer to a miss whose effects hold ``redirect_miss``.
+# ``range_ft`` is how far from its owner the new target may stand; without one, the attack must be able to reach it.
+# ``on_hit`` and ``on_miss`` add to what the attack does to it; ``foes`` is how many it tries until it hits one;
+# ``otherwise`` is what the answer does when nobody is there.
+# typed_executor makes the attack again with that roll; a redirected attack is not redirected again.
+
+
+def turn_targets(engine: Any, reactor: Any, attacker: Any, spec: dict[str, Any], effect: dict[str, Any]) -> list[Any]:
+    """The foes a missed attack can be turned on, the weakest first."""
+    if spec.get("turned"):
+        return []
+    near, reach = (reactor, effect["range_ft"]) if effect.get("range_ft") else (attacker, spec.get("range_ft") or spec.get("reach_ft"))
+    return sorted((foe for foe in engine.state.actors.values()
+                   if foe.team_id != reactor.team_id and foe is not attacker and legal_target(engine, near, foe, reach)),
+                  key=lambda foe: (foe.current_hp, foe.entity_id))
+
+
+def answerable(engine: Any, reactor: Any, attacker: Any, spec: dict[str, Any], row: dict[str, Any]) -> bool:
+    """False for an answer that only turns the attack when there is nobody to turn it on."""
+    return all(effect.get("otherwise") or turn_targets(engine, reactor, attacker, spec, effect)
+               for effect in row.get("effects") or [] if effect.get("type") == "redirect_miss")
+
+
+def redirect_miss(ctx: Any, effect: dict[str, Any]) -> None:
+    from .needle import CHOICE, ask, checkpoint_id
+    from .typed_executor import run_effects
+
+    spec, attacker = ctx.typed["triggering_attack_spec"], ctx.target
+    foes = turn_targets(ctx.engine, ctx.actor, attacker, spec, effect)
+    if not foes:
+        run_effects(ctx, effect.get("otherwise") or [])
+        return
+    ids = [foe.entity_id for foe in foes]
+    picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "TURN", ctx.source), ctx.actor, CHOICE + "redirect_miss", ids,
+                 labels={foe.entity_id: foe.display_name for foe in foes}, name=ctx.action.display_name,
+                 prompt=f"{ctx.action.display_name}: choose who the missed attack strikes instead.")
+    first = (picked or ids)[0]
+    spec["turned_on"] = {**effect, "foes": [first, *(foe for foe in ids if foe != first)][:effect.get("foes") or 1]}
+    ctx.engine._append_event("ATTACK_RETARGETED", ctx.source, actor_id=attacker.entity_id, target_ids=(first,),
+        payload={"original_target_id": spec["resolved_target_id"], "attack_source_id": spec.get("source_definition_id"), "cover_bonus": 0})

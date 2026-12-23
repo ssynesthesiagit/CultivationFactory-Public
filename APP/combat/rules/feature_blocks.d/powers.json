@@ -122,6 +122,29 @@
      "use": 3
     }
    ]
+  },
+  "tianxia.talent.shield.extensive_defense_focus_no_action": {
+   "block": "reaction_economy",
+   "grant": "free",
+   "every_time": true,
+   "covers": {
+    "features": [
+     "SHIELD_BASE_ACTIVE_DEFENSE"
+    ]
+   },
+   "while_state": "extensive_defense",
+   "name": "Extensive Defense"
+  },
+  "tianxia.talent.shield.court_of_ten_thousand_turning_faces_domain": {
+   "block": "reaction_economy",
+   "grant": "extra",
+   "covers": {
+    "features": [
+     "SHIELD_BASE_ACTIVE_DEFENSE"
+    ]
+   },
+   "while_state": "court_of_turning_faces",
+   "name": "Court of Ten Thousand Turning Faces"
   }
  }
 }

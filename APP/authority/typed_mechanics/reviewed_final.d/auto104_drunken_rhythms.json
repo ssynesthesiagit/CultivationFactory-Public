@@ -12,8 +12,8 @@
      "no_oa": true
     },
     {
-     "type": "if_condition",
-     "condition": "off_rhythm",
+     "type": "if_marked",
+     "mark": "Off-Rhythm",
      "effects": [
       {
        "type": "rider_step",
@@ -277,25 +277,27 @@
    "modifier": null,
    "effects": [
     {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:66",
-     "on": "your next attack against it",
-     "origin": "parser",
-     "roll_target": {
-      "kind": "incoming_attack",
-      "preview": {
-       "group": "attack",
-       "kind": "attack"
+     "type": "on_event",
+     "event": "mark_applied",
+     "mark": "False Opening",
+     "watcher": "target",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
       }
-     },
-     "type": "advantage"
+     ]
     }
    ],
    "activation": {
     "economy": "passive",
-    "modifies": "Broken-Rhythm Strike",
+    "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "Creating a False Opening on a near-miss"
+    "source": "reviewed",
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -303,7 +305,73 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "DRUNKEN_STYLE_BASE_DRUNKEN_MASTER_TRAINING"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "on_event",
+        "event": "attacked",
+        "on": "self",
+        "by": "enemy",
+        "mark": "False Opening",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Off-Rhythm",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "hit",
+        "on": "self",
+        "by": "enemy",
+        "mark": "False Opening",
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "False Opening",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "missed",
+        "on": "self",
+        "by": "enemy",
+        "mark": "False Opening",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "self",
+          "roll_target": {
+           "kind": "attack",
+           "vs": true,
+           "next": true
+          },
+          "expires_on": "END_OF_SOURCE_NEXT_TURN"
+         },
+         {
+          "type": "spend_mark",
+          "mark": "False Opening",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.drunken_style.laughing_feint": {
    "text_sha256": "8f8f0ac65ca3b22006d44a96f9e8e6acbdbc6833254cd78d7b445d942652a2c4",

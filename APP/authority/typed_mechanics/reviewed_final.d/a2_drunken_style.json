@@ -4,13 +4,37 @@
   "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#afterimage_sway": {
    "text_sha256": "c7ad56ca0cd317b2fa178a9e0df15d7ea090895443aacb3bc58711147c2815d2",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "answered_with": [
+      "TAL_DRUNKEN_STYLE_SWAYING_GUARD"
+     ],
+     "by_within_ft": 30,
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "incoming_attack"
+       },
+       "shared_next_attack": true,
+       "on": "the next attack against you",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
-    "modifies": "Swaying Guard",
+    "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "you use Swaying Guard"
+    "source": "reviewed",
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -18,7 +42,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum": {
    "text_sha256": "8b5b5b5fc89a4783b6f68c52cc6895c2310ef9ac716bcb2975dbc7e9e15b87f3",
@@ -26,17 +50,15 @@
     {
      "type": "on_event",
      "event": "hit",
-     "watcher": "self",
      "mark": "Off-Rhythm",
      "effects": [
       {
        "type": "rider_step",
        "distance_ft": 5,
-       "no_oa_from_target": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:55"
+       "no_oa_from_target": true
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:55"
+     "by": "self"
     }
    ],
    "modifier": {

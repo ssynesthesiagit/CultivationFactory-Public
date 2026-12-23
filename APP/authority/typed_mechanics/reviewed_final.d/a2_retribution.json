@@ -8,7 +8,6 @@
     {
      "type": "on_event",
      "event": "hit",
-     "watcher": "self",
      "cause": "counterstrike",
      "effects": [
       {
@@ -17,21 +16,19 @@
        "ability": "STR_OR_DEX",
        "dc": "technique_save_dc",
        "target_choice": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:38",
        "on_fail": [
         {
          "type": "condition",
          "condition": "grappled",
          "applies_to": "target",
          "until_escape": true,
-         "hold_kind": "ordinary_physical",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:38"
+         "hold_kind": "ordinary_physical"
         }
        ],
        "on_success": []
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:38"
+     "by": "self"
     }
    ],
    "modifier": {

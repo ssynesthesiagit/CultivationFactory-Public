@@ -2001,8 +2001,9 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
     for trigger_match in matches:
         if len(options) >= 2:
             eligible = [index for index, option in enumerate(options)
-                        if trigger_match.kind in _TRIGGERING_ATTACK_KINDS
-                        or not _effects_need_triggering_attack(option.get("effects") or [])]
+                        if trigger_match.kind in (option.get("answers") or [trigger_match.kind])  # "redirect a miss, or catch a hit"
+                        and (trigger_match.kind in _TRIGGERING_ATTACK_KINDS
+                             or not _effects_need_triggering_attack(option.get("effects") or []))]
             if not eligible:
                 continue
             preset = option_index if option_index in eligible else eligible[
