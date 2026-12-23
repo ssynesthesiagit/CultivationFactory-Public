@@ -52,7 +52,6 @@ from app.models import (
     TabletopActRequest,
     TabletopSettingsRequest,
     TabletopCompositionRequest,
-    TabletopVersionRequest,
     TabletopRoutePreviewRequest,
     TabletopDestinationRequest,
     TabletopRouteCommitRequest,
@@ -2496,12 +2495,6 @@ def match_routes(seats, *, route_class=APIRoute):
     def tabletop_composition(match_id: str, body: TabletopCompositionRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.preview_composition(match_id, body.model_dump()))
 
-    @app.post("/api/tabletop/matches/{match_id}/composition/select-version")
-    def tabletop_select_version(match_id: str, body: TabletopVersionRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.select_ability_version(match_id,
-            body.model_dump(exclude={"menu_read"}),
-            body.menu_read.model_dump() if body.menu_read is not None else None))
-
     @app.post("/api/tabletop/matches/{match_id}/act")
     def tabletop_act(match_id: str, body: TabletopActRequest) -> dict[str, Any]:
         if body.composition is not None:
@@ -3078,6 +3071,9 @@ def create_app(
 
     app.state.schedule_character_library_summary_fill = _schedule_library_summary_fill
 
+    def _has_sheet(project_id: str) -> bool:
+        return (combat.combatant_library.install_root / project_id / "current.zip").is_file()
+
     @app.get("/api/character-library")
     def character_library() -> list[dict[str, Any]]:
         archived_project_ids = character_library_archives.archived_project_ids()
@@ -3165,6 +3161,7 @@ def create_app(
                     "path": ", ".join(identity["paths"]) or None,
                     "updated_at": project.get("updated_at"),
                     "can_export_gm": False,
+                    "has_sheet": _has_sheet(project_id),
                     "plain_summary": (
                         workflow.get("next_legal_action")
                         if isinstance(workflow, dict) and workflow.get("next_legal_action")
@@ -3206,6 +3203,7 @@ def create_app(
             result.append({
                 **(project or {"project_id": archived["project_id"]}),
                 "archived_at": archived["archived_at"],
+                "has_sheet": _has_sheet(archived["project_id"]),
             })
         return result + deletion_queue.hidden_cards()
 
@@ -3232,8 +3230,6 @@ def create_app(
         production_release.refresh(project_id)
         result = character_sheets.sheet(project_id)
         result["workflow"] = character_creation.recovery(project_id)
-        result["learning_choices_available"] = (
-            combat.combatant_library.install_root / project_id / "current.zip").is_file()
         # Display the same growth record as the table without altering either
         # the authenticated projection or the sealed portable install.
         from combat import table_advance
@@ -5071,7 +5067,7 @@ def create_app(
         if served is not None:
             return served
         response = await call_next(request)
-        if request.url.path.startswith(("/static/tabletop/", "/tabletop", "/story")) or request.url.path == "/play":
+        if request.url.path.startswith(("/static/tabletop/", "/tabletop", "/story")):
             response.headers.setdefault("Cache-Control", "no-cache")
         return response
 
@@ -5084,10 +5080,8 @@ def create_app(
         return static_build.response_for("/tabletop")  # the middleware serves it first; this keeps the route honest
 
     @app.get("/play", include_in_schema=False)
-    def mobile_play_page() -> FileResponse:
-        # Independent player surface; all fight operations use the existing table API.
-        return FileResponse(settings.root_dir / "static" / "play" / "play.html",
-                            headers={"Cache-Control": "no-cache"})
+    def mobile_play_page() -> Response:
+        return static_build.response_for("/play")  # served by the middleware, like /tabletop
 
     @app.get("/tabletop/sheet", include_in_schema=False)
     def tabletop_sheet_page() -> FileResponse:

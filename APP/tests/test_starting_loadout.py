@@ -230,7 +230,6 @@ def test_factory_grow_and_table_sheet_name_starting_weapon():
     assert "Gun" in doc["starting_loadout"]["note"]
     compiled = bundle(doc)
     assert sheet_summary(doc, bundle=compiled)["starting_loadout"]["note"] == doc["starting_loadout"]["note"]
-    assert "Starting equipment" in (ROOT / "static/app.js").read_text()
     assert "Starting equipment" in (ROOT / "static/tabletop/sheet.js").read_text()
 
 

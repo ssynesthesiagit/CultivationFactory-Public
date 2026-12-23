@@ -1,6 +1,7 @@
 {
  "_comment": "Synthetic GM-sheet snapshot fixture with catalog-derived records; identifiers are synthetic.",
  "schema_version": "TianxiaFoundry.OwnerCharacterSheet.v1",
+ "equipment": [],
  "identity": {
   "concept": "A curious apprentice who studies old maps and helps neighbors find safe paths.",
   "creature_type": "Humanoid",

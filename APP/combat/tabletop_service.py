@@ -274,6 +274,34 @@ def _map_section(path: Path) -> dict[str, Any]:
     return {**table_section(battlefield_as_map(arena)), "map_id": None, "objects": objects}
 
 
+@functools.lru_cache(maxsize=32)
+def _locked_displays(package: Path, _written: int, hashes: tuple[tuple[str, str], ...]) -> dict[str, dict[str, Any]]:
+    """The cards of these locked records. A package holds thousands of locks, so it is read once until it is written again."""
+    import io
+    import zipfile
+
+    from character_creation.constructed_arts.records import render_constructed_art_display
+    from contracts.canonical import canonical_record_hash
+    from portable_character.service import PROJECT_MEMBER
+
+    with zipfile.ZipFile(package) as installed:
+        if PROJECT_MEMBER not in installed.namelist():
+            return {}
+        with zipfile.ZipFile(io.BytesIO(installed.read(PROJECT_MEMBER))) as project:
+            records = json.loads(project.read("locked-records.json"))
+
+    wanted, displays = dict(hashes), {}
+    for record in records:
+        record_id = record["record_id"]
+        # The projection commits to the full record, including the typed design policy. Never read that policy
+        # from another revision.
+        if record_id in wanted and canonical_record_hash(record) == record.get("record_hash") == wanted[record_id]:
+            display = render_constructed_art_display(record)
+            if display is not None:
+                displays[record_id] = display["display_projection"]
+    return displays
+
+
 class TabletopService:
     def __init__(self, combat: Any, data_root: Path):
         self.combat = combat
@@ -1388,9 +1416,8 @@ class TabletopService:
         from .critical_attacks import presentation as modifier_presentation
         modifier_presentation(menu, engine, out)
         if menu is not None and menu.get("manual"):
-            from .option_composition import manifest, version_manifest
+            from .option_composition import manifest
             menu["composition"] = manifest(menu, engine)
-            menu["augment_versions"] = version_manifest(engine, menu.get("actor_id"))
         return out
 
     @staticmethod
@@ -1922,17 +1949,6 @@ class TabletopService:
         from .option_composition import preview
         try:
             return preview(self, match_id, payload)
-        except ValueError as exc:
-            raise TabletopError("TABLETOP_OPTION_INVALID", str(exc), 422) from exc
-
-    @_notify_driver
-    @_one_at_a_time
-    @_pending_writer
-    def select_ability_version(self, match_id, payload, menu_read=None):
-        """General player chooser: journal an exact augment set and aim it in place."""
-        from .option_composition import select_version
-        try:
-            return select_version(self, match_id, payload, menu_read)
         except ValueError as exc:
             raise TabletopError("TABLETOP_OPTION_INVALID", str(exc), 422) from exc
 
@@ -2593,65 +2609,21 @@ class TabletopService:
         sheet = overlay_owner_current_rules(sheet)
         given = OwnerItemStore(self.combat.userdata_root / "owner_items")
         saved = self.buttons.get(project_id)
-        # General sheet compilation cache: every authored input participates.
-        # Return copies because view enrichers add metadata.
-        # Preset values are intentionally separate from the compiled rules.
-        import copy
-        # Authored sheet metadata may contain decimal purchase budgets. This
-        # view cache never stores those values in the integer-only fight log.
-        from app.core import sha256_json
-        items = given.items(project_id)
-        compile_inputs = {key: saved.get(key) for key in ("powering", "reactions", "granted_aspects", "summons", "left_behind", "attuned")}
-        cache_key = sha256_json([sheet, items, compile_inputs])
-        cache = getattr(self, "_sheet_compile_cache", OrderedDict())
-        cached = cache.get(project_id)
-        if cached and cached[0] == cache_key:
-            return sheet, copy.deepcopy(cached[1]), sheet_summary(sheet, bundle=cached[1])
-        bundle = compile_character(sheet, actor_id=FACTORY_PREFIX + project_id, owner_items=items,
+        bundle = compile_character(sheet, actor_id=FACTORY_PREFIX + project_id, owner_items=given.items(project_id),
                                    powering=saved.get("powering") or {}, reaction_plan=saved.get("reactions") or None,
                                    granted_aspects=saved.get("granted_aspects") or None, summon_plan=saved.get("summons") or None,
                                    left_behind=saved.get("left_behind") or None,
                                    attuned=saved["attuned"] if isinstance(saved.get("attuned"), list) else None)
-        cache[project_id] = (cache_key, copy.deepcopy(bundle))
-        cache.move_to_end(project_id)
-        while len(cache) > 16:
-            cache.popitem(last=False)
-        self._sheet_compile_cache = cache
         return sheet, bundle, sheet_summary(sheet, bundle=bundle)
 
     def _installed_forged_displays(self, project_id: str, sheet: dict[str, Any]) -> dict[str, dict[str, Any]]:
         """Render projected techniques from the matching locks in the installed package."""
-        rows = sheet.get("forged_techniques")
-        if not isinstance(rows, list):
-            return {}
-        hashes = {row["record_id"]: row["record_hash"] for row in rows
-                  if isinstance(row, dict) and row.get("record_id") and row.get("record_hash")}
+        hashes = tuple((row["record_id"], row["record_hash"]) for row in sheet.get("forged_techniques") or []
+                       if isinstance(row, dict) and row.get("record_id") and row.get("record_hash"))
         if not hashes:
             return {}
-
-        import io
-        import zipfile
-
-        from character_creation.constructed_arts.records import render_constructed_art_display
-        from contracts.canonical import canonical_record_hash
-        from portable_character.service import PROJECT_MEMBER
-
-        with zipfile.ZipFile(self.combat.require_factory_character(project_id)) as package:
-            if PROJECT_MEMBER not in package.namelist():
-                return {}
-            with zipfile.ZipFile(io.BytesIO(package.read(PROJECT_MEMBER))) as project:
-                records = json.loads(project.read("locked-records.json"))
-
-        displays = {}
-        for record in records:
-            record_id = record["record_id"]
-            # The projection commits to the full record, including the typed
-            # design policy. Never read that policy from another revision.
-            if record_id in hashes and canonical_record_hash(record) == record.get("record_hash") == hashes[record_id]:
-                display = render_constructed_art_display(record)
-                if display is not None:
-                    displays[record_id] = display["display_projection"]
-        return displays
+        package = self.combat.require_factory_character(project_id)
+        return _locked_displays(package, package.stat().st_mtime_ns, hashes)
 
     def sheet(self, project_id: str) -> dict[str, Any]:
         _sheet, bundle, summary = self._bundle_and_summary(project_id)
@@ -2690,6 +2662,7 @@ class TabletopService:
                 # A saved or edited button's own words are authoritative: no printed-record digest is attached,
                 # so its card shows that text in full (SOL192 review).
             presented.append({**button, "hover": hover})
+        from character_creation import feature_choices
         from character_sheet.current_rules import overlay_constructed_art_display
 
         display_sheet = overlay_constructed_art_display(
@@ -2715,6 +2688,7 @@ class TabletopService:
         return {
             "schema": "TianxiaTabletopSheet.v1",
             "library": library,
+            "choices": feature_choices.shown(_sheet),
             "project_id": project_id,
             "actor_id": FACTORY_PREFIX + project_id,
             "attack_modifier_rows": sheet_rows(self, project_id, bundle),
@@ -2773,11 +2747,23 @@ class TabletopService:
         from factory_authoring.owner_items import OwnerItemStore
 
         from .factory_compiler import equipment_list
+        from .treasure_equipment import given_item_key, wondrous_equipment
 
-        listing = equipment_list(sheet, OwnerItemStore(self.combat.userdata_root / "owner_items").items(project_id),
-                                 attuned, left_behind=left_behind)
+        owned = OwnerItemStore(self.combat.userdata_root / "owner_items").items(project_id)
+        listing = equipment_list(sheet, owned, attuned, left_behind=left_behind)
         chosen = set(left_behind)
-        return {**listing, "items": [{**item, "left_behind": item["key"] in chosen} for item in listing["items"]]}
+        kit = next((row["starting_kit"] for row in sheet["equipment"] if row.get("starting_kit")), {})
+        treasures = {**dict(wondrous_equipment(kit, owned)), **{given_item_key(index, item): item["record"] for index, item in enumerate(owned)},
+                     "treasure_weapon": kit.get("resolved_treasure_weapon"), "treasure_armor": kit.get("resolved_treasure_armor")}
+
+        def rules(row: dict[str, Any] | None) -> str:
+            """What a treasure does, as printed: its own text, its material, then each enchantment."""
+            row = row or {}
+            added = [f"**{one['name']}.** {one['text']}" for one in [*(row.get("enchantments") or []), *(row.get("enhancements") or [])]]
+            return "\n\n".join(filter(None, [row.get("text"), (row.get("material") or {}).get("property_text"), *added]))
+
+        return {**listing, "coin_cc": kit.get("coin_cc"), "trinkets": [row["text"] for row in kit.get("trinkets") or []],
+                "items": [{**item, "left_behind": item["key"] in chosen, "text": rules(treasures.get(item["key"]))} for item in listing["items"]]}
 
     def save_attunement(self, project_id: str, keys: list[str] | None) -> dict[str, Any]:
         """Attune to these treasures (owner 2026-09-28): at most four slots; an unattuned treasure fights as its base
@@ -2953,8 +2939,9 @@ class TabletopService:
             "body_refining_key_abilities": key_choices,
             "pending_feature_choices": feature_choices.acquisition_menu(sheet),
             "known_feature_choices": feature_choices.known_acquisitions(sheet),
-            "level_up": table_levelup.planning_menu(sheet, talents, saved, self._catalog_insights(),
-                                                    primary_method_id=primary_method_id),
+            "level_up": {**table_levelup.planning_menu(sheet, talents, saved, self._catalog_insights(),
+                                                       primary_method_id=primary_method_id),
+                         "built": table_levelup.built_levels(base)},
             "method_change": table_method.menu(sheet, saved, primary_method_id),
             "sources": ["campaign", "manual", "jade tablet"],
             "source_learning": [],

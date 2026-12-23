@@ -588,6 +588,7 @@ export function bindTipTargets(card, root = null, {selector = "[data-tip]", dela
   on("click", event => {
     const element = event.target?.closest?.(selector);
     if (element?.hasAttribute("data-tip-click")) { cancelPending(); show(element); }
+    else if (element?.tagName === "BUTTON") { cancelPending(); if (card.trigger === element) card.close(); } // pressed: its answer comes next
   });
   on("keydown", event => {
     const element = event.target?.closest?.(selector);

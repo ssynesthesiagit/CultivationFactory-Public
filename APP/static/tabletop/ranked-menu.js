@@ -1,7 +1,6 @@
 // Shared slot contract from combat/menu_rank.py. No legality or scoring in UI.
 import {movementVerb, routeText} from './flight-ui.js?v=rel6-2';
 import {ECONOMY_SLOTS, economySlot} from './action-economy.js';
-import {bindPress} from './kept-bar.js?v=speedreuse2-3';
 import {sourceRankId, rankedIds} from './assisted-menu.js';
 import {renderVariantGroups, variantActionLabel} from './attack-groups.js?v=variants1';
 const movementDetail = move => `${routeText(move)}${move.hazard_exposure ? ' · Warning: this route crosses a known hazard.' : ''}`;
@@ -45,8 +44,7 @@ export function renderRankedMenu(menu, {doc = document, onAct, onMove, onSource,
       detail.textContent = row.detail;
       button.appendChild(label); button.appendChild(detail);
       button.dataset.tip = row.move ? row.detail : (row.group.description || row.detail);
-      bindPress(button, async function () {
-        const button = this;
+      button.addEventListener('click', async () => {
         if (button.disabled) return;
         if (row.group && !row.option) {
           const detail = button.querySelector('small');
@@ -85,14 +83,12 @@ export function renderRankedMenu(menu, {doc = document, onAct, onMove, onSource,
     if (rest.length) {
       const more = doc.createElement('button');
       more.type = 'button';
+      more.className = 'btn';
       more.textContent = `More… (+${rest.length})`;
-      // A kept bar copies this handler from the newest menu (copySelection) and runs it on the live button (`this`),
-      // so the revealed rows go into the bar that holds that button and carry the newest candidate ids.
-      bindPress(more, function () {
-        const box = this.parentNode;
+      more.addEventListener('click', () => {
         const all = renderVariantGroups(doc, [...ranked, ...rest], makeButton);
-        [...box.children].forEach(child => child.remove());
-        all.forEach(child => box.appendChild(child));
+        [...buttons.children].forEach(child => child.remove());
+        all.forEach(child => buttons.appendChild(child));
       });
       buttons.appendChild(more);
     }

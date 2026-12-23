@@ -16,15 +16,19 @@
 //   ...#thrown                                       the thrown delivery of the same weapon
 //   ....batter / ...#thrown.batter                   the Batter special attack (melee or thrown delivery)
 //   ...+<hash>                                       an add-on such as Brutal Strike (row.variant_of names its base)
+//   ...+free<n>                                      the same attack without its Action, while something grants that
+//   ...+<state>                                      the same attack as a form changes it, in place of the usual one
 //   ....rider.<hash>.on.toggle                       a talent that changes the attack (row.parent names its base)
 //   ....attack_action_rest                           one more attack of a started Attack action (combat/ext/special_attacks.py)
 //   ....attack_action_begin                          start the Attack action with one attack, choosing the rest as you go
 
-const ADD_ON = /\+[0-9a-f]{6,}$/;
+const ADD_ON = /\+([0-9a-f]{6,})(?=[.#]|$)/;
+const FREE = /\+free\d+$/;
+const FORM = /\+[a-z0-9]+_[a-z0-9_]+(?=[.#]|$)/;
 const REST = /\.attack_action_rest$/;
 const BEGIN = /\.attack_action_begin$/;
 const COPY = /\.copy(\d+)$/;
-const PARENTHETICAL = /\s*\((?:rest of the Attack action|one attack; choose the rest|replace remaining attacks)\)\s*$/i;
+const PARENTHETICAL = /\s*\((?:rest of the Attack action|one attack; choose the rest|replace remaining attacks|free)\)\s*$/i;
 
 // The source id a button stands for, without the "act:" the sheet and the bar put in front of it.
 export function attackSource(row) {
@@ -40,15 +44,18 @@ export function variantSource(row) {
   return id.replace(/^act:/, "");
 }
 
+// The ability a compiled version ("...+<hash>") belongs to; for any other row its own source.
+export const plainSource = row => attackSource(row).replace(ADD_ON, "");
+
 // The parts of one attack source id. Every field is read-only: callers never rebuild an id from them.
 export function readAttack(source) {
   const text = String(source || "");
   const rest = REST.test(text);
   const begin = BEGIN.test(text);
-  let body = text.replace(REST, "").replace(BEGIN, "");
-  const add = ADD_ON.exec(body);
-  const addOn = add ? add[0].slice(1) : "";
-  if (add) body = body.slice(0, -add[0].length);
+  const free = FREE.test(text);
+  let body = text.replace(REST, "").replace(BEGIN, "").replace(FREE, "").replace(FORM, "");
+  const addOn = ADD_ON.exec(body)?.[1] || "";
+  body = body.replace(ADD_ON, "");
   let batter = false;
   if (/\.batter$/.test(body)) { batter = true; body = body.slice(0, -".batter".length); }
   const hash = body.indexOf("#");
@@ -63,7 +70,7 @@ export function readAttack(source) {
   const copyMatch = COPY.exec(body);
   const copy = copyMatch ? Number(copyMatch[1]) : 1;
   const family = copyMatch ? body.slice(0, -copyMatch[0].length) : body;
-  return {source: text, family, copy, batter, thrown, variant, addOn, rider: rider ? rider[1] : "", rest, begin};
+  return {source: text, family, copy, batter, thrown, variant, addOn, rider: rider ? rider[1] : "", rest, begin, free};
 }
 
 // The weapon's (or ability's) own name, read off the row label: never off an id, so a renamed record still reads.
@@ -143,12 +150,6 @@ export function groupAttackRows(rows) {
 // "Melee 5 ft / Thrown 120 ft / Batter": the chip's own name, then only the numbers that differ from the weapon's
 // plain attack (its reach is always worth reading, so the range is always there).
 export function chipLabel(group, chip) {
-  if (chip.mode.addOn) {
-    const named = chip.rows[0]?.modifier?.name;
-    if (named) return "+ " + named;
-    const tail = /\+ ([^+]*)$/.exec(String(chip.rows[0]?.label || ""));
-    return "+ " + (tail ? tail[1] : chip.mode.addOn).trim();
-  }
   if (chip.mode.variant) {
     // A structured variant (VARIANTS26) names its own choices; the id token is only the fallback for a row compiled
     // before that identity existed, so a chip never shows a player a code name such as "integrated con".
@@ -165,23 +166,6 @@ export function chipLabel(group, chip) {
   if (chip.mode.batter) return chip.mode.thrown ? "Batter (thrown)" : "Batter";
   if (chip.mode.thrown) return "Thrown";
   return groupHasThrown(group) ? "Melee" : "Attack";
-}
-
-// The numbers under the chip name: its reach always, then only what differs from the weapon's plain attack, so the
-// same numbers are never printed twice on one group. An add-on (Brutal Strike) prints the numbers the rules lane
-// already put on its row; this file never reads rules text to invent one.
-export function chipDetail(group, chip) {
-  const row = chip.rows[0] || {};
-  const detail = row.detail || {};
-  const base = (group.baseRow && group.baseRow.detail) || {};
-  const parts = [];
-  if (detail.range) parts.push(String(detail.range));
-  if (detail.to_hit && detail.to_hit !== base.to_hit) parts.push(String(detail.to_hit).replace("-", "\u2212") + " to hit");
-  if (detail.save && detail.save !== base.save) parts.push(String(detail.save));
-  if (detail.damage && detail.damage !== base.damage) parts.push(String(detail.damage));
-  if (Number(detail.attacks) > 1) parts.push(detail.attacks + " attacks");
-  if (detail.cost) parts.push(String(detail.cost));
-  return parts.join(" \u00b7 ");
 }
 
 // Which row a plain click on this chip sends: the whole Action if the Action is still free, else the next attack of
@@ -211,7 +195,6 @@ export function chipAsk(choice) {
 // number it cannot know (a reload in the middle of a turn).
 export function attackTally(group, {usable = () => true, spent = 0} = {}) {
   const attacks = Math.max(1, ...group.rows.map(row => Number(row.detail?.attacks) || 0));
-  const copiesUsed = [...group.copies.keys()].filter(copy => group.copies.get(copy).some(row => usable(row)));
   const plain = group.chips.find(chip => chipRank(chip) === 0) || null;
   const full = plain ? Boolean(chipChoice(plain, usable).full) : false;
   const rest = group.rows.some(row => readAttack(attackSource(row)).rest && usable(row));
@@ -221,46 +204,8 @@ export function attackTally(group, {usable = () => true, spent = 0} = {}) {
   else if (full) { left = attacks; known = true; }
   else if (rest) { left = Math.max(0, attacks - Math.max(1, spent)); known = spent > 0; }
   else { left = 0; known = true; }
-  return {attacks, copiesUsed: copiesUsed.length, copies: group.copies.size, left, known, full, rest};
+  return {attacks, left, known, full, rest};
 }
-
-// The complete view of one group for a surface to draw: nothing here is DOM, so the sheet and the bar draw the same
-// reading and the tests can run it without a browser.
-export function attackGroupView(group, {usable = () => true, spent = 0} = {}) {
-  const tally = attackTally(group, {usable, spent});
-  const chips = group.chips.map(chip => {
-    const choice = chipChoice(chip, usable);
-    const row = choice.row || chip.rows[0] || null;
-    return {
-      key: chip.key, kind: chip.mode.addOn ? "addon" : "attack",
-      label: chipLabel(group, chip), detail: chipDetail(group, chip),
-      rows: chip.rows, selection: choice, ask: chipAsk(choice),
-      row, rowId: row?.id || null, available: choice.available,
-      source: row ? "act:" + attackSource(row) : null,
-    };
-  });
-  const bases = new Map(chips.filter(chip => chip.kind === "attack").map(chip => [chip.key, chip]));
-  const top = [];
-  for (let i = 0; i < chips.length; i++) {
-    const chip = chips[i];
-    if (chip.kind === "attack") { chip.addons = []; top.push(chip); continue; }
-    const base = bases.get(chipKeyOf({...group.chips[i].mode, addOn: ""}));
-    if (base) base.addons.push(chip); else top.push(chip);
-  }
-  for (const chip of bases.values()) {
-    const names = chip.addons.map(addon => String(addon.row?.modifier?.name || ""));
-    const separator = names[0]?.indexOf(": ") ?? -1;
-    const family = separator > 0 ? names[0].slice(0, separator) : "";
-    chip.addonFamily = family && names.every(name => name.startsWith(family + ": ")) ? family : "";
-    if (chip.addonFamily) {
-      chip.addons.forEach((addon, i) => { addon.choice = names[i].slice(family.length + 2); });
-    }
-  }
-  return {key: group.key, name: group.name, rows: group.rows, chips: top, tally,
-    copies: tally.copies, copiesUsed: tally.copiesUsed,
-    left: tally.left, leftKnown: tally.known, attacks: tally.attacks};
-}
-
 
 // Structured ability families reuse this module and the existing attack-card/chip
 // presentation. Unlike legacy weapon ids, variant identity is NEVER parsed.

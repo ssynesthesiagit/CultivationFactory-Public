@@ -34,7 +34,7 @@ export class InstantToggles {
       const actor = menu.actor_id, key = group && `act:${group.source_definition_id}`;
       const before = app.state?.button_states?.[actor]?.[key];
       const flip = value => render({...app.state, button_states: {...app.state.button_states,
-        [actor]: {...app.state.button_states?.[actor], [key]: value}}}, {keepBar: true});
+        [actor]: {...app.state.button_states?.[actor], [key]: value}}});
       if (instant) flip({...before, active: !before?.active});
       try {
         const result = await execute(candidateId, route, instant);

@@ -5,10 +5,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {installDOM} from './objects_dom_stub.mjs';
 import {tabletopBindings} from './tabletop_bindings.mjs';
-import {renderRankedMenu} from '../static/tabletop/ranked-menu.js';
 import {menuInspectionKey} from '../static/tabletop/assisted-menu.js';
-import {bindPress} from '../static/tabletop/kept-bar.js?v=speedreuse2-3';
-import {economySections, economyPills} from '../static/tabletop/action-economy.js';
 import {heightControl, heightFeet, flightText, movesAtHeight, heightMovement,
   roofLevelsAt, movementVerb, routeText, movementControl, startHeightLevel, appendTip} from '../static/tabletop/flight-ui.js';
 
@@ -17,11 +14,6 @@ function declaration(name) {
   const start = source.search(new RegExp(`(?:async )?function ${name}\\(`));
   assert.ok(start >= 0, `${name} is production code`);
   return source.slice(start, source.indexOf('\n}', start) + 2);
-}
-function exportedDeclaration(name) {
-  const start = source.search(new RegExp(`export function ${name}\\(`));
-  assert.ok(start >= 0, `${name} is production code`);
-  return source.slice(start, source.indexOf('\n}', start) + 2).replace(/^export /, '');
 }
 const p = (x, y = 3, z = 2) => ({x, y, z});
 const events = sequence => ({events: [{event_sequence: sequence}], last_sequence: sequence});
@@ -51,7 +43,10 @@ function harness({flying = true} = {}) {
     floors: [{style: 'wood', cells: [[3, 3], [4, 3]]}]},
     setHighlights: value => { h.highlights = value; },
     setMovementExplanation: value => { h.explanation = value; }};
-  const bindings = {...tabletopBindings, app, document, board, refreshSequence: 0, bindPress, menuInspectionKey,
+  // The bar's own part of a turn is under test; the character's abilities stand empty.
+  const {h: make} = tabletopBindings, controls = make('div');
+  const dock = {note: make('span'), controls, ranked: make('div'), view: {update() {}}, node: make('div', null, controls)};
+  const bindings = {...tabletopBindings, dockFor: () => dock, assist() {}, liveOf: row => row, pausedNote: () => '', app, document, board, refreshSequence: 0, menuInspectionKey,
     $: selector => document.querySelector(selector), enc: value => value,
     currentViewer: () => ({ready: h.ready}),
     presentation: () => ({current_actor_id: 'a'}), actorById: () => actor,
@@ -59,7 +54,6 @@ function harness({flying = true} = {}) {
     sheetFor: async () => ({buttons: []}), movementLeft: () => '30 ft',
     heightControl, heightFeet, flightText, movesAtHeight, heightMovement,
     roofLevelsAt, movementVerb, routeText, movementControl, startHeightLevel, appendTip,
-    renderRankedMenu, economySections, economyPills,
     handleUnavailableFight: async () => false, invalidateTargeting() {}, isManualActor: () => true, automaticSlot: actor => actor && actor.active === false,
     renderTokens() {}, gmNotice() {}, hint() {},
     toast: message => messages.push(message),
@@ -83,12 +77,12 @@ function harness({flying = true} = {}) {
       throw new Error(`Unexpected request ${url}`);
     },
   };
-  const names = ['renderActionBar', 'moveHeight', 'selectedMoves', 'renderHighlights', 'onCellClick',
+  const names = ['renderActionBar', 'dockControls', 'moveHeight', 'selectedMoves', 'renderHighlights', 'onCellClick',
     'moveTo', 'refuseCoveredView', 'withReactions', 'resumePendingAction', 'act', 'appendReactionAnswer',
-    'draftOptionRows', 'useGroup', 'renderItemsPanel', 'renderShapePanel', 'buttonDetail', 'reasonFor', 'runButton',
-    'costTag', 'autoStep', 'setControl'];
+    'draftOptionRows', 'useGroup', 'renderItemsPanel', 'runButton',
+    'autoStep', 'setControl'];
   const controller = new Function(...Object.keys(bindings),
-    ['let menuLoadingTimer = null;', 'let menuLoadingActor = null;', ...names.map(declaration), exportedDeclaration('appendActionBarRankedChoice')].join('\n')
+    names.map(declaration).join('\n')
       + `\nreturn {${names.join(',')}};`)(...Object.values(bindings));
   return Object.assign(h, controller, {document, async choose(mode) {
     await controller.renderActionBar();

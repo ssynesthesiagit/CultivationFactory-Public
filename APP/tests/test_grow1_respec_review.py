@@ -34,8 +34,8 @@ def history(selections):
             for cl, row in selections
         ],
         "levels": [{"cl": cl, "earned_feature_occurrences": [
-            {"selection": deepcopy(row)}, {"selection": deepcopy(row)}
-        ]} for cl, row in selections],
+            {"display_name": "Choice", "selection": deepcopy(row)}, {"display_name": "Choice", "selection": deepcopy(row)}
+        ], "talent_record_ids_gained": [], "ability_scores_after": {}, "hp": {"max_after_level": 9}} for cl, row in selections],
     }
 
 

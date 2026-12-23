@@ -682,7 +682,7 @@ def escape_choices(info: dict[str, Any]) -> list[Any] | None:
                 parameters={"typed": {"effects": [{"type": key, "bonus": bonus,
                     "check_ability": ability, "check_skill": skill}], "numbers": info["numbers"],
                     "duration": {"kind": "instant"}, "riders": []}, "expected_damage": 1,
-                    "requires_condition": held, "scoped_check_sources": sources,
+                    "requires_condition": held, "basic": True, "scoped_check_sources": sources,
                     "scoped_check_hazards": list(hazards)}))
     return out
 

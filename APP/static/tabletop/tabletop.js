@@ -11,27 +11,25 @@ import {api, enc} from "./api.js?v=menuspeed6f3";
 import {InstantToggles} from './instant-toggle.js';
 import {combineLightPayloads} from "./light_layer.js";
 import {compactStatePath, expandMovementGrid} from './movement-grid.js?v=menuspeed6f3';
-import {OptionDraft, draftButtonStates, overlayButtonStates} from "./option-composition.js?v=optdraft1";
+import {OptionDraft} from "./option-composition.js?v=optdraft1";
+import {createFight, createPips, createVitals} from "./character-sheet.js?v=onesheet4";
+import {h, loadTips} from "./dom.js?v=onesheet4";
+import {conditionText, conditionTone, liveActor, NO_SHEET, shownCondition} from "./live-state.js?v=onesheet4";
 import {doorMenu} from "./door-interaction.js";
 import {renderRankedMenu} from "./ranked-menu.js?v=embedmenus-3";
 import {expandSource, checkMove, retainMenuInspection, menuInspectionKey, moveKey, copyMoveInspection} from './assisted-menu.js';
-import {economySections, economyPills} from "./action-economy.js";
-import {attackGroupView, groupAttackRows, renderVariantGroups} from "./attack-groups.js?v=variants1";
+import {renderVariantGroups} from "./attack-groups.js?v=variants1";
 import {heightControl, heightFeet, flightText, movesAtHeight, heightMovement, startHeightLevel, roofLevelsAt, movementVerb, routeText, movementControl, appendTip} from "./flight-ui.js?v=rel6-2";
 import {renderFightSetup} from "./fight-setup-prompt.js?v=setupgate1";
 import {foldSummary, mapObjectFeed, summaryPieces} from "./feed-presentation.js?v=feedsummary1";
-import {rollModeHover, rollModeLabel, rollModeWord} from "./roll_mode_display.js?v=rollreason1";
-import "../sheet_view_model.js?v=sol192";
+import {rollModeHover, rollModeLabel} from "./roll_mode_display.js?v=rollreason1";
 import {concentrationCard} from "./concentration.js?v=sol179";
 import {renderInformation} from "./information.js?v=bloodsense-1";
-import {layoutText} from "./presentation.js?v=mmx104r2";
-import {glossaryDefinitions, installGlossary, resourceText} from "./newcomer.js?v=olddata1";
-import { cleanRules, actionHoverText, actionTipCard, renderTipCard, rulesTextFor, riderNotice, additionalRuleText } from "./rules.js?v=onesheet1";
-import {bindTipTargets, createHoverCard} from "./hovercard.js?v=barheight-3";
+import {glossaryDefinitions, installGlossary} from "./newcomer.js?v=olddata1";
+import {cleanRules, riderNotice} from "./rules.js?v=onesheet4";
+import {bindTipTargets, createHoverCard} from "./hovercard.js?v=barheight-4";
 import {decisionChanged} from "./pending-decision.js?v=live-b3";
 import {offerSavedFightRemoval} from "../saved_fight_unavailable.js?v=p20261010-06";
-import { markActive } from "./active.js?v=c1-4";
-import { bindPress, reconcileBar } from "./kept-bar.js?v=noactreload1-walllookf5";
 import {CELL, createBoard, initials, treeCells} from "./board.js?v=routernl1-route-newlines-ruler4-attacklist1-3-aimslow1-barheight3-setupgate1-walllookf5-variantpick1-auralayer1-feedsummary1";
 import {opacityGrid, lineOfSight, perceivedCells, perceivedObjects, tokenHiddenByFog, tokenSensePresentation, wallCells, centerlineTerrain} from "./vision.js?v=rel6-2";
 import {wallSightCells} from "./zones.js?v=sol124-r25x2";
@@ -60,7 +58,8 @@ installGlossary();
 // same card as the map's zone and token cards, so all of them wait, keep still while the pointer travels onto them,
 // scroll, take a selection, and close on Escape. The words are unchanged; only the way they are shown moved.
 const hoverCard = createHoverCard({doc: document, win: window});
-const tableTipTargets = bindTipTargets(hoverCard, document, {glossary: text => glossaryDefinitions(text, false)});
+bindTipTargets(hoverCard, document, {glossary: text => glossaryDefinitions(text, false)});
+void loadTips();
 
 const $ = selector => document.querySelector(selector);
 const TEAM_COLORS = ["var(--team-0)", "var(--team-1)", "var(--team-2)", "var(--team-3)"];
@@ -69,44 +68,12 @@ const FACTORY = "actor:factory.";
 // A use that recorded nothing but these ran no rules of its own: its GM note is shown as a toast (gmNotice).
 const GM_ONLY_EVENTS = new Set(["REACTION_WINDOW_OPENED", "INTENT_ACCEPTED", "RESOURCE_SPENT", "TURN_ENDED", "MATCH_CREATED", "GM_RIDER"]);
 
-// What each condition does, loaded once from /api/tabletop/conditions; the hover card and the mini sheet's condition pills show it.
+// What each condition does, loaded once from /api/tabletop/conditions; the hover cards of tokens and conditions show it.
 const conditionInfo = {rows: {}, loading: null};
 function loadConditionInfo() {
   conditionInfo.loading ||= fetch("/api/tabletop/conditions").then(response => (response.ok ? response.json() : null))
-    .then(body => { conditionInfo.rows = body?.conditions || {}; if (app.state) { renderTokens(); } }).catch(() => {});
+    .then(body => { conditionInfo.rows = body?.conditions || {}; if (app.state) { renderTokens(); renderInspector(); } }).catch(() => {});
   return conditionInfo.loading;
-}
-// Bookkeeping conditions are not shown as conditions: a dropped item lies on the map, and being back under capacity
-// is simply normal Speed (combat/carry.py). Encumbered is shown.
-// A mark named after a benefit ("Temporary Hit Point") is a misread line of a technique's text, not a mark any rule reads
-// (owner 2026-09-28, Bell Strike): it is not shown.
-// A player's standing pick for a choose-one ability ("Hammer Rebuke: <choice>", "... _choice") is a setting, not a condition.
-const shownCondition = row => !row?.hidden && !/\.(dropped_item|unburdened|shaping|augments|[a-z_]+_(?:choice|pick)|destruction_(?:blast|tether)_type|open_the_gate)$/.test(String(row?.condition_id || ""))
-  && !/^condition:typed\.mark\.temporary_hit_points?\./.test(String(row?.condition_id || ""));
-// Buffs green, hindrances red, bookkeeping grey.
-//
-// The table decides this, in combat/condition_tone.py, and ships the answer as each condition's `tone` ("harmful",
-// "beneficial" or "neutral"), worked out from what the condition does to the creature carrying it and from which side
-// applied it. It used to be worked out here from three hand-kept lists of condition names, which is how an enemy's
-// "Lethargic" came out green: the list had never been told about that condition. One answer, read by every surface.
-const TONE_MEANING = {harmful: "red: this works against it", beneficial: "green: this helps it", neutral: "grey: a note for play"};
-function conditionTone(row) {
-  const tone = String(row?.tone || "");
-  return tone in TONE_MEANING ? tone : "harmful";  // a condition whose tone is unknown is read as a drawback
-}
-function conditionText(row) {
-  const what = conditionTextBody(row);
-  if (!what) return "";
-  return `${what}. Pill colour: ${TONE_MEANING[conditionTone(row)]}.`;
-}
-function conditionTextBody(row) {
-  const key = String(row?.condition_id || "").split(".").pop();
-  if (row?.detail) return row.detail;  // what an area's talent does to those inside (Numbing Darkness)
-  const info = conditionInfo.rows[key];
-  if (!info) return "";
-  if (info.player_card) return info.player_card.text;
-  const lines = (info.mechanics || []).map(line => line.replace(/\.$/, ""));
-  return [lines.join("; "), info.reading].filter(Boolean).join(". ");
 }
 // The combat log follows new entries unless the owner has scrolled up to read (settleFeed below).
 const feedFollow = {on: true, unseen: 0};
@@ -115,7 +82,7 @@ const app = {
   instantToggles: new InstantToggles(),
   selected: new Set(), pendingTurnSelection: null, fog: DEFAULT_FOG_VIEW, explored: null, fogGeometryKey: "", fogPolygons: [], dice: null, diceOn: true, speed: 0.7,
   viewerKey: "", viewerPromptKey: "",
-  targeting: null, mapPick: null, showMoves: true, sheets: new Map(), hoverCell: null, dragMove: null, mapKey: "", opaqueKey: "",
+  targeting: null, mapPick: null, showMoves: true, sheets: new Map(), docks: new Map(), inspected: null, hoverCell: null, dragMove: null, mapKey: "", opaqueKey: "",
   // One open choice for the whole table, shared by the main window and every pop-out sheet. The
   // sheet asks the table to act, so the choice lives here and both windows see the same one
   // (owner playtest 2026-10-03 23:01: a sheet click was refused as "not your turn" while the table
@@ -216,19 +183,9 @@ function setTheme(style) {
 function showStyle() {
   $("#ttTheme").value = currentStyle();
   app.dice?.setTheme?.(diceTheme());
-  if (app.pip && !app.pip.closed) copyAppearance(app.pip.document);
   if (board.map?.background?.style === 'plain') {
     board.setMap(board.map);
     refreshFloorMemory();
-  }
-}
-
-// Copy the page's style (data-theme and friends, plus custom colours) onto another document.
-function copyAppearance(target) {
-  const from = document.documentElement, to = target.documentElement;
-  for (const name of ["data-theme", "data-heading-font", "data-text-size", "data-motion", "style"]) {
-    if (from.hasAttribute(name)) to.setAttribute(name, from.getAttribute(name));
-    else to.removeAttribute(name);
   }
 }
 
@@ -308,13 +265,6 @@ function resetViewerPresentation() {
   document.body.classList.add("is-viewer-pending");
   suspendViewerDialogs();
   board.closeHoverCard();
-  if (app.pip && !app.pip.closed) {
-    const root = app.pip.document.querySelector(".tt-pip-root");
-    if (root) {
-      delete root.dataset.summary;
-      root.textContent = "Choose My fighters on the table to see this fight.";
-    }
-  }
 }
 
 function renderViewerIdentity(view = currentViewer()) {
@@ -612,8 +562,9 @@ function closeLoadedFight() {
     seatPoll: null, targeting: null, mapPick: null, pendingChoice: null, waitingReaction: null,
     finishReaction: null, dragMove: null, pendingMove: null, hoverCell: null, hoverTarget: null,
     lastTarget: null, lastCurrent: null, pendingTurnSelection: null, lastSequence: 0, playedSequence: 0, explored: null,
-    mapKey: "", opaqueKey: "", showItems: false, showShape: null, movePositions: new Map()});
+    mapKey: "", opaqueKey: "", showItems: false, movePositions: new Map()});
   app.selected.clear();
+  app.docks.clear();
   document.body.classList.remove("is-working", "is-map-pick");
   hint(null);
   board.setTokens([]);
@@ -626,7 +577,7 @@ function closeLoadedFight() {
   $("#ttRound").textContent = "";
   $("#ttFeedJump").hidden = true;
   history.replaceState(null, "", `/tabletop${squareFogDebug() ? "?fogSquares=1" : ""}`);
-  renderInspector(); renderItemsPanel(); renderShapePanel(); renderActionBar(); renderPip();
+  renderInspector(); renderItemsPanel(); renderActionBar();
   for (const actor of previous?.actors || []) {
     app.channel?.postMessage({type: "fight-closed", actor_id: actor.entity_id, match_id: previous.match_id});
   }
@@ -661,10 +612,10 @@ function reconcileOptionDraft(state) {
   }
 }
 
-function render(state, {fit = false, keepBar = false} = {}) {
+function render(state, {fit = false} = {}) {
   // Keep what the server actually sent, as a copy taken before anything touches it. A poll delivers the compact
   // movement grid, and the copy rendered below has it expanded. The rows are also written in place (useGroup,
-  // expandSource, retainMenuInspection); a reference would drift from the next poll and every poll would redraw the bar.
+  // expandSource, retainMenuInspection); a reference would drift from the next poll and every poll would redraw the table.
   const received = JSON.parse(JSON.stringify(state));
   if (state.menu?.movement_grid) state = {...state, menu: expandMovementGrid(state.menu)};
   // A state read can precede the events read that follows it. Never redraw an older
@@ -684,9 +635,7 @@ function render(state, {fit = false, keepBar = false} = {}) {
   // A model plays this decision on the server; its menu is not this player's to press.
   const menuActor = state.menu && (state.presentation?.actors || []).find(a => a.entity_id === state.menu.actor_id);
   app.menu = state.menu && state.menu.manual && !modelOwner(app.seatStatus, menuActor) ? state.menu : null;
-  const reconciledDraft = app.optionDraft;
   reconcileOptionDraft(state);
-  if (reconciledDraft && reconciledDraft !== app.optionDraft) broadcastDraftStates(reconciledDraft.actorId);
   invalidateTargeting();
   app.lastSequence = Math.max(app.lastSequence, state.last_sequence || 0);
   const p = state.presentation;
@@ -717,7 +666,7 @@ function render(state, {fit = false, keepBar = false} = {}) {
     app.opaque = opacityGrid(map.width, map.height, [map.cells.blocked, map.cells.sight], map.centerlineCells);
     for (const [x,y] of walls) app.opaque[y * map.width + x] = 1;
   }
-  // When your fighter's turn starts, show its mini sheet; otherwise keep the owner's selection.
+  // When your fighter's turn starts, show it in the inspector; otherwise keep the owner's selection.
   if (p.current_actor_id !== app.lastCurrent) {
     app.lastCurrent = p.current_actor_id;
     app.pendingTurnSelection = null;
@@ -741,9 +690,8 @@ function render(state, {fit = false, keepBar = false} = {}) {
   renderInitiative();
   renderRoster();
   renderInspector();
-  if (keepBar) keepActionBar(); else renderActionBar();
+  renderActionBar();
   renderItemsPanel();  // the Items panel follows the fight (it closes when it isn't your fighter's turn)
-  renderShapePanel();
   scheduleAutoPlay();
   renderHighlights();
   broadcastActors();
@@ -1089,7 +1037,7 @@ function renderTokens() {
       // Its conditions, shown on hover and marked on the token.
       conditions: hiddenByFog || actor.life_status_text === "Dead" ? [] : (actor.conditions || []).filter(shownCondition).map(row => ({
         name: row.display_name || "Condition",
-        stacks: row.stacks || 1, until: row.expires_on || null, player_card: row.hover?.player_card, text: conditionText(row), tone: conditionTone(row)}))
+        stacks: row.stacks || 1, until: row.expires_on || null, player_card: row.hover?.player_card, text: conditionText(row, conditionInfo.rows), tone: conditionTone(row)}))
         .concat((actor.roll_effects || []).map(text => ({name: "Roll effect", text, stacks: 1}))),
       temp: actor.hit_points.temporary || 0,
       // Its circle token (owner 2026-09-27: combat/portraits.py), else a token image the fight carries.
@@ -1200,47 +1148,35 @@ function renderRoster() {
   }
 }
 
-function pct(current, maximum) { return maximum ? Math.max(0, Math.min(100, (current / maximum) * 100)) : 0; }
 function movementLeft(actor) {
   const walking = actor.walking_distance_remaining_ft == null ? `${actor.movement_remaining_ft} ft` :
     `Crawl up to ${actor.walking_distance_remaining_ft} ft (${actor.movement_remaining_ft} ft movement)`;
   return walking + (actor.fly_speed_ft ? ` · fly up to ${actor.flying_movement_remaining_ft} ft` : "");
 }
 
+// The selected fighter: the numbers and state of its sheet, and what this screen can change about it. The sheet's parts are
+// drawn once for a fighter and updated; the rest is written again.
 function renderInspector() {
   renderInformation($("#ttInformation"), app.state,
     currentViewer().status === "player" && currentViewer().ready ? actors().filter(isOwnedActor) : []);
   const host = $("#ttInspector");
-  const acWasOpen = hoverCard.isOpen && hoverCard.trigger?.hasAttribute("data-ac-breakdown") && host.contains(hoverCard.trigger);
   const id = [...app.selected].at(-1);
   const actor = id && actorById(id);
-  if (!actor) { host.innerHTML = `<p class="tt-muted">Click a token to see its mini sheet.</p>`; return; }
-  const primary = Boolean(actor.primary_combatant);
-  const ac = (actor.defenses || []).find(row => row.defense_id === "defense:armor_class")?.value ?? "—";
-  const turn = actor.turn_state || {};
-  const resources = (actor.resources || []).filter(row => !String(row.resource_id).startsWith("resource:uses.") && row.maximum > 0);
-  const conditions = (actor.conditions || []).filter(shownCondition);
-  const project = projectOf(id);
-  host.innerHTML = `
-    <div class="tt-mini-head">
-      <span class="tt-mini-portrait" style="--team:${TEAM_COLORS[teamIndex(actor)]}">${initials(actor.display_name)}</span>
-      <div><h2></h2><div class="tt-sub"></div></div>
-    </div>
-    <div class="tt-sub">HP ${actor.hit_points.current} / ${actor.hit_points.maximum}${actor.hit_points.temporary ? ` (+${actor.hit_points.temporary} temp)` : ""}</div>
-    <div class="tt-bar"><i style="width:${pct(actor.hit_points.current, actor.hit_points.maximum)}%"></i></div>
+  if (!actor) { app.inspected = null; host.innerHTML = `<p class="tt-muted">Click a token to see its numbers.</p>`; return; }
+  const primary = Boolean(actor.primary_combatant), sheet = loadedSheet(id) || NO_SHEET;
+  if (app.inspected?.id !== id || app.inspected.sheet !== sheet) {
+    const vitals = createVitals(sheet, row => void pressButton(row, id)), pips = createPips(), rest = h("div");
+    app.inspected = {id, sheet, vitals, pips, rest};
+    host.replaceChildren(h("div", {class: "tt-mini-head"}, h("span", {class: "tt-mini-portrait", style: {"--team": TEAM_COLORS[teamIndex(actor)]}}, initials(actor.display_name)),
+      h("div", null, h("h2", null, actor.display_name), h("div", {class: "tt-sub"}))), vitals.numbers, pips.node, vitals.state, rest);
+  }
+  const {vitals, pips, rest} = app.inspected, live = liveOf(actor);
+  vitals.update(live);
+  pips.update(live);
+  host.querySelector(".tt-mini-head .tt-sub").textContent = `${actor.team_display_name || ""}${actor.controller ? ` · ${playedByWord(actor)}` : ""}`;
+  rest.innerHTML = `
     ${concentrationCard(actor, !unseenByViewers(actor))}
     ${actor.death_saves ? `<div class="tt-sub">Death saving throws: ${actor.death_saves.ok} successes, ${actor.death_saves.bad} failures (3 successes: Stable; 3 failures: dies).</div>` : ""}
-    ${resources.map(row => `<div class="tt-sub" tabindex="0" data-tip="${escapeHtml(resourceText(row))}">${escapeHtml(row.display_name)} ${row.current} / ${row.maximum}</div><div class="tt-bar res"><i style="width:${pct(row.current, row.maximum)}%"></i></div>`).join("")}
-    <div class="tt-mini-stats">
-      <div class="tt-stat" tabindex="0" role="button" data-ac-breakdown data-tip-click aria-label="Armor Class. Show breakdown." data-tip="${escapeHtml(TianxiaSheetViewModel.armorBreakdown({}, {...actor, armor_class: ac}))}"><b>${ac}</b><span>AC</span></div>
-      <div class="tt-stat"><b>${actor.speed_ft}</b><span>Speed</span></div>
-      <div class="tt-stat" title="${movementLeft(actor)}"><b>${actor.walking_distance_remaining_ft ?? actor.movement_remaining_ft}</b><span>${actor.walking_distance_remaining_ft == null ? "Move left" : "Crawl left (ft)"}</span></div>
-    </div>
-    ${flightText(actor, board.map) ? `<div class="tt-sub">${escapeHtml(flightText(actor, board.map))}</div>` : ""}
-    <div class="tt-pills">
-      ${economyPills(turn)}
-      ${conditions.map(row => `<span class="tt-pill is-condition is-${conditionTone(row)}" data-tip="${escapeHtml(conditionText(row))}">${escapeHtml(row.display_name || "Condition")}</span>`).join("")}
-    </div>
     ${(actor.roll_effects || []).map(text => `<div class="tt-sub">${escapeHtml(text)}</div>`).join("")}
     ${primary ? `<div class="tt-select-label">Played by
       ${playedByHtml(app.providers)}
@@ -1250,21 +1186,13 @@ function renderInspector() {
       <button class="tt-tool" type="button" data-ai-tier="TRICKY">Tricky</button>
       <button class="tt-tool" type="button" data-ai-tier="MASTERMIND" title="Picks a goal for the fight and checks its best plan one move ahead.">Mastermind</button></div>` : ""}
     <div class="tt-mini-actions">
-      ${primary && project ? `<button class="tt-tool" data-sheet type="button">Open full sheet</button>` : ""}
+      ${primary && projectOf(id) ? `<button class="tt-tool" data-sheet type="button">Open full sheet</button>` : ""}
       <button class="tt-tool" data-center type="button">Center</button>
     </div>`;
-  host.querySelectorAll(".is-condition").forEach((pill, index) => {
-    const row = conditions[index];
-    const hover = row.hover?.player_card ? row.hover : {player_card:
-      conditionInfo.rows[String(row.condition_id || "").split(".").pop()]?.player_card};
-    if (hover.player_card) pill.tipCard = actionTipCard({hover});
-  });
-  host.querySelector("h2").textContent = actor.display_name;
-  host.querySelector(".tt-mini-head .tt-sub").textContent = `${actor.team_display_name || ""}${actor.controller ? ` · ${playedByWord(actor)}` : ""}`;
   // Buttons, not a dropdown: a focused <select> changed on a mouse-wheel turn or a typed "a" and handed a played
   // character to the AI (owner 2026-09-29, Tabik). Only a click on the other button changes who plays.
   const current = modelOwner(app.seatStatus, actor) ? "MODEL" : actor.controller === "SUGGESTED" ? "SUGGESTED" : controlOf(app.seatStatus, id, isManualActor(actor));
-  for (const control of host.querySelectorAll("[data-control]")) {
+  for (const control of rest.querySelectorAll("[data-control]")) {
     const mine = control.dataset.control === current;
     control.classList.toggle("is-active", mine);
     control.setAttribute("aria-pressed", String(mine));
@@ -1274,7 +1202,7 @@ function renderInspector() {
       else if (!mine) setControl(id, control.dataset.control);
     });
   }
-  for (const button of host.querySelectorAll("[data-ai-tier]")) {
+  for (const button of rest.querySelectorAll("[data-ai-tier]")) {
     button.disabled = Boolean(presentation().terminal);
     button.setAttribute("aria-pressed", String(button.dataset.aiTier === actor.ai_tier));
     button.addEventListener("click", async () => {
@@ -1289,24 +1217,9 @@ function renderInspector() {
       } catch (error) { toast(error.message, true); }
     });
   }
-  host.querySelector("[data-sheet]")?.addEventListener("click", () => openSheetFor(id));
-  host.querySelector("[data-seat-log]")?.addEventListener("click", openSeatLog);
-  host.querySelector("[data-center]").addEventListener("click", () => board.centerOn(actor.position.x, actor.position.y));
-  const acTrigger = host.querySelector("[data-ac-breakdown]");
-  if (acTrigger) {
-    const acModel = TianxiaSheetViewModel.armorCard({}, {...actor, armor_class: ac});
-    acTrigger.tipCard = (doc, options) => renderTipCard(doc, acModel, options);
-  }
-  if (acWasOpen) tableTipTargets.show(acTrigger);
-  if (primary) void sheetFor(id).then(sheet => {
-    // An asynchronous sheet response must not overwrite a newly selected actor.
-    if (acTrigger?.isConnected && sheet) {
-      acTrigger.dataset.tip = TianxiaSheetViewModel.armorBreakdown(sheet.summary?.armor_breakdown || {}, {...actor, armor_class: ac});
-      const acModel = TianxiaSheetViewModel.armorCard(sheet.summary?.armor_breakdown || {}, {...actor, armor_class: ac});
-      acTrigger.tipCard = (doc, options) => renderTipCard(doc, acModel, options);
-      if (hoverCard.isOpen && hoverCard.trigger === acTrigger) tableTipTargets.show(acTrigger);
-    }
-  });
+  rest.querySelector("[data-sheet]")?.addEventListener("click", () => openSheetFor(id));
+  rest.querySelector("[data-seat-log]")?.addEventListener("click", openSeatLog);
+  rest.querySelector("[data-center]").addEventListener("click", () => { const {position} = actorById(id); board.centerOn(position.x, position.y); });
 }
 
 function escapeHtml(text) {
@@ -1314,61 +1227,31 @@ function escapeHtml(text) {
 }
 
 // ------------------------------------------------------------------ action bar
-async function sheetFor(actorId) {
+// The sheet of a character, asked for once; the panels are drawn again when it arrives.
+function sheetFor(actorId) {
   const project = projectOf(actorId);
-  if (!project) return null;
+  if (!project) return NO_SHEET;
   if (!app.sheets.has(project)) {
-    app.sheets.set(project, api(`/api/tabletop/characters/${enc(project)}/sheet`).catch(() => null));
+    const entry = {};
+    entry.read = api(`/api/tabletop/characters/${enc(project)}/sheet`).catch(() => NO_SHEET).then(sheet => {
+      entry.sheet = sheet;
+      if (app.state) { renderInspector(); renderActionBar(); broadcastActors(); }
+      return sheet;
+    });
+    app.sheets.set(project, entry);
   }
-  return app.sheets.get(project);
+  return app.sheets.get(project).read;
 }
 
-// Why the table refuses a button right now, or "" when nothing does: the server's own reason first, then the turn's
-// economy. This is the refusal half of legality; a caller that needs "can I press this" also needs the server's offer.
-function buttonBlock(actor, button) {
-  // A non-selected version opens a selection check, not a cast of the current
-  // loadout. That check supplies its own cost/target refusal if it cannot cast.
-  const version = typeof app !== "undefined" ? app.menu?.augment_versions?.[button.combat?.source_definition_id] : null;
-  if (version && button.combat.source_definition_id !== version.family && !version.selected) return "";
-  const serverReason = typeof app !== "undefined" ? app.state?.unavailable_reasons?.[button.id] : null;
-  if (serverReason) return serverReason;
-  const turn = actor.turn_state || {};
-  if (button.economy === "ACTION" && !turn.action) return "Action already used this turn";
-  if (button.economy === "BONUS_ACTION" && !turn.bonus_action) return "Bonus action already used this turn";
-  // Reaction sheet help predates turn-action availability. Keep its warning;
-  // the actual reaction checkpoint still decides payment and legal choices.
-  const cost = button.detail?.cost;
-  if (cost && button.economy === "REACTION") {
-    const [amount, ...rest] = String(cost).split(",")[0].trim().split(" ");
-    const resource = (actor.resources || []).find(row => row.display_name.toLowerCase().includes(rest.join(" ").toLowerCase()));
-    if (resource && Number(amount) > resource.current) return `Needs ${cost} (you have ${resource.current})`;
-  }
-  return "";
+// The sheet if it is here; if not, it is on its way.
+function loadedSheet(actorId) {
+  const sheet = sheetFor(actorId);
+  return sheet === NO_SHEET ? sheet : app.sheets.get(projectOf(actorId)).sheet;
 }
 
-// Hover text for a button: its refusal, or for a non-reaction button with none, the generic line. Not a legality test;
-// use buttonBlock (with the server's offer) for that.
-function reasonFor(actor, button) {
-  const refusal = buttonBlock(actor, button);
-  // Trigger/control help is in the shared summary, including when cost is unavailable.
-  if (refusal || button.economy === "REACTION") return refusal;
-  return "Unavailable now: this action has no legal option under the current combat rules.";
-}
-
-function buttonDetail(button) {
-  const detail = button.detail || {};
-  return [detail.to_hit && `${detail.to_hit} to hit${detail.attacks > 1 ? ` ×${detail.attacks}` : ""}`, detail.save, detail.damage, detail.cost]
-    .filter(Boolean).join(" · ") || ({ACTION: "Action", BONUS_ACTION: "Bonus action", FREE: "Free"}[button.economy] || "");
-}
-
-// What a fight button costs, in words: "Action", "Bonus", "Free", "Hold".
-// The compiled economy is the truth about cost: a free setting (an augment toggle, a stance, a setup pick) is
-// offered as a free action, so its kind says "free" and not what it costs.  Rows with no compiled economy (a
-// prepared attack, a reaction) fall back to the kind, which is all they have.
-function costTag(row) {
-  return (row.cost_label || {ACTION: "Action", BONUS_ACTION: "Bonus", NONE: "Free", REACTION: "Reaction"}[row.economy]
-    || {ACTION: "Action", BONUS_ACTION: "Bonus", HOLD_POSITION: "Hold"}[row.kind] || row.kind);
-}
+const liveOf = actor => liveActor(actor, {state: app.state, matchId: app.matchId, manual: isManualActor(actor),
+  sheet: projectOf(actor.entity_id) ? app.sheets.get(projectOf(actor.entity_id))?.sheet : NO_SHEET, pendingChoice: app.pendingChoice, conditionInfo: conditionInfo.rows,
+  draft: app.optionDraft?.actorId === actor.entity_id && app.optionDraft.matches(app.menu, app.matchId) ? app.optionDraft : null});
 
 // The end-of-fight summary: every fighter's recorded damage, healing, hits, saves and costs (fight-summary.js).
 function openFightSummary() {
@@ -1574,212 +1457,8 @@ async function openSeatLog() {
   } catch (error) { $("#ttSeatLogBody").innerHTML = `<p class="tt-muted">${escapeHtml(error.message)}</p>`; }
 }
 
-// A free choice changes the menu's selection, not its controls: draw the new bar detached and keep the live
-// buttons (kept-bar.js) unless the controls differ. The bar then redraws in place; no state read is involved.
-async function keepActionBar() {
+function renderActionBar() {
   const bar = $("#ttActionBar");
-  const probe = document.createElement("footer");
-  probe.className = bar.className;
-  await renderActionBar(probe);
-  reconcileBar(bar, probe);
-}
-
-let menuLoadingTimer = null;
-let menuLoadingActor = null;
-
-// ------------------------------------------------------------------ ATTACKLIST1: the Attacks section, one card per weapon
-// Owner-approved (feedback desk FD-18): the Attacks list used to be one button per weapon copy per mode. A Long
-// Tongling carrying a Jian, a Xi Jian and four javelins filled about fifty buttons -- "Biao Qiang (Javelin) attack",
-// "... thrown", "Batter: ... thrown", "Batter: ... thrown + Brutal Strike", "Batter: ...", each javelin one also
-// saying "(one attack; choose the rest)" -- and no weapon could be picked out of them.
-//
-// Now one card per weapon: identical copies merge (x4), the weapon's modes and add-ons are chips under it showing only
-// the numbers that differ from its plain attack, and an unavailable mode stays in the card, greyed, with the table's
-// reason on hover. The reading is attack-groups.js, shared with the pop-out sheet, so both surfaces agree. Presentation
-// only: each chip presses the exact button the server compiled.
-//
-// ctx = {makeButton, used, groups, actor, sheet, menu} from renderActionBar.
-function attackWeaponCard(ctx, weapon) {
-  const {makeButton, used, groups, actor, sheet, menu} = ctx;
-  for (const row of weapon.rows) {
-    const source = row.combat?.source_definition_id;
-    if (source) used.add(source);
-    if (groups.get(source)) used.add(groups.get(source).source_definition_id);  // the chosen augment combination it stands for
-  }
-  const spent = Number(app.attackSpent?.get(weapon.key) || 0);
-  const usable = row => row.kind === "combo" ? true : groups.has(row.combat?.source_definition_id)
-    || Boolean(menu.augment_versions?.[row.combat?.source_definition_id]
-      && row.combat.source_definition_id !== menu.augment_versions[row.combat.source_definition_id].family
-      && !menu.augment_versions[row.combat.source_definition_id].selected)
-    || Boolean(app.optionDraft?.dirty && Object.values(app.menu?.composition || {})
-      .some(choice => choice.family === row.combat?.source_definition_id));
-  const hover = row => {
-    const mod = row.variant_of ? row.modifier || {} : null;
-    const extraRules = mod ? additionalRuleText(rulesTextFor(sheet, row), mod.description) : "";
-    // Legal is the server's offer plus no refusal; the hover text says why otherwise (reasonFor is only ever hover text here).
-    const legal = usable(row) && !buttonBlock(actor, row);
-    return {legal, options: {rules: rulesTextFor(sheet, row), extra: [
-      extraRules ? `${mod.name}: ${extraRules}${mod.precondition ? `\nOnly when: ${mod.precondition}` : ""}` : "",
-      legal ? "" : reasonFor(actor, row)].filter(Boolean)}};
-  };
-  const view = attackGroupView(weapon, {usable, spent});
-  const plain = view.chips[0]?.row || weapon.rows[0];
-  const card = document.createElement("div");
-  card.className = "tt-action-card tt-attack-group";
-  card.dataset.attackGroup = weapon.key;
-  const head = document.createElement("div");
-  head.className = "tt-attack-head";
-  const name = document.createElement("b");
-  name.textContent = view.name;
-  const detail = plain.detail || {};
-  const meta = document.createElement("small");
-  meta.textContent = [
-    view.copies > 1 ? (view.copiesUsed === view.copies ? `\u00d7${view.copies}` : `\u00d7${view.copiesUsed} of ${view.copies}`) : "",
-    [detail.to_hit ? `${detail.to_hit.replace("-", "\u2212")} to hit` : "", detail.damage].filter(Boolean).join(" \u00b7 "),
-    view.attacks <= 1 ? "" : !view.leftKnown ? "attacks left"
-      : view.left >= view.attacks ? `${view.left} attacks left` : `${view.left} of ${view.attacks} attacks left`,
-  ].filter(Boolean).join(" \u00b7 ");
-  head.appendChild(name);
-  head.appendChild(meta);
-  head.dataset.tip = actionHoverText(plain, hover(plain).options);
-  head.tipCard = actionTipCard(plain, hover(plain).options);
-  card.appendChild(head);
-  const chips = document.createElement("div");
-  chips.className = "tt-attack-chips";
-  const allChips = view.chips.flatMap(chip => [chip, ...(chip.addons || [])]);
-  const chipButton = (chip) => {
-    const row = chip.row;
-    if (!row) return null;
-    const rowHover = hover(row);
-    const button = makeButton(chip.label, chip.detail || "", {
-      disabled: !rowHover.legal,
-      cls: `tt-chip ${chip.kind === "addon" ? "is-variant" : ""} ${row.group === "attacks" ? "is-attack" : ""}`,
-      title: actionHoverText(row, rowHover.options),
-      tipCard: actionTipCard(row, rowHover.options),
-      onClick: () => {
-        // More than one attack in the Attack action: the first click asks once whether every attack lands on this one
-        // or each is chosen as it comes (owner-approved). One attack, or an Action already spent: straight through.
-        if (chip.ask) {
-          const open = app.attackAsk && app.attackAsk.group === weapon.key && app.attackAsk.chip === chip.key;
-          app.attackAsk = open ? null : {group: weapon.key, chip: chip.key, actor: menu.actor_id};
-          renderActionBar();
-          return;
-        }
-        noteAttackSent(weapon, chip.selection, view.attacks);
-        pressButton(row, menu.actor_id);
-      },
-    });
-    // The option draft highlights and greys the button of every source it knows (OPTIONCOMPOSITION); a chip is that
-    // button, so it carries the same two marks as a flat one.
-    const source = row.combat?.source_definition_id;
-    if (source) {
-      button.dataset.compositionSource = source;
-      button.dataset.baseLegal = String(groups.has(source));
-    }
-    if (chip.ask) button.dataset.askable = "1";
-    markActive(button, app.state.button_states?.[menu.actor_id]?.[row.id]?.active);
-    return button;
-  };
-  if (!(app.attackFolds instanceof Set)) app.attackFolds = new Set();
-  for (const chip of view.chips) {
-    const tree = document.createElement("div");
-    tree.className = "tt-attack-chip-tree";
-    const button = chipButton(chip);
-    if (button) tree.appendChild(button);
-    const addons = chip.addons || [];
-    if (addons.length) {
-      const set = document.createElement("div");
-      set.className = "tt-attack-addons";
-      const key = JSON.stringify([weapon.key, chip.key]);
-      const multi = addons.length > 1;
-      const family = chip.addonFamily || "Add-ons";
-      const choices = document.createElement("div");
-      choices.className = "tt-attack-addon-choices";
-      choices.hidden = multi && !app.attackFolds.has(key);
-      if (multi) {
-        const toggle = makeButton(family + " (" + addons.length + ")", "", {cls: "tt-chip",
-          onClick: () => {
-            if (app.attackFolds.has(key)) app.attackFolds.delete(key); else app.attackFolds.add(key);
-            choices.hidden = !app.attackFolds.has(key);
-            toggle.setAttribute("aria-expanded", String(!choices.hidden));
-          }});
-        toggle.setAttribute("aria-expanded", String(!choices.hidden));
-        set.appendChild(toggle);
-      }
-      for (const addon of addons) {
-        const choice = chipButton(multi ? {...addon, label: addon.choice || addon.label} : addon);
-        if (choice) choices.appendChild(choice);
-      }
-      set.appendChild(choices);
-      tree.appendChild(set);
-    }
-    chips.appendChild(tree);
-  }
-  const asked = app.attackAsk && app.attackAsk.group === weapon.key && app.attackAsk.actor === menu.actor_id
-    ? allChips.find(chip => chip.key === app.attackAsk.chip) : null;
-  if (asked && asked.ask) chips.appendChild(attackAskPanel(ctx, view, asked));
-  card.appendChild(chips);
-  return card;
-}
-
-// How many attacks this bar has seen sent for one weapon since its Attack action was last free (a reload forgets).
-// It counts only so the card can say "1 of 2 attacks left" instead of a bare "attacks left"; what is legal is still the
-// table's menu. The pop-out sheet counts its own sends the same way.
-function noteAttackSent(weapon, choice, attacks) {
-  const row = choice && choice.row;
-  if (!row) return;
-  if (!(app.attackSpent instanceof Map)) app.attackSpent = new Map();
-  if (row === choice.rest) {
-    app.attackSpent.set(weapon.key, Math.min(attacks, Number(app.attackSpent.get(weapon.key) || 0) + 1));
-  } else if (row === choice.begin) {
-    app.attackSpent.set(weapon.key, Math.min(attacks, 1));
-  } else {
-    app.attackSpent.delete(weapon.key);
-  }
-}
-
-// "Use all N attacks on this, or choose each?": both answers are real buttons the server compiled -- the whole Attack
-// action spent on one target, or the "choose each" start (combat/ext/special_attacks.py compiles it only for a
-// character with an Extra Attack, which is why it is the only way the question can come up).
-function attackAskPanel(ctx, view, chip) {
-  const {makeButton, menu} = ctx;
-  const ask = chip.ask;
-  const panel = document.createElement("div");
-  panel.className = "tt-attack-ask";
-  const question = document.createElement("p");
-  question.textContent = `You have ${ask.attacks} attacks with ${view.name}. Use them all on this one, or choose each attack?`;
-  const press = (label, detail, choice) => makeButton(label, detail, {
-    onClick: () => {
-      app.attackAsk = null;
-      noteAttackSent({key: view.key}, choice, ask.attacks);
-      pressButton(choice.row, menu.actor_id);
-    },
-  });
-  panel.appendChild(question);
-  panel.appendChild(press(`All ${ask.attacks} on this`, "Every attack this turn lands on this one target",
-    {row: ask.allRow, full: ask.allRow}));
-  panel.appendChild(press("Choose each", "Start the Attack action and pick every attack as it comes",
-    {row: ask.eachRow, begin: ask.eachRow}));
-  panel.appendChild(makeButton("Cancel", "", {onClick: () => { app.attackAsk = null; renderActionBar(); }}));
-  return panel;
-}
-
-async function renderActionBar(target = $("#ttActionBar")) {
-  const bar = target;
-  // BARSCROLL1: the groups scroller below is replaced on every redraw, and dropped while the bar waits for its menu,
-  // so each rebuild snapped the player's scroll back to the start. Keep the place on the bar: read it before anything
-  // replaces the bar, read it again just before the swap (the player may scroll while the sheet loads), and put it back
-  // once the new scroller is attached. Both stay inside this function: a harness that compiles renderActionBar on its
-  // own then needs no other name.
-  const keepGroupsScroll = () => {
-    const groups = bar.querySelector(".tt-ab-groups");
-    if (groups) bar.groupsScroll = groups.scrollLeft;
-  };
-  const restoreGroupsScroll = () => {
-    const groups = bar.querySelector(".tt-ab-groups");
-    if (groups && bar.groupsScroll) groups.scrollLeft = bar.groupsScroll;
-  };
-  keepGroupsScroll();
   const p = presentation();
   if (p && !currentViewer().ready) { bar.textContent = "Choose My fighters to open your view."; return; }
   if (!p) { bar.innerHTML = `<div class="tt-ab-who"><strong>No fight open</strong><span class="tt-muted">Open or create a fight from Fights.</span></div>`; return; }
@@ -1797,13 +1476,7 @@ async function renderActionBar(target = $("#ttActionBar")) {
   const modelSeatOwner = modelOwner(app.seatStatus, current);
   const serverAI = serverDriving(app.seatStatus);
   const aiPlaying = serverAI ? !app.seatStatus.paused : app.playing;
-  const waitingForOwnMenu = !app.menu && !!app.state?.menu_pending
-    && isManualActor(current) && !automaticSlot(current);
-  if (!waitingForOwnMenu) {
-    if (menuLoadingTimer !== null) clearTimeout(menuLoadingTimer);
-    menuLoadingTimer = null;
-    menuLoadingActor = null;
-  }
+  const mine = Boolean(app.menu) || isManualActor(current) && !automaticSlot(current);
   if (modelSeatOwner) {
     const seat = app.seatStatus.seats[modelSeatOwner];
     bar.innerHTML = `<div class="tt-ab-who"><strong></strong><span class="tt-muted"></span></div>
@@ -1817,26 +1490,7 @@ async function renderActionBar(target = $("#ttActionBar")) {
     bar.querySelector("[data-play]").addEventListener("click", toggleAIPlayback);
     return;
   }
-  if (!app.menu && isManualActor(current) && !automaticSlot(current)) {
-    bar.replaceChildren();
-    const actorId = p.current_actor_id;
-    if (waitingForOwnMenu) {
-      if (menuLoadingActor !== actorId) {
-        if (menuLoadingTimer !== null) clearTimeout(menuLoadingTimer);
-        menuLoadingActor = actorId;
-        menuLoadingTimer = setTimeout(() => {
-          menuLoadingTimer = null;
-          if (app.state?.menu_pending && !app.menu && presentation()?.current_actor_id === actorId
-              && isManualActor(actorById(actorId)) && !automaticSlot(actorById(actorId))) renderActionBar();
-        }, 400);
-      } else if (menuLoadingTimer === null) {
-        bar.innerHTML = `<div class="tt-ab-who"><strong></strong><div class="tt-choices-loading" role="status"><span class="tt-choices-spinner" aria-hidden="true"></span>Loading your choices…</div></div>`;
-        bar.querySelector("strong").textContent = current?.display_name || "—";
-      }
-    }
-    return;
-  }
-  if (!app.menu) {
+  if (!mine) {
     bar.innerHTML = `
       <div class="tt-ab-who"><strong></strong><span class="tt-muted">is acting (AI, following their Dao)</span></div>
       <div class="tt-ab-auto">
@@ -1865,8 +1519,7 @@ async function renderActionBar(target = $("#ttActionBar")) {
   }
   // Setup is a transaction for all owners, not an action on the current turn.
   if (renderFightSetup(bar, app.state?.setup_owners, app.menu, actorById, useGroup, app.busy, app.state?.pending_action)) return;
-  // A fighter you play: buttons from the character sheet, legal ones enabled.
-  if (["DYING", "STABLE"].includes(current?.life_state)) {
+  if (app.menu && ["DYING", "STABLE"].includes(current?.life_state)) {
     bar.innerHTML = `<div class="tt-ab-who"><strong></strong><span class="tt-muted"></span></div><button class="tt-tool is-end" type="button" data-end>End turn</button>`;
     bar.querySelector("strong").textContent = current.display_name;
     bar.querySelector(".tt-muted").textContent = current.life_state === "STABLE"
@@ -1876,236 +1529,95 @@ async function renderActionBar(target = $("#ttActionBar")) {
     bar.querySelector("[data-end]").addEventListener("click", () => actOnce(app.menu.end_turn));
     return;
   }
-  const menu = app.menu;
-  const actor = actorById(menu.actor_id);
-  const sheet = await sheetFor(menu.actor_id);
-  if (app.menu !== menu || !currentViewer().ready) return;  // state or local view changed while the sheet loaded
-  const groups = new Map(menu.actions.map(group => [group.source_definition_id, group]));
-  // An ability with chosen augments casts that combination (combat/loadout.py): its button stands for it.
-  for (const group of menu.actions) if (group.alias_of && !groups.has(group.alias_of)) groups.set(group.alias_of, group);
-  const used = new Set();
-  const hidden = new Set(sheet?.layout?.hidden || []);
-  const sections = [
-    ["Attacks", ["attacks"]], ["Actions", ["actions"]], ["Bonus actions", ["bonus"]],
-    ["Reactions", ["reactions"]], ["Free", ["free"]], ["No action", ["no_action"]], ["Movement", ["movement"]],
-    ["Basic", ["basic"]], ["Combos", ["custom"]],
-    // A feature's standing choice ("Flowing Response: Empty Step"): free, kept until changed (owner 2026-09-30).
-    ["Choices (free, kept until changed)", ["choice"]],
-  ];
-  const html = document.createElement("div");
-  html.className = "tt-ab-groups";
-  const makeButton = (label, detail, {disabled = false, title = "", cls = "", onClick, tipCard = null}) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `tt-btn ${cls}`;
-    button.innerHTML = "<b></b><small></small>";
-    button.querySelector("b").textContent = label;
-    button.querySelector("small").textContent = detail;
-    button.disabled = disabled;
-    // The shared hover card, not a native tooltip: the owner can read it, scroll it and copy it (owner 2026-10-03).
-    button.dataset.tip = title || label;
-    // Rules live only in the shared floating card, including on a touch tap.
-    button.dataset.tipClick = "";
-    if (tipCard) button.tipCard = tipCard;  // the compact ability card (rules.js actionTipCard)
-    bindPress(button, onClick);
-    return button;
+  const actor = app.menu ? actorById(app.menu.actor_id) : current;
+  const dock = dockFor(actor);
+  if (!dock) { bar.replaceChildren(h("div", {class: "tt-ab-who"}, h("strong", null, actor.display_name), h("span", {class: "tt-muted", role: "status"}, "Loading your choices…"))); return; }
+  if (bar.firstChild !== dock.node) bar.replaceChildren(dock.node);
+  dock.note.textContent = pausedNote();
+  dock.controls.inert = dock.ranked.inert = !app.menu;
+  if (app.menu) {
+    dock.controls.replaceChildren(...dockControls(app.menu, actor));
+    assist(dock, app.menu);
+  }
+  dock.view.update(liveOf(actor));
+}
+
+const pausedNote = () => serverDriving(app.seatStatus) && app.seatStatus.paused ? "AI turns paused" : "";
+
+// ------------------------------------------------------------------ your fighter's turn
+// The turn and the abilities of the character sheet, with the controls only a map has. Drawn once for each fighter.
+function dockFor(actor) {
+  const id = actor.entity_id, sheet = loadedSheet(id);
+  if (!sheet || app.docks.get(id)?.sheet === sheet) return sheet && app.docks.get(id);
+  const press = async row => {
+    const known = view.known(row);
+    if (known) { toast(known, true); return; }
+    if (!(await pressButton(row, id)).ok) return;
+    view.sent(row);
+    const now = actorById(id);
+    if (now) view.update(liveOf(now));
   };
-  const moveGroup = document.createElement("div");
-  moveGroup.className = "tt-ab-group";
-  moveGroup.innerHTML = `<h3>Move</h3><div class="tt-ab-buttons"></div>`;
-  moveGroup.lastChild.appendChild(makeButton(app.showMoves ? "Hide moves" : "Show moves", `${movementLeft(actor)} left · click a blue square`, {
-    cls: app.showMoves ? "is-active" : "", disabled: !menu.moves.length,
-    title: menu.movement_preview || "Blue squares are where you can move; click one or drag your token.",
-    onClick: () => { app.showMoves = !app.showMoves; renderHighlights(); renderActionBar(); },
-  }));
-  html.appendChild(moveGroup);
-  const level = moveHeight();
-  const canJumpDown = menu.moves.some(row => row.can_jump_down);
-  const moveButtons = moveGroup.querySelector(".tt-ab-buttons");
+  // A setting of an attack goes to the fight at once here; the pop-out sheet keeps a queue of them.
+  const presets = {value: (key, picked) => picked, edit: (key, buttonId) => void pressButton({id: buttonId, label: "This choice", combat: {source_definition_id: buttonId.slice(4)}}, id)};
+  const view = createFight(sheet, {press, presets});
+  view.turn.querySelector(".btn-accent").title = "Space";
+  const dock = {sheet, view, note: h("span", {class: "tt-muted"}), controls: h("div", {class: "tt-dock-controls"}), ranked: h("div"),
+    body: h("div", {class: "tt-dock-body"}), more: h("details", null, h("summary", null, "All abilities"))};
+  dock.body.append(dock.ranked, view.fight);
+  dock.node = h("div", {class: "tt-dock"}, h("div", {class: "tt-dock-head"}, h("strong", null, actor.display_name), dock.note, dock.controls, view.turn), dock.body);
+  app.docks.set(id, dock);
+  return dock;
+}
+
+// Moving, height and carried items: what the map adds to the sheet.
+function dockControls(menu, actor) {
+  const button = (label, {on, over, tip, onclick, disabled}) => h("button", {type: "button", class: `btn${on ? " is-on" : ""}${over ? " is-over" : ""}`, "aria-pressed": on == null ? null : String(on), title: tip, disabled, onclick}, label);
+  const level = moveHeight(), here = actor.position.z || 0, canJumpDown = menu.moves.some(row => row.can_jump_down);
+  const controls = [button("Show moves", {on: app.showMoves, disabled: !menu.moves.length,
+    tip: `${movementLeft(actor)} left. ${menu.movement_preview || "Blue squares are where you can move; click one or drag your token."}${menu.movement_explanation?.summary ? " Rest your pointer on your token or a square to see movement limits." : ""}`,
+    onclick: () => { app.showMoves = !app.showMoves; renderHighlights(); renderActionBar(); }})];
   if (actor.on_roof || canJumpDown) {
-    moveButtons.appendChild(movementControl(actor.fly_speed_ft > 0, app.moveMode || 'native', canJumpDown, mode => {
+    controls.push(movementControl(actor.fly_speed_ft > 0, app.moveMode || "native", canJumpDown, mode => {
       app.moveMode = mode;
-      if (mode === 'jump_down') app.moveHeight = actor.position.z || 0;
+      if (mode === "jump_down") app.moveHeight = here;
       app.showMoves = true;
       renderHighlights();
       renderActionBar();
     }));
   }
   const roofLevels = roofLevelsAt(board.map, actor);
-  // Movement notes go in the hover card of the control they explain (appendTip), never a visible paragraph.
-  if (app.moveMode === 'jump_down') {
-    appendTip(moveButtons.lastElementChild, `Jump down from ${heightFeet(actor)} ft. Choose a blue square at the roof edge or an open roof opening. Walk there, then fall to the first support below. Falling can cause damage and knock you prone.`);
-  } else if (actor.fly_speed_ft || actor.position?.z || roofLevels.length || menu.moves.some(row => row.destination.z)) {
-    const control = heightControl(menu.moves, level, actor.fly_speed_ft > 0, z => {
-      app.moveHeight = z;
-      renderHighlights();
-      renderActionBar();
-    }, actor, roofLevels);
-    moveButtons.appendChild(control);
-    if (roofLevels.length) appendTip(control, 'A solid roof blocks passage; use an open trapdoor or skylight to pass through it.');
-    const vertical = selectedMoves().find(row => row.destination.x === actor.position.x && row.destination.y === actor.position.y);
-    if (vertical && level !== (actor.position.z || 0)) {
-      const verb = movementVerb(vertical);
-      moveButtons.appendChild(makeButton(`${verb}${verb === 'Jump down' ? '' : level > (actor.position.z || 0) ? ' up' : ' down'} here to ${level * 5} ft`, routeText(vertical), {
-        title: `${verb}${verb === 'Jump down' ? '' : level > (actor.position.z || 0) ? ' up' : ' down'} in your current square to ${level * 5} ft above the battlefield floor. ${routeText(vertical)}`,
-        onClick: () => moveTo(vertical),
-      }));
+  if (app.moveMode === "jump_down") {
+    appendTip(controls.at(-1), `Jump down from ${heightFeet(actor)} ft. Choose a blue square at the roof edge or an open roof opening. Walk there, then fall to the first support below. Falling can cause damage and knock you prone.`);
+  } else if (actor.fly_speed_ft || here || roofLevels.length || menu.moves.some(row => row.destination.z)) {
+    const control = heightControl(menu.moves, level, actor.fly_speed_ft > 0, z => { app.moveHeight = z; renderHighlights(); renderActionBar(); }, actor, roofLevels);
+    if (roofLevels.length) appendTip(control, "A solid roof blocks passage; use an open trapdoor or skylight to pass through it.");
+    controls.push(control);
+    const vertical = level !== here && selectedMoves().find(row => row.destination.x === actor.position.x && row.destination.y === actor.position.y);
+    if (vertical) {
+      const verb = movementVerb(vertical), way = verb === "Jump down" ? verb : `${verb} ${level > here ? "up" : "down"}`;
+      controls.push(button(`${way} here to ${level * 5} ft`, {tip: `${way} in your current square to ${level * 5} ft above the battlefield floor. ${routeText(vertical)}`, onclick: () => moveTo(vertical)}));
     }
   }
-  if (menu.movement_explanation?.summary) {
-    const hint = document.createElement("small");
-    hint.textContent = "Rest your pointer on your token or a square to see movement limits.";
-    moveGroup.appendChild(hint);
-  }
-  // An ability's option pickers (Blossom: Medicinal Blossom, Seed damage: Piercing) sit indented under the ability they
-  // belong to, and each button is drawn once: a picker already under its ability is not repeated in Choices.
-  // A picker of an ability (Blossom: Medicinal Blossom; Seed damage: Piercing) is listed in that ability's Options panel, as
-  // Darkness's talents are, so it is not a bar button.
-  // A hidden ability still casts from the bar when it has a VISIBLE picker/talent/augment under it
-  // (`parent`): those choices live only in its Options panel, so hiding the ability itself would strand
-  // them there with no "Cultivate Blossom"-style button left to cast it (owner 2026-10-13). A child that is
-  // itself hidden names no requirement: hiding the whole family keeps the whole family off the bar (review
-  // r1, finding 1).
-  const neededAsParent = new Set((sheet?.buttons || []).filter(row => row.parent && !hidden.has(row.id)).map(row => row.parent));
-  const optionRows = draftOptionRows(menu.actor_id);
-  const nestedChoices = new Set(optionRows.flatMap(entry => (entry.choices || []).map(row => row.button_id)));
-  const sheetButtons = (sheet?.buttons || []).filter(row => !nestedChoices.has(row.id)
-    && (!hidden.has(row.id) || neededAsParent.has(row.combat?.source_definition_id))
-    && (row.kind === "combat" || row.kind === "combo") && !row.combat?.end_turn
-    && !row.shape && !row.augment && !row.attack_modifier && !row.parent);  // the Options button
-  const inSection = (row, groupNames) => (groupNames[0] === "choice" ? (row.tags || []).includes("choice")
-    : groupNames.includes(row.group) && !(row.tags || []).includes("choice"));
-  const drawButton = (row, action = row) => {
-    const source = row.combat?.source_definition_id;
-    const version = menu.augment_versions?.[source];
-    const legal = row.kind === "combo" ? true : Boolean(version && source !== version.family && !version.selected)
-      || groups.has(source) || Boolean(app.optionDraft?.dirty
-      && Object.values(app.menu?.composition || {}).some(choice => choice.family === source));
-    if (source) used.add(source);
-    if (groups.get(source)) used.add(groups.get(source).source_definition_id);  // the chosen augment combination it stands for
-    const mod = row.variant_of ? row.modifier || {} : null;  // "Water Lash + Water Whip" reads "+ Water Whip" under Water Lash
-    const extraRules = mod ? additionalRuleText(rulesTextFor(sheet, row), mod.description) : "";
-    const button = makeButton(mod && !row.variant ? `+ ${mod.name}` : row.label, row.kind === "combo" ? `${row.steps.length} steps` : buttonDetail(row), {
-      disabled: !legal, cls: `${row.group === "attacks" ? "is-attack" : ""} ${row.economy === "BONUS_ACTION" ? "is-bonus" : ""} ${row.kind === "combo" ? "is-combo" : ""} ${mod ? "is-variant" : ""}`,
-      title: actionHoverText(row, {rules: rulesTextFor(sheet, row), extra: [
-        extraRules ? `${mod.name}: ${extraRules}${mod.precondition ? `\nOnly when: ${mod.precondition}` : ""}` : "",
-        legal ? "" : reasonFor(actor, row)]}),
-      tipCard: actionTipCard(row, {rules: rulesTextFor(sheet, row), extra: [
-        extraRules ? `${mod.name}: ${extraRules}${mod.precondition ? ` Only when: ${mod.precondition}` : ""}` : "",
-        legal ? "" : reasonFor(actor, row)].filter(Boolean)}),
-      onClick: () => pressButton(action, menu.actor_id),
-    });
-    if (source) {
-      button.dataset.compositionSource = source;
-      button.dataset.baseLegal = String(groups.has(source));
-    }
-    markActive(button, app.state.button_states?.[menu.actor_id]?.[row.id]?.active);
-    const card = document.createElement("div");
-    card.className = "tt-action-card";
-    card.appendChild(button);
-    return card;
-  };
-  for (const [title, groupNames] of sections) {
-    const buttons = sheetButtons.filter(row => inSection(row, groupNames));
-    if (!buttons.length) continue;
-    const group = document.createElement("div");
-    group.className = "tt-ab-group";
-    group.innerHTML = `<h3></h3><div class="tt-ab-buttons"></div>`;
-    group.querySelector("h3").textContent = title;
-    if (groupNames[0] === "attacks") {
-      // One card per weapon (owner-approved ATTACKLIST1): the copies of one weapon are one card, not one button each.
-      // The ATTACKS section is every row whose typed effects include an attack (auto_buttons' group rule):
-      // weapon and natural rows, and ability attacks such as a talisman's. A variant of a weapon row
-      // is that weapon's own alternate form (VARIANTS26: "(Constitution)", Distant, ...). Its compiled id
-      // keeps the weapon's family, so this reading already draws the variants as chips under the weapon -- and it keeps
-      // the weapon's own reading with them (in-hand state, copies, attacks left). Routing variant rows to the shared
-      // family renderer instead split a weapon into a chip-less card plus a floating family card, and drew a stowed
-      // weapon's variant as a button of its own: a cut option and an offered one that is not in hand.
-      const ctx = {makeButton, used, groups, actor, sheet, menu};
-      for (const weapon of groupAttackRows(buttons)) group.lastChild.appendChild(attackWeaponCard(ctx, weapon));
-    } else {
-      for (const card of renderVariantGroups(document, buttons, drawButton)) group.lastChild.appendChild(card);
-    }
-    html.appendChild(group);
-  }
-  // A picker drawn under its ability is in `used` already; one whose ability was not drawn stays here.
-  const extra = menu.actions.filter(group => !used.has(group.source_definition_id) && !group.item && !group.shape);
-  // An ability's choices (owner 2026-09-27): the talent its next area carries (Numbing Darkness; Pure Darkness with Pitch
-  // Black) and the augments its next use carries (any number, each paid) -- one button per ability, opening the Options
-  // panel. Choosing is free and stays until changed.
-  if (optionRows.length) {
-    const group = document.createElement("div");
-    group.className = "tt-ab-group";
-    group.innerHTML = `<h3>Options</h3><div class="tt-ab-buttons"></div>`;
-    for (const entry of optionRows) {
-      const now = [entry.augments_label, entry.current].filter(Boolean).join(" · ") || `plain ${entry.name}`;
-      group.lastChild.appendChild(makeButton(entry.name, now, {
-        cls: app.showShape === entry.base ? "is-active" : "",
-        title: `Your next ${entry.name}: ${now}. Click to prepare different options; they are saved when you use the ability.`,
-        onClick: () => { app.showShape = app.showShape === entry.base ? null : entry.base; app.showItems = false; renderItemsPanel(); renderShapePanel(); renderActionBar(); },
-      }));
-      group.lastChild.lastChild.dataset.optionFamily = entry.base;
-    }
-    html.insertBefore(group, moveGroup.nextSibling);
-    for (const [index, entry] of optionRows.entries()) {
-      markActive(group.lastChild.children[index], app.state.button_states?.[menu.actor_id]?.[`act:${entry.base}`]?.active);
-    }
-  }
-  // Items:
-  // one button with the load, opening the Items panel (Drop is free; Pick up within 5 ft).
   const load = (app.state.carrying || {})[menu.actor_id];
   if (load) {
-    const group = document.createElement("div");
-    group.className = "tt-ab-group";
-    group.innerHTML = `<h3>Items</h3><div class="tt-ab-buttons"></div>`;
-    group.lastChild.appendChild(makeButton("Items", `${load.weight_lb} / ${load.capacity_lb} lb${load.over ? " · over" : ""}`, {
-      cls: `${app.showItems ? "is-active" : ""} ${load.over ? "is-over" : ""}`,
-      title: load.over ? `Over capacity: Speed is at most 5 ft (from the start of your next turn). Drop something to lighten the load.`
-                       : "What you carry: drop things (free) or pick them back up.",
-      onClick: () => { app.showItems = !app.showItems; app.showShape = null; renderShapePanel(); renderItemsPanel(); renderActionBar(); },
-    }));
-    html.insertBefore(group, moveGroup.nextSibling);  // beside Move: always in view
+    controls.push(button(`Items, ${load.weight_lb} / ${load.capacity_lb} lb${load.over ? ", over capacity" : ""}`, {on: Boolean(app.showItems), over: load.over,
+      tip: load.over ? "Over capacity: Speed is at most 5 ft (from the start of your next turn). Drop something to lighten the load." : "What you carry: drop things (free) or pick them back up.",
+      onclick: () => { app.showItems = !app.showItems; renderItemsPanel(); renderActionBar(); }}));
   }
-  const extraCard = (row, action = row) => {
-    const button = makeButton(row.label, `${costTag(row)}${row.options.length > 1 ? ` · ${row.options.length} choices` : ""}`, {
-      title: layoutText(row.hover) || cleanRules(row.description) || row.label,
-      tipCard: actionTipCard(row, {rules: layoutText(row.hover) || cleanRules(row.description) || ""}),
-      onClick: () => useGroup(action),
-    });
-    const card = document.createElement("div");
-    card.className = "tt-action-card";
-    card.appendChild(button);
-    return card;
-  };
-  // A map object the actor can use (a door) gets an Interact group right after Move, outside the economy buckets.
-  // The engine's target_kind decides; no group is drawn when no such row is legal.
-  const objectRows = extra.filter(group => group.target_kind === "OBJECT");
-  if (objectRows.length) {
-    const group = document.createElement("div");
-    group.className = "tt-ab-group";
-    group.innerHTML = `<h3>Interact</h3><div class="tt-ab-buttons"></div>`;
-    for (const card of renderVariantGroups(document, objectRows, extraCard)) group.lastChild.appendChild(card);
-    html.insertBefore(group, moveGroup.nextSibling);
+  return controls;
+}
+
+// In Assisted turns the best few choices of each kind stand first, and everything else waits in a fold.
+function assist(dock, menu) {
+  const assisted = Boolean(menu.ranked_slots) && menu.turn_mode === "Assisted";
+  if (assisted !== dock.more.contains(dock.view.fight)) {
+    if (assisted) { dock.more.append(dock.view.fight); dock.body.append(dock.more); }
+    else { dock.more.remove(); dock.body.append(dock.view.fight); }
   }
-  for (const [slot, rows] of economySections(extra.filter(group => group.target_kind !== "OBJECT"))) {
-    const group = document.createElement("div");
-    group.className = "tt-ab-group";
-    group.innerHTML = `<h3>${slot}</h3><div class="tt-ab-buttons"></div>`;
-    for (const card of renderVariantGroups(document, rows, extraCard)) group.lastChild.appendChild(card);
-    html.appendChild(group);
-  }
-  keepGroupsScroll();
-  bar.replaceChildren();
-  const who = document.createElement("div");
-  who.className = "tt-ab-who";
-  who.innerHTML = `<strong></strong><span class="tt-muted">Your turn</span><span class="tt-pills"></span>`;
-  if (serverAI && app.seatStatus.paused) who.querySelector(".tt-muted").textContent = "Your turn · AI turns Paused";
-  who.querySelector("strong").textContent = actor.display_name;
-  const turn = actor.turn_state || {};
-  who.querySelector(".tt-pills").innerHTML = `${economyPills(turn)}<span class="tt-pill">${movementLeft(actor)}</span>`;
-  bar.appendChild(who);
-  // Ranked top-5 slots replace the bar only in Assisted turns; Manual keeps the full normal controls
-  // (Show moves, height picker, board clicks) — owner 2026-10-13.
+  dock.ranked.replaceChildren(...(assisted ? [rankedMenu(menu)] : []));
+}
+
+function rankedMenu(menu) {
   const match = app.matchId;
   const inspectionKey = menuInspectionKey(app.state);
   // Compact polls rebuild menu objects even at the same decision. Read-only
@@ -2114,7 +1626,7 @@ async function renderActionBar(target = $("#ttActionBar")) {
     && app.menu === app.state?.menu && menuInspectionKey(app.state) === inspectionKey
     && !app.busy && !refuseCoveredView();
   const loadInspection = (path, options) => api(`/api/tabletop/matches/${enc(match)}${path}`, options);
-  appendActionBarRankedChoice(bar, menu, {doc: document, html, who,
+  return renderRankedMenu(menu, {
     onAct: id => actOnce(id), onMove: move => moveTo(move),
     onSource: async group => {
       const expanded = await expandSource(menu, group, loadInspection, inspectionCurrent);
@@ -2139,10 +1651,6 @@ async function renderActionBar(target = $("#ttActionBar")) {
       }
       return row;
     }});
-  restoreGroupsScroll();
-  if (menu.end_turn) {
-    bar.appendChild(makeButton("End turn", "Space", {cls: "is-end", onClick: () => actOnce(menu.end_turn)}));
-  }
 }
 
 // ------------------------------------------------------------------ highlights, targeting and movement
@@ -2230,7 +1738,8 @@ function hint(text, onCancel = () => cancelAbilityChoice(), label = "Cancel (Esc
 function closeChoice() {
   if (!app.pendingChoice) return;
   app.pendingChoice = null;
-  broadcastActors();  // the choice is closed; the pop-out sheet should stop saying it is waiting
+  broadcastActors();  // the choice is closed; every view of the fighter should stop saying it is waiting
+  renderActionBar();
 }
 
 // A refresh can replace the decision while the player is aiming. Never keep candidates from an
@@ -2276,7 +1785,7 @@ function cancelTargeting(result = false) {
 // button); a required choice keeps waiting for its answer. Tokens survive awaits so a late response cannot reopen a picker.
 function abilityChoiceActive() {
   return Boolean(app.abilityChoice || app.targeting || app.mapPick || app.listPick
-    || app.waitingReaction || app.showShape || app.state?.menu_pending);
+    || app.waitingReaction || app.state?.menu_pending);
 }
 
 // True once the table holds the action or a saved prompt, so Cancel can no longer abandon it.
@@ -2327,8 +1836,6 @@ function cancelAbilityChoice() {
   app.closeReactionMenu?.();
   for (const [id, move] of app.movePositions || []) if (move.pause) app.movePositions.delete(id);
   cancelTargeting();
-  app.showShape = null;
-  renderShapePanel();
   renderActionBar();
 }
 
@@ -3445,47 +2952,9 @@ function chooseLocalOption(candidateId) {
   app.optionDraft.choose(candidateId);
   app.composedAction = null;
   cancelTargeting();
-  renderShapePanel();
-  renderDraftSummary();
+  broadcastActors();
+  renderActionBar();
   return true;
-}
-
-function useOptionCandidate(candidateId) {
-  if (chooseLocalOption(candidateId)) return Promise.resolve(true);
-  // Options panels can also contain the real activation (e.g. bloom at once).
-  // It must aim/fire the draft through the same path as the main action bar.
-  const group = app.menu?.actions.find(row => row.options.some(option => option.candidate_id === candidateId));
-  return group ? useGroup(group) : act(candidateId);
-}
-
-function useOptionActivation(buttonId) {
-  const draft = app.optionDraft;
-  if (!draft?.dirty || !draft.matches(app.menu, app.matchId)) return Promise.resolve(false);
-  const family = draftOptionRows(app.menu.actor_id).find(entry => (entry.choices || [])
-    .some(choice => choice.activation && choice.button_id === buttonId));
-  if (!family || !buttonId.startsWith('act:')
-      || !Object.values(app.menu.composition || {}).some(choice => choice.family === family.base)) return Promise.resolve(false);
-  const choice = family.choices.find(row => row.button_id === buttonId);
-  // This is only an aiming entry. The scoped preview, never a saved parent
-  // candidate, supplies the secondary activation's legal targets and costs.
-  return useGroup({source_definition_id: buttonId.slice(4), label: choice.label, options: []});
-}
-
-function renderDraftSummary() {
-  broadcastDraftStates();  // the pop-out sheet re-marks Active rows in place
-  const entries = draftOptionRows(app.menu?.actor_id);
-  for (const button of document.querySelectorAll('[data-option-family]')) {
-    const entry = entries.find(row => row.base === button.dataset.optionFamily);
-    if (entry) button.querySelector('small').textContent = [entry.augments_label, entry.current].filter(Boolean).join(' · ') || `plain ${entry.name}`;
-  }
-  for (const button of document.querySelectorAll('[data-composition-source]')) {
-    // Draft costs/shape can make a previously unavailable ability legal. Its
-    // targeted preview checks that without rebuilding every action button.
-    const source = button.dataset.compositionSource;
-    const version = app.menu?.augment_versions?.[source];
-    button.disabled = !(version && source !== version.family && !version.selected)
-      && !app.optionDraft?.dirty && button.dataset.baseLegal !== 'true';
-  }
 }
 
 async function aimComposedAction(group, preferTargets) {
@@ -3535,58 +3004,6 @@ async function aimComposedAction(group, preferTargets) {
     destination_choice: groups.every(row => row.destination_choice),
     placement_picker: groups.some(row => row.placement_picker), options_shown: undefined};
   return useGroup(combined, {preferTargets, composed: true});
-}
-
-function renderShapePanel() {
-  let panel = document.getElementById("ttShape");
-  const menu = app.menu;
-  const entry = menu?.manual ? draftOptionRows(menu.actor_id).find(row => row.base === app.showShape) : null;
-  if (!entry) { panel?.remove(); return; }
-  if (!app.abilityChoice && !app.targeting && !app.mapPick && !app.listPick)
-    hint(`${entry.name}: choose your ability options, or cancel.`, () => cancelAbilityChoice());
-  if (!panel) { panel = document.createElement("section"); panel.id = "ttShape"; panel.className = "tt-items tt-card"; document.body.appendChild(panel); }
-  const row = option => `<li data-button-id="${escapeHtml(option.button_id)}"><span>${escapeHtml(option.label)}</span>`
-    + `<span class="tt-muted">${escapeHtml(option.cost || "")}</span>`
-    + (option.active ? "<span></span>" : option.candidate_id ? `<button type="button" class="tt-tool tt-primary" data-act="${escapeHtml(option.candidate_id)}">Choose</button>`
-      : `<span class="tt-muted" title="Not enough to pay for it now">—</span>`) + "</li>";
-  const augment = row_ => `<li data-button-id="${escapeHtml(row_.button_id)}"><span>${escapeHtml(row_.name)}</span>`
-    + `<span class="tt-muted">${escapeHtml(row_.cost || "")}</span>`
-    + (row_.candidate_id ? `<button type="button" class="tt-tool ${row_.on ? "" : "tt-primary"}" data-act="${escapeHtml(row_.candidate_id)}">${row_.on ? "Turn off" : "Turn on"}</button>` : "<span></span>")
-    + "</li>";
-  const augments = entry.augments.length
-    ? `<h3 class="tt-items-sub">Augments <span class="tt-muted">(any number; each costs extra when you use ${escapeHtml(entry.name)})</span>${entry.augments_label && entry.clear_candidate ? ` <button type="button" class="tt-tool" data-act="${escapeHtml(entry.clear_candidate)}">Clear</button>` : ""}</h3>`
-      + `<ul class="tt-items-list">${entry.augments.map(augment).join("")}</ul>` : "";
-  const talents = entry.options.length
-    ? `<h3 class="tt-items-sub">${escapeHtml(entry.name)} talent <span class="tt-muted">(one per ${escapeHtml(entry.name)}; a pair only with the talent that allows it, like Pitch Black)</span></h3>`
-      + `<ul class="tt-items-list">${entry.options.map(row).join("")}</ul>` : "";
-  const canDraftActivation = Object.values(menu.composition || {}).some(choice => choice.family === entry.base)
-    && app.optionDraft?.dirty && app.optionDraft.matches(menu, app.matchId);
-  const choices = (entry.choices || []).length
-    ? `<h3 class="tt-items-sub">${escapeHtml(entry.name)} choices <span class="tt-muted">(one choice per setting; saved when you use the ability)</span></h3>`
-      + `<ul class="tt-items-list">${entry.choices.map(option => `<li data-button-id="${escapeHtml(option.button_id)}"><span>${escapeHtml(option.label)}</span>`
-        + (option.active ? "<span></span>" : option.candidate_id ? `<button type="button" class="tt-tool tt-primary" data-act="${escapeHtml(option.candidate_id)}">Choose</button>`
-        : option.activation && option.button_id?.startsWith('act:') && canDraftActivation
-          ? `<button type="button" class="tt-tool tt-primary" data-option-activation="${escapeHtml(option.button_id)}" title="Check costs and legal targets for these choices before use">Aim</button>`
-          : `<span class="tt-muted">—</span>`) + "</li>").join("")}</ul>` : "";
-  const modifiers = (entry.modifiers || []).map(modifier => `<li class="tt-modifier-row" title="${escapeHtml(modifier.description || "")}"><span>${escapeHtml(modifier.name)} · ${modifier.on ? "On" : "Off"}</span>`
-    + `<span>${escapeHtml(modifier.cost)} on a hit; a miss costs nothing.</span>`
-    + `<button type="button" class="tt-tool" data-act="${escapeHtml(modifier.candidate_id || "")}" ${modifier.candidate_id ? "" : "disabled"}>Turn ${modifier.on ? "off" : "on"}</button>`
-    + modifier.selectors.map(selector => `<label>${escapeHtml(selector.label)} <select data-modifier-choice>`
-      + selector.options.map(option => `<option value="${escapeHtml(option.candidate_id || "")}" ${option.value === selector.current ? "selected" : ""} ${option.candidate_id ? "" : "disabled"}>${escapeHtml(option.label)}</option>`).join("") + `</select></label>`).join("") + `</li>`).join("");
-  panel.innerHTML = `<div class="tt-items-head"><h2 class="tt-card-title">${escapeHtml(entry.name)} options</h2>`
-    + `<span class="tt-muted">now: ${escapeHtml([entry.augments_label, entry.current].filter(Boolean).join(" · ") || `plain ${entry.name}`)}</span><button type="button" class="tt-tool" data-close>✕</button></div>`
-    + `<p class="tt-muted tt-items-note">Choose your options here, then use the ability to aim it. Choices are saved when you fire; costs are paid when the ability applies.</p>`
-    + augments + talents + choices + (modifiers ? `<h3 class="tt-items-sub">On-hit talents</h3><p>Turn talents on to apply them when this attack hits. Choices are free and stay until changed.</p><ul class="tt-items-list">${modifiers}</ul>` : "");
-  for (const element of panel.querySelectorAll("[data-button-id]")) {
-    const local = [...entry.options, ...(entry.choices || []), ...entry.augments].find(row => row.button_id === element.dataset.buttonId);
-    markActive(element, local ? Boolean(local.active ?? local.on) : app.state.button_states?.[menu.actor_id]?.[element.dataset.buttonId]?.active);
-  }
-  panel.querySelector("[data-close]").addEventListener("click", () => { app.showShape = null; renderShapePanel(); renderActionBar(); });
-  panel.querySelectorAll("[data-act]").forEach(button => button.addEventListener("click", () => { void useOptionCandidate(button.dataset.act); }));
-  panel.querySelectorAll("[data-option-activation]").forEach(button => button.addEventListener("click", () => { void useOptionActivation(button.dataset.optionActivation); }));
-  panel.querySelectorAll("[data-modifier-choice]").forEach(select => select.addEventListener("change", () => {
-    if (select.value) void useOptionCandidate(select.value);
-  }));
 }
 
 async function act(candidateId, route = null, {instant = false, queued = false} = {}) {
@@ -3755,8 +3172,7 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
     refreshSequence++;
     const committed = result.status === "COMMITTED";
     // Keep the menu on screen while its events play; the busy flag blocks a second press meanwhile.
-    const keepBar = Boolean(freeChoice && committed && result.state?.menu);
-    if (!keepBar) {
+    if (!(freeChoice && committed && result.state?.menu)) {
       app.menu = null;
       app.state = {...app.state, menu: null};
       invalidateTargeting();
@@ -3769,7 +3185,7 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
     if (app.matchId !== actionMatchId) return false;
     if (committed) {
       if (keepsDraft && app.optionDraft) app.pendingOptionDraft = {draft: app.optionDraft, matchId: actionMatchId, round: draftRound};
-      render(result.state, {keepBar});
+      render(result.state);
     } else await refresh();
     gmNotice(result.events?.events || []);
     return true;
@@ -3922,10 +3338,8 @@ function renderObservedState(state) {
   if (app.menu?.manual && app.state && JSON.stringify(state) === JSON.stringify(shown)) {
     // Keep the player's rules, focus, scroll and target pick intact. Playback
     // is separate from combat state; only its existing status text can change.
-    const status = $("#ttActionBar")?.querySelector(".tt-ab-who .tt-muted");
-    const text = serverDriving(app.seatStatus) && app.seatStatus.paused
-      ? "Your turn · AI turns Paused" : "Your turn";
-    if (status && status.textContent !== text) status.textContent = text;
+    const dock = app.docks.get(app.menu.actor_id);
+    if (dock) dock.note.textContent = pausedNote();
     return;
   }
   render(state);
@@ -4022,7 +3436,7 @@ function refusalFor(actorId) {
   return "The table has moved on since this window last updated. Press the action again.";
 }
 
-// Every press a player makes on the table bar, a chip or the pop-out sheet goes through here, so a refusal is said once,
+// Every press a player makes, on the table or on a sheet in another window, goes through here, so a refusal is said once,
 // here, and no caller can forget it. Lower-level action flows may already report an error or be cancelled.
 async function pressButton(button, actorId) {
   const result = await runButton(button, actorId);
@@ -4032,6 +3446,7 @@ async function pressButton(button, actorId) {
 
 // Buttons from the action bar or the pop-out sheet; combos run their steps in order.
 async function runButton(button, actorId, reread = false) {
+  if (button.kind === "roll") { await localRoll(actorId, button.label, button.roll.expression); return {ok: true}; }
   try { await synchronizePresets(); }
   catch (error) { return {ok: false, message: error.message}; }
   const menu = app.menu;
@@ -4086,60 +3501,11 @@ async function runButton(button, actorId, reread = false) {
     return {ok: true, message: `${button.modifier?.name || button.label} chosen`};
   }
   const source = button.combat?.source_definition_id;
-  const version = menu.augment_versions?.[source];
-  // The family's main button still uses its standing/drafted choices. An
-  // explicit augmented version instead replaces those augments with its own.
-  if (version && source !== version.family && (!version.selected || app.optionDraft?.dirty))
-    return selectAbilityVersion(button, actorId);
   const group = menu.actions.find(row => row.source_definition_id === source) || menu.actions.find(row => row.alias_of === source)
     || (app.optionDraft?.dirty && source ? {source_definition_id: source, label: button.label, options: []} : null);
-  if (!group) return {ok: false, message: reasonFor(actorById(actorId), button)};
+  if (!group) return {ok: false, message: app.state?.unavailable_reasons?.[button.id] || "This has no legal use right now."};
   const done = await useGroup(group, {preferTargets: preferredTargets()});
   return done ? {ok: true, message: `${button.label} used`} : {ok: false, message: `${button.label} not used`, handled: true};
-}
-
-// A version click is an absolute choice, not a cast of whichever version
-// happens to alias its family. Settings and fresh targets arrive in one reply.
-async function selectAbilityVersion(button, actorId) {
-  if (refuseCoveredView()) return {ok: false, message: "The fight is covered right now. Nothing was sent.", handled: true};
-  if (app.abilityChoice) cancelAbilityChoice();
-  cancelTargeting();
-  const match = app.matchId, menu = app.menu;
-  const choice = {submitted: true};
-  app.abilityChoice = choice;
-  app.busy = true;
-  refreshSequence++;
-  document.body.classList.add("is-ability-choice", "is-working");
-  hint("Choosing ability version…", null);
-  let result;
-  try {
-    const draft = app.optionDraft?.matches(menu, match) ? app.optionDraft : null;
-    result = await api(`/api/tabletop/matches/${enc(match)}/composition/select-version`, {body: {
-      actor_id: actorId, decision_id: menu.decision_id, state_version: menu.state_version,
-      source_definition_id: button.combat.source_definition_id, request_id: crypto.randomUUID(),
-      sources: draft ? draft.request(button.combat.source_definition_id, 'version').sources : [],
-      menu_read: menuReadFor(match),
-    }});
-    if (app.matchId !== match) return {ok: false, message: "The open fight changed."};
-    render(result.state, {keepBar: true});
-  } catch (error) {
-    toast(error.message, true);
-    return {ok: false, message: error.message, handled: true};
-  } finally {
-    if (app.abilityChoice === choice) {
-      app.abilityChoice = null;
-      app.busy = false;
-      document.body.classList.remove("is-ability-choice", "is-working");
-      hint(null);
-    }
-  }
-  if (refuseCoveredView()) return {ok: false, message: "The fight is covered right now. Choose the ability again.", handled: true};
-  const groups = result.menu.actions;
-  const group = {...groups[0], options: groups.flatMap(row => row.options), lazy: false,
-    destination_choice: groups.every(row => row.destination_choice),
-    placement_picker: groups.some(row => row.placement_picker)};
-  const done = await useGroup(group, {preferTargets: preferredTargets(), composed: true});
-  return {ok: Boolean(done), message: `${button.label} ${done ? "used" : "not used"}`, handled: !done};
 }
 
 async function localRoll(actorId, label, expression) {
@@ -4463,75 +3829,9 @@ function openCharacterList() {
   if (!popup) toast("Your browser blocked the pop-up; allow pop-ups for this page.", true);
 }
 
-function actorMessage(actor) {
-  const menu = app.state?.menu;
-  const isCurrent = actor.entity_id === presentation()?.current_actor_id && !presentation()?.terminal;
-  // The server's own refusals for this menu. A compact/lazy menu lists an action header before its choices are
-  // checked, so the header can be in menu.actions while the server already knows it has nothing to offer (a
-  // rest-of-the-Attack row after its attacks are spent, say). The sheet greys those rows and shows the reason.
-  const versionChoices = isCurrent && menu?.manual ? Object.entries(menu.augment_versions || {})
-    .filter(([source, version]) => source !== version.family && !version.selected).map(([source]) => `act:${source}`) : [];
-  // These buttons perform a version selection first. The saved loadout's cast
-  // refusals do not describe that operation; the server checks the new version.
-  const reasons = isCurrent ? Object.fromEntries(Object.entries(app.state?.unavailable_reasons || {})
-    .filter(([id]) => !versionChoices.includes(id))) : {};
-  // An augmented variant ("Darkness + Directional Darkness") stands in for its base on the sheet (alias_of), so the base
-  // button is usable while an augment is on (owner 2026-09-29: Darkness showed greyed out).
-  const legal = isCurrent && menu?.manual ? [...menu.actions.flatMap(group => [`act:${group.source_definition_id}`, ...(group.alias_of ? [`act:${group.alias_of}`] : [])]),
-    ...versionChoices, ...(menu.end_turn ? ["turn:end"] : [])].filter(id => !reasons[id]) : [];
-  return {
-    type: "actor", actor_id: actor.entity_id, match_id: app.matchId,
-    state_version: app.state?.menu?.state_version,
-    hp: {current: actor.hit_points.current, maximum: actor.hit_points.maximum, temporary: actor.hit_points.temporary || 0},
-    armor_class: actor.defenses?.find(row => row.defense_id === "defense:armor_class")?.value,
-    armor_base: actor.armor_base,
-    armor_modifiers: actor.armor_modifiers || [],
-    // The creature's current Resistances, Vulnerabilities and Immunities with
-    // their sources, read from the same defence rows the fight's damage
-    // resolution weighs (the Defences card lists them; combat/typed_reactions.py).
-    damage_defenses: actor.damage_defenses || null,
-    speed_ft: actor.speed_ft,
-    fly_speed_ft: actor.fly_speed_ft, altitude_ft: actor.altitude_ft, hover: actor.hover,
-    on_roof: actor.on_roof, roof_height_ft: actor.roof_height_ft,
-    resources: (actor.resources || []).filter(row => !String(row.resource_id).startsWith("resource:uses.")),
-    // Same filter, names and colours as the map's hover card (owner 2026-09-29: the sheet showed "Shaping" and every
-    // condition red; buffs green, debuffs red).
-    conditions: (actor.conditions || []).filter(shownCondition).map(row => ({
-      condition_id: row.condition_id, display_name: row.display_name || row.condition_id, tone: conditionTone(row), hover: row.hover, text: conditionText(row)})),
-    turn: {is_current: isCurrent, manual: isManualActor(actor), action: Boolean(actor.turn_state?.action), bonus_action: Boolean(actor.turn_state?.bonus_action),
-           reaction: Boolean(actor.turn_state?.reaction), movement_ft: actor.movement_remaining_ft},
-    // The table's one open choice, so the sheet tells the player what the table is waiting for
-    // instead of leaving a button that looks dead (owner playtest 2026-10-03 23:01). null once the
-    // choice is answered, cancelled, replaced or lost with the fight; "prompt" is the plain phrase
-    // the sheet reads out (character-sheet.js).
-    pending_choice: app.pendingChoice || (app.state?.pending_action ? {kind: "question"} : null),
-    legal_button_ids: legal,
-    unavailable_reasons: reasons,
-    // Physical weapon copies still carried (drawn or stowed), so the sheet groups
-    // one row per weapon kind and its count falls when a copy is thrown.
-    weapon_copies: Array.isArray(actor.weapon_copies) ? actor.weapon_copies : [],
-    equipment_state: actor.equipment_state || null,
-    button_states: sheetButtonStates(actor.entity_id),
-    attack_modifier_rows: (app.state?.shapes?.[actor.entity_id] || []).flatMap(entry => entry.modifiers || []),
-  };
-}
-
-// Sheet Active marks for the creature whose option draft is open. Other creatures,
-// no draft, or a draft for an older decision all keep the server's saved states.
-function sheetButtonStates(actorId) {
-  const server = app.state?.button_states?.[actorId] || {};
-  if (!app.optionDraft?.matches(app.menu, app.matchId) || app.optionDraft.actorId !== actorId) return server;
-  return overlayButtonStates(server, draftButtonStates(app.optionDraft, (app.state?.shapes || {})[actorId] || []));
-}
-
-function broadcastDraftStates(actorId = app.optionDraft?.actorId) {
-  if (!app.channel || !app.state || !actorId) return;
-  app.channel.postMessage({type: "draft-states", actor_id: actorId, match_id: app.matchId, button_states: sheetButtonStates(actorId)});
-}
-
 function broadcastActors() {
   if (!app.channel || !app.state) return;
-  for (const actor of actors()) app.channel.postMessage(actorMessage(actor));
+  for (const actor of actors()) app.channel.postMessage(liveOf(actor));
 }
 
 app.channel?.addEventListener("message", async event => {
@@ -4539,7 +3839,7 @@ app.channel?.addEventListener("message", async event => {
   if (handlePresetMessage(message)) return;
   if (message.type === "sheet-hello") {
     const actor = actorById(message.actor_id);
-    if (actor) app.channel.postMessage(actorMessage(actor));
+    if (actor) app.channel.postMessage(liveOf(actor));
   } else if (message.type === "button" && message.button) {
     const result = await pressButton(message.button, message.actor_id);
     app.channel.postMessage({type: "result", actor_id: message.actor_id, button_id: message.button_id, ok: result.ok, message: result.message});
@@ -4548,107 +3848,32 @@ app.channel?.addEventListener("message", async event => {
   }
 });
 
-// ------------------------------------------------------------------ always-on-top mini sheet (Document Picture-in-Picture)
+// ------------------------------------------------------------------ the sheet in a window that stays on top (Document Picture-in-Picture)
+// The fighter whose turn it is, else the selected one, when it has a sheet.
+const sheetOnTop = () => [app.menu?.actor_id, ...[...app.selected].reverse()].find(id => id && projectOf(id));
+
 async function openPip() {
   if (!currentViewer().ready) { openViewerPicker(); return; }
+  const id = sheetOnTop();
+  if (!id) { toast("Select a character on the map first.", true); return; }
   if (!("documentPictureInPicture" in window)) {
     toast("This browser cannot keep a window on top; opening the full sheet instead.");
-    const id = app.menu?.actor_id || [...app.selected].at(-1);
-    if (id) openSheetFor(id);
+    openSheetFor(id);
     return;
   }
   if (app.pip && !app.pip.closed) { app.pip.focus(); return; }
-  const pip = await window.documentPictureInPicture.requestWindow({width: 440, height: 660});
-  app.pip = pip;
-  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
-    const copy = pip.document.createElement("link");
-    copy.rel = "stylesheet";
-    copy.href = link.href;
-    pip.document.head.appendChild(copy);
-  }
-  pip.document.title = "Tianxia — on top";
-  pip.document.body.className = "tt-app tt-pip";
-  copyAppearance(pip.document);
-  pip.document.body.innerHTML = `<div class="tt-pip-root"></div>`;
-  installGlossary(pip.document);
-  // The pop-out has its own document, so it gets its own card from the same shared helper.
-  bindTipTargets(createHoverCard({doc: pip.document, win: pip}), pip.document, {glossary: text => glossaryDefinitions(text, false)});
-  pip.addEventListener("pagehide", () => { app.pip = null; });
+  app.pip = await window.documentPictureInPicture.requestWindow({width: 440, height: 660});
+  app.pip.document.title = "Tianxia — on top";
+  app.pip.document.body.style.margin = "0";
+  app.pip.document.body.append(h("iframe", {title: "Character sheet", style: {border: "0", width: "100vw", height: "100vh", display: "block"}}));
+  app.pip.addEventListener("pagehide", () => { app.pip = null; });
   renderPip();
 }
 
 function renderPip() {
-  const pip = app.pip;
-  if (!pip || pip.closed) return;
-  const root = pip.document.querySelector(".tt-pip-root");
-  if (!root) return;
-  if (!currentViewer().ready) {
-    delete root.dataset.summary;
-    root.textContent = "Choose My fighters on the table to see this fight.";
-    return;
-  }
-  const p = presentation();
-  if (p?.terminal && app.state?.summary) {
-    const html = fightSummaryHtml(app.state.summary, fightSummaryOptions(p));
-    if (root.dataset.summary === html) return;
-    root.replaceChildren();
-    root.innerHTML = html;
-    root.dataset.summary = html;
-    const button = pip.document.createElement("button");
-    button.className = "tt-btn";
-    button.type = "button";
-    button.textContent = "Fight summary";
-    button.addEventListener("click", openFightSummary);
-    root.appendChild(button);
-    return;
-  }
-  delete root.dataset.summary;
-  root.replaceChildren();
-  const id = app.menu?.actor_id || [...app.selected].at(-1);
-  const actor = id && actorById(id);
-  if (!p || !actor) { root.innerHTML = `<p class="tt-muted">Open a fight on the table.</p>`; return; }
-  const head = pip.document.createElement("div");
-  head.className = "tt-pip-head";
-  head.innerHTML = `<strong></strong><span class="tt-sub"></span><div class="tt-bar"><i></i></div><div class="tt-pills"></div>`;
-  head.querySelector("strong").textContent = actor.display_name;
-  head.querySelector(".tt-sub").textContent = `${p.terminal ? "Fight over" : `Round ${p.round_number}`} · HP ${actor.hit_points.current}/${actor.hit_points.maximum}`
-    + (actor.death_saves ? ` · Death saving throws: ${actor.death_saves.ok} successes, ${actor.death_saves.bad} failures` : "")
-    + (actor.resources || []).filter(row => !String(row.resource_id).startsWith("resource:uses.") && row.maximum > 1).map(row => ` · ${row.display_name} ${row.current}/${row.maximum}`).join("");
-  head.querySelector(".tt-sub").dataset.tip = (actor.resources || []).filter(row => !String(row.resource_id).startsWith("resource:uses.") && row.maximum > 1).map(row => resourceText(row)).join("\n\n");
-  head.querySelector(".tt-bar i").style.width = `${pct(actor.hit_points.current, actor.hit_points.maximum)}%`;
-  const turn = actor.turn_state || {};
-  head.querySelector(".tt-pills").innerHTML = `${economyPills(turn)}<span class="tt-pill">${movementLeft(actor)}</span>`;
-  root.appendChild(head);
-  const mine = app.menu && app.menu.actor_id === actor.entity_id;
-  const note = pip.document.createElement("p");
-  note.className = "tt-muted";
-  note.textContent = mine ? "Your turn — press an action (targets are picked on the table)." : `${actorById(p.current_actor_id)?.display_name || "—"} is acting.`;
-  root.appendChild(note);
-  if (!mine) return;
-  const list = pip.document.createElement("div");
-  list.className = "tt-pip-buttons";
-  for (const group of app.menu.actions) {
-    const button = pip.document.createElement("button");
-    button.type = "button";
-    button.className = "tt-btn";
-    button.innerHTML = "<b></b><small></small>";
-    button.querySelector("b").textContent = group.label;
-    button.dataset.tip = group.description || group.label;
-    button.tipCard = actionTipCard({label: group.label, hover: group.hover}, {rules: layoutText(group.hover) || cleanRules(group.description) || ""});
-    markActive(button, app.state.button_states?.[actor.entity_id]?.[`act:${group.source_definition_id}`]?.active);
-    button.querySelector("small").textContent = `${costTag(group)}${group.options.length > 1 ? ` · ${group.options.length} choices` : ""}`;
-    button.addEventListener("click", () => { window.focus(); useGroup(group); });
-    list.appendChild(button);
-  }
-  if (app.menu.end_turn) {
-    const end = pip.document.createElement("button");
-    end.type = "button";
-    end.className = "tt-btn is-end";
-    end.innerHTML = "<b>End turn</b>";
-    end.addEventListener("click", () => actOnce(app.menu.end_turn));
-    list.appendChild(end);
-  }
-  root.appendChild(list);
+  const frame = app.pip?.document.querySelector("iframe"), id = sheetOnTop();
+  const url = id && `/tabletop/sheet?project=${enc(projectOf(id))}`;
+  if (frame && url && frame.getAttribute("src") !== url) frame.setAttribute("src", url);
 }
 
 // ------------------------------------------------------------------ lobby: saved fights and the fight builder
@@ -5480,17 +4705,3 @@ document.addEventListener("visibilitychange", () => {
   else { renderActionBar(); openLobby(); }
   window.tabletop = {app, board, act, autoStep, loadMatch, runButton, useGroup};  // for smoke tests
 })();
-
-// Seam exposing the Assisted-vs-Manual action-bar choice for testing; behaviour unchanged.
-export function appendActionBarRankedChoice(bar, menu, { doc = document, html, who, onAct, onMove, onSource, onPreviewMove } = {}) {
-  if (menu.ranked_slots && menu.turn_mode === "Assisted") {
-    bar.appendChild(renderRankedMenu(menu, { doc, onAct: onAct || (() => {}), onMove: onMove || (() => {}), onSource, onPreviewMove }));
-    const more = doc.createElement("details");
-    const summary = doc.createElement("summary");
-    summary.textContent = "More… all abilities, movement controls and sheet choices";
-    more.appendChild(summary); more.appendChild(html); bar.appendChild(more);
-    who.querySelector(".tt-muted").textContent = `${menu.turn_mode || "Manual"}: choose a move, Action or Bonus action`;
-  } else {
-    bar.appendChild(html);
-  }
-}

@@ -1,11 +1,11 @@
-@import url("../tabletop/action-variants.css?v=variants1");
 /* Phone-only layout; the shared desktop stylesheet is never edited. */
 body.play-app { height: 100dvh; display: flex; flex-direction: column; font-size: 16px; }
-.play-app button, .play-app select, .play-app summary, .play-app label:has(input) {
+/* The least that a finger needs. The sheet's own cards (character-sheet.css) keep their look: hence no weight here. */
+:where(.play-app) :is(button, select, summary, label:has(input)) {
   min-height: 44px; min-width: 44px; font: inherit; touch-action: manipulation;
 }
-.play-app button, .play-app select { padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel-2); color: var(--text); }
-.play-app button:disabled { opacity: .55; }
+:where(.play-app) :is(button, select) { padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel-2); color: var(--text); }
+:where(.play-app) button:disabled { opacity: .55; }
 .play-app button:focus-visible, .play-app summary:focus-visible { outline: 3px solid var(--accent); }
 .play-header { padding: max(8px, env(safe-area-inset-top)) 12px 8px; display: grid; grid-template-columns: 1fr auto; gap: 6px; border-bottom: 1px solid var(--line); }
 .play-header strong { align-self: center; overflow-wrap: anywhere; }
@@ -21,17 +21,28 @@ body.play-app { height: 100dvh; display: flex; flex-direction: column; font-size
 #status { margin: 0 0 8px; font-size: 14px; overflow-wrap: anywhere; }
 .play-nav { display: flex; gap: 8px; }
 .play-nav button { flex: 1; }
-.play-sheet { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; max-height: 55dvh; overflow-y: auto; overscroll-behavior: contain; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; border-top: 2px solid var(--accent); background: var(--panel); box-shadow: 0 -8px 32px #0008; }
+/* Under the map and never over it: what a question or an action is about stays in view, and can be tapped. */
+.play-sheet { max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 12px; border-top: 2px solid var(--accent); background: var(--panel); }
+.play-app:has(#actionSheet:not([hidden])) #yourTurn { display: none; }
+.play-sheet .play-sheet-head { position: sticky; top: 0; z-index: 4; background: var(--panel); }
+.play-sheet .tools-row { position: static; background: none; }
+.play-sheet-head button { flex: none; }
 .play-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .play-app h2 { font-size: 20px; margin: 8px 0 12px; }
 .play-app h3 { font-size: 17px; }
-#actionList, .play-options { display: grid; gap: 8px; }
+#actionList, .play-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#actionList[inert] { opacity: .55; }
 #actionList > label { display: grid; gap: 6px; }
-#actionList select, #actionList button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#actionList > button, .play-action button, #actionList select { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .play-action { display: grid; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .play-action button { text-align: left; }
 .play-action small { display: block; color: var(--muted); }
 .play-card { width: 100%; max-width: 540px; height: 100dvh; max-height: 100dvh; margin: auto; border: 0; border-radius: 0; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); background: var(--panel); color: var(--text); overflow-y: auto; overscroll-behavior: contain; }
+#characterCard { max-width: none; padding: 0; }
+#characterCard[open] { display: flex; flex-direction: column; }
+#characterCard .play-sheet-head { padding: 0 16px; }
+#characterBody { flex: 1; min-height: 0; }
+#characterBody iframe { display: block; width: 100%; height: 100%; border: 0; }
 .play-card::backdrop { background: #000b; }
 .play-card > label { display: grid; gap: 8px; margin: 16px 0; }
 .play-card select { width: 100%; }
@@ -44,7 +55,4 @@ body.play-app { height: 100dvh; display: flex; flex-direction: column; font-size
    are resolved by listing all matching legal options, never choosing blindly. */
 .play-app .tt-token::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: max(100%, calc(44px / var(--play-zoom, 1))); height: max(100%, calc(44px / var(--play-zoom, 1))); }
-/* Touch users read cards by tapping; desktop hover cards would obscure the map. */
-.play-app .tt-hovercard { display: none; }
 .play-app [hidden] { display: none !important; }
-@media (min-width: 700px) { .play-sheet { max-width: 540px; left: 50%; transform: translateX(-50%); } }

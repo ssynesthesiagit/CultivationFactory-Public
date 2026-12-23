@@ -1860,7 +1860,8 @@ def damage_text(typed: dict[str, Any], cl: int) -> str:
             for key in ("on_hit", "on_fail"):
                 walk(effect.get(key) or [], on_attack_hit=on_attack_hit or (effect is attack and key == "on_hit"))
 
-    walk(typed.get("effects") or [])
+    # A Grapple or Shove deals no damage of its own; the attacks left in the same action have their own buttons.
+    walk((typed.get("effects") or [])[:1 if typed.get("unarmed_option") else None])
     return " + ".join(texts)
 
 
@@ -1909,8 +1910,7 @@ def _shape_button(row: dict[str, Any]) -> dict[str, Any]:
         "tags": ["shape"], "source": "auto",
         "description": engine_button_description(row),
         "variant_of": f"act:{parameters.get('shape_of')}",
-        # The same ability id as `.parent` on a Blossom picker (option-groups.js groupOptionRows): the sheet
-        # nests this row under its ability instead of leaving it alongside it with only a "+" label.
+        # The sheet shows this row inside the card of its ability (entries.js buildEntries).
         "parent": parameters.get("shape_of"),
         "modifier": {"id": "+".join(talents) or "plain", "name": parameters.get("shape_label"), "precondition": "", "description": engine_button_description(row)},
         "shape": {"zone": parameters.get("zone_shape"), "zone_name": name, "talents": talents, "default": bool(parameters.get("shape_default"))},
@@ -2367,6 +2367,27 @@ def collapse_weapon_copies(buttons: list[dict[str, Any]]) -> list[dict[str, Any]
     return buttons
 
 
+def _button_status(button: dict[str, Any]) -> str:
+    """How much of an ability its button runs: all of it, some of its lines, or none ("gm": it only spends)."""
+    if not (button.get("detail") or {}).get("gm_riders"):
+        return "action"
+    return "partial" if button["tags"] else "gm"
+
+
+def _button_rank(button: dict[str, Any], ready: list[str]) -> int:
+    """The order every window shows: the weapon in hand, the character's own abilities, then what every creature can
+    do. ``ready`` holds the weapons it starts a fight with in hand; the others must be drawn first."""
+    source = str((button.get("combat") or {}).get("source_definition_id") or "")
+    copy = button.get("weapon_copy")
+    if ".improvised." in source:
+        return 4
+    if source.endswith(".natural.unarmed_strike"):
+        return 3
+    if button["group"] == "basic" or (copy and copy["possession"] not in ready):
+        return 2
+    return 0 if copy else 1
+
+
 def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[str, Any]]:
     """Buttons generated from the compiled combat bundle and the sheet (see docs/tabletop/BUTTON_SCHEMA.md)."""
     from .settings_service import is_setting_action
@@ -2425,7 +2446,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
         }
         group = "attacks" if attack else _economy_group(row.get("economy"))
         if (row.get("parameters") or {}).get("basic"):
-            group = "basic"  # Hide, Search
+            group = "basic"  # what every creature can do: Hide, Escape grapple, Attack an object
         description = BASIC_DESCRIPTIONS.get(row["display_name"]) if group == "basic" else None
         description = description or engine_button_description(row) or _button_description(typed, detail, group)
         if is_setting_action(row):
@@ -2472,6 +2493,8 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
     buttons.append({"id": "turn:end", "label": "End Turn", "group": "basic", "kind": "combat", "economy": "FREE",
                     "combat": {"end_turn": True}, "roll": None, "detail": {}, "tags": [], "source": "auto",
                     "description": BASIC_DESCRIPTIONS["End Turn"]})
+    ready = ((bundle.get("carrying") or {}).get("starting_loadout") or {}).get("weapons") or []
+    buttons.sort(key=lambda button: _button_rank(button, ready))
     for row in summary.get("abilities") or []:
         buttons.append({"id": f"check:{row['ability']}", "label": f"{row['name']} check", "group": "checks", "kind": "roll", "economy": None,
                         "combat": None, "roll": {"expression": f"1d20{_signed(row['modifier'])}", "kind": "check"}, "detail": {}, "tags": [], "source": "auto"})
@@ -2881,7 +2904,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         elif not combat:
             status = "info"
         elif button:
-            status = "partial" if (button.get("detail") or {}).get("gm_riders") else "action"
+            status = _button_status(button)
         elif record_id in automated:
             status = "auto"
         else:
@@ -3016,7 +3039,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         button = forged.get(item["name"])
         if button:
             item["button_id"] = button["id"]
-            item["status"] = "partial" if (button.get("detail") or {}).get("gm_riders") else "action"
+            item["status"] = _button_status(button)
     # Immortal Art buttons (action/bonus action economy) use their own ids too; match by name
     # (owner 2026-09-26).  A reaction-economy art already shows "auto" above: its feature_id
     # (combat/factory_compiler.py's ``_compile_immortal_arts``) is the art's own record id.
@@ -3025,7 +3048,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         button = immortal.get(item["name"])
         if button:
             item["button_id"] = button["id"]
-            item["status"] = "partial" if (button.get("detail") or {}).get("gm_riders") else "action"
+            item["status"] = _button_status(button)
     return {"groups": [group for group in groups if group.get("entries") or group.get("aspects")],
             "legend": {"action": "A button runs it through the rules engine", "partial": "Button runs the roll, damage and movement; some extra lines aren't automated yet",
                        "auto": "Always on / fires by itself; the engine applies it", "gm": "Not automated yet; the fight skips it",

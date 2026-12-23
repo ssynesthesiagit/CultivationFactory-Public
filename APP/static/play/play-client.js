@@ -2,12 +2,14 @@
 import {enc} from '../tabletop/api.js';
 import {automaticTurn} from '../tabletop/automatic-turn.js';
 import {serverDriving, modelOwner} from '../tabletop/seats.js';
-import {playerView, eligibleFighters, ownedMenu, ownPrompt, decisionKey, promptKey, optionsAt, pendingSubmission, mapPickOptions, mapPickAnswer} from './play-model.js';
-import {node, button, renderActions, renderGuidedActions, renderOptions, renderReaction, renderCharacter} from './play-ui.js';
-import {renderMap, fitFighters} from './play-board.js';
+import {playerView, eligibleFighters, ownedMenu, ownPrompt, decisionKey, promptKey, optionsAt, pendingSubmission, mapPickOptions, mapPickAnswer} from './play-model.js?v=onesheet4';
+import {node, button, renderGuidedActions, renderOptions, renderReaction} from './play-ui.js?v=onesheet4';
+import {renderMap, fitFighters} from './play-board.js?v=onesheet4';
 import {fightSummaryHtml} from '../tabletop/fight-summary.js?v=sol143-2';
 import {CELL} from '../tabletop/board.js';
-import {OptionDraft} from '../tabletop/option-composition.js';
+import {OptionDraft} from '../tabletop/option-composition.js?v=optdraft1';
+import {createFight} from '../tabletop/character-sheet.js?v=onesheet4';
+import {liveActor, NO_SHEET} from '../tabletop/live-state.js?v=onesheet4';
 import {expandMovementGrid} from '../tabletop/movement-grid.js';
 import {expandSource, checkMove, retainMenuInspection, copyMoveInspection, menuInspectionKey, moveKey} from '../tabletop/assisted-menu.js';
 
@@ -18,10 +20,11 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
   let chooserSequence = 0;
   let generation = 0, polling = false, displayedPrompt = '', lastTurn = '', listKey = '', mapKey = '';
   let summaryMatch = '';
-  let readDone=Promise.resolve(), finishRead, characterData=null, conditionData={};
+  let readDone=Promise.resolve(), finishRead;
+  let shown = null, sheetChannel = null, conditions = {}; // shown: the acting fighter's cards; sheetChannel: the open Character sheet
   let fullOptions=false, controlInitPending=false;
   let draft=null;
-  const sheets = new Map();
+  const sheets = new Map(), loaded = new Map(); // the sheets asked for by character, and those that are here by creature
   const controlChoices = new Map();
   const controlKey = () => `${matchId}:${binding()?.actor_ids?.[0]}`;
   const preferredControl = () => controlChoices.get(controlKey()) || controlStore?.read(controlKey());
@@ -33,43 +36,89 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
   const modal = dialog => { if (!dialog.open) dialog.showModal(); };
   const cover = text => { $('mapCover').hidden = false; $('mapCover').textContent = text; board.closeHoverCard(); };
 
-  async function sheetFor(actor, force = false) {
+  async function sheetFor(actor) {
     const prefix = 'actor:factory.';
-    if (!actor?.entity_id.startsWith(prefix)) return null;
+    if (!actor?.entity_id.startsWith(prefix)) return NO_SHEET;
     const project = actor.entity_id.slice(prefix.length);
-    if (force || !sheets.has(project)) sheets.set(project, request(`/api/tabletop/characters/${enc(project)}/sheet`).catch(() => { sheets.delete(project); return null; }));
+    if (!sheets.has(project)) sheets.set(project, request(`/api/tabletop/characters/${enc(project)}/sheet`).catch(() => { sheets.delete(project); return NO_SHEET; }));
     return sheets.get(project);
   }
-  function selectionUI(options = targeting?.options || []) {
-    if (!targeting) return;
+  // The options of the action being aimed: all of them, or those of the square that was tapped, until another is.
+  const optionKey = option => targeting.move ? moveKey(option) : option.candidate_id;
+  function selectionUI(tapped = null) {
+    if (tapped) targeting.tapped = new Set(tapped.map(optionKey));
+    const options = targeting.options.filter(o => !targeting.tapped || targeting.tapped.has(optionKey(o)));
     $('actionTitle').textContent = `${targeting.label} — choose a target or square`;
     renderOptions($('actionList'),options,state,view(),(o,route)=>submit(o.candidate_id,route),cancel);
+  }
+  // With several targets or squares the map is what to tap: the list steps aside, and Actions brings it back.
+  function aim() {
+    selectionUI();
+    $('actionSheet').hidden = targeting.options.length > 1 && targeting.options.every(o => o.destination || o.area?.center || o.target_ids?.length);
   }
   function cancel() {
     ++chooserSequence;
     targeting = null; listKey = ''; status('Choose an action. Pinch to zoom; drag to pan.'); render(); $('actionSheet').hidden = false;
   }
   function change() { fullOptions=true; targeting=null; listKey=''; render(); }
-  function actionList(menu, sheet) {
-    const host=$('actionList');
-    const handlers={choose,move:()=>choose({label:'Move',options:menu.moves},true),end:()=>submit(menu.end_turn),
-      confirm:submit,inspect:inspectSuggestion,change,families:state.shapes?.[menu?.actor_id] || []};
-    if (menu?.control_mode === 'SUGGESTED' || menu?.turn_mode === 'Assisted')
-      renderGuidedActions(host,menu,sheet,state,view(),handlers,fullOptions);
-    else renderActions(host,menu,sheet,handlers);
-    markDraftChoices();
-    if (menu) {
-      const label=node(doc,'label','Played by: '), select=node(doc,'select');
-      select.setAttribute('aria-label','Played by');
-      for (const [value,text] of [['SUGGESTED','Assisted — app suggests, you confirm'],['MANUAL','You — Manual, choose every action']]) {
-        const option=node(doc,'option',text); option.value=value; select.append(option);
-      }
-      select.value=menu.control_mode === 'SUGGESTED' || menu.turn_mode === 'Assisted' ? 'SUGGESTED' : 'MANUAL';
-      select.disabled=busy;
-      select.addEventListener('change',()=>setControl(select.value));
-      label.append(select); host.append(label);
+  const actorOf = id => state.presentation.actors.find(a => a.entity_id === id);
+  const liveOf = (actor, items = false) => liveActor(actor, {state, matchId, manual: view().isOwned(actor), sheet: loaded.get(actor.entity_id), items, conditionInfo: conditions,
+    draft: draft?.actorId === actor.entity_id ? draft : null});
+
+  // The turn and the cards of the character sheet, so an ability has one name, place and state on every page. A phone has no
+  // Items panel: what the fighter can do with items stands among the cards.
+  function cards(menu, sheet) {
+    const id = menu.actor_id;
+    if (!sheet) return [node(doc, 'p', 'Loading your abilities…')];
+    if (shown?.id !== id || shown.sheet !== sheet) {
+      const presets = {value: (key, picked) => picked, edit: (key, buttonId) => press({id: buttonId, combat: {source_definition_id: buttonId.slice(4)}})};
+      const buttons = sheet.buttons.filter(row => row.kind === 'combat');
+      shown = {id, sheet, view: createFight({...sheet, buttons}, {press: async row => { if (await press(row)) shown.view.sent(row); }, presets})};
     }
-    if (busy) for (const b of host.querySelectorAll('button')) b.disabled=true;
+    shown.view.update(liveOf(actorOf(id), true));
+    return [menu.moves?.length ? button(doc, 'Move', () => choose({label: 'Move', options: menu.moves}, true)) : '', shown.view.turn, shown.view.fight];
+  }
+  /** One press on a card, here or on the open Character sheet. */
+  async function press(row) {
+    const menu = ownedMenu(state,view());
+    if (!menu) status('It is not your turn.');
+    if (row.steps) {
+      for (const step of row.steps) {
+        const inner = loaded.get(menu.actor_id).buttons.find(button => button.id === step.button);
+        if (!inner?.combat) { status('Combos run on the table page only. Press their steps one by one here.'); return false; }
+        if (!await press(inner)) return false;
+      }
+      return true;
+    }
+    if (busy || !menu || !row.combat || state.pending_action) return false;
+    if (row.combat.end_turn) return submit(menu.end_turn);
+    if (row.shape && row.variant_of) {
+      const rows = state.shapes?.[menu.actor_id] || [], base = row.variant_of.slice(4);
+      const option = (draft ? draft.project(rows) : rows).find(entry => entry.base === base)
+        .options.find(o => JSON.stringify(o.talents) === JSON.stringify(row.shape.talents));
+      return option.active || submit(option.candidate_id);
+    }
+    const source = row.combat.source_definition_id;
+    const groups = menu.actions || [];
+    const group = groups.find(g => g.source_definition_id === source) || groups.find(g => g.alias_of === source)
+      || (draft?.dirty && {source_definition_id: source, label: row.label, options: []});
+    if (!group) { status(state.unavailable_reasons?.[row.id] || shown?.view.refusal(row) || 'This has no legal use right now.'); return false; }
+    return choose(group);
+  }
+  function actionList(menu, sheet) {
+    const host=$('actionList'), guided=menu?.control_mode === 'SUGGESTED' || menu?.turn_mode === 'Assisted', plan=node(doc,'div');
+    if (!menu) { host.replaceChildren(node(doc, 'p', 'Waiting for your character’s turn.')); return; }
+    if (guided) renderGuidedActions(plan,menu,sheet,state,view(),{confirm:submit,inspect:inspectSuggestion,change});
+    const label=node(doc,'label','Played by: '), select=node(doc,'select');
+    select.setAttribute('aria-label','Played by');
+    for (const [value,text] of [['SUGGESTED','Assisted — app suggests, you confirm'],['MANUAL','You — Manual, choose every action']]) {
+      const option=node(doc,'option',text); option.value=value; select.append(option);
+    }
+    select.value=guided ? 'SUGGESTED' : 'MANUAL';
+    select.disabled=busy;
+    select.addEventListener('change',()=>setControl(select.value));
+    label.append(select);
+    host.replaceChildren(guided ? plan : '', ...(!guided || fullOptions ? cards(menu,sheet) : []), label);
   }
   async function inspectSuggestion(proposal) {
     if (busy || !ownedMenu(state,view()) || state.pending_action) return;
@@ -101,22 +150,14 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
     if (!menu?.composition?.[candidateId]) return false;
     if (!draft?.matches(menu,matchId)) draft=new OptionDraft(menu,matchId);
     draft.choose(candidateId);
-    targeting=null;
-    markDraftChoices();
+    targeting=null; listKey='';
+    render();
     status('Options selected. Choose the ability and its target to use them. Each setting keeps its latest choice.');
     return true;
   }
-  function markDraftChoices() {
-    const selected=new Set([...(draft?.picks.values() || [])].map(p=>p.source));
-    for (const b of $('actionList').querySelectorAll('[data-option-source]'))
-      b.setAttribute('aria-pressed',String(selected.has(b.dataset.optionSource)));
-    for (const b of $('actionList').querySelectorAll('[data-draft-only]'))
-      b.disabled=busy || !draft?.dirty;
-  }
   async function choose(group, move = false) {
     if (busy || !ownedMenu(state,view()) || state.pending_action) return;
-    if (group.options?.length===1 && chooseSetting(group.options[0].candidate_id)) return;
-    if (group.composition_only && !draft?.dirty) return;
+    if (group.options?.length===1 && chooseSetting(group.options[0].candidate_id)) return true;
     if (draft?.dirty && !move && !group.source_definition_id?.startsWith('system:')) {
       const key=decisionKey(state.menu), id=matchId;
       busy=true;
@@ -129,7 +170,7 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
         const options=result.menu.actions.flatMap(g=>g.options);
         if (!options.length) throw new Error('No legal target is available for these options. Change your options and try again.');
         targeting={...group,options,move:false,key,boundary:menuInspectionKey(state),composition,preview:result.menu};
-        selectionUI(); $('actionSheet').hidden=false;
+        aim();
         status(`${group.label}: choose a target or square. Your options will be saved when you use the ability.`);
       } catch (error) { status(error.message); }
       finally { busy=false; render(); }
@@ -154,9 +195,13 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
     }
     // Destination-choice abilities ask for the destination during resolution, as on desktop.
     if (group.destination_choice && !group.placement_picker && group.options?.length) return submit(group.options[0].candidate_id);
+    // What only concerns the fighter itself (Dodge, Dash) has nothing to aim.
+    const [only, ...others] = group.options || [];
+    if (!move && only && !others.length && !only.area && !only.destination && only.target_ids?.length && only.target_ids.every(id => id === state.menu.actor_id))
+      return submit(only.candidate_id);
     targeting = {...group,move,key:decisionKey(state.menu),boundary:menuInspectionKey(state)};
-    selectionUI(); $('actionSheet').hidden = false;
-    status(`${group.label}: tap a token or square on the map. All options are also listed in Actions. Cancel returns to your actions.`);
+    aim();
+    status(`${group.label}: tap a target or square on the map. Actions lists them all, and has Cancel.`);
     render();
   }
   function drawReaction(pending) {
@@ -232,10 +277,11 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
     if (!effective) cover(v.reason === 'seats-unavailable' ? 'Character controls could not be checked. Reconnecting…' : 'Choose a manually controlled character to open your view.');
     if (targeting && (targeting.key !== decisionKey(state.menu) || targeting.boundary !== menuInspectionKey(state))) { targeting=null; listKey=''; status('The turn changed. Choose your action again.'); }
     if (effective) {
-      const signature=JSON.stringify([p,state.map,state.fog_perception,state.objects,state.items,binding(),[...v.ownedIds],targeting]);
+      const picks=mapPickOptions(state.pending_action,v); // the squares that a question asks about
+      const signature=JSON.stringify([p,picks,state.map,state.fog_perception,state.objects,state.items,binding(),[...v.ownedIds],targeting]);
       let changed=false;
       if (mapRefresh || signature!==mapKey) {
-        changed=renderMap(board,state,v,{matchId,actorId:actor?.entity_id,memoryStore,targeting});
+        changed=renderMap(board,state,v,{matchId,actorId:actor?.entity_id,memoryStore,targeting,picks});
         mapKey=signature;
       }
       $('mapCover').hidden = true;
@@ -256,7 +302,7 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
     $('actionsButton').disabled = !menu || busy || !!state.pending_action;
     $('characterButton').disabled = !effective;
     $('chooseFight').disabled = busy;
-    if (effective && $('characterCard').open) renderCharacter($('characterBody'),actor,characterData,conditionData);
+    if (effective && actor) sheetChannel?.postMessage(liveOf(actor));
     $('nextStep').hidden = !effective || !state.menu || state.menu.manual || !!state.pending_action || !!modelOwner(seats,current) || serverDriving(seats) || !!p.terminal;
     $('nextStep').disabled = busy;
     if (!targeting) {
@@ -267,26 +313,28 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
         actionList(menu,null);
         const expected = menu;
         if (menu) sheetFor(p.actors.find(a=>a.entity_id===menu.actor_id)).then(sheet=>{
+          loaded.set(menu.actor_id,sheet);
           if (expected === ownedMenu(state,view()) && !targeting) actionList(menu,sheet);
         });
       }
     }
     if (!menu || state.pending_action) $('actionSheet').hidden = true;
     if (menu && lastTurn !== menu.actor_id && !state.pending_action) $('actionSheet').hidden = false;
-    lastTurn = menu?.actor_id || '';
+    lastTurn = !state.pending_action && menu?.actor_id || ''; // answered on your turn: the actions come back
     const pending = state.pending_action, prompt = ownPrompt(pending,v) ? pending : null;
     const key = promptKey(prompt);
     if (key !== displayedPrompt) {
       displayedPrompt = key;
       if (prompt) {
-        $('reactionTitle').textContent = prompt.reaction.title || prompt.reaction.reaction || 'Your decision';
+        const {reactor, reaction, title} = prompt.reaction;
+        $('reactionTitle').textContent = reaction ? `${reactor || 'Your character'} · ${reaction}` : title || 'Your decision';
         if (pickKey !== key) { pickKey = key; pickIds = new Set(); }
-        renderReaction($('reactionBody'),prompt.reaction,{answer:a=>answer(a,key),error:status,selected:[...pickIds],onSelect:(id,on)=>{if(on)pickIds.add(id);else pickIds.delete(id);}}); modal($('reactionCard'));
-      } else $('reactionCard').close();
+        drawReaction(prompt); $('reactionCard').hidden=false; $('reactionCard').scrollTop=0;
+      } else $('reactionCard').hidden=true;
     }
     if (pending && !prompt) status('Waiting for another player’s decision. Your view remains open.');
-    for (const host of [$('actionList'),$('reactionBody')]) for (const b of host.querySelectorAll('button'))
-      b.disabled=busy || (b.hasAttribute('data-draft-only') && !draft?.dirty);
+    $('actionList').inert=busy;
+    for (const b of $('reactionBody').querySelectorAll('button')) b.disabled=busy;
   }
   async function refresh({force = false, includeMenu = Boolean(state?.menu)} = {}) {
     if (!matchId || (busy && !force) || polling) return;
@@ -343,10 +391,10 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
   async function load(id) {
     if (busy) return;
     generation++; matchId=id; state=null; seats=null; sequence=0; targeting=null; draft=null; displayedPrompt=''; lastTurn=''; listKey=''; mapKey=''; fullOptions=false; controlInitPending=false;
-    characterData=null;conditionData={};
+    shown=null;
     const epoch=generation;
     onMatchChange(id);
-    $('reactionCard').close(); $('characterCard').close(); $('actionSheet').hidden=true;
+    $('reactionCard').hidden=true; $('characterCard').close(); $('actionSheet').hidden=true;
     $('summaryCard').close(); summaryMatch='';
     cover('Checking your character’s view…');
     await readDone;
@@ -380,7 +428,7 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
     cover('Opening your character’s view…');
     viewerStore.bindPlayer(matchId,[actorId]);
     generation++; listKey=''; displayedPrompt=''; controlInitPending=false;
-    $('characterCard').close();characterData=null;conditionData={};
+    $('characterCard').close();
     $('bindingCard').close();
     await readDone;
     await refresh();
@@ -502,7 +550,7 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
       const submission=pendingSubmission(state.pending_action,value,sequence);
       await mutate(submission.endpoint,submission.body);
     } catch (error) { status(error.message); }
-    finally { busy=false; displayedPrompt=''; await refresh(); await defaultControl(); render(); }
+    finally { busy=false; displayedPrompt=null; await refresh(); await defaultControl(); render(); }
   }
   async function step() {
     if (busy || $('nextStep').hidden) return;
@@ -524,24 +572,32 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
     } catch (error) { status(error.message); }
     finally { busy=false; await refresh(); render(); }
   }
-  async function character() {
+  // My character is the sheet itself, in step with this fight over a channel of its own: a table open beside it keeps to its own sheets.
+  function character() {
     if (!view().ready || !view().ownedIds.size) return;
-    const actor=myActor(), epoch=generation;
-    renderCharacter($('characterBody'),actor,null); modal($('characterCard'));
-    const [sheet,conditions]=await Promise.all([sheetFor(actor,true),request('/api/tabletop/conditions').catch(()=>({}))]);
-    if (epoch!==generation || !view().isOwned(actor)) return;
-    const info=conditions.conditions || {};
-    characterData=sheet;conditionData=info;
-    renderCharacter($('characterBody'),myActor(),sheet,info);
+    const actor=myActor(), name=`play-${crypto.randomUUID()}`, frameNode=node(doc,'iframe');
+    sheetChannel=new BroadcastChannel(name);
+    sheetChannel.addEventListener('message',({data}) => {
+      if (data.type === 'sheet-hello') sheetChannel?.postMessage(liveOf(myActor()));
+      if (data.type !== 'button') return;
+      $('characterCard').close();
+      void press(data.button);
+    });
+    if (!Object.keys(conditions).length) request('/api/tabletop/conditions').then(all=>{ conditions=all.conditions; if (state) render(); },()=>{});
+    frameNode.title=`${actor.display_name}, character sheet`;
+    frameNode.src=`/tabletop/sheet?project=${enc(actor.entity_id.slice('actor:factory.'.length))}&channel=${name}`;
+    $('characterBody').replaceChildren(frameNode);
+    modal($('characterCard'));
   }
   $('chooseFight').addEventListener('click',lobby);
   $('fights').addEventListener('change',()=>load($('fights').value));
   $('bind').addEventListener('click',()=>bind());
   $('closeBinding').addEventListener('click',()=>$('bindingCard').close());
-  $('actionsButton').addEventListener('click',()=>{ if (targeting) selectionUI(); $('actionSheet').hidden=false; });
+  $('actionsButton').addEventListener('click',()=>{ if (targeting) { targeting.tapped=null; selectionUI(); } $('actionSheet').hidden=false; });
   $('closeActions').addEventListener('click',()=>$('actionSheet').hidden=true);
   $('characterButton').addEventListener('click',character);
   $('closeCharacter').addEventListener('click',()=>$('characterCard').close());
+  $('characterCard').addEventListener('close',()=>{ sheetChannel?.close(); sheetChannel=null; $('characterBody').replaceChildren(); });
   $('summaryButton').addEventListener('click',showSummary);
   $('closeSummary').addEventListener('click',()=>$('summaryCard').close());
   $('nextStep').addEventListener('click',step);
@@ -549,7 +605,6 @@ export function createPlay({doc, request, board, viewerStore, memoryStore, contr
   $('fit').addEventListener('click',()=>{fitFighters(board,state,view());zoomChanged();});
   $('zoomIn').addEventListener('click',()=>{board.zoomBy(1.3);zoomChanged();});
   $('zoomOut').addEventListener('click',()=>{board.zoomBy(1/1.3);zoomChanged();});
-  $('reactionCard').addEventListener('cancel',e=>e.preventDefault());
   return {load,bind,lobby,refresh,render:()=>render({mapRefresh:true}),tap,character,submit,answer,step,choose,cancel,
     setControl,change,get state() {return state;}, get busy() {return busy;}};
 }

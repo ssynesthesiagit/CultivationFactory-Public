@@ -12,7 +12,6 @@ let learning = {};
 let featureDraft = {};
 let learningSource = "campaign";
 let levelDraft = {target: null, rows: {}, filters: {}, addPath: {path_id: "", access: "", source_id: "", confirmed: false}};
-let pendingFeatureDraft = {};
 let insightDraft = { query: "", note: "From play", choice: "" };
 let artDraft = { name: "", source_record_id: "", aspect_id: "", factor_ids: [], burdens: [] };
 let artProof = { die: 1, research_hours: 0, materials_gp: 0 };
@@ -651,19 +650,12 @@ function foundationBlock(menu,d) {
 
 function levelBlock() {
   const {h}=deps, info=data.level_up || {}, content=[];
-  const pending=info.pending_feature_choices || [];
-  if (pending.length) {
-    const rows=[h("h4",null,"Choose missing character features")];
-    for (const pick of pending) {
-      const options=[{id:"",name:"Choose one"},...(pick.options || [])];
-      rows.push(levelPicker(0,"pending:"+pick.feature_id,pick.name,options,pendingFeatureDraft[pick.feature_id] || ""));
-    }
-    rows.push(h("button",{type:"button",class:"btn btn-accent",disabled:busy || pending.some(p => !pendingFeatureDraft[p.feature_id]) || null,dataset:{pendingFeatureSave:"1"}},"Save character choices"));
-    content.push(h("section",{id:"pending-feature-picks",class:"def-block"},...rows));
-  }
-  const review=(info.history || []).map((r) => h("details",{id:"level-history-"+r.cl},
+  // The levels the character was built with, then those gained at the table.
+  const review=[...(info.built || []),...(info.history || [])].map((r) => h("details",{id:"level-history-"+r.cl},
     h("summary",null,"Cultivation level "+r.cl),
     h("p",null,[...(r.features || []),...(r.talents || [])].map((v) => v.name).join(", ")),
+    r.scores?.length ? h("p",null,"Ability scores: "+r.scores.join(", ")) : null,
+    r.hit_points ? h("p",null,"Hit Points: "+r.hit_points) : null,
     r.foundation ? h("p",null,"Foundation: "+r.foundation.name+" — "+r.foundation.stage) : null));
   if (info.available) {
     content.push(h("label",null,"Level up to CL ",
@@ -705,7 +697,7 @@ function levelBlock() {
     content.push(addPathBlock(info));
     content.push(h("button",{type:"button",class:"btn btn-accent",disabled:busy || null,dataset:{levelSave:"1"}},"Level up"));
   } else content.push(h("p",null,info.reason || "Level up is unavailable."));
-  if (review.length) content.push(h("button",{type:"button",class:"btn",disabled:busy || null,dataset:{levelUndo:"1"},
+  if (info.history?.length) content.push(h("button",{type:"button",class:"btn",disabled:busy || null,dataset:{levelUndo:"1"},
     title:"Undo one level at a time; remove any later campaign gains first."},"Undo last level"));
   return h("section",{id:"grow-level-panel",class:"def-block"},h("h3",null,"Level up"),
     h("p",{class:"def-note"},"Choose benefits below, then apply them together. New fights use the updated sheet; fights already under way and the character you built in the Factory stay as they were."),
@@ -903,11 +895,11 @@ function featureFields(recordId, rows) {
 }
 
 function featureChoiceBlock() {
-  const {h}=deps, rows=data.pending_feature_choices || [], known=data.known_feature_choices || [];
-  if (!rows.length && !known.length) return null;
+  const {h}=deps, {made}=deps.sheet().choices, rows=[...data.level_up.pending_feature_choices, ...data.pending_feature_choices];
+  if (!rows.length && !made.length) return null;
   return h("section", {class:"def-block", id:"grow-feature-choices"},
-    h("h3", null, "Learning choices"),
-    known.length ? h("p", null, "Known: "+known.join(", ")) : null,
+    h("h3", null, "Lasting choices"),
+    ...made.map((row) => h("p", null, h("strong", null, row.name), `: ${row.picked}`)),
     ...rows.map((row) => h("div", {class:"grow-row"}, featureFields(row.feature_id, [row]),
       h("button", {type:"button", class:"btn", disabled:busy || !featureDraft[row.feature_id]?.[row.feature_id] || null,
         dataset:{growFeatureSave:row.feature_id}}, "Record choice"))));
@@ -1097,13 +1089,6 @@ function onClick(event) {
       });
     return;
   }
-  if (t.closest("[data-pending-feature-save]")) {
-    const picks=Object.fromEntries(Object.entries(pendingFeatureDraft).filter(([,value]) => value));
-    void run("Character choices not recorded",()=>post("advancement/feature-picks",{picks}),async result=>{
-      data=result;pendingFeatureDraft={};await deps.reloadSheet();
-    });
-    return;
-  }
   if (t.closest("[data-level-save]") || t.closest("[data-level-undo]")) {
     const undo=Boolean(t.closest("[data-level-undo]"));
     const a=levelDraft.addPath;
@@ -1173,8 +1158,9 @@ function onClick(event) {
   const feature = t.closest("[data-grow-feature-save]");
   if (feature) {
     const id=feature.dataset.growFeatureSave;
-    void run("Choice not recorded", () => post("advancement", {kind:"feature", record_id:id,
-      feature_choices:featureDraft[id] || {}}), async (result) => {
+    const learned=data.pending_feature_choices.some((row) => row.feature_id === id); // came with an Aspect or talent; the rest belong to a Path, Insight or Foundation
+    void run("Choice not recorded", () => learned ? post("advancement", {kind:"feature", record_id:id, feature_choices:featureDraft[id]})
+      : post("advancement/feature-picks", {picks:featureDraft[id]}), async (result) => {
       data=result;delete featureDraft[id];await deps.reloadSheet();
     });
     return;
@@ -1309,7 +1295,6 @@ function onChange(event) {
     if (key === "talent") d.talent_ids=t.type === "radio" ? [t.value] : t.checked ? [...new Set([...d.talent_ids,t.value])] : d.talent_ids.filter((id) => id !== t.value);
     else if (key.startsWith("subpath:")) d.subpaths[key.slice(8)]=t.value;
     else if (key.startsWith("feature:")) d.feature_choices[key.slice(8)]=t.value;
-    else if (key.startsWith("pending:")) pendingFeatureDraft[key.slice(8)]=t.value;
     else if (key === "foundation") {d.foundation_id=t.value;delete d.foundation_initial_stage;}
     else if (key === "foundationStage") d.foundation_initial_stage=t.value;
     else if (key === "ability") d.changes=JSON.parse(t.value);

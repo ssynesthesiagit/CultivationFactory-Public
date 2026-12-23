@@ -12,6 +12,7 @@ def sheet(mids, *, mechanics, cl=10, name, kit=None):
     aspects = list(dict.fromkeys(mechanics[mid]["aspect_id"] for mid in mids
                                  if mechanics[mid].get("aspect_id")))
     out = {
+        "equipment": [], "selected_record_sections": {}, "advancement_history": {"levels": []},
         "identity": {"proficiency_bonus": 4, "cultivation_level": cl,
                      "path": "Qi Cultivation", "key_ability": "CON", "name": name},
         "ability_scores_and_statistics": {

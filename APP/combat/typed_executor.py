@@ -5395,7 +5395,7 @@ def save_provenance(ctx: Context) -> dict[str, Any]:
 
 
 def block_advantage(ctx: Context, effect: dict[str, Any]) -> None:
-    from .roll_mode_semantics import require_roll_target
+    from .roll_mode_semantics import require_roll_target, roll_words
     roll = require_roll_target(effect, ctx.source)
     kind = roll["kind"] if roll is not None else None
     mode = "ADVANTAGE" if effect.get("type") == "advantage" else "DISADVANTAGE"
@@ -5419,7 +5419,7 @@ def block_advantage(ctx: Context, effect: dict[str, Any]) -> None:
                                         data={"rule": {"opportunity_attack_mode": {"mode": mode, "next": False,
                                                                                    "side": "target",
                                                                                    "source_ability": "Opportunity Attack"}},
-                                              "label": f"{mode.title()} on {effect.get('on')}", **({"origin_save": origin} if origin else {})})
+                                              "label": f"{mode.title()} on {roll_words(effect)}", **({"origin_save": origin} if origin else {})})
     elif kind == "opportunity_attack":
         # "Disadvantage on the next Opportunity Attack it makes" (Turn the Foot's failed-save choice): one condition on the
         # creature that makes the attack, read by combat/ext/opportunity_attack_mode.py at each Opportunity Attack it makes.
@@ -5429,7 +5429,7 @@ def block_advantage(ctx: Context, effect: dict[str, Any]) -> None:
                                         expires_on=effect_expiry(ctx, effect, subject, condition=True) or "END_OF_HOLDER_NEXT_TURN",
                                         data={"rule": {"opportunity_attack_mode": {"mode": mode,
                                                                                    "next": bool(roll.get("next"))}},
-                                              "label": f"{mode.title()} on {effect.get('on')}", **({"origin_save": origin} if origin else {})})
+                                              "label": f"{mode.title()} on {roll_words(effect)}", **({"origin_save": origin} if origin else {})})
     elif kind == "attack":
         subjects = _default_subject(ctx, effect, harmful=mode == "DISADVANTAGE")
         for subject in subjects:
@@ -5458,7 +5458,7 @@ def block_advantage(ctx: Context, effect: dict[str, Any]) -> None:
                                                       **({"next": int(effect.get("uses") or 1)} if roll.get("next") else {}),
                                                       **({"hazards": [str(hazard) for hazard in effect["hazards"]]}
                                                          if isinstance(effect.get("hazards"), list) else {})},
-                                              "label": f"{mode.title()} on {effect.get('on')}", **({"origin_save": origin} if origin else {})})
+                                              "label": f"{mode.title()} on {roll_words(effect)}", **({"origin_save": origin} if origin else {})})
     elif kind == "concentration":
         # "Disadvantage on Concentration saving throws", "... on its next Concentration saving throw" (Breath Seal, Locked
         # Breath Method, Staggering Break; owner 2026-09-29): read by the engine's own Concentration save
@@ -5467,7 +5467,7 @@ def block_advantage(ctx: Context, effect: dict[str, Any]) -> None:
             ctx.engine._apply_condition(subject, CONDITION_PREFIX + "concentration_mode", ctx.source, ctx.actor.entity_id,
                                         expires_on=effect_expiry(ctx, effect, subject, condition=True) or "END_OF_HOLDER_NEXT_TURN",
                                         data={"rule": {"concentration_mode": mode, "next": bool(roll.get("next"))},
-                                              "label": f"{mode.title()} on {effect.get('on')}", **({"origin_save": origin} if origin else {})})
+                                              "label": f"{mode.title()} on {roll_words(effect)}", **({"origin_save": origin} if origin else {})})
     elif kind == "save":
         # "Advantage on saving throws against Charmed, Frightened ..." (Consecrated Boundary), "Advantage on resisting Shove,
         # Grapple, forced movement, and effects that would knock you Prone" (Weight Shift's Body Heavying), "Advantage on the
@@ -5480,7 +5480,7 @@ def block_advantage(ctx: Context, effect: dict[str, Any]) -> None:
             ctx.engine._apply_condition(subject, CONDITION_PREFIX + "save_against", ctx.source, ctx.actor.entity_id,
                                         expires_on=effect_expiry(ctx, effect, subject, condition=True) or "END_OF_HOLDER_NEXT_TURN",
                                         data={"rule": {"save_against": {"mode": mode, **grant}},
-                                              "label": f"{mode.title()} on {effect.get('on')}", **({"origin_save": origin} if origin else {})})
+                                              "label": f"{mode.title()} on {roll_words(effect)}", **({"origin_save": origin} if origin else {})})
     else:
         # A row with no roll descriptor stays GM text, in its printed evidence (combat/recipient_choices).
         from .recipient_choices import describe_untyped_roll_mode

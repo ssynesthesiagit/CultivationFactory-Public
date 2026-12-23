@@ -302,7 +302,7 @@ def wall_actions(info: dict[str, Any]) -> list[Any] | None:
                               "wall_melee": typed.get("range_ft") is None,
                               "wall_weapon": dict(typed.get("weapon") or {}), "wall_weapon_source": source, "mundane": typed.get("mundane"), "numbers": dict(typed.get("numbers") or {}),
                               "duration": {"kind": "instant"}, "riders": [], "source": "wall_attack"},
-                    "expected_damage": value, "any_cell": True, "ai_empty_area_filter": False, "wall_attack": True}))
+                    "expected_damage": value, "any_cell": True, "ai_empty_area_filter": False, "wall_attack": True, "basic": True}))
     owned = info.get("owned_ids") or []
     walls = _wall_names()
     if any(str((info["mechanics"].get(record) or {}).get("name") or "").strip().lower() in walls for record in owned):

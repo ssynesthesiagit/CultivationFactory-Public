@@ -1,5 +1,5 @@
 // The few DOM helpers the character sheet's parts share.
-let tips = null; // sheet-tips.js, loaded with the first pointer or focus: nothing it holds is needed to draw a sheet
+let tips = null; // sheet-tips.js: nothing it holds is needed to draw a sheet
 
 /** Build an element. `tip` (text, or a function returning what sheet-tips.js reads) gives it the shared hover card. */
 export function h(tag, attrs, ...kids) {
@@ -51,11 +51,13 @@ export function put(node, text) {
   if (node.shown !== text) { node.shown = text; node.textContent = text; }
 }
 
-/** Load the hover cards with the first pointer or focus, then answer the event that asked for them. */
+export async function loadTips() { return tips = await import("./sheet-tips.js?v=onesheet4"); }
+
+/** For a page without hover cards of its own: load them with the first pointer or focus, then answer the event that asked for them. */
 export function armTips() {
   const load = async event => {
     for (const type of ["pointerover", "focusin"]) document.removeEventListener(type, load);
-    tips = await import("./sheet-tips.js?v=onesheet1");
+    (await loadTips()).bindCards();
     if (event.target.isConnected && event.target.matches?.(":hover, :focus")) event.target.dispatchEvent(new event.constructor(event.type, event));
   };
   for (const type of ["pointerover", "focusin"]) document.addEventListener(type, load);

@@ -80,7 +80,8 @@ export function optionText(option, state, view) {
     return `${movementVerb(option)} to square ${p.x + 1}, ${p.y + 1}. ${routeText(option)}${route}${option.hazard_exposure ? ' Warning: this route crosses a known hazard.' : ''}`;
   }
   if (option.area?.center) return `Centre square ${option.area.center.x + 1}, ${option.area.center.y + 1} · ${label || 'Use area'}`;
-  return label || 'Use';
+  const targets = (state?.presentation?.actors || []).filter(a => option.target_ids?.includes(a.entity_id) && view.visible(a) && !label.includes(a.display_name));
+  return `${label || 'Use'}${targets.length ? ` on ${targets.map(a => a.display_name).join(', ')}` : ''}`;
 }
 
 // Same ordered consent contract as the table: decline earlier alternatives,

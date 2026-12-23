@@ -17,7 +17,7 @@ test('phone drafts three settings locally, polls without state, aims once and co
   const snapshot={last_sequence:1,presentation:{display_name:'Option test',current_actor_id:id,round_number:1,zones:[],
     battlefield:{width_squares:2,height_squares:2,terrain_regions:[]},
     actors:[{entity_id:id,display_name:'Player',primary_combatant:true,controller:'MANUAL',
-      active:true,team_index:0,position:{x:0,y:0,z:0}}]},
+      active:true,team_index:0,position:{x:0,y:0,z:0},hit_points:{current:20,maximum:20}}]},
     menu:{actor_id:id,manual:true,decision_id:'d',state_version:1,control_mode:'MANUAL',
       actions:[...settings,attack],moves:[],end_turn:'end',
       composition:Object.fromEntries(settings.map((g,i)=>[`setting-${i}`,{key:['field',i],mode:i ? 'select' : 'toggle',source:g.source_definition_id}]))},
@@ -39,9 +39,11 @@ test('phone drafts three settings locally, polls without state, aims once and co
   const client=createPlay({doc,request,board,viewerStore,frame:()=>{},
     memoryStore:{read:()=>({version:3,cells:{}}),ready:()=>false},controlStore:{read:()=> 'MANUAL',write(){}}});
   await client.load('fight');
-  await Promise.resolve();
+  const settle=()=>new Promise(setImmediate); // the cards follow the character's sheet, which is read once
+  await settle();
   requests.length=0;
-  const list=doc.getElementById('actionList'), before=[...list.children];
+  const list=doc.getElementById('actionList'), cards=list.querySelector('.fight');
+  assert.ok(cards);
   await client.choose(settings[0]);
   await client.choose(settings[0]);
   await client.refresh();
@@ -51,7 +53,8 @@ test('phone drafts three settings locally, polls without state, aims once and co
   for (const group of settings) {
     await client.choose(group);
     assert.equal(requests.length,0,'A modification must not request state, menu, ranking or a commit');
-    assert.deepEqual([...list.children],before,'A modification must preserve the action list');
+    await settle();
+    assert.equal(list.querySelector('.fight'),cards,'A modification must preserve the cards');
   }
   await client.refresh();
   assert.deepEqual(requests.map(r=>r.path.split('/').pop().split('?')[0]),['events','seat-status']);

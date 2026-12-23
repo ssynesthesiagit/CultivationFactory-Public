@@ -24,7 +24,7 @@ import {createViewerStore, resolveViewerIdentity} from '../static/tabletop/viewe
 import {DEFAULT_FOG_VIEW, NO_FOG_VIEW} from '../static/tabletop/fog_view.js';
 import {movesAtHeight, heightMovement, startHeightLevel} from '../static/tabletop/flight-ui.js';
 import {compactStatePath, expandMovementGrid} from '../static/tabletop/movement-grid.js';
-import {draftButtonStates, overlayButtonStates} from '../static/tabletop/option-composition.js';
+import {liveActor} from '../static/tabletop/live-state.js';
 import {retainMenuInspection} from '../static/tabletop/assisted-menu.js';
 import {renderBindings, disconnectedFightStream} from './render_bindings.mjs';
 
@@ -96,7 +96,7 @@ function harness({menu = MENU, currentActor = TABIK, state = true, shapes = SHAP
   ];
   const app = {
     matchId: "m1", busy: false, selected: new Set(), lastTarget: null, targeting: null, hoverTarget: null,
-    pendingChoice: null, fog: "off", lastSequence: 0, showShape: null, showMoves: true,
+    pendingChoice: null, fog: "off", lastSequence: 0, showMoves: true, docks: new Map(),
     channel: {postMessage: message => posts.push(message)},
     state: state ? {menu, shapes, pending_action: null, objects: [],
                     presentation: {actors, current_actor_id: currentActor, terminal: false}} : null,
@@ -110,7 +110,7 @@ function harness({menu = MENU, currentActor = TABIK, state = true, shapes = SHAP
   const context = {
     ...renderBindings,
     URLSearchParams, fightStream: disconnectedFightStream,
-    compactStatePath, expandMovementGrid, draftButtonStates, overlayButtonStates, retainMenuInspection,
+    compactStatePath, expandMovementGrid, retainMenuInspection, liveActor, conditionInfo: {rows: {}},
     // readTableState also reads the browser's remembered token ids through preferenceStorage.
     preferenceStorage: {getItem: () => null},
     app, calls, posts, refreshes: 0, freshMenu: null, actors: () => actors,
@@ -120,8 +120,7 @@ function harness({menu = MENU, currentActor = TABIK, state = true, shapes = SHAP
     enc: v => v, escapeHtml: v => String(v), sleep: async () => {}, isManualActor: () => true, toast() {}, hint(text) { context.hintText = text; },
     // Model seats (seats.js): none in this fight.
     ...seats, resumeServerPrompt() {}, modelTurnNow: () => false, loadSeats: async () => {}, loadProviders: async () => {},
-    shownCondition: () => false, conditionTone: () => "neutral", conditionText: () => "",
-    chooseFromList() {}, localRoll: async () => {}, reasonFor: () => "REASON",
+    chooseFromList() {}, localRoll: async () => {},
     moveTo: async () => true,
     actorById: id => actors.find(actor => actor.entity_id === id),
     presentation: () => context.app?.state?.presentation,
@@ -148,9 +147,11 @@ function harness({menu = MENU, currentActor = TABIK, state = true, shapes = SHAP
   runInNewContext("let refreshSequence = 0; let seatReadSequence = 0;", context);
   for (const name of ["refuseCoveredView", "closeChoice", "invalidateTargeting", "reconcileOptionDraft", "render", "closeLoadedFight", "handleUnavailableFight", "loadMatch", "actOnce", "pendingChoiceText", "refusalFor", "draftOptionRows", "chooseLocalOption", "runButton", "useGroup",
                       "tokenIdsKey", "rememberedTokenIds", "targetChoiceAt", "takeTargetChoice",
-                      "cancelTargeting", "pickTarget", "onCellClick", "actorMessage", "sheetButtonStates", "broadcastActors"]) {
+                      "cancelTargeting", "pickTarget", "onCellClick", "broadcastActors"]) {
     runInNewContext(declaration(name), context);
   }
+  const liveOf = source.indexOf("const liveOf = ");
+  runInNewContext(source.slice(liveOf, source.indexOf(";\n", liveOf) + 1).replace("const", "var"), context);
   // The pop-out sheet's own reading of the message, so the test sees what the player would.
   context.lastChoiceOnChannel = () => {
     const messages = posts.filter(row => row.type === "actor" && row.actor_id === TABIK);
@@ -417,7 +418,7 @@ test("an action started from the other window replaces the open choice instead o
 });
 
 // Render is the real refresh/action completion entry point. Exercise invalidation through it,
-// including the actorMessage broadcasts it delivers, rather than only calling the new helper.
+// including the messages it broadcasts, rather than only calling the new helper.
 for (const reason of ["decision", "version", "actor", "terminal", "automatic", "missing candidate", "question"]) {
   test(`render invalidates a placement after ${reason} changes and broadcasts its removal`, async () => {
     const {app, context} = harness();
@@ -473,7 +474,8 @@ test("pressing an augment on the sheet submits that augment's own free toggle", 
 
 test("an augment whose ability is not on offer is refused, never reported as chosen", async () => {
   // No group in the menu: the fight no longer offers this toggle (a stale sheet).
-  const {calls, context} = harness({menu: MENU});  // MENU has no augment groups
+  const {app, calls, context} = harness({menu: MENU});  // MENU has no augment groups
+  app.state.unavailable_reasons = {[CLINGING.id]: "REASON"};
   const result = await context.runButton(CLINGING, TABIK);
   assert.equal(result.ok, false);
   assert.equal(result.message, "REASON", "the server's own reason for that button is shown");

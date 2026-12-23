@@ -211,7 +211,7 @@ def replay(sheet: dict[str, Any], levels: list[dict[str, Any]], changes: list[di
     from .table_levelup import advance_sheet
     if not changes:
         return advance_sheet(sheet, levels)
-    out = copy.deepcopy(sheet)
+    out = ta.copy_to_write(sheet)
     pending = list(changes)
     def apply_here():
         while pending and pending[0]["cl"] == ta.known(out)["cl"]:

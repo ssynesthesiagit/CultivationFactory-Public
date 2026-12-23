@@ -18,7 +18,7 @@ body {
 h1, h2, h3, h4, h5, h6, p { margin: 0; }
 h1, h2, h3, h4, h5, h6 { color: var(--cf-text); line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
 /* The display face is cut for large sizes: page titles, character names and the brand only. */
-h2, .gm-name { font-family: var(--cf-font-display); font-weight: 700; }
+h2 { font-family: var(--cf-font-display); font-weight: 700; }
 h2 { font-size: var(--text-2xl); }
 h3 { font-size: var(--text-lg); font-weight: 700; }
 h4 { font-size: var(--text-md); font-weight: 600; }
@@ -134,7 +134,7 @@ main { width: 100%; max-width: 1320px; padding: var(--space-6) var(--space-6) va
 .owner-advanced-disclosure > summary small { margin-left: var(--space-2); color: var(--cf-muted); font-weight: 400; }
 .disclosure-body { padding: var(--space-3) 0 var(--space-4); }
 
-.draft-pill, .owner-status-pill, .character-state-pill { flex: none; padding: 2px var(--space-3); border-radius: 999px; background: var(--cf-tile); color: var(--cf-text); font-size: var(--text-xs); font-weight: 600; }
+.draft-pill, .owner-status-pill { flex: none; padding: 2px var(--space-3); border-radius: 999px; background: var(--cf-tile); color: var(--cf-text); font-size: var(--text-xs); font-weight: 600; }
 .friendly-status { padding: var(--space-3) var(--space-4); border-radius: var(--cf-radius); background: var(--cf-info-bg); color: var(--cf-info-text); }
 .friendly-status:empty { display: none; }
 .friendly-status.error { background: var(--cf-danger-bg); color: var(--cf-danger-text); }
@@ -202,6 +202,7 @@ main { width: 100%; max-width: 1320px; padding: var(--space-6) var(--space-6) va
 .owner-builder-shell { max-width: 1040px; }
 .legacy-progress { display: none; }
 .owner-step-nav { position: sticky; top: 0; z-index: 20; display: grid; gap: var(--space-2); margin-bottom: var(--space-5); padding: var(--space-3) 0; background: var(--cf-bg); }
+.owner-review-section { scroll-margin-top: 8.5rem; }
 .owner-step-nav-heading { display: flex; gap: var(--space-3); align-items: center; }
 .owner-step-nav ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); margin: 0; padding: var(--space-1); border-radius: var(--cf-radius-lg); background: var(--cf-bg-deep); list-style: none; }
 .owner-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-3); place-content: center start; width: 100%; height: 100%; padding: var(--space-2) var(--space-3); border: 0; background: transparent; color: var(--cf-text); text-align: left; }
@@ -278,92 +279,24 @@ main { width: 100%; max-width: 1320px; padding: var(--space-6) var(--space-6) va
 .character-import-progress, .character-import-selection { font-size: var(--text-xs); }
 
 /* ---------- Character Sheets: the opened sheet ---------- */
-.owner-character-sheet { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: var(--space-5); align-content: start; }
-.owner-character-sheet > * { grid-column: 1 / -1; min-width: 0; }
-.owner-character-sheet > .owner-sheet-rail { grid-column: 1; }
-.owner-character-sheet > .owner-sheet-rail + .owner-sheet-column { grid-column: 2; }
-.owner-sheet-column, .owner-sheet-rail, .gm-panels { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+.owner-character-sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-content: start; }
+.owner-character-sheet:has(> .character-sheet-frame) { padding: 0; border: 0; background: none; }
+.owner-character-sheet > .button-link { justify-self: end; }
+.character-sheet-frame { width: 100%; height: calc(100dvh - 11rem); min-height: 30rem; border: 0; border-radius: var(--cf-radius); }
 .gm-empty-state { display: grid; gap: var(--space-2); place-content: center; justify-items: center; min-height: 22rem; text-align: center; }
 .gm-empty-state::before { content: ""; width: min(300px, 100%); aspect-ratio: 32 / 27; margin-bottom: var(--space-4); background: var(--cf-shell); mask: var(--cf-gate) center / contain no-repeat; }
 .gm-empty-state p { color: var(--cf-muted); }
-/* The name plate: a piece of the same lacquer as the menu, set edge to edge into the top of the sheet. */
-.gm-sheet-header { display: flex; gap: var(--space-5); justify-content: space-between; align-items: flex-start; margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) 0; padding: var(--space-5); border-radius: var(--cf-radius-lg) var(--cf-radius-lg) 0 0; background: var(--cf-rail-shell) bottom / 100% 3px no-repeat, var(--cf-lacquer) var(--cf-rail); color: var(--cf-rail-text); }
-.gm-sheet-header :is(.gm-name, .gm-concept, .gm-muted) { color: inherit; }
-.gm-sheet-header .gm-pill { background: color-mix(in srgb, var(--cf-shadow) 28%, var(--cf-rail)); color: var(--cf-rail-text); }
-.gm-identity-block { display: grid; gap: var(--space-2); }
-.gm-name { font-size: 2.75rem; line-height: 1.1; }
-.gm-title { font-size: var(--text-md); }
-.gm-concept, .gm-muted, .owner-sheet-surface-subtitle, .owner-sheet-section-subtitle { color: var(--cf-muted); }
-.gm-identity-pills, .gm-badges, .owner-record-badges, .owner-skill-cloud, .provenance-strip { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
-.gm-pill, .gm-badge, .owner-skill-chip, .provenance-badge { padding: 2px var(--space-2); border-radius: var(--cf-radius-sm); background: var(--cf-tile); color: var(--cf-text); font-size: var(--text-xs); }
-.gm-state-ready { background: var(--cf-ok-bg); color: var(--cf-ok-text); }
-.gm-state-attention { background: var(--cf-warn-bg); color: var(--cf-warn-text); }
-.gm-attention, .gm-next-action, .gm-error { display: grid; gap: var(--space-2); justify-items: start; padding: var(--space-4); border-radius: var(--cf-radius); background: var(--cf-warn-bg); color: var(--cf-warn-text); }
+.gm-muted { color: var(--cf-muted); }
+.provenance-badge { padding: 2px var(--space-2); border-radius: var(--cf-radius-sm); background: var(--cf-tile); color: var(--cf-text); font-size: var(--text-xs); }
+.gm-attention, .gm-error { display: grid; gap: var(--space-2); justify-items: start; padding: var(--space-4); border-radius: var(--cf-radius); background: var(--cf-warn-bg); color: var(--cf-warn-text); }
 .gm-error { background: var(--cf-danger-bg); color: var(--cf-danger-text); }
-.owner-rail-portrait { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--cf-radius-lg); background: var(--cf-tile) center / cover; color: var(--cf-muted); font: 700 3.25rem/1 var(--cf-font-display); }
-/* A pearl edge frames the portrait and the chosen character in the list. */
-.owner-rail-portrait::after, .character-library-card.selected::after { content: ""; position: absolute; inset: 0; padding: 3px; border-radius: inherit; background: var(--cf-shell); mask: linear-gradient(var(--cf-text) 0 0) content-box exclude, linear-gradient(var(--cf-text) 0 0); pointer-events: none; }
+/* A pearl edge frames the chosen character in the list. */
+.character-library-card.selected::after { content: ""; position: absolute; inset: 0; padding: 3px; border-radius: inherit; background: var(--cf-shell); mask: linear-gradient(var(--cf-text) 0 0) content-box exclude, linear-gradient(var(--cf-text) 0 0); pointer-events: none; }
 .character-library-card.selected::after { inset: -1px; padding: 2px; }
-.owner-rail-portrait.is-clickable { cursor: pointer; }
-.owner-rail-portrait.is-clickable:hover, .owner-rail-portrait.is-drop { outline: 2px solid var(--cf-accent); outline-offset: 2px; }
-.gm-tiles, .owner-quick-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: var(--space-3); }
-.gm-tile, .owner-quick-tile { display: grid; min-width: 0; align-content: end; }
-.gm-tile[data-tip-click] { border-radius: var(--cf-radius-sm); cursor: pointer; }
-.gm-tile[data-tip-click] .gm-tile-value { text-decoration: underline dotted; text-underline-offset: .2em; }
-.gm-tile-label, .owner-quick-tile-label { color: var(--cf-muted); font-size: var(--text-xs); }
-.gm-tile-value, .owner-quick-tile-value { font: 700 var(--text-xl)/1.2 var(--cf-font-display); font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
-.gm-tabstrip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.owner-rail-tabs { display: grid; gap: 1px; padding-top: var(--space-3); border-top: 1px solid var(--cf-line); }
-.gm-tab-button { justify-content: flex-start; min-height: 34px; padding: var(--space-1) var(--space-3); border-color: transparent; font-weight: 500; text-align: left; }
-.gm-tab-button:hover:not(:disabled) { border-color: transparent; }
-.gm-tab-button.active { border-color: transparent; font-weight: 600; }
-.gm-tab-button[data-gm-availability="unavailable"]:not(.active) { color: var(--cf-faint); }
-.gm-panel { display: none; }
-.gm-panel.active { display: grid; gap: var(--space-5); align-content: start; min-width: 0; }
-.owner-sheet-surface-heading { display: grid; gap: var(--space-1); }
-.owner-sheet-surface-title, .gm-complete-surface-heading { font: 700 var(--text-lg)/1.25 var(--cf-font-body); }
 
-/* Groups and records inside a panel: a heading, then records divided by rules. */
-.owner-sheet-content, .gm-complete-surface-grid, .gm-ability-cards { display: grid; gap: var(--space-5); min-width: 0; }
-.owner-sheet-section, .gm-complete-surface, .gm-complete-surface-content, .gm-info-card, .gm-info-body, .gm-complete-status, .gm-complete-diagnostic-body,
-.gm-complete-occurrence-groups, .gm-complete-occurrence-group, .gm-complete-level-grid, .gm-complete-occurrence-grid, .owner-level-ledger, .owner-talent-list,
-.owner-aspect-automatic, .owner-aspect-component, .owner-art-part, .owner-given-items, .gm-latest-run, .gm-ability-group, .gm-advanced-body { display: grid; gap: var(--space-3); min-width: 0; align-content: start; }
-.owner-sheet-section-heading, .gm-group-heading, .gm-info-card > h5 { font-size: var(--text-md); font-weight: 600; }
-.owner-sheet-card-grid, .owner-two-card-grid, .gm-complete-record-grid, .gm-complete-action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-4) var(--space-5); }
-.owner-sheet-record-card, .gm-complete-record-card, .gm-complete-action-card, .gm-complete-level-card, .owner-level-row, .gm-ability-card, .gm-sheet-utility {
-  display: grid; gap: var(--space-2); align-content: start; min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--cf-line); overflow-wrap: anywhere;
-}
-.owner-record-header, .owner-level-heading, .gm-ability-head { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); justify-content: space-between; align-items: baseline; }
-.owner-record-header h5, .owner-level-heading h5, .gm-complete-record-card h5, .gm-complete-action-card h4, .gm-complete-level-card h4 { font-size: var(--text-sm); font-weight: 600; }
-.gm-complete-facts, .owner-art-part-label, .gm-card-summary { color: var(--cf-muted); font-size: var(--text-xs); }
-.gm-complete-mechanics, .gm-complete-record-fields { display: grid; grid-template-columns: minmax(7rem, .35fr) minmax(0, 1fr); gap: var(--space-1) var(--space-3); margin: 0; }
-.gm-complete-mechanics dt, .gm-complete-record-fields dt { color: var(--cf-muted); }
-.gm-complete-mechanics dd, .gm-complete-record-fields dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
-.gm-complete-list, .gm-advancement-list { display: grid; gap: var(--space-1); margin: 0; padding-left: 1.2em; }
-.gm-complete-boundary { color: var(--cf-warn-text); }
-.gm-complete-unavailable, .owner-sheet-empty { color: var(--cf-muted); }
-.gm-complete-longtext, .owner-sheet-rules-text { max-width: 72ch; white-space: pre-wrap; overflow-wrap: anywhere; }
-.owner-guidance-note { padding: var(--space-3) var(--space-4); border-radius: var(--cf-radius); background: var(--cf-panel-2); color: var(--cf-muted); }
-.owner-ability-grid, .gm-ability-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 1px; overflow: hidden; border-radius: var(--cf-radius); }
-.owner-ability-card, .gm-ability-chip { display: grid; justify-items: center; padding: var(--space-3) var(--space-1); background: var(--cf-panel-2); text-align: center; }
-.owner-ability-card strong, .gm-ability-name { color: var(--cf-muted); font-size: var(--text-xs); }
-.owner-ability-card b, .gm-ability-score { font: 700 var(--text-lg)/1.2 var(--cf-font-body); font-variant-numeric: lining-nums; }
-.owner-ability-card span, .gm-ability-mod { font-size: var(--text-xs); }
+.gm-info-card, .gm-info-body { display: grid; gap: var(--space-3); min-width: 0; align-content: start; }
+.gm-info-card > h5 { font-size: var(--text-md); font-weight: 600; }
 
-.owner-collapsible { border-top: 1px solid var(--cf-line); }
-.owner-collapsible > summary { padding: var(--space-3) 0; cursor: pointer; }
-.owner-collapsible > summary:hover, .owner-technical > summary:hover { color: var(--cf-link-hover); }
-.owner-collapsible > summary > * { margin-right: var(--space-2); }
-.owner-collapsible-title { font-weight: 600; }
-.owner-collapsible-body { display: grid; gap: var(--space-3); padding: 0 0 var(--space-4) var(--space-4); }
-.owner-collapsible-body > .owner-sheet-record-card { padding: 0; border: 0; }
-.owner-aspect-group > summary .owner-collapsible-title { font: 700 var(--text-md)/1.3 var(--cf-font-body); }
-.owner-technical > summary, .gm-advanced > summary, .gm-complete-record-details > summary, .gm-ability-more > summary { padding: var(--space-2) 0; color: var(--cf-muted); font-size: var(--text-xs); cursor: pointer; }
-.owner-printed-heading { font-size: var(--text-sm); font-weight: 600; }
-.owner-printed-heading-3 { font-size: var(--text-md); }
-
-.gm-loading { display: grid; gap: var(--space-3); }
-.gm-skeleton { height: 40px; border-radius: var(--cf-radius); background: var(--cf-panel-2); }
 
 /* Under an opened sheet: progress and exports. */
 .character-library-layout ~ * { margin-top: var(--space-5); }
@@ -396,7 +329,7 @@ main { width: 100%; max-width: 1320px; padding: var(--space-6) var(--space-6) va
 .friendly-status.success { background: var(--cf-ok-bg); color: var(--cf-ok-text); }
 .friendly-status.warning, .contrast-report.has-problems { background: var(--cf-warn-bg); color: var(--cf-warn-text); }
 .projection-warning, .friendly-error { color: var(--cf-danger-text); }
-.catalog-empty-state, .aspect-empty-state, .talent-empty-state, .compiled-empty, .gm-loading-line { color: var(--cf-muted); }
+.catalog-empty-state, .aspect-empty-state, .talent-empty-state, .compiled-empty { color: var(--cf-muted); }
 :is(ol, ul):where([class]), .quick-build-batch > ol { margin: 0; padding: 0; list-style: none; }
 
 /* A choice you pick: route, Path, Method, style, item kind, rule. */
@@ -610,20 +543,7 @@ button.build-mode-card { flex-direction: column; gap: 2px; }
 .preview-link { color: var(--cf-link); text-decoration: underline; }
 .contrast-report { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--cf-radius); background: var(--cf-ok-bg); color: var(--cf-ok-text); font-size: var(--text-xs); }
 
-/* ---------- Opened sheet: details ---------- */
-.owner-sheet-sections .owner-rail-tabs { display: none; }
-.owner-sheet-sections > .owner-sheet-rail { max-width: 232px; margin-top: var(--space-3); }
 .character-management > section { margin-top: var(--space-4); }
-.owner-sheet-sections .gm-tabstrip { position: static; display: flex; flex-wrap: wrap; gap: var(--space-1); width: auto; height: auto; margin: var(--space-3) 0; clip-path: none; }
-.owner-action-table { table-layout: auto; }
-.owner-action-name strong, .owner-action-origin, .owner-action-trigger { display: block; }
-.owner-action-origin, .owner-action-trigger { color: var(--cf-muted); font-size: var(--text-xs); }
-.owner-action-rule-link { min-height: 28px; padding: 0 var(--space-2); white-space: nowrap; }
-.owner-rule-card-flash { outline: 2px solid var(--cf-focus); outline-offset: 3px; }
-.owner-rule-link-list, .owner-technical-body, .owner-printed-part { display: grid; gap: var(--space-2); }
-.owner-rule-link-item { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; }
-.owner-rule-link-item .owner-action-rule-link { margin-left: auto; }
-.owner-grow-entry { margin-bottom: var(--space-3); }
 .point-buy-meter.over-budget { color: var(--cf-danger-text); }
 
 /* The diagnostics drawer slides in from the right. */
@@ -943,25 +863,18 @@ main:has(> .combat-match-open.active) { max-width: none; padding: var(--space-2)
 @media (max-width: 860px) {
   main { padding: var(--space-5) var(--space-4) var(--space-7); }
   .owner-step { min-height: 48px; }
-  .split, .character-library-layout, .owner-character-sheet, .brief-fields, .brief-extras { grid-template-columns: minmax(0, 1fr); }
+  .split, .character-library-layout, .brief-fields, .brief-extras { grid-template-columns: minmax(0, 1fr); }
   .brief-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brief-name { grid-column: 1 / -1; grid-row: auto; }
   .settings-layout, .visual-upload-card { grid-template-columns: minmax(0, 1fr); }
   .settings-preview, .catalog-detail-panel { position: static; max-height: none; }
-  .owner-character-sheet > .owner-sheet-rail + .owner-sheet-column { grid-column: 1; }
-  .owner-rail-portrait { font-size: var(--text-2xl); }
-  .owner-sheet-rail { grid-template-columns: 96px minmax(0, 1fr); }
-  .owner-rail-tabs { display: none; }
-  .gm-tabstrip { position: static; display: flex; gap: var(--space-1); width: auto; height: auto; overflow-x: auto; clip-path: none; scrollbar-width: thin; }
-  .gm-tabstrip > * { flex: none; }
   .gm-empty-state { min-height: 12rem; }
+  .character-sheet-frame { height: calc(100dvh - 5rem); }
 }
 @media (max-width: 560px) {
   .builder-card, .owner-character-sheet, .non-aspect-authority-panel, .owner-workflow-panel { padding: var(--space-4); }
-  .page-heading, .section-heading, .gm-sheet-header, .non-aspect-heading, .owner-workflow-heading { flex-direction: column; }
+  .page-heading, .section-heading, .non-aspect-heading, .owner-workflow-heading { flex-direction: column; }
   .page-heading { flex-direction: row; }
-  .gm-sheet-header { margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0; padding: var(--space-4); }
-  .gm-name { font-size: var(--text-2xl); }
   .builder-persistence { padding: var(--space-4); }
   .owner-step-nav ol { grid-template-columns: auto auto auto auto; }
   .owner-step { grid-template-columns: auto; justify-content: center; }

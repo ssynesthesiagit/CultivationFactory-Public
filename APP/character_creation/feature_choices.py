@@ -43,9 +43,9 @@ def _printed_prompt(feature_id: str, name: str) -> str:
             text = ""
     for line in text.splitlines():
         stripped = line.strip()
-        if stripped and not stripped.startswith("#"):
+        if stripped and not stripped.startswith(("#", "|")):
             # A whole chapter section is not a heading; keep the name label.
-            return stripped.lstrip("#").strip() if len(stripped) <= 160 else f"{name}: choose one"
+            return f"{name}: {stripped.replace('**', '')}" if len(stripped) <= 160 else f"{name}: choose one"
     return f"{name}: choose one"
 
 
@@ -302,3 +302,27 @@ def known_acquisitions(sheet):
         names = {v.casefold(): o["name"] for o in contract["options"] for v in (o["id"], o["name"])}
         labels.extend(names[str(v).casefold()] for v in block.get(field) or [] if str(v).casefold() in names)
     return labels
+
+
+def shown(sheet):
+    """The lasting choices as the sheet shows them: what was picked for each ability, and the abilities still waiting."""
+    built = (sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {}
+    block = sheet.get("aspects_and_talents") or {}
+    made, fields = [], set()
+    for feature_id, contract in contracts().items():
+        names = {value: option["name"] for option in contract["options"] for value in (option["id"], option["name"])}
+        acquisition = contract.get("acquisition")
+        if acquisition and acquisition["field"] not in fields:
+            fields.add(acquisition["field"])
+            picks = block.get(acquisition["field"]) or []
+        else:
+            picks = [built[feature_id]["choice"]] if feature_id in built else []
+        if picks:
+            made.append({"id": feature_id, "name": feature_name(feature_id), "picked": ", ".join(names[pick] for pick in picks)})
+    waiting = [key for key in owed(sheet) if not contracts()[key].get("automatic")]
+    waiting += [row["feature_id"] for row in acquisition_menu(sheet)]
+    return {"made": made, "open": [{"id": key, "name": feature_name(key)} for key in waiting]}
+
+
+def feature_name(feature_id):
+    return contracts()[feature_id].get("name") or feature_id.rsplit(".", 1)[-1].replace("_", " ").title()

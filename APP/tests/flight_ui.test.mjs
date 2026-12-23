@@ -103,30 +103,7 @@ test('real board renders and clears height badge independently of condition and 
   assert.equal(node.classList.contains('is-airborne'), false);
 });
 
-test('Move group puts flight controls and the vertical card in its existing button row', () => {
-  dom();
-  const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
-  // Owner-approved since this test was written: the height control and vertical card sit in a roof-aware block
-  // that starts at the appendTip note (roof levels and jump-down added by f583b198 and later).
-  const start = source.indexOf('  // Movement notes go in the hover card of the control they explain (appendTip)');
-  const block = source.slice(start, source.indexOf('  if (menu.movement_explanation', start));
-  const moveGroup = document.createElement('div');
-  moveGroup.innerHTML = '<h3>Move</h3><div class="tt-ab-buttons"></div>';
-  const moveButtons = moveGroup.querySelector('.tt-ab-buttons');
-  const actor = {position: {x: 3, y: 4, z: 0}, fly_speed_ft: 30};
-  const app = {};
-  new Function('actor', 'menu', 'moveGroup', 'moveButtons', 'board', 'roofLevelsAt', 'heightControl', 'moveHeight', 'app',
-    'renderHighlights', 'renderActionBar', 'selectedMoves', 'makeButton', 'moveTo', 'heightFeet', 'movementVerb', 'routeText', 'level', 'roofLevels', 'appendTip', block)(
-    actor, {moves}, moveGroup, moveButtons, {map: null}, () => [], heightControl, () => 2, app, () => {}, () => {},
-    () => movesAtHeight(moves, 2), () => document.createElement('button'), () => {}, heightFeet, movementVerb, routeText, 2, [], appendTip);
-  assert.equal(moveGroup.children.length, 2, 'no extra stacked flight rows');
-  const row = moveGroup.querySelector('.tt-ab-buttons');
-  assert.equal(row.children.length, 2);
-  assert.equal(row.children[0].className, 'tt-flight-control');
-  assert.equal(row.children[1].tagName, 'BUTTON');
-});
-
-test('table click sends the chosen height candidate and actor messages carry sheet flight values', async () => {
+test('table click sends the chosen height candidate', async () => {
   const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
   const block = name => {
     const start = source.indexOf(`function ${name}(`);
@@ -142,7 +119,6 @@ test('table click sends the chosen height candidate and actor messages carry she
   app.moveHeight = 2;
   await harness.click({x: 3, y: 4});
   assert.deepEqual(sent, ['move-2']);
-  assert.match(block('actorMessage'), /fly_speed_ft: actor.fly_speed_ft, altitude_ft: actor.altitude_ft/);
   app.menu = {...app.menu, decision_id: 'next'};
   actor.position.z = 1;
   assert.equal(harness.moveHeight(), 1, 'a new decision starts at the committed height');

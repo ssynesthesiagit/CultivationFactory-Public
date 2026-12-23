@@ -29,11 +29,11 @@ test('independent choices compose, alternatives replace, toggles cancel and clea
 test('real desktop option click handler makes zero requests and no full render/refresh', () => {
   const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
   const start = source.indexOf('function chooseLocalOption(');
-  const end = source.indexOf('\nfunction useOptionCandidate', start);
+  const end = source.indexOf('\nasync function aimComposedAction', start);
   const calls = [];
   const app = {menu, matchId:'match'};
   const context = {app, OptionDraft, refuseCoveredView:()=>false, cancelTargeting(){},
-    renderShapePanel(){}, renderDraftSummary(){}, renderActionBar(){throw Error('full menu rebuild');}, api(...args){calls.push(args);},
+    broadcastActors(){}, renderActionBar(){}, api(...args){calls.push(args);},
     refresh(){throw Error('full refresh');}, render(){throw Error('full state');}};
   vm.runInNewContext(source.slice(start,end), context);
   const timings = [];
@@ -61,21 +61,6 @@ test('native commits rebind all draft settings by source and reject ownership or
   assert.equal(d.rebase({...next,actor_id:'someone else'},'match'),null);
   assert.equal(d.rebase({...next,manual:false},'match'),null);
   assert.equal(d.rebase(next,'another match'),null);
-});
-
-test('a real activation inside Options aims the local draft instead of bypassing it', async () => {
-  const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
-  const group = {source_definition_id:'flower',options:[{candidate_id:'bloom-now'}]};
-  const calls=[];
-  const context={app:{menu:{actions:[group]},optionDraft:{dirty:true}},
-    chooseLocalOption:()=>false, aimComposedAction:async row=>{calls.push(row);return true;},
-    act(){throw Error('Draft was bypassed');},toast(){}};
-  const start=source.indexOf('async function useGroup('), end=source.indexOf('\nfunction chooseFromList',start);
-  vm.runInNewContext(source.slice(start,end),context);
-  const helper=source.indexOf('function useOptionCandidate(');
-  vm.runInNewContext(source.slice(helper,source.indexOf('\nfunction renderDraftSummary',helper)),context);
-  assert.equal(await context.useOptionCandidate('bloom-now'),true);
-  assert.deepEqual(calls,[group]);
 });
 
 test('changing an effect exposes its complete server-defined amount choices locally', () => {

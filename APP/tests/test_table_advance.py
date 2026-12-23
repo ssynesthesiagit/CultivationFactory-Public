@@ -15,7 +15,7 @@ from tests.test_zones import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
 PID = "0badc0de-0000-4000-8000-000000000001"
-BASE = {**SHEET, "identity": {**SHEET["identity"], "path_ids": ["tianxia.path.qi_cultivation"]},
+BASE = {**SHEET, "selected_record_sections": {}, "advancement_history": {"levels": []}, "identity": {**SHEET["identity"], "path_ids": ["tianxia.path.qi_cultivation"]},
         "path_and_subpath": {"path_record_id": "tianxia.path.qi_cultivation", "path_record_ids": ["tianxia.path.qi_cultivation"]},
         "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.magma", "tianxia.aspect.stars"],
                                 "learned_talent_record_ids": ["tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp", "tianxia.talent.stars.core_stellar_arts"]}}

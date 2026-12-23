@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import vm from "node:vm";
 import { test } from "node:test";
 
 const staticRoot = new URL("../static/tabletop/", import.meta.url);
@@ -35,7 +34,6 @@ test("library strips routing/review metadata, preserves rule headings and render
 });
 
 test("the shipped action lookup keeps complete fallbacks without appending a second source", () => {
-  const source = readFileSync(new URL("tabletop.js", staticRoot), "utf8");
   const text = "Action Type: Action\n" + "A printed effect sentence. ".repeat(70) + "The final rule still matters.";
   const sheet = {library: {groups: [{entries: [{button_id: "x", name: "Attack", text}]}]}};
   assert.match(rulesTextFor(sheet, {id: "x", label: "Attack"}), /The final rule still matters\.$/);
@@ -51,7 +49,6 @@ test("the shipped action lookup keeps complete fallbacks without appending a sec
     hover: {player_card: card, context: "Lasts until your next turn.",
       text: "Reviewed selected effect.\nLasts until your next turn."}}),
     "Reviewed selected effect.\nLasts until your next turn.");
-  assert.match(source, /tipCard: actionTipCard\(row,/);
 });
 
 test("action summary and reaction help explain costs, saves and player control", () => {
@@ -63,21 +60,13 @@ test("action summary and reaction help explain costs, saves and player control",
   assert.match(reactionHelp(), /Ask me.*Use or Pass.*automatic reactions.*AI-controlled/);
 });
 
-test("reaction help remains in action summaries even when the cost warning takes priority", () => {
-  const source = readFileSync(new URL("tabletop.js", staticRoot), "utf8");
-  const context = vm.createContext({reactionHelp});
-  vm.runInContext(source.slice(source.indexOf("// ------------------------------------------------------------------ action bar"), source.indexOf("function buttonDetail(")), context);
+test("reaction help stands in the summary of a reaction only", () => {
   const reaction = {label: "Guard", economy: "REACTION", description: "Reduce the triggering damage.", detail: {cost: "2 Stamina"}};
-  const actor = {resources: [{display_name: "Stamina", current: 1}]};
-  assert.equal(context.reasonFor(actor, reaction), "Needs 2 Stamina (you have 1)");
   const summary = actionSummary(reaction);
   assert.match(summary, /Cost: 2 Stamina/);
   assert.match(summary, /Reduce the triggering damage/);
   assert.match(summary, /Ask me.*Use or Pass.*automatic reactions.*AI-controlled/);
   assert.doesNotMatch(actionSummary({...reaction, economy: "ACTION"}), /Ask me/);
-  actor.resources[0].current = 2;
-  assert.equal(context.reasonFor(actor, reaction), "");
-  assert.equal([summary, context.reasonFor(actor, reaction)].join("\n").split("Ask me").length - 1, 1);
 });
 
 test("floating action disclosure contains the complete rules", () => {
