@@ -44,7 +44,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "5c9651f979c75d0a21671454b4849a1214458d810ff79b2bd50ef1ef964f7f21",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#persistent_analysis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -89,7 +89,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a79af3008944fa3ded094741341f85fa876667abaeca448a890fb1c8238e91e7",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#greater_stalker": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -134,7 +134,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "e5f71b6e2f853078d6f56e74e4ac1b5abd4b13f09e3d1a74aa4c4783888894aa",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#assault_analysis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -224,7 +224,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "6a03e8aed79ca413768eb6319ae5c92d2329a1c27c4824e14ddbeea23909f253",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#prognosis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -269,7 +269,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "42d9adca130b19aba153a82b7b394636e779fa705bcddadd592760a4aaa81166",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.shifty_poisoner_120_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -317,7 +317,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a842ae3eb273af5fcff469f419ab6048c9b876e0af44092c0b436e0ae0a6ce65",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#discern_illusions": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -406,7 +406,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "09bbebb033a3baa3471c11750296888936a6e607dc4be072238223614fbdaa56"
+   "text_sha256": "09bbebb033a3baa3471c11750296888936a6e607dc4be072238223614fbdaa56",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#folklorist": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -453,7 +454,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "b462b72aeef1673d1ebd4103348d7965e437c9686c4de77b662be331731406f9",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#social_engineering": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -498,7 +499,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "835ca56b7b00b26f242a11f500571b1afd386d8da6ca8a574d7f0a25b4b101ff"
+   "text_sha256": "835ca56b7b00b26f242a11f500571b1afd386d8da6ca8a574d7f0a25b4b101ff",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#biological_insight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -544,7 +546,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "161304b9346ba85b8984808205daa3082b457b9498a87edc6feb481ae204ef35",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#discern_tells": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -769,7 +771,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -784,8 +787,52 @@
    },
    "effects": [
     {
-     "kind": "deadly_timing",
-     "type": "eye_rider_rule"
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "self": "hidden",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "self": "hidden",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Deadly Strike: expend Martial Focus for precision damage",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.martial_focus",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "none",
+         "inherit_damage_type": true,
+         "dice": {
+          "count": null,
+          "count_formula": "pb",
+          "sides": 6
+         }
+        }
+       ]
+      }
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -796,7 +843,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c07484aa33af0edbc8d7477ebebf6c95bce57ea71e167872c4199a218c9e1bf8",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#vanish_between_heartbeats": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -949,7 +996,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c6767cd56ccf5f3de9948c89ec41b53d3b0385c035bf7f2b1be44734a0ce598d",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.keen_observation_sudden_acuity": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -995,7 +1042,7 @@
    "structure_source": "model_v2",
    "text_sha256": "7407341efa4769e724d8b64c6f888157710adfd346c0feac07a5ec519eab68ab",
    "modifier": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#modify_characteristics": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1039,7 +1086,8 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "2f25216aee04b029879c4f082a3fe38a28c813fbca91814f8bf198b7621707b1",
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#thorough_analysis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1084,7 +1132,7 @@
    "structure_source": "model_v2",
    "text_sha256": "94b1e935c98edf5114a1c0f4bac58559041b8b9f1a79ba26ce1c97b0968c3b73",
    "modifier": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#thousand_lantern_sweep": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

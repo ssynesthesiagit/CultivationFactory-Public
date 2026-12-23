@@ -443,7 +443,7 @@
    },
    "target": null,
    "text_sha256": "8ec36c6cdaaf304b0b2e22e849cd515f0a37ab12e3ef3790113f6ddb216d4985",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

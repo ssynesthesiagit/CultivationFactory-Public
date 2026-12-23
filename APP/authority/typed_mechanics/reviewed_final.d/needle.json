@@ -252,7 +252,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_piercing_needle.core_needle_arts#soul_strike": {
    "text_sha256": "36012fa5cfade9719870a5e36042b0ca62b20d520c2abc65bc5a63e8f2854acf",
@@ -302,7 +302,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#to_the_hilt": {
    "text_sha256": "be1d11a3c74a54365784d2aba4eabef2623a8f88a963d71d693106318c866a11",

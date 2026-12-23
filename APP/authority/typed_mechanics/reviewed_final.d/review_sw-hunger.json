@@ -1825,7 +1825,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.illusion.high_tier_glamers_control#unreliable_witness": {
    "text_sha256": "e9937c444690b56626a80d872657a642ecd880d21ca3cd0ef0806a4bf05d5980",

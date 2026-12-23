@@ -3666,7 +3666,7 @@
     "precondition": "",
     "effects": []
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus": {
    "text_sha256": "4a4ca728a647c1d38877a8c298ff0c72ad245493ae4494b71d169e7b039a0137",

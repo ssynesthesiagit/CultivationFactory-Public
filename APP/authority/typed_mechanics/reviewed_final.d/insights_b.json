@@ -110,7 +110,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.legacy-soul-ward": {
    "text_sha256": "169413dd702e3071fb7b5e48c63e805c452cd998a27f268c4c5c27148420738f",

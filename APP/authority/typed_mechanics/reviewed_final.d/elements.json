@@ -1847,7 +1847,7 @@
     "kind": "permanent"
    },
    "text_sha256": "9ecfc002687b2a1d49ca3097a64893ff1e1b48ec166b6b3a30781205a9c270f1",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky": {
    "text_sha256": "70e0c94a863111fef5f07e636dbe97c3cd4d69845b45ec86631ba8fd48be63fd",
@@ -2411,7 +2411,7 @@
    },
    "target": null,
    "text_sha256": "ef5b8cb614b954475a044abccde5b6dcb9cb6fb595eec2ed62883690b2430848",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#borrowed_consequence": {
    "text_sha256": "8620ac28e6cffe88972bf02d38979670f000274d89c2e963d0a41d30600402ee",
@@ -2432,7 +2432,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_WAX_CLINGING_SEAL": {
    "text_sha256": "62a33c0e54768adb9969133d8bda7c7b89383fcc3f1f97ef872a903fece7eaa8",

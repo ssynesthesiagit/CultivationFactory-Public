@@ -18,7 +18,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum": {
    "text_sha256": "8b5b5b5fc89a4783b6f68c52cc6895c2310ef9ac716bcb2975dbc7e9e15b87f3",

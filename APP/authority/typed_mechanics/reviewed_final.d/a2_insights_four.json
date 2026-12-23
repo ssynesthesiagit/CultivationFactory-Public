@@ -85,7 +85,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "text_sha256": "073d15625f7bd6d2b07273e0aca9a5f103e6928221c8b59987d1e20d4a48636b"
   },
   "insight.legacy-enhanced-meridians": {
@@ -135,7 +135,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "text_sha256": "79c5f5a3c68375aea9657d9caf023bd2679fd0fd8b48e4afcf9df1fbd797edd7"
   },
   "insight.hollow-script-custodian": {
@@ -160,7 +160,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "text_sha256": "b99995b71e33808a58a0af2bcffcf2967aa780616f914a6a0e9bd3e639d1e68a"
   }
  }

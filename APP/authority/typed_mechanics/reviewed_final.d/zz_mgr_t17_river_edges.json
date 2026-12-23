@@ -46,7 +46,7 @@
      "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1185"
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

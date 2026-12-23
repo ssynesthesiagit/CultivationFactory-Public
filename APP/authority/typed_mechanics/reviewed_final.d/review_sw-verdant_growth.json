@@ -48,7 +48,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.verdant_growth.sovereign_grove_arts#thousand_root_prison": {
    "text_sha256": "0c8d696ae5f9c086d894869999959563fefaa2cb180e7eccb96ddac4ded3fadf",
@@ -1591,7 +1591,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.void.cost_denying_needle_barrier_gnaw": {
    "text_sha256": "1c1f64e08d1bfb7e252544f7c0397aa34e11d9282e4a30262abb26a84c1c9aed",

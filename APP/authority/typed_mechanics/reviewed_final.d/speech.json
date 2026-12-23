@@ -100,7 +100,8 @@
     "concentration": false,
     "kind": "special",
     "text": "Until the end of the target's next turn"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.pressure_points.speech_knot_point": {
    "text_sha256": "b51c68f182cdfaee2ba148fc427505a717bcae8419b7edbbd96ec16204bbbd72",
@@ -125,7 +126,7 @@
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.pressure_points.the_point_between_heartbeats": {
    "text_sha256": "7f925a92381ccda09ec1fc8e384b05b61808be0feeb10f93006896fead5cca1d",

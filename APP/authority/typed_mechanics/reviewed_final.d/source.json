@@ -420,7 +420,7 @@
    },
    "target": null,
    "text_sha256": "034c45a0a10af809249fea4245d9b38dbbaf1eda76720a2e8b4ef7642d78b935",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#seal_burying_palm": {
    "effects": [],

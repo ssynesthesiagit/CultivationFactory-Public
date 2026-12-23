@@ -131,7 +131,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 5
+   "min_cl": 5,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#awe_before_violence": {
    "text_sha256": "245efff77bd21bbde1a4343c1ea4c8efd7de8e5fc4c3b6476d9f2892d9ac9a0d",

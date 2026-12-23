@@ -134,7 +134,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.dark.darkness_augments_utility#clinging_darkness": {
    "text_sha256": "4e280506e92d8b471fd62854ebdce13eaef5dc907ebcc714b554389808f94812",
@@ -432,13 +432,106 @@
   "TAL_DARK_DARK_SLAUGHTER": {
    "text_sha256": "8bdb0a13b4daf733dd43d3887d711558b17957e6b81fa1c9e97fe46d1bc85572",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "inside": "darkness",
+     "advantage": true,
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "none",
+       "inherit_damage_type": true,
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         1,
+         8
+        ],
+        [
+         10,
+         14,
+         1,
+         10
+        ],
+        [
+         15,
+         20,
+         1,
+         12
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "inside": "darkness",
+     "unseen": true,
+     "advantage": false,
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "none",
+       "inherit_damage_type": true,
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         1,
+         8
+        ],
+        [
+         10,
+         14,
+         1,
+         10
+        ],
+        [
+         15,
+         20,
+         1,
+         12
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -446,7 +539,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "use_limit": null
   },
   "TAL_SCOUNDREL_DIRTY_TRICK": {
    "text_sha256": "f7f3f656c341e305484da9f4deac7845135fb1282dc8622b6d6fdfa74f06b653",
@@ -972,7 +1066,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.flowing_river.empty_step_footwork": {
    "text_sha256": "d82f52f12f86ccf292bc480d2643fb9c334ebc43a3c794a2bce7e0eee461983c",
@@ -1660,7 +1755,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "DARK_BASE_DARKNESS": {
    "text_sha256": "9b5b87529c769fddc86ac31661d7ca654f117e91a18c31fd76335d4a7acd80d1",

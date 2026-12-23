@@ -1219,7 +1219,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "730cbefe0af1d3333995122be0ba673e46babe922c8e48ddf3a5eedb96f93bb7"
+   "text_sha256": "730cbefe0af1d3333995122be0ba673e46babe922c8e48ddf3a5eedb96f93bb7",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#rampart_of_still_air": {
    "effects": [
@@ -1315,7 +1316,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "63635d4ea868aa879d0c220c593058474b892fc17681fc12f7e479c1df80de21"
+   "text_sha256": "63635d4ea868aa879d0c220c593058474b892fc17681fc12f7e479c1df80de21",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.force.one_finger_holds_back_heaven": {
    "effects": [

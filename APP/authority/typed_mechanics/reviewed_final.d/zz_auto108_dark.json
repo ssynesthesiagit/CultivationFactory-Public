@@ -166,7 +166,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "578905c19b79bf097559b4ee2fae406c89772c7574817f97e8d90ecabfac978a",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_DARK_CONTESTING_LIGHT": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

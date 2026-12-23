@@ -760,7 +760,8 @@
    "target": {
     "text": "A visible creature."
    },
-   "text_sha256": "e51598a3fcb8ac7053c8cb05d517aee7c43dca3af59813c20bad21957f28a347"
+   "text_sha256": "e51598a3fcb8ac7053c8cb05d517aee7c43dca3af59813c20bad21957f28a347",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#scripture_wall": {
    "effects": [
@@ -1978,7 +1979,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "e14f39617fd0bd3dd9a98a5cb4bc636246440c020f15784ade13143c3bd292ee"
+   "text_sha256": "e14f39617fd0bd3dd9a98a5cb4bc636246440c020f15784ade13143c3bd292ee",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#empty_hand_breaks_the_formation_door": {
    "effects": [],

@@ -22,7 +22,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.scale_foe_close_quarters_technique#close_quarters_training": {
    "text_sha256": "b5f6e61e4a824837df5e8f441cab5088f74df944a2a55fe8e43fa861e6920603",
@@ -58,7 +58,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.athletics.scale_foe_close_quarters_technique": {
    "text_sha256": "51cf05515651b8f64f65547738c1e3713424840cb8a89a4887127eafa5d5ec3e",
@@ -208,7 +208,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.multiple_motions_whirlwind_flip_focus#whirlwind_flip": {
    "text_sha256": "bc138ac5dc7383ad19bf4506f89b5d0ec78522d90103eee1032a98d93f1ec807",
@@ -234,7 +234,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#sudden_flank": {
    "text_sha256": "0fdb4ce47b60ded7f31a7a65a7b4abb5e4f5b92ee058bdc0b55594e8f97f2aea",
@@ -261,7 +261,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#circular_throw": {
    "text_sha256": "82aa858415f3f980068519114d8593067b8c5b71afa8c53d4f5d6851edd1a847",
@@ -602,7 +602,7 @@
    "text_sha256": "8cd922cc823b171e218c27d74da6e337841b46ea36b27944a2598fceddccfd1d",
    "modifier": null,
    "options": [],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip": {
    "text_sha256": "c4703bdde872987e3e9712da689b0a8b08f7fe820008890ff8f6fda34d6ee212",

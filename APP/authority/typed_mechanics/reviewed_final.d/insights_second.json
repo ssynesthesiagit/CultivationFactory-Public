@@ -24,7 +24,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.dragon-pearl-heart": {
    "text_sha256": "976494852274387c6b09765d587808e36d19011b75f8e1599751b1dca60f64a7",

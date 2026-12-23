@@ -791,7 +791,8 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "min_cl": 7
+   "min_cl": 7,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SPEAR_LONG_SHAFT_DISCIPLINE": {
    "text_sha256": "57a832571c7f99a9d983ff0c24e574f70a8d2b567f77fb5add6971f6ec0cfeff",

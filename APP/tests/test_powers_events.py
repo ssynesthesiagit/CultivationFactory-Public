@@ -3,8 +3,10 @@ import pytest
 
 from combat import typed_reactions
 from combat.gate2_runtime_models import ActionIntent, DiceSpec
+from combat.stealth import HIDDEN
 from tests.foundation_fight import Fight
 from tests.h1_support import ALLY, FOE, ME, ready, script, use
+from tests.test_auto_martial import DAGGER_PAIR_KIT
 
 T = "tianxia.talent."
 EYE = T + "the_hidden_eye."
@@ -221,3 +223,89 @@ def test_harmonic_weakness(cl, extra):
     press(f, "Unarmed Strike", FOE, dice=(15,) + (1,) * 8)
     thunder = sum(x.payload["hp_damage"] for x in f.e.events if x.event_type == "DAMAGE_COMMITTED" and "HARMONIC" in str(x.source_definition_id))
     assert thunder == extra, [(x.source_definition_id, x.payload) for x in f.e.events if x.event_type == "DAMAGE_COMMITTED"]
+
+
+# An answer to a hit, limited by how the hit came about.
+PAIR = "tianxia.talent.dual_wielding."
+PAIRED = PAIR + "pair_talents_modify_or_replace_paired_strike#"
+
+
+def own(f, kind, source, **match):
+    """What this ability's own events of a kind say."""
+    return [x for x in f.e.events if x.event_type == kind and source in f"{x.source_definition_id} {x.payload}"
+            and all((x.payload or {}).get(k) == v for k, v in match.items())]
+
+
+def paired(name, **pools):
+    f = Fight(["TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING", name], kit=DAGGER_PAIR_KIT, **pools)
+    f.me_hits("Bi Shou (Dagger) attack")
+    assert not own(f, "PASSIVE_TRIGGERED", name) and not own(f, "RESOURCE_SPENT", "martial_focus")
+    f.me_hits("Bi Shou (Dagger) (copy 2) Paired Strike")
+    return f
+
+
+def test_second_unarmed_hit_flows():
+    f = Fight(["TAL_IRON_FIST_FLOWING_COMBINATION"], focus=0)
+    counts = []
+    for _ in range(2):
+        f.me_hits("Unarmed Strike (Iron Fist)")
+        counts.append((len(own(f, "DAMAGE_ROLLED", "FLOWING_COMBINATION")), f.pool("focus")))
+    assert counts == [(0, 0), (1, 1)]
+
+
+def test_paired_strike_answers():
+    f = paired(PAIRED + "dancing_display")
+    assert any("no_opportunity" in c for c in f.foe.conditions)
+    f = paired(PAIRED + "dizzying_combination")
+    assert own(f, "MODIFIER_APPLIED", "dizzying", target_field="speed_halved")
+    f = paired(PAIR + "high_low_combination_expend_focus", focus=1)
+    assert any("prone" in c for c in f.foe.conditions) and own(f, "RESOURCE_SPENT", "martial_focus")
+
+
+def test_defensive_whirl_hampers_attacks_on_me_only():
+    f = paired(PAIRED + "defensive_whirl", focus=1)
+    seen = {}
+    for who in (ALLY, ME, ME):
+        f.foe_hits(who=who)
+        seen.setdefault(who, []).append([x for x in f.e.events if x.event_type == "ATTACK_ROLLED" and x.actor_id == FOE][-1].payload["mode"])
+    assert seen == {ALLY: ["NORMAL"], ME: ["DISADVANTAGE", "DISADVANTAGE"]}
+
+
+def test_failed_shove_leaves_an_opening():
+    f = Fight(["TAL_BRUTE_BREAK_DEFENSES"])
+    press(f, "Shove: Prone", FOE, dice=(1, 1, 1))
+    assert own(f, "MODIFIER_APPLIED", "BREAK_DEFENSES", value="ADVANTAGE")
+
+
+def test_deadly_strike_needs_me_hidden():
+    f = Fight(["TAL_THE_HIDDEN_EYE_DEADLY_STRIKE"], focus=1)
+    f.me_hits()
+    assert not own(f, "DAMAGE_COMMITTED", "DEADLY_STRIKE")
+    f.e._apply_condition(f.me, HIDDEN, "test", ME, expires_on="END_OF_SCENE")
+    f.me_hits()
+    bonus = [x.payload["dice"] for x in own(f, "DAMAGE_ROLLED", "DEADLY_STRIKE")]
+    assert 4 in [x.payload["hp_damage"] for x in own(f, "DAMAGE_COMMITTED", "DEADLY_STRIKE")] and [len(dice) for dice in bonus] == [4]
+
+
+def in_darkness(ids, button="Darkness"):
+    f = Fight(ids)
+    f.me.resources["resource:core.qi"] = 5
+    f.e.state.current_actor_id = ME
+    f.e._append_event("TURN_STARTED", "test", actor_id=ME, payload={})
+    f.me_uses(f"{button} at {f.me.position.x},{f.me.position.y}")
+    return f
+
+
+def test_dark_slaughter_only_inside_my_darkness_and_once():
+    f = Fight(["TAL_DARK_DARK_SLAUGHTER"])
+    f.me_hits()
+    assert not own(f, "PASSIVE_TRIGGERED", "DARK_SLAUGHTER")
+    f = in_darkness(["TAL_DARK_DARK_SLAUGHTER"])
+    f.me_hits()
+    assert len(own(f, "PASSIVE_TRIGGERED", "DARK_SLAUGHTER")) == 1
+
+
+def test_meridian_economy_returns_one_of_two():
+    known = ["insight.meridian-economy", "TAL_DARK_DARK_SLAUGHTER"]
+    assert in_darkness(known).pool("qi") == 5
+    assert in_darkness(known, "Darkness + Persistent Darkness").pool("qi") == 4

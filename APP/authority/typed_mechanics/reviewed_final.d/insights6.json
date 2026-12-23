@@ -26,9 +26,27 @@
    "text_sha256": "609e477baa2d8118a84951f99434b9cc0c905b83992d3c26cf719e16b9e2d175",
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "own_turn": true,
+     "least": 2,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "flat": 1
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,
@@ -41,7 +59,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "insight.meridian-pincer-method": {
    "text_sha256": "3d7649ba2b60fcf001d625bf0a25cbd22e911a9865e32e300a6431dd7177399d",

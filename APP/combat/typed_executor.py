@@ -5291,7 +5291,11 @@ def block_advantage(ctx: Context, effect: dict[str, Any]) -> None:
         subjects = _default_subject(ctx, effect, harmful=mode == "DISADVANTAGE")
         for subject in subjects:
             # The engine reads the mode from the value (gate2 _attack_mode); stored as the operation, it did nothing.
-            ctx.engine._add_modifier(subject, ctx.source, "attack_mode", "SET", mode, "NEXT_ATTACK",
+            # "vs": only between these two, "attack rolls against you": a target's attacks on the owner, or the owner's on it.
+            other = ctx.target if subject is ctx.actor else ctx.actor
+            field_name, value = ("attack_mode_vs", f"{mode}:{other.entity_id}") if roll.get("vs") else ("attack_mode", mode)
+            ctx.engine._add_modifier(subject, ctx.source, field_name, "SET", value,
+                                     "ALWAYS" if roll.get("vs") and not roll.get("next") else "NEXT_ATTACK",
                                      expires_on=effect_expiry(ctx, effect, subject, modifier_source_actor_id=ctx.actor.entity_id),
                                      source_actor_id=ctx.actor.entity_id,
                                      origin_save=({"ability": str(origin["ability"]), "dc": int(origin["dc"])}
@@ -5669,6 +5673,8 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
                              else "Opposed check"}
     ctx.engine._append_event("CHECK_ROLLED", ctx.source, actor_id=ctx.actor.entity_id,
                              target_ids=(target.entity_id,), payload=payload)
+    typed_reactions.on_event(ctx.engine, {"kind": "check_won" if result.success else "check_lost", "actor": ctx.actor,
+                                          "subject": target, "source_id": ctx.source})
     return result
 
 
@@ -6622,7 +6628,8 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
         from .typed_reactions import on_event
 
         on_event(engine, {"kind": "technique_paid" if typed["numbers"].get("_cp_cost") else "technique_free", "actor": actor,
-                          "subject": ctx.target or actor, "source_id": action.source_definition_id})
+                          "subject": ctx.target or actor, "source_id": action.source_definition_id,
+                          "amount": typed["numbers"].get("_cp_cost")})
     from .paid_relocation import technique_completed
     technique_completed(ctx)
 

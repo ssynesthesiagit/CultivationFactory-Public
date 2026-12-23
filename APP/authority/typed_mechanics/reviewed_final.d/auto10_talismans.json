@@ -184,7 +184,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.talismans.talisman_god_body_heavenly_seals#living_scripture_servitor": {
    "text_sha256": "75a2a5d74d25e39542f50430ee158edb1a201d5c2e6dfdd03dac5ee27c077cb0",
