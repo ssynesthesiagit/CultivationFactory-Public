@@ -446,42 +446,120 @@
   "SABERS_BASE_SABER_LINE_PRESSURE": {
    "text_sha256": "96b0af4f447920d2a9e8841f1a35909fa4b7ffbc9f61a275906829f98b0c9a5e",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "with": [
+      "slashing"
+     ],
+     "walked_ft": 5,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Saber-Line Pressure",
+       "count": 1,
+       "options": [
+        {
+         "label": "Gain 1 Edge Momentum",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 1,
+           "resource_id": "resource:named.edge_momentum"
+          }
+         ]
+        },
+        {
+         "label": "Guard Pressured",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Guard Pressured",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null,
+    "modifies": null
    },
    "range": {
     "feet": 0,
     "kind": "self"
    },
-   "cost": [],
+   "cost": null,
    "duration": {
+    "kind": "instant",
     "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "use_limit": null
   },
   "tianxia.talent.sabers.hard_draw_cut_entry_bonus_action_when_drawing_a_sheathed_saber": {
    "text_sha256": "eddfae2497ef6e08db9031f2fc19e016e067563c4a9b659498540cee993613d1",
-   "target": "self",
+   "target": null,
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "hard_draw_cut",
+     "label": "Hard Draw Cut",
+     "applies_to": "self",
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "with": [
+      "slashing"
+     ],
+     "limit": "once_per_turn",
+     "while": "hard_draw_cut",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "Bonus Action when drawing a sheathed saber"
+    "trigger": null
    },
-   "cost": [],
+   "cost": null,
    "duration": {
+    "kind": "instant",
     "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "use_limit": null
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#daybreak_seal": {
    "text_sha256": "61c3bc134762d268a51d5041753759da48abe5a199b00f54cbb005044638fc27",

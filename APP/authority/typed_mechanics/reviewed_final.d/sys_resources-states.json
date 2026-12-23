@@ -761,14 +761,28 @@
     "source": "reviewed"
    },
    "effects": [],
-   "modifier": null,
+   "modifier": {
+    "targets": [
+     "Fierce Shout",
+     "Call Attention"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Quick Commands",
+    "precondition": "",
+    "effects": [],
+    "economy": "bonus_action",
+    "martial_focus": 1
+   },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#master_s_presence": {
    "text_sha256": "dbfa99a0e96afb666d8b19f5e68ff84d6654b46b65181f3a3829458d0ae211f2",
@@ -868,32 +882,53 @@
     "source": "reviewed"
    },
    "effects": [],
-   "modifier": null,
+   "modifier": {
+    "targets": [
+     "Court of Moving Banners"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "zone",
+      "zone_spec": {
+       "kind": "TYPED",
+       "name": "Imperial Mandate",
+       "shape": "emanation",
+       "size_ft": 60,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "follows_owner": true,
+       "triggers": [],
+       "inside": [
+        {
+         "id": "imperial_mandate",
+         "who": "ally",
+         "name": "Imperial Mandate",
+         "rule": {
+          "condition_immunities": [
+           "frightened"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
-  },
-  "WARLEADER_BASE_MOMENTUM_MARKS#command_responses": {
-   "text_sha256": "5a13cd3986da48ad3b94bab0c0602ead0c568c95b2b1f8885961d9c25602ff0f",
-   "activation": {
-    "economy": "passive",
-    "trigger": "A Commanded ally you can see starts its turn, ends its turn, or is missed by an attack roll.",
-    "requirement": null,
-    "source": "reviewed"
-   },
-   "effects": [],
-   "modifier": null,
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#legion_unending": {
    "text_sha256": "d7b1767b23b19e30de5aa9b4e88b29258e4ccf9f7d61f97e5e9d759be7a10cb7",
@@ -1639,7 +1674,7 @@
    "structure_source": "model_v2",
    "text_sha256": "4cb6327037d508307fbf369f91a45e9a24b08d91c77d1f301259e62995ff0d4f",
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.qiweaving.friend_in_the_storm_turbulence": {
    "text_sha256": "5d2a5ddfe16ba744adbb172112be3abf7aa6479b44b9c16183478403b2d91ab8",

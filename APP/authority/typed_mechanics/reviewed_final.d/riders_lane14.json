@@ -383,7 +383,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "d73df8b8e7c12ef4a40e78b825c5efc76426b783ba8cd5a566690fe10a7e3244",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#worthy_opponent": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -949,7 +949,7 @@
      {
       "kind": "own_save_succeeded",
       "save_abilities": [
-       "DEX"
+       "dex"
       ]
      }
     ]
@@ -980,7 +980,31 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "5b2ac402ca6a81a386abe8a5af935b11f80b2603d1bd4c497fc87ba82848fb2d",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Away",
+     "effects": [
+      {
+       "type": "reaction_move",
+       "applies_to": "self",
+       "direction": "away",
+       "distance_ft": "half_speed"
+      }
+     ]
+    },
+    {
+     "label": "Toward",
+     "effects": [
+      {
+       "type": "reaction_move",
+       "applies_to": "self",
+       "direction": "toward",
+       "distance_ft": "half_speed"
+      }
+     ]
+    }
+   ]
   },
   "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

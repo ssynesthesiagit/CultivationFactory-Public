@@ -31,24 +31,31 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_SKY_MANTLE"
+     ],
+     "set": {
+      "activation": {
+       "economy": "bonus_action"
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.weather.lingering_mantle_persistent_shroud_2_cp": {
    "text_sha256": "2babc8728707136586972fdf128fd28e1e723a727d9d274d4d6819a42dfc6cd7",
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:47",
-     "flat": 2,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "spend_resource"
+     "type": "persist_without_concentration",
+     "name": "Lingering Mantle and Persistent Shroud",
+     "technique": [
+      "WEATHER_BASE_SKY_MANTLE",
+      "WEATHER_BASE_CLOUD_SHROUD"
+     ],
+     "cp": 2
     }
    ],
    "modifier": {
@@ -75,10 +82,11 @@
     ]
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Maintain 1 Sky Mantle or 1 Cloud Shroud"
+    "trigger": "Maintain 1 Sky Mantle or 1 Cloud Shroud",
+    "button": true
    },
    "cost": [],
    "duration": {
@@ -86,7 +94,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.weather.shared_weather_favor_1_cp_on_sky_mantle_2_cp_at_foundation": {
    "text_sha256": "a76f029d4b93237ded51ca38935c1a515e4c9e83b693c74e2f3f096921213c68",
@@ -452,7 +460,747 @@
    "target": {
     "text": "One creature or unattended object"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Wind",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "bludgeoning"
+         ],
+         "formula": "key_ability_modifier",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "away",
+         "distance_ft": 5
+        }
+       ]
+      },
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "cloud_shroud_wind",
+       "duration": "concentration",
+       "turn_start_effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "bludgeoning"
+           ],
+           "formula": "key_ability_modifier",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             40,
+             4,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Rain",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "cold",
+          "bludgeoning"
+         ],
+         "formula": "key_ability_modifier",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Perception"
+          ]
+         },
+         "on": "sight and Perception checks",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "cloud_shroud_rain",
+       "duration": "concentration",
+       "turn_start_effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "cold",
+            "bludgeoning"
+           ],
+           "formula": "key_ability_modifier",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             40,
+             4,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "Perception"
+            ]
+           },
+           "on": "sight and Perception checks",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Cold",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "cold"
+         ],
+         "formula": "key_ability_modifier",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "cloud_shroud_cold",
+       "duration": "concentration",
+       "turn_start_effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "cold"
+           ],
+           "formula": "key_ability_modifier",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             40,
+             4,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Heat",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "fire"
+         ],
+         "formula": "key_ability_modifier",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "STR",
+           "CON"
+          ],
+          "next": true
+         },
+         "on": "its next Str or Con check",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "cloud_shroud_heat",
+       "duration": "concentration",
+       "turn_start_effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "fire"
+           ],
+           "formula": "key_ability_modifier",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             40,
+             4,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "STR",
+             "CON"
+            ],
+            "next": true
+           },
+           "on": "its next Str or Con check",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Dry",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "necrotic",
+          "slashing"
+         ],
+         "formula": "key_ability_modifier",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "healing_reduction",
+         "applies_to": "target",
+         "formula": "pb",
+         "duration": "until_start_of_your_next_turn",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      },
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "cloud_shroud_dry",
+       "duration": "concentration",
+       "turn_start_effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "necrotic",
+            "slashing"
+           ],
+           "formula": "key_ability_modifier",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             40,
+             4,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "healing_reduction",
+           "applies_to": "target",
+           "formula": "pb",
+           "duration": "until_start_of_your_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Thunder",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "lightning",
+          "thunder"
+         ],
+         "formula": "key_ability_modifier",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "cloud_shroud_thunder",
+       "duration": "concentration",
+       "turn_start_effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "lightning",
+            "thunder"
+           ],
+           "formula": "key_ability_modifier",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             40,
+             4,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

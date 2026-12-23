@@ -75,46 +75,53 @@ from .hook_queries import actor_action
 CONDITION = 'condition:typed.response_round'
 
 
-def available(engine: Any, actor: Any, group: str) -> bool:
-    return not any(c.condition_id == CONDITION and c.data.get('group') == group
-                   and c.data.get('round') == engine.state.round_number for c in actor.conditions.values())
+# {"type": "response_use", "group": "verdant_response", "name": "Verdant Response", "per": "turn"}: abilities of one group share one
+# use a round (or a turn). "second_while": two uses while the user is in this state; "after": only once this group was used.
 
 
-def groups(value: Any):
+def _times_used(engine: Any, actor: Any, group: str) -> int:
+    turn = current_turn_key(engine)
+    return next((c.data.get('used', 1) for c in actor.conditions.values() if c.condition_id == CONDITION and c.data.get('group') == group
+                 and c.data.get('round') == engine.state.round_number and c.data.get('turn', turn) == turn), 0)
+
+
+def available(engine: Any, actor: Any, row: dict) -> bool:
+    from .event_filters import _holds_state
+    limit = 2 if row.get('second_while') and _holds_state(engine, actor, row['second_while']) else 1
+    return _times_used(engine, actor, row['group']) < limit and (not row.get('after') or _times_used(engine, actor, row['after']) > 0)
+
+
+def response_rows(value: Any):
     if isinstance(value, dict):
-        if value.get('type') == 'response_use' and value.get('group'):
-            yield value['group']
+        if value.get('type') == 'response_use':
+            yield value
         for child in value.values():
-            yield from groups(child)
+            yield from response_rows(child)
     elif isinstance(value, list):
         for child in value:
-            yield from groups(child)
-
-
-def consume(engine: Any, actor: Any, group: str, source: str, name: str = 'Response') -> None:
-    """Commit one accepted allowance; callers own admission and other costs."""
-    if not available(engine, actor, group):
-        raise ValueError('This response has already been used this round')
-    from .condition_requirements import remove_instance
-    for iid, c in list(actor.conditions.items()):
-        if c.condition_id == CONDITION and c.data.get('group') == group:
-            remove_instance(engine, actor, iid, source)
-    engine._apply_condition(actor, CONDITION, source, actor.entity_id, expires_on='UNTIL_REMOVED',
-        data={'group': group, 'round': engine.state.round_number,
-              'label': f'{name}: already used this round'})
+            yield from response_rows(child)
 
 
 def use(ctx: Any, row: dict) -> None:
-    consume(ctx.engine, ctx.actor, row['group'], ctx.source, row.get('name', 'Response'))
+    from .condition_requirements import remove_instance
+    engine, actor, group = ctx.engine, ctx.actor, row['group']
+    used = _times_used(engine, actor, group) + 1
+    for iid, c in list(actor.conditions.items()):
+        if c.condition_id == CONDITION and c.data.get('group') == group:
+            remove_instance(engine, actor, iid, ctx.source)
+    per = row.get('per', 'round')
+    engine._apply_condition(actor, CONDITION, ctx.source, actor.entity_id, expires_on='UNTIL_REMOVED',
+        data={'group': group, 'round': engine.state.round_number, 'used': used, **({'turn': current_turn_key(engine)} if per == 'turn' else {}),
+              'label': f"{row.get('name', 'Response')}: already used this {per}"})
 
 
 def reaction_allowed(engine: Any, actor: Any, row: dict) -> bool | None:
-    return False if any(not available(engine, actor, group) for group in groups(row.get('effects') or [])) else None
+    return False if any(not available(engine, actor, use) for use in response_rows(row.get('effects') or [])) else None
 
 
 def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     typed = (getattr(action, 'parameters', None) or {}).get('typed') or {}
-    return False if any(not available(engine, actor, group) for group in groups(typed.get('effects') or [])) else None
+    return False if any(not available(engine, actor, use) for use in response_rows(typed.get('effects') or [])) else None
 
 
 def clear_old_round(engine: Any, event: Any) -> None:
@@ -133,9 +140,9 @@ def tracker_status_description(engine: Any, holder: Any, row: dict, data: dict) 
     if str(row.get('condition_id') or '') != CONDITION:
         return None
     label = str((data or {}).get('label') or '')
-    name = label.removesuffix(': already used this round').strip() or 'Response'
-    return {'text': f'{name} has already been used this round; it is available again when the next round begins.',
-            'duration': 'until the next round begins'}
+    name, _, per = label.partition(': already used this ')
+    return {'text': f'{name} has already been used this {per}; it is available again when the next {per} begins.',
+            'duration': f'until the next {per} begins'}
 
 
 

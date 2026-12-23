@@ -13,10 +13,6 @@
     "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#minute_gate_resuscitation": {
       "block": "life_state",
       "kind": "minute_gate"
-    },
-    "tianxia.talent.warleader.unending_loyalty": {
-      "block": "life_state",
-      "kind": "unending_loyalty"
     }
   }
 }

@@ -138,6 +138,18 @@ def repeatable(record_id):
     return bool((contracts().get(record_id, {}).get("acquisition") or {}).get("repeatable"))
 
 
+def picked_components(block):
+    """An Aspect's own base abilities. Of a base the player picks one of ("Choose 1 when learning ..."), only the picked one,
+    and the first printed until the pick is made."""
+    ids = list(block.get("automatic_aspect_component_record_ids") or [])
+    for contract in contracts().values():
+        options = [option["id"] for option in contract["options"]]
+        if contract.get("acquisition") and options[0] in ids:
+            picked = block.get(contract["acquisition"]["field"]) or options[:1]
+            ids = [key for key in ids if key not in options or key in picked]
+    return ids
+
+
 def acquisition_menu(sheet, record_id=None):
     """The same source-bound menu for Aspect gains, talent gains and missing choices.
 

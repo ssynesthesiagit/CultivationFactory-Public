@@ -604,7 +604,29 @@
     "trigger": "When you move 20+ feet toward an enemy on your turn",
     "source": "printed"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "walked_ft": 20,
+     "melee": true,
+     "limit": "once_per_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:100",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:100"
+      }
+     ]
+    }
+   ],
    "cost": [],
    "duration": {
     "amount": null,
@@ -612,7 +634,7 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.one_breath_ten_thousand_steps_sovereign_burst": {
    "text_sha256": "bfae96c5f545f1957019c0aae8403d5a3ce644fd0ea4b41dd339844acc9734ee",

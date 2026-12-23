@@ -11,8 +11,9 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   with            a weapon that is any of these: a property it has ("finesse", "light"), a damage type it deals
   aspects         only techniques of these Aspects ("tianxia.aspect.sabers")
   scoped          true: only the kinds of technique the owner's Foundation names (its pool row's "scope")
-  melee           true: not a ranged attack
+  melee           true: not a ranged attack; false: a ranged one
   opportunity     true: it is an opportunity attack
+  critical        true: the actor's last attack roll was a critical hit
   types           damage types
   against         what the save was against (condition names, "forced_movement"); abilities: STR, DEX, ...
   walked_ft       the owner walked at least this far since its latest turn began
@@ -22,13 +23,14 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   margin          the attack hit or missed by no more than this
   advantage       whether the attack was rolled with Advantage; unseen: true: its target could not see the attacker
   answered_with   the owner answered this attack with one of these abilities
-  hits            {"least": 2, "of": [...]}: the owner has hit this creature that often this turn, with these abilities
+  hits            {"least": 2, "of": [...]}: the owner has hit this creature that often this turn, with these abilities;
+                  "anyone": true: whoever they hit
   least           at least this much (CP paid, HP regained)
   self, subject   a state each must be in, or several: the name of a condition (prone, dodging), hidden (when it attacked),
                   unmoved (this turn), bloodied, below_half, wounded (below its maximum HP), pressed_us (it harmed,
                   moved or hampered the owner since the start of the owner's previous turn), hurt_team (it damaged the
                   owner or an ally since the owner's last turn ended), beside_ally (an ally of the owner is within 30 feet),
-                  marked (it bears a mark the owner placed)
+                  marked (it bears a mark the owner placed), "near <area>" (in or beside an area of the owner of this name)
   kinds           creature kinds of the subject
   while           only while the owner is in this named state (a "state" effect started it)
 """
@@ -123,15 +125,15 @@ def _was_hidden(engine: Any, who: Any) -> bool:
                                     and (event.payload or {}).get("condition_id") == HIDDEN for event in _attack(engine, who))
 
 
-def _hits(engine: Any, actor: Any, subject: Any, of: list[str] | None) -> int:
-    """How many of its attacks this turn damaged the subject."""
+def _hits(engine: Any, actor: Any, subject: Any, of: list[str] | None, anyone: bool = False) -> int:
+    """How many of its attacks this turn damaged the subject (or anyone)."""
     from .typed_reactions import _typed
 
     count, counted = 0, True
     for event in reversed(engine.events):
         if event.event_type == "TURN_STARTED":
             break
-        if event.actor_id != actor.entity_id or subject.entity_id not in (event.target_ids or ()):
+        if event.actor_id != actor.entity_id or not anyone and subject.entity_id not in (event.target_ids or ()):
             continue
         if event.event_type == "DAMAGE_COMMITTED":
             counted = False
@@ -168,6 +170,8 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .typed_executor import bears_mark
 
         return bears_mark(who, owner.entity_id)
+    if state.startswith("near "):
+        return near(engine, owner, who, state[5:])
     if state == "pressed_us":
         return _pressed(engine, owner, who)
     if state == "hurt_team":
@@ -207,15 +211,25 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
 
 
 def _answered_with(engine: Any, owner: Any, attacker: Any, abilities: list[str]) -> bool:
-    """Whether the owner used one of these abilities on the attack being settled: since the attacker's roll before it."""
+    """Whether the owner used one of these abilities on the attack being settled: declared before its roll, or after it."""
     rolls = 0
     for event in reversed(engine.events):
-        if event.event_type == "REACTION_RESOLVED" and event.actor_id == owner.entity_id and event.source_definition_id in abilities:
+        if (event.event_type == "REACTION_RESOLVED" and event.actor_id == owner.entity_id and event.source_definition_id in abilities
+                and attacker.entity_id in event.target_ids and rolls == (event.payload.get("checkpoint") == "ATTACK_DECLARED")):
             return True
         rolls += event.event_type == "ATTACK_ROLLED" and event.actor_id == attacker.entity_id
         if rolls == 2 or event.event_type == "TURN_STARTED":
             return False
     return False
+
+
+def near(engine: Any, owner: Any, who: Any, area: str) -> bool:
+    """In, or within 5 feet of, an area of the owner of this name."""
+    from . import zones
+
+    x, y, z = who.position.x, who.position.y, who.position.z
+    around = [who.position.model_copy(update={"x": x + dx, "y": y + dy, "z": z}) for dx in (0, -1, 1) for dy in (0, -1, 1)]
+    return any(zones._inside(engine, who, zone, at) for zone in zones.owned(engine, owner, area) for at in around)
 
 
 def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -> bool:
@@ -238,12 +252,16 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
                 or line.get("of") and not _names(typed) & set(line["of"]) \
                 or line.get("scoped") and not in_scope(engine, owner, typed):
             return False
+    if line.get("critical"):
+        roll = _attack(engine, actor)[:1]
+        if not roll or roll[0].payload["natural_result"] < roll[0].payload.get("critical_threshold", 20):
+            return False
     if line.get("opportunity"):
         from .typed_reactions import current_opportunity_attacker
 
         if current_opportunity_attacker(engine) != actor.entity_id:
             return False
-    if line.get("melee") and event.get("ranged"):
+    if "melee" in line and line["melee"] == bool(event.get("ranged")):
         return False
     if line.get("least") and int(event.get("amount") or 0) < line["least"]:
         return False
@@ -253,7 +271,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         return False
     if line.get("answered_with") and not _answered_with(engine, owner, actor, line["answered_with"]):
         return False
-    if line.get("hits") and _hits(engine, owner, subject, line["hits"].get("of")) < line["hits"]["least"]:
+    if line.get("hits") and _hits(engine, owner, subject, line["hits"].get("of"), line["hits"].get("anyone")) < line["hits"]["least"]:
         return False
     if line.get("unseen") and not _was_hidden(engine, actor):
         from .target_knowledge import can_see

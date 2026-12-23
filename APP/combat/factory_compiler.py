@@ -2434,7 +2434,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ids += _selected_insight_ids(block)
     if block.get("background_talent_record_id"):
         ids.append(block["background_talent_record_id"])
-    ids += list(block.get("automatic_aspect_component_record_ids") or [])
+    from character_creation.feature_choices import picked_components
+
+    ids += picked_components(block)
     paths = owner_sheet.get("path_and_subpath") or {}
     ids += list(paths.get("path_feature_record_ids") or [])
     # Native acquisition exports parent-bound Subpaths as well as earned rows.
@@ -2587,6 +2589,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     synchronous, following, tandem = ("tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#synchronous_accuracy" in ids, "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike" in ids,
                                       "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE" in ids)
     offhand_flag = lambda index: f"offhand:{index}"  # noqa: E731
+    follow_ups = [row for row in blocks["passives"] if row["block"] == "follow_up_attack"]
     rules = _weapon_rules()
     weapon_abilities = {
         index: _attack_ability(("STR", "DEX") if "finesse" in weapon["properties"].lower() else ("STR",),
@@ -2700,15 +2703,28 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 variants.append((f"{action_id}#following", f"{weapon['name']} Following Strike", [], {}, EconomyKind.NONE,
                                  {"requires_turn_flags": ["pair:paired_target", "pair:lead_hit"], "blocked_by_turn_flag": "pair:following_used",
                                   "following_strike": True, "marks_used": ["pair:following_used"], "answer_damage": True}))
+        for row in follow_ups:
+            # "When you take the Attack action with a ranged weapon, one more attack as a Bonus Action" (Barrage and its talents).
+            if row["with"] == "ranged" and not thrown or row["with"] == "melee" and thrown and not also_thrown:
+                continue
+            variants.append((f"{action_id}#follow_up_{row['feature_id'].rsplit('.', 1)[-1].lower()}", f"{weapon['name']}: {row['name']}", [], {},
+                             EconomyKind.BONUS_ACTION,
+                             {"requires_turn_flag": f"attacked:{row['after']}", "attack_count": 1, "follow_up": row,
+                              **({"requires_resource": {RESOURCE_IDS["martial_focus"]: 1}, "spend_focus": True} if row.get("focus") else {})}))
         for variant_id, display_name, maneuver, labels, economy, extra in variants:
+            follow_up = extra.get("follow_up")
             offhand = "#offhand" in variant_id
             answering = offhand or bool(extra.get("answer_damage"))
-            ranged = bool(thrown) and (not also_thrown or variant_id.endswith("#thrown"))
+            ranged = follow_up["with"] == "ranged" if follow_up else bool(thrown) and (not also_thrown or variant_id.endswith("#thrown"))
             # The off-hand attack adds no ability modifier to its damage unless it is negative (2024 Light) or Ambidexterity adds it.
-            unmodified = answering and not variant_id.endswith("#offhand_ambidexterity")
+            unmodified = not follow_up["ability_damage"] if follow_up else answering and not variant_id.endswith("#offhand_ambidexterity")
             damage_bonus = (min(0, mods.get(ability, 0)) + weapon["refinement"]) if unmodified else bonus
+            if follow_up and follow_up.get("add_pb"):
+                damage_bonus += pb
             attack = {"type": "attack", "attack_kind": "weapon", "count": int(extra.get("attack_count") or (1 if answering else count)),
                       "on_hit": [*copy.deepcopy(on_hit), *maneuver], **({"on_miss": copy.deepcopy(mastery_misses)} if mastery_misses else {})}
+            attack_opens = [] if offhand or follow_up else [
+                *opens, *([f"attacked:{'ranged' if ranged else 'melee'}"] if follow_ups and economy == EconomyKind.ACTION else [])]
             typed = {
                 "effects": [attack],
                 "numbers": {**numbers, "attack_bonus": to_hit, "save_dc": save_dc},
@@ -2722,9 +2738,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                            "omits_ability_damage": unmodified},
                 "duration": {"kind": "instant"}, "range_ft": normal_ft if ranged else None, "long_range_ft": long_ft if ranged else None,
                 "riders": [], "source": weapon["item_id"], **labels, "proficient": proficient[index], "mastery": mastery,
-                **({"disadvantage": "Heavy"} if clumsy else {}), **({"opens": opens} if opens and not offhand else {}),
+                **({"disadvantage": "Heavy"} if clumsy else {}), **({"opens": attack_opens} if attack_opens else {}),
                 **({"uses": [offhand_flag(index)], "paired_name": weapon["name"]} if offhand else {}),
-                **({"pair_role": "answer" if offhand else "lead", "paired_rhythm": paired_rhythm} if index in pairable and not extra.get("answer_damage") else {}),
+                **({"pair_role": "answer" if offhand else "lead", "paired_rhythm": paired_rhythm} if index in pairable and not extra.get("answer_damage") and not follow_up else {}),
                 # Tandem Offensive: a Lead hit while holding Martial Focus lends its numeric bonus to the Answering Weapon.
                 "magic_bonus": int(weapon["refinement"] or 0), **({"tandem": True} if tandem and index in pairable else {}),
                 **({"marks_used": list(extra["marks_used"])} if extra.get("marks_used") else {}),
@@ -2752,7 +2768,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                             **({"requires_held_weapon": held_from} if held_from else {}),
                             **({"requires_hands": 2} if re.search(r"\bTwo-Handed(?: Method)?\b", properties, re.I) or two_handed_versatile else {}),
                             **({"free_primary": True} if economy == EconomyKind.NONE else {}),
-                            **{key: value for key, value in extra.items() if key not in ("spend_focus", "attack_count", "marks_used", "answer_damage")}},
+                            **{key: value for key, value in extra.items() if key not in ("spend_focus", "attack_count", "marks_used", "answer_damage", "follow_up")}},
             ))
         if held_from:
             continue
@@ -5829,10 +5845,9 @@ def _attach(effects: list[dict[str, Any]], added: list[dict[str, Any]], when: st
                  for trigger in row.get("triggers") or [] if isinstance(trigger, dict) and isinstance(trigger.get("effects"), list)]
     if save is None and zone_saves and when in ("failed_save", "save_result", "replace_save"):
         save = next((row for rows in zone_rows for row in _walk(rows) if row.get("type") == "save" and isinstance(row.get("on_fail"), list)), None)
-    # A contest standing in for its ability's attack or check (a row marked "success_branch": true, e.g. the Brutal Shove contest,
-    # combat/ext/brute_shove.py; rider lane C16): a "hit" or "success" modifier rides on its on_success, as on a Scoundrel check.
+    # A contest standing in for its ability's attack or check (a row marked "success_branch": true, e.g. the Brutal Shove contest):
+    # a "hit" or "success" modifier rides on its on_success.
     contest = next((row for row in _walk(tree) if row.get("success_branch")), None)
-    check = next((row for row in _walk(tree) if row.get("type") == "scoundrel_check"), None) or contest
     if when == "replace_save" and save is not None:
         # Bitter Trace replaces Deliver the Dose's saving-throw effect, retaining its attack damage.
         for row in _walk(tree):
@@ -5869,9 +5884,8 @@ def _attach(effects: list[dict[str, Any]], added: list[dict[str, Any]], when: st
         tree, placed = _insert_after_mark(tree, added, {_norm_name(name) for name in at_mark})
         if placed:
             return tree
-    if when == "success" and check is not None:
-        # Scoundrel talents trigger only after the maneuver's contested check succeeds.
-        check.setdefault("on_success", []).extend(added)
+    if when == "success" and contest is not None:
+        contest.setdefault("on_success", []).extend(added)
     elif when == "hit" and attack is not None:
         attack.setdefault("on_hit", []).extend(added)
     elif when == "hit" and contest is not None:

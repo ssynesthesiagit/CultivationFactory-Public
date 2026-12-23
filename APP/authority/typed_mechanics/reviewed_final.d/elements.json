@@ -2375,7 +2375,26 @@
    "free": true
   },
   "TAL_GLASS_GLASS_BONE_GUARD": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "on": "self",
+     "by": "enemy",
+     "melee": true,
+     "while": "glass_guard_marks",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Faultline Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -2395,7 +2414,54 @@
    },
    "target": null,
    "text_sha256": "ef5b8cb614b954475a044abccde5b6dcb9cb6fb595eec2ed62883690b2430848",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "GLASS_BASE_TEMPER_GLASS_SURFACE"
+     ],
+     "options": [
+      {
+       "label": "Guard +1 AC",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "self",
+         "flat": 1,
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Guard: soak a physical hit",
+       "effects": [
+        {
+         "type": "damage_reduction",
+         "applies_to": "self",
+         "formula": "pb",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "once_per_round": true,
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Guard: mark melee attackers",
+       "effects": [
+        {
+         "type": "state",
+         "name": "glass_guard_marks",
+         "duration": "one_minute"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#borrowed_consequence": {
    "text_sha256": "8620ac28e6cffe88972bf02d38979670f000274d89c2e963d0a41d30600402ee",
@@ -3100,7 +3166,26 @@
   },
   "TAL_LIGHTNING_GATHER_CHARGE": {
    "text_sha256": "f7e5e3841bddd7545ea2bef358007291c1c6f59cbfaab5d5ebe17aa0330b6ba9",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "on": "self",
+     "by": "enemy",
+     "melee": true,
+     "while": "charged_static",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "lightning"
+       ]
+      }
+     ]
+    }
+   ],
    "range": {
     "kind": "feet",
     "feet": 30,
@@ -3115,35 +3200,75 @@
    "options": [
     {
      "label": "Charge Yourself",
+     "range": {
+      "kind": "self"
+     },
      "effects": [
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 10
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 15
+      },
+      {
+       "type": "state",
+       "name": "charged_static",
+       "duration": "until_start_of_next_turn"
+      },
       {
        "type": "mark",
        "mark": "Charged",
        "applies_to": "self",
        "duration": {
         "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:35",
-       "origin": "elements-review"
+       }
       }
-     ],
-     "range": {
-      "kind": "self"
-     }
+     ]
     },
     {
      "label": "Charge a 5-foot Space",
      "area": {
       "shape": "square",
-      "size_ft": 5,
-      "centered_on_self": false
+      "size_ft": 5
      },
      "effects": [
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 10
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 15
+      },
+      {
+       "type": "state",
+       "name": "charged_static",
+       "duration": "until_start_of_next_turn"
+      },
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:35",
        "triggers": [
         {
          "on": [
@@ -3151,9 +3276,105 @@
          ],
          "who": "any",
          "name": "Charged space",
-         "effects": []
+         "first_entrant": true,
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "lightning"
+           ]
+          }
+         ]
         }
        ]
+      }
+     ]
+    },
+    {
+     "label": "Charge Yourself: Edge Circuit",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 10
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 15
+      },
+      {
+       "type": "state",
+       "name": "charged_static",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "mark",
+       "mark": "Charged",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      },
+      {
+       "type": "state",
+       "name": "edge_circuit",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "Charge Yourself: Body Circuit",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 10
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 15
+      },
+      {
+       "type": "state",
+       "name": "charged_static",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "mark",
+       "mark": "Charged",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      },
+      {
+       "type": "state",
+       "name": "body_circuit",
+       "duration": "until_start_of_next_turn"
       }
      ]
     }
@@ -3173,7 +3394,7 @@
    "target": {
     "text": "Yourself, one weapon you are holding, or one 5-foot space you can see"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

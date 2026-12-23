@@ -568,107 +568,123 @@
   },
   "TAL_SCOUNDREL_DIRTY_TRICK": {
    "text_sha256": "f7f3f656c341e305484da9f4deac7845135fb1282dc8622b6d6fdfa74f06b653",
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Eyes Spoiled",
-     "effects": [
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "check",
+      "ability": "DEX",
+      "skill": "Sleight of Hand",
+      "label": "Dexterity (Sleight of Hand)"
+     },
+     "target_check": {
+      "options": [
+       {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Acrobatics",
+        "label": "Dexterity (Acrobatics)"
+       }
+      ]
+     },
+     "success_branch": true,
+     "on_success": [
       {
-       "type": "scoundrel_check",
+       "type": "damage",
        "applies_to": "target",
-       "on_success": [
-        {
-         "type": "condition",
-         "condition": "blinded",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
-       "harmful": true
-      }
-     ]
-    },
-    {
-     "label": "Ears Ringing",
-     "effects": [
+       "formula": "pb",
+       "damage_types": [
+        "bludgeoning",
+        "slashing"
+       ]
+      },
       {
-       "type": "scoundrel_check",
+       "type": "choose_effects",
        "applies_to": "target",
-       "on_success": [
+       "name": "Dirty Trick",
+       "options": [
         {
-         "type": "condition",
-         "condition": "deafened",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
-       "harmful": true
-      }
-     ]
-    },
-    {
-     "label": "Speed halved and no Reactions",
-     "effects": [
-      {
-       "type": "scoundrel_check",
-       "applies_to": "target",
-       "on_success": [
-        {
-         "type": "speed",
-         "halved": true,
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
+         "label": "Blinded",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "blinded",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
         },
         {
-         "type": "condition",
-         "condition": "reaction_denied",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
-       "harmful": true
-      }
-     ]
-    },
-    {
-     "label": "Low Sweep",
-     "effects": [
-      {
-       "type": "scoundrel_check",
-       "applies_to": "target",
-       "on_success": [
+         "label": "Deafened",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "deafened",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
         {
-         "type": "condition",
-         "condition": "prone",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
+         "label": "Speed halved and no Reactions",
+         "effects": [
+          {
+           "type": "speed",
+           "halved": true,
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Exploited Opening",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "incoming_attack"
+           },
+           "shared_next_attack": true,
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "ignore_oa_from_target",
+           "applies_to": "target"
+          }
+         ]
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
-       "harmful": true
+       ]
       }
-     ]
-    },
-    {
-     "label": "Open the Guard",
-     "effects": [
-      {
-       "type": "scoundrel_check",
-       "applies_to": "target",
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
-       "harmful": true
-      }
-     ]
+     ],
+     "on_fail": []
     }
    ],
+   "options": null,
    "range": {
     "kind": "feet",
     "feet": 5,
@@ -686,25 +702,176 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_SCOUNDREL_DIRTY_TRICK"
+     ],
+     "from_cl": 5,
+     "set": {
+      "effects": [
+       {
+        "type": "contest_against",
+        "applies_to": "target",
+        "harmful": true,
+        "actor_check": {
+         "kind": "check",
+         "ability": "DEX",
+         "skill": "Sleight of Hand",
+         "label": "Dexterity (Sleight of Hand)"
+        },
+        "target_check": {
+         "options": [
+          {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          {
+           "kind": "check",
+           "ability": "DEX",
+           "skill": "Acrobatics",
+           "label": "Dexterity (Acrobatics)"
+          }
+         ]
+        },
+        "success_branch": true,
+        "on_success": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 6
+          },
+          "damage_ability": "DEX",
+          "damage_types": [
+           "bludgeoning",
+           "slashing"
+          ]
+         },
+         {
+          "type": "choose_effects",
+          "applies_to": "target",
+          "name": "Dirty Trick",
+          "options": [
+           {
+            "label": "Blinded",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "blinded",
+              "applies_to": "target",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "Deafened",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "deafened",
+              "applies_to": "target",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "Speed halved and no Reactions",
+            "effects": [
+             {
+              "type": "speed",
+              "halved": true,
+              "applies_to": "target",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             },
+             {
+              "type": "condition",
+              "condition": "reaction_denied",
+              "applies_to": "target",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "Prone",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target"
+             }
+            ]
+           },
+           {
+            "label": "Exploited Opening",
+            "effects": [
+             {
+              "type": "advantage",
+              "applies_to": "target",
+              "roll_target": {
+               "kind": "incoming_attack"
+              },
+              "shared_next_attack": true,
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             },
+             {
+              "type": "ignore_oa_from_target",
+              "applies_to": "target"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_fail": []
+       }
+      ]
+     }
+    }
+   ]
   },
   "TAL_SCOUNDREL_STEAL": {
    "text_sha256": "beb161f1a4aa3ecda613cd6a0818a584e4901a55e3055512aa495b35255f5c29",
    "effects": [
     {
-     "type": "scoundrel_check",
+     "type": "contest_against",
      "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "check",
+      "ability": "DEX",
+      "skill": "Sleight of Hand",
+      "label": "Dexterity (Sleight of Hand)"
+     },
+     "target_check": {
+      "options": [
+       {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Acrobatics",
+        "label": "Dexterity (Acrobatics)"
+       }
+      ]
+     },
+     "success_branch": true,
      "on_success": [
       {
        "type": "condition",
        "condition": "disarmed",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:38"
+       "applies_to": "target"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:38",
-     "harmful": true,
-     "object_locations": true
+     "on_fail": []
     }
    ],
    "range": {
@@ -728,14 +895,42 @@
   },
   "TAL_SCOUNDREL_TWIST_THE_KNIFE": {
    "text_sha256": "e06db6f380c381f968a9fa0ff6e9ae8c2c155176972cace7e97ff23628bbed6f",
-   "modifier": null,
-   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Dirty Trick",
+     "Steal"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": true,
+    "limit": "none",
+    "group": "Trick",
+    "precondition": "One Trick talent on each success",
+    "effects": [
+     {
+      "type": "if_moved",
+      "min_ft": 0,
+      "once_per_turn": "twist_the_knife",
+      "effects": [
+       {
+        "type": "opportunity_attack",
+        "applies_to": "target",
+        "move_ft": 0
+       }
+      ]
+     }
+    ]
+   },
+   "effects": null,
    "activation": {
     "economy": "passive",
     "modifies": "Dirty Trick or Steal",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "when you succeed on Dirty Trick or Steal against a creature within melee reach"
+    "trigger": "when you succeed on Dirty Trick or Steal against a creature within melee reach",
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -743,18 +938,49 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.scoundrel.focusing_thievery_bonus_action": {
    "text_sha256": "f0fb812f21d4616404d5725de83c7693ed721b4975d2a58ef313533340f8a580",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "check_won",
+     "by": "self",
+     "of": [
+      "TAL_SCOUNDREL_DIRTY_TRICK",
+      "TAL_SCOUNDREL_STEAL"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "focusing_thievery",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "if_state",
+     "names": [
+      "focusing_thievery"
+     ],
+     "applies_to": "self",
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "modifies": null,
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "Succeeding on Dirty Trick or Steal"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -762,7 +988,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_SCOUNDREL_FILTHY_DISTRACTION": {
    "text_sha256": "a002c48e76872a56ede3ed75138bf50b5485a874e7afe975781d931a46e2833b",

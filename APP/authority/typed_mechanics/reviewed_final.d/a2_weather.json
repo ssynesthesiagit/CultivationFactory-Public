@@ -18,7 +18,22 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_GATHER_WEATHER"
+     ],
+     "set": {
+      "area": {
+       "shape": "sphere",
+       "size_ft": 30,
+       "centered_on_self": false,
+       "preserve_size": true
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.weather.core_stormlord_arts#core_weather_field": {
    "text_sha256": "8c072fc9cbf5df9dfa802fda01ccd4917e43c7115a2b6dddc7ea8827fb284c1c",
@@ -37,7 +52,22 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_GATHER_WEATHER"
+     ],
+     "set": {
+      "area": {
+       "shape": "sphere",
+       "size_ft": 60,
+       "centered_on_self": false,
+       "preserve_size": true
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.weather.foundation_weather_field_storm_birth#storm_birth": {
    "text_sha256": "8bd6d65cd9875f22ef9edd5f824783028201057f92a886894b466b13f2cb72b6",
@@ -133,7 +163,75 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Wind",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Wind Weather"
+      }
+     ]
+    },
+    {
+     "label": "Rain",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Rain Weather"
+      }
+     ]
+    },
+    {
+     "label": "Cold",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Cold Weather"
+      }
+     ]
+    },
+    {
+     "label": "Heat",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Heat Weather"
+      }
+     ]
+    },
+    {
+     "label": "Dry",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Dry Weather"
+      }
+     ]
+    },
+    {
+     "label": "Thunder",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Thunder Weather"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.weather.core_stormlord_arts#stormlord_s_finger": {
    "text_sha256": "df8c3a921674e7a60945e6f61847620674ff4342ba3838a91d1bac3360b0d82e",
@@ -200,7 +298,113 @@
   },
   "tianxia.talent.weather.scent_of_coming_rain_sky_bound_range_weather_cut": {
    "text_sha256": "674d839e0f5dc1784ba1aaecfe35ab77f687fa20de65110b2272316560679112",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "enemy",
+     "by": "self",
+     "of": [
+      "WEATHER_BASE_CLOUD_SHROUD"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "slashing"
+       ]
+      }
+     ],
+     "damage_type": "slashing"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "enemy",
+     "by": "self",
+     "of": [
+      "WEATHER_BASE_CLOUD_SHROUD"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "cold"
+       ]
+      }
+     ],
+     "damage_type": "cold"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "enemy",
+     "by": "self",
+     "of": [
+      "WEATHER_BASE_CLOUD_SHROUD"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "fire"
+       ]
+      }
+     ],
+     "damage_type": "fire"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "enemy",
+     "by": "self",
+     "of": [
+      "WEATHER_BASE_CLOUD_SHROUD"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "necrotic"
+       ]
+      }
+     ],
+     "damage_type": "necrotic"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "enemy",
+     "by": "self",
+     "of": [
+      "WEATHER_BASE_CLOUD_SHROUD"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "lightning"
+       ]
+      }
+     ],
+     "damage_type": "lightning"
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -215,7 +419,35 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_CLOUD_SHROUD",
+      "WEATHER_BASE_GATHER_WEATHER",
+      "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#blizzard_sun_furnace_mandate",
+      "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#typhoon_haboob_gate"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 90,
+       "feet_by_cl": [
+        [
+         5,
+         9,
+         120
+        ],
+        [
+         10,
+         40,
+         180
+        ]
+       ]
+      }
+     }
+    }
+   ]
   }
  }
 }

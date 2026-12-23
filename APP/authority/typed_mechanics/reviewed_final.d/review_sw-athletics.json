@@ -224,48 +224,6 @@
     "special_attack": false
    }
   },
-  "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz": {
-   "text_sha256": "62ccbc1da83f3821740e9d286c18e219c4e152ac03d5a402501e7e909a431d04",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Barrage"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "group": "Blitz",
-    "effects": [
-     {
-      "type": "move_without_provoking",
-      "applies_to": "self",
-      "distance_ft": 15,
-      "exempt_from": "creatures_hit",
-      "optional": true,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:58"
-     }
-    ]
-   },
-   "activation": {
-    "economy": "passive",
-    "modifies": "Barrage",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When the same creature is hit at least twice during one Barrage"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "notes": [
-    "Merged from sub-bullet rows (one key per pin card)."
-   ]
-  },
   "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#dragon_felling_chop": {
    "text_sha256": "624eb15b92ea843766eacc5ef031429d757f491cc9504f1a5282281c71b9c4fb",
    "modifier": {

@@ -358,14 +358,118 @@
   },
   "tianxia.talent.scoundrel.double_dip_expend_focus": {
    "text_sha256": "1fa79f51e65d3054f4fe219eeb64e15e87ba3d9d237e655ace74dceb0fa815c3",
-   "modifier": null,
-   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Dirty Trick"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": true,
+    "limit": "none",
+    "group": "Trick",
+    "precondition": "One Trick talent on each success",
+    "effects": [
+     {
+      "type": "paid_option",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.martial_focus",
+         "amount": 1
+        }
+       ]
+      ],
+      "talent": "tianxia.talent.scoundrel.double_dip_expend_focus",
+      "name": "Double Dip",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "applies_to": "target",
+        "name": "Double Dip",
+        "options": [
+         {
+          "label": "Exploited Opening",
+          "effects": [
+           {
+            "type": "advantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "incoming_attack"
+            },
+            "shared_next_attack": true,
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           },
+           {
+            "type": "ignore_oa_from_target",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "label": "Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "label": "Speed halved and no Reactions",
+          "effects": [
+           {
+            "type": "speed",
+            "halved": true,
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           },
+           {
+            "type": "condition",
+            "condition": "reaction_denied",
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Deafened",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "deafened",
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Blinded",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "blinded",
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "effects": null,
    "activation": {
     "economy": "passive",
     "modifies": "Dirty Trick",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you succeed on Dirty Trick"
+    "trigger": "When you succeed on Dirty Trick",
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -373,7 +477,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#distracting_blades": {
    "text_sha256": "43e512018b486bb11a1bd4b450b2596868442a1c14f28d03a9da9e5af6953067",

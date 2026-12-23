@@ -168,7 +168,8 @@ def tiger_crane(met):
     f = Fight([T + "iron_fist.tiger_crane_alternation_sequence"], cl=10)
     start = f.me.position
     original = needle.ask
-    needle.ask = lambda engine, intent, cp, chooser, cid, options, **kw: [o for o in options if o != needle.cell_id(chooser.position)][-1:]
+    needle.ask = lambda engine, intent, cp, chooser, cid, options, **kw: \
+        [o for o in options if (o == needle.cell_id(chooser.position)) != ("tiger_crane" in cp)][-1:]
     try:
         f.foe.armor_class = 10 if met else 40
         f._strike(15 if met else 2, "Unarmed Strike (Iron Fist)")
@@ -266,6 +267,24 @@ def test_a_missed_attack_strikes_another():
         assert (before - f.me.current_hp, f.pool("qi")) == (lost, qi), name
 
 
+MIRROR, STEP = "tianxia.subpath.qi.mirror_cultivator.feature.qi_mirror", "tianxia.subpath.qi.divination_cultivator.feature.predictive_step"
+
+
+def answered_roll(ability, ac, ranged):
+    """The foe's attack totals 20. Returns whether it hits and whether the Reaction is spent."""
+    f = Fight([ability], qi=4, kit=SWORD_KIT, cl=5)
+    f.me.armor_class = ac
+    before = f.me.current_hp
+    f.foe_hits(5, die=15, reach=60 if ranged else 5, attack_bonus=5, attack_is_ranged=int(ranged))
+    return f.me.current_hp < before, not f.me.reaction_available
+
+
+def test_armor_after_the_roll_is_used_when_it_turns_the_hit():
+    for name, ability, bonus, ranged in [("Active Defense", SHIELD, 2, False), ("Qi Mirror", MIRROR, 2, True), ("Predictive Step", STEP, 3, False)]:
+        for case, ac, result in [("turns the hit", 21 - bonus, (False, True)), ("cannot turn it", 20 - bonus, (True, False)), ("missed anyway", 21, (False, False))]:
+            assert answered_roll(ability, ac, ranged) == result, (name, case)
+
+
 def test_half_damage_on_a_missed_attack():
     f = Fight([T + "berserker.the_blow_heaven_refused_to_receive"], cl=17, focus=1)
     f.foe.armor_class = 40
@@ -327,15 +346,16 @@ def test_off_rhythm_answers():
 
 def test_more_active_defenses():
     """Extensive Defense: every attack, and the Reaction stays. The Court: one more a round, and a foe it makes miss takes 2d8 and is pushed."""
-    for name, armor, left, hurt in [("extensive_defense_focus_no_action", [19, 19, 19], True, 0),
-                                    ("court_of_ten_thousand_turning_faces_domain", [19, 19, 17], False, 16)]:
+    for name, hits, left, hurt in [("extensive_defense_focus_no_action", [False, False, False], True, 0),
+                                    ("court_of_ten_thousand_turning_faces_domain", [False, False, True], False, 16)]:
         f = Fight([T + "shield." + name, SHIELD], cl=10, focus=1, kit=SWORD_KIT)
         f.me.armor_class, f.e.state.current_actor_id = 17, ME; ready(f.e)
         use(f.e, next(a.display_name for a in f.e.action_catalog.values() if name in a.source_definition_id), None)
-        before, place, rolled = f.foe.current_hp, f.foe.position, len(f.e.events)
+        before, place, health = f.foe.current_hp, f.foe.position, [f.me.current_hp]
         for _ in range(3):
             f.foe.position, f.foe.action_available, f.e.state.current_actor_id = place, True, FOE
             script(f.e, (16,) + (4,) * 9)
             use(f.e, "Unarmed Strike", ME, actor_id=FOE)
-        assert [x.payload["target_ac"] for x in f.e.events[rolled:] if x.event_type == "ATTACK_ROLLED"] == armor, name
+            health.append(f.me.current_hp)
+        assert [now < was for was, now in zip(health, health[1:])] == hits, name
         assert (f.me.reaction_available, before - f.foe.current_hp, f.pool("focus")) == (left, hurt, 0), name

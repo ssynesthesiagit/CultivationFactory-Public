@@ -83,6 +83,10 @@ def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, c
             picked = "sever"
         elif source == "choice:needle.attack_modifier":
             picked = "use"
+        elif source == "choice:needle.rider_step":  # Centered Breath's step, not under test
+            answers.append({**prompt["context"], "selection": "DECLINE"})
+            result = strike(answers)
+            continue
         else:
             assert extra and source == "choice:needle.exploit", prompt
             picked = "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike"

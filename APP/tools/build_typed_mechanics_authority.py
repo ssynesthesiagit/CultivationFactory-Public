@@ -181,18 +181,21 @@ def _mark_durations(mechanics: dict, resources: dict) -> None:
 _NEEDS_HEARING = re.compile(r"\b(?:that|who) can hear (?:you|it|the)\b|\bable to hear (?:you|it)\b|\bmust (?:be able to )?hear\b", re.I)
 
 
-def split_run(parent_text: str, text_lines: list[int]) -> str:
-    """The printed lines one part of a split record owns (splits.json ``text_lines``); apply_splits and rules_text.json both cut them here."""
+def split_run(parent_text: str, ability: dict, source: str) -> str:
+    """The printed lines one part of a split record owns; apply_splits and rules_text.json both cut them here. ``text_lines`` counts in the
+    parent's own text; ``core_rule`` is how the line starts among the chapter's core rules (a response every practitioner has)."""
+    if "core_rule" in ability:
+        return next(line.strip() for line in (APP / source).read_text(encoding="utf-8").split("\n") if line.strip().startswith(ability["core_rule"]))
     lines = parent_text.split("\n")
-    return "\n".join(lines[i] for i in text_lines)
+    return "\n".join(lines[i] for i in ability["text_lines"])
 
 
 def split_part_texts(texts: dict[str, str], mechanics: dict) -> dict[str, str]:
     """Each split part's own printed lines, keyed "<parent>#<key>", for the parts build_typed_mechanics made (apply_splits skips the rest)."""
     splits = json.loads(SPLITS.read_text(encoding="utf-8")) if SPLITS.is_file() else {}
-    return {f"{parent}#{ability['key']}": split_run(texts.get(parent) or "", ability["text_lines"])
+    return {f"{parent}#{ability['key']}": split_run(texts.get(parent) or "", ability, mechanics[parent]["source"]["path"])
             for parent, split in splits.items() for ability in split.get("abilities") or []
-            if "text_lines" in ability and f"{parent}#{ability['key']}" in mechanics}
+            if ("text_lines" in ability or "core_rule" in ability) and f"{parent}#{ability['key']}" in mechanics}
 
 
 def apply_splits(mechanics: dict, texts: dict) -> None:
@@ -201,9 +204,9 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
     parent lists them in ``split_into`` (empty: nothing of its own to compile), so the compiler uses them instead."""
     splits = json.loads(SPLITS.read_text(encoding="utf-8")) if SPLITS.is_file() else {}
     for parent_id, split in splits.items():
-        parent = mechanics.get(parent_id)
-        if parent is None or split.get("text_sha256") != parent["source"]["text_sha256"]:
-            continue  # the printed text changed since this split was checked: the parent's own typing stands
+        parent = mechanics[parent_id]
+        if split["text_sha256"] != parent["source"]["text_sha256"]:
+            raise SystemExit(f"split {parent_id}: the printed text changed since it was checked; read it again and renew its text_sha256")
         if parent.get("kind") == INSIGHT_KIND:
             continue  # Insight modes must be explicit options in their complete reviewed record.
         children = []
@@ -212,11 +215,15 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
         for ability in split.get("abilities") or []:
             child_id = f"{parent_id}#{ability['key']}"
             if ability.get("text_sha256"):
-                run = split_run(texts.get(parent_id) or "", ability.get("text_lines", []))
+                run = split_run(texts.get(parent_id) or "", ability, parent["source"]["path"])
                 if hashlib.sha256(run.encode("utf-8")).hexdigest() == ability["text_sha256"]:
                     texts[child_id] = run
                 else:
                     raise ValueError(f"split {parent_id}: child {ability['key']}: text_lines do not hash to its text_sha256")
+            source = parent["source"]
+            if "core_rule" in ability:
+                line = next(i for i, text in enumerate((APP / source["path"]).read_text(encoding="utf-8").split("\n"), 1) if text.strip() == run)
+                source = {**source, "line": line, "end_line": line}
             effects = [{**effect, "origin": "reviewed"} for effect in ability.get("effects") or []]
             riders = [r for r in (ability.get("riders") or []) if not isinstance(r, str)]  # rider prose is not stored (OLDDATAALL5); coverage stamp counts it
             own = [lines[i] for i in ability.get("text_lines", []) if i >= len(heading)]
@@ -226,7 +233,7 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
             mechanics[child_id] = {
                 "mechanic_id": child_id, "name": ability["name"], "kind": parent.get("kind"), "aspect_id": parent.get("aspect_id"),
                 **header, "range": header["range"] or {"kind": "self"},
-                "effects": effects, "riders": riders, "description": [], "source": parent["source"], "split_of": parent_id,
+                "effects": effects, "riders": riders, "description": [], "source": source, "split_of": parent_id,
                 "coverage": ability.get("automation_coverage") or _coverage({"effects": effects, "riders": riders}), "typing_status": "checked", "structure_source": "reviewed",
                 **{key: copy.deepcopy(ability[key]) for key in ("modifier", "free", "once", "once_group", "requires_self_mark", "after", "zone_pair") if key in ability},
             }
@@ -702,8 +709,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         # Allow full rider overrides for children without copying or inventing a separate printed rules block.
         text = texts.get(key) or texts.get((mechanics.get(key) or {}).get("split_of")) or ""
         if key not in mechanics or not text or not _final_applies(key, final, text):
-            print(f"reviewed_final: {key} skipped (unknown id or the printed text changed since review)", file=sys.stderr)
-            continue
+            raise SystemExit(f"reviewed_final: {key}: unknown id, or its printed text changed since review")
         if mechanics[key].get("kind") == INSIGHT_KIND:
             source_row = next((row for row in all_sources if row["id"] == key), {})
             _typing_sha = hashlib.sha256(text.encode("utf-8")).hexdigest()

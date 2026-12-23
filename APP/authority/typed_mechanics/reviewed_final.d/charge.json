@@ -88,6 +88,68 @@
            ]
           }
          ]
+        },
+        {
+         "type": "choose_effects",
+         "name": "Arc",
+         "result": "hit",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+           "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+           "costs": [
+            [
+             "resource:named.thunder_charge",
+             1
+            ]
+           ],
+           "effects": [
+            {
+             "type": "extra_targets",
+             "count": 1,
+             "who": "hostile",
+             "exclude_first": true,
+             "range_from_user": false,
+             "within_ft_of_first": 10,
+             "within_ft_of_first_by_cl": [
+              [
+               1,
+               4,
+               10
+              ],
+              [
+               5,
+               9,
+               15
+              ],
+              [
+               10,
+               14,
+               20
+              ],
+              [
+               15,
+               20,
+               30
+              ]
+             ],
+             "prefer": "all_hostile",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "lightning"
+               ],
+               "formula": "pb"
+              }
+             ]
+            }
+           ]
+          }
+         ]
         }
        ],
        "on_miss": [],
@@ -145,6 +207,68 @@
            4,
            8
           ]
+         ]
+        },
+        {
+         "type": "choose_effects",
+         "name": "Arc",
+         "result": "hit",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+           "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+           "costs": [
+            [
+             "resource:named.thunder_charge",
+             1
+            ]
+           ],
+           "effects": [
+            {
+             "type": "extra_targets",
+             "count": 1,
+             "who": "hostile",
+             "exclude_first": true,
+             "range_from_user": false,
+             "within_ft_of_first": 10,
+             "within_ft_of_first_by_cl": [
+              [
+               1,
+               4,
+               10
+              ],
+              [
+               5,
+               9,
+               15
+              ],
+              [
+               10,
+               14,
+               20
+              ],
+              [
+               15,
+               20,
+               30
+              ]
+             ],
+             "prefer": "all_hostile",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "lightning"
+               ],
+               "formula": "pb"
+              }
+             ]
+            }
+           ]
+          }
          ]
         }
        ],
@@ -204,6 +328,68 @@
            8
           ]
          ]
+        },
+        {
+         "type": "choose_effects",
+         "name": "Arc",
+         "result": "hit",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+           "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+           "costs": [
+            [
+             "resource:named.thunder_charge",
+             1
+            ]
+           ],
+           "effects": [
+            {
+             "type": "extra_targets",
+             "count": 1,
+             "who": "hostile",
+             "exclude_first": true,
+             "range_from_user": false,
+             "within_ft_of_first": 10,
+             "within_ft_of_first_by_cl": [
+              [
+               1,
+               4,
+               10
+              ],
+              [
+               5,
+               9,
+               15
+              ],
+              [
+               10,
+               14,
+               20
+              ],
+              [
+               15,
+               20,
+               30
+              ]
+             ],
+             "prefer": "all_hostile",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "lightning"
+               ],
+               "formula": "pb"
+              }
+             ]
+            }
+           ]
+          }
+         ]
         }
        ],
        "on_miss": [],
@@ -261,6 +447,68 @@
            4,
            8
           ]
+         ]
+        },
+        {
+         "type": "choose_effects",
+         "name": "Arc",
+         "result": "hit",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+           "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+           "costs": [
+            [
+             "resource:named.thunder_charge",
+             1
+            ]
+           ],
+           "effects": [
+            {
+             "type": "extra_targets",
+             "count": 1,
+             "who": "hostile",
+             "exclude_first": true,
+             "range_from_user": false,
+             "within_ft_of_first": 10,
+             "within_ft_of_first_by_cl": [
+              [
+               1,
+               4,
+               10
+              ],
+              [
+               5,
+               9,
+               15
+              ],
+              [
+               10,
+               14,
+               20
+              ],
+              [
+               15,
+               20,
+               30
+              ]
+             ],
+             "prefer": "all_hostile",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "lightning"
+               ],
+               "formula": "pb"
+              }
+             ]
+            }
+           ]
+          }
          ]
         }
        ],
@@ -845,8 +1093,8 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "2 Charge"
+      "resource": "thunder_charge",
+      "amount": 2
      }
     ]
    ],
@@ -854,12 +1102,56 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#storm_heart_engine": {
    "text_sha256": "a034f5b4c2e8697a1b425f0a53340d8c37d9acd3f6784917299673b645dbc369",
    "effects": [],
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "targets": [
+     "Lightning Lash",
+     "Thunder Arrow"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "precondition": "convert all stored Charge into this strike",
+    "cost": [
+     [
+      {
+       "resource": "thunder_charge",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "spend_pool_scaled",
+      "resource_id": "resource:named.thunder_charge",
+      "counted_cost": 1,
+      "per_unit": {
+       "count": 2,
+       "sides": 8
+      },
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "count": 0,
+         "sides": 8
+        }
+       }
+      ]
+     }
+    ]
+   },
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -872,7 +1164,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body": {
    "text_sha256": "163bbae15f53808197e2f0baaf28bc50037760664fccb5cad955eca13f2127f6",
@@ -1224,7 +1516,6 @@
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "spark-instrument-review",
     "targets": [
-     "Thunderclap Palm",
      "Lightning Lash"
     ],
     "scope": "named",
@@ -1234,7 +1525,8 @@
     "group": "",
     "precondition": "",
     "damage_type": "thunder",
-    "effects": []
+    "effects": [],
+    "range_ft": 90
    },
    "activation": {
     "economy": "passive",
@@ -1254,7 +1546,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "EARTH_BASE_SET_FOUNDATION": {
    "target": null,

@@ -511,103 +511,6 @@ def move_to_aim(ctx: Any, row: dict[str, Any]) -> None:
 from typing import Any
 
 
-#: The printed ways a rider says whose opportunity attack is skipped.
-EXEMPT_FROM = ("target", "creatures_hit", "nobody")
-
-#: One activation's settled hits, in the order they were made (Context.damage_cache; never saved).
-HIT_KEY = "_quiet_step_hits"
-
-
-def remember_a_hit(ctx: Any, target: Any, hit: bool, critical: bool) -> None:
-    """Note every creature this activation actually hit, whatever that hit did to its Hit Points.
-
-    The printed words are "one creature hit by this talent", so a Temporary-HP-only hit and a hit reduced to
-    zero damage both count and a miss does not.
-
-    Inert for an ability that prints no such step: ``has_step`` reads the activation's own typed rows (including
-    the nested option and branch rows) and the hook returns before touching anything else, so a character with no
-    ``move_without_provoking`` row never writes into this list.
-
-    The name recorded is the creature the attack actually settled on.  This hook receives the declared target,
-    which native resolution may have replaced (Guardian Interpose), so a confirmed hit's own provenance names
-    the recipient; the declared target is a fallback for a hit that carries none.
-    """
-    if not hit or not has_step(ctx):
-        return
-    provenance = getattr(ctx, "attack_damage_context", None)
-    recipient = str(getattr(provenance, "target_id", "") or "")
-    if not recipient:
-        if target is None:
-            return
-        recipient = target.entity_id
-    ctx.damage_cache.setdefault(HIT_KEY, []).append(recipient)
-
-
-def _typed_rows(effects: Any) -> Any:
-    """Every effect row this activation can run, a printed option's own rows included.
-
-    ``typed_executor._walk_rows`` descends into the branch containers (``on_hit``, ``on_miss``,
-    ``on_success``, ``on_fail`` and ``effects``) but not into ``options``, and an option is a container the
-    engine really executes: ``rider_menu`` and ``choose_effects`` run ``option["effects"]`` through the
-    executor (``combat/recipient_choices.py``, ``combat/ext/effect_choices.py``).  One Line Cannot Be
-    Crossed prints its only step inside one of its options, so a walk that stopped at the option would
-    report that talent as printing no step at all, leave its hit unrecorded and hand out no exemption
-    after a confirmed attack.  Options may nest, so this recurses; ``_walk_rows`` stays the shared reader
-    of the branch containers and is not reimplemented here.
-    """
-    from .typed_executor import _walk_rows
-
-    for row in _walk_rows(effects):
-        yield row
-        for option in row.get("options") or []:
-            if isinstance(option, dict):
-                yield from _typed_rows(option.get("effects"))
-
-
-def has_step(ctx: Any) -> bool:
-    """Whether this very activation carries a ``move_without_provoking`` row at all.
-
-    Public so the hit recorder can stay inert for every other character: the check is on the activation's own
-    typed effects, nested option and branch rows included, never on an ability id.
-    """
-    return any(row.get("type") == "move_without_provoking"
-               for row in _typed_rows((ctx.typed or {}).get("effects") or []))
-
-
-def hits_this_activation(ctx: Any) -> list[str]:
-    """The creatures this very activation hit, in order, each once.
-
-    Public so a shared helper (or a test) can ask the question without reading an engine event: a committed hit
-    with no normal-HP loss is still a hit, and a roll that turned out to be a miss is not.
-    """
-    return list(dict.fromkeys(ctx.damage_cache.get(HIT_KEY) or ()))
-
-
-def _choose_exempt(ctx: Any, engine: Any, intent: Any) -> list[str]:
-    """Whose opportunity attack the printed step skips: the ability's target, or one creature it hit."""
-    from . import needle
-
-    candidates = [row for row in hits_this_activation(ctx)
-                  if row in engine.state.actors and engine.state.actors[row].active]
-    if len(candidates) <= 1:
-        return candidates
-    picked = needle.ask(engine, intent, needle.checkpoint_id(engine, "quiet_step_creature", ctx.source), ctx.actor,
-                        needle.CHOICE + "quiet_step_creature", candidates,
-                        labels={key: engine.state.actors[key].display_name for key in candidates},
-                        maximum=1, default_count=1, allow_decline=False,
-                        prompt=f"{ctx.action.display_name}: this step avoids the opportunity attack of one creature you "
-                               f"hit. Choose which one.")
-    return list(picked)
-
-
-def _resolved_notice(ctx: Any, spec: dict[str, Any], reading: str) -> None:
-    if spec.get("resolved_notices_as_log"):
-        ctx.engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id,
-                                 payload={"log": reading})
-    else:
-        ctx.rider(reading)
-
-
 def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
     """Walk the printed few feet now, skipping the opportunity attack of the printed creature only.
 
@@ -620,34 +523,20 @@ def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
     engine, actor = ctx.engine, ctx.actor
     feet = engine._effective_speed(actor) if spec.get("distance_ft") == "speed" else int(spec.get("distance_ft") or 0)
     intent = ctx.intent or getattr(engine, "_active_intent", None)
-    scope = str(spec.get("exempt_from") or "target")
-    if feet <= 0 or intent is None or scope not in EXEMPT_FROM:
-        ctx.rider(f"{ctx.action.display_name}: this step does not say whose opportunity attack it skips, so the GM "
-                  f"resolves whether any creature reacts to it.")
+    if feet <= 0 or intent is None:
         return
     moves = candidates(engine, actor, feet, intent, ctx.source)
     if not moves:
-        _resolved_notice(ctx, spec, f"{ctx.action.display_name}: {actor.display_name} has no legal {feet}-foot step, so it does not move.")
+        ctx.rider(f"{ctx.action.display_name}: {actor.display_name} has no legal {feet}-foot step, so it does not move.")
         return
-    if scope == "nobody":
-        exempt = []
-    elif scope == "target":
-        exempt = [row.entity_id for row in (ctx.targets or ([ctx.target] if ctx.target else []))]
-    else:
-        exempt = _choose_exempt(ctx, engine, intent)
+    exempt = [] if spec.get("exempt_from") == "nobody" else [row.entity_id for row in (ctx.targets or ([ctx.target] if ctx.target else []))]
     spared = ", ".join(engine.state.actors[key].display_name for key in exempt)
-    hit = hits_this_activation(ctx)
-    if not exempt and scope != "nobody":
-        _resolved_notice(ctx, spec, f"{ctx.action.display_name}: this step hit no creature, so it skips nobody's opportunity attack.")
-    elif scope == "creatures_hit" and len(hit) > 1:
-        _resolved_notice(ctx, spec, f"{ctx.action.display_name}: only {spared} will not make an opportunity attack against this step; "
-                  f"every other creature still may.")
     ordered = sorted(moves, key=lambda key: (moves[key].movement_cost_ft, moves[key].destination.y, moves[key].destination.x))
     picked = needle.ask_movement(engine, intent, needle.checkpoint_id(engine, "quiet_step", ctx.source), actor,
                         needle.CHOICE + "move_without_provoking",
                         {moves[key].destination: (moves[key].canonical_path, moves[key].movement_cost_ft) for key in ordered},
                         option_ids={moves[key].destination: key for key in ordered}, maximum=1,
-                        allow_decline=bool(spec.get("optional")), default="first",
+                        allow_decline=bool(spec.get("optional")), default="decline" if spec.get("optional") else "first",
                         prompt=f"{ctx.action.display_name}: {actor.display_name} may step up to {feet} feet"
                                + (f" without provoking an opportunity attack from {spared}" if spared else "") + ".",
                         target_id=exempt[0] if len(exempt) == 1 else None,
@@ -660,7 +549,6 @@ def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
 
 from dataclasses import replace
 from typing import Any
-
 
 
 def pull_self(ctx: Any, row: dict[str, Any]) -> None:
@@ -776,7 +664,8 @@ def reposition(ctx, row):
         if low <= int(ctx.numbers.get("cl") or 1) <= high:
             feet = int(value)
             break
-    subjects = [ctx.target] if ctx.target is not None else list(ctx.targets)
+    protected = engine.state.actors.get(ctx.typed.get("protects") or "") if row.get("applies_to") == "ally" else None
+    subjects = [protected or ctx.target] if protected or ctx.target is not None else list(ctx.targets)
     for subject in subjects:
         if subject is None or not subject.active or feet <= 0:
             continue

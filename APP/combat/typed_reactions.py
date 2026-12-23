@@ -214,7 +214,10 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
             cost = _block_number(spec, "cost", 0, record, pb=pb, key_mod=key_mod)
             if cost is None:
                 continue  # a "typed" number the record does not state
-            row.update(dice=str(spec.get("dice") or ""), bonus=_number(spec.get("bonus", 0), pb=pb, key_mod=key_mod),
+            from factory_authoring.typed_mechanics import dice_for_cl
+
+            dice = dice_for_cl(spec["dice_by_cl"], cl)
+            row.update(dice="{count}d{sides}".format(**dice), bonus=_number(spec.get("bonus", 0), pb=pb, key_mod=key_mod),
                        cost=cost, minimum_damage=int(spec.get("minimum_damage") or 1),
                        trigger=str(spec.get("trigger") or "melee_weapon_hit"))
             move = spec.get("zero_damage_move")
@@ -308,6 +311,8 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
             passives.append({**row, **spec, "cl": cl})  # combat/deferred_damage.py
             if spec.get("keeps_compiling"):
                 continue
+        elif block == "follow_up_attack":
+            passives.append({**row, **spec})  # one more weapon attack after an Attack action (combat/factory_compiler.py)
         elif block == "opening":
             passives.append(row)  # Iron Fist's Opening and Open the Gate (combat/typed_executor.py open_guard)
         elif block == "motion":
@@ -4094,19 +4099,22 @@ def _offer_ally_attacked(engine: Any, target: Any, attacker: Any, spec: dict[str
             _log_bad_row(engine, bystander, attacker, row, exc)
 
 
-def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], intent: Any = None, *, after_roll: bool = False) -> None:
+def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], intent: Any = None, *,
+                rolled: tuple[int, int, int] | None = None) -> None:
     """Checkpoint ATTACK_DECLARED (owner 2026-09-25): a generic reaction that fires before the roll
     (e.g. Shield's "makes an attack roll against you"). Called from typed_executor.block_attack, so
     only a Factory attacker's typed attack opens this window for a typed target. The gate is now
     per-row (owner 2026-09-26), not a blanket early return, so a free Foundation trigger can still
     fire when the Reaction itself was already spent this round."""
+    # rolled: (total, natural, armor class) once the attack roll is known (on_attack_rolled)
+    after_roll = rolled is not None
     _expire_marks(engine)
     ranged = bool(spec["attack_is_ranged"]) if "attack_is_ranged" in spec else spec.get("range_ft") is not None and int(spec.get("range_ft") or 0) > 5
     if not after_roll:
         on_event(engine, {"kind": "attacked", "actor": attacker, "subject": target, "ranged": ranged, "source_id": spec.get("source_definition_id")})
     for row in _ordered_generic_rows(engine, target.entity_id, "attacked"):
         try:
-            if bool(row.get("after_attack_roll")) != after_roll:
+            if (row.get("after") == "roll") != after_roll:
                 continue
             if row.get("after") == "attack":
                 continue  # "after the triggering act resolves": on_attack_resolved (audit F10)
@@ -4128,6 +4136,15 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
             # executor with the reaction's instant duration it never expired (owner 2026-09-26 manual-control check).
             ac_effects = [e for e in row.get("effects") or [] if isinstance(e, dict) and e.get("type") == "ac_bonus"]
             ac_amount = sum(_ac_amount(engine, target, row, e) for e in ac_effects if e.get("duration") != "triggering_attack")
+            reductions = []
+            if after_roll:
+                total, natural, armor = rolled
+                bonus = sum(_ac_amount(engine, target, row, e) for e in ac_effects)
+                still_hits = natural >= int(spec.get("critical_threshold", 20)) or total >= armor + bonus
+                if still_hits:  # what it takes off this attack's damage
+                    reductions = [e for e in row.get("effects") or [] if e.get("type") == "damage_modifier"]
+                if not _asking(engine, target, row) and not reductions and (still_hits or total < armor):
+                    continue  # changes nothing about this attack
             if not _consent(engine, row, target, ("ATTACK_ROLLED_BEFORE_DAMAGE" if after_roll else "ATTACK_DECLARED"), trigger={
                     "actor_id": attacker.entity_id, "target_id": target.entity_id,
                     "source_id": spec.get("source_definition_id"), "action_name": spec.get("action_name")}):
@@ -4146,7 +4163,9 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
                     engine._add_modifier(target, row["feature_id"], "armor_class", "ADD", ac_amount, "SELF", expires_on="START_OF_SELF_NEXT_TURN")
                 attack_ac = [{**e, "applies_to": "self", "amount": _ac_amount(engine, target, row, e)} for e in ac_effects
                              if e.get("duration") == "triggering_attack"]
-                rest = [e for e in row.get("effects") or [] if not (isinstance(e, dict) and (e in penalty_effects or e in ac_effects))]
+                rest = [e for e in row.get("effects") or [] if not (isinstance(e, dict) and (e in penalty_effects or e in ac_effects or after_roll and e.get("type") == "damage_modifier"))]
+                park(target, attacker.entity_id, sum(_generic_amount(engine, target, row, e) for e in reductions), row["feature_id"], engine=engine,
+                     reactor_id=target.entity_id)
                 _run_generic_effects(engine, target, attacker, row, [*attack_ac, *rest], intent, attack_spec=spec)
                 engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=target.entity_id, target_ids=(attacker.entity_id,),
                                      payload={"checkpoint": ("ATTACK_ROLLED_BEFORE_DAMAGE" if after_roll else "ATTACK_DECLARED"), "attack_penalty": penalty, "ac_bonus": ac_amount})
@@ -4163,19 +4182,11 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
         _offer_ally_attacked(engine, target, attacker, spec, intent)
 
 
-def on_attack_rolled(engine, attacker, target, spec, intent=None):
-    """Opt-in attacked rows after the actual roll and before hit consequences.
-
-    Returns only the newly granted attack-bound AC. No modifier outlives this
-    call, no before-roll row is offered twice, and absence is exactly inert.
-    Callers retain natural-one/critical rules and outcome correction order.
-    """
-    if not any(r.get('after_attack_roll') for r in _ordered_generic_rows(engine, target.entity_id, 'attacked')):
-        return 0
-    before = len(spec.get('attack_only_ac', ()))
-    on_attacked(engine, attacker, target, spec, intent, after_roll=True)
-    return sum(amount for who, source, amount in spec.get('attack_only_ac', ())[before:]
-               if who == target.entity_id)
+def on_attack_rolled(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], intent: Any, rolled: tuple[int, int, int]) -> int:
+    """Answers to the roll ("after": "roll") before it is settled: the armor class they add to this attack."""
+    before = len(spec.get("attack_only_ac", ()))
+    on_attacked(engine, attacker, target, spec, intent, rolled=rolled)
+    return sum(amount for who, _source, amount in spec.get("attack_only_ac", ())[before:] if who == target.entity_id)
 
 
 def on_attack_resolved(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], intent: Any = None) -> None:
@@ -4514,6 +4525,7 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
     if not event.get("kind") or _ON_EVENT_DEPTH >= _ON_EVENT_MAX_DEPTH:
         return
     from .pressure import generate
+    from .turn_uses import reaction_allowed
 
     _ON_EVENT_DEPTH += 1
     try:
@@ -4525,7 +4537,8 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                     generate(engine, owner, row, event)
             for row in _rows(engine, owner.entity_id, "on_event"):
                 try:
-                    if not _on_event_matches(engine, owner, row, event) or _once_used(engine, owner, row):
+                    if not _on_event_matches(engine, owner, row, event) or _once_used(engine, owner, row) \
+                            or not _generic_affordable(engine, owner, row) or reaction_allowed(engine, owner, row) is False:
                         continue
                     if not _spend_generic(engine, owner, row):
                         continue

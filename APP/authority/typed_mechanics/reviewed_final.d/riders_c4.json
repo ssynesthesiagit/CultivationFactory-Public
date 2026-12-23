@@ -4564,7 +4564,77 @@
     "amount": 1,
     "concentration": true
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "distance_ft": 20,
+     "distance_ft_by_cl": [
+      [
+       1,
+       4,
+       20
+      ],
+      [
+       5,
+       9,
+       25
+      ],
+      [
+       10,
+       14,
+       30
+      ],
+      [
+       15,
+       40,
+       40
+      ]
+     ],
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "frightened"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "grappled"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "restrained"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "bleeding"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "burning"
+        },
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "coverage": "FULL",
    "min_cl": 12,
    "provenance": {
@@ -4574,7 +4644,38 @@
    "structure_source": "reviewed",
    "text_sha256": "6542e7fdeaa414fccf9bd651181f660fe773489a0719f41a1c38a13737fa134b",
    "options": [],
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "area": {
+    "shape": "cylinder",
+    "size_ft": 20,
+    "centered_on_self": true,
+    "follows_owner": false,
+    "size_ft_by_cl": [
+     [
+      1,
+      4,
+      20
+     ],
+     [
+      5,
+      9,
+      25
+     ],
+     [
+      10,
+      14,
+      30
+     ],
+     [
+      15,
+      40,
+      40
+     ]
+    ]
+   },
+   "range": {
+    "kind": "self"
+   }
   },
   "tianxia.talent.protection.shielded_aegis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

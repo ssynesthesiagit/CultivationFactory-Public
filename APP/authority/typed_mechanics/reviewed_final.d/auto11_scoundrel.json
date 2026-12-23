@@ -165,27 +165,34 @@
   },
   "TAL_SCOUNDREL_CLEANED_OUT": {
    "text_sha256": "0fbca58d4b30f30e2e81a14f53f99cd6f3e88444533434e2f6f4737d3fca0a55",
-   "effects": [],
+   "effects": null,
    "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
+    "source": "reviewed",
     "targets": [
      "Steal"
     ],
-    "when": "success"
+    "scope": "named",
+    "when": "success",
+    "optional": true,
+    "limit": "none",
+    "group": "Trick",
+    "precondition": "One Trick talent on each success",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "disarmed",
+      "applies_to": "target"
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
     "modifies": "Steal",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you succeed on Steal"
+    "trigger": "When you succeed on Steal",
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -193,7 +200,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_SCOUNDREL_SWITCHEROO": {
    "text_sha256": "ae9dffb29e2a02efef0e6162a78aa83abfb1e46f74aa2a06ebcee20538e86334",
@@ -229,43 +236,35 @@
   },
   "TAL_SCOUNDREL_FANCY_FOOTWORK": {
    "text_sha256": "f615ea98dc5d980db74460971ec45edbb2e8c900de75e15453d21c31776a4a92",
-   "effects": [],
+   "effects": null,
    "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 5,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:49",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "forced_movement"
-     }
-    ],
-    "group": "Trick",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
+    "source": "reviewed",
     "targets": [
      "Dirty Trick",
      "Steal"
     ],
-    "when": "success"
+    "scope": "named",
+    "when": "success",
+    "optional": true,
+    "limit": "none",
+    "group": "Trick",
+    "precondition": "One Trick talent on each success",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 5
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "On a successful Dirty Trick or Steal"
+    "trigger": "On a successful Dirty Trick or Steal",
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {

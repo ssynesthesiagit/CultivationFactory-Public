@@ -2936,13 +2936,11 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                     from .hit_settlement import drain, finish as finish_hit
                     drain(ctx.engine, ctx.attack_damage_context)
                     finish_hit(ctx.engine, ctx.attack_damage_context)
-                # The roll's result, before later hit consumers make their own damage rolls: a quiet step's hit list,
+                # The roll's result, before later hit consumers make their own damage rolls:
                 # spent roll-modifier reservations, a choose-hit-target list and a weapon hit chain's capture.
-                from .granted_movement import remember_a_hit
                 from .roll_modifiers import commit_reservation
                 from .attack_completion import chain_result
 
-                remember_a_hit(ctx, target, hit, ctx.critical_hit)
                 commit_reservation(ctx, target, hit, ctx.critical_hit)
                 remember_choice_hits(ctx, target, hit, ctx.critical_hit)
                 chain_result(ctx, target, hit, ctx.critical_hit)
@@ -3675,16 +3673,17 @@ def block_spend_mark(ctx: Context, effect: dict[str, Any]) -> None:
         return
     owner = ctx.actor.entity_id
     condition_id = mark_condition_id(name, owner)
-    subjects = [subject for subject in _default_subject(ctx, effect, harmful=False)
-               if subject is not None and bears_mark(subject, owner, name)]
-    if not subjects:
-        subjects = [actor for actor in ctx.engine.state.actors.values() if bears_mark(actor, owner, name)][:1]
     from .granted_movement import consumed
     from .effect_kinds import note_spent
-    from .mark_limits import spent as spend_stacked
+    from .mark_limits import pay_from_anywhere, spent as spend_stacked
 
+    anywhere = bool(effect.get("within_ft"))
+    subjects = pay_from_anywhere(ctx, effect) if anywhere else [
+        subject for subject in _default_subject(ctx, effect, harmful=False) if subject is not None and bears_mark(subject, owner, name)]
+    if not subjects and not anywhere:
+        subjects = [actor for actor in ctx.engine.state.actors.values() if bears_mark(actor, owner, name)][:1]
     for subject in subjects:
-        result = spend_stacked(ctx, effect, subject)  # a counted stacking mark spends its own count
+        result = anywhere or spend_stacked(ctx, effect, subject)  # a counted stacking mark spends its own count
         if result is False:
             continue  # a counted mark cannot pay this cost; nothing was spent
         if result is not True:
@@ -7811,7 +7810,10 @@ def if_target_state(ctx: Any, eff: dict[str, Any]) -> None:
     wanted |= {mark_condition_id(name, ctx.actor.entity_id) for name in eff.get("marks") or []}
     bloodied = bool(eff.get("bloodied")) and target.current_hp * 2 <= target.maximum_hp
     in_zone = bool(eff.get("in_my_zone")) and in_own_zone(ctx.engine, ctx.actor, target)
-    if bloodied or in_zone or any(c.condition_id in wanted for c in target.conditions.values()):
+    from .event_filters import _in_state
+
+    if bloodied or in_zone or any(c.condition_id in wanted for c in target.conditions.values()) or any(
+            _in_state(ctx.engine, ctx.actor, target, state) for state in eff.get("states") or ()):
         run_effects(ctx, copy.deepcopy(eff.get("effects") or []))
 
 

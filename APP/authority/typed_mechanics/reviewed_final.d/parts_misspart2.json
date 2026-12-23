@@ -5338,7 +5338,8 @@
        ]
       }
      ],
-     "mark": "Waning Mark"
+     "mark": "Waning Mark",
+     "by": "self"
     }
    ],
    "automation_coverage": "FULL",

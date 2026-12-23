@@ -4,40 +4,204 @@
   "TRAP_BASE_DART_MECHANISM": {
    "text_sha256": "aa0d0eb167a26bb4057eb1121b4c42ed2b9e2dc704a557bc4183788e18387e94",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "duration": "one_minute",
+     "difficult": false,
+     "obscured": false,
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             6
+            ],
+            [
+             5,
+             10,
+             2,
+             6
+            ],
+            [
+             11,
+             16,
+             3,
+             6
+            ],
+            [
+             17,
+             40,
+             4,
+             6
+            ]
+           ],
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "PIERCING"
+           ]
+          }
+         ],
+         "on_miss": []
+        }
+       ],
+       "first_entrant": true
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When triggered"
+    "trigger": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "centered_on_self": false,
+    "blocks_by_cl": [
+     [
+      1,
+      4,
+      1
+     ],
+     [
+      5,
+      9,
+      2
+     ],
+     [
+      10,
+      14,
+      3
+     ],
+     [
+      15,
+      40,
+      4
+     ]
+    ]
+   }
   },
   "TRAP_BASE_TRIPWIRE": {
    "text_sha256": "0c80edd52ccc0324393aa256dcdeee0ab0a5acbc19fb86c674c3a3b11bf5adb5",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "duration": "one_minute",
+     "difficult": false,
+     "obscured": false,
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "DEX",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "prone"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "creature entering"
+    "trigger": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "centered_on_self": false,
+    "blocks_by_cl": [
+     [
+      1,
+      4,
+      1
+     ],
+     [
+      5,
+      9,
+      2
+     ],
+     [
+      10,
+      14,
+      3
+     ],
+     [
+      15,
+      40,
+      4
+     ]
+    ]
+   }
   },
   "TAL_TRAP_AIMED_SHOT": {
    "text_sha256": "497cf031fe7f8f8844d2235f779c8f857ea3b458162824a96f9f31a552f608fb",
@@ -176,10 +340,10 @@
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Tripwire",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "to Tripwire failures"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -187,7 +351,78 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TRAP_BASE_TRIPWIRE"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "zone",
+        "duration": "one_minute",
+        "difficult": false,
+        "obscured": false,
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "save",
+            "ability": "DEX",
+            "dc": "technique_save_dc",
+            "on_fail": [
+             {
+              "type": "condition",
+              "condition": "prone"
+             },
+             {
+              "type": "damage",
+              "dice_by_cl": [
+               [
+                1,
+                4,
+                1,
+                6
+               ],
+               [
+                5,
+                10,
+                2,
+                6
+               ],
+               [
+                11,
+                16,
+                3,
+                6
+               ],
+               [
+                17,
+                40,
+                4,
+                6
+               ]
+              ],
+              "damage_types": [
+               "SLASHING"
+              ]
+             }
+            ],
+            "on_success": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.trap.sneaky_trapper_trap_expert_trapper_s_recovery_reaction": {
    "text_sha256": "77d7d5d81e1b44c77f42c67f5dc2ddf0920293f9dde554de8e7dd585e23a446d",
@@ -1028,19 +1263,100 @@
   "TAL_ILLUSION_MISDIRECTION_RESPONSES": {
    "text_sha256": "c56d25f338bbcdaf0bb599a43b1c33c7699108398a924424ec2e8cc06372e91f",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "spend_mark",
+     "mark": "False Premise",
+     "applies_to": "target"
+    },
+    {
+     "type": "choose_effects",
+     "options": [
+      {
+       "label": "Wrong Angle",
+       "effects": [
+        {
+         "type": "disadvantage",
+         "roll": "triggering_attack",
+         "roll_target": {
+          "kind": "attack"
+         },
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "label": "Lost Timing",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "reaction_denied",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Wasted Step",
+       "effects": [
+        {
+         "type": "speed",
+         "amount": -15,
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
+        }
+       ]
+      },
+      {
+       "label": "False Opening",
+       "effects": [
+        {
+         "type": "advantage",
+         "roll_target": {
+          "kind": "incoming_attack"
+         },
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "action",
-    "trigger": null,
+    "economy": "no_action",
+    "trigger": "A creature bearing your False Premise attacks",
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "by": "enemy",
+      "requires_mark": "False Premise",
+      "per_round": 1
+     },
+     {
+      "kind": "ally_attacked",
+      "by": "enemy",
+      "requires_mark": "False Premise",
+      "per_round": 1
+     }
+    ]
    },
    "cost": [],
    "duration": {
+    "kind": "instant",
     "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.subpath.qi.banner_cultivator.feature.raise_the_standard": {
    "text_sha256": "2bcf2e20401ee22974d03958e699744ccde6669840c0c2ac8074ae097cfb0f7e",

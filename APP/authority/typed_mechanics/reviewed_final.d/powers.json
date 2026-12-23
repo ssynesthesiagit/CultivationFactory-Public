@@ -1978,7 +1978,10 @@
       }
      },
      {
-      "kind": "critical_hit"
+      "kind": "damaged",
+      "where": {
+       "critical": true
+      }
      }
     ]
    },
@@ -2085,6 +2088,4674 @@
    },
    "target": null,
    "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "SABERS_BASE_BATTLEFIELD_DAO_METHOD": {
+   "text_sha256": "fc0f857a43a31515e31ed634f1c6a8c36bf511ba40d085ca6ec846773f581d8f",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "with": [
+      "slashing"
+     ],
+     "walked_ft": 10,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "formula": "pb"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.edge_momentum"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": null,
+   "cost": null,
+   "use_limit": null
+  },
+  "SABERS_BASE_DUAN_DAO_CLOSE_CUT_METHOD": {
+   "text_sha256": "c5bd7d42039ae0f94b746c94ec4887a49e741ce5349d03e4959886c55d80a7ae",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "with": [
+      "slashing"
+     ],
+     "within_ft": 5,
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa_from_target": true,
+       "label": "Step around it"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": null,
+   "cost": null,
+   "use_limit": null
+  },
+  "SABERS_BASE_EXECUTION_SABER_METHOD": {
+   "text_sha256": "54144d010f6c0ce31e14832f5bc019be5ff1e8b6171ec35679c1540f81c679c4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "with": [
+      "slashing"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "conditions": [
+        "prone",
+        "restrained",
+        "stunned",
+        "incapacitated"
+       ],
+       "bloodied": true,
+       "marks": [
+        "Guard Pressured"
+       ],
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "inherit_damage_type": true,
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": null,
+   "options": null,
+   "cost": null,
+   "use_limit": null
+  },
+  "SABERS_BASE_CAVALRY_CRESCENT_METHOD": {
+   "text_sha256": "145ee28ed7c40ed7dc7304a7dc2777d19bcce81280aae513b1cb68d7821b13a2",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "with": [
+      "slashing"
+     ],
+     "walked_ft": 20,
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": null,
+   "cost": null,
+   "use_limit": null
+  },
+  "SABERS_BASE_CRUEL_EDGE_METHOD": {
+   "text_sha256": "16686d48f2d206792eb70a8ab184a929e456f7da710645a48185161c56f660cf",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "with": [
+      "slashing"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Saber Wound",
+       "applies_to": "target",
+       "stacking": "2",
+       "duration": {
+        "kind": "until_end_of_scene"
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": null,
+   "cost": null,
+   "use_limit": null
+  },
+  "BARRAGE_BASE_BARRAGE": {
+   "text_sha256": "72490cdeb91cbec9113a52f0148e596fb47095774b0d411646b21ed6f9524e87",
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": "Wielding a ranged or thrown weapon",
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": null
+  },
+  "ILLUSION_BASE_PLANT_FALSE_PREMISE": {
+   "text_sha256": "c56d25f338bbcdaf0bb599a43b1c33c7699108398a924424ec2e8cc06372e91f",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "False Premise",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.illusion.sensory_aura_tactical_illusions#premise_transfer_premise_chain": {
+   "text_sha256": "1394a8eb44f84aa536ab3722731b100ab0c1e99eaba85ec0f7ec6ada843269d0",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "mark": "False Premise",
+     "cause": "TAL_ILLUSION_MISDIRECTION_RESPONSES",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Premise Chain: spend 1 CP",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "False Premise",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": "You trigger a Misdirection Response",
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.qiweaving.foundation_weave_arts#conductive_touch": {
+   "text_sha256": "4fc53a910b058d0d8a3f46ad9e0f5a1bd027accc3d46f96def435d8d4d941958",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "qi_bond",
+       "applies_to": "target",
+       "duration": {
+        "kind": "concentration"
+       }
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a creature with a melee or Unarmed Strike attack",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "melee": true
+     },
+     "if_not_marked": "qi_bond"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.talent.source.vein_step_footwork": {
+   "text_sha256": "87c217d70ba10990541f7bc67057d501d3687081a94ea1062d76bd2bd8e3102f",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "SOURCE_BASE_SOURCE_PULSE"
+     ],
+     "effects": [
+      {
+       "type": "rider_step",
+       "distance_ft": 10,
+       "no_oa_from_target": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": "You hit with Source Pulse",
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.source.source_womb_scripture": {
+   "text_sha256": "de8fba924dd394c48359674e50c94e21d90738f92d37eac4c231a2a148ee4a52",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "condition": "stone_shell",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb+key"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": "Stone Womb Preservation ends",
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#sleeve_of_a_hundred_steps": {
+   "text_sha256": "6d5d1d61b581e035df8b84d1fe6d5579583330394cdeca131a88ec99e355c0be",
+   "effects": [
+    {
+     "type": "forced_movement",
+     "distance_ft": 20
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or an adjacent ally would be pushed or pulled",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "forced_moved"
+     },
+     {
+      "kind": "ally_forced_moved",
+      "range_ft": 5
+     }
+    ]
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_short_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.space.sovereign_dimensional_arts#return_from_elsewhere": {
+   "text_sha256": "0ff565bd09a0cb23e96e21a121a5bc5736951dd60e8031512d2448f03125bea5",
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 5,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.barrage.redirection_blitz": {
+   "text_sha256": "b813967ebfc0eb17f3bc079fd2c5d301714bfc566eab89abdaeeda002d09abe6",
+   "effects": [
+    {
+     "type": "target_cover_ignored",
+     "applies_to": "target",
+     "duration": "this_attack"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [],
+     "on_miss": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "modifies": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "weapon_delivery": {
+    "kind": "ranged",
+    "family": null,
+    "special_attack": false
+   },
+   "modifier": null,
+   "min_cl": 5
+  },
+  "tianxia.talent.sniper.sovereign_marksmanship#shoot_the_returning_blade": {
+   "text_sha256": "ca57cddb50474c88bf83f92353cb9ab453e7fd1c730eb1e1e6cd76a7a3ab1631",
+   "effects": [
+    {
+     "type": "negate_attack",
+     "contest": "attack"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A ranged attack is made against you or an ally",
+    "requirement": null,
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_events": [
+     {
+      "kind": "ally_attacked",
+      "ranged_only": true,
+      "includes_self": true
+     }
+    ]
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand#lock_the_weapon_hand": {
+   "text_sha256": "95a599fe66192711a9a8e000d0897506815a675d7b49a6b5412d8781c0720c31",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_success": [],
+     "on_fail": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "attack rolls",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "Chain Lash hit",
+    "requirement": null,
+    "source": "inferred",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "of": [
+       "TAL_CHAINS_CHAIN_LASH_BASE"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true,
+   "modifier": null
+  },
+  "tianxia.talent.barrage.sovereign_arsenal_tempo_martial_mastery_apex_grounded_barrage": {
+   "text_sha256": "83e278fb73d129085314c7970ee60fbe7f218cfd0f2efee0301e60ee620e6f1d",
+   "effects": [
+    {
+     "type": "state",
+     "name": "sovereign_arsenal_tempo",
+     "label": "Sovereign Arsenal Tempo",
+     "duration": "one_minute"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 20,
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "ammunition",
+      "thrown"
+     ],
+     "while": "sovereign_arsenal_tempo",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "modifies": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": null
+  },
+  "tianxia.talent.chains.chain_utility_mastery#chain_breaker_s_lesson": {
+   "text_sha256": "c3dc00e7217045a7688a2289e7655ec8ac5261d66b81eda91ccea0ae41067b6a",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "checks to escape",
+       "duration": "until_start_of_next_turn",
+       "hazards": [
+        "grappled",
+        "restrained",
+        "bound"
+       ],
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "ALL"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "checks to escape",
+       "duration": "until_start_of_next_turn",
+       "hazards": [
+        "grappled",
+        "restrained",
+        "bound"
+       ],
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "ALL"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.smoke.core_incense_smothering_arts#soot_eats_the_path": {
+   "text_sha256": "057ad0bd677a283d5406b6520d00877e9db5e35a290be95d91c00beaeb2836b2",
+   "effects": [
+    {
+     "type": "if_target_state",
+     "in_my_zone": true,
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Smoke Trace",
+       "applies_to": "target"
+      },
+      {
+       "type": "save",
+       "ability": "DEX",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone"
+        },
+        {
+         "type": "damage",
+         "dice": {
+          "count": 3,
+          "sides": 6
+         },
+         "damage_types": [
+          "poison",
+          "fire"
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "moved",
+     "requires_mark": "Smoke Trace"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
+  },
+  "tianxia.talent.smoke.core_incense_smothering_arts#ashen_court_record": {
+   "text_sha256": "b3383c7ac5fce6be3337c5bdea178bcbd517601660307d5b5a9294c133e35cc2",
+   "effects": [
+    {
+     "type": "if_target_state",
+     "in_my_zone": true,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Smoke Trace",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "creature_acted",
+     "where": {
+      "while": "smoke_domain"
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.smoke.smoke_domain_court_of_hidden_witnesses_domain"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "smoke_domain",
+       "duration": "one_minute",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ]
+  },
+  "DARK_BASE_SHADOW_BOLT": {
+   "text_sha256": "4eace4df9a2ae6927df4dee3d087174e7d7cf191f770631b09257fc1c3aa4a9b",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "cold",
+        "necrotic"
+       ],
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         40,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "if_target_state",
+       "in_my_zone": true,
+       "effects": [
+        {
+         "type": "extra_damage",
+         "dice": {
+          "count": 1,
+          "sides": 6
+         },
+         "inherit_damage_type": true
+        }
+       ]
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.dark.eternal_darkness_shadow_walker#eternal_darkness": {
+   "text_sha256": "007e108fd87ff2eeac29c4cff0eea23a9fbc0dbbe26c2a0482bfb857cf1edc51",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "model_v2",
+    "targets": [
+     "Darkness"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Augment",
+    "precondition": "",
+    "extra_cp": 2,
+    "effects": [],
+    "duration": {
+     "kind": "scene",
+     "amount": null,
+     "concentration": false
+    }
+   },
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": "CL 10+",
+    "source": "inferred",
+    "modifies": "Darkness"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#sever_the_escape_route": {
+   "text_sha256": "b5f95a33372b231923c29c2b8c7316bc4c4eebca9cdf4c15417986893c1af854",
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "becomes": 0,
+     "duration": {
+      "kind": "until_end_of_turn"
+     },
+     "harmful": true
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "moved",
+     "requires_mark": "Analyzed"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#after_you_honored_guest": {
+   "text_sha256": "55473d1482a0f39ec861af55ec51c85c5a33deca50b040861e9e2264d2e6616f",
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 10,
+     "duration": "instant",
+     "no_opportunity_attacks": true
+    },
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "harmful": true,
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "prone",
+       "applies_to": "target",
+       "origin": "sys_menus_forms"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "bludgeoning",
+        "psychic"
+       ]
+      }
+     ],
+     "on_success": [],
+     "origin": "sys_menus_forms"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Foil: Come Closer",
+     "applies_to": "target",
+     "origin": "sys_menus_forms"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "Compatible Proposition: Come Closer",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "enters_range",
+     "requires_mark": "Foil: Come Closer",
+     "toward": true,
+     "min_move_ft": 5,
+     "range_ft": 600,
+     "self_only": true
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "modifier": {
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "self",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 10,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "origin": "model_v2",
+      "type": "movement"
+     },
+     {
+      "ability": "dex",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "prone",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "origin": "model_v2",
+        "type": "condition"
+       }
+      ],
+      "on_success": [],
+      "origin": "model_v2",
+      "type": "save"
+     }
+    ],
+    "group": "",
+    "limit": "none",
+    "optional": true,
+    "precondition": "",
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "scope": "named",
+    "source": "model_v2",
+    "targets": [
+     "Come Closer"
+    ],
+    "when": "use"
+   }
+  },
+  "tianxia.talent.jester.setups_roles_acrobatics#mock_praise_scripture": {
+   "text_sha256": "c9e329d3dfd9b67581d40a178120efd9dd9495f0186d59a04faa00983f9650a2",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "JESTER_BASE_SET_THE_SCENE"
+     ],
+     "options": [
+      {
+       "label": "Come Closer + Strike the Fool",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Foil: Come Closer",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        },
+        {
+         "type": "mark",
+         "mark": "Foil: Strike the Fool",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Come Closer + Ignore the Fool",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Foil: Come Closer",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        },
+        {
+         "type": "mark",
+         "mark": "Foil: Ignore the Fool",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Come Closer + Show Your Hand",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Foil: Come Closer",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        },
+        {
+         "type": "mark",
+         "mark": "Foil: Show Your Hand",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Strike the Fool + Ignore the Fool",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Foil: Strike the Fool",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        },
+        {
+         "type": "mark",
+         "mark": "Foil: Ignore the Fool",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Strike the Fool + Show Your Hand",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Foil: Strike the Fool",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        },
+        {
+         "type": "mark",
+         "mark": "Foil: Show Your Hand",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Ignore the Fool + Show Your Hand",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Foil: Ignore the Fool",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        },
+        {
+         "type": "mark",
+         "mark": "Foil: Show Your Hand",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.scoundrel.reliances_reversals#steal_footing": {
+   "text_sha256": "2eb6714f86e5df9ca06e3d4587495c8a9ab7a21f5bcb707b1deb429f363fcd38",
+   "effects": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Dirty Trick"
+    ],
+    "scope": "named",
+    "when": "success",
+    "optional": true,
+    "limit": "none",
+    "group": "Trick",
+    "precondition": "One Trick talent on each success",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "applies_to": "target",
+      "name": "Steal Footing",
+      "options": [
+       {
+        "label": "Slide 10 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 10
+         }
+        ]
+       },
+       {
+        "label": "Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Speed 0",
+        "effects": [
+         {
+          "type": "speed",
+          "becomes": 0,
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "No Reactions",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "tianxia.talent.scoundrel.court_of_ten_thousand_empty_sleeves_domain": {
+   "text_sha256": "44870556dd6907d01f169f172721b561bb89c1c9a27ee88fc989019211bab152",
+   "effects": [
+    {
+     "type": "state",
+     "name": "sleeve_court",
+     "duration": "one_minute",
+     "range_for": {
+      "TAL_SCOUNDREL_DIRTY_TRICK": 30,
+      "TAL_SCOUNDREL_STEAL": 30
+     }
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Sleight of Hand"
+      ]
+     },
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "enemy",
+     "on": "self",
+     "by_within_ft": 30,
+     "while": "sleeve_court",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "applies_to": "target",
+       "name": "Court of Ten Thousand Empty Sleeves",
+       "options": [
+        {
+         "label": "Exploited Opening",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "incoming_attack"
+           },
+           "shared_next_attack": true,
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "ignore_oa_from_target",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Steal",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "disarmed",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_short_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.scoundrel.reliances_reversals#counter_theft": {
+   "text_sha256": "2b431e1ff36b84ed3798348c84a495f73e6af47ef790380be0c8213025d302d8",
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "check",
+      "ability": "DEX",
+      "skill": "Sleight of Hand",
+      "label": "Dexterity (Sleight of Hand)"
+     },
+     "target_check": {
+      "options": [
+       {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Acrobatics",
+        "label": "Dexterity (Acrobatics)"
+       }
+      ]
+     },
+     "success_branch": true,
+     "on_success": [
+      {
+       "type": "negate_attack"
+      },
+      {
+       "type": "condition",
+       "condition": "disarmed",
+       "applies_to": "target"
+      }
+     ],
+     "on_fail": []
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "when attacked within Empty-Sleeve range",
+    "requirement": null,
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "attacked",
+     "range_ft": 30,
+     "self_only": true
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.scoundrel.reliances_reversals#counter_theft"
+     ],
+     "from_cl": 12,
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "trigger_reading": {
+        "kind": "attacked",
+        "range_ft": 60,
+        "self_only": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "tianxia.talent.scoundrel.core_conceptual_robberies#rigged_escape": {
+   "text_sha256": "9db41227218b3e91cb94a04e65fab8d95b95b570a63243d326ddc9bdc1709d0e",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "applies_to": "target",
+     "name": "Rigged Escape",
+     "options": [
+      {
+       "label": "Stand free",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "prone"
+        }
+       ]
+      },
+      {
+       "label": "Move 30 feet",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "self",
+         "distance_ft": 30,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "when Grappled, Restrained, Prone, or Opportunity-Attacked",
+    "requirement": null,
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": [
+     {
+      "kind": "condition_gained",
+      "conditions": [
+       "grappled",
+       "restrained",
+       "prone"
+      ]
+     },
+     {
+      "kind": "attacked",
+      "opportunity_only": true
+     }
+    ]
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "after": "condition_applied"
+  },
+  "tianxia.talent.scoundrel.sovereign_heists#the_dao_of_shameless_survival": {
+   "text_sha256": "68389df4dbe49bbd053f570ace296d70f005c8a1cd6d90508e8fa76fcb002da0",
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "self",
+     "keep": 1
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "flat": 25
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "drop_to_zero"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.scoundrel.sovereign_heists#steal_the_decisive_moment": {
+   "text_sha256": "186b6eaa197dde799376d0e76be2810429b02c7743925538a8487dbc31300125",
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "modifies": null
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "TAL_VERDANT_GROWTH_FEED_THE_ROOT#feed": {
+   "text_sha256": "2efd543cf4e2a2da2aec329a44d1e6b820f96c37e7ecafd5eda45802ac25d1dc",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "mark": "Growth Mark",
+     "subject": "near sow living claim",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.root_feed"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": null,
+    "modifies": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": null
+  },
+  "TAL_VERDANT_GROWTH_FEED_THE_ROOT#root": {
+   "text_sha256": "92083c835308ffa93d2021f81bdbf9f73e1b3f35a4d417254b8a60671ca15910",
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "verdant_response",
+     "name": "Verdant Response",
+     "per": "turn",
+     "second_while": "grove_domain"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Growth Mark",
+     "count": 1,
+     "within_ft": 60,
+     "or_resource": "resource:named.root_feed"
+    },
+    {
+     "type": "speed",
+     "harmful": true,
+     "applies_to": "target",
+     "flat": -10,
+     "duration": "until_start_of_your_next_turn"
+    },
+    {
+     "type": "if_target_state",
+     "states": [
+      "near sow living claim"
+     ],
+     "effects": [
+      {
+       "type": "speed",
+       "harmful": true,
+       "applies_to": "target",
+       "flat": -5,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null,
+    "button": true
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "kind": "enemy"
+   }
+  },
+  "TAL_VERDANT_GROWTH_FEED_THE_ROOT#bind": {
+   "text_sha256": "d87004be65f1d79476e1a42dd83117632bc7fb0635b27bdfd767e38fcae254ed",
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "verdant_response",
+     "name": "Verdant Response",
+     "per": "turn",
+     "second_while": "grove_domain"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Growth Mark",
+     "count": 2,
+     "within_ft": 60,
+     "or_resource": "resource:named.root_feed"
+    },
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "harmful": true,
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "harmful": true,
+       "applies_to": "target",
+       "flat": -10,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null,
+    "button": true
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "target": {
+    "kind": "enemy"
+   }
+  },
+  "TAL_VERDANT_GROWTH_FEED_THE_ROOT#shelter": {
+   "text_sha256": "30a7f8bf4e950529e6c94285c698441adbb918ba7f3e98a94288616131d5dd13",
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "verdant_response",
+     "name": "Verdant Response",
+     "per": "turn",
+     "second_while": "grove_domain"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Growth Mark",
+     "count": 1,
+     "within_ft": 60,
+     "or_resource": "resource:named.root_feed"
+    },
+    {
+     "type": "choose_effects",
+     "name": "Shelter",
+     "count": 1,
+     "options": [
+      {
+       "label": "Half Cover",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": 2,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "Temporary Hit Points",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null,
+    "button": true
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "kind": "ally"
+   }
+  },
+  "TAL_VERDANT_GROWTH_FEED_THE_ROOT#bloom": {
+   "text_sha256": "bd5c63455481f09a3a72a8d3e10b376e5bf7623c9716d977557f513918f71f2f",
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "verdant_response",
+     "name": "Verdant Response",
+     "per": "turn",
+     "second_while": "grove_domain"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Growth Mark",
+     "count": 1,
+     "within_ft": 60,
+     "or_resource": "resource:named.root_feed"
+    },
+    {
+     "type": "deny_invisible",
+     "harmful": true,
+     "applies_to": "target",
+     "expires_on": "START_OF_TARGET_NEXT_TURN"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null,
+    "button": true
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "kind": "enemy"
+   }
+  },
+  "TAL_VERDANT_GROWTH_FEED_THE_ROOT#thorn": {
+   "text_sha256": "4e5febced2db24b48f3f8a10e8e4362d47f4423b544d05ad27666076687f96f2",
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "verdant_response",
+     "name": "Verdant Response",
+     "per": "turn",
+     "second_while": "grove_domain"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Growth Mark",
+     "count": 1,
+     "within_ft": 60,
+     "or_resource": "resource:named.root_feed"
+    },
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "dice": {
+      "count": 0,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       0,
+       6
+      ],
+      [
+       5,
+       10,
+       1,
+       6
+      ],
+      [
+       11,
+       16,
+       2,
+       6
+      ],
+      [
+       17,
+       20,
+       3,
+       6
+      ]
+     ],
+     "damage_types": [
+      "piercing"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null,
+    "button": true
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "kind": "enemy"
+   }
+  },
+  "LIFE_BASE_VITALITY_REBUKE": {
+   "text_sha256": "c94c2e29e91b28e76b8d9ef12c86aef4c31a5d40e54ce3aa6c37e1de20c7db41",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "undead"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "radiant"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier"
+        }
+       ],
+       "else": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier"
+        }
+       ]
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One creature"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "PROTECTION_BASE_AEGIS_REBUKE": {
+   "text_sha256": "7183c16b2467b0c9496aa169dd189050280f45bc053d080ff4cdfad0e18e57f1",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction": "away",
+       "duration": "instant"
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "text": "One creature"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.life.the_unbroken_spring_sutra": {
+   "text_sha256": "2407d974450bcfa864fa14a7554965b88f8b9456b0d3a61e2dd57a4530a150d5",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": {
+    "targets": [
+     "Mend the Pulse"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "marks": [
+       "Pulse Seal"
+      ],
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "formula": "none"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "tianxia.talent.protection.absolute_adaptation_anti_magic_sanctuary#adaptation": {
+   "text_sha256": "c8fee0a171205c69cb3bfada916a36262e09b1d54789e33edd8da07520d33390",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": {
+    "targets": [
+     "Aegis"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "_choice": true,
+    "extra_cp": 4,
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "ally",
+      "damage_types": [
+       "acid",
+       "cold",
+       "fire",
+       "lightning",
+       "thunder",
+       "poison"
+      ],
+      "duration": "concentration"
+     }
+    ]
+   }
+  },
+  "tianxia.talent.warleader.sovereign_command_immortal_legions#army_moves_as_one": {
+   "text_sha256": "6d7082f0bd263a77cbad3b90a068a884f1dbb3ac277ba5b1d704e1ebd52b736f",
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": "pb",
+     "range_ft": 30,
+     "exclude_self": true,
+     "effects": [
+      {
+       "type": "target_reaction",
+       "applies_to": "target",
+       "options": [
+        {
+         "label": "Move half Speed",
+         "when": "can_move",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": "half_speed",
+           "choose_subject_destination": true
+          }
+         ]
+        },
+        {
+         "label": "Attack",
+         "when": "weapon_target",
+         "effects": [
+          {
+           "type": "granted_weapon_attack"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_short_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.warleader.sovereign_command_immortal_legions#unending_loyalty": {
+   "text_sha256": "3a6869f3c47f0db5b31a0f4e44af9e96acd405b3d3f1d3e2b596d52294c5ebbf",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.centerline_counter_reaction": {
+   "text_sha256": "a5ecb30d0ca7b2f9d75b432fb3bba38fba1589c6b8e0dca8a22458fda9a515b0",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "unarmed",
+     "count": 1,
+     "strike_with": "unarmed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:72",
+     "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:72"
+      },
+      {
+       "type": "mark",
+       "mark": "Opened",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:72"
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "missed",
+     "melee_only": true,
+     "range_ft": 5
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.iron_fist.iron_skin_guard_reaction_expend_focus_or_1_stamina": {
+   "text_sha256": "69d308a6ce4d5e910b96af8e7445e313f7b1d4306d14f6ef846590f4adea6d10",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "count": 1,
+     "sides": 10,
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       10
+      ],
+      [
+       5,
+       9,
+       2,
+       10
+      ],
+      [
+       10,
+       14,
+       3,
+       10
+      ],
+      [
+       15,
+       20,
+       4,
+       10
+      ]
+     ],
+     "formula": "key_ability_modifier",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:70"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:70"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "weapon": true
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#clinch_reversal": {
+   "text_sha256": "04b54b7373af90fc970d2f87940618bf40e81ce615dcdd687f79562d1c84a1e3",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "STR_OR_DEX",
+     "max_size_larger": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:69",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "until_escape": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "when missed in melee or enemy fails Grapple/Shove",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "missed",
+      "melee_only": true,
+      "range_ft": 5
+     },
+     {
+      "kind": "grapple_failed",
+      "range_ft": 5
+     }
+    ]
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue": {
+   "text_sha256": "5e24698e31e1628f3e3592fd4fb18d147a4e491d1cd53a8bb80f28e0ff9a4eea",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "ally",
+     "flat": 2,
+     "flat_by_cl": [
+      [
+       1,
+       10,
+       2
+      ],
+      [
+       11,
+       20,
+       3
+      ]
+     ],
+     "formula": "none",
+     "duration": "triggering_attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:71"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "requires_shield": true,
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "range_ft": 30
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections": {
+   "text_sha256": "37c3c1031f4025ef0f42059da5647fee805988a61b2d08766774ed3b67a02419",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "ally",
+     "flat": 3,
+     "formula": "none",
+     "duration": "triggering_attack",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:112"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "requires_shield": true,
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "range_ft": 60
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "TAL_SHIELD_INTERPOSING_SHIELD": {
+   "text_sha256": "c5d12235b1fdb2152ad9a15e0d52b082781a1bc1de6e83dbd62be6c99c8dfe15",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "SHIELD_BASE_ACTIVE_DEFENSE"
+     ],
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "formula": "pb",
+       "duration": "instant"
+      }
+     ]
+    },
+    {
+     "of": [
+      "TAL_SHIELD_COVER_ALLY",
+      "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+      "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+     ],
+     "effects": [
+      {
+       "type": "next_attack_damage",
+       "applies_to": "attacker",
+       "amount": "pb",
+       "duration": "until_end_of_next_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:51"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.shield.core_shield_mastery#heaven_rebuke_bash": {
+   "text_sha256": "08276f2d1842c38b93fba8aef9ce4be4346cdaaf57d17466010f6a9afb287024",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shield.smashing_counter_deflect_counter"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "STR_OR_DEX",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "menu",
+          "id": "smashing_counter",
+          "name": "Smashing Counter",
+          "label": "Choose one",
+          "count": 1,
+          "cast_only": true,
+          "options": [
+           "Push 5 feet",
+           "Knock Prone"
+          ],
+          "default": [
+           "Knock Prone"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away",
+          "menu": "smashing_counter",
+          "option": "Push 5 feet"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "menu": "smashing_counter",
+          "option": "Knock Prone"
+         },
+         {
+          "type": "menu",
+          "id": "heaven_rebuke",
+          "name": "Heaven-Rebuke Bash",
+          "label": "Add one impact",
+          "count": 1,
+          "cast_only": true,
+          "options": [
+           "Push 15 feet",
+           "2d8 Bludgeoning",
+           "Knock Prone",
+           "Follow 15 feet"
+          ],
+          "default": [
+           "2d8 Bludgeoning"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 15,
+          "distance_by_cl": [
+           [
+            1,
+            16,
+            15
+           ],
+           [
+            17,
+            20,
+            30
+           ]
+          ],
+          "direction": "away",
+          "menu": "heaven_rebuke",
+          "option": "Push 15 feet"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            16,
+            2,
+            8
+           ],
+           [
+            17,
+            20,
+            4,
+            8
+           ]
+          ],
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "menu": "heaven_rebuke",
+          "option": "2d8 Bludgeoning"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "menu": "heaven_rebuke",
+          "option": "Knock Prone"
+         },
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 15,
+          "no_oa": true,
+          "menu": "heaven_rebuke",
+          "option": "Follow 15 feet"
+         }
+        ],
+        "on_success": [],
+        "origin": "model_v2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.talent.shield.sovereign_bastion_techniques#shield_without_distance": {
+   "text_sha256": "5eeea8cd30be005d0b1db0929f6874ec22668cd597d2acb26bab1e290356f2b5",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "requires_shield": true,
+       "trigger_reading": {
+        "kind": "ally_attacked",
+        "range_ft": 300
+       }
+      }
+     }
+    },
+    {
+     "of": [
+      "TAL_SHIELD_COVER_ALLY"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "requires_shield": true,
+       "trigger_reading": {
+        "kind": "ally_attacked",
+        "range_ft": 120
+       }
+      }
+     }
+    }
+   ]
+  },
+  "TAL_IRON_FIST_CENTERED_BREATH": {
+   "text_sha256": "9c87d1afdd27ca53e57f747de146ec7e2db00f6865fb6afc51164e60bc14ff24",
+   "effects": [
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": 5,
+     "no_oa": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:43"
+    },
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "dodge",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:42",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1,
+       "applies_to": "self",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:42"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "button": null,
+    "trigger_reading": {
+     "kind": "own_hit",
+     "requires_resource": "Martial Focus",
+     "where": {
+      "of": [
+       "unarmed"
+      ]
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#palm_feint": {
+   "text_sha256": "e4e384c927e7ed5a52d29f569bd65aa7844e4004ec2ed13a44cb3240a8cae68a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Opened",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:52",
+      "effects": [
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "no_oa": true
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "duration": "end_of_current_turn",
+        "on": "your next Unarmed Strike against it this turn",
+        "roll_target": {
+         "kind": "attack",
+         "vs": true,
+         "next": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "tianxia.talent.shield.projected_shield_face_returning_shield_disc#returning_shield_disc": {
+   "text_sha256": "a3813586afade855e80c33c732eed2cf4a630d4cbd02fd7dd911f072095a8316",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "weapon",
+     "attack_delivery": "ranged",
+     "count": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:62",
+     "on_miss": [],
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         16,
+         2,
+         8
+        ],
+        [
+         17,
+         20,
+         3,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "bludgeoning",
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:62"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": "Replace 1 attack",
+    "requirement": "Wielding a Shield",
+    "source": "printed_action_type",
+    "modifies": null
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30,
+    "long_feet": 90
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "BRUTE_BASE_OVERRUN": {
+   "text_sha256": "81835b073915f14cd0aade0fff3ee500e6a8126e51aa216238bc4d58d8dad2d4",
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:36",
+     "actor_check": {
+      "kind": "check",
+      "ability": "STR",
+      "skill": "Athletics",
+      "label": "Strength (Athletics)"
+     },
+     "target_check": {
+      "kind": "check",
+      "ability": "STR",
+      "skill": "Athletics",
+      "label": "Strength (Athletics)"
+     },
+     "on_fail": [],
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Overrun",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_turn"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:36"
+      },
+      {
+       "type": "creature_passage",
+       "applies_to": "self",
+       "requires_mark": "Overrun",
+       "no_oa": "none",
+       "duration": "until_end_of_turn",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:36"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "modifies": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.wrestling.sovereign_throws_soul_seizing#soul_seizing_embrace": {
+   "text_sha256": "8e9172b92232e46101f8301a02f628350aa50f861ee751e3b98b872179fb8707",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "CHA",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:103",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "damage_types": [
+        "psychic",
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:103"
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "modifies": null
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "requires_condition": "grappled"
+   }
+  },
+  "tianxia.talent.wrestling.sovereign_throws_soul_seizing#world_pinning_clinch": {
+   "text_sha256": "9a71d427907b0dd893202f643209036c1163747476569b31d8d4ee140a91bca0",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#body_lock": {
+   "text_sha256": "1153d35ce5a7609ef61a36f7d9d6521ae7fbebac45ac354b8aa0afc4c311ffc8",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting#vacuum_needle": {
+   "text_sha256": "a9486f8eadda850d22779c83931a62d3037aced77dcfcd46f581865e5b731385",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": "When Wind Lash hits",
+    "requirement": null,
+    "source": "inferred",
+    "modifies": "Wind Lash"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "targets": [
+     "Wind Lash"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "Vector",
+    "replaces_effect_slot": "basic_vector",
+    "precondition": "replaces Wind Lash's basic Vector when it hits",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_success": [],
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing"
+        ],
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          40,
+          5,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "healing_reduction",
+        "applies_to": "target",
+        "amount": "none",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "tianxia.talent.air.sky_cleaving_pressure_invisible_blade_vector_cutting#sky_cleaving_pressure": {
+   "text_sha256": "5cad642e79a1987d31d99148f7af0b17755a2a2e6e6fd80f49ace6b3629f675c",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": "When Wind Lash hits",
+    "requirement": null,
+    "source": "inferred",
+    "modifies": "Wind Lash"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "targets": [
+     "Wind Lash"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "Vector",
+    "replaces_effect_slot": "basic_vector",
+    "precondition": "replaces Wind Lash's basic Vector when it hits",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice": {
+         "count_formula": "pb",
+         "sides": 6
+        }
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "away",
+        "distance_ft": 10,
+        "duration": "instant",
+        "on_collision": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "dice": {
+           "count_formula": "pb",
+           "sides": 6
+          },
+          "collision": "surface"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "collision": "surface"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#meridian_stopping_spark": {
+   "text_sha256": "2dbe7aa65a10913873cc775a3514e51067655f52d21f5f2044b2ebf5e96ea8df",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "targets": [
+     "Lightning Lash",
+     "Thunder Arrow"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_next_turn",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "halved": true,
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "concentration"
+        },
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "tianxia.talent.lightning.core_circuit_storm_techniques#thunderhead_lattice": {
+   "text_sha256": "356a3bcc95f8faecbb3eca5bf0ad2c0563e22b2f09df2fc08020a7dc8dc0898f",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "name": "Thunderhead Lattice",
+     "move_through": {
+      "min_ft": 10,
+      "inclusive": true,
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "lightning"
+          ],
+          "dice": {
+           "count": 5,
+           "sides": 8
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 30,
+    "placed": true
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#nascent_weather_mandate": {
+   "text_sha256": "50301e0fab125c426b582eed02717c47b33a243bd1ab1d5756c7626fa0ea5bb9",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_GATHER_WEATHER"
+     ],
+     "set": {
+      "area": {
+       "shape": "sphere",
+       "size_ft": 120,
+       "centered_on_self": false,
+       "preserve_size": true
+      }
+     }
+    }
+   ]
+  },
+  "tianxia.talent.weather.core_stormlord_arts#twin_season_conjunction": {
+   "text_sha256": "4ca5b116b5c6c53661449e0eccef7512071236807fcce7c09aacf7bf471f11f5",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "targets": [
+     "Sky Mantle"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "effects": [],
+    "options": [
+     {
+      "label": "Second Sign: Wind",
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat_by_cl": [
+         [
+          1,
+          4,
+          10
+         ],
+         [
+          5,
+          9,
+          15
+         ],
+         [
+          10,
+          14,
+          20
+         ],
+         [
+          15,
+          40,
+          30
+         ]
+        ],
+        "duration": "concentration"
+       }
+      ],
+      "modifier": {
+       "targets": [
+        "Sky Mantle: Rain",
+        "Sky Mantle: Cold",
+        "Sky Mantle: Heat",
+        "Sky Mantle: Dry",
+        "Sky Mantle: Thunder"
+       ]
+      }
+     },
+     {
+      "label": "Second Sign: Rain",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "STR",
+          "DEX"
+         ]
+        },
+        "hazards": [
+         "grappled"
+        ],
+        "on": "checks to escape a grapple",
+        "duration": "concentration"
+       }
+      ],
+      "modifier": {
+       "targets": [
+        "Sky Mantle: Wind",
+        "Sky Mantle: Cold",
+        "Sky Mantle: Heat",
+        "Sky Mantle: Dry",
+        "Sky Mantle: Thunder"
+       ]
+      }
+     },
+     {
+      "label": "Second Sign: Cold",
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "cold"
+        ],
+        "duration": "concentration",
+        "min_cl": 5
+       }
+      ],
+      "modifier": {
+       "targets": [
+        "Sky Mantle: Wind",
+        "Sky Mantle: Rain",
+        "Sky Mantle: Heat",
+        "Sky Mantle: Dry",
+        "Sky Mantle: Thunder"
+       ]
+      }
+     },
+     {
+      "label": "Second Sign: Heat",
+      "effects": [
+       {
+        "type": "ongoing",
+        "applies_to": "target",
+        "condition": "heat_mantle",
+        "duration": "concentration",
+        "turn_start_effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "pb"
+         }
+        ]
+       }
+      ],
+      "modifier": {
+       "targets": [
+        "Sky Mantle: Wind",
+        "Sky Mantle: Rain",
+        "Sky Mantle: Cold",
+        "Sky Mantle: Dry",
+        "Sky Mantle: Thunder"
+       ]
+      }
+     },
+     {
+      "label": "Second Sign: Dry",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "against": [
+          "disease",
+          "poisoned",
+          "damage:poison"
+         ]
+        },
+        "on": "saves against poison and disease",
+        "duration": "concentration"
+       }
+      ],
+      "modifier": {
+       "targets": [
+        "Sky Mantle: Wind",
+        "Sky Mantle: Rain",
+        "Sky Mantle: Cold",
+        "Sky Mantle: Heat",
+        "Sky Mantle: Thunder"
+       ]
+      }
+     },
+     {
+      "label": "Second Sign: Thunder",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "death_save"
+        },
+        "on": "death saving throws",
+        "duration": "concentration"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "against": [
+          "stunned",
+          "frightened"
+         ]
+        },
+        "on": "saves against Stunned or Frightened",
+        "duration": "concentration"
+       }
+      ],
+      "modifier": {
+       "targets": [
+        "Sky Mantle: Wind",
+        "Sky Mantle: Rain",
+        "Sky Mantle: Cold",
+        "Sky Mantle: Heat",
+        "Sky Mantle: Dry"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#blizzard_sun_furnace_mandate": {
+   "text_sha256": "7639f57d966009008187d069a4e9555567d0656667be4c9f617bb78eb1c4871b",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 120,
+    "centered_on_self": false,
+    "preserve_size": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Blizzard Mandate",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Blizzard Mandate",
+       "obscured": "heavy",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "name": "Blizzard Mandate",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "cold"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 8
+             }
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "becomes": 0,
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            },
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "amount": "none",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            },
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "amount": "none",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Sun Furnace Mandate",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Sun Furnace Mandate",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "name": "Sun Furnace Mandate",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "fire"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 8
+             }
+            },
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "amount": "none",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            },
+            {
+             "type": "exhaustion",
+             "applies_to": "target",
+             "amount": 1
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            },
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "amount": "none",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#typhoon_haboob_gate": {
+   "text_sha256": "df7afacb1180ef13fac12930f8c4362d28001b3d0dc4d8318e5c2769ff2dbcaa",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 120,
+    "centered_on_self": false,
+    "preserve_size": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Typhoon",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Typhoon Gate",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "name": "Typhoon Gate",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 8
+             }
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "direction": "away",
+             "distance_ft": 20
+            },
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Haboob",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Haboob Gate",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "name": "Haboob Gate",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "slashing"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 8
+             }
+            },
+            {
+             "type": "condition",
+             "condition": "blinded",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "WARLEADER_BASE_MOMENTUM_MARKS#momentum_marks": {
+   "text_sha256": "c3c4248be8393d891f31fc93bc98c6845f68dc1c8b1a643d26a111f5e8b7640a",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "ally",
+     "by_within_ft": 30,
+     "on": "enemy",
+     "while": "warleader_standard",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.momentum_mark"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": null
+  },
+  "WARLEADER_BASE_MOMENTUM_MARKS#step": {
+   "text_sha256": "183447ee99fd395b84cede24a507994fbec94634b6a2a0903e063488a325992f",
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "command_response",
+     "name": "Command Response",
+     "per": "round",
+     "second_while": "court_of_moving_banners"
+    },
+    {
+     "type": "movement",
+     "applies_to": "ally",
+     "distance_ft": 5,
+     "no_opportunity_attacks": true,
+     "choose_subject_destination": true
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "ally_missed",
+      "where": {
+       "within_ft": 30
+      }
+     }
+    ]
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "resource:named.momentum_mark",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true,
+   "modifier": null
+  },
+  "WARLEADER_BASE_MOMENTUM_MARKS#brace": {
+   "text_sha256": "2c0d3d4c4c8209e8a3f82c6f98130e5cccbd8143dfc22b578791c142420dc0d7",
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "command_response",
+     "name": "Command Response",
+     "per": "round",
+     "second_while": "court_of_moving_banners"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "ally",
+     "flat": 2,
+     "duration": "triggering_attack"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb+key"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "ally_hit",
+      "where": {
+       "within_ft": 30
+      }
+     }
+    ]
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "resource:named.momentum_mark",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true,
+   "modifier": null
+  },
+  "WARLEADER_BASE_MOMENTUM_MARKS#strike": {
+   "text_sha256": "8281141e566e6fc64da8b5a06eb6cc60a2f9d4b75716aba83e47e0089e80dfcf",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "ally",
+     "by_within_ft": 30,
+     "on": "enemy",
+     "costs": [
+      {
+       "resource_id": "resource:named.momentum_mark",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "command_response",
+       "name": "Command Response",
+       "per": "round",
+       "second_while": "court_of_moving_banners"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null,
+    "modifies": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": null
   }
  }
 }

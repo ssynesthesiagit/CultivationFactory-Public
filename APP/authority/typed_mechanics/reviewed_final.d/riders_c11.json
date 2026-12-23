@@ -205,13 +205,21 @@
     "text_sha256": "1d4ac9c10b394e600055265b7e2ebd2df60a3e43346a2e52460c1f27e30e8f75"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "When you use Bouncing Shot",
+    "economy": "action",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "range": null,
    "area": null,
@@ -221,30 +229,34 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "target_cover_ignored",
+     "applies_to": "target",
+     "duration": "this_attack"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [],
+     "on_miss": []
+    }
+   ],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Bouncing Shot"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "martial_focus": true,
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "1d4ac9c10b394e600055265b7e2ebd2df60a3e43346a2e52460c1f27e30e8f75",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "weapon_delivery": {
+    "kind": "ranged",
+    "family": null,
+    "special_attack": false
+   }
   },
   "tianxia.talent.sniper.core_precision_arts#world_needle_ricochet": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

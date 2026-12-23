@@ -2026,11 +2026,7 @@
     "trigger": "When an ally falls, is shoved, or enters a hazard.",
     "classification": {
      "kinds": [
-      "ally_forced_moved",
-      "ally_condition_gained"
-     ],
-     "conditions": [
-      "prone"
+      "ally_forced_moved"
      ]
     }
    },
@@ -2052,8 +2048,16 @@
     "concentration": false,
     "kind": "instant"
    },
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "flat": -25,
+     "distance_ft": 25,
+     "duration": "instant"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "options": [
     {
      "label": "Pull 20 feet toward you",
@@ -2143,15 +2147,14 @@
    },
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "ally",
-     "distance_ft": 30,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:148",
-     "origin": "reviewed"
+     "type": "forced_movement",
+     "applies_to": "target",
+     "flat": -120,
+     "distance_ft": 120,
+     "duration": "instant"
     }
    ],
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

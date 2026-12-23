@@ -418,13 +418,29 @@
     "text_sha256": "7bb0da2f8fe42df001b1c04c18cb682504ed8dd998d91d589f6437e40fd662e5"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "reaction",
     "trigger": "When Iron Forearm Guard reduces damage from a melee weapon attack",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "requires_sight": true,
+    "trigger_reading": {
+     "kind": "damaged",
+     "melee_only": true,
+     "where": {
+      "weapon": true
+     }
+    }
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "range": null,
    "area": null,
@@ -434,28 +450,65 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "key_ability_modifier",
+     "duration": "instant",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92"
+    },
+    {
+     "type": "mark",
+     "mark": "Opened",
+     "applies_to": "target",
+     "only_if_zero": true,
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     },
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "unarmed",
+     "count": 1,
+     "strike_with": "unarmed",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92",
+     "on_miss": [],
+     "on_hit": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction": "away"
+      },
+      {
+       "type": "mark",
+       "mark": "Opened",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
    "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "modifier": {
-    "targets": [
-     "Iron Forearm Guard"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "martial_focus": false,
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "7bb0da2f8fe42df001b1c04c18cb682504ed8dd998d91d589f6437e40fd662e5",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.fists_ring_like_bells_action_15_ft_cone_expend_focus": {
    "text_sha256": "c05512d756a6c09cc378811e86b0d719f6b970b8046a9030959eec26e4b1a20b",
@@ -1149,7 +1202,9 @@
     "economy": "passive",
     "trigger": "Once per turn, when you hit the same creature with two or more Unarmed Strikes during your turn",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -1162,29 +1217,62 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "hits": {
+      "least": 2,
+      "of": [
+       "unarmed"
+      ]
+     },
+     "limit": "once_per_turn",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:61",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "options": [
+        {
+         "label": "Regain Martial Focus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "resource_id": "resource:core.martial_focus",
+           "flat": 1,
+           "applies_to": "self"
+          }
+         ]
+        },
+        {
+         "label": "Keep it Opened",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Opened",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:61"
+      }
+     ]
+    }
+   ],
    "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Unarmed Strike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "when you hit the same creature with two or more Unarmed Strikes during your turn",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "7d0ab6ef4691b5b75c5aee43e72fa978463088f55452d40a98e3a8569517ecc6",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_IRON_FIST_CRANE_STEP_COMBINATION": {
    "text_sha256": "ac000d23a23e6ece08de0044c64dff5f8ad6b9a02f1f09e822fca080c82e1079",
@@ -1323,13 +1411,75 @@
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#iron_elbow_clinch": {
    "text_sha256": "326a96aac7d6e69f10af77c93cb9309edaf344329ae9dd4d4dec07481f4c6b74",
-   "modifier": null,
-   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Opened",
+      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:56",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "STR_OR_DEX",
+        "max_size_larger": 1,
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "grappled",
+          "applies_to": "target",
+          "until_escape": true
+         },
+         {
+          "type": "mark",
+          "mark": "Elbow Clinch",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "watcher": "any_creature",
+     "by": "enemy",
+     "mark": "Elbow Clinch",
+     "subject": "grappled",
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:56",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:56"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -1337,7 +1487,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "SMOKE_BASE_SMOKE_RESPONSES": {
    "text_sha256": "c77834b1a6d7339acefee7b9fc9f379753ce492543e2803b6e5c89fa6bb93e7d",

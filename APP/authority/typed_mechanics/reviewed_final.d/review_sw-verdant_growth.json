@@ -3,30 +3,81 @@
  "mechanics": {
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#bramble_refusal": {
    "text_sha256": "45a1b259c49de5774c6b66290cbb9b5ebeeefdc56a847a872f2f989483c95840",
-   "effects": [],
+   "effects": [
+    {
+     "type": "spend_mark",
+     "mark": "Growth Mark",
+     "applies_to": "target"
+    },
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "formula": "pb",
+     "damage_types": [
+      "piercing"
+     ]
+    },
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "harmful": true,
+     "on_fail": [
+      {
+       "type": "disadvantage",
+       "roll": "triggering_attack",
+       "roll_target": {
+        "kind": "attack"
+       },
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "reaction",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "printed_action_type",
     "trigger": "When a marked foe attacks you or an ally near a Living Claim",
     "trigger_reading": [
      {
-      "kind": "attacked"
+      "kind": "attacked",
+      "by": "enemy",
+      "requires_mark": "Growth Mark",
+      "where": {
+       "subject": "near sow living claim"
+      }
      },
      {
       "kind": "ally_attacked",
-      "includes_self": true
+      "by": "enemy",
+      "requires_mark": "Growth Mark",
+      "range_ft": 60,
+      "where": {
+       "subject": "near sow living claim"
+      }
      }
     ]
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "free": true,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "use_limit": null
   },
   "tianxia.talent.verdant_growth.root_snare_step_root": {
    "text_sha256": "5289ac1a4dafcff9e55a2625c369724e11b385fbaad5d6098ca5188a7e6a87b7",
@@ -566,7 +617,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:39",
        "dice_by_cl": [
         [
          1,
@@ -598,10 +648,10 @@
        "type": "mark",
        "mark": "Growth Mark",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:39",
        "duration": {
         "kind": "until_end_of_your_next_turn"
-       }
+       },
+       "stacking": "PB"
       }
      ],
      "on_miss": []
@@ -629,7 +679,8 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.warleader.standards#ironclad_line": {
    "text_sha256": "ce95b48adf02b2ccc4d52c5a97e1dac17f786baa3f4eda74ac50e07091f37955",
@@ -700,8 +751,17 @@
    "effects": [
     {
      "type": "state",
-     "name": "warleader_standard",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:45"
+     "name": "warleader_standard"
+    },
+    {
+     "type": "save_bonus",
+     "amount": 2,
+     "against": [
+      "charmed",
+      "frightened"
+     ],
+     "applies_to": "allies_in_area",
+     "duration": "until_start_of_next_turn"
     }
    ],
    "cost": [],
@@ -710,7 +770,12 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   }
   },
   "tianxia.talent.void.hollow_touch_action_60_ft_2_cp_stamina": {
    "text_sha256": "3da0f575b2497ca99ea22e5b93ed271c79b6a8fd7010e36c0b7f98840b7a7eb3",

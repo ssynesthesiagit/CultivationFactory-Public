@@ -139,15 +139,13 @@
    "effects": [
     {
      "type": "condition",
-     "applies_to": "target",
+     "applies_to": "ally",
      "condition": "stone_shell",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:100",
-     "origin": "reviewed"
+     "duration": "until_start_of_next_turn"
     },
     {
      "type": "resistance",
-     "applies_to": "target",
+     "applies_to": "ally",
      "flat": 0,
      "formula": "none",
      "damage_types": [
@@ -169,9 +167,11 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:100",
-     "origin": "reviewed"
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "stabilize",
+     "applies_to": "ally"
     }
    ],
    "cost": [
@@ -188,7 +188,7 @@
     "feet": 5
    },
    "target": {
-    "text": "A willing creature at 0 Hit Points or a willing Incapacitated creature"
+    "requires_condition": "unconscious"
    },
    "activation": {
     "economy": "action",
@@ -202,7 +202,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.iron_cloth_cultivator.feature.silken_whip": {
    "text_sha256": "1994439da3a2652757e0d342c3e2db7380f1af8792d29260ac43f4383584711a",

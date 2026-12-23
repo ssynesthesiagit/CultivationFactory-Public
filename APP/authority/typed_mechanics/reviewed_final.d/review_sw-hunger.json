@@ -773,7 +773,69 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_targets",
+     "count": "any",
+     "in_my_zone": true,
+     "range_ft": 60,
+     "prefer": "all_hostile",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "cold",
+          "piercing"
+         ],
+         "dice": {
+          "count": 5,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           5,
+           6
+          ],
+          [
+           10,
+           14,
+           7,
+           6
+          ],
+          [
+           15,
+           20,
+           9,
+           6
+          ]
+         ],
+         "formula": "key*2"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "who": "hostile"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -786,11 +848,7 @@
     "kind": "feet",
     "feet": 60
    },
-   "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "up to PB Lattice Spaces"
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -806,9 +864,11 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "text": "Up to PB enemies"
+   },
    "text_sha256": "1413c30fd3581a4d321a89f63266e92597aeb3019792d9e29ac5c4504f498575",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_ICE_THE_WORLD_BECOMES_A_SINGLE_CRYSTAL": {
    "effects": [

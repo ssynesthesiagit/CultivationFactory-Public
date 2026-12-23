@@ -113,7 +113,26 @@
   "tianxia.talent.sabers.guard_cutting_parry_parry_reaction_when_hit_in_melee_0_cp": {
    "block": "damage_reduction",
    "trigger": "melee_weapon_hit",
-   "dice": "1d8",
+   "dice_by_cl": [
+    [
+     1,
+     4,
+     1,
+     8
+    ],
+    [
+     5,
+     10,
+     2,
+     8
+    ],
+    [
+     11,
+     20,
+     3,
+     8
+    ]
+   ],
    "bonus": "pb",
    "cost": 0,
    "minimum_damage": 5,

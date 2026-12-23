@@ -16,26 +16,20 @@
   "TRAP_BASE_SET_TRAP": {
    "text_sha256": "18a3690372a3f132d46d7b157006807645885f141b31b986c302be7356c78f7a",
    "activation": {
-    "economy": "action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed"
    },
-   "cost": [
-    [
-     {
-      "resource": "martial_focus",
-      "amount": 1
-     }
-    ]
-   ],
+   "cost": null,
    "duration": {
-    "kind": "minutes",
-    "amount": 1,
+    "kind": "instant",
+    "amount": null,
     "concentration": false
    },
    "preparation_time": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "use_limit": null
   },
   "YANG_BASE_FORCE_THE_RISING": {
    "text_sha256": "f04e7b4fe12a72a0107319b81f1c172f10caba0ed0bc16373514c13c6123e3f8",

@@ -69,8 +69,46 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY"
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "while": "edge_circuit",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "lightning"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "damage_type": "lightning",
+     "while": "body_circuit",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa_from_target": true,
+       "label": "Body Circuit"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": []
   }
  }
 }

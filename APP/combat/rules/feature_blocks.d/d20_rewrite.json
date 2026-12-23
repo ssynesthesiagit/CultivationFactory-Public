@@ -141,7 +141,8 @@
      ],
      "against": [
       "grappled",
-      "restrained"
+      "restrained",
+      "bound"
      ],
      "limit": "fight"
     }

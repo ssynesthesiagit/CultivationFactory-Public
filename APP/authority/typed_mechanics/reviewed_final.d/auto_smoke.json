@@ -8,7 +8,23 @@
     "size_ft": 10,
     "centered_on_self": false,
     "blocks_by_cl": null,
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:32"
+    "size_ft_by_cl": [
+     [
+      1,
+      4,
+      10
+     ],
+     [
+      5,
+      10,
+      20
+     ],
+     [
+      11,
+      40,
+      30
+     ]
+    ]
    },
    "effects": [
     {
@@ -36,7 +52,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_SMOKE_DENSE_VEIL": {
    "text_sha256": "62b3f9377bf022f1a2f770b7188b60890d431c5a86651bd958b167bc7e3c1c92",

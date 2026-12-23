@@ -567,13 +567,57 @@
   },
   "tianxia.talent.wrestling.twin_tie_up_action_expend_focus": {
    "text_sha256": "621e5f1ae202f1d89bbc7dd97e5176ef687a09d62391ae9f086f3cd66a14d4af",
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "STR_OR_DEX",
+     "max_size_larger": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:55",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "until_escape": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:55"
+      }
+     ]
+    },
+    {
+     "type": "extra_targets",
+     "count": 1,
+     "who": "hostile",
+     "range_ft": 5,
+     "within_ft_of_first": 10,
+     "prefer": "hostile_or_decline",
+     "choice_name": "Twin Tie-Up",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "STR_OR_DEX",
+       "max_size_larger": 1,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:55",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "grappled",
+         "applies_to": "target",
+         "until_escape": true,
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:55"
+        }
+       ]
+      }
+     ],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:55"
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": null
+    "trigger": null,
+    "modifies": null
    },
    "cost": [
     [
@@ -588,7 +632,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   }
   },
   "tianxia.talent.yang.core_noon_supremacy#noon_reveals_the_hidden_work": {
    "text_sha256": "d75b0e7cbc5862bf05ab67670f85a4139afa977c508f97c6fe6ca83de4ece88e",
