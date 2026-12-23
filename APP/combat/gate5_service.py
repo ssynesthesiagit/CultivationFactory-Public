@@ -300,8 +300,7 @@ class CombatService:
         self._standalone_fights = None
         self.policies = PolicyLibrary(self.source_root, actor_policy=self._dao_policy_for_actor)
         self.persistence = Gate4Persistence(self.source_root, self.userdata_root,
-            policy_library=self.policies, engine_inputs=self._reconstructed_inputs,
-            recover_choice=self._recover_local_choice)
+            policy_library=self.policies, engine_inputs=self._reconstructed_inputs)
         self.presenter = CombatPresentationProjector(self.source_root)
         self.ai_provider = ai_provider
         self.combat_root = self.userdata_root / "Combat"
@@ -2340,15 +2339,6 @@ class CombatService:
         metadata = self._read_metadata(session.match_id) if path.exists() or path.is_symlink() else None
         self.refresh_execution_controls(session, metadata)
 
-    def _recover_local_choice(self, engine, records):
-        """Recover with the live knowledge, progress guards, tier and Dao policy."""
-        from types import SimpleNamespace
-        from .gate3_storage import Gate3MatchStore
-        session = SimpleNamespace(engine=engine, match_id=engine.state.match_id,
-                                  store=Gate3MatchStore(self.userdata_root, engine.state.match_id),
-                                  mechanical=SimpleNamespace(_records=records))
-        return self._local_choice(session)[0]
-
     def fight_host(self, *, retain=False):
         """Share the table's host with standalone commands; retain one for standalone use."""
         import weakref
@@ -2364,19 +2354,20 @@ class CombatService:
             return host
 
     def _local_choice(self, session, candidates=None):
-        """One primary-choice implementation for live execution AND recovery."""
+        """The one place where a computer-played fighter chooses its next action."""
         from .read_queries import candidate_pass
         with candidate_pass(session.engine):  # one read-only decision pass (re-entrant)
             if candidates is None:
                 candidates = self._legal_candidates(session, knowledge_only=True)
             context = self.ai_decision_context(session, progress_guard=True)
             choice = self.controller.choose_primary_action(context)
+        from .ai_thinking import named_options
         from .gate4_engine import recovery_provenance
         selected = next(c for c in candidates if c.candidate_id == choice.intent.candidate_id)
         recovery = recovery_provenance(session.engine, selected)
-        if recovery is not None:
-            choice = choice.model_copy(update={"record": choice.record.model_copy(
-                update={"diagnostics": (*choice.record.diagnostics, recovery)})})
+        record = choice.record
+        facts = (named_options(session.engine.state, candidates, record.scored_alternatives), *((recovery,) if recovery else ()))
+        choice = choice.model_copy(update={"record": record.model_copy(update={"diagnostics": (*record.diagnostics, *facts)})})
         return choice, candidates, recovery
 
     @staticmethod

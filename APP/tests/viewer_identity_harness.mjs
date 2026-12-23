@@ -142,12 +142,12 @@ export function createTableHarness({viewId = 'view-one', storage = memoryStorage
   const pickerStart = source.indexOf('$("#ttFog").addEventListener("change",');
   const pickerEnd = source.indexOf('$("#ttZoomIn")', pickerStart);
   assert.ok(pickerStart >= 0 && pickerEnd > pickerStart, 'production identity picker handlers');
-  const funcs = ['currentViewer','isGMView','suspendViewerDialogs','resumeViewerDialogs','resetViewerPresentation','renderViewerIdentity','reconcileViewerIdentity',
+  const funcs = ['currentViewer','isGMView','resetViewerPresentation','renderViewerIdentity','reconcileViewerIdentity',
     'applyViewerChange','savePlayerView','selectGMView','openViewerPicker',
     'rememberFogView','setFogPicker','mapFromState','groveCells','loadMatch','readTableState','playsHere','menuHere','render',
     'fogAudience','roofAudience','visibility','rememberedCells','squareFogDebug','tabletopUrl','fogGeometry',
     'viewerIds','unseenByViewers','tokenLabels','tokenGeometry','tokenImage','renderTokens','playEvents','playEventBatch',
-    'setSeatStatus','loadSeats','play','pollTable','refresh','requestDeferredMenu','renderObservedState','eventsThroughState','resumeServerPrompt','reconcileOptionDraft','handleUnavailableFight',
+    'loadSeats','play','pollTable','refresh','requestDeferredMenu','renderObservedState','eventsThroughState','resumeServerPrompt','reconcileOptionDraft','handleUnavailableFight',
     'tokenIdsKey','rememberedTokenIds','closeLoadedFight'];
   const body = [appLiteral,'let refreshSequence = 0;','let seatReadSequence = 0;','let deferredMenuRead = null;','const feedFollow = {on:true,unseen:0};',
     ...['presentation','offMap','actors','actorById','teamIndex','isManualActor','isOwnedActor'].map(name=>constSource(name,source)),

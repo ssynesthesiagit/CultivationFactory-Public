@@ -19,7 +19,6 @@ export function reactionCardHarness() {
     $: selector => root.querySelector(selector),
     escapeHtml: value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;'),
     toast: text => calls.errors.push(text),
-    resumeViewerDialogs: () => { if (!dialog.open) dialog.showModal(); },
     askReactionInput: () => { throw Error('A reaction must not open another chooser'); },
     // wireReactionDialog (the production dialog wiring) reads these ability-choice helpers.
     // The card tests have no ability choice open, so they stand as inert stubs.

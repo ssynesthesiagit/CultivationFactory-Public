@@ -175,21 +175,7 @@ class CandidateScore(StrictModel):
     components: tuple[ComponentScore, ...]
 
 
-class DecisionInput(StrictModel):
-    """Accepted external input, bound to its rebuilt decision-context/request."""
-    name: str
-    request_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    value: Any
-
-    @model_validator(mode="after")
-    def canonical_value(self):
-        from .canonical import canonical_bytes
-        canonical_bytes(self.value)
-        return self
-
-
 class DecisionRecord(StrictModel):
-    decision_inputs: tuple[DecisionInput, ...] = Field(default=(), exclude_if=lambda value: not value)
     schema_name: Literal["TianxiaControllerDecisionRecord.v1"] = Field(
         default="TianxiaControllerDecisionRecord.v1", alias="schema"
     )

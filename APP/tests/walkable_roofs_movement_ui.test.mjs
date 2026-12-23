@@ -146,23 +146,20 @@ test('non-flyer can choose Jump down and a new decision restores ordinary Move',
   assert.equal(h.selectedMoves().length, 2);
 });
 
-test('quote holds the busy gate and a covered or stale response cannot commit a drop', async () => {
-  for (const change of ['covered', 'stale']) {
-    const h = harness();
-    await h.choose('jump_down');
-    h.previewHook = async () => {
-      assert.equal(h.app.busy, true);
-      assert.equal(await h.moveTo(h.edge), false, 'a second click cannot start another quote');
-      if (change === 'covered') h.ready = false;
-      else h.app.state = {menu: {...h.app.menu, decision_id: 'new-decision'}};
-    };
-    assert.equal(await h.onCellClick(h.edge.destination), false);
-    assert.equal(h.calls.length, 1, 'the read-only preview is the only request');
-    assert.match(h.messages.at(-1), change === 'covered' ? /covered/ : /fight changed/i);
-    assert.equal(h.app.busy, false);
-    assert.equal(h.app.pendingMove, null);
-    assert.equal(h.document.body.classList.contains('is-working'), false);
-  }
+test('quote holds the busy gate and a stale response cannot commit a drop', async () => {
+  const h = harness();
+  await h.choose('jump_down');
+  h.previewHook = async () => {
+    assert.equal(h.app.busy, true);
+    assert.equal(await h.moveTo(h.edge), false, 'a second click cannot start another quote');
+    h.app.state = {menu: {...h.app.menu, decision_id: 'new-decision'}};
+  };
+  assert.equal(await h.onCellClick(h.edge.destination), false);
+  assert.equal(h.calls.length, 1, 'the read-only preview is the only request');
+  assert.match(h.messages.at(-1), /fight changed/i);
+  assert.equal(h.app.busy, false);
+  assert.equal(h.app.pendingMove, null);
+  assert.equal(h.document.body.classList.contains('is-working'), false);
 });
 
 test('settings synchronization cannot silently replace the chosen edge path', async () => {

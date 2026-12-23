@@ -147,7 +147,7 @@ All routes use the app's existing session authorization for mutations.
 | `GET /api/tabletop/providers` | Provider ids, labels, kinds, model names, vision support; no credentials or commands |
 | `POST /api/tabletop/matches/{id}/seat` | Body: `actor_id`, `control` (`MANUAL`, `AI`, `MODEL`), and `provider_id` for MODEL |
 | `GET /api/tabletop/matches/{id}/seat-status` | Saved assignments plus `IDLE` or `DECIDING`, actor id, and “Fighter is deciding…” |
-| `GET /api/tabletop/matches/{id}/seat-decisions?limit=30` | Recent model plans/reactions, executed steps, model, latency, known token counts, built-in alternative, fallback reason |
+| `GET /api/tabletop/matches/{id}/seat-decisions?since=0&actor=…` | The last 30 decisions of the computer’s fighters, newest first: the built-in AI’s options, scores and reasons, a model’s plan, time and fallback |
 
 MODEL uses the engine's existing MANUAL submission contract internally; AI maps
 to LOCAL_AUTO. `Agent_Seats.json` lives inside the fight directory and survives

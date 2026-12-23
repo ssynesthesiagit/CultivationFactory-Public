@@ -25,6 +25,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.routing import APIRoute
 
 from combat import fight_stream
+from combat.ai_thinking import thinking
 
 logger = logging.getLogger(__name__)
 _COMBAT_AC_FAILURES: set[tuple[str, str]] = set()
@@ -2475,8 +2476,10 @@ def match_routes(seats, *, route_class=APIRoute):
         return _tabletop(lambda: seats.set_paused(match_id, body.paused))
 
     @app.get("/api/tabletop/matches/{match_id}/seat-decisions")
-    def tabletop_seat_decisions(match_id: str, limit: int = Query(30, ge=1, le=100)) -> dict[str, Any]:
-        return _tabletop(lambda: {"decisions": seats.decisions(match_id, limit)})
+    def tabletop_seat_decisions(match_id: str, since: int = Query(0, ge=0), actor: list[str] = Query([])) -> dict[str, Any]:
+        """What the computer's fighters decided and why, a built-in AI's and a model's alike; `actor` keeps these fighters only."""
+        return _tabletop(lambda: {"decisions": thinking(
+            tabletop._match_dir(match_id), seats.decisions(match_id, 100), since=since, actors=actor)})
 
     @app.get("/api/tabletop/matches/{match_id}/events")
     def tabletop_events(match_id: str, after: int = Query(0, ge=0)) -> dict[str, Any]:

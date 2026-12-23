@@ -107,13 +107,8 @@ class MastermindPlan(TurnPlan):
                 break
         if not self.use_lookahead or self.context.tactics.get("projection"):
             return scores  # complete legal-menu fallback, never a truncated menu
-        from .decision_inputs import resolve
-        from .ai_lookahead import ROLLOUT_STEPS
-        rows = resolve("mastermind.verification", {
-            "shortlist": [s.model_dump(mode="json") for s in shortlist],
-            "steps": ROLLOUT_STEPS, "embeddings": self.use_embeddings,
-        }, lambda: self._verification(shortlist, candidates))
-        outcomes = {(cid, tuple(options)): value for cid, options, value in rows}
+        from .ai_lookahead import verify, ROLLOUT_STEPS
+        outcomes = verify(self.context, shortlist, candidates, budget=ROLLOUT_STEPS)
         # An unverified branch retains its prior estimate, rather than being
         # discarded or rewarded for having failed simulation.
         updated = []
@@ -129,9 +124,3 @@ class MastermindPlan(TurnPlan):
                                                      "total": score.total + value}))
         return updated
 
-    def _verification(self, shortlist, candidates):
-        """Return checkpoint-bounded verification rows for decision capture."""
-        from .ai_lookahead import verify, ROLLOUT_STEPS
-        outcomes = verify(self.context, shortlist, candidates, budget=ROLLOUT_STEPS)
-        return [[cid, list(options), int(value)]
-                for (cid, options), value in sorted(outcomes.items())]

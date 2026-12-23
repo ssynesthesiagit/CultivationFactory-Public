@@ -25,8 +25,8 @@ APP/tests/test_action_availability_and_condition_visibility.py	Disabled reasons 
 APP/tests/test_action_cost_alternatives.py	Printed or-costs paid in any held pool	APP/combat/factory_compiler.py:_cost_ways
 APP/tests/test_action_variants.py	Variant choices keep identity, costs and effects through commits	APP/combat/action_variants.py:with_variant
 APP/tests/test_active_gm_ability.py	Lasting GM ability shows marker on user until expiry	owner order 2026-09-29
-APP/tests/test_agent_seats.py	Model seat plays turn from fog view only	APP/agent_seats/runner.py:drive
-APP/tests/test_ai_mastermind_budget_and_bench.py	Mastermind rollout budget spent still returns best scores	APP/combat/ai_lookahead.py:verify
+APP/tests/test_agent_seats.py	Model seat plays turn from fog view only; its plans and the built-in AI's choices are read as one list	APP/agent_seats/runner.py:drive; APP/combat/ai_thinking.py
+APP/tests/test_ai_mastermind_budget_and_bench.py	A spent look-ahead budget still returns the best scores; a computer step stopped halfway is finished with the choice written down	APP/combat/ai_lookahead.py:verify
 APP/tests/test_ai_mastermind.py	Mastermind boss turn uses plays and belief rollout	APP/combat/ai_mastermind.py:MastermindPlan
 APP/tests/test_ai_restraint.py	AI summons walk in, strike, avoid hurting zones	APP/combat/ai_tactics.py:restraint
 APP/tests/test_aisteponce1_picker_root_bind.py	Picker root binds by source without whole-menu regeneration	APP/combat/gate2_engine.py:candidates_for_intent
@@ -466,7 +466,7 @@ APP/static/tabletop/wall-art.test.mjs	Every wall look draws lines, fills, boulde
 APP/static/tabletop/zones.test.mjs	Zones paint, tooltip, block sight and overlay on table and editor	APP/static/tabletop/zonepaint.js:paintMaterial/paintLayer; vision.js:wallSightCells/lineOfSight; board.js:createBoard; mapeditor-zones.js:previewTerrainZones
 APP/tests/action_tooltip_rules.test.mjs	Action tooltips use printed rules and resolve library button text	APP/static/tabletop/rules.js:rulesTextFor
 APP/tests/action_variants.test.mjs	Tooltips name the ability and the chosen variant	APP/static/tabletop/attack-groups.js:variantActionLabel
-APP/tests/ai_tier_control.test.mjs	AI tier control loads against the tabletop DOM/vm harness	APP/static/tabletop/tabletop.js source harness
+APP/tests/ai_tier_control.test.mjs	AI tier control keeps the stored choice; the thinking page shows what the computer weighed, and asks only while open	APP/static/tabletop/tabletop.js source harness; thinking.js:addDecisions,createThinking
 APP/tests/altitude_badge.test.mjs	Altitude badge shows roof-walker and temporary z heights	APP/static/tabletop/tabletop.js via viewer_identity_harness createTableHarness
 APP/tests/altsight.test.mjs	Roof sight, fog shadows and altitude visibility compute	APP/static/tabletop/fog_polygon.js:fogPointVisible/paintFogMask; fog-altitude.js; roof-regions.js
 APP/tests/ambient_edit.test.mjs	Ambient and indoor light edits repaint, name and share correctly	APP/static/tabletop/ambient_edit.js:paintAmbientCell/withTimeOfDay/indoorSelectValue; light_layer.js; mapeditor-light.js
@@ -530,7 +530,7 @@ APP/tests/saved_fight_unavailable.test.mjs	old saves explain, clear stale contro
 APP/tests/scenery_sight_fog.test.mjs	scenery plus and doors block sight exactly as the engine does	APP/static/tabletop/fog_polygon.js:blockerSegments,visibilityPolygons,fogPointVisible
 APP/tests/scenery_sight_kind.test.mjs	blocker drawing follows the structured kind tag, not its name	APP/static/tabletop/los-lines.js:sightBlockerLines,blockerCellStrokes
 APP/tests/scenery_sight_render.test.mjs	object, wall and door blockers render the right sight strokes	APP/static/tabletop/los-lines.js:sightBlockerLines,blockerCellStrokes
-APP/tests/seats_ui.test.mjs	seat playback, action bar and reaction lifecycle stay correct	APP/static/tabletop/seats.js:suggestedStyle,styleToSend,styleHtml,setupControlHtml,splitSetupControl,MODEL_PREFIX,serverDriving; vm-run tabletop.js renderActionBar,toggleAIPlayback,scheduleAutoPlay,loadSeats,setSeatStatus,refresh,pollTable,resumePendingAction,eventsThroughState via piece/functionSource; viewer_identity_harness.mjs; fake actionBarDocument DOM and timers
+APP/tests/seats_ui.test.mjs	seat playback, action bar and reaction lifecycle stay correct	APP/static/tabletop/seats.js:suggestedStyle,styleToSend,styleHtml,setupControlHtml,splitSetupControl,MODEL_PREFIX,serverDriving; vm-run tabletop.js renderActionBar,toggleAIPlayback,scheduleAutoPlay,loadSeats,refresh,pollTable,resumePendingAction,eventsThroughState via piece/functionSource; viewer_identity_harness.mjs; fake actionBarDocument DOM and timers
 APP/tests/setup_models.test.mjs	setup seat and playback failures recover without duplicate fights	APP/static/tabletop/tabletop.js fight-setup/seat/playback slices (create flow, loadSeats, toggleAIPlayback, act) vm-run via the setup harness; render_bindings.mjs; fake DOM and api boundary
 APP/tests/sheetavail2_sheet_rows.test.mjs	Sheet rows: one entry per ability, server reasons, carried copies, order of facts	APP/static/tabletop/entries.js:buildEntries,refuser,readWay,facts
 APP/tests/sheet_hover_dom.test.mjs	hover cards show full text once with one popup and keyboard access	APP/static/tabletop/sheet-tips.js:tipText,tipCard; rules.js:actionHoverText; hovercard.js; newcomer.js
@@ -541,8 +541,8 @@ APP/tests/sol214_wall_rotation.test.mjs	wall pattern rotation, corners and doors
 APP/tests/sol217_wall_runs.test.mjs	wall runs, breaches and joins render correctly on every map	board.js:createBoard; unseal-shapes.js:unsealShapes; object-presentation.js:tableObjectTokens; vm tabletop.js:mapFromState and mapeditor.js setMap projection
 APP/tests/sol219_editor_roofs.test.mjs	roof overrides, styles, undo and save work in the editor	APP/static/tabletop/mapeditor.js:window.mapEditor open/save/undo/redo/roof controls; mapeditor.html; objects_dom_stub installDOM
 APP/tests/sol219_roofs.test.mjs	roof fade, fog and viewer seats reveal correctly	roof-regions.js:detectRoofRegions,insideRoof,roofOpacity,roofSettings; roof-art.js:roofGeometry,roofMarkup,EAVE; board.js:createBoard; fog_view.js:fogViewers; vision.js:perceivedCells,tokenHiddenByFog; vm tabletop mapFromState and mapeditor setMap
-APP/tests/table_speed_automatic.test.mjs	automatic turn start/observe and pause retention behave	tabletop/automatic-turn.js:automaticTurn; vm tabletop.js:loadSeats,setSeatStatus; tabletop play source block
-APP/tests/table_speed_observer.test.mjs	observer clears a stale other-tab run and refreshes	vm tabletop.js:loadSeats,setSeatStatus,scheduleSeatPoll; render_bindings.mjs:disconnectedFightStream
+APP/tests/table_speed_automatic.test.mjs	automatic turn start/observe and pause retention behave	tabletop/automatic-turn.js:automaticTurn; vm tabletop.js:loadSeats; tabletop play source block
+APP/tests/table_speed_observer.test.mjs	observer clears a stale other-tab run and refreshes	vm tabletop.js:loadSeats,scheduleSeatPoll; render_bindings.mjs:disconnectedFightStream
 APP/tests/tabletop_action_availability_and_condition_visibility.test.mjs	housekeeping conditions stay hidden	APP/static/tabletop/live-state.js:shownCondition
 APP/tests/tabletop_concentration.test.mjs	concentration card text, fog boundary and escaping render	concentration.js:concentrationCard,concentrationHelp; vision.js:tokenHiddenByFog
 APP/tests/tabletop_control_handoff.test.mjs	one click hands control to AI and acts, no confirm popup	vm tabletop.js:setControl
@@ -551,11 +551,11 @@ APP/tests/tabletop_event_sync.test.mjs	journal gap, reconnect and malformed feed
 APP/tests/tabletop_target_selection.test.mjs	target picking, roll preview, Escape cancel and full reaction menu work	vm tabletop.js useGroup,onTokenClick,pickTarget,onCellHover,keydown cancel,reactionMenuAnswers,chooseFromList,renderReactions; reaction_card_harness; dice3d rollModeLabel/rollModeHover
 APP/tests/tooltip_digest_dom.test.mjs	AC tooltip card shows equation and conditional bonus once	rules.js:renderTipCard; sheet_view_model.js:TianxiaSheetViewModel.armorCard
 APP/tests/turn_order_chips.test.mjs	turn chips show art, HP and initiative and select on click	vm tabletop.js:renderInitiative,tokenImage
-APP/tests/viewer_covered_turn_guard.test.mjs	covered controls never spend the turn or cancel the open choice	tabletop.js full boot; viewer-identity.js:createViewerStore; viewer_identity_harness actor/IN/OUT/tableState/memoryStorage; objects_dom_stub installDOM
+APP/tests/viewer_covered_turn_guard.test.mjs	before a fighter is chosen no key or button spends a turn	tabletop.js full boot; viewer-identity.js:createViewerStore; viewer_identity_harness actor/IN/OUT/tableState/memoryStorage; objects_dom_stub installDOM
 APP/tests/viewer_identity_dialog.test.mjs	viewer picker, late prompts and recovery never open hidden modals	viewer_identity_harness createTableHarness/functionSource; fight-summary.js,viewer-identity.js,fight-setup-prompt.js; vm tabletop wireReactionDialog/cancel/askReaction plus full tabletop.js boot
-APP/tests/viewer_identity.test.mjs	viewer bindings, owned fighters and summons resolve correctly	viewer-identity.js:createViewerStore,resolveViewerIdentity,isPrimaryFighter,isValidViewId,mintViewId
+APP/tests/viewer_identity.test.mjs	viewer bindings, owned fighters, watched ones and summons resolve correctly	viewer-identity.js:createViewerStore,resolveViewerIdentity,isPrimaryFighter,mintViewId
 APP/tests/viewer_identity_wiring.test.mjs	bindings, roofs, fog and identity handles stay correct across tabs	viewer_identity_harness createTableHarness/tableState/memoryStorage/actor; board.js:createBoard; viewer-identity.js; pending-decision.js:decisionChanged
-APP/tests/viewer_map_choice_guard.test.mjs	covered map pick ignores cancel; recovered square answer sends once	tabletop.js full boot; viewer-identity.js createViewerStore; viewer_identity_harness; objects_dom_stub; board.js CELL
+APP/tests/viewer_map_choice_guard.test.mjs	an optional map pick can be declined, a required one cannot, and one settled elsewhere closes unsent	tabletop.js full boot; viewer-identity.js createViewerStore; viewer_identity_harness; objects_dom_stub; board.js CELL
 APP/tests/walkable_roofs_editor.test.mjs	roof height, climb surface and apertures save and reopen	mapeditor.js full boot; mapeditor.html; objects_dom_stub installDOM; mock fetch
 APP/tests/walkable_roofs_movement_ui.test.mjs	roof routes, quote/commit and reaction loop work in the action bar	vm tabletop.js action/route/commit slices; flight-ui.js,tabletop_bindings.mjs
 APP/tests/walkable_roofs_ui.test.mjs	roof height picker, walk ft and openings update the board	board.js:createBoard; roof-regions.js,flight-ui.js,roof-editor.js; objects_dom_stub installDOM

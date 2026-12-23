@@ -36,7 +36,7 @@ import {tableObjectTokens} from "./object-presentation.js?v=afterimage-ghost-1";
 import {createPrefightRow, renderPrefightList} from "./prefight_row.js?v=variants25-l40";
 import {automaticTurn} from "./automatic-turn.js";
 import {createFightStream} from "./fight-stream.js";
-import {controlOf, decisionsHtml, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving, styleHtml, styleToSend, MODEL_PREFIX, setupControlHtml, splitSetupControl, refreshSetupControl} from "./seats.js?v=setup-models-r2";
+import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving, styleHtml, styleToSend, MODEL_PREFIX, setupControlHtml, splitSetupControl, refreshSetupControl} from "./seats.js?v=setup-models-r2";
 import {createProviderList} from "./provider-list.js";
 import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1";
 import {canAddFighter} from "./limits.js?v=r25";
@@ -46,6 +46,7 @@ import {altitudeVisibilityPolygons, altitudeFogKey, viewerEye} from './fog-altit
 import {DEFAULT_FOG_VIEW, NO_FOG_VIEW, fogOn, fogView, fogViewers} from "./fog_view.js?v=uirel-1";
 import {createViewerStore, isPrimaryFighter, isValidViewId, mintViewId, resolveViewerIdentity} from "./viewer-identity.js?v=uirel-1";
 import {createMapRuler} from "./ruler.js?v=ruler2";
+import {createThinking} from "./thinking.js?v=watch1";
 import {createPhone} from "./phone.js?v=phone1";
 
 // The shared hover card.
@@ -200,7 +201,7 @@ async function loadDice() {
   try {
     const module = await import('./dice3d.js?v=rollreason1');
     app.diceThemes = module.THEMES || {};
-    app.dice = module.createDiceTray({theme: diceTheme(), durationMs: 700});
+    app.dice = module.createDiceTray({theme: diceTheme(), durationMs: 700, area: () => [$(".tt-stage").getBoundingClientRect().right, phone.floor()]});
     app.rollLocal = module.rollLocal;
   } catch (error) {
     console.info("3D dice unavailable", error);
@@ -220,12 +221,12 @@ const teamIndex = actor => Number(actor?.team_index ?? 0);
 // submit through the engine's manual path but keep their own action controls.
 const isManualActor = actor => ["MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"].includes(actor?.controller) && !modelOwner(app.seatStatus, actor);
 const automaticSlot = actor => actor && actor.active === false;
-// Global controller choice and this screen's identity are separate. Fog and roofs
-// share one resolver over the complete roster, including inactive/off-map owners.
+// Whose eyes this screen sees through, whoever plays them. Fog and roofs share one resolver over the complete roster,
+// including inactive/off-map owners. Who may press a fighter's buttons is isManualActor and playsHere.
 const isOwnedActor = actor => currentViewer().isOwned(actor);
 
 function currentViewer() {
-  return resolveViewerIdentity(app.matchId ? viewerStore.read(app.matchId) : null, presentation()?.actors || [], app.seatStatus);
+  return resolveViewerIdentity(app.matchId ? viewerStore.read(app.matchId) : null, presentation()?.actors || []);
 }
 
 function isGMView() {
@@ -246,31 +247,6 @@ function waitingFor(prompt) {
   return !prompt || answersHere(prompt) ? "" : `Waiting for ${playerOf(actorById(prompt.context.reactor_id)).display_name}…`;
 }
 
-function suspendViewerDialogs() {
-  // A hidden showModal dialog would still make the page inert. Close only its
-  // presentation; keep the exact outstanding answer promise and its handlers.
-  const reaction = $("#ttReaction");
-  if (reaction?.open) {
-    app.viewerSuspendedReaction = {waiting: app.waitingReaction, finish: app.finishReaction, matchId: app.matchId};
-    reaction.close();
-  }
-  for (const id of ["#ttSummary", "#ttSeat", "#ttSeatLog"]) {
-    const dialog = $(id);
-    if (dialog?.open) dialog.close();
-  }
-  hoverCard.close();
-}
-
-function resumeViewerDialogs() {
-  const held = app.viewerSuspendedReaction;
-  if (!held || !currentViewer().ready) return;
-  app.viewerSuspendedReaction = null;
-  if (held.matchId !== app.matchId || held.waiting !== app.waitingReaction
-      || held.finish !== app.finishReaction || !held.finish) return;
-  const reaction = $("#ttReaction");
-  if (reaction && !reaction.open) reaction.showModal();
-}
-
 function resetViewerPresentation() {
   const count = (board.map?.width || 0) * (board.map?.height || 0);
   app.explored = count ? new Uint8Array(count) : null;
@@ -279,27 +255,26 @@ function resetViewerPresentation() {
   app.selected.clear();
   app.lastTarget = null;
   document.body.classList.add("is-viewer-pending");
-  suspendViewerDialogs();
+  for (const id of ["#ttSummary", "#ttSeat"]) $(id)?.close?.();
+  hoverCard.close();
   board.closeHoverCard();
 }
 
 function renderViewerIdentity(view = currentViewer()) {
   const names = view.primaryActors.map(actor => actor.display_name || "Unnamed fighter");
   const label = view.status === "gm" ? "Game Master"
-    : view.status === "player" ? names.join(", ") : "Choose your fighters";
+    : view.status === "player" ? names.join(", ") : "Nobody yet";
   const status = $("#ttViewerStatus");
   if (status) status.textContent = `Viewing as: ${label}`;
   const gate = $("#ttViewerGateText");
   if (gate) gate.textContent = !app.matchId ? "Open a fight to choose your view."
-    : view.status === "stale" ? "Your saved fighter choice no longer matches this fight. Choose your fighters again."
-    : view.reason === "seats-unavailable" ? "Checking who plays these fighters. The map stays covered until their controls are known."
-    : "Which fighters do you play on this screen? Choose My fighters to see through their eyes.";
+    : view.status === "stale" ? "The fighters you chose are no longer in this fight. Choose again."
+    : "Choose the fighters you play or watch. You see the map through their eyes.";
   if (!view.ready) document.body.classList.add("is-viewer-pending");
-  const change = $("#ttViewerChange"), choose = $("#ttViewerGateChoose"), another = $("#ttViewerAnother"), retry = $("#ttViewerRetry");
+  const change = $("#ttViewerChange"), choose = $("#ttViewerGateChoose"), another = $("#ttViewerAnother");
   if (change) change.disabled = !app.state;
   if (choose) choose.disabled = !app.state;
   if (another) another.disabled = !app.matchId;
-  if (retry) retry.hidden = view.reason !== "seats-unavailable";
   const roofs = $("#ttRoofs");
   if (roofs) { roofs.disabled = view.status !== "gm"; roofs.hidden = view.status !== "gm"; }
   setFogPicker();
@@ -346,6 +321,7 @@ function applyViewerChange() {
     renderActionBar();
     broadcastActors();
     renderPip();
+    showThinking();
     resumeServerPrompt(app.state);
   } else renderViewerIdentity();
 }
@@ -353,7 +329,7 @@ function applyViewerChange() {
 function savePlayerView(ids) {
   const picker = app.viewerPicker || {matchId: app.matchId, roster: presentation()?.actors || []};
   const candidate = {version: 1, role: "player", actor_ids: ids};
-  if (resolveViewerIdentity(candidate, picker.roster, null).status !== "player") {
+  if (resolveViewerIdentity(candidate, picker.roster).status !== "player") {
     toast("Choose at least one fighter still in this fight.", true);
     return false;
   }
@@ -399,7 +375,7 @@ function openViewerPicker(selectedIds = null) {
   if (selectedIds || !dialog.open || rows.length !== choices.children.length || rows.some((row, i) => !row.isEqualNode(choices.children[i]))) choices.replaceChildren(...rows);
   const note = $("#ttViewerPickerNote");
   if (note) note.textContent = roster.length
-    ? "Your summoned creatures come along. A fighter played by AI or a model shows you nothing until you play them again."
+    ? "Their summoned creatures come along."
     : "This fight has no fighters to choose. The Game Master view shows the whole map.";
   const apply = $("#ttViewerApply");
   if (apply) apply.disabled = !roster.length;
@@ -483,7 +459,6 @@ async function loadMatch(matchId) {
   app.menu = null;
   app.viewerKey = "";
   app.viewerPromptKey = "";
-  app.viewerDeferredPrompt = false;
   resetViewerPresentation();
   const binding = viewerStore.read(matchId);
   app.fog = binding?.role === "gm" ? NO_FOG_VIEW : (viewerStore.readFog(matchId) || DEFAULT_FOG_VIEW);
@@ -532,10 +507,8 @@ async function loadMatch(matchId) {
     appendFeed(everything.events);
     if (pickerSelection) openViewerPicker(pickerSelection);
     app.loadingMatch = null;
-    if (app.state?.pending_action) {
-      if (currentViewer().ready) await resumePendingAction(app.state.pending_action, true);
-      else app.viewerDeferredPrompt = true;
-    }
+    // With nobody chosen yet the question waits: choosing fighters asks it (applyViewerChange).
+    if (app.state?.pending_action && currentViewer().ready) await resumePendingAction(app.state.pending_action, true);
     loaded = isCurrent() && Boolean(app.state);
   } catch (error) {
     if (!isCurrent()) return false;
@@ -572,7 +545,7 @@ function closeLoadedFight() {
   app.mapPick?.close?.("DECLINE");
   closeChoice();
   app.viewerPicker = null;
-  for (const id of ["#ttSeat", "#ttSeatLog", "#ttSummary", "#ttViewerPicker"]) {
+  for (const id of ["#ttSeat", "#ttSummary", "#ttViewerPicker"]) {
     const dialog = $(id);
     if (dialog?.open) dialog.close();
   }
@@ -591,7 +564,7 @@ function closeLoadedFight() {
   board.setMovementExplanation(null);
   board.setFog(null);
   app.chips.clear();
-  for (const id of ["#ttInitiative", "#ttFeed"]) $(id).replaceChildren();
+  for (const id of ["#ttInitiative", "#ttFeed", "#ttThinking"]) $(id).replaceChildren();
   $("#ttMatchName").textContent = "No fight open";
   $("#ttRound").textContent = "";
   $("#ttFeedJump").hidden = true;
@@ -714,6 +687,7 @@ function render(state, {fit = false} = {}) {
   renderInspector();
   renderActionBar();
   phone.update();
+  showThinking();
   renderItemsPanel();  // the Items panel follows the fight (it closes when it isn't your fighter's turn)
   scheduleAutoPlay();
   renderHighlights({tokens: false});
@@ -791,7 +765,7 @@ function requestDeferredMenu(state = app.state) {
 }
 
 // The creatures whose perception the chosen Fog view shows (fog_view.js): this
-// screen's bound eligible fighters, their allies, or explicitly chosen tokens.
+// screen's chosen fighters, their allies, or explicitly chosen tokens.
 // Shared perception follows the bound fighters' sides without granting ownership.
 function fogAudience() {
   const view = currentViewer();
@@ -1090,7 +1064,6 @@ function renderTokens() {
   // This is the only release of the HTML's initial cover, after tokens, fog and
   // roofs all reflect the same validated identity in this synchronous render.
   document.body.classList.toggle("is-viewer-pending", !currentViewer().ready);
-  resumeViewerDialogs();
 }
 
 // Lasting zones (owner 2026-09-27): each drawn with its own material, haze, darkness or light,
@@ -1158,11 +1131,11 @@ function movementLeft(actor) {
   return walking + (actor.fly_speed_ft ? ` · fly up to ${actor.flying_movement_remaining_ft} ft` : "");
 }
 
-// Whose sheet the panel shows: the fighter you play now; on another turn your own; with none of your own, whoever acts.
+// Whose sheet the panel shows: whichever of your fighters acts now; on another turn the last one; with none of your own, whoever acts.
 function panelActor() {
   const current = actorById(presentation()?.current_actor_id);
   if (app.menu) return actorById(app.menu.actor_id);
-  const own = current && isManualActor(current) && isOwnedActor(current) ? [current] : actors().filter(isOwnedActor);
+  const own = isOwnedActor(current) ? [current] : actors().filter(isOwnedActor);
   return own.find(actor => actor.entity_id === app.panelId) || own[0] || current;
 }
 
@@ -1215,7 +1188,6 @@ function showCreature(place, actor, plate, body) {
   if (shown.drawn === drawn) return;
   shown.drawn = drawn;
   controls.innerHTML = `${playedByHtml(app.providers)}
-    ${seat ? `<button class="tt-link" type="button" data-seat-log>What it decided</button>` : ""}
     <p>${escapeHtml(actor.ai_label || "AI: Tricky")}, in this fight only</p>
     <span class="tt-control" role="group" aria-label="How the AI plays">
       <button class="tt-tool" type="button" data-ai-tier="TRICKY">Tricky</button>
@@ -1244,7 +1216,6 @@ function showCreature(place, actor, plate, body) {
       } catch (error) { toast(error.message, true); }
     });
   }
-  controls.querySelector("[data-seat-log]")?.addEventListener("click", openSeatLog);
 }
 
 function escapeHtml(text) {
@@ -1341,11 +1312,6 @@ function refreshSetupProviders(state) {
 
 // The fight's seats and whether a model is deciding right now. Cheap and read-only; it also wakes the server's
 // runner for a model turn, so a model fighter keeps playing while this table is open.
-function setSeatStatus(status) {
-  app.seatStatus = status;
-  if (app.state && reconcileViewerIdentity()) renderTokens();
-}
-
 async function loadSeats(pushed = null) {
   if (!app.matchId) return;
   const matchId = app.matchId, request = ++seatReadSequence;
@@ -1353,7 +1319,7 @@ async function loadSeats(pushed = null) {
   try {
     const status = pushed || await api(`/api/tabletop/matches/${enc(matchId)}/seat-status`);
     if (isCurrent()) {
-      setSeatStatus(status);
+      app.seatStatus = status;
       if (status.paused || status.status === "ERROR") app.userPaused = true;
       else if (status.running) app.userPaused = false;
       // An idle read must not clear a local stop after an uncertain POST.
@@ -1364,11 +1330,7 @@ async function loadSeats(pushed = null) {
         scheduleSeatPoll();
       }
     }
-  } catch {
-    // A model seat is projected through the engine's MANUAL path. Without the
-    // seat read, treating it as human would expose another controller's view.
-    if (isCurrent()) setSeatStatus(null);
-  }
+  } catch { /* what was last known stays until the next read */ }
 }
 
 function modelTurnNow() {
@@ -1408,7 +1370,6 @@ function resumeServerPrompt(state) {
   const key = JSON.stringify([pending.method, pending.request, pending.reaction.context]);
   if (app.promptInFlight === key) return;
   app.promptInFlight = key;
-  app.viewerDeferredPrompt = false;
   Promise.resolve(resumePendingAction(pending)).catch(() => {}).finally(() => {
     if (app.promptInFlight === key) app.promptInFlight = null;
     scheduleSeatPoll();
@@ -1471,22 +1432,10 @@ function openSeatPicker(actorId) {
   if (!dialog.open) dialog.showModal();
 }
 
-async function openSeatLog() {
-  const dialog = $("#ttSeatLog");
-  if (!dialog || !app.matchId) return;
-  $("#ttSeatLogBody").innerHTML = `<p class="tt-muted">Loading…</p>`;
-  if (!dialog.open) dialog.showModal();
-  try {
-    const rows = (await api(`/api/tabletop/matches/${enc(app.matchId)}/seat-decisions?limit=30`)).decisions || [];
-    const names = id => (presentation()?.actors || []).find(a => a.entity_id === id)?.display_name || "A fighter";
-    $("#ttSeatLogBody").innerHTML = decisionsHtml(rows, names);
-  } catch (error) { $("#ttSeatLogBody").innerHTML = `<p class="tt-muted">${escapeHtml(error.message)}</p>`; }
-}
-
 function renderActionBar() {
   const bar = $("#ttActionBar");
   const p = presentation();
-  if (p && !currentViewer().ready) { bar.textContent = "Choose My fighters to open your view."; return; }
+  if (p && !currentViewer().ready) { bar.textContent = "Choose fighters to open your view."; return; }
   if (!p) { bar.innerHTML = `<div class="tt-ab-who"><strong>No fight open</strong><span class="tt-muted">Start one, or open a saved one.</span></div><div class="tt-ab-auto"><button class="tt-tool tt-primary" type="button" data-lobby>Fights</button></div>`; bar.querySelector("[data-lobby]").addEventListener("click", openLobby); return; }
   if (p.terminal) {
     const result = p.terminal_result || {};
@@ -1506,18 +1455,18 @@ function renderActionBar() {
   if (modelSeatOwner) {
     const seat = app.seatStatus.seats[modelSeatOwner];
     bar.innerHTML = `<div class="tt-ab-who"><strong></strong><span class="tt-muted"></span></div>
-      <div class="tt-ab-auto"><button class="tt-tool tt-primary" type="button" data-play>${aiPlaying ? "Pause" : "Play AI turns"}</button><button class="tt-tool" type="button" data-seat-log>What it decided</button></div>`;
+      <div class="tt-ab-auto"><button class="tt-tool tt-primary" type="button" data-play>${aiPlaying ? "Pause" : "Play AI turns"}</button></div>`;
     bar.querySelector("strong").textContent = current?.display_name || "—";
     bar.querySelector(".tt-muted").textContent = app.seatStatus.paused ? "Paused"
       : app.seatStatus.status === "DECIDING"
       ? `is deciding… (played by ${providerLabel(app.providers, seat.provider_id)})`
       : `is played by ${providerLabel(app.providers, seat.provider_id)}`;
-    bar.querySelector("[data-seat-log]").addEventListener("click", openSeatLog);
     bar.querySelector("[data-play]").addEventListener("click", toggleAIPlayback);
     return;
   }
   if (!mine && isManualActor(current) && !automaticSlot(current)) {
-    bar.replaceChildren(h("div", {class: "tt-ab-who"}, h("strong", null, current.display_name), h("span", {class: "tt-muted"}, "is choosing…")));
+    bar.replaceChildren(h("div", {class: "tt-ab-who"}, h("strong", null, current.display_name), h("span", {class: "tt-muted"}, "is choosing…")),
+      h("div", {class: "tt-ab-auto"}, h("button", {type: "button", class: "tt-tool", onclick: () => openViewerPicker()}, "Choose fighters")));
     return;
   }
   if (!mine) {
@@ -1526,7 +1475,7 @@ function renderActionBar() {
       <div class="tt-ab-auto">
         <button class="tt-tool" type="button" data-step title="Run automatic turns until a player must choose (S)">Run turn</button>
         <button class="tt-tool tt-primary" type="button" data-play>${aiPlaying ? "Pause" : "Play AI turns"}</button>
-        <button class="tt-tool" type="button" data-take title="Play this fighter yourself from now on">Take control</button>
+        ${playsHere(current) ? `<button class="tt-tool" type="button" data-take title="Play this fighter yourself from now on">Take control</button>` : ""}
         <label class="tt-select-label">Speed <input type="range" min="0" max="1.5" step="0.1" data-speed title="Movement playback speed; AI decisions do not wait for animation"></label>
       </div>`;
     bar.querySelector("strong").textContent = current?.display_name || "—";
@@ -1537,13 +1486,14 @@ function renderActionBar() {
     const speed = bar.querySelector("[data-speed]");
     speed.value = String(1.5 - app.speed);
     speed.addEventListener("input", () => { app.speed = 1.5 - Number(speed.value); });
-    bar.querySelector("[data-take]").addEventListener("click", () => setControl(p.current_actor_id, "MANUAL"));
+    bar.querySelector("[data-take]")?.addEventListener("click", () => setControl(p.current_actor_id, "MANUAL"));
     if (automaticSlot(current)) {
       bar.querySelector(".tt-muted").textContent = "is down; this turn passes automatically";
       bar.querySelector("[data-step]").title = "Advance this turn (S)";
       bar.querySelector("[data-play]").textContent = aiPlaying ? "Pause" : "Advance turns";
       if (serverAI && app.seatStatus.paused) bar.querySelector(".tt-muted").textContent = "Paused";
-      bar.querySelector("[data-take]").disabled = true;
+      const take = bar.querySelector("[data-take]");
+      if (take) take.disabled = true;
     }
     return;
   }
@@ -1949,7 +1899,7 @@ function mapPickChoice(prompt) {
     setMapPick({cells, options, altitudes, prompt, positions, cursors, close,
       selected: new Set(), allow_decline: Boolean(choice.allow_decline)});
     app.mapPick.choose = id => {
-      if (app.mapPick?.close !== close || app.mapPick.cancelling || !currentViewer().ready) return;
+      if (app.mapPick?.close !== close || app.mapPick.cancelling) return;
       if (choice.maximum <= 1) return close({selection: 'USE', option_ids: [id]});
       const selected = app.mapPick.selected;
       if (selected.has(id)) selected.delete(id);
@@ -1961,9 +1911,7 @@ function mapPickChoice(prompt) {
       actor_id: snapshot?.chooser_id || prompt.context?.reactor_id || ""};
     broadcastActors();
     const skip = choice.allow_decline ? {label: pick.cancel_label || 'Skip this choice',
-      // A covered table still shows the last hint. Its skip button is player input, so it answers
-      // nothing until the view is available again (remote cleanup still calls close directly).
-      onClick: () => { if (currentViewer().ready) close('DECLINE'); }} : null;
+      onClick: () => close('DECLINE')} : null;
     app.declineReaction = skip ? declineHere : null;
     const text = mapPickContext(prompt);
     // Shown again after each selection: the hint names the count and lists the choices that are not squares.
@@ -1986,7 +1934,7 @@ function mapPickChoice(prompt) {
         done.type = 'button'; done.textContent = 'Confirm selection';
         done.disabled = app.mapPick.selected.size < choice.minimum;
         done.addEventListener('click', () => {
-          if (!currentViewer().ready || done.disabled || app.mapPick?.close !== close || app.mapPick.cancelling) return;
+          if (done.disabled || app.mapPick?.close !== close || app.mapPick.cancelling) return;
           close({selection: 'USE', option_ids: [...app.mapPick.selected]});
         });
         $('#ttHint').appendChild(done);
@@ -2000,9 +1948,7 @@ function mapPickChoice(prompt) {
 
 function answerMapPick(cell, targetId = null) {
   const pick = app.mapPick;
-  // The cover retains the exact picker/continuation. Check at settlement, not
-  // only when it opens: keyboard, hint and board callbacks can outlive a view.
-  if (!pick || pick.cancelling || !currentViewer().ready) return false;
+  if (!pick || pick.cancelling) return false;
   const option = (targetId && pick.prompt.choice.options.find(row => row.target_id === targetId))
     || pick.options.get(`${cell.x},${cell.y}`);
   if (!option) return false;
@@ -2028,10 +1974,7 @@ function answerMapPick(cell, targetId = null) {
 
 // Esc and Cancel go through the ability's cancel rule; an optional square is skipped by its own button.
 function cancelMapPick() {
-  // This is user input. Remote supersession/cleanup uses pick.close directly
-  // and must still be able to retire an obsolete choice while covered.
-  if (!app.mapPick || !currentViewer().ready) return;
-  cancelAbilityChoice();
+  if (app.mapPick) cancelAbilityChoice();
 }
 
 // A fresh board selection takes priority; otherwise keep the last explicitly aimed-at target for combos.
@@ -2039,10 +1982,8 @@ function preferredTargets() {
   return app.selected.size ? [...app.selected] : (app.lastTarget ? [app.lastTarget] : []);
 }
 
-// The cover hides the map and every control with it, but key presses and late callbacks still
-// arrive here and the last menu stays on the page. A user action made while the view is unavailable
-// would spend a turn the player cannot see, so it is refused here. Remote cleanup retires its own
-// choices without coming through this path, and automatic AI driving never does either.
+// Until somebody is chosen the map is covered, but a character sheet in another window still has its buttons.
+// A press there would spend a turn nobody at this table can see, so it is refused here.
 function refuseCoveredView() {
   if (currentViewer().ready) return false;
   toast("The fight is covered right now. Nothing was sent.", true);
@@ -2635,10 +2576,7 @@ function showChoiceDialog(prompt) {
         button.onclick = declineHere;
       }
     }
-    // Register even a newly arriving prompt with the identity lifecycle. Its
-    // answer/handlers stay pending while covered, just like an open suspension.
-    app.viewerSuspendedReaction = {waiting: app.waitingReaction, finish: done, matchId: app.matchId};
-    resumeViewerDialogs();
+    if (!dialog.open) dialog.showModal();
   });
 }
 
@@ -2655,8 +2593,7 @@ function askReactionInput(prompt) {
     const done = answer => { cleanup?.(); dialog.close(); resolve(answer); };
     cleanup = wireReactionDialog(dialog, done, () => done("DECLINE"));
     dialog.querySelectorAll("[data-answer]").forEach(button => { button.onclick = () => done(button.dataset.answer); });
-    app.viewerSuspendedReaction = {waiting: app.waitingReaction, finish: done, matchId: app.matchId};
-    resumeViewerDialogs();
+    if (!dialog.open) dialog.showModal();
   });
 }
 
@@ -2802,8 +2739,7 @@ function askReactionMenu(prompt) {
       button.hidden = button.dataset.answer === "USE";
       if (!button.hidden) { button.textContent = "Skip"; button.onclick = decline; }
     });
-    app.viewerSuspendedReaction = {waiting: app.waitingReaction, finish, matchId: app.matchId};
-    resumeViewerDialogs();
+    if (!dialog.open) dialog.showModal();
   });
 }
 
@@ -2826,7 +2762,6 @@ async function askReaction(prompt, reserved = false) {
   });
   app.waitingReaction = waiting;
   const close = () => {
-    if (app.viewerSuspendedReaction?.waiting === waiting) app.viewerSuspendedReaction = null;
     app.finishReaction?.("DECLINE");
     app.finishReaction = null;
     app.declineReaction = null;
@@ -2836,11 +2771,11 @@ async function askReaction(prompt, reserved = false) {
   try {
     for (;;) {
       const here = answersHere(prompt);
-      // Another fighter chosen under My fighters can move this question to or from this screen.
+      // Choosing other fighters can move this question to or from this screen.
       const moved = new Promise(resolve => {
         waiting.viewChanged = () => { if (currentViewer().ready && answersHere(prompt) !== here) resolve(waiting); };
       });
-      if (!here) hint(waitingFor(prompt), () => openViewerPicker(), "My fighters");
+      if (!here) hint(waitingFor(prompt), () => openViewerPicker(), "Choose fighters");
       const answer = await Promise.race([moved, superseded, ...(here ? [askReactionInput(prompt)] : [])]);
       if (!here) hint(null);
       if (answer !== waiting) return answer;
@@ -2889,7 +2824,7 @@ async function withReactions(send, choice = app.abilityChoice, {reserved = false
 // A reload has no withReactions closure, so continue from the exact saved request and prompt.
 async function resumePendingAction(pending, reserved = false, present = true) {
   if (!pending?.request || !pending?.reaction || (app.busy && !reserved)) return;
-  if (!currentViewer().ready) { app.viewerDeferredPrompt = true; return; }
+  if (!currentViewer().ready) return;
   app.busy = true;
   try {
     const reactions = [...(pending.reactions || [])];
@@ -3090,9 +3025,6 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
   try { await Promise.race([synchronizePresets(), choice.cancellation]); }
   catch (error) { toast(error.message, true); return false; }
   if (choice.cancelled || app.abilityChoice !== choice || app.matchId !== choiceMatchId) return false;
-  // The view can go covered during that await (a failed seat read reconciles the viewer).
-  // Recheck here, immediately before the request, so nothing reaches /act unseen.
-  if (refuseCoveredView()) return false;
   if (versionBefore !== app.state?.menu?.state_version) {
     if (composition) { toast("The fight changed. Choose your options again.", true); return false; }
     if (oldMenu?.actor_id !== app.state?.menu?.actor_id) {
@@ -3140,7 +3072,6 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
         destination: deferred.destination, movement_mode: deferred.movement_mode,
       }}), choice.cancellation]);
       if (choice.cancelled || app.abilityChoice !== choice) return false;
-      if (refuseCoveredView()) return false;
       if (app.matchId !== actionMatchId || app.state?.menu?.decision_id !== menu.decision_id
           || app.state?.menu?.state_version !== menu.state_version) {
         toast('The fight changed. Choose where to move again.', true); return false;
@@ -3166,9 +3097,7 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
         api(`${base}/movement-path/preview`, {body: quoteRequest}), choice.cancellation,
       ]);
       if (choice.cancelled) return false;
-      // Quoting is read-only, but the local view or active decision can change
-      // during the round trip. Recheck before committing any deliberate fall.
-      if (refuseCoveredView()) return false;
+      // Quoting is read-only, but the active decision can change during the round trip.
       if (app.matchId !== actionMatchId || app.state?.menu?.decision_id !== menu.decision_id
           || app.state?.menu?.state_version !== menu.state_version) {
         toast('The fight changed. Choose where to jump down again.', true); return false;
@@ -3280,7 +3209,7 @@ async function play() {
       observe: () => fightStream.observeStatus(() => api(`/api/tabletop/matches/${enc(matchId)}/seat-status`)),
       wait: sleep,
       current: () => app.matchId === matchId && app.automaticRun === run,
-      status: value => { setSeatStatus(value); app.userPaused = Boolean(value.paused); },
+      status: value => { app.seatStatus = value; app.userPaused = Boolean(value.paused); },
     });
     if (result?.status === "ERROR") {
       app.userPaused = true;
@@ -3306,15 +3235,9 @@ function hasManualFighter() {
   return (presentation()?.actors || []).some(actor => actor.active !== false && isManualActor(actor));
 }
 
-// A phone plays the fighters chosen on it; a computer may also be the table for every fighter that people play.
+// A screen plays only the fighters chosen on it; the Game Master, and a computer that has chosen nobody, plays them all.
 function playsHere(actor) {
-  return !phone.on || isGMView() || isOwnedActor(actor);
-}
-
-// Whether this view has an eligible fighter, including an inactive bound owner.
-// An empty result never grants Game Master visibility.
-function playsAFighterHere() {
-  return (presentation()?.actors || []).some(actor => isOwnedActor(actor));
+  return isGMView() || isOwnedActor(actor) || !phone.on && !currentViewer().ready;
 }
 
 function scheduleAutoPlay() {
@@ -3721,6 +3644,28 @@ $("#ttFeed").addEventListener("scroll", event => {
   else if (!feedFollow.on) showNewest();
 }, {passive: true});
 $("#ttFeedJump").addEventListener("click", showNewest);
+// The other page of the same panel: what the computer's fighters you watch, or as the Game Master any of them, thought.
+const thinkers = () => actors().filter(actor => (isGMView() || isOwnedActor(actor)) && (!isManualActor(actor) || modelOwner(app.seatStatus, actor)));
+const updateThinking = createThinking({list: $("#ttThinking"), state: () => app.state, fighters: () => thinkers().map(actor => actor.entity_id),
+  nameOf: id => actorById(id)?.display_name || "A fighter",
+  read: (match, query) => api(`/api/tabletop/matches/${enc(match)}/seat-decisions?${query}`)});
+function showThinking() {
+  const some = thinkers().length > 0;
+  $("#ttThinkingTab").hidden = !some;
+  $("#ttThinkingOpen").hidden = !some;
+  if (!some && $(".tt-story").dataset.page === "thinking") return openPage("story");
+  void updateThinking();
+}
+function openPage(page) {
+  $(".tt-story").dataset.page = page;
+  for (const button of document.querySelectorAll(".filter[data-page]")) button.setAttribute("aria-pressed", String(button.dataset.page === page));
+  void updateThinking(true);
+}
+for (const button of document.querySelectorAll(".filter[data-page]")) button.addEventListener("click", () => openPage(button.dataset.page));
+// The buttons that open the panel say which page they mean; the panel is on screen once the click is over.
+$("#ttSaid").addEventListener("click", () => openPage("story"));
+$("#ttThinkingOpen").addEventListener("click", () => setTimeout(() => { openPage("thinking"); phone.frame(); }));
+$("#ttStoryOpen").addEventListener("click", () => setTimeout(updateThinking, 0));
 new ResizeObserver(() => { if (feedFollow.on) showNewest(); }).observe($("#ttFeed"));
 
 // All callers (actions, AI and refresh) share one playback queue. Overlapping event
@@ -4562,7 +4507,6 @@ $("#ttFog").addEventListener("change", async event => {
 });
 $("#ttViewerChange").addEventListener("click", openViewerPicker);
 $("#ttViewerGateChoose").addEventListener("click", openViewerPicker);
-$("#ttViewerRetry").addEventListener("click", async () => { await loadSeats(); await refresh({observe: true}); });
 $("#ttViewerApply").addEventListener("click", () => {
   const ids = [...$("#ttViewerChoices").querySelectorAll("input")].filter(input => input.checked).map(input => input.value);
   savePlayerView(ids);
@@ -4639,7 +4583,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "f" || event.key === "F") toggleFullscreen();
   else if (event.key === "p" || event.key === "P") $("#ttPanels").click();
   // A covered view swallows these shortcuts instead of acting on a hidden turn. Space is left
-  // unprevented on purpose so it still presses the focused Retry button.
+  // unprevented on purpose so it still presses the focused button.
   else if ((event.key === " " || event.code === "Space") && app.menu?.end_turn && currentViewer().ready) { event.preventDefault(); actOnce(app.menu.end_turn); }
   else if ((event.key === "s" || event.key === "S") && app.state && !app.menu && !presentation()?.terminal && currentViewer().ready) autoStep();
   else if (event.key === "+" || event.key === "=") board.zoomBy(1.2);

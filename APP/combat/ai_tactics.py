@@ -309,7 +309,7 @@ def choice_explanation(context, candidate, score):
         else:
             purpose = "prepare a useful effect or help a creature that needs it"
     else:
-        purpose = "follow this creature's combat priorities"
+        purpose = score.components[0].explanation.rstrip(".")  # one rule settled the choice: its own words
     play = next((p.explanation for p in score.components if p.component == "mastermind_play"), "")
     return (play + " " if play else "") + f"{dao_note(context)}. Chose {candidate.display_name}: {purpose}."
 

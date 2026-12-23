@@ -5,15 +5,13 @@ import {disconnectedFightStream} from './render_bindings.mjs';
 const desktop = fs.readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
 const opening = desktop.indexOf('async function loadSeats(');
 const loadSource = desktop.slice(opening, desktop.indexOf('\n}', opening) + 2);
-const setterStart = desktop.indexOf('function setSeatStatus(');
-const setterSource = desktop.slice(setterStart, desktop.indexOf('\n}', setterStart) + 2);
 const scheduleStart = desktop.indexOf('function scheduleSeatPoll()');
 const scheduleSource = desktop.slice(scheduleStart, desktop.indexOf('\n}', scheduleStart) + 2);
 
 const app = {matchId: 'm', state: {}, seatStatus: {running: true}, playing: true, busy: false, automaticRun: false};
 let tick, refreshes = 0, reads = 0;
 const client = Function('app', 'api', 'enc', 'reconcileViewerIdentity', 'renderTokens', 'presentation', 'serverDriving', 'clearTimeout', 'setTimeout', 'refresh', 'fightStream',
-  'let seatReadSequence=0;\n' + setterSource + '\n' + loadSource + '\n' + scheduleSource + '\nreturn {loadSeats, scheduleSeatPoll};')(
+  'let seatReadSequence=0;\n' + loadSource + '\n' + scheduleSource + '\nreturn {loadSeats, scheduleSeatPoll};')(
     app,
     async () => (++reads === 1 ? {paused: false, running: true, status: 'RUNNING'} : {paused: false, running: false, status: 'IDLE'}),
     encodeURIComponent,

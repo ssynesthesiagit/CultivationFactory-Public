@@ -126,7 +126,7 @@ function harness(prompts) {
     objectById: () => null, presentation: () => app.state.presentation,
     visibility: () => null, unseenByViewers: () => false, teamIndex: () => 0, isManualActor: () => true,
     currentViewer, isOwnedActor: actor => currentViewer().isOwned(actor), isGMView: () => currentViewer().status === 'gm',
-    roofAudience: () => [], fogAudience: () => [], reconcileViewerIdentity: () => false, resumeViewerDialogs() {},
+    roofAudience: () => [], fogAudience: () => [], reconcileViewerIdentity: () => false,
     squareFogDebug: () => false, visibleCells: () => [], rememberedCells: () => null,
     shownCondition: () => false, tableObjectTokens: () => [],
     lineOfSight: () => true, enc: value => value, api,
@@ -135,7 +135,7 @@ function harness(prompts) {
   };
   const code = [
     // LIVE renderTokens also calls this helper; these picker fixtures use fog off.
-    slice('const playerOf = ', 'function suspendViewerDialogs()'),
+    slice('const playerOf = ', 'function resetViewerPresentation()'),
     slice('function costNow(prompt)', '// What is asked and what it costs'),
     slice('function otherQuestion()', 'function pendingChoiceText()'),
     slice('function fogGeometry(seen)', '// Invisible or Hidden'),

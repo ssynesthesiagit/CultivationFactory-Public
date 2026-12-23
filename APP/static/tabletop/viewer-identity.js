@@ -4,7 +4,6 @@
 
 const VERSION = 1;
 const PLAYER_FOG = new Set(['own', 'team', 'selected']);
-const MANUAL_MODES = new Set(['MANUAL', 'SUGGESTED', 'MANUAL_AI_BRIDGE']);
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isActorId = value => typeof value === 'string' && value.length > 0 && value.length <= 240
   && value.trim() === value && !/[\u0000-\u001f\u007f]/.test(value);
@@ -113,60 +112,26 @@ export function createViewerStore({viewId = mintViewId(), storage = null} = {}) 
   return {viewId, read, bindPlayer, bindGM, readFog, writeFog};
 }
 
-// Resolve against the FULL current roster, including inactive and off-map owners.
-// Call again after every state/controller refresh. Ownership uses canonical rows by
-// ID, so the same predicate accepts playback copies carrying temporary positions.
-// Actor activity/presence/position restrict fog or roof audiences in their callers;
-// inactive manual owners remain available to the existing fallen-fighter fog fallback.
-export function resolveViewerIdentity(binding, roster, seatStatus) {
+// Whose eyes this screen sees through: the chosen fighters and everything they own, whoever plays them. Who may press a
+// fighter's buttons is a different question, answered by its controller. Resolve against the full current roster: a
+// fallen or off-map owner still owns its summons, and callers filter activity and position for their own audience.
+export function resolveViewerIdentity(binding, roster) {
   const ownedIds = new Set(), teams = new Set();
   const result = {
-    status: binding == null ? 'unbound' : 'stale', reason: binding == null ? 'choose-fighters' : 'invalid-binding',
-    role: 'player', ready: false, primaryActors: [], ownedIds, teams,
+    status: binding == null ? 'unbound' : 'stale', role: 'player', ready: false, primaryActors: [], ownedIds, teams,
     isOwned: actorOrId => ownedIds.has(typeof actorOrId === 'string' ? actorOrId : actorOrId?.entity_id),
   };
   const chosen = validBinding(binding);
   if (!chosen) return result;
-  if (chosen.role === 'gm') return {...result, status: 'gm', reason: null, role: 'gm', ready: true};
-  if (!Array.isArray(roster)) return {...result, reason: 'roster-unavailable'};
-
-  const byId = new Map(), ambiguous = new Set();
+  if (chosen.role === 'gm') return {...result, status: 'gm', role: 'gm', ready: true};
+  const byId = new Map(roster.map(actor => [actor.entity_id, actor]));
+  const primaryActors = chosen.actor_ids.map(id => byId.get(id));
+  if (!primaryActors.every(isPrimaryFighter)) return result;
   for (const actor of roster) {
-    if (!isObject(actor) || !isActorId(actor.entity_id)) continue;
-    if (byId.has(actor.entity_id)) ambiguous.add(actor.entity_id);
-    else byId.set(actor.entity_id, actor);
+    let owner = actor;
+    while (owner && !isPrimaryFighter(owner)) owner = byId.get(owner.owner_id);
+    if (primaryActors.includes(owner)) ownedIds.add(actor.entity_id);
   }
-  const primaries = chosen.actor_ids.map(id => byId.get(id));
-  if (chosen.actor_ids.some((id, index) => ambiguous.has(id) || !isPrimaryFighter(primaries[index]))) {
-    return {...result, reason: 'fighters-changed'};
-  }
-  result.status = 'player';
-  result.primaryActors = primaries;
-  result.reason = 'seats-unavailable';
-  // MODEL fighters project MANUAL controllers. Missing seat information cannot
-  // distinguish them from people, even when a defeated actor has no model turn.
-  if (!isObject(seatStatus) || !isObject(seatStatus.seats)) return result;
-
-  result.ready = true;
-  const bound = new Set(chosen.actor_ids);
-  function owns(id) {
-    const visited = new Set();
-    while (isActorId(id) && !visited.has(id) && !ambiguous.has(id)) {
-      visited.add(id);
-      const actor = byId.get(id);
-      if (!actor || !MANUAL_MODES.has(actor.controller)) return false;
-      if (Object.hasOwn(seatStatus.seats, id) && seatStatus.seats[id]?.control === 'MODEL') return false;
-      if (isPrimaryFighter(actor)) return bound.has(id);
-      id = actor.owner_id;
-    }
-    return false;
-  }
-  for (const id of byId.keys()) if (owns(id)) ownedIds.add(id);
-  for (const actor of primaries) if (ownedIds.has(actor.entity_id)) {
-    // The presentation's legacy default is side 0; ownership itself never uses a side.
-    const team = Number(actor.team_index ?? 0);
-    if (Number.isFinite(team)) teams.add(team);
-  }
-  result.reason = ownedIds.size ? null : 'no-manual-viewers';
-  return result;
+  for (const actor of primaryActors) teams.add(Number(actor.team_index ?? 0));
+  return {...result, status: 'player', ready: true, primaryActors};
 }

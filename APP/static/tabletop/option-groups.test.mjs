@@ -44,7 +44,7 @@ function barScrollHarness(app) {
     renderItemsPanel() {}, scheduleAutoPlay() {}, renderHighlights() {}, broadcastActors() {},
     renderPip() {}, scheduleSeatPoll() {}, requestDeferredMenu() {},
     maybeOpenFightSummary() {}, // render() calls it after a fight ends; this fight is open, so it does nothing
-    renderActionBar() { counts.actionBar++; },
+    renderActionBar() { counts.actionBar++; }, showThinking() {},
   });
   vm.runInContext([barScrollFunction("menuHere"), barScrollFunction("render"), barScrollFunction("renderObservedState")].join("\n"), ctx);
   return {ctx, counts};

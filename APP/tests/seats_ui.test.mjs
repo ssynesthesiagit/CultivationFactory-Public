@@ -1,8 +1,8 @@
-// Model seats at the table (owner 2026-10-06/07): who plays a fighter, the model picker and the decision log.
+// Model seats at the table (owner 2026-10-06/07): who plays a fighter and the model picker.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {controlOf, decisionsHtml, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving} from '../static/tabletop/seats.js';
+import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving} from '../static/tabletop/seats.js';
 import {resolveViewerIdentity} from '../static/tabletop/viewer-identity.js';
 import {renderFightSetup} from '../static/tabletop/fight-setup-prompt.js';
 import {renderBindings} from './render_bindings.mjs';
@@ -40,22 +40,6 @@ test('picker lists providers escaped, preselects the current one, explains when 
   assert.match(pickerHtml([], null), /No models are set up yet/);
 });
 
-test('decision log: newest first, built-in alternative when different, fallbacks marked, steps hidden', () => {
-  const rows = [
-    {recorded_at: 100, kind: 'TURN', actor_id: 'a', text: 'Ana plans: Strike, then End turn.', model: 'm1', latency_ms: 2300,
-     tokens: {total_tokens: 812}, chosen_menu: [{action: 'Strike'}], built_in_menu: {action: 'Dash'}},
-    {recorded_at: 101, kind: 'STEP', actor_id: 'a', candidate_id: 'x'},
-    {recorded_at: 102, kind: 'TURN', actor_id: 'a', text: 'Ana: model took too long; built-in AI chose instead.', fallback: 'timeout', model: 'm1', latency_ms: 15000},
-  ];
-  const html = decisionsHtml(rows, () => 'Ana');
-  assert.ok(html.indexOf('took too long') < html.indexOf('Ana plans'));
-  assert.match(html, /The built-in AI would have chosen: Dash/);
-  assert.match(html, /m1 · 2\.3 s · 812 tokens/);
-  assert.match(html, /class="tt-tile is-fallback"/);
-  assert.doesNotMatch(html, /candidate/);
-  assert.match(decisionsHtml([]), /No model decisions yet/);
-});
-
 // The real table code: a model's turn shows "is deciding…" and never this player's menu.
 test('action bar on a model turn shows who decides, not the menu', async () => {
   const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
@@ -66,9 +50,9 @@ test('action bar on a model turn shows who decides, not the menu', async () => {
     querySelector(sel) { return (this.parts[sel] ||= el()); }};
   const app = {seatStatus: status, providers, menu: {actor_id: 'a', actions: [{label: 'Strike'}]}};
   const p = {match_id: 'm', current_actor_id: 'a', actors: [{entity_id: 'a', display_name: 'Ana'}]};
-  const render = new Function('$', 'app', 'presentation', 'actorById', 'modelOwner', 'providerLabel', 'openSeatLog', 'serverDriving', 'toggleAIPlayback', 'currentViewer',
+  const render = new Function('$', 'app', 'presentation', 'actorById', 'modelOwner', 'providerLabel', 'serverDriving', 'toggleAIPlayback', 'currentViewer',
     source.slice(from, to) + '\nreturn renderActionBar;')(
-    () => bar, app, () => p, id => p.actors.find(a => a.entity_id === id), modelOwner, providerLabel, () => {}, serverDriving, () => {}, currentViewer);
+    () => bar, app, () => p, id => p.actors.find(a => a.entity_id === id), modelOwner, providerLabel, serverDriving, () => {}, currentViewer);
   await render();
   assert.equal(bar.parts.strong.textContent, 'Ana');
   assert.equal(bar.parts['.tt-muted'].textContent, 'is deciding… (played by My <API>)');
@@ -341,8 +325,8 @@ test('paused model and built-in turns show Paused and wire the same Play control
     const actor = {entity_id: id, display_name: id};
     const toggle = () => {};
     const env = {$: () => bar, app, presentation: () => ({current_actor_id: id}), actorById: () => actor, currentViewer,
-      modelOwner, serverDriving, providerLabel, openSeatLog() {}, toggleAIPlayback: toggle,
-      isManualActor: () => false, automaticSlot: () => false, autoStep() {}, setControl() {},
+      modelOwner, serverDriving, providerLabel, toggleAIPlayback: toggle,
+      isManualActor: () => false, automaticSlot: () => false, autoStep() {}, setControl() {}, playsHere: () => true,
       renderFightSetup, useGroup() {}};  // no setup owners here: the fight-setup path is covered by the lifecycle test above
     const render = new Function(...Object.keys(env), piece + '\nreturn renderActionBar;')(...Object.values(env));
     await render();

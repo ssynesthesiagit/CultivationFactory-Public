@@ -29,7 +29,7 @@ test('two explicit human bindings on one side open a roof in exactly one browser
   assert.deepEqual(b.calls,[]);
 });
 
-test('the shipped My fighters controls bind checked fighters and Open another player view starts with a new handle',async()=>{
+test('the shipped picker bind checked fighters and Open another player view starts with a new handle',async()=>{
   const roster=[...pair(),actor('summon',IN,{owner_id:'A',primary_combatant:false,summon_status:'present'})];
   const h=createTableHarness({roster});
   const picker=h.document.querySelector('#ttViewerPicker');
@@ -64,8 +64,18 @@ test('a phone gets the menu when its fighters are picked after the menu has arri
   assert.equal(h.app.menu,null);
 });
 
-test('unbound, stale and missing seat information stay fully covered and hide every creature',()=>{
-  for (const options of [{}, {boundIds:['missing']}, {boundIds:['A','missing']}, {boundIds:['A'],seats:null}]) {
+test('a computer that has chosen a fighter plays only that one; with nobody chosen it keeps the menu',()=>{
+  const state={...tableState(pair()),menu:{manual:true,actor_id:'A'}};
+  const h=createTableHarness({roster:pair(),state});
+  assert.equal(h.app.menu?.actor_id,'A');
+  h.savePlayerView(['B']);
+  assert.equal(h.app.menu,null);
+  h.selectGMView();
+  assert.equal(h.app.menu?.actor_id,'A','the Game Master plays them all');
+});
+
+test('an unbound or stale view stays fully covered and hides every creature',()=>{
+  for (const options of [{}, {boundIds:['missing']}, {boundIds:['A','missing']}]) {
     const h = createTableHarness({roster:pair(),...options});
     assert.ok(zero(Array.from(h.visibility())));
     assert.equal(h.opacity(),'1');
@@ -127,20 +137,6 @@ test('later owned summons inherit identity while dismissed, down, unpositioned a
     {active:true,position:null}, {position:IN,owner_id:'B'}]) {
     Object.assign(summon,patch); h.renderTokens(); assert.equal(h.opacity(),'1');
   }
-});
-
-test('model or AI controller changes exclude a retained binding without transferring another screen',()=>{
-  const h = createTableHarness({roster:pair(),boundIds:['B']});
-  assert.equal(h.opacity(),'0');
-  h.app.seatStatus={seats:{B:{control:'MODEL'}}}; h.renderTokens();
-  assert.equal(h.opacity(),'1'); assert.ok(zero(Array.from(h.visibility())));
-  assert.deepEqual(h.viewerStore.read('match').actor_ids,['B']);
-  h.app.seatStatus={seats:{}}; h.app.state.presentation.actors[1].controller='LOCAL_AUTO'; h.renderTokens();
-  assert.equal(h.opacity(),'1');
-  h.app.state.presentation.actors[1].controller='MANUAL'; h.renderTokens(); assert.equal(h.opacity(),'0');
-  h.app.seatStatus=null; h.renderTokens();
-  assert.ok(zero(Array.from(h.visibility()))); assert.equal(h.opacity(),'1');
-  h.app.seatStatus={seats:{}}; h.renderTokens(); assert.equal(h.opacity(),'0');
 });
 
 test('allied, chosen and fallen-owner perception never grants roof occupancy and sides come from bindings',()=>{
@@ -346,41 +342,7 @@ test('reload closes a stale picker and preserves its valid ticks on the fresh ro
   assert.equal(h.messages.some(row=>String(row[0]).includes('still in this fight')),false);
 });
 
-test('AI run status restores the covered viewer before the run ends',async()=>{
-  const roster=pair();
-  roster[1].controller='LOCAL_AUTO';
-  const h=createTableHarness({roster,boundIds:['A']});
-  h.nextState.presentation.current_actor_id='B';
-  h.app.seatStatus=null;
-  h.render(h.nextState);
-  assert.equal(h.document.body.classList.contains('is-viewer-pending'),true);
-  let release, observing=false;
-  const waiting=new Promise(resolve=>{release=resolve;});
-  h.api=async url=>{
-    if (url.endsWith('/automatic-run')) return {running:true,seats:{}};
-    if (url.endsWith('/seat-status')) {observing=true;return waiting;}
-    if (url.includes('/events?')) return {events:[],dice:[],last_sequence:1};
-    return h.nextState;
-  };
-  const running=h.play();
-  for (let i=0;!observing && i<30;i++) await wait(0);
-  assert.equal(observing,true);
-  assert.ok(h.app.automaticRun);
-  assert.equal(h.document.body.classList.contains('is-viewer-pending'),false);
-  release({running:false,seats:{}});
-  await running;
-});
-
-test('checking controls during an automatic run reads seat status',async()=>{
-  const h=createTableHarness({roster:pair(),boundIds:['A']});
-  h.app.seatStatus=null;
-  h.reconcileViewerIdentity();
-  h.app.automaticRun={matchId:'match'};
-  await h.document.querySelector('#ttViewerRetry').click();
-  assert.ok(h.calls.some(row=>row.url.endsWith('/seat-status')));
-});
-
-test('a late older seat response cannot undo a newer MODEL exclusion',async()=>{
+test('a late older seat response cannot undo a newer one',async()=>{
   const h=createTableHarness({roster:pair(),boundIds:['B']});
   const releases=[];
   h.api=url=>{
@@ -389,10 +351,8 @@ test('a late older seat response cannot undo a newer MODEL exclusion',async()=>{
   };
   const old=h.loadSeats(),latest=h.loadSeats();
   releases[1]({seats:{B:{control:'MODEL'}}}); await latest;
-  assert.equal(h.opacity(),'1');
   releases[0]({seats:{}}); await old;
   assert.equal(h.app.seatStatus.seats.B.control,'MODEL');
-  assert.ok(zero(Array.from(h.visibility()))); assert.equal(h.opacity(),'1');
 });
 
 test('idle player polling revalidates controller changes even with the same menu and no new event',async()=>{
@@ -402,8 +362,8 @@ test('idle player polling revalidates controller changes even with the same menu
   h.nextState.presentation.actors.find(row=>row.entity_id === 'B').controller='LOCAL_AUTO';
   await h.pollTable();
   assert.ok(h.calls.some(row=>row.url.includes('/state?')));
-  assert.equal(h.opacity(),'1');
-  assert.ok(zero(Array.from(h.visibility())));
+  assert.equal(h.app.state.presentation.actors[1].controller,'LOCAL_AUTO');
+  assert.equal(h.opacity(),'0','handing the fighter to the computer leaves its eyes open');
   assert.deepEqual(h.viewerStore.read('match').actor_ids,['B']);
 });
 
@@ -451,7 +411,7 @@ test('waiting-reaction polling revalidates ownership and consumes new events wit
   h.nextState=structuredClone(h.app.state);
   h.nextState.presentation.actors.find(row=>row.entity_id === 'B').controller='LOCAL_AUTO';
   await h.pollTable();
-  assert.equal(h.opacity(),'1'); assert.ok(zero(Array.from(h.visibility())));
+  assert.equal(h.opacity(),'0');
   assert.equal(h.app.waitingReaction,waiting); assert.equal(h.app.finishReaction,finish);
   assert.equal(h.app.mapPick,pick); assert.deepEqual(pick.cursor,{x:5,y:4});
   assert.deepEqual(answers,[]); assert.equal(h.app.busy,true);

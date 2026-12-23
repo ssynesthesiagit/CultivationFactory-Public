@@ -52,7 +52,7 @@ test('owned entry/exit uses displayed moves, pause/forced snapshots, teleports a
   t.renderTokens(); assert.equal(t.opacity(),'0','fresh committed snapshot retires old destination');
   assert.equal(t.app.movePositions.size,0);
 });
-test('owned present summons and large footprints count; down/off-map/unpositioned/model actors do not',()=>{
+test('owned present summons and large footprints count; down/off-map/unpositioned actors do not',()=>{
   const own=actor('own',OUT), summon=actor('summon',{x:2,y:4},{owner_id:'own',primary_combatant:false,summon_status:'present',
     footprint:{width_cells:2,height_cells:2}}), t=table([own,summon]);
   t.renderTokens(); assert.equal(t.opacity(),'0');
@@ -60,9 +60,7 @@ test('owned present summons and large footprints count; down/off-map/unpositione
   assert.ok(!t.board.tokenNode('summon'));
   summon.summon_status='present'; summon.active=false;
   t.renderTokens(); assert.equal(t.opacity(),'1');
-  summon.active=true; t.app.seatStatus={seats:{own:{control:'MODEL'}}};
-  t.renderTokens(); assert.equal(t.opacity(),'1');
-  t.app.seatStatus={seats:{}};
+  summon.active=true;
   // The pre-fix source has no separate helper. Its mode regressions above still exercise
   // renderTokens; once present, also check this helper's defensive input contract.
   if (t.roofAudience) assert.deepEqual(t.roofAudience([own,actor('missing',null),
