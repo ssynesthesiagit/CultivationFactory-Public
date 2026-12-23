@@ -10,13 +10,16 @@ from pathlib import Path
 import shutil
 from urllib.request import Request, urlopen
 
+# Qwen 4 sometimes copies old text out of a long prompt. This makes ten words in a row that were already there less and less likely.
+QWEN = {"chat_template_kwargs": {"enable_thinking": False}, "dry_multiplier": 0.8, "dry_allowed_length": 10, "dry_penalty_last_n": 16384}
+
 DEFAULTS = [
     {"id": "inkling", "name": "Inkling", "about": "Local, on Tabik", "url": "http://127.0.0.1:11447/v1", "model": "inkling-dm",
      "options": {"cache_prompt": True}},
     {"id": "qwen4-tabik", "name": "Qwen 4", "about": "Local, on Tabik", "url": "http://127.0.0.1:11449/v1", "model": "qwen4-35b-a3b",
-     "options": {"chat_template_kwargs": {"enable_thinking": False}}},
+     "options": QWEN},
     {"id": "qwen4-swarmlord", "name": "Qwen 4", "about": "Local, on Swarmlord", "url": "http://127.0.0.1:8187/v1", "model": "qwen4-35b-a3b",
-     "options": {"chat_template_kwargs": {"enable_thinking": False}}},
+     "options": QWEN},
     {"id": "claude", "name": "Claude", "about": "Your own account, for playing alone", "account": "claude"},
     {"id": "codex", "name": "ChatGPT", "about": "Your own account, for playing alone", "account": "codex"},
 ]

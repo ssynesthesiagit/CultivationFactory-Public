@@ -17,7 +17,10 @@ class Table:
         self.changed = threading.Condition()
         self.world.shelve(book.pages())
         self._decide()
+        self.settle("empire")
         threading.Thread(target=self._read, daemon=True).start()
+        for party, turn in (self.world.setting("playing") or {}).items():  # the game was stopped in the middle of these turns
+            self.play(int(party), *turn)
 
     def _decide(self) -> None:
         """Settle what is true in this world alone: one answer to each mystery in the world book, drawn once and kept."""
@@ -35,25 +38,22 @@ class Table:
 
     # Beginning
 
-    def settle(self, region: str) -> dict:
-        """The region's standing places, people and factions, laid down the first time anyone starts there."""
+    def settle(self, region: str) -> None:
+        """The region's standing places, people and factions, as its file has them today. Whatever happened to them stays."""
         world, land = self.world, mortal.region(region)
-        if start := world.named(land["start"], "place"):
-            return start
-        for spot in land["places"]:
-            inside = world.named(spot["in"], "place") if "in" in spot else None
-            world.add("place", spot["name"], spot["about"], place=inside and inside["id"], region=region)
-        for one in land["people"]:
-            world.add("person", one["name"], one["about"], hidden=one["hidden"], place=world.named(one["at"], "place")["id"], region=region)
-        for one in land["factions"]:
-            world.add("faction", one["name"], one["about"], region=region)
-        return world.named(land["start"], "place")
+        rows = [("place", row, row.get("in")) for row in land["places"]] + [("person", row, row["at"]) for row in land["people"]] + [("faction", row, None) for row in land["factions"]]
+        with world.saving():
+            for kind, row, where in rows:
+                if not (found := world.named(row["name"], kind)):
+                    world.add(kind, row["name"], row["about"], hidden=row.get("hidden", ""), place=where and world.named(where, "place")["id"], region=region)
+                elif found["about"] != row["about"]:
+                    world.change(found["id"], about=row["about"])
 
     def begin(self, life: dict, party_id: int | None = None) -> dict:
         """Bring a drawn mortal into the world, alone or beside another character."""
         world = self.world
         with world.saving():
-            start = self.settle(life["region"])
+            start = world.named(mortal.region(life["region"])["start"], "place")
             party = world.thing(party_id) if party_id else None
             if not party:
                 party_id = world.add("party", life["name"], place=start["id"], region=life["region"], data={"last": world.now})
@@ -87,7 +87,16 @@ class Table:
             if (self.live.get(party_id) or {}).get("busy"):
                 raise ValueError("The game master is still answering.")
             self.live[party_id] = {"busy": True, "who": player_id, "you": "" if kind == "open" else text, "kind": kind, "text": "", "rolls": [], "turn": self._tick(party_id)}
+            self.changed.notify_all()
+        if kind in ("open", "you", "ask"):
+            with self.world.saving():
+                self._playing(party_id, [player_id, text, kind])
         threading.Thread(target=self._turn, args=(party_id, player_id, text, kind), daemon=True).start()
+
+    def _playing(self, party_id: int, turn: list | None = None) -> None:
+        """Keep the turn being played, so that a restart of the game goes on with it."""
+        others = {party: one for party, one in (self.world.setting("playing") or {}).items() if party != str(party_id)}
+        self.world.set("playing", others | ({str(party_id): turn} if turn else {}))
 
     def _tick(self, party_id: int) -> int:
         return (self.live.get(party_id) or {}).get("turn", 0) + 1
@@ -97,8 +106,8 @@ class Table:
             self.live[party_id].update(now, turn=self._tick(party_id))
             self.changed.notify_all()
 
-    def wait(self, party_id: int, seen: int, seconds: float = 20) -> dict:
-        """The turn being played, as soon as it differs from what the browser has seen."""
+    def wait(self, party_id: int, seen: int, seconds: float = 3) -> dict:
+        """The turn being played, as soon as it differs from what the browser has seen. The wait is short because a stopping game waits for it too."""
         with self.changed:
             self.changed.wait_for(lambda: (self.live.get(party_id) or {}).get("turn", 0) != seen, seconds)
             return dict(self.live.get(party_id) or {"busy": False, "turn": 0})
@@ -116,7 +125,7 @@ class Table:
                         scene.keep()
                     if not text:
                         return self._show(party_id, busy=False)
-                asked, passage, rolls = self._ask(party_id, scene, model, text, kind)
+                asked, passage, called, rolls = self._ask(party_id, scene, model, text, kind)
                 with world.saving():
                     if kind in ("you", "ask"):
                         self._line(party_id, kind, player_id, text)
@@ -126,10 +135,16 @@ class Table:
                             scene.dies(scene.actor, roll["stake"])
                     line = self._line(party_id, "aside" if kind == "ask" else "gm", None, passage)
                     self._meet(scene, passage)
-                    if kind != "ask":
-                        scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "asked": asked, "timed": kind in ("rest", "sleep", "climb")}
+                    if kind == "ask":  # a mistake is put right at once
+                        self._marks(party_id, scene.write([row for row in called if row[0] in ("COIN", "ITEM", "GONE", "HEAL", "FACT")]))
+                    else:  # the game has already settled the time, and nobody has paid for anything before their first turn
+                        settled = {"rest": ["TIME", "REST"], "sleep": ["TIME", "REST"], "climb": ["TIME", "REST"], "open": ["COIN"]}.get(kind, [])
+                        scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "asked": asked, "settled": settled}
                     scene.keep()
+                    self._playing(party_id)
             except Exception as problem:  # the browser gets its text back and the reason
+                with world.saving():
+                    self._playing(party_id)
                 return self._show(party_id, busy=False, error=self._reason(problem), lost=text if kind in ("you", "ask") else "")
             self._show(party_id, busy=False, text="", saved=line)
             try:
@@ -146,12 +161,26 @@ class Table:
             return
         scene = gm.Scene(world, party_id, owed["who"])
         passage = world.one("SELECT text FROM line WHERE id=?", owed["line"])["text"]
-        answer = models.ask(model, scene.system(), [owed["asked"], passage, gm.RECORDS], heat=0.2)
+        offered = []
+
+        def offer(so_far: str) -> None:
+            """The choices come first, and the player has each one as soon as it is written."""
+            choices = [row[1] for row in gm.split(so_far.rpartition("\n")[0])[1] if row[0] == "CHOICE"]
+            if len(choices) > len(offered) and scene.actor["state"] != "dead" and not scene.actor["data"].get("dying"):
+                offered[:] = choices
+                with world.saving():
+                    world.db.execute("UPDATE line SET data=? WHERE id=?", (json.dumps({"who": owed["who"], "choices": offered}), owed["line"]))
+                self._show(party_id, offered=len(offered))
+
+        answer = models.ask(model, scene.system(), [owed["asked"], passage, gm.RECORDS], offer, heat=0.2)
         with world.saving():
-            for mark in scene.save([row for row in gm.split(answer)[1] if not (owed["timed"] and row[0] in ("TIME", "REST"))]):
-                self._line(party_id, "mark" if mark.get("told") else "note", None, mark["text"], mark)
+            self._marks(party_id, scene.save([row for row in gm.split(answer)[1] if row[0] not in owed.get("settled", ())]))
             del scene.party["data"]["unrecorded"]
             scene.keep()
+
+    def _marks(self, party_id: int, marks: list[dict]) -> None:
+        for mark in marks:
+            self._line(party_id, "mark" if mark.get("told") else "note", None, mark["text"], mark)
 
     def _reason(self, problem: Exception) -> str:
         if isinstance(problem, OSError):
@@ -162,19 +191,20 @@ class Table:
         return self.world.db.execute("INSERT INTO line(party,at,kind,who,text,data) VALUES(?,?,?,?,?,?)",
                                      (party_id, self.world.now, kind, who, text, json.dumps(data) if data else None)).lastrowid
 
-    def _ask(self, party_id: int, scene: gm.Scene, model: dict, text: str, kind: str) -> tuple[str, str, list[dict]]:
-        """What was asked, the game master's passage, and the dice rolled on the way."""
+    def _ask(self, party_id: int, scene: gm.Scene, model: dict, text: str, kind: str) -> tuple[str, str, list[list[str]], list[dict]]:
+        """What was asked, the game master's passage, the lines that came with it, and the dice rolled on the way."""
         one, rolls = scene.actor, []
         base = f"{scene.story()}\n\nRECORDS\n\n{scene.records(text, self._meaning(text, scene))}\n\nNOW\n"
         action = f"> {one['name']}: {text}" if kind in ("you", "ask") else text
 
         rule = f"80 words at most. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new."
-        fate = {"dead": f" {one['name']} is killed here. Write how it happens and who is left standing.", "dying": f" {one['name']} goes down, bleeding, and can do nothing more."}
+        fate = {"dead": f" {one['name']} is killed here. Write how it happens and who is left standing.",
+                "dying": f" {one['name']} goes down, bleeding, and can do nothing more."}
 
         def show(so_far: str) -> bool:
             passage, called = gm.split(so_far, partly=True)
             self._show(party_id, text=passage)
-            return bool(called) and not passage and not rolls and "\n" in so_far.strip(" \n") + so_far[-1:]
+            return any(row[0] == "CHECK" for row in called) and not passage and not rolls and "\n" in so_far.strip(" \n") + so_far[-1:]
 
         while True:
             asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + "\n\n" + (
@@ -182,10 +212,11 @@ class Table:
                 f"Answer with a CHECK line alone, or write the passage, {rule}")
             passage, called = gm.split(models.ask(model, scene.system(), [asked], show))
             if passage:
-                return asked, passage, rolls
-            if rolls or not called:
+                return asked, passage, called, rolls
+            call = next((row for row in called if row[0] == "CHECK"), None)
+            if rolls or not call:
                 raise ValueError("the game master lost the thread. Send it again.")
-            _, skill, difficulty, stake, edge, harm = (called[0] + [""] * 6)[:6]
+            _, skill, difficulty, stake, edge, harm = (call + [""] * 6)[:6]
             roll = mortal.check(one["data"], skill, difficulty, edge)
             roll["left"], roll["stake"] = "", stake
             roll["text"] = f"{roll['skill']} {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: {stake}"
@@ -215,8 +246,7 @@ class Table:
     def _rested(self, party_id: int, scene: gm.Scene, length: str) -> None:
         marks: list[dict] = []
         scene.on_rest(marks, length)
-        for mark in marks:
-            self._line(party_id, "note", None, mark["text"], mark)
+        self._marks(party_id, marks)
 
     def _rest(self, party_id: int, scene: gm.Scene) -> str:
         self._rested(party_id, scene, "short")
