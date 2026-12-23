@@ -474,7 +474,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "246c762879550cfaced56113a484483150494a926a103a6fc8258e33520e8c7c"
+   "text_sha256": "246c762879550cfaced56113a484483150494a926a103a6fc8258e33520e8c7c",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sniper.sovereign_marksmanship#shot_that_silences_the_bell": {
    "effects": [
@@ -529,7 +530,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "a583f702e3e079029230255a6364dac054d3ecfef165d2ce67013f15f6b7e161"
+   "text_sha256": "a583f702e3e079029230255a6364dac054d3ecfef165d2ce67013f15f6b7e161",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sniper.the_arrow_that_arrived_before_the_bowstring": {
    "effects": [

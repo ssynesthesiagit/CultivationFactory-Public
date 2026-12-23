@@ -20,7 +20,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.cloud-step-novice": {
    "text_sha256": "da1753241b35e7787fed3dab1ea8c23dcbde37a689f9a7c19767649bec127efa",
@@ -41,7 +41,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

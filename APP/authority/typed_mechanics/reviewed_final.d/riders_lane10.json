@@ -1150,7 +1150,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.force.body_conducted_impact_1_turn_on_melee_hit_1_cp": {
    "text_sha256": "8c11712b9b5cdacad1690365e1306529fb71afc4cc9471006b6bf3b2f19cc821",
@@ -1623,7 +1623,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#kinetic_reservoir": {
    "text_sha256": "09a59ff6b9f11cda1cc5d6868b4c7f527c7fa0f5823052ca26b2305e5bdc293e",
@@ -1646,7 +1646,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall#pressure_pin": {
    "text_sha256": "e8c2c77f613e1add26c16d06e87138c90124d1852b9c1281add46e3b0514a3b8",
@@ -1836,7 +1836,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_FORCE_REFUSE_THE_MOVEMENT": {
    "text_sha256": "9b7c95e534d6486850cf99ece063db9fba79959bbaa3e632c8e1b67b698f99f8",
@@ -2297,7 +2297,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#ten_thousand_rebounds": {
    "text_sha256": "b686260e844d6f04624404da5602e7420fa6728be29c7841d07cf282060bd77b",
@@ -2398,7 +2399,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.trickster_reversals_stances#borrowed_treasure": {
    "text_sha256": "842658b0026abdb5748b406448596914094688c195ac3b7e4ef51b52b5e95b94",
@@ -2500,7 +2502,8 @@
     "concentration": false,
     "text": "Until the end of your current turn"
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.monkey_style.trickster_reversals_stances#drunken_monkey_stance": {
    "text_sha256": "37719463b63b01e17850ee645ff0a4d8fc4b91629656b1e94564411d7086cdd6",
@@ -4457,7 +4460,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#catastrophe_engine": {
    "text_sha256": "f17c7e48fd354965168925bc99ad901920a3031036975f38a19d02f60a16bb27",
@@ -4480,7 +4483,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.destruction.destructive_domain_court_of_the_last_impact_the_mountain_admits_it_can_break#destructive_domain_court_of_the_last_impact": {
    "text_sha256": "ae16696c7fd545a0a2f4a1783f82bac7039afbff28bd64b893e10e0955f900e6",
@@ -4675,7 +4679,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.destruction.unmaking_pressure_blast_type": {
    "text_sha256": "638491d139ff00b38f2271485eb7997318d3b88cb157d72e3e9efe37f33ed9d0",
@@ -4761,7 +4766,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.disease.coughing_breath_1_cp_on_fever_seed_hit": {
    "text_sha256": "9144f4c6f0d49362616418366e124ad476be2170dfa1db814f2cc89cdb79c680",
@@ -5100,7 +5105,7 @@
    },
    "target": null,
    "min_cl": 5,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#thousand_symptom_plague": {
    "text_sha256": "f676ffeea5d5170a2b54a4d3ca107f3f81beecc5200dfdb7a69ad2f7595872f6",
@@ -6700,7 +6705,8 @@
     "concentration": false
    },
    "target": null,
-   "coverage": "CORE_WITH_RIDERS"
+   "coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

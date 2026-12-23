@@ -1447,7 +1447,7 @@
    },
    "target": null,
    "text_sha256": "217815537770a3a6346fe21d24c62538dca40d20f396177e923deff0377a7259",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#paralytic_dose": {
    "effects": [
@@ -1527,7 +1527,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "29e71db92f8e9085f01fec2f5b288d55e1b138ca201895a422727f705d1de84d"
+   "text_sha256": "29e71db92f8e9085f01fec2f5b288d55e1b138ca201895a422727f705d1de84d",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#miasma_form": {
    "effects": [

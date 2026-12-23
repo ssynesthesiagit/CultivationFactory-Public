@@ -23,7 +23,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.mountain-stance": {
    "text_sha256": "b8f7d6e431533dcad20a08840b75e0cbeda4b4dd9b953183d0fd6b87a9d298c6",
@@ -48,7 +48,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  },
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1"

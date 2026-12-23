@@ -4315,7 +4315,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:78",
    "origin": "reviewed",
    "modifier": {

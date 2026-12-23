@@ -11,7 +11,7 @@
    ],
    "modifier": null,
    "options": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "passive",
     "trigger": null,

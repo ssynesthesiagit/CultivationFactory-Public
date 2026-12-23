@@ -283,7 +283,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#command_from_the_hill": {
    "text_sha256": "b2e69f857cd4b63afac7886a8afc15bb496f2aa9934f0898e7f74f3a51e842c8",
@@ -731,7 +732,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#war_drum_cadence": {
    "text_sha256": "a816ba112e07929635fa58e0b6f4044af31511b9695159d005125d73294cc667",
@@ -767,7 +768,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#master_s_presence": {
    "text_sha256": "dbfa99a0e96afb666d8b19f5e68ff84d6654b46b65181f3a3829458d0ae211f2",
@@ -916,7 +917,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.warleader.sovereign_command_immortal_legions#general_s_soul_standard": {
    "text_sha256": "bf178e5f6509d779bc1beb98dd234a1193982ce09bef8acca628aa1e3106d68c",
@@ -1012,7 +1013,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.karma.grace_exchange_oathcraft#oath_of_mutual_defense": {
    "text_sha256": "db308682ccffb050450480801f93d17ea1bf480c5e3e5e0ff44f1b4e83b5e8ad",

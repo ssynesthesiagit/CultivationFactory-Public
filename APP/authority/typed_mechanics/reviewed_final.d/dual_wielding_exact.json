@@ -58,7 +58,18 @@
     "economy": "no_action",
     "trigger": "Hitting the same target with both weapons",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "of": [
+       "paired_strike"
+      ],
+      "hits": {
+       "least": 2
+      }
+     }
+    }
    },
    "header_economy": false,
    "cost": [
@@ -78,7 +89,44 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "STR_OR_DEX",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "choose_effects",
+       "name": "Shove",
+       "options": [
+        {
+         "label": "Knock it Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Push it 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 5
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": []
+    }
+   ],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -87,7 +135,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "39a866caf16d5fa77520acb703eababe7eeac5a32942aa5c269bc5475339df11",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "free": true
   }
  }
 }

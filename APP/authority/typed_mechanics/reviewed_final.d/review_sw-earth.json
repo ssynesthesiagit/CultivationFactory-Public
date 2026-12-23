@@ -32,7 +32,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "853280cf3e6d70e7a7f7612f25b4b9a7b5573f3780b65d1b56bf2d743f04e1e9"
+   "text_sha256": "853280cf3e6d70e7a7f7612f25b4b9a7b5573f3780b65d1b56bf2d743f04e1e9",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#earth_carries_the_fallen": {
    "effects": [
@@ -645,7 +646,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "bf60f4fca31b8c6e22571ff94d39a5723807b135562c8047ac9e31b5195f5685"
+   "text_sha256": "bf60f4fca31b8c6e22571ff94d39a5723807b135562c8047ac9e31b5195f5685",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.earth.tremor_listening_palm_bonus_action": {
    "effects": [
@@ -791,7 +793,7 @@
    },
    "target": null,
    "text_sha256": "ef709d8546f0c618def8af754324ac1f98420261d530051a55d610de9ebe1d7e",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.equipment.lamellar_flow_guard": {
    "effects": [

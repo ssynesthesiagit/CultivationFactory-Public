@@ -2855,7 +2855,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.reductio_ad_absurdum_painted_wall_no_shade_punchlines#reductio_ad_absurdum": {
    "text_sha256": "baaf35fd12380dec0989ce9a28c3e408f263e08a274f8f7d8d83aeb8c0340e66",
@@ -3170,7 +3170,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.ridiculous_weapon": {
    "text_sha256": "226232e8a97b8f6438f0cb49a8d7678129653d4a6b16c75d911c5ac888c5bbc7",
@@ -7988,7 +7989,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#spell_breaker": {
    "text_sha256": "38d23ead3cd6283699052a0d490571d50552953d5f183aa6639741b25975713a",

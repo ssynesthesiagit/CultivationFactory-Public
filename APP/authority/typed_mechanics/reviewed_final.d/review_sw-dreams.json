@@ -1035,7 +1035,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.drunken_style.court_of_broken_rhythm_martial_domain": {
    "text_sha256": "b11dc083c57a5a4b343d93bea864bbda36ee52fc5284f7cd30ed6191efed2255",

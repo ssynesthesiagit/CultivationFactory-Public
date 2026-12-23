@@ -72,7 +72,7 @@
    "area": null,
    "target": null,
    "text_sha256": "c0e5a88b75c5d4ae5bf8494900d7dd41a4401c8eb9665ec623e6c55d0b3f1623",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

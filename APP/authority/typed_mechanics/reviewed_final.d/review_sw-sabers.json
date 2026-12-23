@@ -1211,7 +1211,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "1c20187140912461f6e3e463733e2552604ed5381eb781b5eca71f204802be1d"
+   "text_sha256": "1c20187140912461f6e3e463733e2552604ed5381eb781b5eca71f204802be1d",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sand.core_dune_glass_arts#dune_sea_advance": {
    "effects": [
@@ -2248,7 +2249,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "191c0dc83b529ba079702460d558deeace241cd1e3aecc34f0e6d5e0c028b03e"
+   "text_sha256": "191c0dc83b529ba079702460d558deeace241cd1e3aecc34f0e6d5e0c028b03e",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sand.sovereign_desert_cataclysms#thousand_mile_sandstorm_body": {
    "min_cl": 15,
@@ -2408,7 +2410,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "32a2920b04e33535b2c42c735a8f16335e030130b99e0f362eabd03daac18f86"
+   "text_sha256": "32a2920b04e33535b2c42c735a8f16335e030130b99e0f362eabd03daac18f86",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.scoundrel.empty_sleeve_hand_quick_thievery#empty_sleeve_hand": {
    "effects": [],

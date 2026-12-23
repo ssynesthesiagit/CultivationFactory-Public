@@ -67,6 +67,8 @@ RUNNABLE_KINDS = frozenset({
     "turn_end", "mark_applied", "effect_ended",
     # A Foundation's or Aspect's pool gains its point (pressure.generate). on_event rows only.
     "pool_gained",
+    # A contest is decided, seen from whoever made it (a feint, a disarm, a theft): actor, subject its opponent. on_event rows only.
+    "check_won", "check_lost",
 })
 
 _SIGHT_RE = re.compile(r"\b(?:that )?you can (?:see|perceive|hear)\b|\byou are aware of\b|\bthat can (?:see|hear)\b")

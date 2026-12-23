@@ -1708,7 +1708,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#honored_guest": {
    "text_sha256": "55473d1482a0f39ec861af55ec51c85c5a33deca50b040861e9e2264d2e6616f",
@@ -1820,7 +1820,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#applaud_the_master": {
    "text_sha256": "67315b8be9a89a82652d5fa7326f727053ccbea25f827a66ad5492d85f7c2875",
@@ -1892,7 +1892,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#the_audience_chooses_the_hero": {
    "text_sha256": "33e56374643526a582adae2f2f7d48cbfda316e9f39d23677b4463ac03b77e70",
@@ -2039,7 +2040,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.punchlines_prop_counters#absurd_agreement": {
    "text_sha256": "b496fdd3273d7e5b7e11025c9571adedd5f8d5f95e342c5847af3eca983c76d6",

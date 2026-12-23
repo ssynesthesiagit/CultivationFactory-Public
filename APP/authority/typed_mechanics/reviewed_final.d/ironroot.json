@@ -1195,7 +1195,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.shield.catch_blade_deflect_counter": {
    "text_sha256": "ac237e375ce37ee515c7b3d7c96edc1744116fa473cf89c1d0ee10b1d125765d",
@@ -1279,7 +1279,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "WARLEADER_BASE_MOMENTUM_MARKS": {
    "text_sha256": "5a13cd3986da48ad3b94bab0c0602ead0c568c95b2b1f8885961d9c25602ff0f",

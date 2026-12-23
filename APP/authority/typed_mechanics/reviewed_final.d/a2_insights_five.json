@@ -25,7 +25,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.legacy-heavenly-circulation": {
    "text_sha256": "2be6948be2b85cb60f847d23ed9e5d3624a5961e361b8954ea1f99f7afd93bfb",
@@ -51,7 +51,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.legacy-hidden-reserves": {
    "text_sha256": "9fedf254622fc4307bbe03fe05739dda7a210684a2690fccf36037ca90de0536",
@@ -77,7 +77,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.legacy-immortals-sinews": {
    "text_sha256": "97ac140c6871f80440fb23d77d89c408c294277cd1fa54db9fea217ece6662f9",
@@ -103,7 +103,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.legacy-mountain-crushing-fist": {
    "text_sha256": "1bd523fbbb71cd987cebfa42a366f383071094ae84c7b95d7f8a996a33ef917b",
@@ -129,7 +129,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.legacy-will-manifestation": {
    "text_sha256": "28a17aef10844b48fd8b2ea20d38d9365cc0dbfec4c824ef0b416991b7dd902f",

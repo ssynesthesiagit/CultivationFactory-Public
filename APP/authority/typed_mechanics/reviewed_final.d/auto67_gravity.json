@@ -459,7 +459,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#meteoric_descent": {
    "text_sha256": "3b0d0b48f981f2c4ada2764a8b191a39244347bc8c1d879752c6a7514d3cc089",
@@ -579,7 +580,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

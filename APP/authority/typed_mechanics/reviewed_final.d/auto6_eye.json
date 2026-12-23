@@ -77,7 +77,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.reflexive_stealth_reaction": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

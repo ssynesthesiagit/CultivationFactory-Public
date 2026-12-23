@@ -581,7 +581,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.meridian_threading_dash_terrain_glide_focus_evolution": {
    "text_sha256": "188759a013f82d4758dc8d0d87c03016f6a6a83f1e0b97aae7d0d94c1c4d66f5",

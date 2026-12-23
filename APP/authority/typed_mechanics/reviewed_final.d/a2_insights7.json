@@ -24,7 +24,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.red-execution-discipline": {
    "text_sha256": "53e8f25f4631c7b211c2428a968247e76600855d9631c9f76d69f7c5e73417a6",
@@ -141,7 +141,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.road-and-wall-adept": {
    "text_sha256": "e94cbe9b0e953980cb26018342723712ca934f5252f1d2a771a284ead0ee6e56",
@@ -166,7 +166,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.silent-foundation": {
    "text_sha256": "01dae51e663374585c9ac356c15b6a22227a725c79714a76d62348fc7392cf29",
@@ -191,7 +191,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.shieldhook-adept": {
    "text_sha256": "c7025a01073a4514a3a29bcd376e1ca9e8ee360bed89ef8f890d6ca8fcfaf253",

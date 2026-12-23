@@ -567,7 +567,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#sun_white_judgment_spear": {
    "effects": [

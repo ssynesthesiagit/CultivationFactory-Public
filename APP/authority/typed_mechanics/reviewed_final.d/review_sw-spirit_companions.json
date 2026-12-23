@@ -2948,7 +2948,7 @@
    "modifier": null,
    "options": null,
    "text_sha256": "168ac8944f3e66c3660b9eeb73f71b8d74967f577ad0408ea9e216d926a8eea8",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sword.sword_guard_hand_reaction_when_you_adjacent_ally_takes_damage_from_a_foe_in_reach_1_cp_stamina_or_focus": {
    "activation": {

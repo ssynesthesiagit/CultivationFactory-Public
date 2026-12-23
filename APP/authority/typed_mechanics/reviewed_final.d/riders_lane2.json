@@ -216,7 +216,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "3eb3f70c5236f332b63eab5810e69ce6a293a0bb41adcafee053839eea169e3a",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#world_tempering_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

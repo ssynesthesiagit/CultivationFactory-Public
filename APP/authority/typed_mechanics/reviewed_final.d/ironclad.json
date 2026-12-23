@@ -1073,11 +1073,7 @@
     "trigger": "Hitting the same target with 2+ Unarmed Strikes in one turn",
     "requirement": null,
     "source": "model_v2",
-    "trigger_reading": [
-     {
-      "kind": "own_hit"
-     }
-    ]
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -1086,7 +1082,64 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "hits": {
+      "least": 2,
+      "of": [
+       "unarmed"
+      ]
+     },
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "none",
+       "inherit_damage_type": true,
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         1,
+         8
+        ],
+        [
+         10,
+         14,
+         1,
+         10
+        ],
+        [
+         15,
+         20,
+         1,
+         12
+        ]
+       ]
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    }
+   ],
    "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1094,7 +1147,8 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "01c2021f14cc914f3d4f0c81b14076c4297a432faef65edc8267fca3e92ca6d6",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "use_limit": null
   },
   "TAL_IRON_FIST_HAMMER_AND_ANVIL_RHYTHM": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

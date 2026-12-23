@@ -100,7 +100,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.glass.projected_panes_mobility_study#projected_panes": {
    "text_sha256": "b745f8dc4c28dc26760cd787e68ed2ad729774b3284579f582838b9fb771ba87",

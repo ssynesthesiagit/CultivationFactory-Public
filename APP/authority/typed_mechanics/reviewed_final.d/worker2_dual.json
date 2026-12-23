@@ -86,7 +86,8 @@
     "economy": "passive",
     "trigger": "When your Paired Strike hits a creature",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -99,7 +100,24 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "paired_strike"
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "no_opportunity_attacks",
+       "expires_on": "END_OF_CURRENT_TURN"
+      }
+     ]
+    }
+   ],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -130,7 +148,7 @@
     ]
    },
    "text_sha256": "e53612ae8fd98e79de30ef4bf88900f96f90b8af044b667fa90cdb50ea1c0e9b",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dizzying_combination": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -149,11 +167,12 @@
     "economy": "passive",
     "trigger": "Your Paired Strike hits a creature.",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
-   "use_limit": "none",
+   "use_limit": null,
    "range": null,
    "area": null,
    "target": null,
@@ -162,7 +181,36 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "paired_strike"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "halved": true,
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "DEX",
+          "when": "end"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -228,7 +276,7 @@
     ]
    },
    "text_sha256": "f61d0811ab8e45873aac6170d8648bde64f6e20df9be6d0c0c8026324349e152",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#defensive_whirl": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -244,10 +292,18 @@
     "text_sha256": "246506725ab7581b38a90ef05e4b37dcc2fba5a0b794692c7f536a8f33f3b7e3"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "Your Paired Strike hits a creature.",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "of": [
+       "paired_strike"
+      ]
+     }
+    }
    },
    "header_economy": false,
    "cost": [
@@ -269,25 +325,14 @@
    },
    "effects": [
     {
-     "roll_target": {
-      "kind": "incoming_attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
-      }
-     },
      "type": "disadvantage",
      "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
+     "roll_target": {
+      "kind": "attack",
+      "vs": true
+     },
      "on": "attack rolls against you",
-     "duration": "until_end_of_target_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:45",
-     "origin": "reviewed"
+     "expires_on": "END_OF_HOLDER_NEXT_TURN"
     }
    ],
    "coverage": "FULL",
@@ -333,7 +378,8 @@
     ]
    },
    "text_sha256": "246506725ab7581b38a90ef05e4b37dcc2fba5a0b794692c7f536a8f33f3b7e3",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "free": true
   }
  }
 }

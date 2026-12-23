@@ -57,6 +57,367 @@
      "plus_ft": 5
     }
    ]
+  },
+  "TAL_BRUTE_BREAK_DEFENSES": {
+   "text_sha256": "2e6a8b563297528833d370b23ce6b18ac7b27edea1607c31615737e6702d5c29",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "of": [
+      "shove"
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "incoming_attack"
+       },
+       "shared_next_attack": true,
+       "expires_on": "START_OF_HOLDER_NEXT_TURN"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "TAL_BERSERKER_BELL_RINGER": {
+   "text_sha256": "d7c60ab7ecc7967164711732cd2f9800808b862940b6217eb3d32bea34d48af1",
+   "effects": [
+    {
+     "type": "disadvantage",
+     "on": "Intelligence checks/saves and Concentration saves (including the save triggered by this hit) until the start of your next turn",
+     "evidence": "Disadvantage on Intelligence checks/saves and Concentration saves (including the save triggered by this hit) until the start of your next turn",
+     "origin": "parser",
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "INT"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "intelligence checks/saves and concentration saves (including the save triggered by this hit) until the start of your next turn"
+      }
+     }
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "TAL_BERSERKER_DREADNOUGHT": {
+   "text_sha256": "3bcfd3203de2fc5d43c6c74810678e1e8dc238367a59623a98f407abf8691fd9",
+   "effects": [
+    {
+     "type": "advantage",
+     "on": "saves and checks against Grappled, Paralyzed, Petrified, Prone, Restrained, and Stunned",
+     "evidence": "Advantage on saves and checks against Grappled, Paralyzed, Petrified, Prone, Restrained, and Stunned",
+     "origin": "parser",
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "grappled",
+       "paralyzed",
+       "petrified",
+       "prone",
+       "restrained",
+       "stunned"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saves and checks against grappled, paralyzed, petrified, prone, restrained, and stunned"
+      }
+     }
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "TAL_WRESTLING_PUMMELER": {
+   "text_sha256": "c754efd9564201be87cd2bcf25a04e44d215d6988e496abb44616e5d348b877d",
+   "effects": [
+    {
+     "type": "advantage",
+     "on": "all attack rolls against creatures Grappled by you",
+     "evidence": "Advantage on all attack rolls against creatures Grappled by you",
+     "origin": "parser",
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     }
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.air.wind_riding_weapon_cutting": {
+   "text_sha256": "53b1527ccc15ff93f1cb5afa653ded44c614cbde4a912cac2dd2ce62ac65f2b6",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "ranged",
+     "count": 1,
+     "on_hit": [],
+     "evidence": "make a ranged attack",
+     "origin": "parser"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.poison.mild_inoculation": {
+   "text_sha256": "9f2631d5500b5996389d209744678d6d15ce7079d253a1963a41a22a584da934",
+   "effects": [
+    {
+     "type": "advantage",
+     "on": "their next poison save (plus Poison Resistance vs a toxin matching your Antidote Profile)",
+     "evidence": "Advantage on their next poison save (plus Poison Resistance vs a toxin matching your Antidote Profile)",
+     "origin": "parser",
+     "roll_target": {
+      "kind": "save",
+      "next": true,
+      "against": [
+       "poisoned"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "their next poison save (plus poison resistance vs a toxin matching your antidote profile)"
+      }
+     }
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.source.dragon_seeking_compass_method": {
+   "text_sha256": "7d78b4b4db4595c2022ad625fa009c4ab5796bba2d55746c7be5bbc60439f79c",
+   "effects": [
+    {
+     "type": "advantage",
+     "on": "Survival traveling toward a *Dragon-Vein Glimpse* clue",
+     "evidence": "Advantage on Survival traveling toward a *Dragon-Vein Glimpse* clue",
+     "origin": "parser",
+     "roll_target": null
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.source.prospector_s_eye": {
+   "text_sha256": "13bfa0132ff9c352a929c764670cc02bfe91bc72611c89848585f6430da93600",
+   "effects": [
+    {
+     "type": "advantage",
+     "on": "Investigation/Survival spotting mineral seams, unstable rock, quarry marks, hidden mine supports, and active ore",
+     "evidence": "Advantage on Investigation/Survival spotting mineral seams, unstable rock, quarry marks, hidden mine supports, and active ore",
+     "origin": "parser",
+     "roll_target": null
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.the_piercing_needle.double_feint_feint_1_stamina_cp": {
+   "text_sha256": "7286dcd0c75a1fcb123f40cedd162a1a8ca2b539538770eff470a902d572bff1",
+   "effects": [
+    {
+     "type": "advantage",
+     "on": "all your attacks against the target until the end of your turn",
+     "evidence": "Advantage on all your attacks against the target until the end of your turn",
+     "origin": "parser",
+     "roll_target": null
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.verdant_growth.green_ladder_vine": {
+   "text_sha256": "2bd91245c5a1dbfe636c3c8bbd638e3179961f5cb44080028ff9a6b795f8726f",
+   "effects": [
+    {
+     "type": "advantage",
+     "on": "Athletics/Acrobatics (plus 5 ft free movement at CL 5+)",
+     "evidence": "Advantage on Athletics/Acrobatics (plus 5 ft free movement at CL 5+)",
+     "origin": "parser",
+     "roll_target": null
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

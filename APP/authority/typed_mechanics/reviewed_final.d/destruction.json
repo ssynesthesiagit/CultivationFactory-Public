@@ -137,7 +137,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.blast_types#fracturing_break": {
    "text_sha256": "c0fea2b50f6c89060b0e9c4819a56638902d74978f8202aa40922d2a5b8316dd",
@@ -192,7 +192,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.blast_types#staggering_break": {
    "text_sha256": "4077424636974245791099a80038eaccb4995141a8219b4d3ef993fb4324c445",
@@ -297,7 +297,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.blast_type_refinements#hammer_through_the_line": {
    "text_sha256": "c19ea70e3fef334dc6912e16841f4a3f20f2679c5a6b215193fdf9279f08ae35",
@@ -361,7 +361,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.blast_type_refinements#ruinous_interruption": {
    "text_sha256": "03748ab7eeebf9fa8bc1868c8c67165fc8b893ed699e7587d23628274285952d",
@@ -454,7 +454,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.blast_type_refinements#break_the_guard": {
    "text_sha256": "ab864881817863279e74bd2446a04cdb79519c3ac2f7e1f64f0f60e4bdd0cce4",
@@ -479,7 +479,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray": {
    "text_sha256": "f01f42148302b43eaa0afc7b879fb6dc734ffad0c0e16e43faa7b9414b7849d2",
@@ -1039,7 +1039,7 @@
      }
     ]
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.persistent_blast_shapes#ruin_binding_tether": {
    "text_sha256": "97490b4290d3b19cfb7056f736ac796d2a440631f5af97658a6dc52d4301db89",

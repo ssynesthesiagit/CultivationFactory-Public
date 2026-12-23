@@ -4211,7 +4211,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "8bd72461cbdcd30ce4507031b0e67065bf467b8d366fd4de5bca5a7a0fcb3ab4",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.protection.protected_health_aegis_or_ward": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4468,7 +4468,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "20fae991e99e1ebff553b071a90cfe667a6818b54a5be35fd453930bc1c5b37a",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.protection.absolute_adaptation_anti_magic_sanctuary#sanctuary_without_borders": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4688,7 +4688,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "cd0db0fefd27987cf91f07b82e0a3c00039d8ed4f94be7c0fd4928bf382f0d77",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.protection.counter_magic_exclusion_wards#community": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4836,7 +4836,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "491d3ebc88d89561b8eb3b9a30e4157d2163778cb8835eff22d8dee45e5aece5",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.trap.sovereign_mechanism_warfare#hundred_mechanism_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5143,7 +5143,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "28db299de7e5be7032e0319e6c755159282c58f73b8fe8732830cebbe8ee0f07",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.trap.core_rigging_arts#prepared_escape_route": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5192,7 +5192,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "e34722fe46d9fb226b976782cf07f00d059d914e7c42260d88f8c96f12fe628b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.trap.remote_trigger_trigger_reaction_within_30_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5279,7 +5279,7 @@
     ]
    },
    "text_sha256": "acb3abebb532679d31afa7045c54dfc8d4d7ca1fa3b65e887f5c56b74c730e35",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "PROTECTION_BASE_BARRIER_WARD": {
    "text_sha256": "ea260b105679fdfa0bdcecce179612306aee3b06c6cbdcd760ccd006001cdb5a",

@@ -41,7 +41,7 @@
     }
    ],
    "cost": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "duration": {
     "amount": null,
     "concentration": false,

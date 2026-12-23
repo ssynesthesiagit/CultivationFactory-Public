@@ -492,7 +492,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "c538a26e2f80adca03f12bb5b1051d9567a9bd9a71f511a281dc22cf427fda8e",
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.flowing_river.no_center_under_heaven_absolute_deflection_apex": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

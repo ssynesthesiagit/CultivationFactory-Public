@@ -990,7 +990,8 @@
    },
    "target": {
     "text": "an object, door, page, or 5-ft wall section"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict": {
    "text_sha256": "e8ad52a4c0cef63f82d06ee9e80d2e0e0fccc243ba885ceee5933be4e816f3a2",

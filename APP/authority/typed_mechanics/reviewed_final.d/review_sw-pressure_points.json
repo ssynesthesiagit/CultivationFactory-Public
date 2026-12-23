@@ -177,7 +177,7 @@
    },
    "target": null,
    "text_sha256": "a6a3eeeaae3ef877a01ba08599ac6f2f3225616110353039f8919fff65413b20",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "name": "Bulwark *(Succor — Trigger: Protected ally targeted by attack)*"
   },
   "tianxia.talent.protection.buttress_action_300_ft_1_cp": {
@@ -511,7 +511,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "ee971881b03e40834b522f6590ce1757cdc1a3c85be9492059e5bf14752959e7"
+   "text_sha256": "ee971881b03e40834b522f6590ce1757cdc1a3c85be9492059e5bf14752959e7",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#enemy_string_hook": {
    "effects": [
@@ -655,7 +656,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "b265c2243962208ab2bbd9324d912098a417cd93aa700f24858bb3df73a11ca6"
+   "text_sha256": "b265c2243962208ab2bbd9324d912098a417cd93aa700f24858bb3df73a11ca6",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.puppetry.control_grapple_swarms#grasping_marionette": {
    "effects": [
@@ -1064,7 +1066,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "b99b7e627995cf0850e410d7b86a308364139f4c6035837ca92b3d868b95b849"
+   "text_sha256": "b99b7e627995cf0850e410d7b86a308364139f4c6035837ca92b3d868b95b849",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.puppetry.control_grapple_swarms#thread_the_weapon": {
    "effects": [
@@ -1152,7 +1155,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "041127c2ab8e706c9ac7d30c4b54f2358fa8394f2a424e07ddeaa6710b690241"
+   "text_sha256": "041127c2ab8e706c9ac7d30c4b54f2358fa8394f2a424e07ddeaa6710b690241",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }
