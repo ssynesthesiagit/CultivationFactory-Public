@@ -775,6 +775,47 @@
        }
       }
      ]
+    },
+    {
+     "type": "gain_sense",
+     "sense": "truesight",
+     "range_ft": 120
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "area": {
+      "shape": "emanation",
+      "size_ft": 120
+     },
+     "triggers": [
+      {
+       "on": [
+        "owner_start"
+       ],
+       "who": "hostile",
+       "name": "Unblinking Phantom Omniscience",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Analyzed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "attack",
+      "mark": "Analyzed"
+     },
+     "on": "attack rolls against Analyzed foes"
     }
    ],
    "provenance": {
@@ -784,7 +825,30 @@
    "structure_source": "model_v2",
    "text_sha256": "133e9a1beddda2771aaf86aaf887396e2b9415d8f6942a514d1c08a5f6d51af7",
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "At the end of each of your turns",
+      "trigger_reading": {
+       "kind": "turn_end",
+       "where": {
+        "while": "Unblinking Phantom Omniscience"
+       }
+      }
+     },
+     "free": true,
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#adroit_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -245,8 +245,11 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
                 "speed_delta": int(effect.get("speed_delta") or 0),
                 "ongoing_effects": copy.deepcopy(effect.get("turn_start_effects") or []),
                 "numbers": dict(ctx.numbers), "damage_save": effect.get("damage_save"),
+                "damage_save_mode": effect.get("damage_save_mode") or "ADVANTAGE",
                 "damage_save_exclude_source": effect.get("damage_save_exclude_source"),
                 "damage_save_exclude_summons": list(effect.get("damage_save_exclude_summons") or [])}
+        if effect.get("bar"):  # whom it may not attack, whose harm ends it (combat/relations.py)
+            data["bar"] = copy.deepcopy(effect["bar"])
         if effect.get("repeat_save"):
             data["repeat_save"] = {**effect["repeat_save"], "dc": int(ctx.numbers.get("save_dc") or 10)}
         base_condition = effect.get("base_condition")
@@ -327,7 +330,7 @@ def ongoing_damage_save(engine: Any, event_type: str, kwargs: dict[str, Any]) ->
             if when == "another_creature" and (attacker is None or attacker.entity_id == target_id):
                 continue
             roll = engine._roll_save(target, str(repeat["ability"]), int(repeat["dc"]),
-                                     condition.source_definition_id, extra_mode="ADVANTAGE")
+                                     condition.source_definition_id, extra_mode=data.get("damage_save_mode") or "ADVANTAGE")
             if roll.total >= int(repeat["dc"]):
                 # Another caster can maintain the same named effect on this target.
                 removed = target.conditions.pop(condition.instance_id, None)

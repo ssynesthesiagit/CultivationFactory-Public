@@ -205,7 +205,6 @@
          "duration": {
           "kind": "one_minute"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:28",
          "mark": "Shadow Mark",
          "type": "mark"
         }
@@ -219,16 +218,23 @@
       {
        "attack_kind": "cultivation_ranged",
        "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:28",
        "on_hit": [
         {
          "applies_to": "target",
          "duration": {
           "kind": "until_start_of_your_next_turn"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:28",
          "mark": "Shadow Mark",
          "type": "mark"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "psychic",
+          "necrotic"
+         ]
         }
        ],
        "on_miss": [],
@@ -236,6 +242,29 @@
       }
      ],
      "label": "Unwilling Creature"
+    },
+    {
+     "label": "Shadow Anchor",
+     "target": {
+      "kind": "point"
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 5,
+      "placed": true
+     },
+     "duration": {
+      "kind": "hours",
+      "amount": 1,
+      "concentration": false
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "area",
+       "name": "Shadow Anchor"
+      }
+     ]
     }
    ],
    "text_sha256": "127e29c39a44860cca39304126e9e564ea6a8a8dea4bf197122c2aeae6fe6e59",
@@ -255,7 +284,87 @@
     "concentration": false,
     "kind": "special",
     "text": "See text"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_SHADOW_SECOND_SILHOUETTE"
+     ],
+     "from_cl": 5,
+     "options": [
+      {
+       "effects": [
+        {
+         "type": "choose_willing",
+         "range_ft": 60,
+         "target_only": true,
+         "allow_hostile_target": true,
+         "effects": [
+          {
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           },
+           "mark": "Shadow Mark",
+           "type": "mark"
+          }
+         ]
+        }
+       ],
+       "label": "Willing Creature (Bonus Action, 1 CP)",
+       "economy": "bonus_action",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ]
+      },
+      {
+       "effects": [
+        {
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           },
+           "mark": "Shadow Mark",
+           "type": "mark"
+          },
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "psychic",
+            "necrotic"
+           ]
+          }
+         ],
+         "on_miss": [],
+         "type": "attack"
+        }
+       ],
+       "label": "Unwilling Creature (Bonus Action, 1 CP)",
+       "economy": "bonus_action",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   },
   "TAL_SHADOW_SHADOW_STEP": {
    "effects": [

@@ -74,8 +74,10 @@
     "concentration": true
    },
    "target": {
-    "text": "One creature with a Fracture Mark that is on or adjacent to one of your Lattice Spaces"
-   }
+    "text": "One creature with a Fracture Mark that is on or adjacent to one of your Lattice Spaces",
+    "requires_mark": "Fracture Mark"
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#thousand_facet_prison": {
    "effects": [
@@ -151,7 +153,8 @@
     "concentration": true
    },
    "target": {
-    "text": "One creature with a Fracture Mark"
+    "text": "One creature with a Fracture Mark",
+    "requires_mark": "Fracture Mark"
    },
    "text_sha256": "b1a6bdd2f29bf389a86ea73da104be3abf274a12906fd51fbf901ccd2c195e37",
    "automation_coverage": "CORE_WITH_RIDERS"
@@ -248,7 +251,8 @@
     "concentration": true
    },
    "target": {
-    "text": "One Buried creature or one creature standing in Deep Sand Terrain you control"
+    "text": "One Buried creature",
+    "requires_condition": "buried"
    },
    "text_sha256": "4260be51897e5c732c47cfd3a2fe1d500a4578ea4ba71d9ef43d5fbda3c794ed",
    "automation_coverage": "CORE_WITH_RIDERS"
@@ -585,30 +589,18 @@
        "applies_to": "target",
        "dice": {
         "count": 8,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
+        "sides": 10
        },
-       "flat": 0,
-       "formula": "key_ability_modifier",
        "damage_types": [
         "radiant"
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:95",
-       "origin": "model_v2"
+       "formula": "key_ability_modifier"
       },
       {
        "type": "if_creature_kind",
        "kinds": [
         "unclean"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:95",
        "effects": [
         {
          "type": "extra_damage",
@@ -620,14 +612,73 @@
          "damage_types": [
           "radiant"
          ],
-         "on_hit_bonus": null,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:95"
+         "on_hit_bonus": null
+        }
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "hostile",
+       "range_from_user": false,
+       "within_ft_of_first": 15,
+       "sight": false,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "damage_types": [
+            "radiant"
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "radiant"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
         }
        ]
       }
      ],
-     "on_miss": [],
-     "origin": "model_v2"
+     "on_miss": []
     }
    ],
    "options": null,
@@ -660,7 +711,7 @@
    },
    "target": null,
    "text_sha256": "025b831c92cf1da68ed1dbbb6d60c1dabb43c2f38d981a15961be14194985b1f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.first_dawn_before_falsehood": {
    "text_sha256": "f61519c6e05a60946f771403234f20c197044d5cc1dee838f8285c8119a6b6d9",
@@ -669,7 +720,6 @@
     {
      "type": "rider_choose_area_recipients",
      "automatic_friendly": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:125",
      "origin": "reviewed"
     },
     {
@@ -690,7 +740,25 @@
          "blinded"
         ]
        },
-       "reading": "For the duration, you and all willing allies inside are Immune to Necrotic, Frightened, Charmed, and Blinded, regain 15 HP at the start of each turn, and automatically see through every falsehood, invisibility, or hidden enemy within 90 feet."
+       "reading": "For the duration, you and all willing allies inside are Immune to Necrotic, Frightened, Charmed, and Blinded, regain 15 HP at the start of each turn, and automatically see through every falsehood, invisibility, or hidden enemy within 90 feet.",
+       "modifiers": [
+        {
+         "field": "damage_immunity",
+         "value": "NECROTIC"
+        }
+       ]
+      },
+      {
+       "id": "first_dawn_no_hiding",
+       "who": "hostile",
+       "name": "Enduring Morning",
+       "rule": {
+        "no_benefit_from": [
+         "hidden",
+         "invisible"
+        ]
+       },
+       "reading": "You and your allies see through every falsehood, invisibility and hidden enemy."
       }
      ],
      "triggers": [
@@ -705,14 +773,19 @@
          "type": "healing",
          "applies_to": "target",
          "formula": "15",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:126",
          "origin": "reviewed"
         }
        ]
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:126",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "dispels": {
+      "kinds": [
+       "darkness",
+       "illusion"
+      ],
+      "spares_secret": true
+     }
     },
     {
      "type": "save",
@@ -720,7 +793,6 @@
      "ability": "con",
      "dc": "technique_save_dc",
      "cast_only": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:125",
      "origin": "reviewed",
      "on_fail": [
       {
@@ -734,7 +806,6 @@
         "radiant"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:125",
        "origin": "reviewed"
       },
       {
@@ -743,7 +814,6 @@
        "damage_types": [
         "radiant"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:125",
        "origin": "reviewed"
       },
       {
@@ -751,7 +821,6 @@
        "applies_to": "target",
        "condition": "blinded",
        "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:125",
        "origin": "reviewed"
       },
       {
@@ -761,14 +830,12 @@
         "blinded"
        ],
        "count": "1",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:125",
        "origin": "reviewed"
       }
      ],
      "on_success": [
       {
        "type": "half_damage",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:125",
        "origin": "reviewed"
       },
       {
@@ -776,12 +843,24 @@
        "applies_to": "target",
        "condition": "blinded",
        "duration": "one_round",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:125",
        "origin": "reviewed"
       }
      ],
      "disadvantage_if_kind": [
       "unclean"
+     ]
+    },
+    {
+     "type": "end_effect",
+     "applies_to": "creatures_in_area",
+     "conditions": [],
+     "select": "any",
+     "count": "all",
+     "cast_only": true,
+     "spares_secret": true,
+     "kinds": [
+      "curse",
+      "illusion"
      ]
     }
    ],
@@ -826,7 +905,8 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "min_cl": 17
+   "min_cl": 17,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sound.body_resonance_strike_body_refining_or_gm_approval_1_stamina_cp_on_melee_unarmed_hit": {
    "effects": [
@@ -1605,6 +1685,20 @@
       "force"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "size_change",
+     "steps": 0,
+     "functional_steps": 2
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "moon_weight_incarnation_body",
+     "condition_data": {
+      "fall_damage_immune": true,
+      "label": "Moon-Weight: falling does no harm"
+     }
     }
    ],
    "options": null,
@@ -1632,7 +1726,111 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "GRAVITY_BASE_WEIGHTED_STRIKE"
+     ],
+     "while": "moon_weight_incarnation",
+     "set": {
+      "cost": [],
+      "options": [
+       {
+        "label": "Heavying and Lightening Blow",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ],
+          "on_hit_bonus": null
+         },
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "rider_menu",
+            "id": "gravity_heavying",
+            "count": 1,
+            "label": "Push 5 feet, pull 5 feet or knock Prone",
+            "options": [
+             {
+              "id": "push",
+              "label": "Push it 5 feet",
+              "effects": [
+               {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 5,
+                "direction": "away"
+               }
+              ]
+             },
+             {
+              "id": "pull",
+              "label": "Pull it 5 feet",
+              "effects": [
+               {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 5,
+                "direction": "toward"
+               }
+              ]
+             },
+             {
+              "id": "prone",
+              "label": "Knock it Prone",
+              "effects": [
+               {
+                "type": "condition",
+                "condition": "prone",
+                "applies_to": "target"
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "condition",
+            "condition": "reaction_denied",
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "type": "rider_step",
+          "distance_ft": 10,
+          "label": "Lightening Blow"
+         },
+         {
+          "roll_target": {
+           "kind": "opportunity_attack",
+           "next": true
+          },
+          "type": "disadvantage",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "on": "the next Opportunity Attack it makes"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

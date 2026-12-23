@@ -157,9 +157,21 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "wis",
      "dc": "technique_save_dc",
      "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "sides": 8
+       },
+       "damage_types": [
+        "psychic"
+       ]
+      },
       {
        "type": "ongoing",
        "applies_to": "target",
@@ -179,21 +191,19 @@
      ],
      "on_success": [
       {
-       "type": "speed",
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
+       "type": "condition",
+       "condition": "drowsy",
        "applies_to": "target",
-       "flat": null,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:102",
-       "origin": "model_v2"
+       "condition_data": {
+        "speed_delta": -10
+       },
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
-     ],
-     "origin": "model_v2"
+     ]
     }
    ],
    "options": null,
@@ -228,13 +238,14 @@
     "text": "One creature bearing your Dream Seed",
     "requires_mark": "Dream Seed"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dreams.nightmare_chain_nightmare": {
    "text_sha256": "1a52dc6c5cbc121422a8620b6da6b38aea396ca2db2181f900ba0527f28ecd27",
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "wis",
      "dc": "technique_save_dc",
      "on_fail": [
@@ -247,18 +258,13 @@
         {
          "type": "damage",
          "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
          "damage_types": [
           "psychic"
          ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:76",
-         "origin": "model_v2",
          "dice_by_cl": [
           [
            5,
@@ -281,37 +287,70 @@
          ]
         },
         {
+         "type": "disadvantage",
+         "applies_to": "target",
          "roll_target": {
           "kind": "attack",
           "next": true
          },
-         "type": "disadvantage",
-         "applies_to": "target",
          "on": "its next attack roll",
-         "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "origin": "reviewed",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:76"
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         },
         {
          "type": "condition",
          "condition": "drowsy",
          "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "condition_data": {
           "speed_delta": -10
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:76"
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
        "repeat_save": {
         "ability": "WIS",
         "when": "end"
        },
-       "damage_save": null,
        "duration": "concentration"
       }
      ],
      "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic"
+         ],
+         "dice_by_cl": [
+          [
+           5,
+           9,
+           3,
+           8
+          ],
+          [
+           10,
+           14,
+           4,
+           8
+          ],
+          [
+           15,
+           20,
+           5,
+           8
+          ]
+         ]
+        }
+       ]
+      },
       {
        "type": "condition",
        "condition": "drowsy",
@@ -319,12 +358,9 @@
        "condition_data": {
         "speed_delta": -10
        },
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "origin": "reviewed",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:76"
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
-     ],
-     "origin": "model_v2"
+     ]
     }
    ],
    "options": null,
@@ -359,7 +395,7 @@
     "text": "One creature bearing your Dream Seed",
     "requires_mark": "Dream Seed"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dreams.nightmare_glimpse_nightmare": {
    "text_sha256": "5520965e44fb7106e4a750819a9e1d2534062ccdf60ed5d197e22b165d33366d",
@@ -494,7 +530,11 @@
   },
   "tianxia.talent.dreams.dream_beast": {
    "text_sha256": "658d8a2a756cf0b863ca8cc378d6d25550f70e4a211e551e4d33a029bd74f40b",
-   "effects": [],
+   "effects": [
+    {
+     "type": "summon"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -523,7 +563,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dreams.dream_sovereign_incarnation_sovereign_form": {
    "text_sha256": "a9e45c64a3f2666b53181979f38e58a2762ecbdc3ddea844f4c5db2250e0c973",
@@ -657,6 +698,7 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
        "type": "damage",
@@ -668,14 +710,14 @@
        "damage_types": [
         "psychic"
        ],
-       "duration": "instant",
-       "origin": "model_v2",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:147"
+       "duration": "instant"
       },
       {
        "type": "ongoing",
-       "applies_to": "target",
        "condition": "waking_world_dream",
+       "applies_to": "target",
+       "duration": "concentration",
+       "base_condition": "incapacitated",
        "rule": {
         "speed_zero": true
        },
@@ -685,60 +727,83 @@
          "applies_to": "target",
          "dice": {
           "count": 4,
-          "count_formula": null,
-          "sides": 10,
-          "bonus": null,
-          "bonus_formula": null
+          "sides": 10
          },
-         "flat": 0,
-         "formula": "none",
          "damage_types": [
           "psychic"
          ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:147",
-         "origin": "model_v2"
+         "duration": "instant"
         }
        ],
        "repeat_save": {
         "ability": "WIS",
         "when": "end"
        },
-       "duration": "concentration",
-       "base_condition": "incapacitated"
+       "damage_save": "any",
+       "damage_save_mode": "DISADVANTAGE"
+      },
+      {
+       "type": "if_target_state",
+       "immune_to": "unconscious",
+       "effects": [
+        {
+         "type": "ongoing",
+         "condition": "waking_world_dream",
+         "applies_to": "target",
+         "duration": "concentration",
+         "base_condition": "stunned",
+         "rule": {
+          "speed_zero": true
+         },
+         "turn_start_effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 10
+           },
+           "damage_types": [
+            "psychic"
+           ],
+           "duration": "instant"
+          }
+         ],
+         "repeat_save": {
+          "ability": "WIS",
+          "when": "end"
+         },
+         "damage_save": "any",
+         "damage_save_mode": "DISADVANTAGE"
+        }
+       ]
       }
      ],
      "on_success": [
       {
        "type": "half_damage",
        "applies_to": "target",
-       "duration": "instant",
-       "origin": "model_v2",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:147"
+       "minimum": {
+        "count": 4,
+        "sides": 10
+       }
       },
       {
        "type": "condition",
        "condition": "drowsy",
        "applies_to": "target",
+       "duration": "until_end_of_next_turn",
        "condition_data": {
         "speed_delta": -10
-       },
-       "duration": "until_end_of_next_turn",
-       "origin": "reviewed",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:147"
+       }
       },
       {
        "type": "condition",
-       "applies_to": "target",
        "condition": "frightened",
+       "applies_to": "target",
        "duration": "until_end_of_next_turn"
       }
-     ],
-     "origin": "model_v2"
+     ]
     }
    ],
    "options": null,
@@ -770,7 +835,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.drunken_style.impossible_angle_counter_collapse_into_victory_counter": {
    "text_sha256": "ba80d26a6fb58ce1461da1341612be660ea062cd3fad106ccb15af9a3f4dbbae",
@@ -1249,6 +1314,50 @@
       "restrained"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "chaos_step_incarnation_body",
+     "condition_data": {
+      "rule": {
+       "unprovoking": true
+      },
+      "passive_traits": [
+       {
+        "kind": "movement_speed_grant",
+        "mode": "climb",
+        "basis": "walk",
+        "numerator": 1,
+        "denominator": 1
+       }
+      ],
+      "label": "Chaos-Step: no Opportunity Attacks; walks up walls"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "chaos_step_incarnation",
+     "of": [
+      "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE"
+     ],
+     "mark": "Off-Rhythm",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
     }
    ],
    "options": null,
@@ -1291,7 +1400,28 @@
    "target": null,
    "min_cl": 15,
    "name": "Sovereign Chaos-Step Grandmaster *(Martial Tempo Apex — Grounded)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "Once per turn when an attack misses you",
+      "trigger_reading": {
+       "kind": "missed",
+       "where": {
+        "while": "chaos_step_incarnation"
+       }
+      }
+     },
+     "free": true,
+     "use_limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "redirect_miss"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#unreliable_center_stance": {
    "text_sha256": "e852f59a5053ed5334944e1019a2941df65a0bdc6fe224cb890f90cf72d1d908",

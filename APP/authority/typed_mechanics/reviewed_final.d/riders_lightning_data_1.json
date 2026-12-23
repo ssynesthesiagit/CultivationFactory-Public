@@ -131,10 +131,9 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "creatures_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
-     "applies_to": "creatures_in_area",
-     "all_creatures": true,
      "on_fail": [
       {
        "type": "damage",
@@ -146,7 +145,30 @@
        "dice": {
         "count": 8,
         "sides": 8
-       }
+       },
+       "duration": "instant"
+      },
+      {
+       "type": "if_creature_kind",
+       "applies_to": "target",
+       "kinds": [
+        "construct"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "lightning",
+          "thunder"
+         ],
+         "dice": {
+          "count": 16,
+          "sides": 8
+         },
+         "duration": "instant"
+        }
+       ]
       }
      ],
      "on_success": [
@@ -154,6 +176,30 @@
        "type": "half_damage",
        "applies_to": "target"
       }
+     ],
+     "all_creatures": true
+    },
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 8,
+      "sides": 8
+     },
+     "damage_types": [
+      "lightning",
+      "thunder"
+     ],
+     "multiplier": 3,
+     "multiplier_for": [
+      [
+       "barrier"
+      ],
+      [
+       "temporary_barrier"
+      ],
+      [
+       "formation_anchor"
+      ]
      ]
     }
    ],

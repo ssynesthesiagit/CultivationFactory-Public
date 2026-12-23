@@ -100,6 +100,37 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "targets": [
+     "Fireball Art"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": true,
+    "limit": "none",
+    "extra_cp": 2,
+    "name": "Overheat",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_types": [
+       "fire"
+      ]
+     },
+     {
+      "type": "hp_cost",
+      "formula": "double_pb",
+      "lands": "use"
+     }
+    ]
    }
   }
  }

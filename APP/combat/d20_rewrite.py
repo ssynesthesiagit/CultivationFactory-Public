@@ -13,10 +13,13 @@ each printed option). Nothing here knows an ability by name. An entry says:
   scoped           true: only what the owner's own technique or attack asked for, of a kind its Foundation names
   other            a state the other creature must be in, an attack's target or whoever forced the save ("marked"; the
                    states of combat/event_filters.py)
+  roller           a state whoever rolls must be in ("inside <the owner's area>": it stands in that area)
   op               reroll (default), advantage, disadvantage, better (roll again, the owner keeps the die they like),
-                   set (a friend's die becomes a 20, a foe's a 1), succeed, bonus
+                   set (a friend's die becomes a 20, a foe's a 1; "value" names another number), succeed, bonus
   bonus            what is added, a list of "pb", "key_mod" and numbers; taken off a foe's roll. A reroll may carry one too
+  dice_by_cl       dice added the same way, [[from CL, to CL, count, sides], ...]
   costs            the ways to pay, each {pool: amount}; reaction: it also spends the Reaction
+  release          the owner's blessing on the roller that this ends: the roller chooses and it is the roller's Reaction
   limit, uses      "round" or "fight" ("target_fight": once for each creature), and how many times
   unwilling        the save a foe makes first; its success leaves the roll alone
   then             what follows: {"success" | "failure" | "always": effect rows}
@@ -56,6 +59,7 @@ def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, A
         made.append({**row, "op": "reroll", "rolls": ["save"], "who": "self", "when": "bad",
                      **{name: value for name, value in rule.items() if name != "costs"}, "ways": rule.get("costs") or [{}],
                      "key": f"{row['feature_id']}/{index}", "numbers": numbers, "then": then,
+                     "dice": next((dice for low, high, *dice in rule.get("dice_by_cl") or [] if low <= numbers["cl"] <= high), None),
                      "bonus": total([*(rule.get("bonus") or []), *(record.get("plus") or [])]),
                      "bonus_while": [(state, total(parts)) for change in changes for state, parts in (change.get("plus") or {}).items()]})
     return made
@@ -103,14 +107,22 @@ def succeeded(engine: Any, context: dict[str, Any], roll: Any) -> bool | None:
     return None if context["dc"] is None else roll.total >= context["dc"]
 
 
+def _blessing(row: dict[str, Any], actor: Any, roller: Any) -> Any | None:
+    """The owner's grant on whoever rolls that the row Releases."""
+    return next((held for held in roller.conditions.values() if held.source_actor_id == actor.entity_id
+                 and held.condition_id.endswith("." + row["release"])), None)
+
+
 def _shifted(roll: Any, amount: int) -> Any:
     return roll.model_copy(update={"modifier": roll.modifier + amount, "total": roll.total + amount})
 
 
-def _signed(engine: Any, row: dict[str, Any], actor: Any, roller: Any) -> int:
+def _signed(engine: Any, row: dict[str, Any], actor: Any, roller: Any, rolled: int | None = None) -> int:
+    """What is added to the roll; before its dice are rolled, the most they can give."""
     from .typed_executor import active
 
-    bonus = row["bonus"] + sum(amount for state, amount in row["bonus_while"] if active(engine, actor, state) is not None)
+    count, sides = row.get("dice") or (0, 0)
+    bonus = row["bonus"] + (count * sides if rolled is None else rolled) + sum(amount for state, amount in row["bonus_while"] if active(engine, actor, state) is not None)
     return bonus if roller.team_id == actor.team_id else -bonus
 
 
@@ -145,6 +157,8 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
         return False
     if row.get("roller") and not event_filters._in_state(engine, actor, roller, row["roller"]):
         return False
+    if row.get("release") and _blessing(row, actor, roller) is None:
+        return False
     if row.get("other"):
         other = engine.state.actors.get(context["target_id" if context["kind"] == "attack" else "source_actor_id"])
         if other is None or not event_filters._in_state(engine, actor, other, row["other"]):
@@ -158,7 +172,8 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
             return False
     elif result is not (not friend):
         return False
-    if row["op"] == "bonus" and succeeded(engine, context, _shifted(roll, _signed(engine, row, actor, roller))) is result:
+    if (row["op"] == "bonus" or row.get("value")) and succeeded(
+            engine, context, _changed(engine, actor, row, _signed(engine, row, actor, roller), context, roll)) is result:
         return False  # it would not change the outcome
     if row.get("limit") and _used(engine, actor, row, roller) >= row.get("uses", 1):
         return False
@@ -166,7 +181,7 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
         return False
     if not own and row.get("see") and not stealth.sees(engine, actor, roller):
         return False
-    return not row.get("reaction") or _can_react(engine, actor)
+    return not row.get("reaction") or _can_react(engine, roller if row.get("release") else actor)
 
 
 def _worth_it(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any], roll: Any) -> bool:
@@ -191,7 +206,8 @@ def _accepts(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context:
     """The AI decides for itself; a player who wants to be asked gets the ordinary Use / Pass question."""
     from .typed_reactions import _consent
 
-    if actor.entity_id not in (getattr(engine, "typed_ask_reactors", None) or ()):
+    chooser = roller if row.get("release") else actor
+    if chooser.entity_id not in (getattr(engine, "typed_ask_reactors", None) or ()):
         return _worth_it(engine, actor, row, roller, context, roll)
     from .decision_text import costs_text
 
@@ -199,7 +215,7 @@ def _accepts(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context:
     left = f" ({uses - _used(engine, actor, row, roller)} of {uses} uses left this fight)" if uses > 1 else ""
     moment = (f"D20_REROLL_{kind.upper()}" if roller is actor or row["when"] == "hit"
               else "D20_REROLL_ALLY" if roller.team_id == actor.team_id else "D20_REWRITE_ROLL")
-    return _consent(engine, {"feature_id": row["feature_id"], "ask": True}, actor, moment, trigger={
+    return _consent(engine, {"feature_id": row["feature_id"], "ask": True}, chooser, moment, trigger={
         "actor_id": context["source_actor_id"] if kind == "save" else roller.entity_id if kind == "attack" else None,
         "target_id": roller.entity_id, "source_id": context["source_id"], "roll_kind": kind,
         "action_name": _roll_name(engine, context), "d20_rewrite_name": row["name"] + left,
@@ -217,7 +233,7 @@ def _changed(engine: Any, actor: Any, row: dict[str, Any], bonus: int, context: 
         return _shifted(roll, max(0, context["dc"] - roll.total))
     friend = engine.state.actors[roll.actor_id].team_id == actor.team_id
     if op == "set":
-        die = 20 if friend else 1
+        die = row.get("value") or (20 if friend else 1)
         return roll.model_copy(update={"natural_result": die, "total": die + roll.modifier})
     if op != "bonus":
         mode = op.upper() if op in ("advantage", "disadvantage") else roll.mode
@@ -237,7 +253,12 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
     source = row["feature_id"]
     with engine._response_consequence(actor, source, "d20 response"), activation(engine, actor, source):
         if row.get("reaction"):
-            _open(engine, row, actor, (roller.entity_id,), "D20_REWRITE_ROLL", {"roll_id": roll.roll_id})
+            _open(engine, row, roller if row.get("release") else actor, (roller.entity_id,), "D20_REWRITE_ROLL", {"roll_id": roll.roll_id})
+        if row.get("release"):
+            from .concentration import end_recipient
+
+            held = _blessing(row, actor, roller)
+            end_recipient(engine, actor, held.source_definition_id, roller, "RELEASED", applied_sequence=held.applied_sequence)
         for pool, amount in price:
             engine._spend_resource(actor, pool, amount, source)
         if row.get("limit"):
@@ -249,7 +270,15 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
             if saved.total >= dc:
                 note(engine, source, actor, f"{roller.display_name} resists {row['name']} ({saved.total} against DC {dc}).", (roller,))
                 return roll
-        result = _changed(engine, actor, row, _signed(engine, row, actor, roller), context, roll)
+        rolled = 0
+        if row.get("dice"):
+            from .gate2_runtime_models import DiceSpec
+
+            count, sides = row["dice"]
+            die = engine.roller.roll(DiceSpec(count=count, sides=sides, modifier=0), actor_id=actor.entity_id, reason="D20_REWRITE_DIE")
+            engine._record_roll(die)
+            rolled = die.total
+        result = _changed(engine, actor, row, _signed(engine, row, actor, roller, rolled), context, roll)
         engine._append_event("D20_REWRITTEN", source, actor_id=roll.actor_id, payload={
             "operation": row["op"] if row["op"] in ("bonus", "succeed", "set") else "reroll", "original": roll.model_dump(mode="json"),
             "result": result.model_dump(mode="json"), "user_id": actor.entity_id, "rule": row["key"],

@@ -2766,7 +2766,8 @@
      "type": "response_use",
      "group": "slam",
      "name": "Slam",
-     "per": "turn"
+     "per": "turn",
+     "second_while": "sovereign_grappling"
     },
     {
      "type": "ongoing",
@@ -2845,7 +2846,8 @@
      "type": "response_use",
      "group": "slam",
      "name": "Slam",
-     "per": "turn"
+     "per": "turn",
+     "second_while": "sovereign_grappling"
     },
     {
      "type": "save",
@@ -2922,7 +2924,8 @@
      "type": "response_use",
      "group": "slam",
      "name": "Slam",
-     "per": "turn"
+     "per": "turn",
+     "second_while": "sovereign_grappling"
     },
     {
      "type": "save",
@@ -3057,7 +3060,8 @@
      "type": "response_use",
      "group": "slam",
      "name": "Slam",
-     "per": "turn"
+     "per": "turn",
+     "second_while": "sovereign_grappling"
     },
     {
      "type": "save",
@@ -3336,7 +3340,8 @@
      "type": "response_use",
      "group": "slam",
      "name": "Slam",
-     "per": "turn"
+     "per": "turn",
+     "second_while": "sovereign_grappling"
     },
     {
      "type": "if_condition",
@@ -3446,30 +3451,42 @@
      "damage_types": [],
      "ability": "none",
      "condition": "none",
-     "distance_ft": 10,
+     "distance_ft": 5,
      "on": "ranged attacks",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:92",
      "origin": "model_v2"
     },
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 20,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:92",
-     "origin": "model_v2"
+     "inside": [
+      {
+       "id": "canopy_allies",
+       "who": "ally",
+       "name": "Canopy of Ten Thousand Leaves",
+       "rule": {
+        "cover": 2
+       },
+       "reading": "Allies inside have Half Cover."
+      },
+      {
+       "id": "canopy_haze",
+       "who": "hostile",
+       "name": "Canopy of Ten Thousand Leaves: leaves",
+       "rule": {
+        "check_mode": {
+         "Perception": "DISADVANTAGE"
+        }
+       },
+       "reading": "The area is lightly obscured to enemies: Disadvantage on Perception checks."
+      }
+     ]
     }
    ],
    "text_sha256": "f2a8e45afc2c8d1d2a72079b924812e1d61bd3bd49d07c6e2c99555d0ff18cda",
    "prerequisite": "CL 10+",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

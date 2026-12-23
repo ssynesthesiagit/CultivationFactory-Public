@@ -53,7 +53,7 @@ def test_gravitic_soul_shakes_concentration_on_a_failed_gravity_save(owned):
 @pytest.mark.parametrize("owned", [True, False])
 def test_red_seal_burns_the_first_failed_save_only(owned):
     f = Fight([EDICT] + [I + "red-seal-authority"] * owned, qi=20)
-    press(f, "Press Mark")
+    press(f, "Press Mark", dice=[1])
     start = press(f, "Black-Seal Edict", dice=[1] * 12)
     for _ in range(3):  # the repeat save at the end of the foe's turn fails too, and adds nothing
         use(f.e, "End turn", None, actor_id=f.e.state.current_actor_id)

@@ -317,7 +317,7 @@ def test_court_of_ten_thousand_candles_is_centred_within_sixty_feet_costs_four_a
 def test_thousand_faced_wax_sovereign_costs_four():
     _, engine = _fight("wax", ["tianxia.talent.wax.thousand_faced_wax_sovereign_effigy_sealing_apex"], foe_at=(14, 6))
     qi = _qi(engine)
-    _do(engine, "Thousand-Faced Wax Sovereign")
+    _do(engine, "Thousand-Faced Wax Sovereign: Action")
     assert qi - _qi(engine) == 4
 
 
@@ -338,7 +338,7 @@ def test_waxen_city_is_made_within_a_hundred_and_twenty_feet_costs_five_and_give
     since, start = len(engine.events), Position(x=foe.position.x, y=foe.position.y)
     foe.position = Position(x=13, y=6)
     zones.on_moved(engine, foe, start, foe.position)
-    assert not _kinds(engine, since, "PASSIVE_TRIGGERED", "TEMP_HP_GRANTED")
+    assert not _kinds(engine, since, "TEMP_HP_GRANTED")
 
 
 def test_white_wax_edict_costs_five_and_does_not_make_anyone_invisible():

@@ -528,9 +528,14 @@ def landing_cells(engine: Any, actor: Any, action: Any) -> frozenset | None:
         return None
     # From beside one of the mover's own anchors to beside another. The row's reach is the printed distance between
     # the two anchors plus the 5 feet allowed at each end.
-    from . import zones
+    from . import summons, zones
     from .typed_executor import teleport_reach
-    anchors = [zone.center for zone in zones.owned(engine, actor, where[7:].replace("_", " "))]
+    named = where[7:].replace("_", " ")
+    # An area (or a summoned creature) that counts as one of the anchors is an anchor in each of its squares.
+    anchors = [cell for zone in zones.owned(engine, actor, named)
+               for cell in (zone.affected_cells if (zone.trigger_profile.get("profile") or {}).get("counts_as") else (zone.center,))]
+    anchors += [creature.position for creature in summons.owned_by(engine, actor.entity_id)
+                if creature.active and creature.summon.get("counts_as") == named]
     between = (teleport_reach(engine, actor, action) or 0) - 10
     ends = [second for second in anchors for first in anchors
             if first != second and engine.grid.distance_ft(actor.position, first) <= 5 and engine.grid.distance_ft(first, second) <= between]

@@ -186,7 +186,10 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "conditions": [
+      "forced_movement"
+     ]
     },
     {
      "type": "state",
@@ -195,7 +198,20 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     }
+     },
+     "free_use": [
+      {
+       "of": [
+        "Set Edge",
+        "Temper the Tool",
+        "Fit Armor",
+        "Hammer the Mark",
+        "Expose the Flaw",
+        "Set the Workpiece"
+       ],
+       "once": "turn"
+      }
+     ]
     },
     {
      "type": "ac_bonus",
@@ -415,6 +431,26 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "blood_emperor_incarnation",
+     "limit": "once_per_turn",
+     "subject": [
+      "bloodied"
+     ],
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       }
+      }
+     ]
     }
    ],
    "area": {
@@ -451,16 +487,90 @@
       "BLOOD_BASE_BLOOD_THREAD"
      ],
      "while": "blood_emperor_incarnation",
-     "strike": {
-      "dice": [
-       6,
-       10
-      ],
-      "damage_types": [
-       "necrotic",
-       "piercing"
+     "set": {
+      "effects": [
+       {
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+         {
+          "ability": "none",
+          "applies_to": "target",
+          "condition": "none",
+          "damage_types": [
+           "necrotic",
+           "piercing"
+          ],
+          "dice": {
+           "count": 6,
+           "sides": 10
+          },
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "on": "",
+          "origin": "sw-blacksmith-review",
+          "type": "damage"
+         },
+         {
+          "applies_to": "target",
+          "before_damage": true,
+          "effects": [
+           {
+            "ability": "none",
+            "applies_to": "target",
+            "condition": "none",
+            "damage_types": [
+             "piercing",
+             "necrotic"
+            ],
+            "distance_ft": 0,
+            "duration": "instant",
+            "flat": 0,
+            "formula": "none",
+            "on": "",
+            "on_hit_bonus": null,
+            "origin": "model_v2",
+            "type": "extra_damage",
+            "dice": {
+             "count": 2,
+             "sides": 12
+            }
+           }
+          ],
+          "type": "if_bloodied"
+         },
+         {
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          },
+          "mark": "Blood Thread",
+          "origin": "structure",
+          "type": "mark"
+         }
+        ],
+        "on_miss": [],
+        "origin": "model_v2",
+        "type": "attack"
+       }
       ]
      }
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Blood-Pool Step",
+     "state": "blood_emperor_incarnation",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 60
+      }
+     ]
     }
    ]
   },

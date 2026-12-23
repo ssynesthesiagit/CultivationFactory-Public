@@ -109,7 +109,8 @@ def _capability(engine, actor, excluded):
         hover |= bool(row.get("flight_hover", 0))
         wing_hover |= bool(row.get('flight_hover_requires_physical_wings', 0))
         suspended |= bool(row.get("flight_suspended", 0))
-        disabled |= bool(row.get("flight_disabled", 0))
+        rule = row.get("rule") or {}  # "It cannot fly": the word on a condition's rule; "unless it can Hover" is a zone's, read below
+        disabled |= bool(row.get("flight_disabled", 0) or rule.get("flight_disabled") and not rule.get("flight_disabled_unless_hover"))
         cannot_ascend |= bool(row.get("cannot_gain_altitude", 0))
     from .movement_speeds import speed as mode_speed
     speed = mode_speed(engine, actor, 'fly', native=actor.fly_speed_ft, rows=rows)
@@ -939,9 +940,14 @@ def jump_score(engine, actor):
     return actor.strength_score, bonus(engine, actor)
 
 
+def jump_times(actor):
+    """How many times its usual distance it jumps ("double Jump distance"): the largest ``jump_times`` it has."""
+    return max([1, *(condition.data.get("jump_times", 1) for condition in actor.conditions.values())])
+
+
 def jump_base_height(engine, actor, score):
     """The score-derived height of one jump in feet, before the running/standing rule."""
-    return max(0, 3 + (int(score) - 10) // 2)
+    return max(0, 3 + (int(score) - 10) // 2) * jump_times(actor)
 
 
 def jump_distance(engine, actor, base_ft, feet_ft, running):
@@ -968,7 +974,7 @@ def jump_steps(engine, actor, ground_path):
 def long_jump_ft(engine, actor, ground_path):
     """Score-based distance, using native run-up history."""
     score, _ = jump_score(engine, actor)
-    return score // (1 if _running_start(engine, actor, ground_path) else 2)
+    return score * jump_times(actor) // (1 if _running_start(engine, actor, ground_path) else 2)
 
 
 def valid_jump(engine, actor, path, *, preview=False):
@@ -1016,7 +1022,7 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None, supported
     """
     score, bonus = jump_score(engine, actor)
     result = {}
-    if (score < 14 and not bonus) or not profile(engine, actor).can_ascend:
+    if (score < 14 and not bonus and jump_times(actor) == 1) or not profile(engine, actor).can_ascend:
         return result
     from .falling import supported
     from .creature_passage import endpoint_volumes

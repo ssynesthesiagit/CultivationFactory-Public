@@ -107,11 +107,28 @@
    "text_sha256": "cf2923ad9ef62efbcd4a08a7dad402951ab4ea70ba86dcad6eadd42250a57a45",
    "effects": [
     {
+     "type": "state",
+     "name": "waning_return",
+     "applies_to": "self",
+     "duration": "concentration",
+     "label": "Mark Limit + key modifier; a second Waning Mark each round",
+     "rule": {
+      "mark_limit": {
+       "marks": [
+        "waning mark"
+       ],
+       "plus": "key_ability_modifier"
+      },
+      "twice_a_round": [
+       "TAL_YIN_SPENDING_A_WANING_MARK"
+      ]
+     }
+    },
+    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "distance_ft": 30,
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:76",
      "triggers": [
       {
        "on": [
@@ -122,7 +139,6 @@
         {
          "type": "if_marked",
          "mark": "Waning Mark",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:76",
          "effects": [
           {
            "type": "damage",
@@ -135,18 +151,55 @@
             "count": 2,
             "sides": 8
            },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:80",
            "origin": "reviewed"
           },
           {
            "type": "speed",
            "applies_to": "target",
-           "flat": -10,
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:76"
+           "flat": -10
           }
          ]
         }
        ]
+      }
+     ],
+     "follows_owner": true
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "by_within_ft": 30,
+     "to": "actor",
+     "while": "waning_return",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Waning Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "enemy",
+     "by_within_ft": 30,
+     "to": "actor",
+     "while": "waning_return",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Waning Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
       }
      ]
     }
@@ -192,7 +245,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.yin.veil_of_waning_breath_action_60_ft_15_ft_radius_conc_1_min_2_cp": {
    "text_sha256": "ec6b688be254561aa0b3a7dac29354e883344f3c2966120ee9eef04ba051ea6c",
@@ -200,16 +253,9 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 15,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:53",
-     "origin": "model_v2"
+     "obscured": "light",
+     "name": "Veil of Waning Breath"
     }
    ],
    "activation": {
@@ -240,7 +286,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yin.core_receptive_suppression#moon_ending_meridian_seal": {
    "text_sha256": "bcaabcb3a4c51a49b5402befa06ede4f8cdc8987588b930a7e97b58576a69e2c",

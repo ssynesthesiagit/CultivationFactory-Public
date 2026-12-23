@@ -306,7 +306,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#ankle_strike": {
    "text_sha256": "34e7caa85fe8247dc694d08e0f4902125cc7b9e5b144874f2ca1a87f4da1feed",
@@ -917,8 +918,7 @@
      "no_oa": true,
      "ignore_nonmagical_difficult": true,
      "hostile_spaces": 0,
-     "attack_during": false,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+     "attack_during": false
     },
     {
      "type": "break_guard",
@@ -926,14 +926,12 @@
      "shield": true,
      "cover": false,
      "next": true,
-     "axe": false,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+     "axe": false
     },
     {
      "type": "target_cover_ignored",
      "applies_to": "target",
-     "duration": "this_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+     "duration": "this_attack"
     },
     {
      "type": "ignore_resistance",
@@ -941,8 +939,7 @@
      "damage_types": [
       "piercing",
       "force"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+     ]
     },
     {
      "type": "advantage",
@@ -955,8 +952,7 @@
        "kind": "attack",
        "group": "attack"
       }
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+     }
     },
     {
      "type": "attack",
@@ -975,6 +971,14 @@
         "sides": 10
        },
        "formula": "key_ability_modifier"
+      },
+      {
+       "type": "choose_effects",
+       "riders": "Exploit",
+       "name": "The One Opening Beneath Heaven",
+       "count": 3,
+       "result": "was pierced",
+       "free": true
       },
       {
        "type": "end_effect",
@@ -996,6 +1000,24 @@
         }
        ],
        "on_success": []
+      },
+      {
+       "type": "healing_reduction",
+       "applies_to": "target",
+       "amount": "none",
+       "duration": {
+        "kind": "rounds",
+        "amount": 2
+       }
+      },
+      {
+       "type": "condition",
+       "condition": "no_cp_regain",
+       "applies_to": "target",
+       "duration": {
+        "kind": "rounds",
+        "amount": 2
+       }
       }
      ],
      "on_miss": [
@@ -1019,7 +1041,7 @@
        "duration": "until_start_of_your_next_turn"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:147"
+     "lowest_critical": 15
     }
    ],
    "options": null,
@@ -1047,7 +1069,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#three_step_feint": {
    "text_sha256": "4cff7947f1330a0b6d18a6333905b03d2aa0b0e43f4a7cb4a095025825cf3ff3",
@@ -2741,8 +2763,7 @@
         "count": 4,
         "sides": 8
        },
-       "formula": "key_ability_modifier",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
+       "formula": "key_ability_modifier"
       },
       {
        "type": "choose_effects",
@@ -2751,13 +2772,23 @@
        "result": "was hit",
        "options": [
         {
+         "label": "Push 10 ft",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 10
+          }
+         ]
+        },
+        {
          "label": "Knock Prone",
          "effects": [
           {
            "type": "condition",
            "condition": "prone",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
+           "applies_to": "target"
           }
          ]
         },
@@ -2767,16 +2798,13 @@
           {
            "type": "condition",
            "condition": "disarmed",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
+           "applies_to": "target"
           }
          ]
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
+       ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:70"
+     ]
     }
    ],
    "options": null,
@@ -2820,7 +2848,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.monkey_style.mischievous_feint_bonus_action": {
    "text_sha256": "756c18440c18e2f3f78889b1b7ee5e8a79f747719e0866fea0badd5226e5bcc3",
@@ -3362,7 +3390,6 @@
        ]
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:80",
      "inside": [
       {
        "id": "shadow_court_stealth",
@@ -3397,7 +3424,10 @@
        }
       }
      ],
-     "difficult": null
+     "difficult": null,
+     "profile": {
+      "counts_as": "Shadow Anchor"
+     }
     }
    ],
    "options": null,
@@ -3429,7 +3459,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.shadow.core_shadow_arts#seize_the_second_body": {
    "text_sha256": "6167b4f90bc500dc6ccedf9c70eca98ea7eb7afa1a27873abd3ea7c29edacb14",
@@ -3821,10 +3852,9 @@
        "distance_ft": 0,
        "on": "",
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:67",
        "origin": "model_v2",
        "repeat_save": {
-        "ability": "DEX",
+        "ability": "STR_OR_DEX",
         "when": "end"
        }
       }
@@ -3841,7 +3871,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:67",
        "origin": "model_v2"
       }
      ],
@@ -3876,16 +3905,18 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": {
+    "kind": "enemy",
+    "requires_mark": "Shadow Mark",
+    "requires_condition": "shadowed"
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.shadow.core_shadow_arts#shadow_doppelganger": {
    "text_sha256": "c0e8a27797e4463bd0cb84e48094219e6da1e95bfe6956e4f5d6b18008437e89",
    "effects": [
     {
-     "type": "summon",
-     "group": "shadow_twin",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:91"
+     "type": "summon"
     }
    ],
    "options": null,
@@ -3917,7 +3948,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_exchange": {
    "text_sha256": "363eec91c4468f7aced68644da8e91c0b3c68c0c9cfaabf99af23656ffd6ab23",
@@ -4113,6 +4144,34 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
+     },
+     "free_use": [
+      {
+       "of": [
+        "Shadow Step"
+       ],
+       "once": "turn",
+       "costless": true,
+       "keep_economy": true
+      }
+     ]
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "shadow_sovereign_form_body",
+     "condition_data": {
+      "passive_traits": [
+       {
+        "kind": "movement_speed_grant",
+        "mode": "climb",
+        "basis": "walk",
+        "numerator": 1,
+        "denominator": 1
+       }
+      ],
+      "climb_ceiling": true,
+      "label": "Shadow-Sovereign: walks on walls and ceilings"
      }
     }
    ],
@@ -4155,7 +4214,22 @@
        5,
        10
       ],
-      "targets": 2
+      "targets": 2,
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "Shadow Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "damage_types": [
+       "psychic",
+       "necrotic",
+       "slashing"
+      ]
      }
     }
    ]
@@ -4697,16 +4771,82 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 30,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:92",
-     "origin": "model_v2"
+     "centered_on_self": true,
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "force"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "duration": "instant"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "amount": -1,
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "on": [
+        "leave"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "amount": 0,
+         "duration": "concentration"
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "falling_forms_constructs",
+       "who": "any",
+       "kinds": [
+        "construct"
+       ],
+       "name": "Field of Falling Forms: no Resistance to Force",
+       "modifiers": [
+        {
+         "field": "resistance_suppressed",
+         "value": "FORCE"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -4755,7 +4895,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.destruction.heaven_cracking_release_world_ending_line#heaven_cracking_release": {
    "text_sha256": "b3c230c2854a5e64f36c813e596474c15f3e48287945a101c309b11a9b115add",
@@ -5846,9 +5987,16 @@
    "text_sha256": "eed12ca0c1cbc5f584216b311a906d7dceb7bcedb067c729ff0521660f1402a7",
    "effects": [
     {
+     "type": "state",
+     "name": "war_song",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
      "type": "zone",
-     "follows_owner": true,
+     "applies_to": "creatures_in_area",
      "duration": "concentration",
+     "follows_owner": true,
      "inside": [
       {
        "id": "war_song_allies",
@@ -5858,19 +6006,32 @@
         "condition_immunities": [
          "frightened"
         ],
-        "rolls": [
-         {
-          "roll": "attack",
-          "amount": 2
-         },
-         {
-          "roll": "damage",
-          "amount": "1d6",
-          "once_per_turn": "war_song"
-         }
-        ]
+        "attack_penalty": 2
        },
-       "reading": "Allies inside have +2 to attack rolls, +1d6 damage once per turn, and are immune to Frightened."
+       "reading": "Allies inside have +2 on attack rolls and are immune to Frightened."
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "team",
+     "by_within_ft": 45,
+     "on": "enemy",
+     "while": "war_song",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "damage_types": [
+        "thunder",
+        "psychic"
+       ]
       }
      ]
     }
@@ -5911,7 +6072,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.weapon_hymn_bonus_action_touch_or_30_ft_1_min_1_cp": {
    "text_sha256": "6789f7d4bf3f028bbbdbe46b26e206989240177d3a8e3d8d7139730ad922dae6",
@@ -6057,21 +6218,81 @@
        "dc": "technique_save_dc",
        "on_fail": [
         {
-         "type": "damage",
+         "type": "choose_effects",
+         "name": "Virulent Presence",
          "applies_to": "target",
-         "dice": {
-          "count": 4,
-          "sides": 8
-         },
-         "damage_types": [
-          "poison",
-          "acid"
+         "count": 1,
+         "options": [
+          {
+           "label": "Poison or Acid damage",
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 4,
+              "sides": 8
+             },
+             "damage_types": [
+              "poison",
+              "acid"
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Poisoned",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "poisoned",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "No Reactions",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Halved healing",
+           "effects": [
+            {
+             "type": "healing_reduction",
+             "amount": "half",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          }
          ]
         }
        ],
        "on_success": [
         {
-         "type": "half_damage"
+         "type": "half_damage",
+         "applies_to": "target",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "damage_types": [
+            "poison",
+            "acid"
+           ]
+          }
+         ]
         }
        ]
       }
@@ -6099,7 +6320,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#dawn_step": {
    "text_sha256": "89bba3075ec9bf06aff437bd57ee04b7cc20fa8a1e0405a35aa595a1a6d3e93d",
@@ -6261,6 +6482,25 @@
            ]
           },
           {
+           "type": "if_creature_kind",
+           "kinds": [
+            "unclean"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 10
+             },
+             "damage_types": [
+              "radiant"
+             ]
+            }
+           ]
+          },
+          {
            "type": "condition",
            "applies_to": "target",
            "condition": "blinded",
@@ -6334,28 +6574,332 @@
    },
    "target": null,
    "min_cl": 15,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "RADIANCE_BASE_STRIKE"
      ],
      "while": "radiance_sovereign_form",
-     "strike": {
-      "dice": [
-       8,
-       10
-      ],
-      "effects": [
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 120
+      },
+      "options": [
        {
-        "type": "ignore_resistance",
-        "applies_to": "target",
-        "damage_types": [
-         "radiant"
+        "label": "Beam",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "radiant"
+            ],
+            "origin": "reviewed",
+            "dice": {
+             "count": 8,
+             "sides": 10
+            },
+            "formula": "key_ability_modifier"
+           },
+           {
+            "type": "if_creature_kind",
+            "kinds": [
+             "unclean"
+            ],
+            "effects": [
+             {
+              "type": "extra_damage",
+              "applies_to": "target",
+              "damage_types": [
+               "radiant"
+              ],
+              "on_hit_bonus": null,
+              "dice": {
+               "count": 2,
+               "sides": 10
+              }
+             }
+            ]
+           },
+           {
+            "type": "mark",
+            "mark": "Dawnmark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           }
+          ],
+          "on_miss": []
+         },
+         {
+          "type": "ignore_resistance",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Line",
+        "area": {
+         "shape": "line",
+         "size_ft": 60,
+         "width_ft": 10
+        },
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "enemies_in_area",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 8,
+             "sides": 10
+            },
+            "damage_types": [
+             "radiant"
+            ],
+            "formula": "key_ability_modifier"
+           },
+           {
+            "type": "if_creature_kind",
+            "kinds": [
+             "unclean"
+            ],
+            "effects": [
+             {
+              "type": "extra_damage",
+              "applies_to": "target",
+              "damage_types": [
+               "radiant"
+              ],
+              "on_hit_bonus": null,
+              "dice": {
+               "count": 2,
+               "sides": 10
+              }
+             }
+            ]
+           },
+           {
+            "type": "mark",
+            "mark": "Dawnmark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "type": "ignore_resistance",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Cone",
+        "area": {
+         "shape": "cone",
+         "size_ft": 30
+        },
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "enemies_in_area",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 8,
+             "sides": 10
+            },
+            "damage_types": [
+             "radiant"
+            ],
+            "formula": "key_ability_modifier"
+           },
+           {
+            "type": "if_creature_kind",
+            "kinds": [
+             "unclean"
+            ],
+            "effects": [
+             {
+              "type": "extra_damage",
+              "applies_to": "target",
+              "damage_types": [
+               "radiant"
+              ],
+              "on_hit_bonus": null,
+              "dice": {
+               "count": 2,
+               "sides": 10
+              }
+             }
+            ]
+           },
+           {
+            "type": "mark",
+            "mark": "Dawnmark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "type": "ignore_resistance",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant"
+          ]
+         }
         ]
        }
       ]
      }
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Cleansing Pulse",
+     "state": "radiance_sovereign_form",
+     "economy": "bonus_action",
+     "effects": [],
+     "options": [
+      {
+       "label": "Restore Hit Points",
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "allies_in_area",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         }
+        }
+       ]
+      },
+      {
+       "label": "End blinded",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "allies_in_area",
+         "condition": "blinded"
+        }
+       ]
+      },
+      {
+       "label": "End charmed",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "allies_in_area",
+         "condition": "charmed"
+        }
+       ]
+      },
+      {
+       "label": "End deafened",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "allies_in_area",
+         "condition": "deafened"
+        }
+       ]
+      },
+      {
+       "label": "End frightened",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "allies_in_area",
+         "condition": "frightened"
+        }
+       ]
+      },
+      {
+       "label": "End paralyzed",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "allies_in_area",
+         "condition": "paralyzed"
+        }
+       ]
+      },
+      {
+       "label": "End poisoned",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "allies_in_area",
+         "condition": "poisoned"
+        }
+       ]
+      },
+      {
+       "label": "End restrained",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "allies_in_area",
+         "condition": "restrained"
+        }
+       ]
+      },
+      {
+       "label": "End stunned",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "allies_in_area",
+         "condition": "stunned"
+        }
+       ]
+      }
+     ],
+     "area": {
+      "shape": "emanation",
+      "size_ft": 30,
+      "centered_on_self": true
+     },
+     "use_limit": "once_per_turn"
     }
    ]
   },
@@ -6888,7 +7432,36 @@
   },
   "tianxia.talent.shadow.core_shadow_arts#long_road_between_lanterns": {
    "text_sha256": "53d01725289f5a1a934442bd6063e048c3ddfec645573b7c895f59ea255ffa0e",
-   "effects": [],
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 5290,
+     "no_opportunity_attacks": true,
+     "where": "beside:shadow_anchor"
+    },
+    {
+     "type": "extra_targets",
+     "count": "pb",
+     "who": "ally",
+     "exclude_self": true,
+     "exclude_first": true,
+     "range_ft": 5280,
+     "sight": false,
+     "allow_decline": true,
+     "choice_prompt": "{action}: {actor} brings willing allies along",
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "distance_ft": 5290,
+       "no_opportunity_attacks": true,
+       "choose_subject_destination": true,
+       "beside_user": true
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -6898,9 +7471,7 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "special",
-    "feet": null,
-    "text": "1 mile"
+    "kind": "self"
    },
    "area": null,
    "cost": [
@@ -6919,7 +7490,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  }
 }

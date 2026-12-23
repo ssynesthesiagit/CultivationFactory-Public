@@ -54,7 +54,18 @@
   },
   "tianxia.talent.source.dragon_vein_mantle_world_nailing_seals#world_nail_source_seal": {
    "text_sha256": "1abcdcb83de37c48574789ebd5a0289a00896484f630d0d2af992221f8894afe",
-   "effects": [],
+   "effects": [
+    {
+     "type": "seal_object",
+     "force": [
+      "strength",
+      "cultivation"
+     ],
+     "dc": "save_dc+2",
+     "strength_skill": "Athletics",
+     "opposed": true
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action"
@@ -72,16 +83,14 @@
     "feet": 30
    },
    "area": null,
-   "target": {
-    "text": "A stone gate, coffin-stone, or 5-ft mineral threshold"
-   },
+   "target": {},
    "duration": {
     "kind": "minutes",
     "amount": 1,
     "concentration": false
    },
    "options": [],
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.source.source_heaven_sealing_scripture": {
    "text_sha256": "2b953904e759eac6885bc806fb8c38e36953b341fe5a3d3a861bc87088fd4ad5",

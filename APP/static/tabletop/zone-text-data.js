@@ -445,6 +445,9 @@ export const CONDITION_READINGS = {
   "no_disengage": [
     "It can't take the Disengage action."
   ],
+  "no_invisible": [
+    "It can't turn Invisible."
+  ],
   "paralyzed": [
     "The target cannot take Actions, Bonus Actions, or Reactions; its Speed is 0; it automatically fails Strength and Dexterity saving throws; attack rolls against it have Advantage; and any attack roll that hits it from within 5 feet is a critical hit."
   ],

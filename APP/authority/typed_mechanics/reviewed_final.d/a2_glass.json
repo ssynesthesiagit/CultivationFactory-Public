@@ -74,8 +74,7 @@
      "applies_to": "attacker",
      "duration": {
       "kind": "until_end_of_your_next_turn"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:102"
+     }
     },
     {
      "type": "mark",
@@ -84,8 +83,7 @@
      "applies_to": "attacker",
      "duration": {
       "kind": "until_end_of_your_next_turn"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:102"
+     }
     }
    ],
    "options": null,

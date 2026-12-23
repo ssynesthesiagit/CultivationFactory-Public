@@ -826,6 +826,52 @@
       }
     ]
   },
+  "insight.elemental-armament": {
+    "source_id": "insight.elemental-armament",
+    "name": "Elemental Armament",
+    "options": [
+      {
+        "id": "acid",
+        "name": "Acid",
+        "grants": {}
+      },
+      {
+        "id": "cold",
+        "name": "Cold",
+        "grants": {}
+      },
+      {
+        "id": "fire",
+        "name": "Fire",
+        "grants": {}
+      },
+      {
+        "id": "lightning",
+        "name": "Lightning",
+        "grants": {}
+      },
+      {
+        "id": "necrotic",
+        "name": "Necrotic",
+        "grants": {}
+      },
+      {
+        "id": "poison",
+        "name": "Poison",
+        "grants": {}
+      },
+      {
+        "id": "radiant",
+        "name": "Radiant",
+        "grants": {}
+      },
+      {
+        "id": "thunder",
+        "name": "Thunder",
+        "grants": {}
+      }
+    ]
+  },
   "insight.internal-weapon-scripture": {
     "source_id": "insight.internal-weapon-scripture",
     "name": "Internal Weapon Scripture",

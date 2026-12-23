@@ -487,6 +487,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          # (area_cells), who sees through it and a one-way vantage (_blocks reads the last two).
                          **({"anchor_id": anchor} if (anchor := _anchor_id(ctx, spec)) else {}),
                          **({"until_cleared": 1} if spec.get("until_cleared") else {}),
+                         **({"seal": spec["seal"]} if spec.get("seal") else {}),  # the door it holds shut (object_interaction.seals)
                          **({"size_delta_ft": int(spec["size_delta_ft"])} if spec.get("size_delta_ft") else {}),
                          **({"lightly_obscured_viewer_ids": list(spec["lightly_obscured_viewer_ids"])}
                             if spec.get("lightly_obscured_viewer_ids") else {}),
@@ -505,6 +506,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                              "width_ft": spec.get("width_ft")} if spec.get("shape") in {"line", "cone"} else {}),
                          **({"spreads": True} if spec.get("spreads") else {}),
                          **({"holds_marks": list(spec["holds_marks"])} if spec.get("holds_marks") else {}),
+                         **({"dispels": copy.deepcopy(spec["dispels"])} if spec.get("dispels") else {}),
                          **({'opening_width_milliinch':spec['opening_width_milliinch']} if spec.get('opening_width_milliinch') is not None else {}),
                          # A shape laid down at its aim point keeps that placement in the saved fight, so a reloaded
                          # or re-centered area covers the same squares it did when it was cast (a plain 1, never a
@@ -695,13 +697,18 @@ def sync_inside(engine: Any, source: str = "zone", *, removals_only: bool = Fals
             engine._zone_inside_dirty = False
             _sync_inside_pass(engine, source, removals_only=not engine._zone_inside_full)
             if not engine._zone_inside_dirty:
-                return
-        from .control_flow import CheckpointError
-        raise CheckpointError("Area effects did not settle; the action was cancelled.")
+                break
+        else:
+            from .control_flow import CheckpointError
+            raise CheckpointError("Area effects did not settle; the action was cancelled.")
     finally:
         engine._syncing_zone_inside = False
         engine._zone_inside_dirty = False
         engine._zone_inside_full = False
+    if not removals_only:
+        from .area_safety import standing_dispels
+
+        standing_dispels(engine)
 
 
 def _sync_inside_pass(engine: Any, source: str, *, removals_only: bool) -> None:
@@ -744,6 +751,7 @@ def _sync_inside_pass(engine: Any, source: str, *, removals_only: bool) -> None:
                                          source_actor_id=zone.owner_id if operation == "ADD" else None)
                 engine._apply_condition(actor, ZONE_EFFECT, zone.source_definition_id, zone.owner_id, expires_on="UNTIL_REMOVED",
                                         data={"key": key, "zone_id": zone.zone_id, "name": row.get("name"), "reading": row.get("reading"),
+                                              **(row.get("speeds") or {}),  # "allies gain Swim 60 ft": {"swim_speed_ft": 60}
                                               "rule": dict(row.get("rule") or {}), "muffles": bool(row.get("muffles")),
                                               "zone_modifiers": sorted(set(actor.modifiers) - before)})
 
@@ -762,6 +770,26 @@ def remove(engine: Any, zone: ZoneState, reason: str) -> None:
     # Native ending dispatch owns wall aftermath and inside reconciliation once.
 
 
+def shatter_barriers(ctx: Any, row: dict[str, Any]) -> None:
+    """"Destroys non-Secret Barriers in its path": every wall raised in the fight that this technique's area touches falls,
+    and so does every ordinary temporary barrier object there."""
+    from . import object_rules, objects, typed_executor
+    from .observer_information import protected_power, stored_power
+
+    engine, start = ctx.engine, ctx.actor.position
+    aim = ctx.damage_cache.get("_checkpoint_aim") or start
+    area = {**(row.get("area") or ctx.typed["area"]), "spreads": True}  # the walls themselves do not stop it
+    for zone in list(engine.state.zones.values()):
+        if (zone.active and zone.trigger_profile.get("wall")
+                and not protected_power(*(stored_power(engine, zone.source_definition_id) or ({}, "")))
+                and any(typed_executor.in_area(engine, start, aim, cell, area) for cell in zone.affected_cells)):
+            remove(engine, zone, "SHATTERED")
+    for obj in list(engine.state.objects.values()):
+        if not obj.destroyed and obj.current_hp and object_rules.has_tag(obj, "temporary_barrier") and objects.area_reaches(engine, start, aim, obj, area):
+            objects.deal(engine, ctx.actor, obj, [(obj.current_hp, "FORCE")], ctx.source, ignore_threshold=True, ignore_resistance=True)
+    sync_walls(engine)
+
+
 def typed_zones(engine: Any) -> list[ZoneState]:
 
     def collect():
@@ -772,10 +800,11 @@ def typed_zones(engine: Any) -> list[ZoneState]:
 
 
 def owned(engine: Any, owner: Any, name: str) -> list[ZoneState]:
-    """The owner's areas of this name, or carrying the talent of this name (lower case)."""
+    """The owner's areas of this name, carrying the talent of this name, or counting as one (lower case)."""
     return [zone for zone in typed_zones(engine) if zone.owner_id == owner.entity_id
             and name in (str(row or "").lower() for row in (
-                zone.trigger_profile.get("name"), zone.trigger_profile.get("ability"), *(zone.trigger_profile.get("talents") or ())))]
+                zone.trigger_profile.get("name"), zone.trigger_profile.get("ability"), (zone.trigger_profile.get("profile") or {}).get("counts_as"),
+                *(zone.trigger_profile.get("talents") or ())))]
 
 
 def _hooked_zones(engine: Any) -> list[ZoneState]:
@@ -1175,6 +1204,8 @@ def _applies(engine: Any, zone: ZoneState, creature: ActorState, trigger: dict[s
     # teammates nor the Field's own owner could trigger it). A compiler-derived
     # "who" (for example its enemies-only fallback) is only eligibility policy,
     # so a printed "each creature" packet still reaches everyone.
+    if trigger.get("within_ft") and max(abs(creature.position.x - zone.center.x), abs(creature.position.y - zone.center.y)) * 5 > trigger["within_ft"]:
+        return False  # a smaller area inside this one (World as Canvas's 20-foot Binding Zone)
     declared = trigger.get("roster")
     who = declared or trigger.get("who") or default_who
     effects = trigger.get("effects") or []
@@ -1259,6 +1290,13 @@ def fire_trigger(engine: Any, zone: ZoneState, creature: ActorState, moment: str
     No trigger matching the moment means no effect.
     """
     _fire(engine, zone, creature, moment)
+
+
+def on_moment(engine: Any, actor: ActorState, moment: str) -> None:
+    """What these areas do to a creature inside that starts a "technique", or is "hurt": about to lose Hit Points."""
+    for zone in typed_zones(engine):
+        if _inside(engine, actor, zone):
+            _fire(engine, zone, actor, moment)
 
 
 def expire_owned_zones(engine: Any, actor: ActorState) -> None:
@@ -2115,10 +2153,11 @@ def lesser_concealment(engine, actor):
 
 
 def visible_residue(engine, attacker, target):
-    """Concealment one creature cannot benefit from against another, in the two printed scopes:
+    """Concealment one creature cannot benefit from against another, in the printed scopes:
     ``suppress_hide`` masks the bearer's Hidden condition for every viewer (Court of the Last Ember:
     enemies "cannot Hide unless behind Total Cover", an area rule with no invisibility clause), and
-    ``suppress_hide_invisibility_against_source`` masks Hidden and Invisible only for the viewer who
+    ``no_benefit_from`` lists "hidden" and/or "invisible", masked for every viewer (light that dispels invisibility), and
+    ``suppress_hide_invisibility_against_source`` masks both only for the viewer who
     owns the granting area (Court of the Second Silhouette: "cannot benefit from invisibility against
     you"). The grant's source actor is the area's owner (sync_inside applies it that way), so an ally
     gains nothing from the Shadow caster's suppression."""
@@ -2134,6 +2173,9 @@ def visible_residue(engine, attacker, target):
             if row.get('suppress_hide'):
                 masked.update(iid for iid, cond in bearer.conditions.items()
                               if cond.condition_id == 'condition:typed.hidden')
+            if row.get('no_benefit_from'):
+                named = {f'condition:typed.{name}' for name in row['no_benefit_from']}
+                masked.update(iid for iid, cond in bearer.conditions.items() if cond.condition_id in named)
             if row.get('suppress_hide_invisibility_against_source') and c.source_actor_id == viewer.entity_id:
                 masked.update(iid for iid, cond in bearer.conditions.items() if cond.condition_id in concealed)
         if masked:

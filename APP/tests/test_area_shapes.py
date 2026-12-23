@@ -363,7 +363,7 @@ def test_printed_bible_area_headers_match_the_typed_rows():
         printed = _printed_area(printed_text)
         typed = _typed_area(mechanic)
         area = mechanic.get("area") or {}
-        qualified_special = (area.get("shape") == "special"
+        qualified_special = (printed == ("special", None)  # the header names no shape: the row repeats its words
                              and str(area.get("text") or "").startswith(printed_text))
         if printed != typed and not qualified_special:
             mismatches.append((mechanic_id, printed, typed))

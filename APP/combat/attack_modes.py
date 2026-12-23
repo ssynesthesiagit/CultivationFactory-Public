@@ -331,7 +331,7 @@ def compile_removal(block, spec, row, numbers):
 
 
 def owned_removals(engine, attacker, target, ranged, attack=None):
-    from .typed_executor import bears_mark
+    from .typed_executor import bears_mark, condition_rule_instances
     tokens = []
     for owner, defensive in ((attacker, False), (target, True)):
         for row in getattr(engine, 'typed_passive_rows', {}).get(owner.entity_id, ()):
@@ -346,6 +346,9 @@ def owned_removals(engine, attacker, target, ranged, attack=None):
             if row.get('mark') and not bears_mark(attacker if defensive else target, owner.entity_id, row['mark']):
                 continue
             tokens.extend(row.get('remove') or ())
+    if target is not None and any(row.get('no_advantage_against_source') and held.source_actor_id == target.entity_id
+                                  for held, row in condition_rule_instances(attacker)):
+        tokens.append('ADVANTAGE')
     return tokens or None
 
 

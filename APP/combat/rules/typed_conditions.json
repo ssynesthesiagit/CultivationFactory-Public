@@ -141,10 +141,10 @@
   "hindered": {"attacks_have": "DISADVANTAGE"},
   "no_dash": {"no_dash": true},
   "sky_net_slow_down": {"no_dash": true},
-  "hollowed": {"no_cp_regain": true, "companions": ["no_temp_hp", "no_invisible"]},
+  "hollowed": {"no_cp_regain": true, "no_cost_reduction": true, "companions": ["no_temp_hp", "no_invisible"]},
   "no_temp_hp": {"effect_kind": "harmful"},
   "no_death_prevention": {"effect_kind": "harmful", "death_prevention_denied": true},
-  "no_invisible": {"effect_kind": "harmful"},
+  "no_invisible": {"effect_kind": "harmful", "no_invisible": true},
   "sickened": {"check_mode": {"CON": "DISADVANTAGE"}, "concentration_mode": "DISADVANTAGE", "healing_halved": true},
   "silenced": {},
   "speech_knot": {},
@@ -259,7 +259,7 @@
   "teleport_bound": {"no_teleport": true, "pill_tone": "harmful"},
     "shield_imprisoned": {"speed_zero": true, "no_teleport": true, "pill_tone": "harmful"},
     "void_prison": {"speed_zero": true},
-  "turbulent": {},
+  "turbulent": {"concentration_mode": "DISADVANTAGE"},
   "unconscious": {"no_actions": true, "no_reactions": true, "speed_zero": true, "attacked_with": "ADVANTAGE", "attacked_within_5ft": "ADVANTAGE", "attacked_beyond_5ft": "DISADVANTAGE", "critical_hit_within_ft": 5, "persistent_companions": ["prone"], "save_mode": {"STR": "AUTO_FAIL", "DEX": "AUTO_FAIL"}}
  },
  "bible": {

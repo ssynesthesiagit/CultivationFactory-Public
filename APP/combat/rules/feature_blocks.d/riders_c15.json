@@ -94,14 +94,26 @@
   },
   "tianxia.talent.fate.fate_sovereign_incarnation_court_authority_apex": {
    "block": "reaction_economy",
-   "grant": "no_cost",
-   "covers": {
-    "features": [
-     "TAL_FATE_TWIST_OF_FATE"
-    ]
-   },
    "while_state": "fate_sovereign_incarnation",
-   "name": "Fate-Sovereign Incarnation"
+   "name": "Fate-Sovereign Incarnation",
+   "grants": [
+    {
+     "grant": "no_cost",
+     "covers": {
+      "features": [
+       "TAL_FATE_TWIST_OF_FATE"
+      ]
+     }
+    },
+    {
+     "grant": "extra",
+     "covers": {
+      "features": [
+       "TAL_FATE_TWIST_OF_FATE"
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#piercing_senses": {
    "block": "attack_mode_removal",

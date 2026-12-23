@@ -1491,7 +1491,10 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
     # What replaces a part of an ability comes first, so whatever adds to that part adds to the new one.
     for target, upgrade in sorted(((target, upgrade) for upgrade in owned for target in upgrade["of"] if target in ids), key=lambda row: "set" not in row[1]):
         record = changed.setdefault(target, copy.deepcopy(mechanics[target]))
-        record.update(copy.deepcopy(upgrade.get("set") or {}))
+        changes = copy.deepcopy(upgrade.get("set") or {})
+        if changes.get("area"):  # "the area becomes 20 feet": the rest of the ability's area stays its own
+            changes["area"] = {**(record.get("area") or {}), **changes["area"]}
+        record.update(changes)
         if upgrade.get("plus"):
             record["plus"] = [*record.get("plus", []), upgrade["plus"]]
             amount = next((effect for effect in record["effects"] if effect["type"] in _AMOUNTS), None)
@@ -1619,7 +1622,7 @@ def offer_riders(ids: list[str], mechanics: dict[str, Any], primary: str, pools:
     """The records with every "apply one of these talents" choice filled in, and the talents offered there.
 
     A ``choose_effects`` that names a kind of talent (``riders``: "Exploit") offers each owned talent of its Aspect that
-    prints that kind, once per way of paying for it. A talent that opens such a choice itself ("two different Exploits")
+    prints that kind, once per way of paying for it (``free``: at no cost). A talent that opens such a choice itself ("two different Exploits")
     is an option like any other, and its own choice leaves it out."""
     offered: set[str] = set()
 
@@ -1634,7 +1637,8 @@ def offer_riders(ids: list[str], mechanics: dict[str, Any], primary: str, pools:
                 if key in skip or talent.get("aspect_id") != aspect or not talent.get("effects") or row["riders"] not in (talent.get("tags") or []):
                     continue
                 offered.add(key)
-                for number, costs, _words in _modifier_payments({"cost": talent.get("cost")}, [], primary, pools, foundation_resource):
+                payments = [(0, [], "")] if row.get("free") else _modifier_payments({"cost": talent.get("cost")}, [], primary, pools, foundation_resource)
+                for number, costs, _words in payments:
                     row["options"].append({"label": f"{key}:{number}", "rider": key, "display_label": talent["name"], "costs": costs,
                                            "effects": fill(aspect, talent["effects"], skip | {key})})
             row["options"].sort(key=lambda option: bool(option["costs"]))  # what costs nothing first: nobody answering takes that
@@ -2122,6 +2126,8 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
             prepared.append((trigger_match, resolve_effects(raw_effects), None, None))
     if not prepared:
         return None
+    # Changed by a form (while_active): the changed one answers in that state, the usual one outside it.
+    in_state = {limit: mechanic[key] for limit, key in (("while", "state"), ("unless", "unless_state")) if mechanic.get(key)}
     activation = mechanic.get("activation") or {}
     # A reviewed row may type a qualifier its printed trigger does not spell out
     # (or spells in words the classifier can miss): activation.requires_sight /
@@ -2150,7 +2156,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         **({"at_step": True} if match.at_step else {}), "opportunity_only": match.opportunity_only, "teleport_only": match.teleport_only, "source_within_reach": match.source_within_reach,
         "requires_hearing_technique": match.requires_hearing_technique, "rolls": sorted(match.rolls), "outcome": match.outcome,
         "toward": match.toward, "reading": match.reading, "economies": sorted(match.economies), "natural": sorted(match.natural),
-        **({"where": match.where} if match.where else {}),
+        **({"where": where} if (where := {**(match.where or {}), **in_state}) else {}),
         "action": match.action, "source_name": match.source_name, "min_cost": match.min_cost, "grappling": match.grappling,
         "costs": [{"resource_id": resource, "amount": amount} for resource, amount in costs],
         # Owner 2026-09-26: limits combat can now check (combat/reaction_triggers.py); empty/None means
@@ -3045,7 +3051,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 # point and the area's placement are decided from the same row (never one from the option and one
                 # from the ability).
                 option_costs = _costs_and_ways({**mechanic, "cost": option["cost"], "use_limit": None}, primary, pb, action_id, diagnostics, pools, powering,
-                                               foundation_resource=foundation_resource)[0] if option.get("cost") else costs
+                                               foundation_resource=foundation_resource)[0] if option.get("cost") is not None else costs
                 option_mechanic = {**mechanic, "effects": option_effects, "area": option_area, "range": option_range,
                                    "target": option.get("target") or mechanic.get("target"),
                                    "duration": option.get("duration") or mechanic.get("duration")}
@@ -3469,7 +3475,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             called = summoning.get(f"{typed['option_of']}#{str(typed['option_label']).lower()}") or called
         if row.resolution_kind != "TYPED" or called is None:
             continue
-        typed = {**typed, "effects": [{"type": "summon", "group": called["group"]}], "area": None, "range_ft": None,
+        typed = {**typed, "effects": [{"type": "summon", "group": called["group"]}, *(e for e in typed.get("effects") or [] if e.get("type") == "state")], "area": None, "range_ft": None,
                  "duration": {**(typed.get("duration") or {"kind": "instant"}), "concentration": called["concentration"]}}
         value = creature_value.get(called["group"], 0)
         # Opt-in printed "choose an unoccupied space you can see": reuse the
@@ -4089,7 +4095,7 @@ _LASTING = ("minutes", "rounds", "hours", "scene", "until_start_of_next_turn", "
 # own vocabulary -- who the area rides, how long it lasts, where it is centred, who sees through
 # it, how big it is -- never a per-ability name. A row that states none is unchanged.
 _ZONE_RECORD_KEYS = ("name", "anchor_id", "until_cleared", "center", "size_delta_ft",
-                     "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "leash_ft", "at_once", "holds_marks")
+                     "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "leash_ft", "at_once", "holds_marks", "dispels")
 _ZONE_WORDS = re.compile(r"\bterrain\b|\barea becomes\b|\bremains? (?:where|in place)|\bobscured\b|\b(?:cloud|fog|mist|smoke|field|zone|"
                          r"domain|wall|pool|patch|ring|circle|aspect of|aura|fragrance|dreamscape)\b|\benters? (?:the|its|that) (?:area|zone|field)|"
                          r"\bstarts? (?:its|their) turn (?:in|inside|within)", re.I)
@@ -4411,7 +4417,7 @@ def _zone_record_fields(stated_zones: list[dict[str, Any]]) -> dict[str, Any]:
     each field by presence).
     """
     fields: dict[str, Any] = {}
-    for effect in stated_zones:
+    for effect in (effect for effect in stated_zones if not effect.get("menu")):
         for key in _ZONE_RECORD_KEYS:
             if key not in effect:
                 continue
@@ -4550,11 +4556,10 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
     # A reviewed typing's own triggers for the zone it makes ("triggers" on the zone effect): Gravity Domain's and World as
     # Canvas's Strength saves belong to a creature starting its turn in (or entering) the area, not to the moment of casting,
     # which is when the ability's top-level effects run (fight audit 2026-09-29).
-    made = [trigger for effect in typed.get("effects") or [] if isinstance(effect, dict) and effect.get("type") == "zone"
-            for trigger in effect.get("triggers") or [] if isinstance(trigger, dict)]
+    made = [(effect, trigger) for effect in stated_zones for trigger in effect.get("triggers") or [] if isinstance(trigger, dict)]
     from .terrain_patches import terrain_triggers
 
-    own_harm = any({"enter", "start"} & set(trigger.get("on") or ("enter", "start")) for trigger in (*triggers, *made))
+    own_harm = any({"enter", "start"} & set(trigger.get("on") or ("enter", "start")) for trigger in (*triggers, *(trigger for _, trigger in made)))
     for terrain_rule in terrain:
         if own_harm and (terrain_rule.get("enter_start") or {}).get("yields_to_ability"):
             continue  # Molten Terrain: a talent's own terrain damage or save replaces the base tick (45_magma.md)
@@ -4578,17 +4583,20 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
         # (ally buffs are not hostile turn-start payloads). A zone marked keep_inferred_triggers holds its own payload in its
         # triggers, so what else the ability carries keeps the inferred moment.
         triggers = [trigger for trigger in triggers if not trigger["id"].endswith(":own")]
-    for index, trigger in enumerate(made):
-        triggers.append({"id": f"{row.source_definition_id}:zone{index}", "name": mechanic.get("name"), "on": list(trigger.get("on") or ["enter", "start"]),
+    # What a zone effect tagged with a menu option gives the area is that option's part, live only while it is picked.
+    option_parts = {id(effect): {"menu": effect["menu"], "option": effect["option"], "triggers": [],
+                                 **{key: copy.deepcopy(effect[key]) for key in ("difficult", "obscured", "inside") if key in effect}}
+                    for effect in stated_zones if effect.get("menu")}
+    for index, (effect, trigger) in enumerate(made):
+        (option_parts[id(effect)]["triggers"] if effect.get("menu") else triggers).append({"id": f"{row.source_definition_id}:zone{index}", "name": mechanic.get("name"), "on": list(trigger.get("on") or ["enter", "start"]),
                          "who": trigger.get("who") or "hostile",
                          **({"roster": str(trigger["who"]).strip().lower()} if trigger.get("who") else {}),
                          "effects": copy.deepcopy(trigger.get("effects") or []),
-                         **{key: copy.deepcopy(trigger[key]) for key in ("per_round", "first_each_round", "first_entrant", "once_per_creature", "requires_mark", "requires_kind", "choice_owner") if key in trigger}})
+                         **{key: copy.deepcopy(trigger[key]) for key in ("per_round", "first_each_round", "first_entrant", "once_per_creature", "requires_mark", "requires_kind", "choice_owner", "within_ft") if key in trigger}})
     blocks = _area_blocks_for_cl(area, (typed.get("numbers") or {}).get("cl"))
     # The parts a choose-N menu's options give the area (combat/effect_eligibility.py zone_parts): the picked options' own rules for
     # who is inside, difficult ground, obscurement and enter/start effects.
-    menu_parts = next((copy.deepcopy(effect["menu_parts"]) for effect in typed.get("effects") or []
-                       if isinstance(effect, dict) and effect.get("type") == "zone" and effect.get("menu_parts")), None)
+    menu_parts = [*(copy.deepcopy(part) for effect in stated_zones for part in effect.get("menu_parts") or []), *option_parts.values()]
     if menu_parts:
         difficult = obscured = None  # its difficult ground and obscurement are the picked options' own, never the printed list's
     from . import zone_sources
@@ -4611,8 +4619,8 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
             "centered_on_self": self_centered, "duration": dict(duration),
             **next(({"profile": copy.deepcopy(effect["profile"])} for effect in stated_zones
                     if isinstance(effect.get("profile"), dict)), {}),
-            "terrain": names, "difficult": next((effect["difficult"] for effect in typed.get("effects") or []
-                if effect.get("type") == "zone" and "difficult" in effect), difficult), "obscured": obscured,
+            "terrain": names, "difficult": next((effect["difficult"] for effect in stated_zones
+                if "difficult" in effect and not effect.get("menu")), difficult), "obscured": obscured,
             "color": next((row_["color"] for row_ in terrain if row_.get("color")), None) or rules.get("default_color"),
             # An area that is stated as following its owner says so in data, not by wording. The printed
             # shape carries the flag either on its stated zone effect ("aura centered on you") or on the
@@ -4644,7 +4652,7 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
                        **({"material": wall["material"], "wall": True, "darkness": wall.get("material") == "darkness"} if wall else {}),
                        **({"material": next(row_["material"] for row_ in terrain if row_.get("material"))} if any(row_.get("material") for row_ in terrain) else {})},
             "triggers": triggers,
-            "inside": [copy.deepcopy(rule) for effect in stated_zones for rule in effect.get("inside") or []]}
+            "inside": [copy.deepcopy(rule) for effect in stated_zones if not effect.get("menu") for rule in effect.get("inside") or []]}
     # The zone record's general fields, copied once from the row's own zone effects. ``visual`` is
     # merged into the printed look; every other key is the record's own and absent keys change nothing.
     spec["visual"] = {**spec.get("visual", {}), **record.pop("visual", {})}
@@ -5999,6 +6007,9 @@ def _attach(effects: list[dict[str, Any]], added: list[dict[str, Any]], when: st
     printed mark names a mark-targeted modifier changes ("when you apply Shadow Mark"); its effects land right
     after that mark, in the branch that applies it, so they run exactly when the mark does."""
     tree = copy.deepcopy(effects)
+    for row in [row for row in added if row.get("lands")]:  # an extra with a second part elsewhere ("+2d6 damage; take 2 x PB")
+        tree = _attach(tree, [{key: value for key, value in row.items() if key != "lands"}], row["lands"])
+    added = [row for row in added if not row.get("lands")]
     if when == "replace_healing":
         return [row for row in tree if row.get("type") != "healing"] + added
     attack = next((row for row in _walk(tree) if row.get("type") == "attack"), None)
@@ -6590,7 +6601,8 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
     # A feature with its own building block (e.g. Qi Technique Potency, the automatic reactions) is
     # already applied by the engine; it is not also a modifier.
     ordered = sorted((key for key in owned if mechanics[key].get("modifier") and key not in automated
-                      and mechanics[key]["activation"].get("economy") not in ("action", "bonus_action", "reaction")),
+                      and (mechanics[key]["activation"].get("economy") not in ("action", "bonus_action", "reaction")
+                           or mechanics[key]["name"] in (mechanics[key]["modifier"].get("targets") or []))),  # its own paid extra (an Overheat)
                      key=lambda key: ((mechanics[key]["modifier"].get("scope") or "named") != "named", key))
     resolved_options = option_index or {}
     work: list[tuple[str, str, dict[str, Any], dict[str, Any]]] = []  # (choice key, modifier id, mechanic, modifier)
@@ -6849,7 +6861,9 @@ def _target_mark(typed: dict[str, Any], mechanic: dict[str, Any]) -> None:
     (_reach_fields), which _action_definition turns into the engine's ``target_requires_condition``."""
     target = mechanic.get("target")
     if isinstance(target, dict) and target.get("requires_mark"):
-        typed["target_requires_mark"] = str(target["requires_mark"])
+        typed["target_requires_mark"] = target["requires_mark"]  # one mark, or a list of which any will do
+        if target.get("mark_count"):
+            typed["target_mark_count"] = int(target["mark_count"])
 
 
 def _modifier_area_duration(modifier: dict[str, Any], typed: dict[str, Any]) -> None:
@@ -7041,10 +7055,12 @@ def _action_definition(row: dict[str, Any], actor_id: str, numbers: dict[str, An
         parameters["augment_loadout"] = row["loadout"]  # the ability's augments and the action for each combination
     if row["typed"].get("augments"):
         parameters["augment_of"] = row["typed"]["variant_of"]
-    if row["typed"].get("target_requires_mark"):
+    if isinstance(row["typed"].get("target_requires_mark"), str):
         from .typed_executor import mark_condition_id  # only creatures bearing the user's own mark can be aimed at
 
         parameters["target_requires_condition"] = mark_condition_id(row["typed"]["target_requires_mark"], actor_id)
+        if row["typed"].get("target_mark_count"):
+            parameters["target_mark_count"] = row["typed"]["target_mark_count"]
     named = mechanic.get("target")
     if isinstance(named, dict) and named.get("requires_condition"):
         from .typed_executor import CONDITION_PREFIX  # a reviewed "Target: One creature Grappled by you" (Wrestling throws, Pin)

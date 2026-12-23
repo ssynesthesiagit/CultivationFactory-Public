@@ -177,6 +177,10 @@ def test_venom_sovereign_only_while_incarnate():
     script(f.e, (2, 4, 4, 4, 4))
     on_turn_start(f.e, f.foe)
     assert hp - f.foe.current_hp == 16
+    hp = f.foe.current_hp
+    script(f.e, (19, 4, 4, 4, 4))
+    on_turn_start(f.e, f.foe)
+    assert hp - f.foe.current_hp == 8
 
 
 def test_disease_riders():

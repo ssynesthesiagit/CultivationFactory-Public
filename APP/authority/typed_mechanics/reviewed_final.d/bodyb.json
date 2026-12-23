@@ -966,17 +966,58 @@
     ]
    ],
    "duration": {
-    "kind": "concentration",
+    "kind": "minutes",
     "amount": 1,
-    "concentration": true
+    "concentration": false
    },
    "effects": [
     {
-     "type": "zone",
+     "type": "end_areas",
+     "kinds": [
+      "illusion"
+     ],
+     "check": {
+      "name": "Cultivation Check"
+     },
+     "spares_secret": true
+    },
+    {
+     "type": "end_effect",
      "applies_to": "creatures_in_area",
-     "distance_ft": 60,
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:94"
+     "conditions": [],
+     "select": "any",
+     "count": "all",
+     "spares_secret": true,
+     "kinds": [
+      "illusion"
+     ],
+     "check": {
+      "name": "Cultivation Check"
+     },
+     "on_success": "end"
+    },
+    {
+     "type": "contest_against",
+     "applies_to": "enemies_in_area",
+     "harmful": true,
+     "actor_check": {
+      "kind": "cultivation",
+      "label": "Cultivation Check"
+     },
+     "target_check": {
+      "kind": "dc",
+      "basis": "save_dc"
+     },
+     "on_success": [
+      {
+       "type": "exposed",
+       "applies_to": "target",
+       "benefits": "hidden_or_invisible",
+       "against": "anyone",
+       "duration": "one_minute"
+      }
+     ],
+     "on_fail": []
     }
    ],
    "activation": {
@@ -990,31 +1031,82 @@
     "shape": "emanation",
     "size_ft": 60
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp": {
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "save",
-     "ability": "wis",
-     "applies_to": "target",
-     "on_fail": [
+     "label": "Charm",
+     "effects": [
       {
-       "type": "ongoing",
-       "condition": "music_distracted",
-       "applies_to": "target",
-       "duration": "concentration",
-       "rule": {
-        "check_mode": {
-         "Perception": "DISADVANTAGE"
+       "type": "extra_targets",
+       "count": "pb",
+       "who": "hostile",
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "charmed",
+           "applies_to": "target",
+           "duration": "concentration",
+           "condition_data": {
+            "bar": {
+             "attack": "source",
+             "fragile": "any"
+            }
+           }
+          }
+         ],
+         "on_success": []
         }
-       }
+       ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:51"
+     ]
+    },
+    {
+     "label": "Distract",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "pb",
+       "who": "hostile",
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "ongoing",
+           "condition": "music_distracted",
+           "applies_to": "target",
+           "duration": "concentration",
+           "bar": {
+            "fragile": "any"
+           },
+           "rule": {
+            "check_mode": {
+             "Perception": "DISADVANTAGE"
+            }
+           }
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1043,7 +1135,7 @@
    },
    "target": null,
    "text_sha256": "a4496791ceeb8fbf8105defdf879ef746909b520111d34a7fa8c35d787de8c23",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#concerto_of_broken_breath": {
    "effects": [
@@ -1161,6 +1253,23 @@
         "concentration_mode": "DISADVANTAGE"
        },
        "reading": "Enemies inside have Disadvantage on Concentration saves."
+      },
+      {
+       "id": "resonant_measure_allies",
+       "who": "ally",
+       "name": "March and Calm Measures",
+       "rule": {
+        "attack_penalty": 2,
+        "save_penalty": 2
+       },
+       "reading": "Allies inside have +15 feet of Speed and +2 on attack rolls and saving throws.",
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 15
+        }
+       ]
       }
      ],
      "origin": "reviewed"
@@ -1179,6 +1288,28 @@
        "costless": true
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "any",
+     "on": "enemy",
+     "within_ft": 40,
+     "while": "resonant_measure",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "damage_types": [
+        "thunder",
+        "psychic"
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -1193,7 +1324,7 @@
     "size_ft": 40,
     "centered_on_self": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony": {
    "effects": [
@@ -1434,7 +1565,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.mocking_rhythm_reaction_when_enemy_within_60_ft_misses_or_fails_a_check_1_cp": {
    "text_sha256": "aa36183e511524f4027d3685184709a23327c579802c6149bd30152fa16351b4",
@@ -1581,12 +1713,29 @@
         "thunder",
         "psychic"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:33",
        "formula": "key_ability_modifier"
+      },
+      {
+       "type": "if_state",
+       "names": [
+        "keep_the_measure"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "roll_modifier",
+         "applies_to": "target",
+         "roll": "save",
+         "against": [
+          "concentration"
+         ],
+         "amount": "-1d4",
+         "consume": "next"
+        }
+       ]
       }
      ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:33"
+     "on_miss": []
     }
    ],
    "activation": {
@@ -1735,6 +1884,11 @@
          "field": "speed_ft",
          "operation": "ADD",
          "value": 20
+        },
+        {
+         "field": "attack_roll",
+         "operation": "ADD",
+         "value": 2
         }
        ],
        "rule": {
@@ -1742,7 +1896,7 @@
          "silenced"
         ]
        },
-       "reading": "Allies inside have +2 AC and +20 feet of Speed and cannot be Silenced."
+       "reading": "Allies inside have +2 AC, +2 to attack rolls and +20 feet of Speed and cannot be Silenced."
       }
      ],
      "triggers": [
@@ -1861,7 +2015,21 @@
        5,
        10
       ],
-      "targets": 2
+      "targets": 2,
+      "effects": [
+       {
+        "type": "choose_willing",
+        "applies_to": "ally",
+        "range_ft": 30,
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "pb"
+         }
+        ]
+       }
+      ]
      }
     }
    ]

@@ -25,8 +25,8 @@ def prepare_sand(bundles):
 def test_sand_coffin_applies_only_the_printed_save_outcome_and_expiry(tmp_path, success):
     def prepare(bundles):
         prepare_sand(bundles)
-        add_action(bundles[0], 'Prepare Burial', [{'type': 'sand_bury', 'applies_to': 'target',
-            'duration': 'one_minute'}])
+        add_action(bundles[0], 'Prepare Burial', [{'type': 'condition', 'condition': 'buried',
+            'applies_to': 'target', 'duration': 'one_minute'}])
         bundles[2]['actor_template']['saving_throws'].update(STR=100 if success else -100, CON=100 if success else -100)
         seal(bundles[2])
     combat, table, mid = fixture(tmp_path, [P], bundle_transform=prepare)

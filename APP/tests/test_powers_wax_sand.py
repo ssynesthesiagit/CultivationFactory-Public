@@ -184,7 +184,7 @@ def test_dune_bank(monkeypatch, sand, spent, taken):
     pick(monkeypatch)
     f = Fight(["SAND_BASE_GATHER_SAND", BANK], cl=9, qi=9)
     if sand:
-        press(f, "Gather Sand", at=here(f, f.me), target=None)
+        press(f, "Gather Sand: Action", at=here(f, f.me), target=None)
         f.next_round()
     ready(f.e)
     f.e.state.current_actor_id = FOE

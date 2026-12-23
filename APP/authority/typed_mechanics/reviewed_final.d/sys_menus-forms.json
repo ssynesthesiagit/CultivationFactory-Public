@@ -652,7 +652,6 @@
     {
      "applies_to": "self",
      "duration": "next_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153",
      "on": "the next attack roll",
      "roll_target": {
       "kind": "attack",
@@ -669,15 +668,14 @@
       "thunder",
       "force"
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153",
      "type": "ignore_resistance"
     },
     {
      "attack_kind": "unarmed",
      "count": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153",
      "on_hit": [
       {
+       "type": "damage",
        "applies_to": "target",
        "damage_types": [
         "force",
@@ -688,14 +686,12 @@
         "count": 19,
         "sides": 10
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153",
-       "on_hit_bonus": null,
-       "type": "extra_damage"
+       "duration": "instant",
+       "formula": "2*key"
       },
       {
        "ability": "con",
        "dc": "technique_save_dc",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153",
        "on_fail": [
         {
          "type": "condition",
@@ -708,8 +704,7 @@
          "repeat_save": {
           "ability": "CON",
           "when": "end"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153"
+         }
         }
        ],
        "on_success": [],
@@ -726,11 +721,14 @@
        "distance_ft": 60,
        "on": "",
        "duration": "instant",
-       "direction": "away",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153"
+       "direction": "away"
       }
      ],
      "on_miss": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
       {
        "type": "forced_movement",
        "applies_to": "target",
@@ -742,12 +740,29 @@
        "distance_ft": 20,
        "on": "",
        "duration": "instant",
-       "direction": "away",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:153"
+       "direction": "away"
       }
      ],
      "strike_with": "unarmed",
-     "type": "attack"
+     "type": "attack",
+     "no_damage": true
+    },
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 22,
+      "sides": 10
+     },
+     "damage_types": [
+      "force",
+      "thunder",
+      "bludgeoning"
+     ],
+     "ignore_threshold": true,
+     "ignore_resistance": true,
+     "forbids": [
+      "artifact"
+     ]
     }
    ],
    "options": null,
@@ -777,7 +792,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.disease.epidemic_surge_symptom_cascade_plague_eruption#symptom_cascade": {
    "text_sha256": "dd65247f74d8a37f8e463ee83c4afcfa91f177c4df1405f7de81ab7b3475861f",
@@ -1148,12 +1164,10 @@
      "attack_kind": "unarmed",
      "count": 1,
      "strike_with": "unarmed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:146",
      "on_hit": [
       {
        "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:146"
+       "weapon_damage": true
       },
       {
        "type": "mark",
@@ -1162,8 +1176,16 @@
        "duration": {
         "kind": "minutes",
         "amount": 1
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:146"
+       }
+      },
+      {
+       "type": "state",
+       "name": "quivering_gate",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
       }
      ],
      "on_miss": [],
@@ -1195,7 +1217,62 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "state": null,
+   "while_active": [
+    {
+     "name": "Detonate Quivering Gate",
+     "economy": "action",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "creature",
+      "requires_mark": "Quivering Gate"
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Quivering Gate",
+       "applies_to": "target"
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 10,
+          "sides": 10
+         },
+         "damage_types": [
+          "force",
+          "thunder"
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "stunned",
+         "duration": "until_end_of_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "state": "quivering_gate"
+    }
+   ]
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#meridian_cutting_strike": {
    "text_sha256": "39882f5f1104685f8a92f50d1d2f1467bc555e36a68c449da0e70fe663439b2d",
@@ -1441,7 +1518,8 @@
      "type": "response_use",
      "group": "slam",
      "name": "Slam",
-     "per": "turn"
+     "per": "turn",
+     "second_while": "sovereign_grappling"
     },
     {
      "type": "if_condition",

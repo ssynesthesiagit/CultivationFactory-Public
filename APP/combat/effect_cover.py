@@ -73,6 +73,12 @@ def face_cover(engine, attacker, target):
                                for a in engine._actor_volume(attacker) for b in engine._actor_volume(target)) else 0
 
 
+def granted(target):
+    """Cover a condition gives against everything, wherever it comes from (rule "cover": 2 for Half, 5 for Three-Quarters)."""
+    from .typed_executor import condition_rules
+    return max((row.get('cover') or 0 for row in condition_rules(target)), default=0)
+
+
 def reduction(engine, attacker, target, cover):
     from .shot_geometry import action
     current = action(engine, attacker)
@@ -90,6 +96,10 @@ def covered_levels(attacker, target, current, cover):
         if (condition.condition_id == CONDITION and condition.source_actor_id == attacker.entity_id
                 and (not condition.data.get('by_aspect') or condition.data['by_aspect'] == aspect)):
             return 2
+    # inside its own area that says so ("every attack you make inside ... ignores Half/Three-Quarters Cover")
+    if any((condition.data.get('rule') or {}).get('cover_ignored') and condition.source_actor_id == attacker.entity_id
+           for condition in attacker.conditions.values()):
+        return 2
     return None
 
 
@@ -147,7 +157,7 @@ def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', ta
     for a, b, ray in selected:
         body = 2 if any(point(cell) in bodies for cell in ray[1:-1]) else 0
         values.append(max(ray_bonus(engine, ray, deep=True), body, 5 if raised and behind_face(raised, a, b) else 0))
-    bonus = min(values, default=0)
+    bonus = max(min(values, default=0), granted(target))
     # Aura cover is attack-only protection; do not silently broaden it to saves.
     if purpose == 'attack' and source is not None:
         from .terrain_materials import aura_cover
@@ -223,6 +233,13 @@ def defense_stats(ctx: Any, zone: Any) -> dict[str, Any] | None:
     if row is None:
         return None
     return row
+
+
+def reduced(numbers: dict[str, Any], amount: int, kind: str) -> int:
+    """One packet of a technique's damage after the wall's own Immunity, Resistance and Vulnerability."""
+    if kind in numbers["immune"]:
+        return 0
+    return (amount // 2 if kind in numbers.get("resist", ()) else amount) * (2 if kind in numbers["vulnerable"] else 1)
 
 
 def section_at(engine: Any, cell: Any) -> tuple[Any, Any] | None:

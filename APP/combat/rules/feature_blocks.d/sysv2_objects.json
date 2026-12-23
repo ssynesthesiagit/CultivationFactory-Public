@@ -122,7 +122,8 @@
    "double": true,
    "double_for": [
     "structure",
-    "unattended"
+    "unattended",
+    "temporary_barrier"
    ],
    "label": "Falling Star"
   },

@@ -139,29 +139,6 @@
      "origin": "model_v2"
     },
     {
-     "type": "extra_damage",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "deferred": true,
-     "dice": {
-      "count": 2,
-      "sides": 10
-     },
-     "damage_types": [
-      "force",
-      "bludgeoning"
-     ],
-     "on_hit_bonus": {
-      "trigger": "hit",
-      "limit": null,
-      "bound": false,
-      "named": false,
-      "clause": " with an unarmed strike or staff",
-      "attach_to_attack": true
-     },
-     "origin": "model_v2"
-    },
-    {
      "type": "general_flight",
      "applies_to": "self",
      "speed_ft": 60,
@@ -170,6 +147,70 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "state",
+     "name": "great_sage",
+     "label": "Great Sage Equal to Heaven"
+    },
+    {
+     "type": "immunity",
+     "conditions": [
+      "grappled",
+      "restrained"
+     ]
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "great_sage_body",
+     "condition_data": {
+      "jump_times": 10,
+      "label": "Great Sage: ten times the jump"
+     }
+    },
+    {
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet": 15,
+     "attacks": "unarmed",
+     "state": "great_sage",
+     "label": "Great Sage Equal to Heaven"
+    },
+    {
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet": 15,
+     "attacks": {
+      "group": "staff"
+     },
+     "state": "great_sage",
+     "label": "Great Sage Equal to Heaven"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "great_sage",
+     "weapon": [
+      "staff",
+      "unarmed"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 10
+       },
+       "damage_types": [
+        "force",
+        "bludgeoning"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
     }
    ],
    "options": null,
@@ -322,7 +363,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:104",
        "origin": "model_v2"
       },
       {
@@ -336,7 +376,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:104",
        "origin": "model_v2"
       },
       {
@@ -344,7 +383,6 @@
        "applies_to": "target",
        "condition": "stunned",
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:104",
        "origin": "reviewed"
       }
      ],
@@ -367,25 +405,7 @@
      "distance_ft": 30,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:104",
      "origin": "model_v2"
-    },
-    {
-     "type": "object_damage",
-     "dice": {
-      "count": 13,
-      "sides": 10
-     },
-     "damage_types": [
-      "bludgeoning",
-      "force"
-     ],
-     "multiplier": 2,
-     "needs": [
-      "unattended"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:104",
-     "origin": "reviewed"
     }
    ],
    "options": null,
@@ -396,7 +416,10 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": {
     "shape": "sphere",
     "size_ft": 30,
@@ -426,7 +449,7 @@
    },
    "target": null,
    "text_sha256": "fbfaf75f8d3518fd9e24d125fe5a99b023c83e52f12fbae8e2cbc8c3c487c0d0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.monkey_style.laughing_trip_finish": {
    "effects": [],
@@ -562,6 +585,15 @@
   "tianxia.talent.monkey_style.sovereign_monkey_techniques#thousand_monkey_uprising": {
    "effects": [
     {
+     "type": "summon"
+    },
+    {
+     "type": "state",
+     "name": "monkey_uprising",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
      "type": "zone",
      "applies_to": "enemies_in_area",
      "distance_ft": 30,
@@ -624,8 +656,7 @@
         }
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:105"
+     ]
     }
    ],
    "options": null,
@@ -666,10 +697,67 @@
    },
    "target": null,
    "text_sha256": "b6d509ff2828678f06352577171771474cedbc39ce4952fa74cb7a4bba07fd21",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Shared Monkey Strikes",
+     "state": "monkey_uprising",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 2,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 10
+         },
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "formula": "key_ability_modifier"
+        }
+       ]
+      },
+      {
+       "type": "origin_choice",
+       "summon": "monkey_clone",
+       "only": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.monkey_style.vaulting_strike_opener_link": {
    "effects": [
+    {
+     "type": "if_moved",
+     "min_ft": 10,
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "the next attack",
+       "duration": "until_end_of_turn",
+       "roll_target": {
+        "kind": "attack",
+        "next": true,
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       }
+      }
+     ]
+    },
     {
      "attack_kind": "weapon",
      "count": 1,
@@ -679,28 +767,42 @@
        "weapon_damage": true
       },
       {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [
-        "bludgeoning"
-       ],
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 1,
-        "count_formula": null,
-        "sides": 8
-       },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:46",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_hit_bonus": null,
-       "origin": "model_v2",
-       "type": "extra_damage"
+       "type": "if_moved",
+       "min_ft": 10,
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           20,
+           3,
+           8
+          ]
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "on_hit_bonus": null
+        }
+       ]
       }
      ],
      "on_miss": [],
@@ -733,7 +835,7 @@
    },
    "target": null,
    "text_sha256": "6943b49be3b769bfef324821f5cdd7259579012aaf04ec44ac7502c3b6888ea0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#healing_hymn": {
    "effects": [
@@ -852,6 +954,29 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
+       "type": "if_creature_kind",
+       "kinds": [
+        "undead",
+        "corrupted spirit",
+        "daemonic corruption"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 10
+         },
+         "damage_types": [
+          "thunder",
+          "necrotic",
+          "psychic"
+         ]
+        }
+       ]
+      },
+      {
        "type": "damage",
        "applies_to": "target",
        "dice": {
@@ -871,8 +996,11 @@
        "applies_to": "target"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:115",
-     "origin": "model_v2"
+     "disadvantage_if_kind": [
+      "undead",
+      "corrupted spirit",
+      "daemonic corruption"
+     ]
     }
    ],
    "options": null,
@@ -970,7 +1098,7 @@
    },
    "target": null,
    "text_sha256": "b6ad51938472396e7ba08cf99d86242870719d952fe6560b6cea2a52da702cfb",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.rhythmic_guard_reaction_when_ally_within_30_ft_is_hit_1_cp_or_expend_focus": {
    "effects": [
@@ -1602,7 +1730,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:101",
      "origin": "model_v2"
     },
     {
@@ -1628,7 +1755,6 @@
      "distance_ft": 0,
      "on": "saving throws against Poisoned and Toxin Effects",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:101",
      "origin": "model_v2"
     },
     {
@@ -1639,73 +1765,45 @@
      "visual": {
       "obscured": "light"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:101",
      "triggers": [
       {
        "on": [
-        "enter",
         "start"
        ],
        "who": "hostile",
        "effects": [
         {
          "type": "save",
-         "applies_to": "enemies_in_area",
          "ability": "con",
          "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "damage",
-           "applies_to": "enemies_in_area",
+           "applies_to": "target",
            "dice": {
             "count": 3,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
+            "sides": 8
            },
-           "flat": 0,
-           "formula": "none",
            "damage_types": [
             "poison",
             "acid"
            ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:101",
-           "origin": "model_v2"
+           "duration": "instant"
+          },
+          {
+           "type": "condition",
+           "condition": "poisoned",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "applies_to": "enemies_in_area",
-           "dice": {
-            "count": 3,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "poison",
-            "acid"
-           ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:101",
-           "origin": "model_v2"
+           "applies_to": "target"
           }
-         ],
-         "origin": "model_v2"
+         ]
         }
        ]
       }
@@ -1746,7 +1844,7 @@
    },
    "target": null,
    "text_sha256": "864cfc57979337f8d0e9445a573d052aede9488e8397716695e597296649f288",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind": {
    "effects": [

@@ -76,7 +76,7 @@ from tests.h1_support import ROOT, sheet
 SUMMON_MIDS = ("tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation",
                "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit")
 #: A Factory character whose talents leave burning areas on the map.
-ZONE_MIDS = ("SMOKE_BASE_SMOKE_VEIL", "FIRE_BASE_CONFLAGRATION")
+ZONE_MIDS = ("tianxia.talent.gravity.gravity_domain",)
 
 FACTORY_ROUNDS = 6
 #: Enough decisions to reach the duration limit without an unbounded fight.

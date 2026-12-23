@@ -60,7 +60,7 @@ def concealment_permission(engine: Any, actor: ActorState, inside: str | None = 
 def can_hide(engine: Any, actor: ActorState, inside: str | None = None) -> bool:
     """No enemy can see it -- or, with Hide in Darkness, it stands in its own Darkness ("even while clearly visible") --
     and it is not hidden already."""
-    if not actor.active or hidden(actor) is not None:
+    if not actor.active or hidden(actor) is not None or hiding_denied(actor, ("visual_concealment", "sound_reliance")):
         return False
     return concealment_permission(engine, actor, inside) or not any(sees(engine, foe, actor) for foe in foes(engine, actor))
 

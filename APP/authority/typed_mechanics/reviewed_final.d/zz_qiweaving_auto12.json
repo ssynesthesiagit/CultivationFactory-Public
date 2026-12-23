@@ -652,19 +652,25 @@
    },
    "effects": [
     {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Qiweaving Check",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:118",
-     "origin": "model_v2"
+     "type": "rider_targets",
+     "count": "pb",
+     "range_ft": 120,
+     "hostile_only": true,
+     "applies_to": "target",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "choose_instance": true,
+       "check": {
+        "name": "Qiweaving Check",
+        "advantage": true
+       },
+       "on_success": "end",
+       "on_failure": "suppress"
+      }
+     ]
     }
    ],
    "provenance": {

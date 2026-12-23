@@ -2773,8 +2773,18 @@
       {
        "type": "zone",
        "name": "Light Field",
-       "inside": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:94"
+       "inside": [
+        {
+         "id": "light_field",
+         "who": "any",
+         "name": "Light Field",
+         "rule": {
+          "fall_speed_ft": 60,
+          "fall_damage_immune": true,
+          "fall_lands_upright": true
+         }
+        }
+       ]
       }
      ]
     },
@@ -2816,30 +2826,26 @@
              "condition": "none",
              "distance_ft": 0,
              "on": "",
-             "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:94"
+             "duration": "instant"
             },
             {
              "type": "condition",
              "applies_to": "target",
              "condition": "prone",
-             "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:94"
+             "duration": "instant"
             }
            ],
-           "on_success": [],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:94"
+           "on_success": []
           }
          ]
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:94"
+       ]
       }
      ]
     }
    ],
    "text_sha256": "a7fa892e4f6f285ba526e9f02a9b9c31260734f93d402c2b6c3f6a34884aed74",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sabers.saber_scare_execution": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3696,7 +3702,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "DREAMS_BASE_DROWSY_THOUGHT": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4168,7 +4174,26 @@
      "distance_ft": 30,
      "duration": "concentration",
      "follows_owner": true,
+     "holds_marks": [
+      "Dream Seed"
+     ],
      "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Dream Seed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      },
       {
        "on": [
         "start"
@@ -4176,34 +4201,30 @@
        "who": "hostile",
        "effects": [
         {
+         "type": "mark",
+         "mark": "Dream Seed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        },
+        {
          "type": "save",
-         "recipient_text": "Enemies: enemies starting their turn inside save (Wisdom)",
-         "applies_to": "enemies_in_area",
          "ability": "wis",
          "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
            "dice": {
             "count": 3,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
+            "sides": 8
            },
-           "flat": 0,
-           "formula": "none",
            "damage_types": [
             "psychic"
            ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:97",
-           "origin": "model_v2"
+           "duration": "instant"
           },
           {
            "type": "condition",
@@ -4212,35 +4233,46 @@
            "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "condition_data": {
             "speed_delta": -10
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:97"
+           }
+          },
+          {
+           "type": "ongoing",
+           "condition": "half_waking",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "rule": {
+            "no_advantage_against_source": true
+           }
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:97",
-           "origin": "model_v2"
+           "applies_to": "target"
           }
          ],
-         "origin": "model_v2"
+         "recipient_text": "Enemies: enemies starting their turn inside save (Wisdom)"
         }
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:97",
-     "origin": "model_v2"
+     ]
+    },
+    {
+     "type": "mark",
+     "mark": "Dream Seed",
+     "applies_to": "enemies_in_area",
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
     },
     {
      "roll_target": {
       "kind": "save",
-      "next": false,
       "against": [
        "charmed",
        "frightened",
        "dream_sleep"
       ],
-      "abilities": [],
       "preview": {
        "kind": "save",
        "group": "saving throws against charmed, frightened, and dream sleep"
@@ -4248,32 +4280,16 @@
      },
      "type": "advantage",
      "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
      "on": "saving throws against Charmed, Frightened, and Dream Sleep",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:97",
-     "origin": "model_v2"
+     "duration": "concentration"
     },
     {
      "type": "resistance",
      "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
      "damage_types": [
       "psychic"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:97",
-     "origin": "model_v2"
+     "duration": "concentration"
     }
    ],
    "provenance": {
@@ -4283,7 +4299,8 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "c0de747f0b847e5ba5a1318f3452ec44f8463c0c07d4d1dd7dc63258242b05fe",
-   "min_cl": 10
+   "min_cl": 10,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dreams.sleep_slumber": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -42,6 +42,29 @@
      "applies_to": "self",
      "flat": 20,
      "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "war_god_incarnation",
+     "of": [
+      "TAL_BERSERKER_BATTER"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -696,7 +719,8 @@
     "kind": "minutes"
    },
    "target": {
-    "text": "One creature bearing your Beauty Mark"
+    "text": "One creature bearing your Beauty Mark",
+    "requires_mark": "Beauty Mark"
    },
    "automation_coverage": "CORE_WITH_RIDERS"
   },
@@ -1002,6 +1026,35 @@
       "slashing"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "one_rider_one_beast",
+     "label": "One Rider, One Beast"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "one_rider_one_beast",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ],
+       "on_hit_bonus": null
+      },
+      {
+       "type": "ignore_oa_from_target",
+       "applies_to": "target"
+      }
+     ]
     }
    ],
    "activation": {

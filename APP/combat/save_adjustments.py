@@ -21,20 +21,24 @@ SAVE_AGAINST_CONDITION = "condition:typed.save_against"
 
 
 def save_against(ctx: Any, subject: Any, ability: str, named: Any) -> dict[str, Any] | None:
-    return stored_modes(ctx.engine, subject, ability, [*(named or ()), f"from:{ctx.actor.entity_id}"],
+    return stored_modes(ctx.engine, subject, ability, named, ctx.source, ctx.actor.entity_id,
                         support_receipts=getattr(ctx, 'save_support_sources', None))
 
 
-def stored_modes(engine: Any, subject: Any, ability: str, named: Any,
+def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id: str, forced_by: str | None,
                  wanted_mode: str | None = None, *, resolve_bonus: bool = True,
                  support_receipts: list | None = None) -> dict[str, Any] | None:
     """Consume matching grants, preserving attribution and optional numeric support.
 
     Mode-only readers never select or spend numeric bonuses. Actual typed saves
     may also collect their provider receipts before next-save grants disappear.
+    ``of_source`` in the rule: only saves the condition's own source forces ("saves against your abilities"),
+    and with ``aspect`` only those of that Aspect ("against your Yang").
     """
     code = str(ability or "").upper()[:3]
-    wanted = {str(value).lower() for value in named or ()}
+    wanted = {str(value).lower() for value in named or ()} | {f"from:{forced_by}"}
+    from .typed_reactions import _typed
+
     modes, used, bonus = [], [], 0
     support_sources = []
     for instance_id, condition in subject.conditions.items():
@@ -42,7 +46,10 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any,
             continue
         rule = ((condition.data or {}).get("rule") or {}).get("save_against") or {}
         against, abilities = set(rule.get("against") or []), list(rule.get("abilities") or [])
-        if (not against and not abilities) or (abilities and code not in abilities) or (against and not against & wanted):
+        if rule.get("of_source") and (condition.source_actor_id != forced_by or rule.get("aspect") not in (
+                None, _typed(engine, source_id).get("aspect"))):
+            continue
+        if (not against and not abilities and not rule.get("of_source")) or (abilities and code not in abilities) or (against and not against & wanted):
             continue
         mode = str(rule.get("mode") or "ADVANTAGE")
         if wanted_mode is not None and mode != wanted_mode:
@@ -82,7 +89,7 @@ def native_advantage(engine: Any, subject: Any, ability: str, dc: int,
     Separate mode callbacks preserve Advantage/Disadvantage cancellation.
     """
     from .typed_executor import condition_rules
-    grant = stored_modes(engine, subject, ability, context.get('named') or (),
+    grant = stored_modes(engine, subject, ability, context.get('named') or (), source_id, context.get('source_actor_id'),
                          resolve_bonus=not context.get('mode_only', False))
     if grant is None:
         return None

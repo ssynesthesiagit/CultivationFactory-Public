@@ -512,31 +512,6 @@
    "use_limit": "once_per_long_rest",
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [
-      "piercing",
-      "force"
-     ],
-     "deferred": true,
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 4,
-      "count_formula": null,
-      "sides": 10
-     },
-     "distance_ft": 0,
-     "duration": "special",
-     "flat": 0,
-     "formula": "none",
-     "on": "Spear Thrust",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
-    },
-    {
      "duration": "one_minute",
      "label": "Spear-Sovereign Incarnation",
      "name": "spear_sovereign_incarnation",
@@ -579,48 +554,53 @@
       "slashing"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "spear_sovereign_incarnation_body",
+     "condition_data": {
+      "jump_times": 2,
+      "label": "Spear-Sovereign: double jumps"
+     }
+    },
+    {
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet": 10,
+     "attacks": {
+      "group": "spear"
+     },
+     "state": "spear_sovereign_incarnation",
+     "label": "Spear-Sovereign Zenith"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "spear_sovereign_incarnation",
+     "of": [
+      "SPEAR_BASE_SPEAR_THRUST"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "damage_types": [
+        "piercing",
+        "force"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
     }
    ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "piercing",
-       "force"
-      ],
-      "dice": {
-       "bonus": null,
-       "bonus_formula": null,
-       "count": 4,
-       "count_formula": null,
-       "sides": 10
-      },
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:90",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Spear Thrust"
-    ],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -888,13 +868,18 @@
    ],
    "effects": [
     {
+     "type": "state",
+     "name": "spear_shadows",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
      "ability": "none",
      "applies_to": "creatures_in_area",
      "condition": "none",
      "damage_types": [],
      "distance_ft": 60,
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:100",
      "flat": 0,
      "formula": "none",
      "on": "",
@@ -931,7 +916,6 @@
             "force"
            ],
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:100",
            "origin": "reviewed"
           },
           {
@@ -941,7 +925,6 @@
            "duration": {
             "kind": "until_start_of_your_next_turn"
            },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:100",
            "origin": "reviewed"
           },
           {
@@ -949,7 +932,6 @@
            "applies_to": "target",
            "duration": "until_start_of_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:100",
            "origin": "reviewed"
           }
          ],
@@ -959,7 +941,6 @@
            "origin": "reviewed"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:100",
          "origin": "reviewed"
         }
        ]
@@ -977,9 +958,28 @@
           "forced_movement"
          ],
          "abilities": []
-        }
+        },
+        "cover": 2
        },
-       "reading": "Allies inside have Advantage on saves against forced movement."
+       "reading": "Allies inside have Half Cover and Advantage on saves against forced movement, and may step 5 feet after they hit."
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "team",
+     "on": "enemy",
+     "actor": "inside ten-thousand spear shadows",
+     "to": "actor",
+     "while": "spear_shadows",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "flat": 5,
+       "no_opportunity_attacks": true
       }
      ]
     }
@@ -1005,7 +1005,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

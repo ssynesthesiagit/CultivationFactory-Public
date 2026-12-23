@@ -172,7 +172,6 @@
        "type": "attack",
        "attack_kind": "cultivation_ranged",
        "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
        "on_hit": [
         {
          "type": "damage",
@@ -208,16 +207,16 @@
           ]
          ],
          "damage_types": [
-          "force"
+          "force",
+          "necrotic",
+          "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
          "formula": "key_ability_modifier"
         },
         {
          "type": "deny_temp_hp",
          "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36"
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
        "on_miss": []
@@ -231,7 +230,6 @@
        "type": "attack",
        "attack_kind": "cultivation_ranged",
        "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
        "on_hit": [
         {
          "type": "damage",
@@ -267,16 +265,16 @@
           ]
          ],
          "damage_types": [
-          "force"
+          "force",
+          "necrotic",
+          "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
          "formula": "key_ability_modifier"
         },
         {
          "type": "deny_invisible",
          "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36"
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
        "on_miss": []
@@ -290,7 +288,6 @@
        "type": "attack",
        "attack_kind": "cultivation_ranged",
        "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
        "on_hit": [
         {
          "type": "damage",
@@ -326,10 +323,21 @@
           ]
          ],
          "damage_types": [
-          "force"
+          "force",
+          "necrotic",
+          "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
          "formula": "key_ability_modifier"
+        },
+        {
+         "type": "state",
+         "name": "cost_lock",
+         "label": "Cost Lock",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "rule": {
+          "no_cost_reduction": true
+         }
         }
        ],
        "on_miss": []

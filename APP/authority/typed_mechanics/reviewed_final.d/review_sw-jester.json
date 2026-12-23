@@ -160,14 +160,20 @@
      "type": "state",
      "name": "recluse_at_court_incarnation",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:103"
+     "free_use": [
+      {
+       "of": [
+        "Set the Scene"
+       ],
+       "once": "turn"
+      }
+     ]
     },
     {
      "type": "speed",
      "applies_to": "self",
      "flat": 30,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:106",
      "origin": "reviewed"
     },
     {
@@ -175,8 +181,51 @@
      "applies_to": "self",
      "flat": 3,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:106",
      "origin": "reviewed"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "recluse_at_court_incarnation_body",
+     "condition_data": {
+      "rule": {
+       "unprovoking": true
+      },
+      "passive_traits": [
+       {
+        "kind": "movement_speed_grant",
+        "mode": "climb",
+        "basis": "walk",
+        "numerator": 1,
+        "denominator": 1
+       }
+      ],
+      "label": "Recluse-at-Court: climbs at its Speed; no Opportunity Attacks"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "recluse_at_court_incarnation",
+     "weapon": [
+      "improvised"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "sides": 8
+       },
+       "damage_types": [
+        "psychic",
+        "bludgeoning"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
     }
    ],
    "options": null,
@@ -277,7 +326,6 @@
             "psychic"
            ],
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:114",
            "origin": "reviewed"
           },
           {
@@ -285,7 +333,6 @@
            "applies_to": "target",
            "condition": "flustered",
            "duration": "until_start_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:114",
            "origin": "reviewed"
           },
           {
@@ -304,7 +351,6 @@
            "flat": -10,
            "duration": "until_start_of_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:114",
            "origin": "reviewed"
           }
          ],
@@ -314,8 +360,37 @@
            "origin": "reviewed"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:114",
          "origin": "reviewed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "condition": "flustered",
+     "on": "enemy",
+     "subject": "near ten-thousand masks procession",
+     "answers_own": true,
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "ally",
+       "exclude_self": true,
+       "in_my_zone": true,
+       "sight": false,
+       "range_ft": 0,
+       "automatic_recipients": "allies",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 10,
+         "choose_subject_destination": true,
+         "no_opportunity_attacks": true,
+         "optional": true
         }
        ]
       }
@@ -352,7 +427,7 @@
    },
    "target": null,
    "text_sha256": "dfa24731f0272c3aa3a8dcbe4346e63de96afd01c8f77c7a15fb2dc413f899f1",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#one_mistake": {
    "effects": [
@@ -440,14 +515,45 @@
      "harmful": true,
      "mark": "Debt Imprint",
      "applies_to": "target",
-     "count": 3,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:89"
+     "count": 3
     },
     {
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [],
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Chain of Consequence",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "on_event",
+       "event": "damaged",
+       "on": "any",
+       "to": "actor",
+       "mark": "Chain of Consequence",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Chain of Consequence",
+         "applies_to": "target"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "trigger_damage_to_cl_x10",
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ]
+      }
+     ],
      "on_success": [
       {
        "type": "damage",
@@ -492,10 +598,12 @@
     "concentration": false
    },
    "target": {
+    "kind": "creature",
+    "requires_mark": "Debt Imprint",
     "text": "One creature carrying at least three of your Debt Imprints"
    },
    "text_sha256": "676a3befbbceb26486b9ce6874bde2b6cf219a1b99b080885530bcf1ee11f81b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#debt_written_on_bone": {
    "effects": [],
@@ -862,10 +970,91 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": []
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "on_trial",
+       "applies_to": "target",
+       "duration": "concentration",
+       "rule": {},
+       "repeat_save": {
+        "ability": "CHA",
+        "when": "end"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "ongoing",
+       "condition": "brief_trial",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "rule": {}
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "radiant"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "duration": "instant"
+      }
+     ],
+     "on": "team",
+     "actor": "on_trial",
+     "to": "actor",
+     "limit": "once_per_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "double_pb"
+      }
+     ],
+     "on": "enemy",
+     "actor": "on_trial",
+     "to": "actor",
+     "limit": "once_per_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "brief_trial",
+       "applies_to": "target"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "formula": "pb+key_ability_modifier"
+      }
+     ],
+     "on": "team",
+     "actor": "brief_trial",
+     "to": "actor"
     }
    ],
    "options": null,
@@ -898,7 +1087,7 @@
    },
    "target": null,
    "text_sha256": "d2a7b8dc1a36c0623b6cc290ed6df997f7595b58413ae3440d9550ec31d14f36",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#ten_thousand_debts_return_to_source": {
    "effects": [
@@ -906,6 +1095,7 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
        "type": "damage",
@@ -918,11 +1108,52 @@
         "psychic",
         "radiant"
        ]
+      },
+      {
+       "type": "mark",
+       "mark": "Return to Source",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "on_event",
+       "event": "damaged",
+       "on": "any",
+       "to": "actor",
+       "mark": "Return to Source",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "trigger_damage",
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "condition_gained",
+       "on": "team",
+       "to": "actor",
+       "mark": "Return to Source",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "$event",
+         "applies_to": "target",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
       }
      ],
      "on_success": [
       {
-       "type": "half_damage"
+       "type": "half_damage",
+       "applies_to": "target"
       }
      ]
     }
@@ -955,9 +1186,12 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "creature",
+    "requires_mark": "Debt Imprint"
+   },
    "text_sha256": "28d22e9e86006bd7b94eaa2bd2ca22961c40287e7841b0357443faa8fc6d58d2",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": {
    "effects": [
@@ -1039,14 +1273,163 @@
       "TAL_KARMA_SETTLE_MINOR_ACCOUNT"
      ],
      "while": "karma_sovereign_form",
-     "strike": {
-      "dice": [
-       5,
-       10
-      ],
-      "damage_types": [
-       "psychic",
-       "radiant"
+     "set": {
+      "options": [
+       {
+        "label": "Debt",
+        "effects": [
+         {
+          "type": "spend_mark",
+          "harmful": true,
+          "mark": "Debt Imprint",
+          "applies_to": "target",
+          "count": 1
+         },
+         {
+          "type": "save",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "cha",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "psychic",
+             "radiant"
+            ],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant",
+            "dice": {
+             "count": 5,
+             "sides": 10
+            }
+           },
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "until_start_of_next_turn"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Grace",
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Grace Imprint",
+          "applies_to": "target",
+          "count": 1
+         },
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "double_pb",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "special",
+          "dice": {
+           "count": 0,
+           "sides": 0,
+           "bonus_formula": "key_ability_modifier"
+          }
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "frightened"
+         }
+        ]
+       },
+       {
+        "label": "Grace: Hit Points",
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Grace Imprint",
+          "applies_to": "target",
+          "count": 1
+         },
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 10
+          },
+          "formula": "key_ability_modifier"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "TAL_KARMA_RECORD_THE_DEED"
+     ],
+     "while": "karma_sovereign_form",
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 300
+      },
+      "activation": {
+       "economy": "reaction",
+       "trigger": "Witness a meaningful Cause within range",
+       "requirement": null,
+       "source": "reviewed",
+       "trigger_reading": {
+        "kind": "ally_damaged",
+        "includes_self": true,
+        "range_ft": 300,
+        "reading": "Witness a meaningful Cause within range"
+       }
+      },
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Debt Imprint",
+        "applies_to": "attacker",
+        "stacking": {
+         "cap": "pb+2",
+         "shared": "Karmic Imprint"
+        },
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
       ]
      }
     }
@@ -1269,100 +1652,214 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.life.life_domain_hall_of_returning_breath_immortal_sanctuary_apex": {
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 60,
-     "on": "",
-     "duration": "concentration",
-     "origin": "model_v2",
-     "inside": [
-      {
-       "id": "hall_of_returning_breath",
-       "name": "Hall of Returning Breath",
-       "who": "ally",
-       "rule": {
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [],
-         "abilities": [
-          "CON"
-         ],
-         "next": false
-        },
-        "death_save_mode": {
-         "mode": "ADVANTAGE",
-         "first": false
-        }
-       },
-       "reading": "Allies inside have Advantage on death saving throws and Constitution saving throws"
-      }
+     "label": "Hall of Returning Breath",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 5
+       }
+      ]
      ],
-     "triggers": [
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "effects": [
       {
-       "on": [
-        "start"
-       ],
-       "who": "ally",
-       "effects": [
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 60,
+       "on": "",
+       "origin": "model_v2",
+       "inside": [
         {
-         "type": "healing",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "double_pb",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "origin": "model_v2"
+         "id": "hall_of_returning_breath",
+         "name": "Hall of Returning Breath",
+         "who": "ally",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [],
+           "abilities": [
+            "CON"
+           ],
+           "next": false
+          },
+          "death_save_mode": {
+           "mode": "ADVANTAGE",
+           "first": false
+          },
+          "damage_resistances": [
+           "NECROTIC",
+           "POISON"
+          ]
+         },
+         "reading": "Allies inside have Advantage on death saving throws and Constitution saving throws"
+        }
+       ],
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "double_pb",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Pulse Seal",
+       "applies_to": "allies_in_area",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "origin": "structure"
+      }
+     ]
+    },
+    {
+     "label": "Sovereign Sanctuary",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 10
+       }
+      ]
+     ],
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": false
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 60,
+       "on": "",
+       "origin": "model_v2",
+       "inside": [
+        {
+         "id": "hall_of_returning_breath",
+         "name": "Hall of Returning Breath",
+         "who": "ally",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [],
+           "abilities": [
+            "CON"
+           ],
+           "next": false
+          },
+          "death_save_mode": {
+           "mode": "ADVANTAGE",
+           "first": false
+          },
+          "damage_resistance_rules": [
+           {
+            "kind": "immunity",
+            "damage_types": [
+             "necrotic",
+             "poison"
+            ]
+           }
+          ],
+          "condition_immunities": [
+           "poisoned",
+           "diseased",
+           "exhaustion"
+          ]
+         },
+         "reading": "Allies inside have Advantage on death saving throws and Constitution saving throws"
+        }
+       ],
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "double_pb",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Pulse Seal",
+       "applies_to": "allies_in_area",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "origin": "structure"
+      },
+      {
+       "type": "state",
+       "name": "sovereign_sanctuary",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
+       },
+       "free_use": [
+        {
+         "of": [
+          "Mend the Pulse"
+         ],
+         "once": null,
+         "economy": "bonus_action"
         }
        ]
       }
      ]
-    },
-    {
-     "type": "mark",
-     "mark": "Pulse Seal",
-     "applies_to": "target",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "origin": "structure"
-    },
-    {
-     "type": "state",
-     "name": "hall_of_returning_breath",
-     "applies_to": "self",
-     "duration": "concentration",
-     "free_use": [
-      {
-       "of": [
-        "Mend the Pulse"
-       ],
-       "once": null,
-       "economy": "bonus_action"
-      }
-     ]
-    },
-    {
-     "type": "immunity",
-     "applies_to": "self",
-     "damage_types": [
-      "necrotic",
-      "poison"
-     ],
-     "duration": "concentration"
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -1379,15 +1876,7 @@
     "size_ft": 60,
     "centered_on_self": true
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 5,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "minutes",
@@ -1398,7 +1887,39 @@
    "text_sha256": "383ea22d8ba1c5c4e9f7eb3a5d5c641f2629a7bed092aca3e9c482c392789e98",
    "min_cl": 15,
    "name": "Life Domain: Hall of Returning Breath *(Immortal Sanctuary Apex — Grounded)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An ally inside would drop to 0 Hit Points",
+      "trigger_reading": [
+       {
+        "kind": "ally_drop_to_zero",
+        "where": {
+         "while": "sovereign_sanctuary",
+         "subject": "near 0 life domain: hall of returning breath"
+        }
+       },
+       {
+        "kind": "drop_to_zero",
+        "where": {
+         "while": "sovereign_sanctuary",
+         "subject": "near 0 life domain: hall of returning breath"
+        }
+       }
+      ]
+     },
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "ally",
+       "keep": "pb"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.life.vital_court_field_life_domain": {
    "effects": [

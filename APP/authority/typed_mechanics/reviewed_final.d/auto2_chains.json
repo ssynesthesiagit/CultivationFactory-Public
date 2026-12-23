@@ -6,24 +6,36 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "condition",
-       "condition": "restrained",
+       "type": "damage",
        "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:52"
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "duration": "instant",
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "restrained",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ],
      "on_success": [
       {
        "type": "condition",
-       "condition": "bound",
        "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:52"
+       "condition": "bound",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ]
     }
@@ -52,7 +64,7 @@
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_script_seal": {
    "text_sha256": "880386badb3f7cbec77d561d1411386708221f0094a87b1bfcee6118374ccdac",

@@ -541,7 +541,7 @@ def heal_to_half(ctx: Any, eff: dict[str, Any]) -> None:
 
 def ac_becomes(ctx: Any, eff: dict[str, Any]) -> None:
     """"AC becomes 15": the difference to 15 from the AC it has now, for the effect's duration. With ``base`` it is the
-    base AC that becomes 15: a Shield still adds its bonus."""
+    base AC that becomes 15: a Shield still adds its bonus. ``flat`` is added to the number."""
     from dataclasses import replace
     from .typed_executor import _default_subject, block_ac_bonus
     from .condition_text import ac as affliction_ac
@@ -551,7 +551,7 @@ def ac_becomes(ctx: Any, eff: dict[str, Any]) -> None:
     from .path_numbers import ac as path_ac
     from .armour import shield_ac_take_back, shield_bonus_held
 
-    goal = int(eff.get("amount") or ctx.numbers[eff["formula"]])
+    goal = int(eff.get("amount") or ctx.numbers[eff["formula"]]) + int(eff.get("flat") or 0)
     for subject in _default_subject(ctx, eff, harmful=False):
         current = int(subject.armor_class) + int(ctx.engine._ac_modifier(subject)) + sum(
             int(v) for v in (own(ctx.engine, subject) for own in (affliction_ac, broken_ac, refinement_ac, next_ac, path_ac, shield_ac_take_back))
@@ -3482,7 +3482,7 @@ class Gate2Engine:
             damage_type='MIXED'
         elif typed_target or additional:  # one defense application, including opt-in native conditions
             pending = typed_reactions.defend(self, target, pending, typed_kind, source_definition_id, source_actor_id,
-                                             additional=additional, native=not typed_target)
+                                             native=not typed_target)
         elif any(m.target_field == "damage_immunity" and str(m.value) == typed_kind for m in target.modifiers.values()):
             pending = 0
         elif any(m.target_field == "damage_resistance" and str(m.value) == typed_kind for m in target.modifiers.values()):
@@ -3496,6 +3496,9 @@ class Gate2Engine:
                 pending = self._resolve_damage_reaction(target, pending, intent, reaction_depth)
         if pending < 0:
             pending = 0
+        if pending:
+            from .zones import on_moment
+            on_moment(self, target, "hurt")
         from .damage_allocation import available_temporary_hp
         available_temp = available_temporary_hp(self, target, pending, source_actor_id,
                                                 source_id=source_definition_id, damage_type=damage_type)
@@ -4120,14 +4123,14 @@ class Gate2Engine:
 
     def _attack_defense(self, actor, target, spec, source_id=None):
         """The shared, current AC calculation used by both d20 context and hit resolution."""
-        cover = 0
-        if spec.get("range_ft") is not None:
-            cover = self._raw_cover_bonus_actor_to_actor(actor, target)
-            if self._has_condition(target, NO_HALF_COVER):
-                cover = 0
+        from .effect_cover import face_cover, granted
+        cover = granted(target)
+        if spec.get("range_ft") is None:
+            cover = max(cover, face_cover(self, actor, target))
+        elif self._has_condition(target, NO_HALF_COVER):
+            cover = 0
         else:
-            from .effect_cover import face_cover
-            cover = face_cover(self, actor, target)
+            cover = max(cover, self._raw_cover_bonus_actor_to_actor(actor, target))
         cover = max(cover, spec.get("declaration_cover", 0))
         from .shot_geometry import reduce_cover
         cover = reduce_cover(self, actor, target, cover)
@@ -4355,12 +4358,15 @@ class Gate2Engine:
             if type(status_bonus) is not int:
                 raise ValueError('save_bonus must return None or an integer')
             # Spatial cover on a Dexterity save: the printed cover rule, applied once here from this save's frozen
-            # origin (spatial_context in roll_context). Unknown origins and other abilities get none.
+            # origin (spatial_context in roll_context). An unknown origin leaves only the cover a condition gives; other
+            # abilities get none.
             save_scope = self.d20_context() or {}
             origins = save_scope.get('effect_origin_cells') or []
             contributions = {}
-            if ability == 'DEX' and save_scope.get('effect_origin_kind', 'unknown') != 'unknown' and origins:
-                cover = self.cover_from(origins, save_scope.get('source_actor_id'), target)['bonus']
+            if ability == 'DEX':
+                from .effect_cover import granted
+                known = save_scope.get('effect_origin_kind', 'unknown') != 'unknown' and origins
+                cover = self.cover_from(origins, save_scope.get('source_actor_id'), target)['bonus'] if known else granted(target)
                 if cover:
                     contributions['cover'] = cover
             detailed_bonus = sum(contributions.values())
@@ -4522,7 +4528,8 @@ class Gate2Engine:
         return delta
 
     def _ac_modifier(self,target:ActorState) -> int:
-        return sum(int(m.value) for m in target.modifiers.values() if m.target_field=="armor_class" and m.operation=="ADD")
+        from .summons import orbit_ac
+        return orbit_ac(self, target) + sum(int(m.value) for m in target.modifiers.values() if m.target_field=="armor_class" and m.operation=="ADD")
 
     def _effective_speed(self,actor:ActorState) -> int:
         # One composition for every engine class (genesis, expiry and Gate4 reads

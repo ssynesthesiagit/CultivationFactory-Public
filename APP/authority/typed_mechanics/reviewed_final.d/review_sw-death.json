@@ -317,57 +317,12 @@
    "target": null,
    "effects": [
     {
-     "type": "if_creature_kind",
-     "applies_to": "ally",
-     "kinds": [
-      "undead"
-     ],
-     "effects": [
-      {
-       "type": "ac_bonus",
-       "applies_to": "ally",
-       "flat": 2,
-       "formula": "none",
-       "on": "your undead",
-       "duration": "one_minute",
-       "origin": "reviewed"
-      }
-     ]
-    },
-    {
-     "type": "resistance",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "necrotic"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "origin": "reviewed"
-    },
-    {
-     "roll_target": {
-      "kind": "death_save",
-      "first": false
-     },
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "death saving throws",
-     "duration": "one_minute",
-     "origin": "reviewed"
-    },
-    {
      "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 30,
+     "duration": "concentration",
+     "centered_on_self": true,
+     "follows_owner": true,
      "triggers": [
       {
        "on": [
@@ -377,56 +332,72 @@
        "effects": [
         {
          "type": "save",
-         "applies_to": "enemies_in_area",
+         "applies_to": "target",
          "ability": "con",
          "dc": "technique_save_dc",
          "on_fail": [
           {
            "type": "damage",
-           "applies_to": "enemies_in_area",
-           "dice": {
-            "count": 3,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
+           "applies_to": "target",
            "damage_types": [
             "necrotic"
            ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "origin": "reviewed"
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "duration": "instant"
           },
           {
            "type": "mark",
            "mark": "Grave Mark",
            "applies_to": "target",
-           "origin": "reviewed"
+           "duration": {
+            "kind": "until_removed"
+           }
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "origin": "reviewed"
+           "applies_to": "target"
           }
-         ],
-         "origin": "reviewed"
+         ]
         }
        ]
       }
      ],
-     "follows_owner": true,
-     "origin": "reviewed",
      "inside": [
+      {
+       "id": "grave_allies",
+       "who": "ally",
+       "name": "Court of the Ninth Grave: allies",
+       "rule": {
+        "damage_resistances": [
+         "NECROTIC"
+        ],
+        "death_save_mode": "ADVANTAGE"
+       }
+      },
+      {
+       "id": "grave_undead",
+       "who": "ally",
+       "kinds": [
+        "undead"
+       ],
+       "name": "Court of the Ninth Grave: undead",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 2
+        }
+       ]
+      },
       {
        "id": "grave_healing",
        "who": "hostile",
+       "name": "Court of the Ninth Grave: healing halved",
        "rule": {
         "healing_halved": true
        }
@@ -1152,20 +1123,21 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "Enemies entering or starting turn inside save (Constitution)",
-         "ability": "con",
          "applies_to": "enemies_in_area",
+         "ability": "con",
+         "dc": "technique_save_dc",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
+           "damage_types": [
+            "necrotic"
+           ],
            "dice": {
             "count": 4,
             "sides": 6
            },
-           "damage_types": [
-            "necrotic"
-           ],
+           "duration": "instant",
            "dice_by_cl": [
             [
              1,
@@ -1186,13 +1158,36 @@
              6
             ]
            ]
+          },
+          {
+           "type": "ongoing",
+           "condition": "withering_field",
+           "applies_to": "target",
+           "duration": "concentration",
+           "rule": {
+            "healing_halved": true
+           }
           }
          ],
          "on_success": [
           {
-           "type": "half_damage"
+           "type": "half_damage",
+           "applies_to": "target"
           }
          ]
+        }
+       ]
+      },
+      {
+       "on": [
+        "leave"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "withering_field",
+         "applies_to": "target"
         }
        ]
       }
@@ -1201,7 +1196,7 @@
    ],
    "options": null,
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.destruction.heaven_cracking_release_world_ending_line#world_ending_line": {
    "text_sha256": "288aadc221c0b8e7c33d768eea00ce18192ca69a861c6427bc4147c85bc501e6",
@@ -1655,7 +1650,15 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     }
+     },
+     "free_use": [
+      {
+       "of": [
+        "Epidemic Surge"
+       ],
+       "once": "turn"
+      }
+     ]
     }
    ],
    "options": null,
@@ -1722,6 +1725,25 @@
          "kind": "until_removed"
         },
         "stacking": "PB"
+       },
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "hostile",
+        "exclude_first": true,
+        "within_ft_of_first": 5,
+        "prefer": "all_hostile",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Contagion Token",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "stacking": "PB"
+         }
+        ]
        }
       ],
       "effects": [
@@ -1771,6 +1793,22 @@
    "effects": [],
    "options": [
     {
+     "label": "Repeat save vs an Infection",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "target",
+       "conditions": [
+        "sickened",
+        "poisoned",
+        "disease_parasite",
+        "dao_disease"
+       ],
+       "count": "1"
+      }
+     ]
+    },
+    {
      "label": "Remove Contagion Token",
      "effects": [
       {
@@ -1796,7 +1834,6 @@
        "distance_ft": 0,
        "on": "the next Disease save before Short Rest",
        "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:60",
        "origin": "model_options"
       }
      ]
@@ -1813,13 +1850,13 @@
        "select": "any",
        "on_success": "suppress",
        "success_rounds": 1,
-       "until": "actor_start",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:60"
+       "until": "actor_start"
       }
      ]
     }
    ],
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.disease.quarantine_ward_2_cp_on_containment_mode": {
    "text_sha256": "383e02e300aff7e549267b5eca2406fe01708e0322001a67996457e0254ebd1e",

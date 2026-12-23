@@ -6,27 +6,21 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "creatures_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 0,
      "on_fail": [
       {
        "type": "damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "radiant",
-        "force"
-       ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:53",
-       "origin": "elements-review",
        "dice": {
         "count": 2,
         "sides": 6
        },
+       "damage_types": [
+        "radiant",
+        "force"
+       ],
        "dice_by_cl": [
         [
          1,
@@ -49,23 +43,31 @@
        ]
       },
       {
+       "type": "if_marked",
+       "mark": "Stellar Mark",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "radiant"
+         ]
+        }
+       ]
+      },
+      {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:53",
-       "origin": "elements-review"
+       "duration": "until_start_of_your_next_turn"
       }
      ],
      "on_success": [
       {
        "type": "half_damage",
-       "applies_to": "target",
-       "duration": "instant",
-       "origin": "elements-review"
+       "applies_to": "target"
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:53",
-     "origin": "elements-review"
+     ]
     }
    ],
    "area": {
@@ -100,7 +102,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.core_stellar_arts#star_piercing_line": {
    "text_sha256": "77745fbc196366b6499f6dcbade9f21825a2a4b39ec35cf2af91847c622bb567",
@@ -910,69 +912,133 @@
    "effects": [],
    "options": [
     {
-     "label": "Flowing Current",
+     "label": "Flowing Current (Water Source)",
      "effects": [
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
        "distance_ft": 10,
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:30",
        "origin": "elements-review",
        "difficult": "hostile",
        "obscured": false,
-       "effect_slot": "shape_current_form"
+       "effect_slot": "shape_current_form",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Soaked",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
       },
       {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
+       "type": "rider_targets",
+       "area_only": true,
+       "count": 1,
+       "minimum": 0,
+       "harmful": true,
        "applies_to": "target",
-       "distance_ft": 0,
-       "on_fail": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "flat": 10,
-         "distance_ft": 10,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:30",
-         "origin": "elements-review"
-        }
-       ],
-       "on_success": [],
+       "prompt": "Flowing Current: which creature does the Current drag?",
        "cast_only": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:30",
-       "origin": "elements-review",
-       "effect_slot": "shape_current_form"
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "choose_effects",
+           "name": "Flowing Current",
+           "count": 1,
+           "result": "failed its save",
+           "options": [
+            {
+             "label": "Push 10 ft",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "direction": "away",
+               "distance_ft": 10
+              }
+             ]
+            },
+            {
+             "label": "Pull 10 ft",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "direction": "toward",
+               "distance_ft": 10
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
-     ]
+     ],
+     "cost": []
     },
     {
-     "label": "Mist Basin",
+     "label": "Mist Basin (Water Source)",
      "effects": [
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
        "distance_ft": 10,
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:30",
        "origin": "elements-review",
        "obscured": "light",
        "difficult": false,
-       "effect_slot": "shape_current_form"
+       "effect_slot": "shape_current_form",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Soaked",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
       }
-     ]
+     ],
+     "cost": []
     },
     {
-     "label": "Cleansing Basin",
+     "label": "Cleansing Basin (Water Source)",
      "effects": [
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
        "distance_ft": 10,
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:30",
        "origin": "elements-review",
        "obscured": false,
        "difficult": false,
@@ -985,21 +1051,78 @@
          ],
          "who": "ally",
          "per_round": true,
-         "effects": []
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Cleansing Basin",
+           "count": 1,
+           "result": "stands in the Basin",
+           "allow_decline": true,
+           "options": [
+            {
+             "label": "End Soaked",
+             "effects": [
+              {
+               "type": "spend_mark",
+               "mark": "Soaked",
+               "applies_to": "target"
+              }
+             ]
+            },
+            {
+             "label": "Put out flames",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "conditions": [
+                "burning"
+               ],
+               "select": "any",
+               "count": 1
+              }
+             ]
+            },
+            {
+             "label": "Advantage on the next save against poison, disease, smoke or heat",
+             "effects": [
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "next save vs Poisoned, disease, smoke, heat, or mundane contamination",
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN",
+               "roll_target": {
+                "kind": "save",
+                "next": true,
+                "against": [
+                 "poisoned",
+                 "disease",
+                 "smoke",
+                 "heat",
+                 "contamination"
+                ]
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
         }
        ]
       }
-     ]
+     ],
+     "cost": []
     },
     {
-     "label": "Pressure Basin",
+     "label": "Pressure Basin (Water Source)",
      "effects": [
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
        "distance_ft": 10,
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:30",
        "origin": "elements-review",
        "obscured": false,
        "difficult": false,
@@ -1020,10 +1143,281 @@
            "dc": "technique_save_dc",
            "applies_to": "target",
            "distance_ft": 0,
-           "on_fail": [],
+           "on_fail": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
            "on_success": [],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:30",
            "origin": "elements-review"
+          },
+          {
+           "type": "mark",
+           "mark": "Soaked",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "cost": []
+    },
+    {
+     "label": "Flowing Current",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "duration": "concentration",
+       "origin": "elements-review",
+       "difficult": "hostile",
+       "obscured": false,
+       "effect_slot": "shape_current_form",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Soaked",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "rider_targets",
+       "area_only": true,
+       "count": 1,
+       "minimum": 0,
+       "harmful": true,
+       "applies_to": "target",
+       "prompt": "Flowing Current: which creature does the Current drag?",
+       "cast_only": true,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "choose_effects",
+           "name": "Flowing Current",
+           "count": 1,
+           "result": "failed its save",
+           "options": [
+            {
+             "label": "Push 10 ft",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "direction": "away",
+               "distance_ft": 10
+              }
+             ]
+            },
+            {
+             "label": "Pull 10 ft",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "direction": "toward",
+               "distance_ft": 10
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Mist Basin",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "duration": "concentration",
+       "origin": "elements-review",
+       "obscured": "light",
+       "difficult": false,
+       "effect_slot": "shape_current_form",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Soaked",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Cleansing Basin",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "duration": "concentration",
+       "origin": "elements-review",
+       "obscured": false,
+       "difficult": false,
+       "effect_slot": "shape_current_form",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "ally",
+         "per_round": true,
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Cleansing Basin",
+           "count": 1,
+           "result": "stands in the Basin",
+           "allow_decline": true,
+           "options": [
+            {
+             "label": "End Soaked",
+             "effects": [
+              {
+               "type": "spend_mark",
+               "mark": "Soaked",
+               "applies_to": "target"
+              }
+             ]
+            },
+            {
+             "label": "Put out flames",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "conditions": [
+                "burning"
+               ],
+               "select": "any",
+               "count": 1
+              }
+             ]
+            },
+            {
+             "label": "Advantage on the next save against poison, disease, smoke or heat",
+             "effects": [
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "next save vs Poisoned, disease, smoke, heat, or mundane contamination",
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN",
+               "roll_target": {
+                "kind": "save",
+                "next": true,
+                "against": [
+                 "poisoned",
+                 "disease",
+                 "smoke",
+                 "heat",
+                 "contamination"
+                ]
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Pressure Basin",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "duration": "concentration",
+       "origin": "elements-review",
+       "obscured": false,
+       "difficult": false,
+       "effect_slot": "shape_current_form",
+       "keep_inferred_triggers": true,
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "first_each_round": true,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "distance_ft": 0,
+           "on_fail": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [],
+           "origin": "elements-review"
+          },
+          {
+           "type": "mark",
+           "mark": "Soaked",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
           }
          ]
         }
@@ -1061,7 +1455,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.cleansing_water_action_30_ft_0_cp": {
    "text_sha256": "e61a446c919ae69aa2a4a3caca90985a6417f7c7aef8d0380955e6dc1ca9fa4e",
@@ -1145,7 +1539,8 @@
    "range": {
     "kind": "feet",
     "feet": 30
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.living_current_water_pressure#drown_the_flame": {
    "text_sha256": "71e8c404f1d727afdf2907b02cc245e51ca9cf1fb7f31d874a517be44540f152",
@@ -2000,7 +2395,28 @@
   },
   "tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart": {
    "text_sha256": "1be093e8ed733cb56ad6439c1a46b4a2f9eb3e5d30308cf0f808b0219fad8925",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "wall": {
+      "cover": "three_quarters",
+      "height_ft": 10,
+      "length_ft": 20,
+      "thick_ft": 1,
+      "material": "glass",
+      "object": {
+       "ac": 16,
+       "hp": "12*cl",
+       "scope": "wall",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      }
+     }
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -2021,11 +2437,11 @@
     ]
    ],
    "duration": {
-    "kind": "instant",
-    "amount": null,
+    "kind": "minutes",
+    "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp": {
    "text_sha256": "31afe93187f056159f29ae023a6ad55bb95bd863e90605e2fcc3e3fd620c5699",
@@ -2036,8 +2452,25 @@
    "effects": [
     {
      "type": "zone",
-     "difficult": "all",
-     "triggers": []
+     "applies_to": "creatures_in_area",
+     "wall": {
+      "cover": "half",
+      "see_through": true,
+      "height_ft": 3,
+      "length_ft": 10,
+      "thick_ft": 5,
+      "move_cost": 2,
+      "material": "stone",
+      "object": {
+       "ac": 14,
+       "hp": "15+cl",
+       "scope": "section",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      }
+     }
     }
    ],
    "activation": {
@@ -2060,12 +2493,8 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "area": {
-    "shape": "wall",
-    "size_ft": 10,
-    "thick_ft": 5
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "area": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#stone_lung_shelter": {
    "text_sha256": "2676dda6f2ada005399e385072b2468453aeb7af1e0a02cc2bb6bfb26f43bb30",
@@ -3057,9 +3486,9 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "dex",
      "dc": "technique_save_dc",
-     "applies_to": "target",
      "on_fail": [
       {
        "type": "damage",
@@ -3067,6 +3496,11 @@
        "damage_types": [
         "lightning"
        ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "duration": "instant",
        "dice_by_cl": [
         [
          1,
@@ -3087,10 +3521,6 @@
          8
         ]
        ],
-       "dice": {
-        "count": 4,
-        "sides": 8
-       },
        "formula": "key_ability_modifier"
       }
      ],
@@ -3098,6 +3528,87 @@
       {
        "type": "half_damage",
        "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "extra_targets",
+     "count": "pb",
+     "who": "hostile",
+     "exclude_first": true,
+     "range_from_user": false,
+     "within_ft_of_first": 10,
+     "within_ft_of_first_by_cl": [
+      [
+       1,
+       4,
+       10
+      ],
+      [
+       5,
+       9,
+       15
+      ],
+      [
+       10,
+       14,
+       20
+      ],
+      [
+       15,
+       20,
+       30
+      ]
+     ],
+     "prefer": "all_hostile",
+     "sight": false,
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "lightning"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           4,
+           8
+          ],
+          [
+           10,
+           14,
+           6,
+           8
+          ],
+          [
+           15,
+           20,
+           8,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
       }
      ]
     }
@@ -3129,7 +3640,7 @@
    "target": {
     "text": "One creature you can see"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts": {
    "text_sha256": "ff805a731bca87ee04e96ba03f80cc6b084d4fa350dd3db7c750c4a02c757883",

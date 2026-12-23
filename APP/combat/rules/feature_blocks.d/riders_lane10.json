@@ -10,9 +10,11 @@
       "block": "object_damage",
       "on": "technique",
       "double": true,
+      "shatters": true,
       "double_for": [
         "structure",
-        "unattended"
+        "unattended",
+        "temporary_barrier"
       ],
       "label": "Heaven-Uprooting Staff"
     },

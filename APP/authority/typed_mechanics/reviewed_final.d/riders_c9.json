@@ -215,74 +215,555 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#manifest_spirit_domain": {
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "difficult": false,
-     "obscured": null,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93"
-    }
-   ],
+   "effects": [],
    "options": [
     {
-     "area": {
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93",
-      "shape": "sphere",
-      "size_ft": 20,
-      "source": "text"
-     },
+     "label": "Constitution save; allies gain +1 AC",
      "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "damage_types": [
+              "necrotic",
+              "psychic",
+              "cold",
+              "fire",
+              "lightning",
+              "radiant",
+              "poison",
+              "force"
+             ]
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
       {
        "type": "ac_bonus",
-       "applies_to": "ally",
+       "applies_to": "allies_in_area",
        "flat": 1,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93",
-       "origin": "model_options"
+       "duration": "concentration"
       }
-     ],
-     "label": "+1 AC"
+     ]
     },
     {
-     "area": {
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93",
-      "shape": "sphere",
-      "size_ft": 20,
-      "source": "text"
-     },
+     "label": "Constitution save; allies gain Advantage on Wisdom saves",
      "effects": [
       {
-       "ability": "none",
-       "applies_to": "ally",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:93",
-       "flat": 0,
-       "formula": "none",
-       "on": "1 theme save",
-       "origin": "model_options",
-       "roll_target": null,
-       "type": "advantage"
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "damage_types": [
+              "necrotic",
+              "psychic",
+              "cold",
+              "fire",
+              "lightning",
+              "radiant",
+              "poison",
+              "force"
+             ]
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "advantage",
+       "applies_to": "allies_in_area",
+       "roll_target": {
+        "kind": "save",
+        "abilities": [
+         "WIS"
+        ]
+       },
+       "on": "WIS saving throws",
+       "duration": "concentration"
       }
-     ],
-     "label": "Advantage on 1 theme save"
+     ]
+    },
+    {
+     "label": "Constitution save; allies gain Advantage on Constitution saves",
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "damage_types": [
+              "necrotic",
+              "psychic",
+              "cold",
+              "fire",
+              "lightning",
+              "radiant",
+              "poison",
+              "force"
+             ]
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "advantage",
+       "applies_to": "allies_in_area",
+       "roll_target": {
+        "kind": "save",
+        "abilities": [
+         "CON"
+        ]
+       },
+       "on": "CON saving throws",
+       "duration": "concentration"
+      }
+     ]
+    },
+    {
+     "label": "Constitution save; allies gain Advantage on Dexterity saves",
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "damage_types": [
+              "necrotic",
+              "psychic",
+              "cold",
+              "fire",
+              "lightning",
+              "radiant",
+              "poison",
+              "force"
+             ]
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "advantage",
+       "applies_to": "allies_in_area",
+       "roll_target": {
+        "kind": "save",
+        "abilities": [
+         "DEX"
+        ]
+       },
+       "on": "DEX saving throws",
+       "duration": "concentration"
+      }
+     ]
+    },
+    {
+     "label": "Dexterity save; allies gain +1 AC",
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "damage_types": [
+              "necrotic",
+              "psychic",
+              "cold",
+              "fire",
+              "lightning",
+              "radiant",
+              "poison",
+              "force"
+             ]
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "allies_in_area",
+       "flat": 1,
+       "duration": "concentration"
+      }
+     ]
+    },
+    {
+     "label": "Dexterity save; allies gain Advantage on Wisdom saves",
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "damage_types": [
+              "necrotic",
+              "psychic",
+              "cold",
+              "fire",
+              "lightning",
+              "radiant",
+              "poison",
+              "force"
+             ]
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "advantage",
+       "applies_to": "allies_in_area",
+       "roll_target": {
+        "kind": "save",
+        "abilities": [
+         "WIS"
+        ]
+       },
+       "on": "WIS saving throws",
+       "duration": "concentration"
+      }
+     ]
+    },
+    {
+     "label": "Dexterity save; allies gain Advantage on Constitution saves",
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "damage_types": [
+              "necrotic",
+              "psychic",
+              "cold",
+              "fire",
+              "lightning",
+              "radiant",
+              "poison",
+              "force"
+             ]
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "advantage",
+       "applies_to": "allies_in_area",
+       "roll_target": {
+        "kind": "save",
+        "abilities": [
+         "CON"
+        ]
+       },
+       "on": "CON saving throws",
+       "duration": "concentration"
+      }
+     ]
+    },
+    {
+     "label": "Dexterity save; allies gain Advantage on Dexterity saves",
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "damage_types": [
+              "necrotic",
+              "psychic",
+              "cold",
+              "fire",
+              "lightning",
+              "radiant",
+              "poison",
+              "force"
+             ]
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "advantage",
+       "applies_to": "allies_in_area",
+       "roll_target": {
+        "kind": "save",
+        "abilities": [
+         "DEX"
+        ]
+       },
+       "on": "DEX saving throws",
+       "duration": "concentration"
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -319,7 +800,7 @@
    },
    "target": null,
    "text_sha256": "92494815c64c53482bd1c2b7448f4ee45dafdef3ccbc7c5cc1617533a598c9ac",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#pact_brother_battle_rhythm": {
    "effects": [

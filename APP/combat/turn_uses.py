@@ -76,7 +76,7 @@ CONDITION = 'condition:typed.response_round'
 
 
 # {"type": "response_use", "group": "verdant_response", "name": "Verdant Response", "per": "turn"}: abilities of one group share one
-# use a round (or a turn). "second_while": two uses while the user is in this state; "after": only once this group was used.
+# use a round (or a turn). "second_while": two uses (or this many "times") while the user is in this state; "after": only once this group was used.
 
 
 def _times_used(engine: Any, actor: Any, group: str) -> int:
@@ -87,7 +87,7 @@ def _times_used(engine: Any, actor: Any, group: str) -> int:
 
 def available(engine: Any, actor: Any, row: dict) -> bool:
     from .event_filters import _holds_state
-    limit = 2 if row.get('second_while') and _holds_state(engine, actor, row['second_while']) else 1
+    limit = row.get('times', 2) if row.get('second_while') and _holds_state(engine, actor, row['second_while']) else 1
     return _times_used(engine, actor, row['group']) < limit and (not row.get('after') or _times_used(engine, actor, row['after']) > 0)
 
 

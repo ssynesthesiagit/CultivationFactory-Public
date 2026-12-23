@@ -50,22 +50,7 @@
   },
   "tianxia.talent.fate.words_action_30_ft_unique#open_close_word": {
    "text_sha256": "1e89f9903010d062e6d0a5097674a79ece1b8f37f07cdb98b601ccb36c566a94",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "blinded",
-       "applies_to": "target",
-       "duration": "one_round"
-      }
-     ],
-     "on_success": []
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -90,7 +75,49 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Shut its eyes",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "blinded",
+         "applies_to": "target",
+         "duration": "one_round"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "Shut its mouth",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "silenced",
+         "applies_to": "target",
+         "duration": "one_round"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.fate.ink_brush_that_corrects_heaven": {
    "text_sha256": "cd95d9c3416e6adb3ee5056c2d267f416ad5104211e8585cad8f1756aa73558d",
@@ -210,28 +237,31 @@
    "effects": [
     {
      "type": "zone",
-     "triggers": [
+     "duration": "concentration",
+     "inside": [
       {
-       "on": [
-        "enter",
-        "start"
-       ],
+       "id": "crossing_gate",
        "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "ability": "cha",
-         "dc": "technique_save_dc",
+       "name": "Crossing Gate sealed",
+       "rule": {
+        "teleport_save": {
+         "ability": "CHA",
          "on_fail": [
           {
-           "type": "deny_teleport",
+           "type": "damage",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "damage_types": [
+            "force"
+           ],
+           "dice": {
+            "count": 5,
+            "sides": 8
+           },
+           "duration": "instant"
           }
-         ],
-         "on_success": []
+         ]
         }
-       ]
+       }
       }
      ]
     }
@@ -403,148 +433,7 @@
   },
   "tianxia.talent.sword.sovereign_sword_arts#one_sword_ten_thousand_cuts": {
    "text_sha256": "aae86719cd6793a4a4540e9c5259f29fbcf26c392609bd70f982071aa6beb2a7",
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "cultivation_ranged",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "slashing",
-        "force"
-       ],
-       "formula": "key_ability_modifier",
-       "flat": 0,
-       "dice": {
-        "count": 14,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       }
-      },
-      {
-       "type": "rider_menu",
-       "id": "ten_thousand_cuts_hit",
-       "count": 2,
-       "label": "Ten Thousand Cuts: choose two",
-       "options": [
-        {
-         "id": "no_reactions",
-         "label": "No Reactions",
-         "effects": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
-        },
-        {
-         "id": "speed_0",
-         "label": "Speed 0",
-         "effects": [
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "becomes": 0,
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
-        },
-        {
-         "id": "no_healing",
-         "label": "No HP recovery",
-         "effects": [
-          {
-           "type": "healing_reduction",
-           "applies_to": "target",
-           "amount": "none",
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
-        },
-        {
-         "id": "disadvantage",
-         "label": "Disadvantage on attacks",
-         "effects": [
-          {
-           "type": "disadvantage",
-           "applies_to": "target",
-           "roll_target": {
-            "kind": "attack"
-           },
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
-        }
-       ]
-      }
-     ],
-     "on_miss": [
-      {
-       "type": "rider_menu",
-       "id": "ten_thousand_cuts_miss",
-       "count": 1,
-       "label": "Ten Thousand Cuts: choose one",
-       "options": [
-        {
-         "id": "no_reactions",
-         "label": "No Reactions",
-         "effects": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
-        },
-        {
-         "id": "speed_0",
-         "label": "Speed 0",
-         "effects": [
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "becomes": 0,
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
-        },
-        {
-         "id": "no_healing",
-         "label": "No HP recovery",
-         "effects": [
-          {
-           "type": "healing_reduction",
-           "applies_to": "target",
-           "amount": "none",
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
-        },
-        {
-         "id": "disadvantage",
-         "label": "Disadvantage on attacks",
-         "effects": [
-          {
-           "type": "disadvantage",
-           "applies_to": "target",
-           "roll_target": {
-            "kind": "attack"
-           },
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -581,7 +470,315 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Within reach",
+     "range": {
+      "kind": "reach",
+      "feet": 5
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
+         "formula": "key_ability_modifier",
+         "flat": 0,
+         "dice": {
+          "count": 14,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         }
+        },
+        {
+         "type": "rider_menu",
+         "id": "ten_thousand_cuts_hit",
+         "count": 2,
+         "label": "Ten Thousand Cuts: choose two",
+         "options": [
+          {
+           "id": "no_reactions",
+           "label": "No Reactions",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "speed_0",
+           "label": "Speed 0",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "becomes": 0,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "no_healing",
+           "label": "No HP recovery",
+           "effects": [
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "amount": "none",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "disadvantage",
+           "label": "Disadvantage on attacks",
+           "effects": [
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "attack"
+             },
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_miss": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "rider_menu",
+         "id": "ten_thousand_cuts_miss",
+         "count": 1,
+         "label": "Ten Thousand Cuts: choose one",
+         "options": [
+          {
+           "id": "no_reactions",
+           "label": "No Reactions",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "speed_0",
+           "label": "Speed 0",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "becomes": 0,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "no_healing",
+           "label": "No HP recovery",
+           "effects": [
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "amount": "none",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "disadvantage",
+           "label": "Disadvantage on attacks",
+           "effects": [
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "attack"
+             },
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Sword Qi, 90 feet",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
+         "formula": "key_ability_modifier",
+         "flat": 0,
+         "dice": {
+          "count": 14,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         }
+        },
+        {
+         "type": "rider_menu",
+         "id": "ten_thousand_cuts_hit",
+         "count": 2,
+         "label": "Ten Thousand Cuts: choose two",
+         "options": [
+          {
+           "id": "no_reactions",
+           "label": "No Reactions",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "speed_0",
+           "label": "Speed 0",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "becomes": 0,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "no_healing",
+           "label": "No HP recovery",
+           "effects": [
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "amount": "none",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "disadvantage",
+           "label": "Disadvantage on attacks",
+           "effects": [
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "attack"
+             },
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_miss": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "rider_menu",
+         "id": "ten_thousand_cuts_miss",
+         "count": 1,
+         "label": "Ten Thousand Cuts: choose one",
+         "options": [
+          {
+           "id": "no_reactions",
+           "label": "No Reactions",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "speed_0",
+           "label": "Speed 0",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "becomes": 0,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "no_healing",
+           "label": "No HP recovery",
+           "effects": [
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "amount": "none",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "id": "disadvantage",
+           "label": "Disadvantage on attacks",
+           "effects": [
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "attack"
+             },
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#vein_draw": {
    "text_sha256": "a3ce0af16dcf975ac3c78cb19df41f347dbafc333f1fba0f227e9f65119ba9d5",
@@ -832,11 +1029,25 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.sovereign_oceanic_cataclysms#erode_the_mountain_s_name": {
    "text_sha256": "379a76aff238931c1661e434c4cf1c85602e695852105fc5073d8544e9167ed7",
    "effects": [
+    {
+     "type": "object_damage",
+     "attack_roll": false,
+     "dice": {
+      "count": 9,
+      "sides": 10
+     },
+     "damage_types": [
+      "slashing",
+      "force"
+     ],
+     "multiplier": 2,
+     "ignore_resistance": true
+    },
     {
      "type": "ignore_resistance",
      "applies_to": "target",
@@ -902,7 +1113,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.smoke.sovereign_smoke_arts#thousand_chimney_escape": {
    "text_sha256": "340314500495152349b1904865a3f14c507ce71d4a537a535b9fecd3626dcf0f",

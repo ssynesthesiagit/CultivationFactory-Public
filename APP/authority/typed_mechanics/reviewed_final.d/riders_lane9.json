@@ -854,19 +854,6 @@
      ]
     },
     {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 2,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "origin": "model"
-    },
-    {
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 2,
@@ -879,6 +866,11 @@
       "force"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "world_diagram",
+     "label": "Sovereign of the World-Diagram"
     }
    ],
    "activation": {
@@ -913,7 +905,21 @@
    },
    "target": null,
    "name": "Sovereign of the World-Diagram *(Domain Architect Apex — Grounded Array Eye)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Instant Array Step",
+     "state": "world_diagram",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 60
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#sovereign_pulse": {
    "text_sha256": "fc6f3ad668ad2936abb73850345f15e63b02169953fab0de461d3fbcb9af9773",
@@ -5616,7 +5622,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.shield.core_shield_mastery#shield_of_the_second_answer": {
    "text_sha256": "a3f262f74f149c6b1e885091b2327e37936dea637bc0cdc184ba7147df4239dc",
@@ -6290,8 +6296,11 @@
       "restrained"
      ],
      "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:69",
      "origin": "model_v2"
+    },
+    {
+     "type": "escape_option_attempt",
+     "applies_to": "target"
     }
    ],
    "activation": {
@@ -6300,7 +6309,7 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -6432,7 +6441,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#moving_star_auspice": {
    "text_sha256": "b047e42bdc971cd6529cbacce41797b4d6161f928ec8ec3036febc8fff69b35c",
@@ -6920,9 +6929,16 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "violence_word",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn"
+      }
+     ],
+     "on_success": []
     }
    ],
    "activation": {
@@ -7048,6 +7064,12 @@
    "text_sha256": "e6d6b8f98ec80ebb2ecbc5210b8f0de95f484c9ec6bb9b7a17c2114800ed5b13",
    "effects": [
     {
+     "type": "response_use",
+     "group": "fracture_response",
+     "name": "Fracture Response",
+     "second_while": "written_winter"
+    },
+    {
      "type": "damage",
      "applies_to": "target",
      "dice": {
@@ -7105,7 +7127,7 @@
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": "once_per_round",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -7924,7 +7946,41 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [],
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Judgment Writ",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 24
+       }
+      },
+      {
+       "type": "on_event",
+       "event": "damaged",
+       "on": "team",
+       "to": "actor",
+       "mark": "Judgment Writ",
+       "limit": "once_per_turn",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic",
+          "radiant"
+         ],
+         "formula": "pb"
+        }
+       ]
+      }
+     ],
      "on_success": []
     }
    ],
@@ -7954,8 +8010,11 @@
     "amount": 24,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": {
+    "kind": "creature",
+    "requires_mark": "Debt Imprint"
+   },
+   "automation_coverage": "FULL"
   },
   "GLASS_BASE_TEMPER_GLASS_SURFACE": {
    "text_sha256": "21689837789dc3169fff621d2d89784bba2923ed11f36c11116d14d988d69ba4",
@@ -8732,11 +8791,26 @@
      "type": "immunity",
      "applies_to": "self",
      "conditions": [
-      "prone"
+      "prone",
+      "forced_movement"
      ],
      "duration": {
       "kind": "minutes",
       "amount": 1
+     }
+    },
+    {
+     "type": "gain_sense",
+     "sense": "tremorsense",
+     "range_ft": 60
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "incarnation_of_the_patient_mountain_body",
+     "condition_data": {
+      "burrow_speed_ft": 40,
+      "label": "Patient Mountain: Burrow 40 feet"
      }
     }
    ],
@@ -8792,6 +8866,12 @@
           "applies_to": "target",
           "condition": "prone",
           "duration": "instant"
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away"
          }
         ],
         "on_success": []

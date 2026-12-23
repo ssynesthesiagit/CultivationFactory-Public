@@ -40,7 +40,8 @@
         "amount": 24
        }
       }
-     ]
+     ],
+     "one_roll": true
     }
    ],
    "modifier": null,
@@ -63,7 +64,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "target": {
     "kind": "creature",
     "relation": "enemy"

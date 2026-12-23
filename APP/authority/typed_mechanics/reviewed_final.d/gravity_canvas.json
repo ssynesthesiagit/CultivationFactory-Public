@@ -199,6 +199,7 @@
     {
      "type": "menu",
      "id": "world_as_canvas",
+     "name": "World as Canvas",
      "label": "Choose three strokes when you create World as Canvas",
      "count": 3,
      "cast_only": true,
@@ -211,15 +212,81 @@
      ],
      "default": [
       "Cover the ground in difficult terrain for enemies that cuts them",
-      "Raise up to three Scripture Walls",
+      "Summon two Living Illustrations",
       "Put your Ink Mark on every foe inside"
      ],
      "gm": {
-      "Raise up to three Scripture Walls": "The Game Master raises up to three Scripture Walls inside the area, with the Scripture Wall statistics.",
-      "Summon two Living Illustrations": "The Game Master places two Living Illustrations inside the area.",
-      "Put your Ink Mark on every foe inside": "The Game Master puts your Ink Mark on every foe inside the area.",
-      "Raise a 20-foot-radius Binding Zone": "The Game Master places a 20-foot-radius Binding Zone inside the area: a foe entering it or starting its turn there makes a Strength save or is Restrained until the start of its next turn; on a success its Speed drops by 10 feet."
+      "Raise up to three Scripture Walls": "The Game Master raises up to three Scripture Walls inside the area, with the Scripture Wall statistics."
      }
+    },
+    {
+     "type": "rider_targets",
+     "menu": "world_as_canvas",
+     "option": "Put your Ink Mark on every foe inside",
+     "hostile_only": true,
+     "area_only": true,
+     "requires_visibility": false,
+     "range_ft": 180,
+     "count": 99,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Ink Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "summon",
+     "menu": "world_as_canvas",
+     "option": "Summon two Living Illustrations",
+     "group": "living_illustration",
+     "applies_to": "self"
+    },
+    {
+     "type": "zone",
+     "menu": "world_as_canvas",
+     "option": "Raise a 20-foot-radius Binding Zone",
+     "name": "Binding Zone",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "name": "Binding Zone",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "restrained",
+           "expires_on": "START_OF_HOLDER_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "amount": -10,
+           "flat": -10,
+           "expires_on": "START_OF_HOLDER_NEXT_TURN"
+          }
+         ]
+        }
+       ],
+       "within_ft": 20
+      }
+     ]
     }
    ],
    "activation": {

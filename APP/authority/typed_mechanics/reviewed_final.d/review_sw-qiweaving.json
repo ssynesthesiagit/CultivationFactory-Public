@@ -587,8 +587,7 @@
       "limit": "once_per_turn",
       "named": false,
       "trigger": "hit"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:86"
+     }
     },
     {
      "type": "extra_damage",
@@ -609,8 +608,7 @@
       "limit": "once_per_turn",
       "named": false,
       "trigger": "hit"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:86"
+     }
     },
     {
      "type": "zone",
@@ -638,6 +636,17 @@
          "value": "RADIANT"
         }
        ]
+      },
+      {
+       "id": "unshadowed",
+       "who": "any",
+       "name": "Court of Unshadowed Dawn",
+       "rule": {
+        "no_benefit_from": [
+         "invisible"
+        ]
+       },
+       "reading": "Invisibility inside the Domain is dispelled."
       }
      ],
      "triggers": [
@@ -719,7 +728,30 @@
        ]
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:86"
+     "dispels": {
+      "kinds": [
+       "darkness",
+       "illusion"
+      ]
+     }
+    },
+    {
+     "type": "end_effect",
+     "applies_to": "creatures_in_area",
+     "conditions": [
+      "invisible"
+     ],
+     "select": "any",
+     "count": "all",
+     "cast_only": true,
+     "kinds": [
+      "illusion"
+     ],
+     "check": {
+      "name": "Cultivation Check",
+      "only_secret": true
+     },
+     "on_success": "end"
     }
    ],
    "options": null,
@@ -754,14 +786,19 @@
    "target": null,
    "text_sha256": "2aa4e426e305d72bba0421e2cab8d6de48abd2e07f7608d4bfc0e2644a987b1f",
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#crown_of_the_unblinking_sun": {
    "effects": [
     {
      "type": "state",
-     "name": "crown_of_the_unblinking_sun",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:115"
+     "name": "crown_of_the_unblinking_sun"
+    },
+    {
+     "type": "gain_sense",
+     "applies_to": "self",
+     "sense": "truesight",
+     "range_ft": 120
     }
    ],
    "options": null,
@@ -899,8 +936,90 @@
        "check": {
         "name": "Cultivation Check"
        },
-       "on_success": "end"
+       "on_success": "end",
+       "kinds": [
+        "curse"
+       ]
       }
+     ]
+    },
+    {
+     "label": "Cleanse with Burning Purification",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "poisoned",
+        "blinded",
+        "frightened"
+       ],
+       "select": "any",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Cultivation Check"
+       },
+       "on_success": "end",
+       "kinds": [
+        "curse"
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "hostile",
+       "range_from_user": false,
+       "within_ft_of_first": 10,
+       "sight": false,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "if_creature_kind",
+         "kinds": [
+          "unclean"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 8,
+              "sides": 8
+             },
+             "damage_types": [
+              "radiant"
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "target": {
+      "kind": "any_creature"
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 3
+       }
+      ]
      ]
     },
     {
@@ -991,7 +1110,7 @@
    },
    "target": null,
    "text_sha256": "86713742cec3f8dda7f67e4bde3e1a206ee5322f7726ab1b845920410377b7c2",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.searing_halo_aura_bonus_action_conc_1_min_1_cp": {
    "effects": [
@@ -1034,40 +1153,60 @@
   "tianxia.talent.radiance.sovereign_dawn_arts#sever_the_possessing_shadow": {
    "effects": [
     {
-     "type": "save",
-     "only_kind": [
+     "type": "end_effect",
+     "applies_to": "target",
+     "conditions": [],
+     "select": "any",
+     "count": "all",
+     "kinds": [
+      "curse"
+     ],
+     "check": {
+      "name": "Cultivation Check",
+      "only_secret": true
+     },
+     "on_success": "end"
+    },
+    {
+     "type": "if_creature_kind",
+     "kinds": [
       "intruder",
       "curse source"
      ],
-     "applies_to": "target",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "effects": [
       {
-       "type": "damage",
+       "type": "save",
        "applies_to": "target",
-       "dice": {
-        "count": 10,
-        "sides": 10
-       },
-       "damage_types": [
-        "radiant"
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 10,
+          "sides": 10
+         },
+         "damage_types": [
+          "radiant"
+         ],
+         "duration": "instant"
+        }
        ],
-       "duration": "instant"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 10,
-        "sides": 10
-       },
-       "damage_types": [
-        "radiant"
-       ],
-       "duration": "instant"
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 10,
+          "sides": 10
+         },
+         "damage_types": [
+          "radiant"
+         ],
+         "duration": "instant"
+        }
+       ]
       }
      ]
     }
@@ -1100,7 +1239,9 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "any_creature"
+   },
    "text_sha256": "c500b60ff82894374642a0d046f1c4f7ac2f6ffdf138b16e5feb76a62f4f3c1f",
    "automation_coverage": "CORE_WITH_RIDERS"
   },
@@ -1203,15 +1344,73 @@
   "tianxia.talent.radiance.sovereign_dawn_arts#resurrection_of_the_morning_breath": {
    "effects": [
     {
-     "type": "healing",
-     "applies_to": "allies_in_area",
-     "dice": {
-      "count": 4,
-      "sides": 8
-     },
-     "formula": "none",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:116",
-     "origin": "reviewed"
+     "type": "soul_return",
+     "applies_to": "target",
+     "hp": 50,
+     "exhaustion": 0,
+     "within_rounds": 10
+    },
+    {
+     "type": "end_effect",
+     "applies_to": "target",
+     "conditions": [
+      "poisoned"
+     ],
+     "select": "any",
+     "count": "all",
+     "kinds": [
+      "curse"
+     ]
+    },
+    {
+     "type": "extra_targets",
+     "count": "any",
+     "who": "ally",
+     "range_ft": 15,
+     "sight": false,
+     "prefer": "all",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "formula": "none",
+       "origin": "reviewed"
+      }
+     ]
+    },
+    {
+     "type": "extra_targets",
+     "count": "any",
+     "who": "hostile",
+     "range_from_user": true,
+     "range_ft": 5,
+     "sight": false,
+     "prefer": "all_hostile",
+     "effects": [
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "unclean"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "radiant"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -1247,16 +1446,52 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "any_creature",
+    "text": "One creature that died within the last minute"
+   },
    "text_sha256": "3e7bf2fbbfd310c72f79dc1416423ab1a2ecddb1137ff233921be0c4f9c90ddf",
-   "min_cl": 15
+   "min_cl": 15,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.revealing_light_revelation_action_30_ft_emanation_1_cp": {
    "effects": [
     {
-     "type": "deny_invisible",
+     "type": "exposed",
      "applies_to": "enemies_in_area",
+     "benefits": "hidden",
+     "against": "anyone",
      "duration": "until_start_of_your_next_turn"
+    },
+    {
+     "type": "if_condition",
+     "applies_to": "enemies_in_area",
+     "condition": "invisible",
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Cultivation Check"
+       },
+       "target_check": {
+        "kind": "cultivation",
+        "label": "Cultivation Check"
+       },
+       "on_success": [
+        {
+         "type": "exposed",
+         "applies_to": "target",
+         "benefits": "invisible",
+         "against": "anyone",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_fail": []
+      }
+     ]
     }
    ],
    "options": null,
@@ -1290,7 +1525,7 @@
    },
    "target": null,
    "text_sha256": "f855759692f2a8a98480896e2304726506c89ed2b696e795bfb3f7ee0d0d6227",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#world_of_revealed_morning": {
    "effects": [
@@ -1328,7 +1563,6 @@
             "radiant"
            ],
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
            "origin": "reviewed"
           },
           {
@@ -1336,7 +1570,6 @@
            "applies_to": "target",
            "condition": "blinded",
            "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
            "origin": "reviewed"
           }
          ],
@@ -1349,11 +1582,9 @@
            "type": "reaction_denied",
            "applies_to": "target",
            "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
            "origin": "reviewed"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
          "origin": "reviewed"
         }
        ]
@@ -1364,7 +1595,11 @@
        "id": "revealed_morning",
        "who": "ally",
        "name": "World of Revealed Morning",
-       "rule": {},
+       "rule": {
+        "save_bonus": {
+         "bonus": 2
+        }
+       },
        "modifiers": [
         {
          "field": "armor_class",
@@ -1372,29 +1607,29 @@
          "value": 2
         }
        ],
-       "reading": "Allies inside have +2 AC."
+       "reading": "Allies inside have +2 AC and +2 to saving throws."
       },
       {
        "id": "revealed_morning_foes",
        "who": "hostile",
        "name": "World of Revealed Morning",
        "rule": {
-        "suppress_hide": true,
-        "suppress_hide_invisibility_against_source": true
+        "no_benefit_from": [
+         "hidden",
+         "invisible"
+        ]
        },
        "reading": "Enemies inside cannot benefit from Stealth or Invisibility."
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
-     "origin": "reviewed"
-    },
-    {
-     "type": "save_bonus",
-     "applies_to": "ally",
-     "flat": 2,
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:112",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "dispels": {
+      "kinds": [
+       "darkness",
+       "illusion"
+      ],
+      "spares_secret": true
+     }
     }
    ],
    "options": null,
@@ -1431,7 +1666,7 @@
    },
    "target": null,
    "text_sha256": "3dd94db6c71fac99003f6b6ee250ec163eed194eed2476458499689b943b9308",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.retribution.court_of_the_awaiting_blade_domain": {
    "effects": [

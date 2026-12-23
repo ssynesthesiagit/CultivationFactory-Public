@@ -594,6 +594,41 @@
       "damage_types": [
        "slashing",
        "poison"
+      ],
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "Blossom",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "stacking": "double_pb"
+       },
+       {
+        "type": "mark",
+        "mark": "Blossom",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "stacking": "double_pb"
+       },
+       {
+        "type": "choose_willing",
+        "applies_to": "ally",
+        "range_ft": 60,
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          }
+         }
+        ]
+       }
       ]
      }
     }
@@ -1258,6 +1293,48 @@
        "type": "reaction_denied",
        "applies_to": "target",
        "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": "any",
+     "range_ft": 60,
+     "sight": false,
+     "exclude_self": true,
+     "automatic_recipients": "allies",
+     "choice_name": "Crescendo of Allies",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "charmed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "frightened"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "stunned"
+      },
+      {
+       "type": "target_reaction",
+       "applies_to": "target",
+       "options": [
+        {
+         "label": "Attack",
+         "when": "weapon_target",
+         "effects": [
+          {
+           "type": "granted_weapon_attack"
+          }
+         ]
+        }
+       ]
       }
      ]
     }

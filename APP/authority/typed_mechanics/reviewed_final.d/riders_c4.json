@@ -871,59 +871,22 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:110",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Perception"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "Perception"
-      },
-      "inside": {
-       "muffles": true
+     "obscured": "light",
+     "inside": [
+      {
+       "id": "quiet_gap",
+       "who": "any",
+       "name": "Absolute Quiet Gap",
+       "muffles": true,
+       "rule": {
+        "check_mode": {
+         "Perception": "DISADVANTAGE"
+        }
+       },
+       "reading": "Sound is muffled past 10 feet, Bright Light is Dim Light, and Perception checks have Disadvantage."
       }
-     },
-     "type": "disadvantage",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Perception",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:110",
-     "origin": "model_v2"
-    },
-    {
-     "type": "save",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "con",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:110",
-     "origin": "model_v2",
-     "on_fail": [],
-     "on_success": []
+     ]
     }
    ],
    "provenance": {
@@ -1434,7 +1397,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78",
      "origin": "model_v2"
     },
     {
@@ -1452,22 +1414,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against teleportation, banishment, forced transformation, and possession",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78",
      "origin": "model_v2"
     },
     {
@@ -1485,15 +1431,13 @@
        "keep_economy": true
       }
      ],
-     "label": "Court of the Empty Horizon: one Empty Step each turn costs nothing",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78"
+     "label": "Court of the Empty Horizon: one Empty Step each turn costs nothing"
     },
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "duration": "concentration",
      "difficult": "hostile",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78",
      "triggers": [
       {
        "on": [
@@ -1527,8 +1471,7 @@
                 "force",
                 "necrotic",
                 "psychic"
-               ],
-               "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78"
+               ]
               }
              ]
             },
@@ -1538,8 +1481,7 @@
               {
                "type": "reaction_denied",
                "applies_to": "target",
-               "expires_on": "START_OF_TARGET_NEXT_TURN",
-               "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78"
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]
             },
@@ -1550,8 +1492,7 @@
                "type": "healing_reduction",
                "amount": "none",
                "applies_to": "target",
-               "expires_on": "START_OF_TARGET_NEXT_TURN",
-               "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78"
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]
             },
@@ -1562,13 +1503,11 @@
                "type": "condition",
                "condition": "hollowed",
                "applies_to": "target",
-               "duration": "until_start_of_your_next_turn",
-               "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78"
+               "duration": "until_start_of_your_next_turn"
               }
              ]
             }
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:78"
+           ]
           }
          ],
          "on_success": []
@@ -1579,12 +1518,40 @@
      "inside": [
       {
        "id": "court_of_the_empty_horizon_no_temp_hp",
-       "name": "Court of the Empty Horizon: no Temporary Hit Points",
+       "name": "Court of the Empty Horizon",
        "who": "hostile",
        "rule": {
-        "temp_hp_denied": true
+        "temp_hp_denied": true,
+        "no_cost_reduction": true
        },
-       "reading": "Enemies inside cannot gain Temporary Hit Points."
+       "reading": "Enemies inside cannot gain Temporary Hit Points or reduce technique costs."
+      },
+      {
+       "id": "empty_horizon_allies",
+       "who": "ally",
+       "name": "Court of the Empty Horizon: allies",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "teleportation",
+          "banishment",
+          "forced_transformation",
+          "possession"
+         ],
+         "abilities": []
+        },
+        "damage_resistance_rules": [
+         {
+          "kind": "reduction",
+          "amount": "pb",
+          "except_damage_types": [],
+          "supernatural_area": true
+         }
+        ]
+       },
+       "reading": "Allies inside have Advantage on saves against teleportation, banishment, forced polymorph and possession, and take less damage from supernatural areas, by its maker's Proficiency Bonus.",
+       "exclude_owner": true
       }
      ]
     }
@@ -1595,7 +1562,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "options": null,
-   "text_sha256": "a815f635645e477dfaa2752e9cf211a498e7313f4fbe30667c4fa8971b9684c5"
+   "text_sha256": "a815f635645e477dfaa2752e9cf211a498e7313f4fbe30667c4fa8971b9684c5",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.void.sovereign_erasure_arts#world_of_nothing": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1795,41 +1763,43 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "str",
      "dc": "technique_save_dc",
      "on_fail": [
       {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "psychic"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "duration": "instant"
+      },
+      {
        "type": "condition",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
        "condition": "restrained",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:47",
-       "origin": "model_v2"
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ],
      "on_success": [
       {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
        "type": "speed",
        "applies_to": "target",
        "flat": -10,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:47",
-       "origin": "model_v2"
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ],
-     "origin": "model_v2"
+     "disadvantage_if_marked": "ink_mark"
     }
    ],
    "provenance": {
@@ -1838,7 +1808,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "7c8be976e16714a4a24d9cdd9648ca8b7b1db39b311706ae68842da673355993",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1883,39 +1853,7 @@
    },
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "damage",
-       "dice": {
-        "count": 2,
-        "count_formula": null,
-        "sides": 6,
-        "bonus": null,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "damage_types": [
-        "slashing",
-        "psychic"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:70",
-       "origin": "parser"
-      }
-     ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:70",
-     "origin": "structure"
-    },
-    {
-     "type": "immunity",
-     "damage_types": [
-      "poison",
-      "psychic"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:70",
-     "origin": "parser"
+     "type": "summon"
     }
    ],
    "provenance": {
@@ -1925,7 +1863,7 @@
    "structure_source": "model_v2",
    "text_sha256": "469eee5beda162c94273528872b9ca3bfed5b5f001e96a410a9b4642dc54694e",
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.seals_scripts#soul_staining_ink": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1973,11 +1911,28 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "duration": "instant"
+      },
+      {
+       "type": "deny_invisible",
+       "applies_to": "target",
+       "duration": "one_minute"
+      }
+     ]
     }
    ],
    "provenance": {
@@ -2131,19 +2086,30 @@
        "dice": {
         "count": 16,
         "sides": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:125"
+       }
       },
       {
-       "type": "condition",
+       "type": "affliction",
        "applies_to": "target",
-       "condition": "ink_true_name",
+       "menu": "true_name",
+       "name": "True Name Calligraphy",
        "duration": "one_minute",
        "repeat_save": {
-        "ability": "CHA",
-        "when": "end"
+        "ability": "cha",
+        "ends": "all"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:125"
+       "parts": {
+        "Set its Speed to 0": {
+         "rule": {
+          "speed_zero": true
+         }
+        },
+        "Silence its words and command arts": {
+         "companions": [
+          "silenced"
+         ]
+        }
+       }
       }
      ],
      "on_success": [
@@ -2155,18 +2121,40 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "silenced",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:125"
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
       },
       {
        "type": "condition",
        "applies_to": "target",
        "condition": "restrained",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:125"
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
       }
      ],
      "origin": "model_v2"
+    },
+    {
+     "type": "menu",
+     "id": "true_name",
+     "name": "True Name Calligraphy",
+     "label": "Choose two traits to edit",
+     "count": 2,
+     "cast_only": true,
+     "options": [
+      "Set its Speed to 0",
+      "Silence its words and command arts",
+      "Strip one Damage Immunity",
+      "Seal one Aspect",
+      "Compel a one-word command each turn"
+     ],
+     "default": [
+      "Set its Speed to 0",
+      "Silence its words and command arts"
+     ],
+     "gm": {
+      "Strip one Damage Immunity": "The Game Master removes one Damage Immunity from the target until its repeat save succeeds.",
+      "Seal one Aspect": "The Game Master seals one Aspect of the target until its repeat save succeeds.",
+      "Compel a one-word command each turn": "The target obeys one single-word command each turn, as the Game Master rules, until its repeat save succeeds."
+     }
     }
    ],
    "provenance": {
@@ -2175,7 +2163,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "bbb15c604bd81096f7b606896fe9b57c5cdedd8a957d125f0ee0715d1edcb0f8",
-   "min_cl": 17
+   "min_cl": 17,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ink.combat_strokes_mobility#ink_step": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2906,7 +2895,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:116",
      "origin": "model_v2"
     },
     {
@@ -2935,29 +2923,25 @@
      "distance_ft": 0,
      "on": "Strength checks and Strength saving throws",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:116",
      "origin": "model_v2"
     },
     {
      "type": "speed",
      "applies_to": "self",
      "amount": 20,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:116"
+     "duration": "one_minute"
     },
     {
      "type": "state",
      "name": "sovereign_weight_incarnation",
      "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:116"
+     "duration": "one_minute"
     },
     {
      "type": "size_change",
      "steps": 0,
      "functional_steps": 2,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:116"
+     "duration": "one_minute"
     }
    ],
    "provenance": {
@@ -2966,7 +2950,102 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "7067140a2c85b82cef201d3c670fef85a21f1a1f7e027be824c895292e238f22"
+   "text_sha256": "7067140a2c85b82cef201d3c670fef85a21f1a1f7e027be824c895292e238f22",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "BRUTE_BASE_BRUTAL_SHOVE"
+     ],
+     "while": "sovereign_weight_incarnation",
+     "set": {
+      "effects": [
+       {
+        "type": "contest_against",
+        "applies_to": "target",
+        "harmful": true,
+        "actor_check": {
+         "kind": "check",
+         "ability": "STR",
+         "skill": "Athletics",
+         "label": "Strength (Athletics)"
+        },
+        "target_check": {
+         "options": [
+          {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          {
+           "kind": "check",
+           "ability": "DEX",
+           "skill": "Acrobatics",
+           "label": "Dexterity (Acrobatics)"
+          }
+         ]
+        },
+        "on_success": [
+         {
+          "type": "rider_menu",
+          "id": "brutal_shove_choice",
+          "count": 1,
+          "label": "Brutal Shove: choose one",
+          "options": [
+           {
+            "id": "push",
+            "label": "Push the target 20 feet away",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 20,
+              "direction": "away",
+              "duration": "instant"
+             }
+            ]
+           },
+           {
+            "id": "prone",
+            "label": "Knock the target Prone",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target",
+              "duration": "instant"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "bludgeoning",
+           "force"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice": {
+           "count": 6,
+           "sides": 10
+          }
+         }
+        ],
+        "on_fail": []
+       }
+      ]
+     }
+    }
+   ]
   },
   "TAL_BRUTE_EARTHQUAKE_STOMP": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3625,7 +3704,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:128",
        "origin": "model_v2"
       },
       {
@@ -3639,7 +3717,6 @@
        "distance_ft": 30,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:128",
        "origin": "model_v2",
        "direction": "away"
       },
@@ -3654,7 +3731,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:128",
        "origin": "model_v2"
       }
      ],
@@ -3670,7 +3746,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:128",
        "origin": "model_v2"
       },
       {
@@ -3684,7 +3759,6 @@
        "distance_ft": 10,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:128",
        "origin": "model_v2"
       }
      ],
@@ -3696,7 +3770,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "07fea149cc7a1eb3846fd5eea0d7868c936fd0fcc01f5c412bcd39cfe0eaec56"
+   "text_sha256": "07fea149cc7a1eb3846fd5eea0d7868c936fd0fcc01f5c412bcd39cfe0eaec56",
+   "automation_coverage": "FULL"
   },
   "TAL_BRUTE_THUNDEROUS_CLAP": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3894,7 +3969,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "f696c021eb6dba5f5d89a6040fcf55cf021afe7102d3c2311e233fe30135e4c6",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "PROTECTION_BASE_ARMORED_AEGIS": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4747,14 +4822,64 @@
          "condition": "restrained"
         },
         {
-         "type": "remove_condition",
+         "type": "end_effect",
          "applies_to": "target",
-         "condition": "bleeding"
+         "select": "any",
+         "count": "all",
+         "categories": [
+          "ongoing_damage_or_forced_movement"
+         ],
+         "on_success": "end"
         },
         {
-         "type": "remove_condition",
+         "type": "end_effect",
          "applies_to": "target",
-         "condition": "burning"
+         "select": "any",
+         "count": "all",
+         "categories": [
+          "ongoing_damage_or_forced_movement"
+         ],
+         "on_success": "end"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "any",
+         "count": "all",
+         "categories": [
+          "ongoing_damage_or_forced_movement"
+         ],
+         "on_success": "end"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "any",
+         "count": "all",
+         "categories": [
+          "ongoing_damage_or_forced_movement"
+         ],
+         "on_success": "end"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "any",
+         "count": "all",
+         "categories": [
+          "ongoing_damage_or_forced_movement"
+         ],
+         "on_success": "end"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "any",
+         "count": "all",
+         "categories": [
+          "ongoing_damage_or_forced_movement"
+         ],
+         "on_success": "end"
         },
         {
          "type": "temp_hp",
@@ -4774,7 +4899,7 @@
    "structure_source": "reviewed",
    "text_sha256": "6542e7fdeaa414fccf9bd651181f660fe773489a0719f41a1c38a13737fa134b",
    "options": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "area": {
     "shape": "cylinder",
     "size_ft": 20,
@@ -5618,6 +5743,11 @@
      "range_for": {
       "tianxia.talent.dark.step_through_darkness_bonus_action": 60
      }
+    },
+    {
+     "type": "gain_sense",
+     "sense": "truesight",
+     "range_ft": 60
     }
    ],
    "options": null,
@@ -5664,6 +5794,15 @@
         "applies_to": "target",
         "condition": "blinded",
         "duration": "one_round"
+       }
+      ],
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "attack"
+        }
        }
       ]
      }

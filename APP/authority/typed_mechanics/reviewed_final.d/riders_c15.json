@@ -543,6 +543,32 @@
       "slashing"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "no_center_under_heaven_body",
+     "condition_data": {
+      "rule": {
+       "unprovoking": true
+      },
+      "passive_traits": [
+       {
+        "kind": "movement_speed_grant",
+        "mode": "climb",
+        "basis": "walk",
+        "numerator": 1,
+        "denominator": 1
+       }
+      ],
+      "climb_ceiling": true,
+      "label": "No Center Under Heaven: walls, ceilings, water; no Opportunity Attacks"
+     }
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "ignore_difficult"
     }
    ],
    "provenance": {
@@ -552,7 +578,34 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "20292c4620c683855cc658edf84def6e5066aa7a19b2c78c8f91ee3fe05fac0f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "On a successful Flowing Response",
+      "trigger_reading": {
+       "kind": "missed",
+       "where": {
+        "while": "no_center_under_heaven",
+        "answered_with": [
+         "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+        ]
+       }
+      }
+     },
+     "free": true,
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": "half_speed",
+       "no_oa": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#piercing_senses": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -372,7 +372,7 @@
     "kind": "feet",
     "feet": 30
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.core_oceanic_arts#ten_thousand_returning_streams": {
    "text_sha256": "da9531bde548f0880bb7bec0345515531ef64260a38cf0575cbfc51515b4a27a",
@@ -467,6 +467,18 @@
         }
        ]
       }
+     ],
+     "inside": [
+      {
+       "id": "flood_allies",
+       "who": "ally",
+       "name": "Flood the Battlefield",
+       "rule": {},
+       "reading": "Allies inside have a Swim Speed of 60 feet and breathe water.",
+       "speeds": {
+        "swim_speed_ft": 60
+       }
+      }
      ]
     }
    ],
@@ -500,7 +512,7 @@
    },
    "target": null,
    "text_sha256": "30f781afb1c6825f7d8ea3ce522d2572d142620836ded6cafb972c6f19feff90",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami": {
    "text_sha256": "d2d8ab5fe5c82228c96ac022b8bb48587ac7518863975d33c5b5dc9d409167f7",
@@ -610,6 +622,27 @@
       "cold"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "ocean_sovereign_incarnation_body",
+     "condition_data": {
+      "swim_speed_ft": 80,
+      "rule": {
+       "unprovoking": true
+      },
+      "passive_traits": [
+       {
+        "kind": "movement_speed_grant",
+        "mode": "climb",
+        "basis": "walk",
+        "numerator": 1,
+        "denominator": 1
+       }
+      ],
+      "label": "Ocean-Sovereign: Swim 80 feet; no Opportunity Attacks; walks on walls"
+     }
     }
    ],
    "modifier": {
@@ -655,7 +688,67 @@
    "target": null,
    "text_sha256": "ea1d3a80344655c58d778a1e9198b7a264abd45378a8c93f35c3fd58218ba145",
    "name": "Ocean-Sovereign Incarnation *(Tidal Architect Apex — Wave-Surf)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "WATER_BASE_WATER_LASH"
+     ],
+     "while": "ocean_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "bludgeoning",
+       "cold",
+       "slashing"
+      ],
+      "attacks": 2
+     },
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 300
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "Once per round when hit by a physical attack",
+      "trigger_reading": {
+       "kind": "damaged",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "where": {
+        "while": "ocean_sovereign_incarnation"
+       }
+      }
+     },
+     "free": true,
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "half": true,
+       "applies_to": "self"
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 20,
+       "no_oa": true
+      }
+     ]
+    }
+   ]
   },
   "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE": {
    "text_sha256": "ea5f6b6ecb961d100dd466bd8427103ecb64e0d01ef6b3712cc88a03a9189bd7",
@@ -990,7 +1083,7 @@
     "size_ft": 10,
     "source": "text"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_WAX_PRESS_SEAL": {
    "text_sha256": "751f2561d3d17587b3c7c6d884d7893780fa7412284a2f6c37f3565cacbeb08b",
@@ -1098,6 +1191,19 @@
        }
       }
      ]
+    },
+    {
+     "label": "Closing Seal",
+     "target": {},
+     "effects": [
+      {
+       "type": "seal_object",
+       "force": [
+        "strength",
+        "tools"
+       ]
+      }
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS"
@@ -1125,23 +1231,47 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "dex",
      "dc": "technique_save_dc",
-     "applies_to": "target",
      "on_fail": [
       {
-       "type": "condition",
+       "type": "damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "damage_types": [
+        "fire",
+        "bludgeoning"
+       ],
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         4,
+         8
+        ],
+        [
+         10,
+         14,
+         6,
+         8
+        ],
+        [
+         15,
+         20,
+         8,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "condition",
        "condition": "restrained",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:128",
-       "origin": "model_v2"
+       "applies_to": "target",
+       "duration": "concentration"
       },
       {
        "type": "escape_option",
@@ -1157,13 +1287,30 @@
         "STR": "Athletics",
         "DEX": "Acrobatics"
        },
-       "name": "Wax Cage",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:128",
-       "origin": "auto-wax"
+       "name": "Wax Cage"
+      },
+      {
+       "type": "mark",
+       "mark": "Impressed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       }
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction": "away"
+      }
+     ],
+     "max_size_cells": 3
     }
    ],
    "activation": {
@@ -1172,6 +1319,10 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": null
+   },
+   "automation_coverage": "FULL",
+   "target": {
+    "text": "One Huge or smaller creature"
    }
   },
   "tianxia.talent.wax.wax_tomb_seal_talent": {
@@ -1197,54 +1348,130 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "dex",
      "dc": "technique_save_dc",
-     "applies_to": "target",
      "on_fail": [
       {
-       "type": "condition",
+       "type": "damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "restrained",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:186",
-       "origin": "model_v2"
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "damage_types": [
+        "fire",
+        "bludgeoning"
+       ]
       },
       {
        "type": "condition",
+       "condition": "restrained",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
+       "duration": "concentration"
+      },
+      {
+       "type": "condition",
        "condition": "blinded",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:186",
-       "origin": "model_v2"
+       "applies_to": "target",
+       "duration": "concentration"
       },
       {
        "type": "escape_option",
        "guards": [
-        "restrained"
+        "restrained",
+        "blinded"
        ],
        "kind": "save",
        "abilities": [
         "STR"
        ],
+       "name": "Wax Tomb"
+      },
+      {
+       "type": "periodic_damage_state",
        "name": "Wax Tomb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:186",
-       "origin": "auto-wax"
+       "label": "Wax Tomb: 3d8 Fire at the start of each of its turns while Restrained",
+       "applies_to": "target",
+       "duration": "concentration",
+       "requires_condition": "restrained",
+       "damage": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "fire"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Impressed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       }
+      },
+      {
+       "type": "mark",
+       "mark": "Wax Tomb",
+       "applies_to": "target",
+       "duration": {
+        "kind": "concentration"
+       }
+      },
+      {
+       "type": "state",
+       "name": "wax_tomb",
+       "label": "Wax Tomb",
+       "applies_to": "self",
+       "duration": "concentration"
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      },
+      {
+       "type": "zone",
+       "zone_spec": {
+        "shape": "square",
+        "size_ft": 5,
+        "center": "impact",
+        "difficult": "hostile",
+        "obscured": null,
+        "duration": {
+         "kind": "concentration"
+        },
+        "triggers": [
+         {
+          "on": [
+           "enter",
+           "start"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Impressed",
+            "applies_to": "target",
+            "duration": {
+             "kind": "one_minute"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "max_size_cells": 3
     }
    ],
    "activation": {
@@ -1253,7 +1480,57 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": null
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "text": "One Huge or smaller creature"
+   },
+   "while_active": [
+    {
+     "name": "Kindle the Wax Tomb",
+     "state": "wax_tomb",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "text": "The creature in your Wax Tomb",
+      "requires_mark": "Wax Tomb"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         },
+         "damage_types": [
+          "fire"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "lose_concentration",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.hundred_seal_conflagration_wick_talent": {
    "text_sha256": "524e52a029e7f6dfa174c3559670646cae5923d754421bdd3b1a7a2f1a612a40",
@@ -1376,53 +1653,116 @@
      "type": "forced_movement",
      "applies_to": "ally",
      "flat": -15,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": -15,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:178",
-     "origin": "model_v2",
      "deferred": true
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "double_pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:178",
-     "origin": "model_v2"
     },
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "difficult": "hostile",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 30,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:178",
-     "origin": "model"
+     "holds_marks": [
+      "Impressed"
+     ],
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "double_pb"
+        }
+       ]
+      },
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Impressed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ]
+      },
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Impressed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        },
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "fire"
+           ],
+           "duration": "instant"
+          },
+          {
+           "type": "mark",
+           "mark": "Wax Seal",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           },
+           "speed_delta": -15
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ],
+         "recipient_text": "When an enemy starts its turn inside, it makes a Dexterity save."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mark",
+     "mark": "Impressed",
+     "applies_to": "enemies_in_area",
+     "duration": {
+      "kind": "one_minute"
+     }
     },
     {
      "type": "state",
      "name": "wax_court",
      "duration": "concentration",
-     "label": "Court of Ten Thousand Candles: allies in the court ignore your wax's Difficult Terrain",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:178",
-     "origin": "auto-wax"
+     "label": "Court of Ten Thousand Candles: allies in the court ignore your wax's Difficult Terrain"
     }
    ],
    "activation": {
@@ -1453,7 +1793,8 @@
     "size_ft": 30,
     "source": "text"
    },
-   "min_cl": 10
+   "min_cl": 10,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wax.thousand_faced_wax_sovereign_effigy_sealing_apex": {
    "text_sha256": "be0accf03748172a0eabcf4d4a1cf012044457e0e2b6ee9dc2dbb32715cc236b",
@@ -1506,6 +1847,14 @@
        ],
        "once": "turn",
        "costless": true
+      },
+      {
+       "of": [
+        "Kindle Wax"
+       ],
+       "once": "turn",
+       "keep_economy": true,
+       "costless": true
       }
      ]
     },
@@ -1547,7 +1896,59 @@
     "trigger": null
    },
    "name": "Thousand-Faced Wax Sovereign *(Effigy & Sealing Apex — Grounded Architect)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.wax.thousand_faced_wax_sovereign_effigy_sealing_apex"
+     ],
+     "options": [
+      {
+       "label": "Action",
+       "effects": []
+      },
+      {
+       "label": "Bonus Action",
+       "effects": [],
+       "economy": "bonus_action"
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When an attack hits you",
+      "trigger_reading": {
+       "kind": "damaged",
+       "where": {
+        "while": "thousand_faced_wax_sovereign"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "formula": "key_ability_modifier",
+       "on": "reduce the triggering damage"
+      },
+      {
+       "type": "mark",
+       "mark": "Impressed",
+       "applies_to": "attacker",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.sovereign_seal_of_the_chosen_shape_seal_talent": {
    "text_sha256": "1a4dd655848949390f59c07a4fc8b3e9282dff39564d0eadd02f9de51006710e",
@@ -1569,91 +1970,110 @@
     "amount": 1,
     "concentration": true
    },
-   "effects": [
-    {
-     "ability": "cha",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:237",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_fail": [],
-     "on_success": [],
-     "type": "save"
-    },
-    {
-     "ability": "cha",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:237",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_fail": [],
-     "on_success": [],
-     "type": "save"
-    }
-   ],
+   "effects": [],
    "options": [
     {
+     "label": "Shape of Stillness",
      "effects": [
       {
+       "type": "save",
        "ability": "cha",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:237",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
        "on_fail": [
         {
-         "roll_target": {
-          "kind": "incoming_attack",
-          "preview": {
-           "kind": "attack",
-           "group": "attack"
-          }
-         },
-         "type": "advantage",
+         "type": "damage",
          "applies_to": "target",
-         "on": "attacks against the target",
-         "duration": "concentration"
+         "dice": {
+          "count": 11,
+          "sides": 10
+         },
+         "damage_types": [
+          "fire",
+          "force"
+         ]
+        },
+        {
+         "type": "ongoing",
+         "condition": "Shape of Stillness",
+         "applies_to": "target",
+         "rule": {
+          "speed_zero": true,
+          "no_teleport": true
+         },
+         "duration": "concentration",
+         "repeat_save": {
+          "ability": "CHA",
+          "when": "end"
+         }
         }
        ],
-       "on_success": [],
-       "type": "save"
-      },
-      {
-       "ability": "cha",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:237",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_fail": [],
-       "on_success": [],
-       "type": "save"
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
       }
-     ],
-     "label": "Shape of Truth"
+     ]
     },
     {
-     "effects": [],
-     "label": "Shape of Preservation"
+     "label": "Shape of Truth",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "ongoing",
+         "condition": "Shape of Truth",
+         "applies_to": "target",
+         "rule": {
+          "attacked_with": "ADVANTAGE"
+         },
+         "duration": "concentration",
+         "repeat_save": {
+          "ability": "CHA",
+          "when": "end"
+         }
+        },
+        {
+         "type": "deny_invisible",
+         "applies_to": "target",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Shape of Preservation",
+     "who": "ally",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Shape of Preservation",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "concentration"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Shape of Closure",
+     "target": {},
+     "effects": [
+      {
+       "type": "seal_object",
+       "force": [
+        "cultivation"
+       ],
+       "dc": "save_dc+5",
+       "opposed": true
+      }
+     ]
     }
    ],
    "activation": {
@@ -1663,7 +2083,35 @@
     "source": "model_v2",
     "trigger": null
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "free": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When the sealed ally would drop to 0 Hit Points",
+      "trigger_reading": {
+       "kind": "ally_drop_to_zero",
+       "range_ft": 60,
+       "includes_self": true,
+       "requires_mark": "Shape of Preservation",
+       "mark_on": "subject"
+      }
+     },
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "target",
+       "keep": "4*pb"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Shape of Preservation",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ]
   },
   "TAL_WAX_SEAL_WOUND": {
    "activation": {
@@ -1962,18 +2410,30 @@
    "effects": [
     {
      "type": "zone",
+     "difficult": false,
      "applies_to": "creatures_in_area",
-     "difficult": null,
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:165",
-     "origin": "model_v2"
+     "inside": [
+      {
+       "id": "candlelight",
+       "who": "ally",
+       "name": "Candle Procession",
+       "modifiers": [
+        {
+         "field": "saving_throw_bonus",
+         "operation": "ADD",
+         "value": 1
+        }
+       ],
+       "reading": "+1 to saving throws near a candle."
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "candle_procession",
+     "applies_to": "self",
+     "duration": "concentration"
     }
    ],
    "activation": {
@@ -1988,7 +2448,28 @@
     "shape": "sphere",
     "size_ft": 10,
     "source": "text"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Move the Candles",
+     "state": "candle_procession",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.talent.wax.candle_procession_wick_talent",
+       "distance_ft": 30,
+       "choice": "candle_procession",
+       "label": "Move your candles"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.guiding_candle_wick_talent": {
    "text_sha256": "440dec0b5bb9fd68d6845b3b05e9edf2d5690a429384b153b904592260800d14",
@@ -2140,16 +2621,92 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 60,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:231",
-     "origin": "model_v2"
+     "difficult": "hostile",
+     "triggers": [
+      {
+       "id": "district",
+       "name": "Waxen City",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "per_round": true,
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Impressed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        },
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 7,
+            "sides": 8
+           },
+           "damage_types": [
+            "fire",
+            "bludgeoning"
+           ]
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "restrained",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "alcove",
+       "name": "Waxen City: healing alcove",
+       "on": [
+        "enter"
+       ],
+       "who": "ally",
+       "per_round": true,
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "triple_pb"
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "structures",
+       "who": "ally",
+       "name": "Waxen City: wax structures",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 2
+        }
+       ],
+       "reading": "Allies beside your wax structures have +2 AC."
+      }
+     ]
     }
    ],
    "activation": {
@@ -2457,7 +3014,11 @@
    ]
   },
   "tianxia.talent.water.core_oceanic_arts#water_clone": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "summon"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -2488,7 +3049,7 @@
    },
    "target": null,
    "text_sha256": "a23d67a81a3777aaebb13db16b364ef110751f979cf65db8ffac7434bb1a270a",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

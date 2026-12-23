@@ -944,6 +944,23 @@
       "stunned"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet": 10,
+     "attacks": "melee",
+     "state": "sovereign_iron_body",
+     "label": "Sovereign Iron-Body Zenith"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "sovereign_iron_body_body",
+     "condition_data": {
+      "jump_times": 3,
+      "label": "Sovereign Iron-Body: triple jumps"
+     }
     }
    ],
    "activation": {
