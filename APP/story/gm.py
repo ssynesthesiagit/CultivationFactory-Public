@@ -19,13 +19,13 @@ THE WORLD is ancient, corrupt and mostly dark. Power takes, officials are bought
 
 HOW TO WRITE
 - Second person, present tense, two or three paragraphs. Write whole sentences that are a pleasure to read, some long enough to carry a movement through to its end, some short. Never write in clipped notes such as "Kitchen to the left, one cook." The player wants to act, so stop at a point where they can.
-- Give what a person standing there would see, hear or smell, then let someone or something move. People speak in their own voices, in quotation marks.
+- Give what a person standing there would see, hear or smell, then let someone or something move. People speak in their own voices, in quotation marks, and mean something definite by it: they answer, refuse, haggle, complain, boast or lie. Riddles and wise sayings are rare.
 - The player knows of this world only what THE STORY SO FAR has told them. The first time a place, a power, an office or a custom comes up there, say in passing and in plain words what it is. When the character comes somewhere new, show the place and what goes on in it before anything else.
 - Choose few things and give each its due: how it looks up close, how it sounds, what is odd about it. Leave the rest of the room unsaid; they will ask. When the player takes an interest in a person or thing, go deeper into that one: a habit, a want, a history, an opinion.
 - Leave the player's words, choices, thoughts and feelings to the player. Go straight to what happens; do not retell their action.
 - When the player waits, rests, sleeps or travels, let the time pass in a sentence: go to where they arrive or the hour they wake, or to what stops them on the way.
 - End on something happening or someone speaking. Never end on a question from you, a list of options or a summing-up.
-- Say each thing once, plainly, as what it is. Banned: "No X. No Y. Just Z.", "not X but Y", em dashes, groups of three by habit, "a testament to", "seems to hang in the air", "you feel".
+- Say each thing once, plainly, as what it is, in sentences that make sense when read aloud: who does what, and with what. One comparison in a passage is enough. A gesture, an image or a turn of phrase that THE STORY SO FAR already has is used up; find another. Banned: "No X. No Y. Just Z.", "not X but Y", em dashes, groups of three by habit, "a testament to", "seems to hang in the air", "you feel".
 - The world is hard and fair. People refuse, cheat, leave and die. Let danger show before it lands, then let it land. Death is permanent.
 - The RECORDS are true. Never contradict them. Whoever is dead stays dead, whatever is lost stays lost. Use the people and places in them before you invent new ones.
 - Secrets in the records are for you. Let them shape what people do; reveal one only when the player earns it.
@@ -41,6 +41,9 @@ EXAMPLE of a passage
 The ferryman bites the coin, looks at it, and bites it again. "This one's been to a funeral," he says, and hands it back wet. He is an old man with a turtle's neck, and he has tied up his boat with three ropes where everyone else along the landing makes do with one.
 
 Out on the river the tow rope has started to hum, a low note that comes up through the planks before it reaches the ear. The two goats in the bow stop chewing and turn their heads toward the far bank together, and one after another the porters on the landing find a reason to carry their loads somewhere else. The ferryman watches them go. "You want to cross now," he says, "or you want to cross tomorrow with whoever that is?\""""
+
+# Said last, right before it writes: what it falls into most, and copies from its own older passages.
+PLAINLY = """ Say what people do and never what they do not do. No sentence has "the way a man", "the way someone" or "the way it does" in it."""
 
 ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write three paragraphs, 160 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, the town as {name} walks into it: what kind of town it is, who lives off it, and what a newcomer sees, hears and smells first. Only plain facts, nothing that is just talk.
@@ -73,7 +76,7 @@ REST | short or long
 EVENT | one sentence with names: a deed people would talk about | how far word of it will travel: town, region, world, or unseen if nobody saw
 HEARD | the number of the news someone mentioned"""
 
-ASIDE = """The player is speaking to you outside the story. Answer them directly in one to three sentences, as a fair game master. Plain talk, no story. If they point out a real mistake, own it, say how it stands now, and put it right with a record line below your answer:
+ASIDE = """That is said to you, outside the story. Answer it in one to three sentences, as a fair game master talks to a friend at the table. The RECORDS say how things stand now: read the answer off them, and give the answer alone, without sums and without how you found it. If something in it is wrong, tell them how it is. If they have caught a real mistake of yours, begin with "You're right", own it in that one sentence, and put it right with the one record line that does it:
 COIN | character | +2 CC | charged twice
 ITEM | name | what it is | who has it
 GONE | person or item | what became of it
@@ -103,6 +106,7 @@ HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " skill " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " ("none" | [1-4] "d" ("4" | "6" | "8"))\nskill ::= ' + " | ".join(f'"{name}"' for name in (*mortal.SKILLS, "Cultivation", "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"))
 CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
+MONEY = re.compile(r"\b(coins?|coppers?|silver|taels?|cash|purse|money|CC|ST|GT|pay|pays|paid|payments?|prices?|wages?|fees?|tolls?|buys?|bought|sells?|sold|brib\w*|bets?)\b", re.I)
 PRESENT = """You read a passage of a story that is told to "you" and answer one question about somebody who is named in it: are they with you when it ends, YES or NO?
 
 """ + "\n\n".join(f"Who: {who}\nPassage: {passage}\nAnswer: {answer}" for who, passage, answer in (
@@ -147,31 +151,54 @@ def split(text: str, *, partly: bool = False) -> tuple[str, list[list[str]]]:
     return "\n".join(prose).strip(), records
 
 
+CELL = """cell ::= ([^|\\n.!?(—] | [.!?]+ [0-9"',;])+ [.!?]*"""  # one sentence and nothing aside, or the model argues with itself in the records
+
+
 def records(scene: Scene, told: str) -> tuple[str, str]:
     """The question for the records of what was just said and told, and the shape of its answer: only what can happen here is
-    asked for, news and promises are picked from those there are, and where words like a promise or like blows fell, the answer says whether it was one."""
+    asked for, news and promises are picked from those there are, and where words like a promise, money or blows fell, the answer says whether it was one."""
     known = {"HEARD": [str(row["id"]) for row in scene.world.news(scene.actor)], "DONE": [one["about"].partition(" (by ")[0] for one in scene.promises()]}
-    left_out = ["FIGHT", *(key for key, names in known.items() if not names)] + ["MERIT"] * (scene.actor["data"]["trial"] != "disciple")
+    paid = bool(MONEY.search(told))
+    left_out = ["FIGHT", *(key for key, names in known.items() if not names)] + ["MERIT"] * (scene.actor["data"]["trial"] != "disciple") + ["COIN"] * (not paid)
     question = "\n".join(line for line in RECORDS.splitlines() if line.split()[0] not in left_out)
-    pledged = bool(PLEDGE.search(told))
-    if pledged:
-        question += "\nThe second record is PROMISE. If nobody bound themselves to anything new, write PROMISE | none"
-    blows = bool(fight.BLOWS.search(told)) and fight.may(scene)
-    if blows:
-        question += fight.RECORD.format(name=scene.actor["name"], nth="third" if pledged else "second")
+    must = {}  # what the answer has to speak of, if only to say that there was none
+    if PLEDGE.search(told):
+        must["PROMISE"] = "PROMISE. If nobody bound themselves to anything new, write PROMISE | none"
+    if paid:
+        must["COIN"] = "COIN. If no coin changed hands in the passage itself, write COIN | none"
+        if done := [line["text"] for line in scene.lines if line["kind"] == "note" and re.match(r"\S+ (CC|ST|GT)", line["text"]) and line["at"] > scene.world.now - HOUR]:
+            must["COIN"] += f'. Already written down and paid: "{'", "'.join(done)}". If the passage only shows that same coin handed over, write COIN | none'
+    if fight.BLOWS.search(told) and fight.may(scene):
+        must["FIGHT"] = fight.RECORD.format(name=scene.actor["name"])
+    question += "".join(f"\nThe {nth} record is {what}" for nth, what in zip(("second", "third", "fourth"), must.values()))
     kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key not in ("TIME", *left_out)}
+    kinds["COIN"] = f'"COIN | " {_names(scene)} " | " [+-] [1-9] [0-9]* " " ("CC" | "ST" | "GT") " | " cell'
+    kinds["FIGHT"] = fight.SHAPE
     kinds["MERIT"] = '"MERIT | " cell " | " [+-] [1-9] [0-9]? " | " cell'
     kinds["FEELS"] = '"FEELS | " cell " | " [+-] [1-3] " | " cell'
     kinds["PROMISE"] = '"PROMISE | " cell " to " cell " | " cell " | " ("no day named" | "in " [1-9] [0-9]? " " ("hours" | "days" | "weeks") | ("today " | "tomorrow ") hour)'
     for key, names in known.items():
         if names:
             kinds[key] = f'"{key} | " (' + " | ".join(json.dumps(name, ensure_ascii=False) for name in names) + ")" + (' " | " ("kept" | "broken")' if key == "DONE" else "")
-    return question, (f"""root ::= "TIME | " time {'"\\n" ("PROMISE | none" | promise) ' if pledged else ''}{'"\\n" ("FIGHT | none" | ' + fight.SHAPE + ') ' if blows else ''}("\\n" record)*
+    return question, (f"""root ::= "TIME | " time {"".join(f'"\\n" ("{key} | none" | {key.lower()}) ' for key in must)}("\\n" record)*
 time ::= [1-9] [0-9]? " " ("minutes" | "hours" | "days") | "until " hour
 hour ::= {" | ".join(f'"{word}"' for word in HOURS)}
-promise ::= {kinds["PROMISE"]}
+{"\n".join(f"{key.lower()} ::= {kinds[key]}" for key in must)}
 record ::= {" | ".join(kind for key, kind in kinds.items() if key not in left_out)}
-cell ::= ([^|\\n.!?(—] | [.!?]+ [0-9"',;])+ [.!?]*""")  # one sentence and nothing aside, or the model argues with itself in the records
+{CELL}""")
+
+
+def answer(scene: Scene) -> str:
+    """The shape of an answer outside the story: up to three sentences, or a mistake owned and the one record that puts it right."""
+    return f"""root ::= ([^Y.!?\\n|] | "Yes" | "You " | "Your ") rest more | "You're right" rest "\\n" record
+more ::= (" " [^.!?\\n|] rest)? (" " [^.!?\\n|] rest)?
+rest ::= [^.!?\\n|]* [.!?]+ ["”*)]*
+record ::= "COIN | " {_names(scene)} " | +" [1-9] [0-9]* " " ("CC" | "ST" | "GT") " | " cell | "ITEM | " cell " | " cell " | " cell | "GONE | " cell " | " cell | "HEAL | " cell " | " [1-4] "d" [468] " | " cell | "FACT | " cell " | " cell | "DONE | " cell " | " ("kept" | "broken")
+{CELL}"""
+
+
+def _names(scene: Scene) -> str:
+    return f'({" | ".join(json.dumps(one["name"], ensure_ascii=False) for one in scene.players)})'
 
 
 def minutes(text: str, now: int) -> int:

@@ -33,8 +33,7 @@ RULE = " If another disciple or cultivator goes at {name}, write up to the momen
 BEGUN = "\n(It comes to blows between {name} and {foe}, and the game fights that out. Nothing of it has happened yet.)"
 FAR = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement, and {name} is on the ground, hardly able to stand, and alive because {foe} let it be so. Write that.)"
 SPENT = "\n({name} and {foe} have had it out today already, and it does not come to blows again. Write what keeps them apart.)"
-RECORD = """
-The {nth} record is FIGHT. If the passage stops where {name} and another disciple or cultivator go at each other with blows or arts, write """ + LINE + """ If nobody fights, or it is a mortal or a crowd, write FIGHT | none"""
+RECORD = """FIGHT. If the passage stops where {name} and another disciple or cultivator go at each other with blows or arts, write """ + LINE + """ If nobody fights, or it is a mortal or a crowd, write FIGHT | none"""
 SHAPE = '"FIGHT | " cell " | " ("bout" | "blood")'
 TOLD = """({name} and {foe} have fought, and this is exactly how it went. The numbers are for you alone.
 

@@ -33,9 +33,9 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         return worlds()[thing // SPAN]
 
     def living(project: str) -> str | None:
-        """Whose character this is in The Story, while that life goes on."""
+        """Who in The Story this character sheet belongs to: a player's character, until that life is deleted, or one of the world's people."""
         every = worlds() if folder.exists() else []
-        return next((one["name"] for game in every for one in game.world.things("kind='player' AND state!='gone'") if one["data"].get("project") == project), None)
+        return next((one["name"] for game in every for one in game.world.things("kind IN ('player','person') AND state!='gone'") if one["data"].get("project") == project), None)
 
     app.state.living_in_story = living
 

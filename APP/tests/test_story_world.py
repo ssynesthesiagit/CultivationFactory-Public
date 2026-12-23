@@ -216,6 +216,11 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play):
     assert seen["lines"][0]["text"] == "A gate.\n\nA bunk is 2 CC."  # the scene, and then what happens in it
     assert seen["lines"][0]["data"] == {"who": who["player"], "choices": ["I knock.", "I climb the wall."]}
     assert "COIN" not in str(seen["lines"]) and not [line for line in seen["lines"] if line["kind"] == "mark"]  # a price is not yet a payment
+    play.act(who, "She yawns.", "TIME | 1 minute")
+    assert "COIN" not in play.asked[-1].rpartition("The second record")[0].rpartition("TIME |")[2]  # asked for only where money was spoken of
+    play.act(who, "Two copper, and the bunk is yours.", "TIME | 1 minute\nCOIN | you | -2 CC | a bunk")
+    seen = play.act(who, "She counts your copper.", "TIME | 1 minute\nCOIN | none")
+    assert '"−2 CC for a bunk"' in play.asked[-1]  # what is paid already is not paid again
     fixed = play.act(who, "I did charge you twice.\nCOIN | you | +2 CC | charged twice", kind="ask")
     assert fixed["you"]["coin"] == seen["you"]["coin"] + 2 and fixed["lines"][-2]["text"] == "I did charge you twice."
 
@@ -282,11 +287,14 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     assert {life["id"]: life["world"] for life in lives} == {one: 0, other: 1}
     assert call.get(f"/api/story/lives/{other}").json()["you"]["id"] == other
     theirs = table.Table(tmp_path / "story", Sheets(), 1).world  # a character sheet belongs to the life that woke with it, until that life is deleted
+    keeper = theirs.things("kind='person'")[0]
     with theirs.saving():
         theirs.change(other, data=theirs.thing(other)["data"] | {"project": "theirs"})
+        theirs.change(keeper["id"], data=keeper["data"] | {"project": "a person's"})
     assert app.state.living_in_story("theirs") == theirs.thing(other)["name"] and not app.state.living_in_story("nobody's")
     assert call.delete(f"/api/story/lives/{other}").json()["ok"]
     assert [life["id"] for life in call.get("/api/story").json()["lives"]] == [one] and not app.state.living_in_story("theirs")
+    assert app.state.living_in_story("a person's") == keeper["name"]
     game, land = table.Table(tmp_path, Sheets(), 2), mortal.region("empire")
     with game.world.turn:
         days.go_on(game.world, land, game._embed)
