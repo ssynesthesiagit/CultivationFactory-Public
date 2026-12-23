@@ -22,7 +22,8 @@ class Table:
         self.world.shelve(book.pages())
         self._decide()
         self.settle("empire")
-        threading.Thread(target=self._wake, daemon=True).start()
+        waking = [one["id"] for one in self.world.things("kind='player' AND state='' AND json_extract(data,'$.vow') IS NOT NULL")]
+        threading.Thread(target=self._wake, args=(waking,), daemon=True).start()
         for party, turn in (self.world.setting("playing") or {}).items():  # the game was stopped in the middle of these turns
             self.play(int(party), *turn)
 
@@ -268,13 +269,13 @@ class Table:
             del scene.party["data"]["unrecorded"]
             scene.keep()
 
-    def _wake(self) -> None:
+    def _wake(self, waking: list[int]) -> None:
         """Before anyone plays: new pages get their meaning, new people their lives, and whoever was still waking their body."""
         self._read()
         with self.world.turn:
             self._go_on(mortal.region("empire"))
-        for one in self.world.things("kind='player' AND state='' AND json_extract(data,'$.vow') IS NOT NULL"):
-            self._embody(one["id"])
+        for player in waking:
+            self._embody(player)
 
     def _embody(self, player_id: int) -> None:
         """Whoever has awakened becomes a character of the game's own. It is made while the player goes on, once the waking is told."""

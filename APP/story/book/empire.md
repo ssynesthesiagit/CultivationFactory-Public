@@ -242,7 +242,7 @@ Quan Boren, forty, handsome, tired. He bought the post, still owes for it, and p
 Tutor Yan teaches The Six Certain Questions for 5 CC. Across the street the elder Tutor Yan, no relation, teaches The Seven. They sell sandals, charms and last year's answers. Neither has climbed. A few things they say are true: eat before, carry little, be polite to whoever is sweeping. When a pupil dies, the other man buys the shoes.
 
 ## Candidates for the trial
-Most are sixteen to twenty-five, poor and frightened, telling jokes. There are farm children with calloused hands, a clan heir travelling as nobody, a widow, a deserter, a boy who can recite and cannot climb, twins with one registration. By custom they share food the night before. Some swear friendship over it. Some are choosing whom to stand behind.
+Nobody may climb before they are sixteen. Most are under twenty-five, poor and frightened, telling jokes. There are farm children with calloused hands, a clan heir travelling as nobody, a widow, a deserter, a boy who can recite and cannot climb, twins with one registration. By custom they share food the night before. Some swear friendship over it. Some are choosing whom to stand behind.
 
 ## Creatures of the canal country
 Lock eels as long as a boat that know the drum and have learned what falls. Rice rats that stand up on two legs and watch. Paddy lanterns, small cold lights that lead people into soft mud. Mud-cranes, tall as a man, that take the eyes first. In the hills there are boar, thunder-boar, and something that calls by name in a dead relative's voice.
