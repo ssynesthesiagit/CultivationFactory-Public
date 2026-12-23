@@ -511,20 +511,376 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "None, or 1 CP for Qi Thread damage."
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "THREAD_BASE_DRAW_THE_LINE"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing"
+          ],
+          "formula": "key_ability_modifier",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            10,
+            2,
+            8
+           ],
+           [
+            11,
+            16,
+            3,
+            8
+           ],
+           [
+            17,
+            20,
+            4,
+            8
+           ]
+          ],
+          "dice": {
+           "count": 1,
+           "sides": 8
+          }
+         },
+         {
+          "type": "mark",
+          "applies_to": "target",
+          "mark": "Thread Line",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ],
+        "on_miss": [],
+        "origin": "structure"
+       }
+      ],
+      "options": [
+       {
+        "label": "Pull",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "slashing"
+            ],
+            "formula": "key_ability_modifier",
+            "duration": "instant",
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              8
+             ],
+             [
+              5,
+              10,
+              2,
+              8
+             ],
+             [
+              11,
+              16,
+              3,
+              8
+             ],
+             [
+              17,
+              20,
+              4,
+              8
+             ]
+            ],
+            "dice": {
+             "count": 1,
+             "sides": 8
+            }
+           },
+           {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Thread Line",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "toward",
+            "duration": "instant"
+           }
+          ],
+          "on_miss": [],
+          "origin": "structure"
+         }
+        ]
+       },
+       {
+        "label": "Snare",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "slashing"
+            ],
+            "formula": "key_ability_modifier",
+            "duration": "instant",
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              8
+             ],
+             [
+              5,
+              10,
+              2,
+              8
+             ],
+             [
+              11,
+              16,
+              3,
+              8
+             ],
+             [
+              17,
+              20,
+              4,
+              8
+             ]
+            ],
+            "dice": {
+             "count": 1,
+             "sides": 8
+            }
+           },
+           {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Thread Line",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -5,
+            "duration": "until_start_of_next_turn"
+           }
+          ],
+          "on_miss": [],
+          "origin": "structure"
+         }
+        ]
+       },
+       {
+        "label": "Pull (Qi Thread)",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "slashing"
+            ],
+            "formula": "key_ability_modifier",
+            "duration": "instant",
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              8
+             ],
+             [
+              5,
+              10,
+              2,
+              8
+             ],
+             [
+              11,
+              16,
+              3,
+              8
+             ],
+             [
+              17,
+              20,
+              4,
+              8
+             ]
+            ],
+            "dice": {
+             "count": 1,
+             "sides": 8
+            }
+           },
+           {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Thread Line",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "toward",
+            "duration": "instant"
+           }
+          ],
+          "on_miss": [],
+          "origin": "structure"
+         }
+        ],
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 1
+          }
+         ]
+        ],
+        "range": {
+         "kind": "feet",
+         "feet": 30
+        }
+       },
+       {
+        "label": "Snare (Qi Thread)",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "slashing"
+            ],
+            "formula": "key_ability_modifier",
+            "duration": "instant",
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              8
+             ],
+             [
+              5,
+              10,
+              2,
+              8
+             ],
+             [
+              11,
+              16,
+              3,
+              8
+             ],
+             [
+              17,
+              20,
+              4,
+              8
+             ]
+            ],
+            "dice": {
+             "count": 1,
+             "sides": 8
+            }
+           },
+           {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Thread Line",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -5,
+            "duration": "until_start_of_next_turn"
+           }
+          ],
+          "on_miss": [],
+          "origin": "structure"
+         }
+        ],
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 1
+          }
+         ]
+        ],
+        "range": {
+         "kind": "feet",
+         "feet": 30
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.thread.sovereign_thread_arts#heaven_net_casting": {
    "effects": [
@@ -1807,7 +2163,26 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.sovereign_ruin_arts#sever_the_mountain_s_memory": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 24,
+      "sides": 10
+     },
+     "damage_types": [
+      "ruin"
+     ],
+     "then": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.black_vein_strain",
+       "flat": 2
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1840,34 +2215,108 @@
     "text": "One gate, wall section, fortress barrier, bridge support, or mountain seal"
    },
    "text_sha256": "063821a9cec3404ce20c98efe565e78fd52854d50ffe3d21817c95fb84d73428",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#shred_the_temporary_shape": {
    "effects": [
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:79"
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.unmaking"
+     ],
+     "kinds": [
+      "summon",
+      "construct",
+      "clone",
+      "puppet"
+     ],
+     "costs": [
+      {
+       "resource_id": "cp",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "pb",
+       "damage_types": [
+        "force"
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Shredded Shape",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "while": "ruin_channel",
+     "of": [
+      "unarmed",
+      "weapon"
+     ],
+     "kinds": [
+      "summon",
+      "construct",
+      "clone",
+      "puppet"
+     ],
+     "costs": [
+      {
+       "resource_id": "cp",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "pb",
+       "damage_types": [
+        "force"
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Shredded Shape",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "mark": "Shredded Shape",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "cp",
+       "flat": 1
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "Unmaking",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": [
-     {
-      "type": "rider",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:79"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "requirement": null,
@@ -1883,7 +2332,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "fb3f579423e6b17d0551d78c849796dda222ad5fb43e8de393de090f33ba2c70"
+   "text_sha256": "fb3f579423e6b17d0551d78c849796dda222ad5fb43e8de393de090f33ba2c70",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.fifth_sixth_ruin_forms#sixth_ruin_form_star_sundering_cut": {
    "effects": [

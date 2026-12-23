@@ -14,7 +14,7 @@ rows existed has none, so it replays unchanged.
                     formations' Court of the Ninefold Array, Sand Step, Death's Court of the Ninth Grave), so a servant
                     that walked out of the area pays again on its next step
   terrain_immunity  ext/field_rules.py reads named terrain exemptions and their owner and parts
-  oa_disadvantage   opportunity attacks against it for leaving reach have Disadvantage (Mobility)
+  oa_disadvantage   opportunity attacks against it have Disadvantage
   no_oa_unseen      no opportunity attack against it from a creature that can't see it (Silent Step)
   regain_focus      taking one of these as its Action regains Martial Focus (Coordinated Movement: Dash, Disengage;
                     Gather the Current: Dodge, Disengage)
@@ -550,11 +550,7 @@ def leaving_reach(engine: Any, mover: Any, previous: Any, nxt: Any) -> None:
 
 
 def attack_mode(engine: Any, attacker: Any, target: Any, *, melee: bool, source: str) -> str | None:
-    """Current Between Steps on the next melee attack (spent).
-
-    Pure OA protection uses opportunity_attack_modes via attack_roll_modes,
-    shared by every profile rather than this typed-only consumption point.
-    """
+    """Current Between Steps on the next melee attack (spent)."""
     if melee:
         for condition in attacker.conditions.values():
             if condition.condition_id == HEX and (condition.data or {}).get("against") == target.entity_id:
@@ -563,17 +559,12 @@ def attack_mode(engine: Any, attacker: Any, target: Any, *, melee: bool, source:
     return None
 
 
-def opportunity_attack_modes(engine: Any, attacker: Any, target: Any, *, source: str | None = None) -> tuple[str, ...]:
-    """Pure motion-row contribution for native, portable and typed OA rolls.
-
-    The accepted movement OA producer owns provenance and Reaction payment.
-    Mobility has no cost, duration or consumption; other OA grants are inert.
-    """
+def opportunity_disadvantage(engine: Any, attacker: Any, target: Any) -> list[dict[str, Any]]:
+    """The target's rows that give this Opportunity Attack against it Disadvantage."""
     from .typed_reactions import opportunity_trigger
-    if (opportunity_trigger(engine, attacker, target, source=source) == "movement"
-            and _rows(engine, target, "oa_disadvantage")):
-        return ("DISADVANTAGE",)
-    return ()
+
+    return _active(engine, target, "oa_disadvantage") if opportunity_trigger(engine, attacker, target) else []
+
 
 # ---- folded from combat/ext/move_attack.py (ENGINLIVE9) ----
 _SCOPE = ContextVar("move_attack_traits", default=None)
@@ -750,6 +741,11 @@ def choose_route(ctx, row, options, feet, stage, target=None):
     # AI prefers the least movement that puts the chosen target in reach.
     # All squares stay available to human and automatic decision adapters.
     preferred = min(options, key=lambda cell: (options[cell][1], cell.z, cell.y, cell.x))
+    if row.get("strike_passed") and stage == "attack":
+        # Every foe the move goes by is struck, so say how many each square takes in and prefer the most.
+        passed = {cell: len(passed_foes(ctx, [ctx.actor.position, *route[0]])) for cell, route in options.items()}
+        labels = {needle.cell_id(cell): f"{labels[needle.cell_id(cell)]}, passing {passed[cell]} within reach" for cell in options}
+        preferred = min(options, key=lambda cell: (-passed[cell], options[cell][1], cell.z, cell.y, cell.x))
     chosen = needle.ask(ctx.engine, ctx.intent,
         needle.checkpoint_id(ctx.engine, "MOVE_ATTACK_" + stage, ctx.source), ctx.actor,
         "choice:needle.move_attack_" + stage, list(labels), labels=labels,
@@ -844,9 +840,36 @@ def move(ctx, row):
     route = choose_route(ctx, row, options, feet, "attack", target)
     if route is None:
         return
+    start = actor.position
     spent, crossed = traverse(ctx, row, route, feet, target)
+    if row.get("strike_passed"):
+        strike_passed(ctx, row, [start, *route[0]], target)
     if row.get("attack_during"):
         ctx.damage_cache["move_attack_remainder"] = (row, max(0, feet - spent), crossed, target.entity_id)
+
+
+def passed_foes(ctx, squares):
+    """The foes the user could strike from any of these squares."""
+    from .target_knowledge import actors_for
+    from .targeting import line_of_effect
+
+    engine, actor = ctx.engine, ctx.actor
+    standing = [actor.model_copy(update={"position": square}) for square in squares]
+    return [foe for foe in actors_for(engine, actor) if foe.active and foe.team_id != actor.team_id
+            and any(engine._target_in_range(at, foe, ctx.action) and line_of_effect(engine, at, target=foe) for at in standing)]
+
+
+def strike_passed(ctx, row, squares, first):
+    """"Striking up to PB enemies passed within reach": every foe the move went by joins the attack that follows,
+    the one aimed at first, each with Advantage when the row prints it (``advantage_each``)."""
+    engine, actor = ctx.engine, ctx.actor
+    foes = passed_foes(ctx, squares)
+    foes.sort(key=lambda foe: (foe.entity_id != first.entity_id, foe.entity_id))
+    ctx.targets = foes[:int(ctx.numbers[str(row["strike_passed"])])]
+    ctx.target = None  # the single aimed target would otherwise narrow the attack to one foe
+    for foe in ctx.targets if row.get("advantage_each") else ():
+        engine._add_modifier(actor, ctx.source, "attack_mode_vs", "SET", f"ADVANTAGE:{foe.entity_id}", "NEXT_ATTACK",
+                             expires_on=None)
 
 
 def finish(ctx):

@@ -853,7 +853,8 @@
     "economy": "reaction",
     "trigger": "When you take bludgeoning, piercing, or slashing damage while wearing your Fitted Armor",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "requires_armor": true
    },
    "range": null,
    "area": null,
@@ -934,25 +935,289 @@
   "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form": {
    "effects": [
     {
+     "type": "mark",
+     "applies_to": "self",
+     "mark": "Walking Fortress",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "amount": 2,
+     "duration": "one_minute"
+    },
+    {
      "type": "resistance",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
      "damage_types": [
       "bludgeoning",
       "piercing",
       "slashing"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:93",
-     "origin": "model_v2"
+     "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [],
+     "conditions": [
+      "prone",
+      "forced_movement",
+      "critical_hit"
+     ],
+     "duration": "one_minute"
     }
    ],
-   "options": null,
+   "options": [
+    {
+     "label": "Fire",
+     "effects": [
+      {
+       "type": "mark",
+       "applies_to": "self",
+       "mark": "Walking Fortress",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "amount": 2,
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "immunity",
+       "applies_to": "self",
+       "damage_types": [],
+       "conditions": [
+        "prone",
+        "forced_movement",
+        "critical_hit"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "fire"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "label": "Cold",
+     "effects": [
+      {
+       "type": "mark",
+       "applies_to": "self",
+       "mark": "Walking Fortress",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "amount": 2,
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "immunity",
+       "applies_to": "self",
+       "damage_types": [],
+       "conditions": [
+        "prone",
+        "forced_movement",
+        "critical_hit"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "cold"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "label": "Lightning",
+     "effects": [
+      {
+       "type": "mark",
+       "applies_to": "self",
+       "mark": "Walking Fortress",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "amount": 2,
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "immunity",
+       "applies_to": "self",
+       "damage_types": [],
+       "conditions": [
+        "prone",
+        "forced_movement",
+        "critical_hit"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "lightning"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "label": "Acid",
+     "effects": [
+      {
+       "type": "mark",
+       "applies_to": "self",
+       "mark": "Walking Fortress",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "amount": 2,
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "immunity",
+       "applies_to": "self",
+       "damage_types": [],
+       "conditions": [
+        "prone",
+        "forced_movement",
+        "critical_hit"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "acid"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "label": "Thunder",
+     "effects": [
+      {
+       "type": "mark",
+       "applies_to": "self",
+       "mark": "Walking Fortress",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "amount": 2,
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "immunity",
+       "applies_to": "self",
+       "damage_types": [],
+       "conditions": [
+        "prone",
+        "forced_movement",
+        "critical_hit"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "thunder"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -978,7 +1243,51 @@
    },
    "target": null,
    "text_sha256": "8c20ef4729b3d131389c742877bbb431d84793d8cdbbab01b46c8b4c2c9afa72",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A creature hits you with a melee attack"
+     },
+     "requires_self_mark": "Walking Fortress",
+     "use_limit": "once_per_round",
+     "free": true,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "away",
+         "duration": "instant"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.equipment.circuit_armor_guard": {
    "effects": [
@@ -1216,7 +1525,80 @@
   },
   "tianxia.talent.fate.words#exorcising_name": {
    "effects": [],
-   "options": null,
+   "options": [
+    {
+     "label": "Radiant",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "target",
+       "conditions": [
+        "charmed",
+        "dominated",
+        "possessed"
+       ],
+       "count": 1,
+       "source_damage": {
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "radiant"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Psychic",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "target",
+       "conditions": [
+        "charmed",
+        "dominated",
+        "possessed"
+       ],
+       "count": 1,
+       "source_damage": {
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Necrotic",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "target",
+       "conditions": [
+        "charmed",
+        "dominated",
+        "possessed"
+       ],
+       "count": 1,
+       "source_damage": {
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "necrotic"
+        ]
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1245,10 +1627,11 @@
     "concentration": false
    },
    "target": {
+    "kind": "any_creature",
     "text": "a possessed/dominated target"
    },
    "text_sha256": "cf192a40066a2144cc87bc528cc40e30a9750cf87ce3d21c57dfc3daeed333bd",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.fate_sovereign_incarnation_court_authority_apex": {
    "effects": [

@@ -103,6 +103,10 @@ export const CONDITION_READINGS = {
   "choke_hold": [
     "Target cannot breathe, speak, or supply Verbal components; consecutive rounds choke it for +1 temporary Exhaustion per turn (clears once able to breathe)."
   ],
+  "commanded": [
+    "It can't take actions.",
+    "Its Speed is 0."
+  ],
   "confession_crack": [
     "Confession Crack.",
     "The target gains a Confession Crack until it succeeds on two Charisma saving throws at the end of its turns, completes one of the Confession Crack recovery procedures in this Tradition's Execution Notes.",
@@ -508,19 +512,15 @@ export const CONDITION_READINGS = {
   "shadow_outlives_resistance": [
     "It takes half damage from Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Psychic, Slashing and Thunder damage."
   ],
+  "shield_imprisoned": [
+    "Its Speed is 0.",
+    "It can't teleport, and can't be teleported or summoned."
+  ],
   "sickened": [
     "Aspect-specific state lasting until the start of your next turn unless stated otherwise: Disadvantage on Constitution checks and Concentration saves, and all HP restored is halved (stacks cleanly with Poisoned)."
   ],
   "silenced": [
     "The target cannot speak, use Verbal components, or activate voice, roar, song, or spoken-word abilities."
-  ],
-  "silken_whip": [
-    "Infuse Cloth.",
-    "Bonus Action.",
-    "Cost: 1 Qi.",
-    "Duration: 1 hour.",
-    "The selected cloth becomes a Silken Whip.",
-    "You may maintain one Silken Whip at a time."
   ],
   "sky_net_slow_down": [
     "It can't benefit from the Dash action."
@@ -568,6 +568,9 @@ export const CONDITION_READINGS = {
   ],
   "stunned": [
     "The target cannot take Actions, Bonus Actions, or Reactions; attack rolls against it have Advantage; and it automatically fails Strength and Dexterity saving throws."
+  ],
+  "teleport_bound": [
+    "It can't teleport, and can't be teleported or summoned."
   ],
   "turbulent": [
     "Turbulence Package — Turbulent Field (Action, 5-ft Emanation, Conc 1 min, 0 CP): Churn ambient Qi around you—any creature (including you and allies) casting or spending CP inside must pass a Con save or take 1d8 Force backlash (2d8 CL 5, 3d8 CL 11, 4d8 CL 17) and suffer Disadvantage on Concentration saves."

@@ -7,53 +7,141 @@
    "reviewed_by": "claude 2026-09-28",
    "effects": [
     {
-     "type": "ruin_channel",
+     "type": "state",
      "applies_to": "self",
-     "dice_by_cl": [
-      [
-       1,
-       4,
-       2,
-       8
-      ],
-      [
-       5,
-       9,
-       4,
-       8
-      ],
-      [
-       10,
-       14,
-       5,
-       8
-      ],
-      [
-       15,
-       20,
-       7,
-       8
-      ]
+     "name": "ruin_channel",
+     "duration": "until_start_of_next_turn",
+     "on_expire": [
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "formula": "pb",
+       "damage_types": [
+        "ruin"
+       ],
+       "bypass_temporary_hp": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "ruin_channel",
+     "of": [
+      "unarmed"
      ],
-     "damage_types": [
-      "force"
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         8
+        ],
+        [
+         5,
+         9,
+         4,
+         8
+        ],
+        [
+         10,
+         14,
+         5,
+         8
+        ],
+        [
+         15,
+         20,
+         7,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.black_vein_strain",
+       "flat": 1
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.ruin_channel"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "ruin_channel",
+     "of": [
+      "weapon"
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:39"
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         8
+        ],
+        [
+         5,
+         9,
+         4,
+         8
+        ],
+        [
+         10,
+         14,
+         5,
+         8
+        ],
+        [
+         15,
+         20,
+         7,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "crack",
+       "applies_to": "self"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.ruin_channel"
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_attack",
-    "source": "model_v2",
-    "targets": [],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -281,7 +369,6 @@
    "modifier": null,
    "effects": [
     {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:72",
      "hit_riders": [
       {
        "attack_kinds": [
@@ -297,7 +384,6 @@
           "count": 2,
           "sides": 10
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:72",
          "on_hit_bonus": null,
          "type": "extra_damage"
         }
@@ -308,67 +394,30 @@
      ],
      "name": "Second Ruin Form",
      "rounds": 10,
-     "ruin_channel_bonus": "pb",
      "type": "stance",
      "unarmed_ruin": true
-    }
-   ],
-   "activation": {
-    "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
-   },
-   "cost": [
-    [
-     {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
-   "duration": {
-    "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
-  },
-  "tianxia.talent.unmaking.first_second_ruin_forms#first_ruin_form_external_vessel_mandate": {
-   "text_sha256": "62665fc7af2db02fd8bde8c270134a6b899216cdbe65a87ba419f9cc4f2a444f",
-   "reviewed_by": "claude 2026-09-28 + AUTO84 2026-10-05 + AUTO84f1 2026-10-05 (the d6 that delays a Crack, the delayed Crack when the form ends, and the Black Trace as the Channel breaks now run: combat/ext/unmaking_channels.py delay_or_crack / settle_delayed_crack, combat/ext/unmaking_forms.py _vessel_black_trace; the form now asks which held weapon or implement it binds its qi to -- unmaking_form_channel -- so only the chosen Channel's Crack can be delayed, and the free Black Trace is offered through an ordinary choice the moment the Channel breaks as the form ends)",
-   "modifier": null,
-   "effects": [
+    },
     {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:71",
-     "hit_riders": [
-      {
-       "attack_kinds": [
-        "weapon"
-       ],
-       "effects": [
-        {
-         "applies_to": "target",
-         "damage_types": [
-          "force"
-         ],
-         "dice": {
-          "count": 2,
-          "sides": 8
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:71",
-         "on_hit_bonus": null,
-         "type": "extra_damage"
-        }
-       ],
-       "label": "+2d8 Ruin damage",
-       "once_per_turn": true
-      }
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "while": "ruin_channel",
+     "of": [
+      "unarmed"
      ],
-     "name": "First Ruin Form",
-     "rounds": 10,
-     "type": "stance"
+     "self": [
+      "second_ruin_form"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -393,6 +442,76 @@
    },
    "automation_coverage": "CORE_WITH_RIDERS"
   },
+  "tianxia.talent.unmaking.first_second_ruin_forms#first_ruin_form_external_vessel_mandate": {
+   "text_sha256": "62665fc7af2db02fd8bde8c270134a6b899216cdbe65a87ba419f9cc4f2a444f",
+   "reviewed_by": "claude 2026-09-28 + AUTO84 2026-10-05 + AUTO84f1 2026-10-05 (the d6 that delays a Crack, the delayed Crack when the form ends, and the Black Trace as the Channel breaks now run: combat/ext/unmaking_channels.py delay_or_crack / settle_delayed_crack, combat/ext/unmaking_forms.py _vessel_black_trace; the form now asks which held weapon or implement it binds its qi to -- unmaking_form_channel -- so only the chosen Channel's Crack can be delayed, and the free Black Trace is offered through an ordinary choice the moment the Channel breaks as the form ends)",
+   "modifier": null,
+   "effects": [
+    {
+     "hit_riders": [
+      {
+       "attack_kinds": [
+        "weapon"
+       ],
+       "effects": [
+        {
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "on_hit_bonus": null,
+         "type": "extra_damage"
+        }
+       ],
+       "label": "+2d8 Ruin damage",
+       "once_per_turn": true
+      }
+     ],
+     "name": "First Ruin Form",
+     "rounds": 10,
+     "type": "stance"
+    },
+    {
+     "type": "on_event",
+     "event": "would_crack",
+     "by": "self",
+     "self": [
+      "first_ruin_form"
+     ],
+     "effects": [
+      {
+       "type": "prevent_crack",
+       "at_least": 5
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger": null
+   },
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ]
+   ],
+   "duration": {
+    "amount": 1,
+    "concentration": false,
+    "kind": "minutes"
+   },
+   "automation_coverage": "FULL"
+  },
   "TAL_UNMAKING_UNBOUND_TRACE": {
    "activation": {
     "economy": "action",
@@ -404,14 +523,100 @@
    "text_sha256": "0389a9962e3599089cfac46760db1fd02cade1aafe66e296b948168887c70a04",
    "reviewed_by": "claude 2026-09-28",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 10
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         10
+        ],
+        [
+         5,
+         9,
+         4,
+         10
+        ],
+        [
+         10,
+         14,
+         6,
+         10
+        ],
+        [
+         15,
+         20,
+         8,
+         10
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43",
+       "bonus_if_kind": {
+        "kinds": [
+         "construct"
+        ],
+        "formula": "pb"
+       }
+      }
+     ],
+     "on_miss": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.black_vein_strain",
+     "flat": 1,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+    },
+    {
+     "type": "damage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula_by_cl": [
+      [
+       1,
+       9,
+       "pb"
+      ],
+      [
+       10,
+       20,
+       "double_pb"
+      ]
+     ],
+     "damage_types": [
+      "ruin"
+     ],
+     "bypass_temporary_hp": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:47"
+    }
+   ],
    "cost": [],
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   }
   },
   "tianxia.talent.unmaking.core_unraveling_execution#execution_through_the_fault": {
    "text_sha256": "90403566d0f2671878717c83a7b122a07c2e7c63ae6ca9d1449ecc8467e262cd",
@@ -437,7 +642,82 @@
    "text_sha256": "d728e2014664cc7cfa88b0edf87559d0e69d82e2bf94c03f48b5a6a89a3fcc40",
    "reviewed_by": "claude 2026-09-28",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.unmaking"
+     ],
+     "kinds": [
+      "summon",
+      "puppet",
+      "clone",
+      "spirit"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "attack"
+         },
+         "duration": "until_end_of_next_turn"
+        },
+        {
+         "type": "rider",
+         "text": "Disadvantage on form-maintenance saves and command checks until the end of its next turn."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "while": "ruin_channel",
+     "of": [
+      "unarmed",
+      "weapon"
+     ],
+     "kinds": [
+      "summon",
+      "puppet",
+      "clone",
+      "spirit"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "attack"
+         },
+         "duration": "until_end_of_next_turn"
+        },
+        {
+         "type": "rider",
+         "text": "Disadvantage on form-maintenance saves and command checks until the end of its next turn."
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -451,7 +731,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.counter_palm_reaction_expend_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

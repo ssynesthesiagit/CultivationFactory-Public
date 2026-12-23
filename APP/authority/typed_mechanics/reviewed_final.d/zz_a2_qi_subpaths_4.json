@@ -119,12 +119,147 @@
    "effects": [],
    "options": [
     {
-     "effects": [],
-     "label": "Great Character of Mountain"
+     "label": "Great Character of Mountain",
+     "area": {
+      "shape": "square",
+      "size_ft": 15,
+      "placed": true
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": false
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "wall": {
+        "blocks_movement": true,
+        "see_through": false,
+        "cover": "total",
+        "height_ft": 10,
+        "length_ft": 15,
+        "thick_ft": 1,
+        "material": "stone",
+        "object": {
+         "ac": 17,
+         "hp": "5*cl",
+         "threshold": "pb",
+         "scope": "wall",
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ],
+         "resist": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
+         ]
+        }
+       }
+      }
+     ]
     },
     {
-     "effects": [],
-     "label": "Great Character of River"
+     "label": "Great Character of River (push)",
+     "area": {
+      "shape": "line",
+      "size_ft": 30,
+      "width_ft": 5
+     },
+     "duration": {
+      "kind": "instantaneous"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "creatures_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "away"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Great Character of River (pull)",
+     "area": {
+      "shape": "line",
+      "size_ft": 30,
+      "width_ft": 5
+     },
+     "duration": {
+      "kind": "instantaneous"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "creatures_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "toward"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "toward"
+        }
+       ]
+      }
+     ]
     },
     {
      "area": {
@@ -184,11 +319,42 @@
     },
     {
      "effects": [],
-     "label": "Great Character of Gate"
+     "label": "Great Character of Gate",
+     "riders": [
+      "Create two linked Gate Characters in visible unoccupied spaces within range. The Gates: Must be within 120 feet of one another. Last until the start of your next turn. Occupy one 5-foot space each. A willing creature entering one Gate emerges in an unoccupied space adjacent to the other. A creature may use the Gate once per turn. The Gate cannot function through: A sealed Formation. A spatial lock. A planar boundary. An artifact effect preventing teleportation. If no legal arrival space exists, the creature is not transported."
+     ]
     },
     {
-     "effects": [],
-     "label": "Great Character of Silence"
+     "label": "Great Character of Silence",
+     "area": {
+      "shape": "sphere",
+      "size_ft": 15,
+      "placed": true
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "inside": [
+        {
+         "id": "great_character_of_silence",
+         "who": "any",
+         "name": "Great Character of Silence",
+         "rule": {
+          "cant_hear": true
+         }
+        }
+       ]
+      }
+     ],
+     "riders": [
+      "Ordinary sound cannot be created. Ordinary sound cannot cross the boundary. Affected creatures cannot activate audible techniques. At the start of an affected creature’s turn, it may make a Charisma saving throw. Success: Until the start of its next turn, it may hear, speak, and activate audible techniques, but its sound still cannot cross the boundary."
+     ]
     }
    ],
    "area": null,
@@ -221,12 +387,124 @@
    "effects": [],
    "options": [
     {
-     "effects": [],
-     "label": "Heaven’s Mountain"
+     "label": "Heaven’s Mountain",
+     "area": {
+      "shape": "cylinder",
+      "size_ft": 30,
+      "placed": true
+     },
+     "duration": {
+      "kind": "rounds",
+      "amount": 1,
+      "concentration": false
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "difficult": "hostile"
+      },
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone",
+         "duration": "special"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "becomes": 0
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "amount": -10,
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      }
+     ]
     },
     {
-     "effects": [],
-     "label": "Heaven’s River"
+     "label": "Heaven’s River",
+     "area": {
+      "shape": "line",
+      "size_ft": 60,
+      "width_ft": 10
+     },
+     "duration": {
+      "kind": "instantaneous"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "creatures_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning",
+          "force"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 30,
+         "direction": "away"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone",
+         "duration": "special"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 10,
+         "direction": "away"
+        }
+       ]
+      }
+     ]
     },
     {
      "area": {
@@ -292,11 +570,50 @@
     },
     {
      "effects": [],
-     "label": "Heaven’s Gate"
+     "label": "Heaven’s Gate",
+     "riders": [
+      "Create two linked Gates in visible unoccupied spaces within 300 feet of one another. Duration: 1 minute Concentration: Required A willing creature entering one Gate emerges adjacent to the other. A creature may use Heaven’s Gate once per turn. The Gates cannot cross: A planar boundary. A sealed Formation. A spatial lock. An artifact effect explicitly preventing teleportation. At the start of each of your turns, move one Gate up to 30 feet to another legal space you can perceive."
+     ]
     },
     {
-     "effects": [],
-     "label": "Heaven’s Seal"
+     "label": "Heaven’s Seal",
+     "duration": {
+      "kind": "instantaneous"
+     },
+     "target": {
+      "text": "One hostile creature"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "teleport_bound",
+         "duration": "until_end_of_next_turn"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_end_of_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      }
+     ],
+     "riders": [
+      "Choose one creature within range. It makes a Charisma saving throw. Failed Save: Until the end of its next turn: It cannot willingly teleport. It cannot become Incorporeal. It cannot activate a Domain or Qi field. It cannot take Reactions. It cannot possess another creature. Successful Save: It cannot take Reactions until the start of its next turn. It cannot possess another creature during that time. Heaven’s Seal suppresses activation. It does not automatically end an existing higher-authority Domain, permanent transformation, Secret Law, or artifact effect."
+     ]
     }
    ],
    "area": null,

@@ -331,7 +331,7 @@
    "material": "glyphs",
    "object": {
     "ac": "15",
-    "hp": "10*talismans",
+    "hp": "10*pool_spent",
     "scope": "wall"
    }
   },

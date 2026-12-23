@@ -96,6 +96,8 @@ def _scale(rows: Any, sides: int, extra: int) -> None:
         if row.get("type") in ("damage", "extra_damage") and isinstance(dice, dict) and int(dice.get("sides") or 0) == sides \
                 and dice.get("count") is not None:
             row["dice"] = {**dice, "count": int(dice["count"]) + extra}
+            if row.get("dice_by_cl"):  # the level table replaces "dice" when rolled, so it grows too
+                row["dice_by_cl"] = [[low, high, count + extra, size] for low, high, count, size in row["dice_by_cl"]]
         for key in ("on_fail", "on_success", "on_hit", "on_miss", "effects"):
             _scale(row.get(key), sides, extra)
 
@@ -121,10 +123,11 @@ def _choose_extra(ctx: Any, resource: str, cap: int, name: str) -> int:
 
 
 def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import run_effects
+    from .typed_executor import pool_of, run_effects
 
-    resource = str(row["resource_id"])
-    left = int(ctx.actor.resources.get(resource, 0) or 0)
+    holder = ctx.targets[0] if row.get("from") == "target" and ctx.targets else ctx.actor
+    resource = pool_of(holder, str(row["resource_id"]))
+    left = int(holder.resources.get(resource, 0) or 0)
     counted = int(row.get("counted_cost") or 0)
     bounded = "maximum" in row or row.get("maximum_formula")
     if bounded:
@@ -135,7 +138,7 @@ def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
     else:
         extra = left
     if extra > 0:
-        ctx.engine._spend_resource(ctx.actor, resource, extra, ctx.source)
+        ctx.engine._spend_resource(holder, resource, extra, ctx.source)
     spent = counted + extra
     per = row.get("per_unit") or {}
     rows = copy.deepcopy(row.get("effects") or [])

@@ -70,6 +70,8 @@ def _step_replies(point, engine, mover, previous, nxt, intent):
     if point == 'movement_attempt':
         from .zones import edge_save
         yield stop_at_the_line(engine, mover, previous, nxt, intent)
+        from .prepared_attack import leaving_space
+        yield leaving_space(engine, mover, previous, nxt)
         yield edge_save(engine, mover, previous, nxt)
     elif point == 'movement_step':
         from .zones import center_approach

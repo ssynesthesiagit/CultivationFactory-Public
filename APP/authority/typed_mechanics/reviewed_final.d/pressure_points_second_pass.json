@@ -1,50 +1,6 @@
 {
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
-  "tianxia.talent.pressure_points.counterpoints_diagnostics#gentle_release": {
-   "text_sha256": "6e351fa3d03bf7f8d75dec8d7f182b8ac03689b4d2a0850ebf6f92f69f6cdb12",
-   "effects": [
-    {
-     "type": "choose_willing",
-     "applies_to": "target",
-     "range_ft": 5,
-     "target_only": true,
-     "allow_hostile_target": true,
-     "effects": [
-      {
-       "type": "repeat_save",
-       "conditions": [
-        "poisoned",
-        "frightened"
-       ],
-       "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:65"
-      }
-     ]
-    }
-   ],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
-   },
-   "range": {
-    "feet": 5,
-    "kind": "touch"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "One willing creature"
-   }
-  },
   "tianxia.talent.pressure_points.core_meridian_arts#life_gate_touch": {
    "text_sha256": "a2fbdc6b035cde48d0a11d4e33442f63ff032b8bb930530355fc45b34b3c6649",
    "effects": [
@@ -136,30 +92,6 @@
    "target": {
     "text": "One willing creature"
    }
-  },
-  "tianxia.talent.pressure_points.counterpoints_diagnostics#pulse_diagnosis": {
-   "text_sha256": "6e351fa3d03bf7f8d75dec8d7f182b8ac03689b4d2a0850ebf6f92f69f6cdb12",
-   "effects": [],
-   "target": {
-    "text": "One creature"
-   },
-   "activation": {
-    "economy": "action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
-   },
-   "range": {
-    "feet": 5,
-    "kind": "touch"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

@@ -211,7 +211,7 @@ def stats(zone: Any) -> dict[str, Any] | None:
     ac, hp = _formula(rule.get("ac"), numbers), _formula(rule.get("hp"), numbers)
     if ac is None or hp is None:
         return None
-    return {"ac": ac, "hp": hp, "scope": rule.get("scope") or "section", "immune": [str(kind).upper() for kind in rule.get("immune") or []],
+    return {"ac": ac, "hp": hp, "scope": rule.get("scope") or "section", "threshold": _formula(rule.get("threshold"), numbers) or 0, "immune": [str(kind).upper() for kind in rule.get("immune") or []],
             "vulnerable": [str(kind).upper() for kind in rule.get("vulnerable") or []],
             "resist_mundane": [str(kind).upper() for kind in rule.get("resist_mundane") or []],
             **({"resist": [str(kind).upper() for kind in rule["resist"]]} if rule.get("resist") else {})}  # plain Resistance (Force Wall; rider lane 10)
@@ -464,6 +464,8 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
 
     row = stats(zone)
     key = f"{section.x},{section.y}"
+    if amount < row["threshold"]:  # Damage Threshold
+        amount = 0
     if row["scope"] == "wall":
         taken = int(zone.trigger_profile.get(WALL_KEY) or 0) + amount
         zone.trigger_profile = {**zone.trigger_profile, WALL_KEY: taken}

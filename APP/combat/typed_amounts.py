@@ -57,6 +57,8 @@ def dice_from_text(text: str | None) -> dict[str, Any] | None:
 def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_modifier=None,
                   ability_mods=None):
     """Return an integer and optional narration; never mutate state or roll."""
+    if isinstance(name, int):
+        return name, None  # "count": 1
     if not name or name == 'none':
         return 0, None
     if name in {'pb', 'cl'}:

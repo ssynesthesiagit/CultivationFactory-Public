@@ -3634,14 +3634,7 @@
     "feet": 60
    },
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 1
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",

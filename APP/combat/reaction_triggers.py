@@ -54,6 +54,7 @@ RUNNABLE_KINDS = frozenset({
     # out of range and reach; grapples; an ally about to drop to 0; one effect damaging several creatures; own follow-ups.
     "creature_acted", "reaction_used", "own_ability", "creature_d20", "creature_nat", "own_d20_fail", "own_save_succeeded",
     "creature_attack_missed", "creature_turn_start", "ally_turn_start", "own_turn_start", "enters_range", "leaves_reach",
+    "creature_acts", "leaves_space",  # before the act, and before the step (prepared_attack.py)
     "initiative", "grapple_failed", "ally_grapple_succeeded", "multi_damage", "ally_drop_to_zero", "own_action",
     # Step 8 (owner 2026-09-26): another creature moves, drops to 0 HP, saves, or regains HP (typed_reactions.on_creature_event).
     "moved", "any_drop_to_zero", "creature_save_failed", "creature_save_succeeded", "healed",
@@ -461,7 +462,7 @@ def readings_for(mechanic: dict[str, Any]) -> list[TriggerMatch] | None:
     # Sealed event grammar is mechanics, not display prose. Keep an available
     # legacy reading's descriptive label while executing the sealed events.
     # This path serves Yang completion/Overkindled and other reviewed readings.
-    if "trigger_events" in activation:
+    if activation.get("trigger_events") is not None:
         return [_match_from_event(event, (row or {}).get("reading") or "") for event in activation["trigger_events"]]
     if row is None:
         return None

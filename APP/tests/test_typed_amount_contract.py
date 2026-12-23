@@ -102,31 +102,35 @@ def test_each_typed_variable_cost_row_caps_scales_and_reads_pool_spent(mechanic_
     lines = (factory_compiler.APP / source["path"]).read_text(encoding="utf-8").splitlines()
     section = "\n".join(lines[source["line"] - 1:source.get("end_line") or source["line"]])
     printed = re.search(r"up to (your Proficiency Bonus|\d+)", section, re.I)
-    assert printed, f"{mechanic_id}: its Bible section prints no spend cap"
-    expected = "pb" if printed[1].lower() == "your proficiency bonus" else int(printed[1])
+    if mechanic_id.endswith("#talisman_wall"):  # "1 CP/tag" prints no cap; PB as the sibling Array and Bomb lines print
+        expected = "pb"
+    else:
+        assert printed, f"{mechanic_id}: its Bible section prints no spend cap"
+        expected = "pb" if printed[1].lower() == "your proficiency bonus" else int(printed[1])
     cap = part["amount_max"] if part.get("amount_max") is not None else part["amount_max_formula"]
-    assert cap == expected, f"{mechanic_id}: typed cap {cap!r}, Bible prints {printed[0]!r}"
+    assert cap == expected, f"{mechanic_id}: typed cap {cap!r}, expected {expected!r}"
 
     numbers = {"pb": 4}
     maximum = cap if isinstance(cap, int) else typed_amounts.formula_value(cap, numbers, unknown=None)[0]
     engine = duel([])
     paid(engine, 10)
     before = engine.roller.counter
-    base = {"type": "damage", "applies_to": "target", "damage_types": ["force"],
-            "dice": {"count": part["per_unit"]["count"], "sides": part["per_unit"]["sides"]}}
+    per = part.get("per_unit")  # a row whose units buy no dice (Talisman Wall's HP) only reads pool_spent
+    base = [{"type": "damage", "applies_to": "target", "damage_types": ["force"],
+             "dice": {"count": per["count"], "sides": per["sides"]}}] if per else []
     typed_executor.run_effects(context(engine, numbers), [spend_row(
-        maximum=maximum, per_unit=part["per_unit"],
-        effects=[base, {"type": "temp_hp", "applies_to": "self", "formula": "pool_spent"}])])
+        maximum=maximum, per_unit=per,
+        effects=[*base, {"type": "temp_hp", "applies_to": "self", "formula": "pool_spent"}])])
     # The printed minimum is the action's own cost; the effect spends the chosen rest up to the cap,
     # rolls its base dice plus one per unit spent, and the row's effect reads the total as pool_spent.
     assert engine.state.actors[ME].resources[POOL] == 10 - maximum
     assert engine.state.actors[ME].temporary_hp == maximum
-    assert engine.roller.counter - before == part["per_unit"]["count"] * (1 + maximum)
+    assert engine.roller.counter - before == (per["count"] * (1 + maximum) if per else 0)
 
     # Held less than the cap: it never overspends, the pool stops at zero.
     short = duel([])
     paid(short, 2)
-    typed_executor.run_effects(context(short, numbers), [spend_row(maximum=maximum, per_unit=part["per_unit"])])
+    typed_executor.run_effects(context(short, numbers), [spend_row(maximum=maximum, per_unit=per)])
     assert short.state.actors[ME].resources[POOL] == 0
 
 

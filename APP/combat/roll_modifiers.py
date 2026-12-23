@@ -527,10 +527,11 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
     answers: list[dict[str, Any]] = []
     if creature is None or roll not in ROLLS:
         return answers
-    for held in list(creature.conditions.values()):
-        if held.condition_id != ROLL_RECORD:
-            continue
-        data = dict(held.data or {})
+    records = [(held, dict(held.data or {})) for held in creature.conditions.values() if held.condition_id == ROLL_RECORD]
+    # An area gives those inside it its rule's "rolls" records for as long as they stay ("+2 to attack rolls").
+    records += [(held, {**row, "consume": "held"}) for held in creature.conditions.values()
+                for row in ((held.data or {}).get("rule") or {}).get("rolls") or []]
+    for held, data in records:
         kinds = [str(name).lower() for name in _names(data.get("rolls"))] or [str(data.get("roll") or "").lower()]
         if roll not in kinds or not _record_matches(data, source, target, against, damage_type, weapon):
             continue
@@ -560,7 +561,8 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
     Serves both effect types: ``held_defense`` (``amount`` in roll_modifiers'
     vocabulary) and ``damage_reduction`` (``flat`` plus ``formula`` in
     ``ctx.formula()``'s vocabulary, form N7). Several held reductions coexist;
-    nothing is refreshed away, so different abilities stack. ``before_resistance``
+    nothing is refreshed away, so different abilities stack. ``next``: only the
+    first instance of damage, then this grant is spent. ``before_resistance``
     lands the reduction in typed_reactions' pre-Resistance bucket.
     """
     from .typed_executor import _default_subject, effect_expiry
@@ -570,7 +572,7 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
     types = [str(kind).upper() for kind in row.get("damage_types") or []]
     label = (f"Incoming {', '.join(kind.title() for kind in types)} damage reduced by {amount}"
              if types else f"Incoming damage reduced by {amount}")
-    data = {"amount": amount, "once_per_round": bool(row.get("once_per_round")),
+    data = {"amount": amount, "once_per_round": bool(row.get("once_per_round")), "next": bool(row.get("next")),
             "damage_types": types, "before_resistance": bool(row.get("before_resistance")),
             "label": label}
     for subject in _default_subject(ctx, row, harmful=False):
@@ -582,7 +584,8 @@ def held_defenses(engine: Any, target: Any, kind: str) -> list[dict[str, Any]]:
     """The held reductions on ``target`` against one damage type, as defense rows for typed_reactions._defenses."""
     return [{"kind": ("reduction_before_resistance" if data.get("before_resistance") else "reduction"),
              "amount": int(data.get("amount") or 0), "damage_types": [kind],
-             "once_per_round": bool(data.get("once_per_round")), "feature_id": held.source_definition_id}
+             "once_per_round": bool(data.get("once_per_round")), "feature_id": held.source_definition_id,
+             **({"spends": held.instance_id} if data.get("next") else {})}
             for held in target.conditions.values() if held.condition_id == DEFENSE_RECORD
             for data in [held.data or {}] if not data.get("damage_types") or kind in data["damage_types"]]
 

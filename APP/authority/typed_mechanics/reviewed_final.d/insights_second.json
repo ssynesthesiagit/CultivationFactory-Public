@@ -66,7 +66,8 @@
      "check": {
       "name": "Cultivation Check"
      },
-     "on_success": "end"
+     "on_success": "end",
+     "use_kept_on_failure": true
     }
    ],
    "modifier": null,

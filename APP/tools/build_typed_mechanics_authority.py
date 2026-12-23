@@ -95,7 +95,7 @@ REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # printed header (OLDDATAOD20 freezes values already typed from the passage so the overlay's exact-input
 # fingerprints cannot drop them when the typing text changes). ``requires_hearing``: the printed
 # "that can hear you" requirement the builder otherwise derives from the typing text.
-_FINAL_OPTIONAL_FIELDS = ("reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state")
+_FINAL_OPTIONAL_FIELDS = ("reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack")
 NATIVE_PROFILES = APP / "combat/rules/native_art_profiles.json"
 OUTPUT = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 # The printed rules text of every mechanic, for hover text at the table; Factory bookkeeping lines are left out.

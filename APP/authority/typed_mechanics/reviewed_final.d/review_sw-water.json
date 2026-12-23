@@ -1994,7 +1994,35 @@
    "text_sha256": "440dec0b5bb9fd68d6845b3b05e9edf2d5690a429384b153b904592260800d14",
    "area": null,
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": 20,
+     "range_ft": 15,
+     "exclude_self": true,
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "ignore_difficult",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "roll_modifier",
+       "applies_to": "target",
+       "rolls": [
+        "attack",
+        "save"
+       ],
+       "roll": "attack",
+       "amount": "1d4",
+       "consume": "next",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "modifies": null,
@@ -2008,7 +2036,33 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "target": {
+    "kind": "any_creature",
+    "requires_mark": "Guiding Candle"
+   },
+   "upgrades": [
+    {
+     "of": [
+      "TAL_WAX_MOLD_WAX",
+      "TAL_WAX_PRESS_SEAL"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Guiding Candle",
+       "applies_to": "self",
+       "duration": {
+        "kind": "one_hour"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.white_wax_edict_of_stillness_seal_domain": {
    "text_sha256": "a88b46c1b23fc4b3119b043f89057b76066713f0c0560f90bdf5790a6902397c",

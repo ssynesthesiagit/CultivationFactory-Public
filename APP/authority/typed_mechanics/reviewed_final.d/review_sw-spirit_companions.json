@@ -158,7 +158,39 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spirit_companions.spirit_recall_bonus_action_60_ft_120_ft_foundation_300_ft_core": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_summon",
+     "summon": "bonded_spirit",
+     "within_ft": 300,
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "distance_ft": 300,
+       "distance_ft_by_cl": [
+        [
+         1,
+         4,
+         60
+        ],
+        [
+         5,
+         9,
+         120
+        ],
+        [
+         10,
+         99,
+         300
+        ]
+       ],
+       "choose_subject_destination": true,
+       "beside_user": true
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -198,7 +230,7 @@
    },
    "target": null,
    "text_sha256": "8c89cbcb1b91c1eef381b3a8976f8b154fecf065ba22c3f1dce8c1b2c8e2bb20",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "STARS_BASE_STARBOLT": {
    "effects": [

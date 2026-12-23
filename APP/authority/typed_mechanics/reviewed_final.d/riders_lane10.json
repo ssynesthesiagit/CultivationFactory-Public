@@ -22,17 +22,80 @@
   },
   "MUSIC_BASE_KEEP_THE_MEASURE": {
    "text_sha256": "6c552327ac7d61f470ddf42120f15489ad95a2dd4e8b839329c31aaf24ddd8d0",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "state",
-     "name": "keep_the_measure",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "ends_if_incapacitated": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:30"
+     "label": "March",
+     "effects": [
+      {
+       "type": "state",
+       "name": "keep_the_measure",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "ends_if_incapacitated": true
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "follows_owner": true,
+       "duration": "one_minute",
+       "triggers": [],
+       "inside": [
+        {
+         "id": "march",
+         "who": "ally",
+         "name": "Keep the Measure: March",
+         "reading": "Allies gain +5 ft Speed.",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Calm",
+     "effects": [
+      {
+       "type": "state",
+       "name": "keep_the_measure",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "ends_if_incapacitated": true
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "follows_owner": true,
+       "duration": "one_minute",
+       "triggers": [],
+       "inside": [
+        {
+         "id": "calm",
+         "who": "ally",
+         "name": "Keep the Measure: Calm",
+         "reading": "Allies gain +1 to saving throws against Frightened and Charmed.",
+         "rule": {
+          "save_bonus": {
+           "bonus": 1,
+           "abilities": [],
+           "against": [
+            "frightened",
+            "charmed"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -41,7 +104,29 @@
     "source": "printed_action_type"
    },
    "range": null,
-   "area": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "size_ft_by_cl": [
+     [
+      1,
+      9,
+      30
+     ],
+     [
+      10,
+      14,
+      60
+     ],
+     [
+      15,
+      20,
+      120
+     ]
+    ],
+    "centered_on_self": true,
+    "follows_owner": true
+   },
    "cost": [],
    "use_limit": null,
    "duration": {
@@ -49,7 +134,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp": {
    "text_sha256": "c039786d2f2d664fc5d91b4b939407a32db90ada66742511108b0c5e24a21f5d",
@@ -5763,7 +5849,6 @@
      "type": "zone",
      "follows_owner": true,
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:64",
      "inside": [
       {
        "id": "war_song_allies",
@@ -5772,9 +5857,20 @@
        "rule": {
         "condition_immunities": [
          "frightened"
+        ],
+        "rolls": [
+         {
+          "roll": "attack",
+          "amount": 2
+         },
+         {
+          "roll": "damage",
+          "amount": "1d6",
+          "once_per_turn": "war_song"
+         }
         ]
        },
-       "reading": "Allies inside are immune to Frightened."
+       "reading": "Allies inside have +2 to attack rolls, +1d6 damage once per turn, and are immune to Frightened."
       }
      ]
     }

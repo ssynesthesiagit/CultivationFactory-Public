@@ -686,6 +686,8 @@ def reposition(ctx, row):
         requires_sight = not altitude
         cells = destinations(engine, subject, feet, viewer=controller, requires_sight=requires_sight,
                              include_altitude=altitude)
+        if row.get("beside_user"):  # pulled or carried to the user's side
+            cells = [cell for cell in cells if engine.grid.distance_ft(controller.position, cell) <= 5]
         # A physical reposition needs a legal continuous path, unlike a teleport.
         routes = {}
         if not teleport and altitude:

@@ -1446,7 +1446,88 @@
     "requirement": null,
     "source": "reviewed_final"
    },
-   "options": null,
+   "options": [
+    {
+     "label": "Forward Standard",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        }
+       ],
+       "inside": [
+        {
+         "id": "banner_forward",
+         "who": "ally",
+         "name": "Forward Standard",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Steady Standard",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        }
+       ],
+       "inside": [
+        {
+         "id": "banner_steady",
+         "who": "ally",
+         "name": "Steady Standard",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened",
+            "prone"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "cost": [
     [
      {
@@ -1457,9 +1538,16 @@
     ]
    ],
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "follows_owner": true,
+    "centered_on_self": true
    }
   },
   "tianxia.subpath.qi.banner_cultivator.feature.fourfold_formation": {
@@ -1564,7 +1652,41 @@
   "tianxia.subpath.qi.banner_cultivator.feature.imperial_standard_of_heaven": {
    "text_sha256": "ddf912f60ef01a6ff6bb9b350ded2f2ecf6ace90ffca5342ff3e69bea5886009",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "inside": [
+      {
+       "id": "imperial_standard",
+       "who": "ally",
+       "name": "Imperial Standard of Heaven",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened",
+          "prone",
+          "forced_movement"
+         ]
+        }
+       },
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 5
+        },
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -1582,9 +1704,16 @@
    ],
    "use_limit": "text:once per scene",
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "area": {
+    "shape": "emanation",
+    "size_ft": 40,
+    "follows_owner": true,
+    "centered_on_self": true
    }
   },
   "tianxia.talent.space.sovereign_dimensional_arts#cut_the_road_behind_you": {

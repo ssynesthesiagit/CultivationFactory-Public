@@ -556,14 +556,7 @@
     "source": "printed_action_type",
     "trigger": null
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 1
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,

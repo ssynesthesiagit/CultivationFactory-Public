@@ -286,7 +286,12 @@
   },
   "tianxia.talent.space.short_swap_action_30_ft_1_cp_bonus_action_for_2_cp_at_cl_10": {
    "text_sha256": "f879d7f0fa6110a0f40685b4ea1c74d6df75c61da7556e1ed573ee5cefdc2781",
-   "effects": [],
+   "effects": [
+    {
+     "type": "swap_places",
+     "applies_to": "ally"
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -311,7 +316,46 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.space.short_swap_action_30_ft_1_cp_bonus_action_for_2_cp_at_cl_10"
+     ],
+     "from_cl": 10,
+     "set": {
+      "options": [
+       {
+        "label": "Swap",
+        "effects": [
+         {
+          "type": "swap_places",
+          "applies_to": "ally"
+         }
+        ]
+       },
+       {
+        "label": "Swap as a Bonus Action",
+        "economy": "bonus_action",
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 2
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "swap_places",
+          "applies_to": "ally"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.space.extended_fold_repeatable_twice": {
    "text_sha256": "360380829f7bd11e7df9e67506a8106076eb13c612d6b1f37e82fb0317fec261",

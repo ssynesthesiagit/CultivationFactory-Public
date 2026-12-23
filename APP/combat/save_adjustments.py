@@ -1,6 +1,8 @@
 """Save bonuses, proficiencies and repeats that abilities grant."""
 from __future__ import annotations
 
+from dataclasses import replace
+
 
 def payable(engine, actor, resource_id, amount, *, source_id):
     """Read-only affordability including the shared prior-event resource veto."""
@@ -19,7 +21,7 @@ SAVE_AGAINST_CONDITION = "condition:typed.save_against"
 
 
 def save_against(ctx: Any, subject: Any, ability: str, named: Any) -> dict[str, Any] | None:
-    return stored_modes(ctx.engine, subject, ability, named,
+    return stored_modes(ctx.engine, subject, ability, [*(named or ()), f"from:{ctx.actor.entity_id}"],
                         support_receipts=getattr(ctx, 'save_support_sources', None))
 
 
@@ -93,6 +95,7 @@ from typing import Any
 
 
 SAVE_BONUS_CONDITION = "condition:typed.save_bonus"
+ZONE_EFFECT = "condition:typed.zone_effect"  # combat/zones.py
 
 
 def _label(amount: int, abilities: list[str], against: list[str]) -> str:
@@ -156,7 +159,7 @@ def _bonus(engine: Any, subject: Any, ability: str, named: Any) -> int:
     from .save_proficiencies import base
     total, proficiency_bonus = 0, 0
     for condition in subject.conditions.values():
-        if condition.condition_id != SAVE_BONUS_CONDITION:
+        if condition.condition_id not in (SAVE_BONUS_CONDITION, ZONE_EFFECT):  # an aura carries it too
             continue
         rule = ((condition.data or {}).get("rule") or {}).get("save_bonus") or {}
         if rule.get("proficiency"):
@@ -196,7 +199,10 @@ def native_save_bonus(engine: Any, subject: Any, ability: str, dc: int,
     if active_save_pending(engine, source_id, subject.entity_id):
         return None
     context = engine.d20_context() or {}
-    total = _bonus(engine, subject, ability, context.get("named") or ())
+    named = set(context.get("named") or ())
+    if source_id == "system:combat.concentration":
+        named.add("concentration")
+    total = _bonus(engine, subject, ability, named)
     return total or None
 
 # --- Folded from APP/combat/ext/repeat_saves.py (ENGINLIVE15).
@@ -219,44 +225,6 @@ def repeatable(subject: Any, names: tuple[str, ...]) -> list[tuple[str, Any]]:
     found = [(iid, c) for iid, c in subject.conditions.items()
              if c.condition_id.startswith(PREFIX) and c.condition_id[len(PREFIX):] in names and save_of(c) is not None]
     return sorted(found, key=lambda pair: (int(save_of(pair[1])["dc"]), pair[0]))
-
-
-def ordinary_repeat_ends(condition: Any) -> bool:
-    """Whether the stored source contract is the engine's ordinary end-on-success repeat.
-
-    Meridian Reinforcement uses this conservative check. Origin provenance alone says
-    nothing about removal. Unknown restrictions or progress contracts stay with the GM;
-    only the engine's supported ability/DC/when repeat record is accepted.
-    """
-    data = condition.data or {}
-    repeat = data.get("repeat_save")
-    origin = data.get("origin_save") or {}
-    return (isinstance(repeat, dict) and bool(repeat.get("ability")) and bool(repeat.get("dc"))
-            and set(repeat) <= {"ability", "dc", "when"}
-            and repeat.get("when", "end") in {"start", "end"}
-            and isinstance(origin, dict) and set(origin) <= {"ability", "dc"}
-            and set(data) <= {"origin_save", "repeat_save", "label"})
-
-
-def attempt_repeat(engine: Any, subject: Any, iid: str, condition: Any, source: str, *,
-                   extra_mode: str | None = None) -> Any:
-    """Roll a supported ordinary repeat contract, ending it on success. Returns None for unknown source semantics
-    or when the engine declined to roll. Used by Meridian Reinforcement (combat/ext/meridian_reinforcement.py),
-    whose repeat uses the ORIGINAL ability and DC; the Bell of Clarity effect below keeps its own
-    inline roll because it also has to report a choice of which condition to repeat."""
-    save = save_of(condition)
-    if save is None or iid not in subject.conditions or not ordinary_repeat_ends(condition):
-        return None
-    dc = int(save["dc"])
-    roll = engine._roll_save(subject, str(save["ability"]).upper(), dc, source, extra_mode,
-                             roll_context={"source_actor_id": condition.source_actor_id,
-                                           "named": [condition.condition_id[len(PREFIX):]]})
-    if roll is not None and roll.total >= dc and iid in subject.conditions:
-        subject.conditions.pop(iid)
-        engine._append_event("CONDITION_REMOVED", source, actor_id=subject.entity_id,
-                             target_ids=(subject.entity_id,),
-                             payload={"condition_id": condition.condition_id, "instance_id": iid, "repeat_save": True})
-    return roll
 
 
 # Internal callers keep their spelling; other plug-ins use the public helpers.
@@ -284,7 +252,7 @@ def _answerable(subject: Any, row: dict[str, Any]) -> list[tuple[str, Any]]:
             if not quiet or (c.data or {}).get("repeat_save") or c.condition_id[len(PREFIX):] in quiet]
 
 
-def bell_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+def repeat_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     row = _row(action)
     if row is None or any(other is not row for other in (((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or [])):
         return None  # vetoed only as the sole effect: Antidote Pill's Advantage keeps the action offered
@@ -296,7 +264,7 @@ def bell_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool
                for subject in (engine.state.actors.get(target_id) for target_id in candidate.target_ids) if subject is not None)
 
 
-def bell_choices(engine: Any, intent: Any, checkpoint: str, reactor_id: str, choice_id: str,
+def repeat_choices(engine: Any, intent: Any, checkpoint: str, reactor_id: str, choice_id: str,
                  context: dict[str, Any]) -> dict[str, Any] | None:
     """Only this plug-in's scoped target/save choices; every other checkpoint is inert."""
     if choice_id not in ("choice:repeat_save.targets", "choice:repeat_save.effect") or not context.get("repeat_save_options"):
@@ -316,7 +284,7 @@ def _choose(ctx: Any, chooser: Any, kind: str, options: list[str], labels: dict[
         return fallback
     # The AI preview pauses TYPED checkpoints; reserve that prefix for player Ask me owners.
     prefix = "TYPED:" if chooser.entity_id in getattr(ctx.engine, "typed_ask_reactors", ()) else "CHOICE:"
-    checkpoint = f"{prefix}Bell of Clarity {kind}@{ctx.engine.state.event_sequence}:{chooser.entity_id}"
+    checkpoint = f"{prefix}{ctx.action.display_name} {kind}@{ctx.engine.state.event_sequence}:{chooser.entity_id}"
     context = {"actor_id": ctx.actor.entity_id, "target_id": chooser.entity_id, "ability": ctx.action.display_name,
                "repeat_save_options": options, "labels": labels, "prompt": prompt, "minimum": minimum,
                "maximum": min(maximum, len(options)), "preferred": preferred}
@@ -329,7 +297,8 @@ def _choose(ctx: Any, chooser: Any, kind: str, options: list[str], labels: dict[
 def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
     engine, actor = ctx.engine, ctx.actor
     reach = float("inf") if (zone := ctx.damage_cache.get("_delayed_zone") is not None) else int(getattr(ctx.action, "range_ft", None) or eff.get("range_ft") or 30)
-    count = max(1, ctx.formula(eff.get("count") or "pb"))
+    count = eff.get("count") or "pb"
+    count = max(1, count if isinstance(count, int) else ctx.formula(count))
     aimed = ctx.target if ctx.target is not None else actor
     others = [] if zone else sorted((other for other in engine.state.actors.values() if other is not aimed and _in_reach(engine, actor, other, reach)),
                     key=lambda other: (engine._distance_actor_to_actor(actor, other), other.entity_id))
@@ -342,10 +311,10 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
         selected = _choose(ctx, actor, "targets", [s.entity_id for s in available],
                            {s.entity_id: s.display_name for s in available}, maximum=count,
                            preferred=[s.entity_id for s in available if s.team_id == actor.team_id],
-                           prompt=f"{actor.display_name} uses Bell of Clarity: choose up to {count} creatures to offer a repeated save.")
+                           prompt=f"{actor.display_name} uses {ctx.action.display_name}: choose up to {count} creatures to offer a repeated save.")
         chosen = [engine.state.actors[entity_id] for entity_id in selected]
     if not chosen:
-        ctx.rider("Bell of Clarity: no creatures selected." if eff.get("choose_targets")
+        ctx.rider(f"{ctx.action.display_name}: no creatures selected." if eff.get("choose_targets")
                   else f"{ctx.action.display_name}: no creature in range bears a saving-throw effect to repeat.")
         return
     for subject in chosen:
@@ -357,7 +326,7 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
                                {iid: f"{c.condition_id.removeprefix(PREFIX)} ({_save_of(c)['ability']}, DC {_save_of(c)['dc']})"
                                 for iid, c in repeatable}, maximum=1, minimum=1,
                                preferred=[repeatable[0][0]],
-                               prompt=f"Bell of Clarity used by {actor.display_name}: {subject.display_name} may repeat one saving throw or decline.")
+                               prompt=f"{ctx.action.display_name} used by {actor.display_name}: {subject.display_name} may repeat one saving throw or decline.")
             if not selected:
                 continue
             iid, condition = next(pair for pair in repeatable if pair[0] == selected[0])
@@ -378,7 +347,13 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
         if roll.total >= dc and iid in subject.conditions:
             subject.conditions.pop(iid)
             engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=actor.entity_id, target_ids=(subject.entity_id,),
-                                 payload={"condition_id": condition.condition_id, "instance_id": iid, "repeat_save": True, "bell_of_clarity": True})
+                                 payload={"condition_id": condition.condition_id, "instance_id": iid, "repeat_save": True})
+            controller = engine.state.actors.get(condition.source_actor_id or "")
+            if eff.get("source_damage") and controller is not None and controller is not subject and controller.active:
+                # "an ejected possessor": the one who put the effect there takes the damage.
+                from .typed_executor import block_damage
+
+                block_damage(replace(ctx, targets=[controller], target=controller), {"type": "damage", "applies_to": "target", **eff["source_damage"]})
 
 
 def on_repeat_success(engine: Any, record: dict[str, Any]) -> None:

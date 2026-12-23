@@ -17,13 +17,20 @@
          "mode": "ADVANTAGE",
          "against": [
           "frightened"
-         ],
-         "abilities": [],
-         "next": false
+         ]
         }
        }
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "hearth_lit",
+     "applies_to": "self",
+     "duration": {
+      "kind": "hours",
+      "amount": 8
+     }
     }
    ],
    "modifier": null,
@@ -47,13 +54,14 @@
    ],
    "duration": {
     "kind": "hours",
-    "amount": 8
+    "amount": 8,
+    "concentration": false
    },
    "automation_coverage": "CORE_WITH_RIDERS",
    "area": {
     "shape": "sphere",
     "size_ft": 15,
-    "centered_on_self": false
+    "placed": true
    }
   },
   "tianxia.subpath.qi.hearthfire_cultivator.feature.homefire_recovery": {
@@ -87,14 +95,13 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "follows_owner": true,
-     "inside": [],
      "triggers": [
       {
-       "who": "ally",
        "on": [
         "start"
        ],
+       "who": "ally",
+       "per_round": true,
        "effects": [
         {
          "type": "temp_hp",
@@ -104,15 +111,14 @@
        ]
       },
       {
-       "who": "hostile",
        "on": [
         "enter",
         "start"
        ],
+       "who": "hostile",
        "effects": [
         {
          "type": "save",
-         "applies_to": "target",
          "ability": "dex",
          "dc": "technique_save_dc",
          "on_fail": [
@@ -146,7 +152,8 @@
     "economy": "bonus_action",
     "requirement": "Active Hearth",
     "source": "printed_action_type",
-    "trigger": null
+    "trigger": null,
+    "requires_state": "hearth_lit"
    },
    "cost": [
     [
@@ -158,7 +165,8 @@
    ],
    "duration": {
     "kind": "minutes",
-    "amount": 1
+    "amount": 1,
+    "concentration": false
    },
    "automation_coverage": "CORE_WITH_RIDERS",
    "range": {
@@ -167,8 +175,8 @@
    "area": {
     "shape": "emanation",
     "size_ft": 20,
-    "centered_on_self": true,
-    "follows_owner": true
+    "follows_owner": true,
+    "centered_on_self": true
    }
   },
   "tianxia.subpath.qi.paper_cultivator.feature.paper_heaven": {

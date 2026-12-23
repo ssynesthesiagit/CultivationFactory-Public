@@ -135,7 +135,7 @@ def test_resource_recovery_earns_nothing_because_capacity_is_not_projected(amoun
 
 
 def test_reaction_setup_discount_is_only_option_value():
-    effect = {"type": "ready_counterstrike", "applies_to": "self"}
+    effect = {"type": "prepare_attack"}
     assert value(effect, economy="action") == 1
     assert value(effect, economy="bonus_action") == 2
     assert value(effect, {"type": "attack", "deferred": True,

@@ -5723,7 +5723,44 @@
   "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster": {
    "text_sha256": "7c05dc832d470d801bd8445cc8a8abc40fb4b012fc6b005ae8400f0a10be88e3",
    "effects": [],
-   "options": null,
+   "options": [
+    {
+     "label": "Crane Sovereign",
+     "effects": [
+      {
+       "type": "summon",
+       "group": "grandmaster_crane"
+      }
+     ]
+    },
+    {
+     "label": "Fox Regent",
+     "effects": [
+      {
+       "type": "summon",
+       "group": "grandmaster_fox"
+      }
+     ]
+    },
+    {
+     "label": "Lantern Judge",
+     "effects": [
+      {
+       "type": "summon",
+       "group": "grandmaster_lantern"
+      }
+     ]
+    },
+    {
+     "label": "Guardian Hound General",
+     "effects": [
+      {
+       "type": "summon",
+       "group": "grandmaster_hound"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -5751,12 +5788,96 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.orbiting_shield_warden.feature.nine_shields_seal_heaven": {
    "text_sha256": "aa7f962c7e2e18652c361cecf1dcaa505b979109f1f2bb53f9da5a2f2036c7eb",
    "effects": [],
-   "options": null,
+   "options": [
+    {
+     "label": "Sheltered Heaven",
+     "area": {
+      "shape": "cylinder",
+      "size_ft": 40,
+      "placed": true
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 10,
+           "no_opportunity_attacks": true
+          }
+         ]
+        }
+       ],
+       "inside": [
+        {
+         "id": "sheltered_heaven",
+         "who": "ally",
+         "name": "Sheltered Heaven",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "prone",
+            "grappled",
+            "restrained",
+            "forced_movement"
+           ]
+          }
+         },
+         "modifiers": [
+          {
+           "field": "armor_class",
+           "operation": "ADD",
+           "value": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Imprisoning Earth",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "STR_OR_CHA",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "shield_imprisoned",
+         "duration": "concentration",
+         "repeat_save": {
+          "ability": "STR_OR_CHA",
+          "when": "end"
+         }
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_end_of_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -5784,7 +5905,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.painting_cultivator.feature.painted_prison": {
    "text_sha256": "79ca36ea6a12e0adbd01de3f7d9a5396f660ffcd2037aba7eb4371e13ea56567",

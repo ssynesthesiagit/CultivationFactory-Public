@@ -90,6 +90,25 @@ def owned_features(sheet: dict[str, Any]) -> list[dict[str, Any]]:
     return [row for row in rows if row["stage"] != "Refined" or row["id"] == chosen]
 
 
+_HP_RAISED = re.compile(r"(?:hit points?(?: maximum)?|hp) (?:increase|bonus)[^.]*? becomes \**(twice|three times|2\s*×|3\s*×)", re.IGNORECASE)
+
+
+def raised_hp(sheet: dict[str, Any], pb: int) -> int:
+    """The Hit Points an owned Refined expression adds above the Foundation's saved contribution, where it prints
+    "the Hit Point increase becomes twice (or three times) your Proficiency Bonus"."""
+    saved = ((sheet.get("foundation") or {}).get("mechanics") or {}).get("hp_maximum_modifiers")
+    if not saved:
+        return 0
+    for row in owned_features(sheet):
+        found = _HP_RAISED.search(" ".join(str(value) for value in row["fields"].values()))
+        if found:
+            from stage2.formulas import evaluate_formula
+
+            times = 3 if found[1].lower().startswith(("three", "3")) else 2
+            return max(0, times * pb - sum(evaluate_formula(m["formula"]["root"], {"pb": pb}).value for m in saved))
+    return 0
+
+
 def iter_all_features() -> list[tuple[str, dict[str, Any], dict[str, Any]]]:
     """(foundation_id, record, feature) for every printed feature of every verified Foundation."""
     return [
