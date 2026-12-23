@@ -7,5 +7,5 @@ export function markActive(element, active) {
   const tag = element.ownerDocument.createElement("span");
   tag.className = "choice-active-tag";
   tag.textContent = "Active";
-  (element.querySelector(".arow-flags") || element.querySelector("b") || element.querySelector("span") || element).appendChild(tag);
+  (element.querySelector("b") || element.querySelector("span") || element).appendChild(tag);
 }

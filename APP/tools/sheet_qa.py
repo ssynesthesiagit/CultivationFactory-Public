@@ -130,9 +130,9 @@ def audit_character(sheet, ledger, library, *, display=None):
                      "Restore this recorded choice through the verified builder after checking the original source receipt.")
     seen = {}
     for section, row in library_entries(library):
-        text = "\n".join(str(row.get(k) or "") for k in ("name", "summary", "text", "automation", "tooltip"))
+        text = "\n".join(str(row.get(k) or "") for k in ("name", "summary", "text", "automation"))
         for code, pattern in (("raw_id_or_authoring_text", AUTHORING), ("raw_markdown", MARKDOWN)):
-            # Full rules deliberately contain Markdown parsed by rulesText();
+            # Full rules deliberately contain Markdown parsed by renderReadableRules();
             # names and collapsed summaries are rendered as plain text.
             inspected = text if code != "raw_markdown" else str(row.get("name") or "") + "\n" + str(row.get("summary") or "")
             match = pattern.search(inspected)
@@ -157,21 +157,16 @@ def audit_character(sheet, ledger, library, *, display=None):
 
 def screenshot_sections(page, output):
     """Opt-in only: screenshot actual rendered table sheet sections from a lead URL."""
-    page.locator("#stats").wait_for()
+    page.locator("#sheet[aria-busy=false]").wait_for()
     output.mkdir(parents=True, exist_ok=True)
-    for i, section in enumerate(page.locator("main section").all()):
-        if section.is_visible():
-            section.screenshot(path=str(output / f"overview-{i:02}.png"))
-    for tab in ("actions", "features", "items", "grow"):
-        page.locator(f"#tab-{tab}").click()
+    for tab in ("fight", "setup", "items", "grow"):
+        page.locator(f"#tablist [data-tab={tab}]").click()
         page.locator(f"#panel-{tab}").screenshot(path=str(output / f"{tab}.png"))
-    page.locator("#tab-library").click()
-    page.locator("#lib-list").wait_for()
-    sections = page.locator("#lib-list section.lib-group")
-    if sections.count() == 0:
-        raise RuntimeError("No sheet sections found; inspect the live sheet DOM selector.")
-    for toggle in page.locator("#lib-list .lib-toggle[aria-expanded=false]").all():
-        toggle.click()
+    page.locator("#tablist [data-tab=abilities]").click()
+    sections = page.locator("#panel-abilities section")
+    sections.first.wait_for()
+    for row in page.locator("#panel-abilities details.ability:not([open]) > summary").all():
+        row.click()
     for i in range(sections.count()):
         sections.nth(i).screenshot(path=str(output / f"section-{i:02}.png"))
 

@@ -1,10 +1,11 @@
-// SHEETPICK1: the pop-out sheet's load failure and character picker (static/tabletop/sheet.js).
-// sheet.js runs main() on import, so this test pulls showPicker and fetchJson out of its source and runs them
-// in a vm with a small fake DOM and a controlled fetch. Real error-text.js is used for every message.
+// SHEETPICK1: the pop-out sheet's load failure (static/tabletop/sheet.js) and its character list (sheet-list.js).
+// sheet.js runs main() on import, so fetchJson is pulled out of its source and run in a vm with a controlled fetch;
+// the list is the shipped module, with a small fake DOM. Real error-text.js is used for every message.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
+import {showList} from "../static/tabletop/sheet-list.js";
 import {playerError, sheetLoadMessage, SHEET_NOT_INSTALLED_MESSAGE} from "../static/tabletop/error-text.js";
 
 const sheetSource = fs.readFileSync(new URL("../static/tabletop/sheet.js", import.meta.url), "utf8");
@@ -21,6 +22,7 @@ class El {
   addEventListener() {}
   append(...kids) { for (const kid of kids) { if (kid instanceof El) kid.parentElement = this; this.children.push(kid); } }
   replaceChildren(...kids) { this.children = []; this.append(...kids); }
+  before(node) { node.parentElement = this.parentElement; this.parentElement.children.splice(this.parentElement.children.indexOf(this), 0, node); }
   remove() { if (this.parentElement) this.parentElement.children = this.parentElement.children.filter(c => c !== this); this.parentElement = null; }
   get textContent() { return this.children.map(c => (c instanceof El ? c.textContent : c)).join(""); }
   set textContent(value) { this.children = [String(value)]; }
@@ -51,14 +53,14 @@ function makeContext(fetchImpl) {
     return el;
   };
   const ctx = {
-    h, $, playerError, URL, URLSearchParams, console,
-    location: {href: "http://factory.test/tabletop/sheet?project=none", pathname: "/tabletop/sheet", search: "?project=none"},
-    CharacterSearch: {matches: (query, texts) => !query || texts.some(t => t.toLowerCase().includes(String(query).toLowerCase()))},
+    playerError,
     fetch: (url, options) => fetchImpl(url, options),
   };
   vm.createContext(ctx);
-  vm.runInContext(`${fnSource("async function fetchJson")}\n${fnSource("async function showPicker")}\n;showPicker`, ctx, {filename: "sheet.js"});
-  return {ctx, body: $("body")};
+  vm.runInContext(`${fnSource("async function fetchJson")}\n;fetchJson`, ctx, {filename: "sheet.js"});
+  globalThis.location = {pathname: "/tabletop/sheet"};
+  const fetchJson = vm.runInContext("fetchJson", ctx);
+  return {fetchJson, body: $("sheet"), showList: message => showList({h, $, fetchJson}, message)};
 }
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
@@ -69,8 +71,7 @@ const LIST = [
 
 test("the sheet's not-installed answer gets the sheet line, not the fight wording", async () => {
   const body = {error: {code: "COMBAT_CONTENT_NOT_READY", message: "That character is not installed on this machine."}};
-  const {ctx} = makeContext(async () => ({ok: false, status: 404, json: async () => body}));
-  const fetchJson = vm.runInContext("fetchJson", ctx);
+  const {fetchJson} = makeContext(async () => ({ok: false, status: 404, json: async () => body}));
   let caught = null;
   try { await fetchJson("/api/tabletop/characters/x/sheet"); } catch (error) { caught = error; }
   assert.ok(caught, "fetchJson should reject a 404");
@@ -89,9 +90,8 @@ test("other sheet load failures keep the generic line", () => {
 
 test("the picker shows Loading characters… until the list arrives, then the list", async () => {
   let resolveList;
-  const {ctx, body} = makeContext(() => new Promise(resolve => { resolveList = resolve; }));
-  const showPicker = vm.runInContext("showPicker", ctx);
-  const done = showPicker("Could not load this character. Choose another:");
+  const {showList, body} = makeContext(() => new Promise(resolve => { resolveList = resolve; }));
+  const done = showList("Could not load this character. Choose another:");
   await flush();
   let text = body.textContent;
   assert.match(text, /Choose another:/);
@@ -103,12 +103,13 @@ test("the picker shows Loading characters… until the list arrives, then the li
   const links = body.querySelectorAll("ul a");
   assert.equal(links.length, 2);
   assert.match(links[0].attributes.href, /project=ann-1/);
-  assert.match(links[1].textContent, /Bo — CL 1/);
+  assert.match(links[1].textContent, /Bo.*CL 1/);
+  assert.equal(body.querySelectorAll("input").length, 1, "a search box");
 });
 
 test('the picker says how to retry after a network failure', async () => {
-  const {ctx, body} = makeContext((async () => { throw new TypeError("Failed to fetch"); }));
-  await vm.runInContext("showPicker", ctx)("Choose another:");
+  const {showList, body} = makeContext((async () => { throw new TypeError("Failed to fetch"); }));
+  await showList("Choose another:");
   const text = body.textContent;
   assert.match(text, /Could not load the character list\. Reload the page to try again\./);
   assert.doesNotMatch(text, /Loading characters…/);

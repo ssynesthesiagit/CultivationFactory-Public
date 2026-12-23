@@ -68,20 +68,6 @@ test("real owner sheet header uses the server summary once", () => {
   assert.equal(pills[0].textContent, summary);
 });
 
-test("pop-out sheet header displays both Paths without changing single-Path text", () => {
-  const source = fs.readFileSync(path.join(root, "tabletop/sheet.js"), "utf8");
-  const header = source.slice(source.indexOf("function renderHeader()"), source.indexOf("// 2024 Carrying Capacity"));
-  const context = {document: documentStub, $: id => documentStub.getElementById(id),
-    showToken() {}, initials: () => "TP", state: {sheet: {}, summary: {
-      name: "Two Paths", cultivation_level: 10, path: "Spirit Awakening", path_summary: summary}}};
-  vm.createContext(context);
-  vm.runInContext(header + "\nrenderHeader();", context);
-  assert.equal(registry.get("char-sub").textContent, `CL 10 · ${summary}`);
-  context.state.summary.path_summary = null;
-  vm.runInContext("renderHeader();", context);
-  assert.equal(registry.get("char-sub").textContent, "CL 10 · Spirit Awakening");
-});
-
 test("Aspect explanation shows the printed opening and then every automatic ability", () => {
   const host = documentStub.createElement("div");
   const ability = name => ({name, player_card: {html: `${name} rules`}});

@@ -78,7 +78,7 @@
 .tt-hovercard .tc-note, .tt-hovercard .tc-terms p { font-size: 11.5px; color: var(--muted, #b9c2bb); }
 .tt-hovercard .tc-terms { border-top: 1px solid var(--line, #5a5050); margin-top: 5px; padding-top: 4px; }
 .tt-hovercard .tc-pending { font-style: italic; color: var(--warn, #e0b25a); }
-/* The table's own refusal, first on the card of a greyed row (sheet.js explainUnavailable): why it cannot be used. */
+/* The table's own refusal, first on the card of a greyed row (sheet-tips.js tipCard): why it cannot be used. */
 .tt-hovercard .tip-unavailable {
   margin: 0 0 6px;
   padding: 3px 6px;

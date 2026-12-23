@@ -1,6 +1,6 @@
 // powering_picker.js
 // Optimistic, debounced, in-order batched saves for the "Which pool pays" sheet dropdowns
-// (owner 2026-09-25, Q19). Consumed by sheet.js's powering panel (renderPowering).
+// (owner 2026-09-25, Q19). Consumed by the character sheet's Set up tab (sheet-setup.js).
 //
 // A multi-Path character has more than one cultivation pool (Qi, Stamina, ...) and the player
 // picks which pool powers each choosable ability. The pool is baked into the ability's printed
@@ -18,10 +18,10 @@
 //  * If the server rejects, the un-acked edits roll back to the last saved choice and the sheet
 //    republishes the saved dropdowns; `toast` reports the clear failure message.
 //
-// sheet.js drives it like this: renderPowering reads picker.choices for the selected pool; a
+// sheet-setup.js drives it like this: it reads picker.choices for the selected pool; a
 // dropdown change calls picker.set(); "Set all to ..." calls picker.setAll(); on a successful save
 // it schedules a single debounced reloadSheet (so the action list's printed costs catch up once),
-// and on rollback it calls renderPowering() to undo the optimistic picks.
+// and on rollback it draws the rows again to undo the optimistic picks.
 
 export const POWERING_DEBOUNCE_MS = 300;
 

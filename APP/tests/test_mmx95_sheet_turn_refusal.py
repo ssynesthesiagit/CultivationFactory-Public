@@ -261,7 +261,7 @@ def _toggle_action(engine, needle):
 
 def test_the_real_augment_toggle_turns_it_on_and_off():
     """What a sheet press actually submits, in both directions, on the real engine: the augment's own
-    free toggle candidate. The sheet advertises "turn on or off" (sheet.js:480), so a press is a
+    free toggle candidate. The sheet advertises "turn on or off", so a press is a
     toggle and nothing else -- no cast, and no second press of the ability it augments."""
     from combat import loadout
     from combat.gate2_runtime_models import ActionIntent

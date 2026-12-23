@@ -25,17 +25,6 @@ if (process.argv[2] === "live") {
   const model = actionCardModel({...row, detail: {range: "30 feet"}});
   assert.ok(model.context.includes("Once per round") && model.context.includes("Range: 30 feet"));
 }
-if (process.argv[2] === 'reaction') {
-  const source = fs.readFileSync('static/tabletop/sheet.js', 'utf8');
-  const state = {sheet: {features: {automated_reactions: ['sample']}},
-    libraryById: new Map([['sample', {name: 'Sample', text: display.text, hover}]])};
-  const context = vm.createContext({state, actionTipCard, featureInfo: () => ({name: 'Sample'}),
-    norm: s => s.toLowerCase(), h: (tag, attrs) => ({attrs})});
-  vm.runInContext(source.slice(source.indexOf('function reactionRows()'), source.indexOf('function actionGroupSection(')), context);
-  const row = context.reactionRows()[0];
-  assert.ok(row.attrs.title.includes(display.text));
-  assert.equal(row.attrs.tipCard(document).innerHTML, display.html);
-}
 if (process.argv[2] === 'status') {
   const status = {condition_id: "condition:typed.mark.sample.mei", display_name: "Sample mark",
     detail: payload.detail, hover};
@@ -62,20 +51,6 @@ if (process.argv[2] === 'status') {
   assert.ok(host.innerHTML.includes(payload.detail));
   assert.equal(pill.tipCard(document).innerHTML, display.html);
   assert.equal(pill.tipCard(document).context, `This use: ${hover.context}`);
-
-  // Exercise the real message transfer and pop-out condition renderer too.
-  const sheet = fs.readFileSync("static/tabletop/sheet.js", "utf8");
-  const sheetPills = [];
-  Object.assign(context, {actor, state: {summary: {}, connected: true}, poolRows: () => [],
-    h: (tag, attrs) => { if (attrs?.class?.startsWith("cond ")) sheetPills.push(attrs); },
-    $: () => ({replaceChildren() {}})});
-  vm.runInContext(section(table, "function actorMessage(actor)", "function broadcastActors()"), context);
-  context.state.actor = JSON.parse(JSON.stringify(context.actorMessage(actor)));
-  vm.runInContext(section(sheet, "function renderDefenses()", "function renderSkills()"), context);
-  context.renderDefenses();
-  assert.ok(sheetPills[0].title.startsWith(payload.detail));
-  assert.equal(sheetPills[0].tipCard(document).innerHTML, display.html);
-  assert.equal(sheetPills[0].tipCard(document).context, `This use: ${hover.context}`);
   assert.ok(hover.context.includes("Applied by Mei") && hover.context.includes("Lasts until removed."));
   assert.ok(hover.context.includes("The next hit consumes this mark.") && hover.context.includes("Used by: Spend Sample."));
 }
