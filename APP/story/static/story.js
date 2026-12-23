@@ -69,9 +69,10 @@ function threshold() {
   const life = one => {
     const line = el("li", {}, el("a", { className: "life", href: `#${one.id}` },
       el("span", { className: "hanzi", lang: "zh-Hant" }, one.hanzi), el("span", { className: "life-text" }, el("strong", {}, one.name),
-        el("span", {}, one.state === "dead" ? `${one.background}. Died at ${one.place}.` : `${one.background}, at ${one.place}`),
+        el("span", {}, one.state === "dead" ? `${one.background}. Died at ${one.place}.` : `${one.background}, at ${one.place}${one.once ? `. Once ${one.once}` : ""}`),
         one.last && one.state !== "dead" && el("span", { className: "life-last" }, one.last))),
-      el("button", { type: "button", className: "quiet", ariaLabel: `Delete ${one.name}`, onclick: () => line.replaceChildren(...sure) }, "Delete"));
+      el("button", { type: "button", className: "quiet", ariaLabel: `Delete ${one.name}`, onclick: () => line.replaceChildren(...sure) }, "Delete"),
+      ...one.returns ? [el("div", { className: "returns" }, el("p", {}, "This soul reached the Foundation Realm. It comes round again."), button("Find a body", () => again(one.id), "primary"))] : []);
     const whole = [...line.children], wrong = el("p", { className: "wrong", role: "alert" });
     const sure = [el("div", { className: "sure" }, el("p", {}, `Delete ${one.name}? You can't play them again. The world keeps what they did.`), wrong, el("div", { className: "act-row" },
       button("Delete", async () => {
@@ -97,25 +98,27 @@ function threshold() {
 
 const COST = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 }, POINTS = 27;
 
-/** One drawn life, whose scores the player may buy anew. ``spent``: the scores already bought, kept when only the background changes. */
-async function birth(background = "", spent = null) {
+const again = id => { location.hash = `again-${id}`; };
+
+/** One drawn life, whose scores the player may buy anew. ``spent``: the scores already bought, kept when only the background changes. ``past``: the dead one whose soul wakes in it. */
+async function birth(background = "", spent = null, past = null) {
   let { bought, rise, rises, ...life } = await call(`/draw?region=empire${background ? `&background=${encodeURIComponent(background)}` : ""}`);
   document.body.dataset.view = "birth";
   const name = el("input", { id: "name", value: life.name, maxLength: 40, autocomplete: "off", spellcheck: false });
   const beside = el("select", { id: "beside" }, el("option", { value: "" }, "Alone"),
     home.lives.filter(one => one.state !== "dead" && one.trial === "waiting").map(one => el("option", { value: one.party }, `Beside ${one.name}`)));
-  const kinds = el("select", { id: "background", onchange: event => birth(event.target.value, spent) }, el("option", { value: "" }, "Any background"),
+  const kinds = el("select", { id: "background", onchange: event => birth(event.target.value, spent, past) }, el("option", { value: "" }, "Any background"),
     home.backgrounds.map(one => el("option", { value: one, selected: one === background }, one)));
   const wrong = el("p", { className: "wrong", role: "alert" });
-  const begin = button("Begin this life", async () => {
+  const begin = button(past ? "Open your eyes" : "Begin this life", async () => {
     slip.classList.add("stamped");
-    begin.disabled = again.disabled = true;
+    begin.disabled = other.disabled = true;
     try {
-      const [made] = await Promise.all([call("/lives", { life: { ...life, name: name.value.trim() || life.name }, party: Number(beside.value) || null }), new Promise(done => setTimeout(done, 700))]);
+      const [made] = await Promise.all([call("/lives", { life: { ...life, name: name.value.trim() || life.name }, party: Number(beside.value) || null, past: past?.id }), new Promise(done => setTimeout(done, 700))]);
       location.hash = made.player;
-    } catch (problem) { wrong.textContent = problem.message; begin.disabled = again.disabled = false; slip.classList.remove("stamped"); }
+    } catch (problem) { wrong.textContent = problem.message; begin.disabled = other.disabled = false; slip.classList.remove("stamped"); }
   }, "primary");
-  const again = button("Draw another life", () => birth(kinds.value));
+  const other = button(past ? "Look for another body" : "Draw another life", () => birth(kinds.value, null, past));
   const field = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
   const slip = el("section", { className: "slip", ariaLabel: "Trial candidate slip" },
     el("div", { className: "slip-name", lang: "zh-Hant", ariaHidden: "true" }, [...life.hanzi].map(one => el("span", {}, one))),
@@ -146,7 +149,8 @@ async function birth(background = "", spent = null) {
   }
   settle();
   page.replaceChildren(el("section", { className: "birth" },
-    el("div", { className: "birth-head" }, el("h1", {}, "You are born a mortal"), el("p", {}, "Nobody chooses where they are born. Take the life on the slip, or draw another. The 27 points in the six scores are yours to move.")),
+    el("div", { className: "birth-head" }, ...past ? [el("h1", {}, `You were ${past.name}`), el("p", {}, "You drank the bowl of forgetting and spilled all of it. Whoever is on this slip died tonight, and nobody has covered the face yet. You will remember everything and carry nothing. The 27 points in the six scores are yours to move.")]
+      : [el("h1", {}, "You are born a mortal"), el("p", {}, "Nobody chooses where they are born. Take the life on the slip, or draw another. The 27 points in the six scores are yours to move.")]),
     slip,
     el("div", { className: "birth-facts" },
       el("div", { className: "points-row" }, left, button("Set all to 8", () => { for (const { key } of rows) bought[key] = 8; spent = bought; settle(); }, "quiet")),
@@ -156,7 +160,7 @@ async function birth(background = "", spent = null) {
       el("dl", {}, hp, field("Trained in", life.trained.join(", ")),
         field(`Insight: ${life.insight.name}`, life.insight.text), field("Carries", life.equipment.join(", ")))),
     el("div", { className: "birth-how" }, el("label", { htmlFor: "background" }, "Background", kinds), el("label", { htmlFor: "beside" }, "Start", beside)),
-    el("div", { className: "birth-act" }, wrong, again, begin)));
+    el("div", { className: "birth-act" }, wrong, other, begin)));
   scrollTo(0, 0);
 }
 
@@ -245,8 +249,8 @@ function choices() {
 
 /** One choice. The one the character's Dao pulls to, and the one from its shadow, carry its hexagram. */
 function choice(text, { dao, shadow }) {
-  const one = button(text, () => send("you", text), "choice"), pull = { [shadow]: ["shadow", "Its shadow"], [dao]: ["dao-pull", "Your Dao"] }[text];
-  if (pull) { one.classList.add(pull[0]); one.replaceChildren(hexagram(pull[0] === "shadow" ? view.way.dark : view.way.lines), el("span", {}, el("span", { className: "pull-name" }, pull[1]), text)); }
+  const one = button(text, () => send("you", text), "choice"), pull = { [shadow]: ["shadow", "Its shadow"], [dao]: ["dao-pull", view.way ? "Your Dao" : `The Dao of ${view.soul.past?.name}`] }[text], way = view.way || view.soul.past?.way;
+  if (pull) { one.classList.add(pull[0]); one.replaceChildren(hexagram(pull[0] === "shadow" ? way.dark : way.lines), el("span", {}, el("span", { className: "pull-name" }, pull[1]), text)); }
   return one;
 }
 
@@ -263,7 +267,7 @@ function board() {
   createViewerStore({ viewId: seat, storage: sessionStorage }).bindPlayer(match, [actor]); // the board need not ask who plays whom
   const on = button("Let the rest play out", () => { shut(); send("fight", ""); });
   const cover = el("section", { id: "board", ariaLabel: "The board" }, el("header", {}, title, on, button("Leave the board", shut)),
-    el("iframe", { title: "The board", src: `/${wide.matches ? "tabletop" : "play"}?match=${match}&view=${seat}` }));
+    el("iframe", { title: "The board", src: `/tabletop?match=${match}&view=${seat}` }));
   history.pushState("board", "");
   document.body.append(cover);
   const look = async () => {
@@ -375,7 +379,7 @@ const sentence = text => text[0].toUpperCase() + text.slice(1);
 function rolled(roll) {
   return el("div", { className: `roll ${roll.passed ? "passed" : "failed"}` }, el("span", { className: "die" }, icon("die"), el("b", {}, roll.kept)),
     el("p", {}, el("strong", {}, `${roll.skill} ${roll.total}, needed ${roll.dc}. ${roll.passed ? "Success." : "Failure."}`), " ",
-      sentence(roll.text.split("At stake: ")[1]), roll.dice.length > 1 ? ` Rolled ${roll.dice.join(" and ")} with ${roll.edge}.` : ""));
+      sentence(roll.text.split("At stake: ")[1]).replace(/[^.!?]$/, "$&."), roll.dice.length > 1 ? ` Rolled ${roll.dice.join(" and ")} with ${roll.edge}.` : ""));
 }
 
 /** Paragraphs in which every person, place and thing you know can be opened. */
@@ -423,7 +427,8 @@ function now(live) {
 function composer() {
   const you = view.you, instead = document.querySelector("#instead");
   let inside = null;
-  if (you.state === "dead") inside = [el("p", {}, `${you.name} is dead. The world keeps what they did.`), button("Begin another life", () => { location.hash = ""; }, "primary")];
+  if (view.soul.returns) inside = [el("p", {}, `${you.name} is dead. But a soul from the Foundation Realm comes round again: somewhere tonight somebody has just died, and the body is still warm.`), button("Find a body", () => again(you.id), "primary")];
+  else if (you.state === "dead") inside = [el("p", {}, `${you.name} is dead. The world keeps what they did.`), button("Begin another life", () => { location.hash = ""; }, "primary")];
   else if (you.dying) inside = [el("p", {}, `${you.name} is dying. Each roll of 10 or more is a success. Three successes and the bleeding stops, three failures and this life is over.`),
     el("p", { className: "tally" }, `Successes ${you.dying.good} of 3. Failures ${you.dying.bad} of 3.`), button("Hold on", () => send("cling", ""), "primary")];
   else if (you.trial === "weighing") inside = [el("p", {}, you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."), button("Hear what it says", () => send("weigh", ""), "primary")];
@@ -529,6 +534,17 @@ function arts(idle) {
       el("ul", {}, open.map(one => art(one, button("Practise it", () => send("practise", one.name)))))) : null];
 }
 
+/** What somebody in the Foundation Realm can do for the life after this one. */
+function leaving() {
+  const things = view.you.items.map(item => el("label", { className: "tick" }, el("input", { type: "checkbox", name: "thing", value: item.id }), item.name));
+  const gold = el("input", { id: "gold", type: "number", min: 0, max: Math.floor(view.you.coin / 100), placeholder: 0, inputMode: "numeric" }), where = el("input", { id: "where", required: true, autocomplete: "off", placeholder: "Under the third stone of the well" });
+  return el("section", { className: "group" }, el("h3", {}, "The life after this one"),
+    el("p", {}, "When this body dies, your soul wakes in another. It remembers everything and carries nothing. What you hide, only you will know of."),
+    view.soul.tablet ? el("div", { className: "entry" }, el("p", {}, "A jade tablet takes ten hours to write, once in a life. Whoever has qi and reads it gains 5d100 attainment from the first half and 10d100 from the rest."), button("Write a jade tablet", () => send("inscribe", ""))) : null,
+    el("form", { className: "entry", onsubmit: event => { event.preventDefault(); const all = [...event.target.querySelectorAll(":checked")].map(one => one.value); if (all.length || Number(gold.value)) send("hide", `${all.join(",")} | ${gold.value} | ${where.value.trim()}`); } },
+      el("fieldset", {}, el("legend", {}, "Hide something here"), things), el("label", { htmlFor: "gold" }, "Gold taels"), gold, el("label", { htmlFor: "where" }, "Where exactly"), where, el("button", {}, "Hide it")));
+}
+
 function you() {
   const one = view.you, idle = !document.querySelector("#composer").hidden && one.trial !== "climbing" && !one.errand && !one.storm;
   return [el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, [...one.hanzi].map(sign => el("span", {}, sign))),
@@ -542,16 +558,21 @@ function you() {
   ...view.arts ? arts(idle) : [],
   el("p", {}, el("strong", {}, one.purse), " in the purse"),
   group("Carrying", one.items.map(item => row(item)), "Nothing."),
+  ...idle && view.standing?.needed > view.standing?.attained ? view.soul.tablets.map(tablet => el("section", { className: "group" }, el("h3", {}, tablet.name),
+    el("p", {}, `Reading ${tablet.part} takes ten hours and brings ${tablet.dice} attainment. What goes beyond your next level is lost.`), button("Read it", () => send("tablet", String(tablet.id))))) : [],
+  ...idle && view.soul.leaves ? [leaving()] : [],
   el("section", { className: "group" }, el("h3", {}, "Trained in"), el("p", {}, `${one.trained.join(", ")}.`)),
   el("section", { className: "group" }, el("h3", {}, `Insight: ${one.insight.name}`), el("p", {}, one.insight.text)),
   el("section", { className: "group" }, el("h3", {}, "Before"), el("p", {}, `From ${one.home}. ${one.reason}`)),
+  view.soul.past ? el("section", { className: "group my-way" }, hexagram(view.soul.past.way.lines), el("div", {}, el("h3", {}, `The life before: ${view.soul.past.name}`), el("p", {}, view.soul.past.dao), el("p", { className: "muted" }, view.soul.past.end))) : null,
   view.others.length ? group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))) : null];
 }
 
 function here() {
-  const all = view.known.filter(one => one.here);
+  const all = view.known.filter(one => one.here), idle = !document.querySelector("#composer").hidden && !view.you.storm;
   return [el("h2", {}, view.place.name), el("p", {}, view.place.about),
     group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
+    group("Hidden here", view.soul.hidden.filter(one => one.here).map(one => el("li", { className: "entry" }, el("strong", {}, one.things), el("p", {}, `It is ${one.about}. Nobody else knows of it.`), idle && button("Take it back", () => send("unearth", String(one.id)))))),
     group("Lying here", view.known.filter(one => one.kind === "item" && one.at === view.place.name && !one.state).map(one => row(one, one.about))),
     group("Nearby", view.known.filter(one => one.kind === "place" && one.id !== view.place.id && (one.at === view.place.in || one.at === view.place.name)).map(one => row(one)))];
 }
@@ -561,12 +582,13 @@ let looking = "";
 function journal() {
   const list = el("div", { className: "journal-lists" });
   const fill = () => {
-    const match = one => !looking || `${one.name} ${one.about} ${(one.facts || []).join(" ")}`.toLowerCase().includes(looking.toLowerCase());
+    const match = one => !looking || `${one.name || one.things} ${one.about} ${(one.facts || []).join(" ")}`.toLowerCase().includes(looking.toLowerCase());
     const carried = new Set(view.you.items.map(item => item.id));
     const of = kind => view.known.filter(one => one.kind === kind && !carried.has(one.id) && match(one));
     const note = one => one.state || where(one);
     list.replaceChildren(...[
       group("Kept in mind", view.known.filter(one => one.pinned && match(one)).map(one => row(one, one.about))),
+      group("Hidden", view.soul.hidden.filter(match).map(one => el("li", { className: "row" }, el("strong", {}, one.things), el("span", {}, `${one.place}: ${one.about}`)))),
       group("Promises", view.promises.filter(match).map(one => el("li", { className: "row" }, el("strong", {}, one.about), el("span", {}, [one.name, one.state && `${one.state}`].filter(Boolean).join(", "))))),
       group("People", of("person").map(one => row(one, note(one)))), group("Places", of("place").map(one => row(one))),
       group("Powers", of("faction").map(one => row(one))), group("Things", of("item").map(one => row(one, note(one)))),
@@ -601,6 +623,8 @@ async function route() {
   const player = Number(location.hash.slice(1));
   if (player) return play(player);
   home = await call("");
+  const past = home.lives.find(one => one.returns && location.hash === `#again-${one.id}`);
+  if (past) return birth("", null, past);
   threshold();
 }
 await session();

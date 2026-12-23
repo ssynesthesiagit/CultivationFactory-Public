@@ -55,7 +55,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
 
     @app.post("/api/story/lives")
     def begin(body: dict = Body()) -> dict:
-        return table().begin(body["life"], body.get("party"))
+        return table().begin(body["life"], body.get("party"), body.get("past"))
 
     @app.get("/api/story/lives/{player}")
     def see(player: int, before: int | None = None) -> dict:

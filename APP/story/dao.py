@@ -140,9 +140,10 @@ def read(answer: str) -> dict:
 
 
 def pulls(one: dict) -> list[str]:
-    """What each of the four choices is. A Dao takes one of them, and its shadow another once the character has gone far."""
+    """What each of the four choices is. A Dao takes one of them, and its shadow another once the character has gone far.
+    Until somebody who has lived before has a new Dao, the old one still pulls."""
     if not one["data"].get("dao"):
-        return ["CHOICE"] * 4
+        return ["CHOICE"] * 3 + ["DAO" if "past" in one["data"] else "CHOICE"]
     return ["CHOICE", "CHOICE", "DAO", "SHADOW"] if sum(one["data"]["leaned"].values()) >= FAR else ["CHOICE", "CHOICE", "CHOICE", "DAO"]
 
 
@@ -151,7 +152,8 @@ def four(one: dict) -> tuple[str, str]:
     kinds, data = pulls(one), one["data"]
     asked = "\n".join(f"{kind} | I ..." for kind in kinds)
     if "DAO" in kinds:
-        asked = (asked + PULL + (SHADOW if "SHADOW" in kinds else "")).format(**{**aspects()[data["aspect"]], "name": one["name"], "dao": data["dao"]})
+        mine = {"name": one["name"], **(data if data.get("dao") else data["past"])}
+        asked = (asked + PULL + (SHADOW if "SHADOW" in kinds else "")).format(**{**aspects()[mine["aspect"]], "name": mine["name"], "dao": mine["dao"]})
     return asked, "root ::= " + ' "\\n" '.join(f'"{kind} | I " deed' for kind in kinds) + "\ndeed ::= [^\\n.,;:—]+"
 
 

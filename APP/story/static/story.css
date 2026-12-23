@@ -82,6 +82,7 @@ dt { color: var(--cf-muted); }
 .lives ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 0 var(--space-6); }
 .lives li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); align-items: start; padding: var(--space-4) 0; border-top: 1px solid var(--cf-line); }
 .lives li > .quiet { margin-top: calc(-1 * var(--space-2)); }
+.returns { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: var(--space-3) var(--space-4); align-items: center; color: var(--cf-muted); }
 .sure { display: grid; grid-column: 1 / -1; gap: var(--space-3); }
 .life { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: start; color: inherit; text-decoration: none; }
 .life .hanzi { min-width: 1.2em; font-size: var(--text-xl); line-height: 1.15; writing-mode: vertical-rl; }
@@ -223,6 +224,10 @@ dt { color: var(--cf-muted); }
 .ledger ::-webkit-progress-value { background: var(--cf-gold-text); }
 .ledger ::-moz-progress-bar { background: var(--cf-gold-text); }
 .entry { display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-3) 0; border-top: 1px solid var(--cf-line); }
+.entry fieldset { display: grid; justify-items: start; gap: var(--space-1); padding: 0; border: 0; }
+.entry legend { padding: 0; font-weight: 600; }
+.tick { display: flex; gap: var(--space-3); align-items: center; min-height: 32px; }
+.tick input { flex: none; width: 18px; min-height: 0; height: 18px; accent-color: var(--cf-accent); }
 .group details { padding: var(--space-2) 0; border-top: 1px solid var(--cf-line); }
 .group summary { color: var(--cf-muted); cursor: pointer; }
 .group summary strong { color: var(--cf-text); font-weight: 600; }
@@ -299,5 +304,5 @@ button.row:hover strong { color: var(--cf-link-hover); }
   body:not(.side-open) .tabs { display: none; }
   .birth-act { position: static; }
 }
-@media (pointer: coarse) { button, input, select, textarea { min-height: 44px; } }
+@media (pointer: coarse) { button, input:not([type=checkbox]), select, textarea, .tick { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; } }

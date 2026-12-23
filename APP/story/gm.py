@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, book, days, fight, mind, mortal
+from . import arts, book, days, fight, mind, mortal, souls
 from .world import DAY, HOUR, World, clock_label, named, plain
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -58,7 +58,7 @@ TIME | how long the passage took, such as 10 minutes, 2 hours, until dawn (alway
 COIN | character | -2 CC | what for (when coins change hands in the passage: minus when the character pays, plus when they gain; a price, an offer or a debt is no payment, and what the story already shows as paid is not paid again)
 MERIT | character | -3 | what for (when merit in the sect's ledger changes hands: a bribe, a share taken, a gift; a finished duty is written down by the game)
 GO | place name | what a visitor sees there | the town or place it lies in (only if the characters moved)
-PERSON | name, or what the passage calls them, such as the lame ferryman | who they are, age, look, manner | what they want or hide | here, or where they are (everyone new who has a name or matters, also those only spoken of)
+PERSON | name, or what the passage calls them, such as the lame ferryman | who they are (their trade, or their rank if the passage shows that they cultivate), age, look, manner | what they want or hide | here, or where they are (everyone new who has a name or matters, also those only spoken of)
 NAME | what they were called in the RECORDS | their real name (when someone's name comes out)
 LEAVES | name | where they went
 ITEM | name | what it is | who has it now: a name, or here (a thing that fits in the hands; what is only offered still belongs to whoever offers it)
@@ -102,6 +102,31 @@ ARRIVED = """root ::= one " " one (" " one)? "\\n\\n" one " " one " " one (" " o
 HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " skill " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " ("none" | [1-4] "d" ("4" | "6" | "8"))\nskill ::= ' + " | ".join(f'"{name}"' for name in (*mortal.SKILLS, "Cultivation", "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"))
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
+PRESENT = """You read a passage of a story that is told to "you" and answer one question about somebody who is named in it: are they with you when it ends, YES or NO?
+
+""" + "\n\n".join(f"Who: {who}\nPassage: {passage}\nAnswer: {answer}" for who, passage, answer in (
+    ("Hu Lan", "Behind the mill, Hu Lan stands with her back to you and counts sacks. She does not turn round.", "YES"),
+    ("Hu Lan", "\"Hu Lan would know,\" says the boy. \"She buys from everybody.\"", "NO"),
+    ("Hu Lan", "Hu Ting laughs and pours for you both.", "NO"),
+    ("Deng", "Deng takes the lamp and goes down the stair. You hear the door, and then you are alone with the smell of oil.", "NO"),
+    ("Deng", "You turn round. \"You are late,\" says Deng from the doorway.", "YES"),
+    ("Mu Qing", "Mu Qing's bowl is still on the shelf, with her name scratched into it.", "NO"),
+    ("Mu Qing", "The yard is full of steam. Two women wring out a sheet, and one of them is Mu Qing.", "YES")))
+YES = 'root ::= "YES" | "NO"'
+RANKED = """You read a passage of a story and answer one question about somebody in it who was a mortal until now: what are they when it ends?
+new disciple: a sect has taken them in. Their name was read out, they were given its robe, or they live and work there as one of its own.
+loose cultivator: it comes out that they have qi, and they belong to no sect.
+mortal: anything else. They only hope for it, or have failed; they work for a sect or sell to it; somebody else is a disciple; or nothing is said of it.
+
+""" + "\n\n".join(f"Who: {who}\nPassage: {passage}\nAnswer: {answer}" for who, passage, answer in (
+    ("Hu Lan", "Hu Lan counts the coppers twice. \"Your disciples drink on credit,\" she says, \"and the sect pays when it likes.\"", "mortal"),
+    ("Deng", "The deacon calls the names. \"Deng.\" The boy beside you makes a small sound and steps forward, and somebody hangs a grey robe over his arm.", "new disciple"),
+    ("Deng", "\"Tomorrow I will be a disciple,\" says Deng, and falls asleep with his boots on.", "mortal"),
+    ("Old Fei", "The lamp goes out, and Old Fei lights it again without a flint. He looks at his finger, and then at you. \"You saw nothing,\" he says.", "loose cultivator"),
+    ("Mu Qing", "Mu Qing comes down the stair with one shoe. \"They sent me home at the third gate,\" she says.", "mortal"),
+    ("Mu Qing", "You ask after Mu Qing. \"In the dye house,\" says the brother at the desk, \"with the other new ones. She snores.\"", "new disciple")))
+RANKS = 'root ::= "mortal" | "new disciple" | "loose cultivator"'
+TAKEN = re.compile(r"\b(disciples?|dormitor\w+|cultivat\w+|qi|robes?|took|taken|accepted|passed)\b", re.I)
 KEEP, ENOUGH = 12, 24  # lines kept word for word; summarise once this many are waiting
 PAGES, MORE = 5, 2  # pages of the world book that go with the scene, and those the player's words add
 
@@ -209,6 +234,10 @@ class Scene:
     def people(self) -> list[dict]:
         return self.world.things("kind='person' AND place=? AND state NOT IN ('dead','gone') ORDER BY id DESC", self.place["id"])
 
+    def elsewhere(self, text: str) -> list[dict]:
+        """Whoever a text names, and who is not here by the records."""
+        return [one for one in self.world.things("kind='person' AND state='' AND region=? AND place IS NOT ?", self.party["region"], self.place["id"]) if one["name"][0].isupper() and named(one["name"], text)]
+
     def items(self, holder: int) -> list[dict]:
         return self.world.things("kind='item' AND holder=? AND state='' ORDER BY id", holder)
 
@@ -250,6 +279,8 @@ class Scene:
             lines += arts.sheet(one)
         if data.get("dao"):
             lines.append("Their Dao, in one sentence: " + data["dao"])
+        if past := data.get("past"):
+            lines.append(f"They have lived before, as {past['name']}, and nobody knows it. The Dao of that life was: {past['dao']}")
         if known := self.world.notes(one["id"], "fact", 8):
             lines.append("Known: " + "; ".join(known))
         return "\n".join(lines)
@@ -292,6 +323,8 @@ class Scene:
             if one["id"] != self.actor["id"]:
                 out.append("ALSO IN THE PARTY, played by someone else\n" + self.sheet(one))
 
+        if reborn := "past" in self.actor["data"]:
+            out.append(souls.page(self))
         inside = world.thing(place["place"]) if place["place"] else None
         today = days.season(self.land, world.now)
         here = [f"{today['name']}. {today['about']} The sky today: {today['sky']}.",
@@ -332,7 +365,7 @@ class Scene:
             out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits, and record HEARD with its number.\n"
                        + "\n".join(f"- {row['id']}: {row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
         standing = self.land["standing"].get(self.actor["data"]["trial"], {}).get("page")
-        sure = [book.ref(self.books[-1], name) for name in (place["name"], *talked[:2], standing) if name]
+        sure = [book.ref(self.books[-1], name) for name in (place["name"], *talked[:2], standing) if name] + [book.ref("everywhere", "Reincarnation")] * reborn
         self.shown = shown, self.pages([*sure, *world.recall(self.last, meaning, self.books)], PAGES)
         out.append("FROM THE WORLD BOOK: what is true in this land. The records above outrank it. Use what the moment calls for, in your own words. "
                    "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows.\n" + "\n".join(self.shown[1].values()))
@@ -353,7 +386,7 @@ class Scene:
             kind, number = ref[0], int(ref[1:])
             if kind == "t":
                 row = world.thing(number)
-                if row["kind"] in ("player", "party", "promise") or number in shown:
+                if row["kind"] in ("player", "party", "promise", "cache") or number in shown:
                     continue
                 shown.add(number)
                 where = world.thing(row["place"] or row["holder"])
@@ -411,11 +444,11 @@ class Scene:
     # Saving what the game master recorded
 
     def _who(self, name: str) -> dict | None:
-        """A character in the party by any part of their name, or "you"."""
+        """A character in the party by their name or a part of it, or "you". Whoever shares only a family name with them is somebody else."""
         words = set(plain(name).split())
         if words & {"you", "player", "character", "me"}:
             return self.actor
-        return next((one for one in self.players if words & set(plain(one["name"]).split())), None)
+        return next((one for one in self.players if words and (words <= (own := set(plain(one["name"]).split())) or own <= words)), None)
 
     def write(self, records: list[list[str]]) -> list[dict]:
         """Write the records into the world. Returns what the player should be told."""
@@ -463,6 +496,8 @@ class Scene:
             world.change(found["id"], about=about)
         if found["id"] != self.place["id"]:
             self.place = found
+            if fought := self.party["data"].get("fight"):  # whoever they are about to fight is there as well
+                world.change(fought["foe"], place=found["id"])
             marks.append({"type": "go", "text": found["name"]})
         world.learns(self.ids, found["id"])
 
@@ -495,6 +530,22 @@ class Scene:
     def on_name(self, marks, before, name="", *_) -> None:
         if name and (found := self.world.named(before, "person", near=self.place["id"])):
             self.world.change(found["id"], f"Known at first as {before}", name=name)
+
+    def present(self, passage: str, ask) -> None:
+        """Whoever the passage has standing here is here, also if no record says so. ``ask`` puts the question by itself."""
+        for one in self.elsewhere(passage):
+            if ask(PRESENT, f"Who: {one['name']}\nPassage: {passage}\nAnswer:", YES) == "YES":
+                with self.world.saving():
+                    self.on_person([], one["name"])
+
+    def ranks(self, passage: str, ask) -> None:
+        """A mortal in the passage may have been taken in by a sect by now, or turn out to have qi. ``ask`` puts that question by itself."""
+        if TAKEN.search(passage):
+            for one in self.world.things("kind='person' AND state='' AND region=?", self.party["region"]):
+                if one["name"][0].isupper() and named(one["name"], passage) and not mind.level(one):
+                    if "mortal" not in (rank := ask(RANKED, f"Who: {one['name']}\nPassage: {passage}\nAnswer:", RANKS)):
+                        with self.world.saving():
+                            self.world.change(one["id"], f"By now a {rank}", about=f"{rank.capitalize()}. {one['about']}")
 
     def on_leaves(self, marks, name, where="", *_) -> None:
         if found := self.world.named(name, "person", near=self.place["id"]):

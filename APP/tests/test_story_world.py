@@ -5,7 +5,7 @@ from types import SimpleNamespace as Some
 import pytest
 
 from character_creation.creative_controller.seeded_picker import decided_option
-from story import arts, book, dao, days, gm, mind, models, mortal, realm, standing, table, trial
+from story import arts, book, dao, days, fight, gm, mind, models, mortal, realm, souls, standing, table, trial
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -79,8 +79,9 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
             return ""
-        if "Before anything is told" in talk[-1] and coming != "FIGHT" or system == realm.JUDGE and coming != "FACED":
-            return "NO"
+        for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal")):
+            if system == judge and coming != said:
+                return otherwise
         if "\nFACES |" in talk[-1] and coming not in ("BEGAN", "PAST", "FACES"):
             raise OSError
         prompts.append("\n".join(talk))
@@ -103,8 +104,8 @@ def play(tmp_path, monkeypatch):
         game = table.Table(tmp_path, Sheets())
         asked, left = prompts, script
 
-        def born(self, *answers, party=None):
-            return self._run(answers or ("A gate.", "A cart.", "TIME | 5 minutes"), lambda: self.game.begin(mortal.draw("empire"), party))
+        def born(self, *answers, party=None, past=None):
+            return self._run(answers or ("A gate.", "A cart.", "TIME | 5 minutes"), lambda: self.game.begin(mortal.draw("empire"), party, past))
 
         def act(self, who, *answers, kind="you", text="I act."):
             self._run(answers, lambda: self.game.play(who["party"], who["player"], text, kind))
@@ -137,13 +138,13 @@ def test_every_background_draws_a_complete_mortal():
 
 def test_what_is_recorded_is_still_there_after_a_restart(play, tmp_path):
     who = play.born()
-    purse = play.game.world.thing(who["player"])["data"]["coin"]
-    play.act(who, "Wen Tao sells you a bell.", "TIME | 2 hours\nCOIN | you | -1 CC | a bell\nPERSON | Wen Tao | bell seller, blind in one eye | sells stolen bells | here\n"
+    purse, kin = play.game.world.thing(who["player"])["data"]["coin"], play.game.world.thing(who["player"])["name"].split()[0] + " Dahu"
+    play.act(who, "Wen Tao sells you a bell.", f"PERSON | {kin} | a cousin | | here\nTIME | 2 hours\nCOIN | you | -1 CC | a bell\nPERSON | Wen Tao | bell seller, blind in one eye | sells stolen bells | here\n"
                                                "ITEM | cracked bell | rings flat | you\nFACT | Wen Tao | knows every barge by its sound\nFACT | Wen Tao | a bell seller who is blind in one eye\nPROMISE | you | bring Wen Tao his brother's letter | dawn")
     again = table.Table(tmp_path, play.game.world.bodies)
     seen = again.view(who["party"], who["player"])
     wen = next(one for one in seen["known"] if one["name"] == "Wen Tao")
-    assert wen["facts"] == ["knows every barge by its sound"] and wen["here"] and "stolen" not in str(seen["known"])
+    assert kin in [one["name"] for one in seen["known"]] and wen["facts"] == ["knows every barge by its sound"] and wen["here"] and "stolen" not in str(seen["known"])
     assert "cracked bell" in [item["name"] for item in seen["you"]["items"]] and seen["you"]["coin"] == purse - 1
     scene = gm.Scene(again.world, who["party"], who["player"])
     prompt = scene.page(None) + scene.brought("I look for the bell seller.", None)
@@ -458,6 +459,44 @@ def test_heaven_tries_whoever_reaches_a_new_realm_with_what_they_have_done(play,
     assert seen["you"]["level"] == 5 and seen["arts"]["foundation"]["name"] == "Still Lake" and "the Still Lake. It is calm." in play.asked[-2] and "open" not in seen["you"]
 
 
+def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_it_hid(play, monkeypatch):
+    who, world = disciple(play, dao="You count what others drop.", leaned={"dao": 0, "shadow": 0}, read=0, light=["1d6"], coin=700)
+    name, told = world.thing(who["player"])["name"], ("Done.", "TIME | 1 minute")
+    lamp = next(item["id"] for item in play.game.view(who["party"], who["player"])["you"]["items"])
+    with world.saving():
+        world.feels(world.add("person", "Ma Wen", "A porter.", region="empire"), who["player"], 4, "They carried him home.")
+        world.happened(f"{name} sold the wet grain as dry.", place=world.thing(who["player"])["place"], region="empire", about=[who["player"]])
+    next(iter(world.bodies.kept.values()))["level"] = 5
+    seen = play.act(who, *told, kind="inscribe", text="")
+    tablet = next(item["id"] for item in seen["you"]["items"] if "jade tablet" in item["name"])
+    seen = play.act(who, *told, kind="hide", text=f"{lamp},{tablet} | 3 | under the third stone")
+    assert seen["you"]["coin"] == 400 and seen["soul"]["hidden"][0]["here"] and not {lamp, tablet} & {item["id"] for item in seen["you"]["items"]}
+    with world.saving():
+        scene = gm.Scene(world, who["party"], who["player"])
+        scene.dies(scene.actor, "a fall from the terrace")
+    assert play.game.lives()[0]["returns"] and play.game.view(who["party"], who["player"])["soul"]["returns"]
+
+    new = play.born("The terrace. Cold hands.", "A cloth is lifted.", "TIME | 5 minutes", past=who["player"])
+    asked, seen = "\n".join(play.asked[-3:]), play.game.view(new["party"], new["player"])
+    assert all(each in asked for each in ("a fall from the terrace", "You count what others drop.", "They carried him home", "sold the wet grain", "under the third stone"))
+    assert (seen["you"]["level"], seen["you"]["light"], seen["soul"]["past"]["name"]) == (0, ["1d6"], name) and not seen["soul"]["hidden"][0]["here"]
+    assert "Ma Wen" not in str(seen["you"]) and not play.game.view(who["party"], who["player"])["soul"]["returns"]
+    seen = play.act(new, "You wake.", "DAO | I count the coins again.", "TIME | 1 minute", kind="sleep")
+    assert "In the night they were " + name in play.asked[-3] and seen["lines"][-1]["data"]["dao"] and "You count what others drop." in play.asked[-2]
+
+    with world.saving():
+        life = world.thing(new["player"])["data"] | {"trial": "disciple", "path": "Qi Cultivation", "aspect": "Way of Air", "dao": "You look away.", "leaned": {"dao": 0, "shadow": 0}, "read": 0, "vow": {"arts": []}}
+        world.change(new["player"], data={key: value for key, value in life.items() if key != "vow"} | {"project": world.bodies.build({"name": "New", "data": life})})
+    seen = play.act(new, "Stones.", "TIME | 5 minutes\nGO | Disciples' Terrace")
+    assert not play.act(new, *told, text="I look at the sky.")["soul"]["tablets"]
+    seen = play.act(new, "YES", *told, text="I lift the third stone.")
+    assert "I lift the third stone." in play.asked[-2] and "hid something on" in play.asked[-2]
+    assert {lamp, tablet} <= {item["id"] for item in seen["you"]["items"]} and seen["you"]["coin"] >= 300 and not seen["soul"]["hidden"]
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
+    seen = play.act(new, *told, kind="tablet", text=str(tablet))
+    assert seen["you"]["attained"] == 5 and "their own voice" in play.asked[-2] and seen["soul"]["tablets"][0]["dice"] == "10d100"
+
+
 def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
     who, world = disciple(play, aspect="Way of Ash", vow={"arts": ["ASH_TAL_CINDER_BURST"]}, abilities=dict.fromkeys(mortal.ABILITIES, 12))
     seen = play.game.view(who["party"], who["player"])["arts"]
@@ -500,7 +539,13 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert not play.act(who, *blows)["fight"]  # nobody who was beaten today comes back for more
     with world.saving():
         world.set("clock", world.now + 2 * 1440)
-    seen = play.act(who, "FIGHT | Kuang Ren | blood", "Kuang Ren turns.", "TIME | 1 minute", text="I go at Kuang Ren.")  # the player strikes first
+    with world.saving():
+        world.change(ren["id"], place=None)
+    play.act(who, "A boy looks on. Kuang Ren leans on the gate.", "TIME | 1 minute\nPERSON | Tan Yuzhong | seventeen, thin | | here", "YES")  # nobody wrote down that he came
+    seen = play.act(who, "FIGHT | Tan Yuzhong | bout", "Tan Yuzhong ducks in his new grey robe.", "TIME | 1 minute", "new disciple", text="I hit Tan Yuzhong.")
+    assert not seen["fight"] and mind.level(world.named("Tan Yuzhong")) == 1  # a mortal is left to the dice, until a sect takes him in
+    seen = play.act(who, "FIGHT | Kuang Ren | blood", "Kuang Ren turns.", "TIME | 1 minute\nGO | The dark stair", text="I go at Kuang Ren.")  # the player strikes first
+    assert world.thing(ren["id"])["place"] == world.named("The dark stair", "place")["id"]
     assert "It comes to blows between" in play.asked[-2] and "FIGHT | who" not in play.asked[-1] and seen["fight"]["level"] == 2
     sheets.goes, robs = {"won": False, "hp": 0, "left": 0}, 2
     monkeypatch.setattr(mind, "does", lambda *_: robs)
