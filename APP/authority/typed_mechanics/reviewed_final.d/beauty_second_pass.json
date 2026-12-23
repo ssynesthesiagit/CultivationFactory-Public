@@ -99,21 +99,33 @@
   "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#perfect_entrance": {
    "text_sha256": "d4827411acc42a6cbc329edc023f7428558165553b1bf668aeff3349936a1458",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "When you enter a scene",
-    "requirement": null
+    "requirement": null,
+    "trigger_reading": {
+     "kind": "initiative"
+    }
    },
    "effects": [
     {
-     "type": "mark",
-     "mark": "Beauty Mark",
-     "applies_to": "target",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:117",
-     "origin": "reviewed"
+     "type": "extra_targets",
+     "count": "pb",
+     "range_ft": 1000,
+     "who": "hostile",
+     "prefer": "all_hostile",
+     "requires_perception": true,
+     "sight": false,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Beauty Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -132,7 +144,8 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#awe_before_violence": {
    "text_sha256": "245efff77bd21bbde1a4343c1ea4c8efd7de8e5fc4c3b6476d9f2892d9ac9a0d",

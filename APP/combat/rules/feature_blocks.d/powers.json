@@ -1,0 +1,63 @@
+{
+ "features": {
+  "insight.legacy-iron-bones": {
+   "block": "defense",
+   "text_sha256": "c6b78a59fe3657e2028d02b78b1e80b58aa0f8e5b9ebbe2d4806758e5cf82ff1",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "BLUDGEONING"
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.athletics.tumbling_recovery_capoeira_spin_technique#capoeira_spin": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "standing_cost",
+     "cost_ft": 5
+    }
+   ],
+   "also": [
+    {
+     "block": "attack_mode_removal",
+     "remove": [
+      "DISADVANTAGE:prone"
+     ],
+     "ranged": false
+    }
+   ]
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#find_gap": {
+   "block": "critical_range",
+   "mark": "Analyzed",
+   "lowest": 19
+  },
+  "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#shadow_stalker": {
+   "block": "critical_range",
+   "mark": "Analyzed",
+   "hidden": true,
+   "lowest": 19,
+   "lowest_by_cl": [
+    [
+     15,
+     40,
+     18
+    ]
+   ]
+  },
+  "tianxia.talent.magma.volcanic_control_siege_arts#furnace_mantle": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "FIRE"
+     ]
+    }
+   ]
+  }
+ }
+}

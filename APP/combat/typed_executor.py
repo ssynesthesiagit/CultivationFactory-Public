@@ -4725,7 +4725,8 @@ def block_speed(ctx: Context, effect: dict[str, Any]) -> None:
     if mode is not None and mode not in MODES:
         raise ValueError("A Speed modifier requires a native movement mode")
     effect = {**effect, "movement_mode": mode}
-    amount = effect.get("amount") if effect.get("amount") is not None else effect_flat(effect, ctx.numbers)
+    amount = effect.get("amount") if effect.get("amount") is not None else \
+        ctx.formula(effect["formula"]) if effect.get("formula") not in (None, "none") else effect_flat(effect, ctx.numbers)
     if effect.get("halved"):
         _modifier(ctx, effect, "speed_halved", 1, harmful=True)
         return

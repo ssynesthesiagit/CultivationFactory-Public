@@ -114,7 +114,10 @@ BLOCK = "critical_range"
 def _compile(block: str, spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any]) -> list[dict[str, Any]] | None:
     if block != BLOCK:
         return None
-    return [{**row, **{key: value for key, value in spec.items() if key not in {"block", "resource", "why"}}, "keeps_compiling": True}]
+    from .typed_amounts import by_cl
+
+    return [{**row, **{key: value for key, value in spec.items() if key not in {"block", "resource", "why"}},
+             "lowest": by_cl(spec.get("lowest_by_cl"), numbers, spec.get("lowest")), "keeps_compiling": True}]
 
 
 def _weapon_fits(ctx: Any, wanted: str | None) -> bool:
@@ -140,6 +143,9 @@ def _weapon_fits(ctx: Any, wanted: str | None) -> bool:
 
 
 def own_rows(ctx: Any, target: Any) -> int | None:
+    from .stealth import hidden
+    from .typed_executor import bears_mark
+
     best = None
     for row in getattr(ctx.engine, "typed_passive_rows", {}).get(ctx.actor.entity_id, []):
         if row.get("block") != BLOCK:
@@ -161,6 +167,8 @@ def own_rows(ctx: Any, target: Any) -> int | None:
             if active(ctx.engine, ctx.actor, row["while_state"]) is None:
                 continue
         if not _weapon_fits(ctx, row.get("weapons")):
+            continue
+        if row.get("mark") and not bears_mark(target, ctx.actor.entity_id, row["mark"]) or row.get("hidden") and not hidden(ctx.actor):
             continue
         value = int(row.get("lowest") or 20)
         best = value if best is None else min(best, value)

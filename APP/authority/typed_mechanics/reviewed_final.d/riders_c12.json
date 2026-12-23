@@ -552,7 +552,12 @@
     "economy": "reaction",
     "trigger": "When a Dawnmarked enemy attacks an ally within 60 feet",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "range_ft": 60,
+     "requires_mark": "Dawnmark"
+    }
    },
    "cost": [
     [
@@ -567,7 +572,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#sun_white_judgment_spear": {
    "effects": [

@@ -45,6 +45,50 @@
       "who": "hostile",
       "against": "ally"
      }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "mark": "Analyzed",
+     "within_ft": 60,
+     "while": "Court of the Hidden Eye",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "none",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null,
+       "dice": {
+        "count": 2,
+        "sides": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "mark": "Analyzed",
+     "limit": "once_per_round",
+     "while": "Court of the Hidden Eye",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "Court of the Hidden Eye",
+     "label": "Court of the Hidden Eye",
+     "applies_to": "self",
+     "duration": "one_minute"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -53,7 +97,8 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "8fc686bcac03fe3aa0c102727ff983477707e2f42ae881a4c8db59d732bfb7c1"
+   "text_sha256": "8fc686bcac03fe3aa0c102727ff983477707e2f42ae881a4c8db59d732bfb7c1",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

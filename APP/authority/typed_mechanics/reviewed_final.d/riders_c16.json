@@ -849,7 +849,7 @@
     "text_sha256": "0f18a6fab3b9832ed8383b8fa763e93ddb2a9febce9317d61938e337690221cd"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": "Creating a Living Claim on yourself/armor/shield",
     "requirement": null,
     "source": "model_v2"
@@ -857,21 +857,39 @@
    "header_economy": false,
    "cost": [],
    "use_limit": null,
-   "range": null,
-   "area": null,
+   "range": {
+    "kind": "self"
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "centered_on_self": true
+   },
    "target": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
+    "kind": "minutes",
+    "amount": 1,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "target",
+     "distance_ft": 5,
+     "duration": "one_minute"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "pb"
+    }
+   ],
    "modifier": null,
    "options": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "0f18a6fab3b9832ed8383b8fa763e93ddb2a9febce9317d61938e337690221cd",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -993,7 +1011,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "6da112dfc549021a510eed29b8648a8e3e25154549c721c6bf7e9c62c8184eca",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.verdant_growth.core_botanical_mastery#forest_remembers_the_path": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1012,7 +1030,8 @@
     "economy": "passive",
     "trigger": "When a creature with one of your Growth Marks teleports, flies, jumps, or moves through a space within 60 feet",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -1025,13 +1044,48 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "enemy",
+     "subject": "marked",
+     "within_ft": 60,
+     "limit": "once_per_turn",
+     "once_group": "verdant_response",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Growth Mark",
+       "applies_to": "target"
+      },
+      {
+       "type": "zone",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "duration": "one_minute",
+       "zone_spec": {
+        "name": "Living Claim",
+        "shape": "cube",
+        "size_ft": 5,
+        "placed": true,
+        "color": "#7fb3d5",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        }
+       }
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "e013f93f073dab9b802bac905cc2af67410ca92df4f1b43c92013053dcd94d4b",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#hungry_root_drinks_the_spill": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1632,7 +1686,48 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "14777bc6946cd5c1d969b9ff2dd3c36aefc86bcce73792461fc12ae1f5681548",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "duration": "one_minute",
+        "triggers": [
+         {
+          "on": [
+           "start"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "if_target_state",
+            "marks": [
+             "Growth Mark"
+            ],
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -5,
+              "duration": "until_start_of_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

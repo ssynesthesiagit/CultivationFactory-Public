@@ -16,7 +16,8 @@
    },
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -38,7 +39,20 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "5c9651f979c75d0a21671454b4849a1214458d810ff79b2bd50ef1ef964f7f21",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 120
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#persistent_analysis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -172,7 +186,8 @@
    },
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -185,7 +200,32 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "mark": "Analyzed",
+     "weapon": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "formula": "-5*key",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -194,7 +234,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "6a03e8aed79ca413768eb6319ae5c92d2329a1c27c4824e14ddbeea23909f253",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#prognosis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -211,7 +251,8 @@
    },
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -224,7 +265,32 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "mark": "Analyzed",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "healing_reduction",
+         "amount": "none",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -233,7 +299,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "42d9adca130b19aba153a82b7b394636e779fa705bcddadd592760a4aaa81166",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": false
   },
   "tianxia.talent.the_hidden_eye.shifty_poisoner_120_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -374,7 +441,8 @@
     "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Analyze"
+    "modifies": "Analyze",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -396,7 +464,22 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "b462b72aeef1673d1ebd4103348d7965e437c9686c4de77b662be331731406f9",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "checks": [
+      {
+       "kind": "check",
+       "ability": "INT",
+       "skill": "History",
+       "label": "Intelligence (History)"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#social_engineering": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -415,7 +498,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -437,7 +521,34 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "835ca56b7b00b26f242a11f500571b1afd386d8da6ca8a574d7f0a25b4b101ff",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "checks": [
+      {
+       "kind": "check",
+       "ability": "CHA",
+       "skill": "Deception",
+       "label": "Charisma (Deception)"
+      },
+      {
+       "kind": "check",
+       "ability": "CHA",
+       "skill": "Intimidation",
+       "label": "Charisma (Intimidation)"
+      },
+      {
+       "kind": "check",
+       "ability": "CHA",
+       "skill": "Persuasion",
+       "label": "Charisma (Persuasion)"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#biological_insight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -456,7 +567,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -478,7 +590,22 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "161304b9346ba85b8984808205daa3082b457b9498a87edc6feb481ae204ef35",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "checks": [
+      {
+       "kind": "check",
+       "ability": "INT",
+       "skill": "Nature",
+       "label": "Intelligence (Nature)"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#discern_tells": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -611,6 +738,34 @@
      "flat": 20,
      "duration": "one_minute",
      "origin": "reviewed"
+    },
+    {
+     "type": "state",
+     "name": "Unblinking Phantom Omniscience",
+     "label": "Unblinking Phantom Omniscience",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "mark": "Analyzed",
+     "weapon": true,
+     "while": "Unblinking Phantom Omniscience",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "none",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null,
+       "dice": {
+        "count": 3,
+        "sides": 8
+       }
+      }
+     ]
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -620,7 +775,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "133e9a1beddda2771aaf86aaf887396e2b9415d8f6942a514d1c08a5f6d51af7",
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#adroit_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -923,23 +1079,30 @@
     "text_sha256": "7407341efa4769e724d8b64c6f888157710adfd346c0feac07a5ec519eab68ab"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
    "use_limit": null,
    "range": null,
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "self"
+   },
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "search"
+    }
+   ],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -948,7 +1111,7 @@
    "structure_source": "model_v2",
    "text_sha256": "7407341efa4769e724d8b64c6f888157710adfd346c0feac07a5ec519eab68ab",
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#modify_characteristics": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

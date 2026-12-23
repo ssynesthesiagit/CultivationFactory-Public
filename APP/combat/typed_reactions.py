@@ -2694,6 +2694,11 @@ def _can_trigger(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
     if not ready(engine, actor, row.get("where") or {}):
         return False
+    if row.get("requires_shield"):
+        from .armour import wielding_a_shield
+
+        if not wielding_a_shield(engine, actor):
+            return False
     if row.get("requires_condition") and not any(c.condition_id == row["requires_condition"] for c in actor.conditions.values()):
         return False  # e.g. Deathless Guard: only while the servant is Guarding (combat/summons.py)
     if _row_refused(engine, actor, row):

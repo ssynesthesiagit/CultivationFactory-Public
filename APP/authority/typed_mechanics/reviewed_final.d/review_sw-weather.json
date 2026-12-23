@@ -167,7 +167,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_WRESTLING_SLIP_AND_STRIKE": {
    "text_sha256": "2b8b72739fc73c3339ec0f37b98980c985834d09e81086fb188a4ff53181f3a8",

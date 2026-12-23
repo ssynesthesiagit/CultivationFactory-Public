@@ -1480,7 +1480,7 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
     distance it moves or the Speed it gives, "effects" adds effects, "options" adds buttons that do the ability with one more
-    thing each, and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it starts at."""
+    thing each, "checks" adds skills its check may use, and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it starts at."""
     changed: dict[str, Any] = {}
     buttons: dict[str, list[dict[str, Any]]] = {}
     for key in ids:
@@ -1501,6 +1501,8 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                     moves = next(effect for effect in record["effects"] if effect["type"] in ("movement", "speed"))
                     moves["distance_ft" if moves["type"] == "movement" else "flat"] += upgrade["plus_ft"]
                 record["effects"] = [*record["effects"], *copy.deepcopy(upgrade.get("effects") or [])]
+                if upgrade.get("checks"):
+                    next(effect for effect in record["effects"] if effect.get("actor_check"))["actor_check"]["options"].extend(upgrade["checks"])
                 if upgrade.get("options"):
                     buttons.setdefault(target, []).extend(upgrade["options"])
     for target, options in buttons.items():
@@ -2020,8 +2022,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
     activation = mechanic.get("activation") or {}
     # A reviewed row may type a qualifier its printed trigger does not spell out
     # (or spells in words the classifier can miss): activation.requires_sight /
-    # requires_shield are general, default-inert flags. Their consumers are the
-    # shared reaction_subject_allowed perception gate and combat/armour.py shield checks.
+    # requires_shield. typed_reactions reads both before it offers the reaction.
     rows = [{
         "feature_id": mechanic_id, "block": "generic", "name": mechanic["name"], "kind": match.kind,
         **({"range_scale": mechanic["range_scale"]} if mechanic.get("range_scale") else {}),

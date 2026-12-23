@@ -13,7 +13,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
 BIBLE = APP / "authority/bible"
-OUT_OF_SCOPE = {"tests", "fixtures", "packaging", "bible", "vendor"}
+OUT_OF_SCOPE = {"tests", "fixtures", "packaging", "bible", "vendor", "story"}  # story: the campaign's own places and people
 RUN = 5  # a passage counts as printed when every run of five words is
 PROSE = re.compile(r"[a-z]{3} [a-z]{3}", re.I)
 PARTS = re.compile(r"\n| (?:>|::|/|\||—|·) |(?<=[.!?:;)]) | (?=\()")

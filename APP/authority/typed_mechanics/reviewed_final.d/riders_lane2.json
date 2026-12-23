@@ -174,7 +174,8 @@
     "economy": "passive",
     "trigger": "Once per turn when you hit a creature with an Unarmed Strike",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -187,7 +188,24 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": "unarmed",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "rider_step",
+       "distance_ft": 15,
+       "no_oa": true,
+       "applies_to": "self",
+       "label": "Crane"
+      }
+     ]
+    }
+   ],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -196,7 +214,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "3eb3f70c5236f332b63eab5810e69ce6a293a0bb41adcafee053839eea169e3a",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#world_tempering_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

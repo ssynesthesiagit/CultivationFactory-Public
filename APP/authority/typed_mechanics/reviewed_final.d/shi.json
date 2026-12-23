@@ -98,7 +98,7 @@
      "Touch the Point"
     ],
     "scope": "named",
-    "when": "use",
+    "when": "hit",
     "optional": false,
     "limit": "none",
     "group": "Point",
@@ -109,13 +109,11 @@
       "ability": "con",
       "dc": "technique_save_dc",
       "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:49",
       "on_fail": [
        {
         "type": "condition",
         "condition": "disarmed",
-        "applies_to": "target",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:49"
+        "applies_to": "target"
        }
       ],
       "on_success": [
@@ -131,12 +129,12 @@
         "type": "disadvantage",
         "applies_to": "target",
         "on": "the next attack roll with that object",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:49"
+        "duration": "until_start_of_next_turn"
        }
       ]
      }
-    ]
+    ],
+    "_choice": true
    },
    "activation": {
     "economy": "passive",
@@ -149,7 +147,8 @@
     "amount": null,
     "concentration": false
    },
-   "cost": []
+   "cost": [],
+   "automation_coverage": null
   },
   "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#soft_paralysis_tap": {
    "text_sha256": "b6c7ef5105e96d43d2a86897e47f12a1b1158d48430b1b38a05b8b619ea130b2",
@@ -192,7 +191,7 @@
      "Touch the Point"
     ],
     "scope": "named",
-    "when": "use",
+    "when": "hit",
     "optional": false,
     "limit": "none",
     "group": "Meridian",
@@ -209,7 +208,6 @@
       "distance_ft": 0,
       "on": "",
       "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:81",
       "origin": "model_v2",
       "on_fail": [
        {
@@ -223,7 +221,6 @@
         "distance_ft": 0,
         "on": "",
         "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:81",
         "origin": "model_v2"
        }
       ],
@@ -236,7 +233,8 @@
        }
       ]
      }
-    ]
+    ],
+    "_choice": true
    },
    "activation": {
     "economy": "passive",
@@ -251,7 +249,7 @@
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": null
   },
   "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#needle_meets_blade": {
    "text_sha256": "bc3b958fe4081f6d6d2f4e30dbe012b8e0561eec4de7dcf61a03b9e384f86c70",
@@ -364,7 +362,7 @@
      "Touch the Point"
     ],
     "scope": "named",
-    "when": "use",
+    "when": "hit",
     "optional": false,
     "limit": "none",
     "group": "",
@@ -381,7 +379,6 @@
       "distance_ft": 0,
       "on": "",
       "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:79",
       "origin": "model_v2",
       "on_fail": [
        {
@@ -393,15 +390,16 @@
         "on_success": "suppress",
         "success_rounds": 1,
         "until": "actor_start",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:79",
         "origin": "model_v2"
        }
       ],
       "on_success": []
      }
-    ]
+    ],
+    "_choice": true
    },
-   "cost": []
+   "cost": [],
+   "automation_coverage": null
   },
   "tianxia.talent.monkey_style.stone_skipping_strike_link_or_action_30_90_ft_thrown_skip": {
    "weapon_delivery": null,
@@ -1056,7 +1054,24 @@
     }
    ],
    "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Touch the Point"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "group": "Seal",
+    "precondition": "",
+    "_choice": true,
     "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Point",
+      "applies_to": "target"
+     },
      {
       "ability": "str",
       "applies_to": "target",
@@ -1064,7 +1079,6 @@
       "damage_types": [],
       "distance_ft": 0,
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:59",
       "flat": 0,
       "formula": "none",
       "on": "",
@@ -1074,17 +1088,8 @@
       "type": "save"
      }
     ],
-    "group": "Seal",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Touch the Point"
-    ],
-    "when": "use"
+    "target_requires_mark": "Point",
+    "replaces_effect_slot": "point"
    },
    "activation": {
     "economy": "passive",
@@ -1100,7 +1105,7 @@
     "kind": "special",
     "text": "Until the end of the target's next turn"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": null
   }
  }
 }

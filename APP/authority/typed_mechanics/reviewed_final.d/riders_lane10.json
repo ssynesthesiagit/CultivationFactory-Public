@@ -1157,7 +1157,20 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FORCE_SET_ANCHOR"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 60
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.force.body_conducted_impact_1_turn_on_melee_hit_1_cp": {
    "text_sha256": "8c11712b9b5cdacad1690365e1306529fb71afc4cc9471006b6bf3b2f19cc821",
@@ -4392,7 +4405,52 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.destruction.blast_types#withering_break"
+     ],
+     "set": {
+      "modifier": {
+       "schema": "TianxiaFoundry.TypedModifier.v1",
+       "source": "reviewed",
+       "targets": [
+        "Destructive Blast",
+        "Heaven-Piercing Ray",
+        "Leaping Ruin",
+        "Calamity Pearl",
+        "Calamity Form",
+        "Ruin-Crossing Step",
+        "Ruin-Binding Tether",
+        "Wandering Calamity",
+        "Calamity Curtain"
+       ],
+       "scope": "named",
+       "when": "hit",
+       "optional": true,
+       "limit": "none",
+       "damage_type": "necrotic",
+       "damage_die_steps": {
+        "8": "6"
+       },
+       "effects": [
+        {
+         "type": "healing_reduction",
+         "applies_to": "target",
+         "amount": "none",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        },
+        {
+         "type": "deny_temp_hp",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#catastrophe_engine": {
    "text_sha256": "f17c7e48fd354965168925bc99ad901920a3031036975f38a19d02f60a16bb27",
@@ -4663,25 +4721,39 @@
   },
   "tianxia.talent.destruction.blast_types#withering_break": {
    "text_sha256": "a7a9f48cb07511def8f57fbe78a4e9ab69f330a965879b27832c18f190aa9641",
-   "effects": [
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "dice": "d6",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:55",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Destructive Blast",
+     "Heaven-Piercing Ray",
+     "Leaping Ruin",
+     "Calamity Pearl",
+     "Calamity Form",
+     "Ruin-Crossing Step",
+     "Ruin-Binding Tether",
+     "Wandering Calamity",
+     "Calamity Curtain"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "damage_type": "necrotic",
+    "damage_die_steps": {
+     "8": "6"
+    },
+    "effects": [
+     {
+      "type": "healing_reduction",
+      "applies_to": "target",
+      "amount": "none",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   },
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -5846,7 +5918,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#dawn_step": {
    "text_sha256": "89bba3075ec9bf06aff437bd57ee04b7cc20fa8a1e0405a35aa595a1a6d3e93d",

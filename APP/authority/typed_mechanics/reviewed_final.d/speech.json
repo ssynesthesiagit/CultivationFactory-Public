@@ -86,7 +86,47 @@
      "on_success": []
     }
    ],
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Touch the Point"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "group": "Seal",
+    "precondition": "",
+    "_choice": true,
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Point",
+      "applies_to": "target"
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "silenced",
+        "applies_to": "target",
+        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       },
+       {
+        "type": "concentration_save",
+        "applies_to": "target"
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "target_requires_mark": "Point",
+    "replaces_effect_slot": "point"
+   },
    "activation": {
     "economy": "passive",
     "modifies": "Touch the Point",
@@ -101,7 +141,7 @@
     "kind": "special",
     "text": "Until the end of the target's next turn"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.pressure_points.speech_knot_point": {
    "text_sha256": "b51c68f182cdfaee2ba148fc427505a717bcae8419b7edbbd96ec16204bbbd72",

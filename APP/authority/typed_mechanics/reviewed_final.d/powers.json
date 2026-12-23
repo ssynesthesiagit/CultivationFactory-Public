@@ -142,13 +142,30 @@
    "text_sha256": "3bcfd3203de2fc5d43c6c74810678e1e8dc238367a59623a98f407abf8691fd9",
    "effects": [
     {
+     "type": "response_use",
+     "group": "adrenaline",
+     "name": "Adrenaline"
+    },
+    {
+     "type": "state",
+     "name": "adrenaline",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": -2,
+     "duration": "until_start_of_next_turn"
+    },
+    {
      "type": "advantage",
-     "on": "saves and checks against Grappled, Paralyzed, Petrified, Prone, Restrained, and Stunned",
-     "evidence": "Advantage on saves and checks against Grappled, Paralyzed, Petrified, Prone, Restrained, and Stunned",
-     "origin": "parser",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn",
      "roll_target": {
       "kind": "save",
       "next": false,
+      "abilities": [],
       "against": [
        "grappled",
        "paralyzed",
@@ -156,20 +173,18 @@
        "prone",
        "restrained",
        "stunned"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saves and checks against grappled, paralyzed, petrified, prone, restrained, and stunned"
-      }
+      ]
      }
     }
    ],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
+    "economy": "no_action",
+    "trigger": "At the start of your turn",
     "requirement": null,
-    "source": "inferred"
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_turn_start"
+    }
    },
    "range": null,
    "area": null,
@@ -181,7 +196,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "TAL_WRESTLING_PUMMELER": {
    "text_sha256": "c754efd9564201be87cd2bcf25a04e44d215d6988e496abb44616e5d348b877d",
@@ -253,28 +269,26 @@
    "effects": [
     {
      "type": "advantage",
-     "on": "their next poison save (plus Poison Resistance vs a toxin matching your Antidote Profile)",
-     "evidence": "Advantage on their next poison save (plus Poison Resistance vs a toxin matching your Antidote Profile)",
-     "origin": "parser",
+     "applies_to": "self",
      "roll_target": {
       "kind": "save",
       "next": true,
       "against": [
        "poisoned"
       ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "their next poison save (plus poison resistance vs a toxin matching your antidote profile)"
-      }
-     }
+      "abilities": []
+     },
+     "expires_on": "UNTIL_REMOVED"
     }
    ],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
+    "economy": "no_action",
+    "trigger": "When you roll Initiative",
     "requirement": null,
-    "source": "inferred"
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
    },
    "range": null,
    "area": null,
@@ -286,7 +300,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.talent.source.dragon_seeking_compass_method": {
    "text_sha256": "7d78b4b4db4595c2022ad625fa009c4ab5796bba2d55746c7be5bbc60439f79c",
@@ -849,6 +864,661 @@
    "tags": [
     "Exploit"
    ]
+  },
+  "PRESSURE_POINTS_BASE_TOUCH_THE_POINT": {
+   "text_sha256": "49012a795ca1b755737777170e7a83bdd70ee7869d00b50ad9644d4e0aaa14f5",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "mark",
+       "mark": "Point",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "evidence": "Apply a Point",
+       "origin": "structure",
+       "effect_slot": "point"
+      }
+     ],
+     "evidence": "Make a melee attack",
+     "origin": "parser"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "Melee Reach *(15 ft with Meridian Flick)*"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": null
+  },
+  "THE_HIDDEN_EYE_BASE_ANALYZE": {
+   "text_sha256": "5cbc96209ad9d0d898613082984bf114d479037c97310dc45d30579e9cba1751",
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "best": true,
+      "options": [
+       {
+        "kind": "check",
+        "ability": "INT",
+        "skill": "Investigation",
+        "label": "Intelligence (Investigation)"
+       },
+       {
+        "kind": "check",
+        "ability": "WIS",
+        "skill": "Perception",
+        "label": "Wisdom (Perception)"
+       }
+      ]
+     },
+     "target_check": {
+      "kind": "dc",
+      "basis": "ten_plus_pb",
+      "label": "10 + its Proficiency Bonus"
+     },
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Analyzed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 24
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "mark": "Analyzed",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "none",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null,
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         2,
+         6
+        ],
+        [
+         10,
+         14,
+         3,
+         6
+        ],
+        [
+         15,
+         40,
+         4,
+         6
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_creature_per_long_rest",
+   "duration": {
+    "kind": "hours",
+    "amount": 24,
+    "concentration": false
+   },
+   "target": {
+    "kind": "creature",
+    "relation": "enemy"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "from_cl": 10,
+     "set": {
+      "activation": {
+       "economy": "bonus_action"
+      }
+     }
+    }
+   ]
+  },
+  "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#social_read": {
+   "text_sha256": "47a8e590a902b16520d057f34c5e245dd2a9639fc9cb2fd209de366d4262a710",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "checks": [
+      {
+       "kind": "check",
+       "ability": "WIS",
+       "skill": "Insight",
+       "label": "Wisdom (Insight)"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#arcane_dao_reader": {
+   "text_sha256": "d428c0ade234b16deeadc7ba9ea3b0893db2cf86c425910b797b789903848754",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "checks": [
+      {
+       "kind": "check",
+       "ability": "INT",
+       "skill": "Arcana",
+       "label": "Intelligence (Arcana)"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#exploit_weakness": {
+   "text_sha256": "683f9f2789d4833aa89d54bd5170bb57d90c08e510e373f0fe485459ebf98fd8",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "mark": "Analyzed",
+     "weapon": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "none",
+         "inherit_damage_type": true,
+         "on_hit_bonus": null,
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           2,
+           6
+          ],
+          [
+           5,
+           9,
+           3,
+           6
+          ],
+          [
+           10,
+           14,
+           4,
+           6
+          ],
+          [
+           15,
+           40,
+           5,
+           6
+          ]
+         ]
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true
+         },
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#follow_footwork": {
+   "text_sha256": "2192e0de84cca0c16250ee48451b361747e818b3ef08210ae45afbb261286e3d",
+   "effects": [],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When an Analyzed foe you see moves",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "moved",
+      "requires_mark": "Analyzed"
+     }
+    ]
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Toward it",
+     "effects": [
+      {
+       "type": "reaction_move",
+       "applies_to": "self",
+       "direction": "toward",
+       "distance_ft": "half_speed"
+      },
+      {
+       "type": "paid_option",
+       "name": "Follow Footwork: expend Martial Focus for your full Speed",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.martial_focus",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "reaction_move",
+         "applies_to": "self",
+         "direction": "toward",
+         "distance_ft": "half_speed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Away from it",
+     "effects": [
+      {
+       "type": "reaction_move",
+       "applies_to": "self",
+       "direction": "away",
+       "distance_ft": "half_speed"
+      },
+      {
+       "type": "paid_option",
+       "name": "Follow Footwork: expend Martial Focus for your full Speed",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.martial_focus",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "reaction_move",
+         "applies_to": "self",
+         "direction": "away",
+         "distance_ft": "half_speed"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#fatal_opening": {
+   "text_sha256": "263eefac2db8a48d9e2b9725e27f0bbc293ffe2f2a3f690937d723198fbfd674",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "none",
+     "inherit_damage_type": true,
+     "on_hit_bonus": null,
+     "dice": {
+      "count": 4,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       9,
+       4,
+       6
+      ],
+      [
+       10,
+       14,
+       6,
+       6
+      ],
+      [
+       15,
+       40,
+       8,
+       6
+      ]
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "On a hit against an Analyzed foe",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "requires_mark": "Analyzed"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
+  },
+  "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#shadow_stalker": {
+   "text_sha256": "c527e7ff649a5ca671754ca5d6439c66919e2b1c33396e125c1666bd16a79202",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#unseen_execution": {
+   "text_sha256": "866a11e01e5a6122774b241161aef15245ec5fdac61b7597f9e6acd2911867ac",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "formula": "none",
+     "inherit_damage_type": true,
+     "on_hit_bonus": null,
+     "dice": {
+      "count": 5,
+      "sides": 8
+     }
+    },
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "choose_effects",
+       "name": "Unseen Execution",
+       "count": 1,
+       "options": [
+        {
+         "label": "Blind",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "blinded",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Silence",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "silenced",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "On a hit against an Analyzed foe, unseen or with Advantage",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "requires_mark": "Analyzed",
+     "where": {
+      "advantage": true
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#perfect_counter_read": {
+   "text_sha256": "f5fb01341642194c81a0c4a045ade5d6b37930ef98cc3ccdb219bc7ea125328a",
+   "effects": [
+    {
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "roll_target": {
+      "kind": "attack"
+     },
+     "roll": "triggering_attack",
+     "on": "the triggering attack roll"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When an Analyzed foe attacks you",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "attacked",
+     "requires_mark": "Analyzed"
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

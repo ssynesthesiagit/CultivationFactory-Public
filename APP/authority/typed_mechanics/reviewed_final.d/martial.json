@@ -3622,38 +3622,27 @@
     "economy": "reaction",
     "trigger": "Whenever you take the Dodge action while holding a Shield",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "requires_shield": true,
+    "trigger_reading": {
+     "kind": "missed",
+     "range_ft": 5,
+     "where": {
+      "self": "dodge"
+     }
+    }
    },
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "cultivation_melee",
+     "attack_kind": "weapon",
      "count": 1,
-     "on_hit": [
-      {
-       "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:42"
-      }
-     ],
+     "on_hit": [],
      "on_miss": []
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "martial",
-    "targets": [
-     "Dodge"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "COUNTER",
-    "precondition": "",
-    "effects": []
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "modifier": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus": {
    "text_sha256": "4a4ca728a647c1d38877a8c298ff0c72ad245493ae4494b71d169e7b039a0137",

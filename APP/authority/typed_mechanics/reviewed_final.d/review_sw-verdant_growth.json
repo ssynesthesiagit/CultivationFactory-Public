@@ -30,16 +30,44 @@
   },
   "tianxia.talent.verdant_growth.root_snare_step_root": {
    "text_sha256": "5289ac1a4dafcff9e55a2625c369724e11b385fbaad5d6098ca5188a7e6a87b7",
-   "effects": [],
+   "effects": [
+    {
+     "type": "spend_mark",
+     "mark": "Growth Mark",
+     "applies_to": "target"
+    },
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "stop_movement"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": "When a marked foe moves 10+ ft",
     "trigger_reading": {
      "kind": "moved",
-     "min_move_ft": 10
+     "min_move_ft": 10,
+     "requires_mark": "Growth Mark",
+     "mark_on": "subject",
+     "at_step": true
     }
    },
    "cost": [],
@@ -48,7 +76,14 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "use_limit": "once_per_turn",
+   "once_group": "verdant_response",
+   "free": true,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   }
   },
   "tianxia.talent.verdant_growth.sovereign_grove_arts#thousand_root_prison": {
    "text_sha256": "0c8d696ae5f9c086d894869999959563fefaa2cb180e7eccb96ddac4ded3fadf",

@@ -285,6 +285,9 @@ def select_check(ctx: Any, subject: Any, opponent: Any, spec: dict[str, Any], si
             return holds_against_die(attack_on(), mine)
         return D20_PAIRS - defence_against(mine)
 
+    best = max(choices, key=lambda key: strength(choices[key]))
+    if spec.get("best"):  # different skills for one and the same roll: nobody picks a worse one
+        return dict(choices[best])
     from .save_context import trigger_name
 
     reaction = str(ctx.action.display_name or "an opposed check")
@@ -307,7 +310,7 @@ def select_check(ctx: Any, subject: Any, opponent: Any, spec: dict[str, Any], si
     chosen = ask(ctx.engine, ctx.intent,
                  checkpoint_id(ctx.engine, "contest_" + side, ctx.source, ctx.actor.entity_id, opponent.entity_id),
                  subject, CHOICE + "contest_" + side, list(choices),
-                 preferred=[max(choices, key=lambda key: strength(choices[key]))], target_id=opponent.entity_id,
+                 preferred=[best], target_id=opponent.entity_id,
                  labels={key: str(row.get("label") or row.get("skill") or row.get("ability")) for key, row in choices.items()},
                  prompt=f"{opening}: {subject.display_name}, {closing}")
     return dict(choices[chosen[0]])

@@ -307,7 +307,8 @@
     "modifies": "Analyze",
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -315,7 +316,19 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "set": {
+      "activation": {
+       "economy": "bonus_action"
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#part_breaker": {
    "text_sha256": "eea1e7b08325b4ab52053102cf29bea6086935478c004a1b67cca7b382581910",

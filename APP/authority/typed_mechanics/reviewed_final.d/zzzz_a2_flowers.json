@@ -534,7 +534,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Enemies entering or starting turn inside"
+    "trigger": "An enemy that enters the Fragrance or starts its turn inside"
    },
    "cost": [
     [
@@ -550,7 +550,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

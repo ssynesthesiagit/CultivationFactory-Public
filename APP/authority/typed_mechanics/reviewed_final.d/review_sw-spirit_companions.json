@@ -2856,10 +2856,15 @@
   },
   "tianxia.talent.sword.edge_against_edge_hand_1_round": {
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "While wielding a Sword, when a creature bearing your Sword Intent makes a melee attack against you",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "attacked",
+     "melee_only": true,
+     "requires_mark": "Sword Intent"
+    }
    },
    "cost": [],
    "use_limit": "once_per_round",
@@ -2874,37 +2879,16 @@
    "effects": [
     {
      "type": "ac_bonus",
+     "amount": 1,
      "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:55",
-     "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:55",
-     "origin": "model_v2"
+     "duration": "triggering_attack"
     }
    ],
    "modifier": null,
    "options": null,
    "text_sha256": "168ac8944f3e66c3660b9eeb73f71b8d74967f577ad0408ea9e216d926a8eea8",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.talent.sword.sword_guard_hand_reaction_when_you_adjacent_ally_takes_damage_from_a_foe_in_reach_1_cp_stamina_or_focus": {
    "activation": {

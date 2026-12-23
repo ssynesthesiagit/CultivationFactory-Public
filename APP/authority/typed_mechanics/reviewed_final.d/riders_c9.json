@@ -415,7 +415,11 @@
     "economy": "reaction",
     "trigger": "Reaction within 30 ft, an attack targeting your spirit, vessel, or shrine",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "range_ft": 30
+    }
    },
    "range": null,
    "area": null,

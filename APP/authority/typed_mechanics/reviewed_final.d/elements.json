@@ -1795,37 +1795,29 @@
   "tianxia.talent.magma.volcanic_control_siege_arts#furnace_mantle": {
    "effects": [
     {
-     "type": "resistance",
-     "applies_to": "self",
-     "damage_types": [
-      "fire"
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "watcher": "any_creature",
+     "by": "enemy",
+     "within_ft": 5,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "formula": "pb",
+       "duration": "instant"
+      },
+      {
+       "type": "condition",
+       "condition": "heat_pressure",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
+      }
      ]
-    },
-    {
-     "type": "rider_damage_state",
-     "applies_to": "self",
-     "near_hostile_turn_start": {
-      "radius_ft": 5,
-      "once_per_round": true,
-      "effects": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "fire"
-        ],
-        "formula": "pb",
-        "duration": "instant"
-       },
-       {
-        "type": "state",
-        "applies_to": "target",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
-        "name": "heat_pressure"
-       }
-      ]
-     },
-     "name": "Furnace Mantle"
     }
    ],
    "activation": {
