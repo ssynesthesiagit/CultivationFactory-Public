@@ -45,7 +45,7 @@ What these arts are: {used}
 {end})"""
 ORDER = """Now tell that fight as {name} went through it, 220 words at most, in three or four paragraphs of full sentences: who did what, with which art, what it looked like and what it did to a body. {name} is "you". It starts with the first blow of ROUND 1 and ends as it says under "How it ended"; whatever hung in the air before it is over. No number and no round is ever mentioned, and nothing happens that is not written there."""
 MIDDLE = 8  # rounds that are told one by one; of a longer fight, the first two and the last three
-QUIET = re.compile(r"^Spent|\bmark\b|\bmark\.|Unconscious|Prone|saving throws")  # what the board notes and nobody would tell
+QUIET = re.compile(r"^Spent|\bmark\b|\bmark\.|Unconscious|Prone|saving throws|\bchecks?\b|lost Dodge|no longer affects|is affected by")  # what the board notes and nobody would tell
 WON = {True: -1, False: -2}  # what the beaten feel, after a bout and after blood
 HATE = -3  # how somebody feels about the character who may well come to blows with them
 WEEK = 7 * DAY
@@ -97,26 +97,12 @@ def begins(scene, who: str, kind: str, first: bool = False) -> str:
     return BEGUN.format(name=one["name"], foe=foe["name"])
 
 
-def ahead(scene) -> tuple[dict, int] | None:
-    """Whose sheet is needed, and up to which level: whoever is about to be fought, or else whoever hates the character most and has none.
-    It takes a while to make, and blows may fall any day."""
-    world, now = scene.world, scene.party["data"].get("fight")
-    if now:
-        foe = world.thing(now["foe"])
-        return foe, foe["data"]["level"]
-    if not scene.actor["body"]["level"]:
-        return None
-    hates = world.rows("SELECT person FROM bond JOIN thing ON id=person WHERE toward=? AND score<=? AND state='' AND json_extract(data,'$.dao') NOT NULL "
-                      "AND json_extract(data,'$.project') IS NULL AND json_extract(data,'$.spirit') IS NULL ORDER BY score LIMIT 5", scene.actor["id"], HATE)
-    return next(((foe, max(1, level)) for foe in (world.thing(row["person"]) for row in hates) if (level := mind.level(foe)) <= standing.TOP), None)
-
-
 def story(events: list[dict]) -> str:
     """The board's own log, turn by turn, without what only a board needs."""
     rounds: list[list[str]] = []
     for event in events:
         brief = event.get("brief") or {}
-        text = re.sub(r" \(DC \d+\)", "", brief.get("text") or "")
+        text = re.sub(r" \(DC \d+\)| \d+ ft(?= by force)", "", brief.get("text") or "")
         if event["event_type"] == "ROUND_STARTED":
             rounds.append([f"ROUND {len(rounds) + 1}"])
         elif not rounds or QUIET.search(text):

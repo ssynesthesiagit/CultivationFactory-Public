@@ -1,19 +1,16 @@
 """The Story: what the game master records stays in the world, and the dice decide who lives."""
-import time
-from types import SimpleNamespace as Some
 
 import pytest
 
-from character_creation.creative_controller.seeded_picker import decided_option
 from story import arts, book, dao, days, fight, gm, mind, models, mortal, realm, souls, standing, table, trial
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
 
 class Sheets:
-    """Stands in for the game's own character sheets, which take half a minute each to make."""
+    """Stands in for the game's own character sheets, which need the whole game around them."""
     ARTS = ["ASH_TAL_ASHEN_BURIAL", "ASH_TAL_CINDER_BURST", "ASH_TAL_CREMATION_PRISON", "ASH_TAL_RUINOUS_ASH"]
-    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "", "art": "AIR_BASE_WIND_LASH", "of": "HOME-ASPECT", "arts": ARTS}
+    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "", "art": "AIR_BASE_WIND_LASH", "arts": ARTS}
 
     def __init__(self):
         self.kept, self.rose, self.fights = {}, [], []
@@ -21,8 +18,8 @@ class Sheets:
     def offer(self, background, ways):
         return {"homes": [self.HOME], "ways": {way: {"arts": self.ARTS, "homes": ["HOME"]} for way in ways}}
 
-    def build(self, one):
-        data, learned = one["data"], one["data"]["vow"]["arts"]
+    def build(self, one, learned=(), **_):
+        data = one["data"]
         self.kept[one["name"]] = {"level": 1, "pb": 2, "hp": 8 + mortal.mod(data["abilities"]["CON"]), "die": 8, "pool": "Qi", "most": 2, "key": "WIS", "scores": data["abilities"], "method": "A Method", "learned": 3,
                                   "skills": {name: mortal.mod(data["abilities"][mortal.SKILLS[name]]) + 2 for name in data["trained"] if name in mortal.SKILLS}, "insights": [], "spare": 1, "foundation": None,
                                   "arts": ["tianxia.path.qi_cultivation.feature.qi_sensing", "ASH_BASE_CINDER_BRAND", *learned], "open": [key for key in self.ARTS if key not in learned]}
@@ -117,8 +114,6 @@ def play(tmp_path, monkeypatch):
             for party in list(self.game.live):
                 while self.game.live[party]["busy"]:
                     self.game.wait(party, self.game.live[party]["turn"], 0.05)
-            while self.game.world.things("kind='player' AND json_extract(data,'$.vow') IS NOT NULL"):  # the qi of whoever woke is settling
-                time.sleep(0.01)
             with self.game.world.turn:
                 assert not script, "the turn asked fewer times than expected"
             return out
@@ -139,7 +134,7 @@ def test_every_background_draws_a_complete_mortal():
 def test_what_is_recorded_is_still_there_after_a_restart(play, tmp_path):
     who = play.born()
     purse, kin = play.game.world.thing(who["player"])["data"]["coin"], play.game.world.thing(who["player"])["name"].split()[0] + " Dahu"
-    play.act(who, "Wen Tao sells you a bell.", f"PERSON | {kin} | a cousin | | here\nTIME | 2 hours\nCOIN | you | -1 CC | a bell\nPERSON | Wen Tao | bell seller, blind in one eye | sells stolen bells | here\n"
+    play.act(who, "Wen Tao sells you a bell.", f"PERSON | {kin} | a cousin | | here\nTIME | 2 hours\nCOIN | Senior Brother {kin.split()[0]} | -1 CC | a bell\nPERSON | Wen Tao | bell seller, blind in one eye | sells stolen bells | here\n"
                                                "ITEM | cracked bell | rings flat | you\nFACT | Wen Tao | knows every barge by its sound\nFACT | Wen Tao | a bell seller who is blind in one eye\nPROMISE | you | bring Wen Tao his brother's letter | dawn")
     again = table.Table(tmp_path, play.game.world.bodies)
     seen = again.view(who["party"], who["player"])
@@ -335,13 +330,13 @@ def test_a_spirit_keeps_to_its_rules_and_the_player_sees_what_it_does(play, monk
     assert spirit["hidden"] in play.asked[-2] and len(seen()) == 1 and seen()[0] in play.asked[-2]
 
 
-def disciple(play, aspect="Way of Air", **data):
+def disciple(play, aspect="Way of Air", learned=(), **data):
     """Somebody who has passed the trial, on the first morning."""
     who, world = play.born(), play.game.world
     one = world.thing(who["player"])
-    one["data"] |= {"trial": "disciple", "path": "Qi Cultivation", "aspect": aspect, "hurt": 0, "vow": {"arts": []}, **data}
+    one["data"] |= {"trial": "disciple", "path": "Qi Cultivation", "aspect": aspect, "hurt": 0, **data}
     with world.saving():
-        world.change(who["player"], data={key: value for key, value in one["data"].items() if key != "vow"} | {"project": world.bodies.build(one)})
+        world.change(who["player"], data=one["data"] | {"project": world.bodies.build(one, learned)})
     play.act(who, "The dormitory.", "TIME | 5 minutes\nGO | Disciples' Terrace")
     return who, world
 
@@ -485,8 +480,8 @@ def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_i
     assert "In the night they were " + name in play.asked[-3] and seen["lines"][-1]["data"]["dao"] and "You count what others drop." in play.asked[-2]
 
     with world.saving():
-        life = world.thing(new["player"])["data"] | {"trial": "disciple", "path": "Qi Cultivation", "aspect": "Way of Air", "dao": "You look away.", "leaned": {"dao": 0, "shadow": 0}, "read": 0, "vow": {"arts": []}}
-        world.change(new["player"], data={key: value for key, value in life.items() if key != "vow"} | {"project": world.bodies.build({"name": "New", "data": life})})
+        life = world.thing(new["player"])["data"] | {"trial": "disciple", "path": "Qi Cultivation", "aspect": "Way of Air", "dao": "You look away.", "leaned": {"dao": 0, "shadow": 0}, "read": 0}
+        world.change(new["player"], data=life | {"project": world.bodies.build({"name": "New", "data": life})})
     seen = play.act(new, "Stones.", "TIME | 5 minutes\nGO | Disciples' Terrace")
     assert not play.act(new, *told, text="I look at the sky.")["soul"]["tablets"]
     seen = play.act(new, "YES", *told, text="I lift the third stone.")
@@ -498,7 +493,7 @@ def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_i
 
 
 def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
-    who, world = disciple(play, aspect="Way of Ash", vow={"arts": ["ASH_TAL_CINDER_BURST"]}, abilities=dict.fromkeys(mortal.ABILITIES, 12))
+    who, world = disciple(play, aspect="Way of Ash", learned=["ASH_TAL_CINDER_BURST"], abilities=dict.fromkeys(mortal.ABILITIES, 12))
     seen = play.game.view(who["party"], who["player"])["arts"]
     costly, third = next(one for one in seen["known"] if one["cost"]), seen["open"][0]
     assert seen["pool"] == {"name": "Qi", "left": 2, "most": 2} and {"Qi Sensing", "Cinder Brand"} <= {one["name"] for one in seen["known"]}
@@ -566,11 +561,3 @@ def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch)
     play.act(who, "Rain.", "TIME | 4 days")
     assert "The time is up" not in play.asked[-2]  # he came today
     assert play.game.view(who["party"], who["player"])["promises"][0]["state"] == "broken" and world.bond(shen["id"], who["player"]) == -3
-
-
-def test_the_builder_takes_what_was_decided_before_and_turns_the_page_to_find_it():
-    art, other, more = (Some(choice_ids=ids, is_continuation=not ids) for ids in (("ART",), ("OTHER",), ()))
-    asked = {"autogen_answers": {"ordinary_talent:1": ["ART"], "manual_collection": []}}
-    assert decided_option(Some(step_id="ordinary_talent:1", options=[other, more, art]), asked) is art
-    assert decided_option(Some(step_id="ordinary_talent:1", options=[other, more]), asked) is more
-    assert decided_option(Some(step_id="method_choice", options=[other, more]), asked) is None

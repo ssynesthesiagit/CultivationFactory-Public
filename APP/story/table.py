@@ -1,7 +1,6 @@
 """The running game: whose turn it is, what is being written right now, and the housekeeping between turns."""
 from __future__ import annotations
 
-from concurrent.futures import Future
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -38,12 +37,10 @@ class Table:
         self.folder = folder
         self.live: dict[int, dict] = {}  # party -> what the browser should show of the turn being played
         self.changed = threading.Condition()
-        self.foes: dict[int, Future] = {}  # the sheets being made for people about to be fought
         self.world.shelve(book.pages())
         self._decide()
         self.settle("empire")
-        waking = [one["id"] for one in self.world.things("kind='player' AND state='' AND json_extract(data,'$.vow') IS NOT NULL")]
-        threading.Thread(target=self._wake, args=(waking,), daemon=True).start()
+        threading.Thread(target=self._wake, daemon=True).start()
         for party, turn in (self.world.setting("playing") or {}).items():  # the game was stopped in the middle of these turns
             self.play(int(party), *turn)
 
@@ -244,7 +241,6 @@ class Table:
                 self._show(party_id, recorded=line)
                 self._tidy(gm.Scene(world, party_id, player_id), model)
                 self._grow(party_id, player_id, passage)
-                self._foes(gm.Scene(world, party_id, player_id))
                 self._ahead(party_id, player_id, model)
             except OSError:
                 pass  # the passage is safe; the next turn records it first
@@ -308,31 +304,11 @@ class Table:
         """A verdict on one thing, by a short text with examples of its own: with the whole page before it, the game master says yes to too much."""
         return models.ask(self.model(), judge, [question], heat=0, shape=shape)
 
-    def _wake(self, waking: list[int]) -> None:
-        """Before anyone plays: new pages get their meaning, new people their lives, and whoever was still waking their body."""
+    def _wake(self) -> None:
+        """Before anyone plays: new pages get their meaning, and new people their lives."""
         self._read()
         with self.world.turn:
             self._go_on(mortal.region("empire"))
-        for player in waking:
-            self._embody(player)
-
-    def _embody(self, player_id: int) -> None:
-        """Whoever has awakened becomes a character of the game's own. It is made while the player goes on, once the waking is told."""
-        world = self.world
-        with world.turn:
-            one = world.thing(player_id)
-        try:
-            made, said = {"project": world.bodies.build(one)}, f"{one['name']}'s qi has settled"
-        except Exception as problem:  # it is tried again when the game starts
-            made, said = {}, f"{one['name']}'s character sheet could not be made: {problem}"
-        with world.turn, world.saving():
-            data = world.thing(player_id)["data"]
-            if made:
-                del data["vow"]
-                data.pop("dying", None)
-            world.change(player_id, data=data | made)
-            self._line(data["party"], "note", None, said, {"type": "got"})
-        self._show(data["party"])
 
     def _go_on(self, land: dict) -> None:
         try:
@@ -436,34 +412,10 @@ class Table:
 
     # A fight
 
-    def _foes(self, scene: gm.Scene) -> None:
-        """The sheet of whoever is about to be fought, or may be before long, is made while the player reads."""
-        for who in [who for who, making in self.foes.items() if making.done()]:
-            self._made(who)
-        if self.foes or not (ahead := fight.ahead(scene)):
-            return
-        foe, level = ahead
-        making = self.foes[foe["id"]] = Future()
-
-        def make() -> None:
-            try:
-                making.set_result(self.world.bodies.foe(foe, level))
-            except Exception as problem:  # if it comes to the fight, it is tried again and the player hears of it
-                making.set_exception(problem)
-        threading.Thread(target=make, daemon=True).start()
-
-    def _made(self, who: int) -> None:
-        making = self.foes.pop(who)
-        if not making.exception():
-            with self.world.saving():
-                self.world.change(who, data=self.world.thing(who)["data"] | making.result())
-
     def _board(self, scene: gm.Scene, how: str) -> dict | None:
         """Put the two on the board, for the player to fight there, or for the game, which then says how it went."""
         world, now = self.world, scene.party["data"]["fight"]
         if "match" not in now:
-            if now["foe"] in self.foes:
-                self._made(now["foe"])
             foe = world.thing(now["foe"])
             foe["data"] |= world.bodies.foe(foe, foe["data"]["level"])
             now["match"] = world.bodies.match(scene.actor, foe, self._ground(scene.place), how == "board")
@@ -541,9 +493,10 @@ class Table:
         method = next(each for each in dao.scriptures() if each["id"] == scripture)
         given = ", ".join([f"the first pages of a scripture, the {method['name']}, to be learned by heart and given back", *gear, coin])
         woke = self._line(party_id, "note", None, f"{name} wakes to the {aspect}", {"type": "trial"})
-        data.update(trial="sectless" if "way" in data else "disciple", path=path, aspect=aspect, dao=data.pop("offer")["dao"], leaned={"dao": 0, "shadow": 0}, read=woke, hurt=0,
-                    vow={"home": [home["of"], taught], "method": scripture, "arts": learned, "kit": option, "picks": picks})
-        threading.Thread(target=self._embody, args=(one["id"],), daemon=True).start()
+        data.update(trial="sectless" if "way" in data else "disciple", path=path, aspect=aspect, dao=data.pop("offer")["dao"], leaned={"dao": 0, "shadow": 0}, read=woke, hurt=0)
+        data.pop("dying", None)
+        data["project"] = self.world.bodies.build(one, home=taught, method=scripture, learned=learned, kit=option, picks=picks)
+        one["body"] = self.world.bodies.of(one)
         belongs = standing.of(scene)
         if "way" in data:
             came = f"{name} has done it without a sect, by this way: {data['way']}"
@@ -618,8 +571,7 @@ class Table:
                 self.world.learns(scene.ids, row["id"])
 
     def _embed(self, texts: list[str], patience: float = 10) -> list[list[float]]:
-        from character_creation.concept_index import EmbeddingClient
-        return EmbeddingClient("http://127.0.0.1:8188", timeout=patience).embed(texts)
+        return models.embed(texts, patience)
 
     @lru_cache(maxsize=32)
     def _about(self, text: str) -> list[float] | None:
