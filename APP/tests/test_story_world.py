@@ -1,8 +1,12 @@
 """The Story: what the game master records stays in the world, and the dice decide who lives."""
 
+from types import SimpleNamespace
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, mind, models, mortal, realm, souls, standing, table, trial
+from story import arts, book, dao, days, fight, gm, mind, models, mortal, realm, routes, souls, standing, table, trial
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -95,6 +99,7 @@ def play(tmp_path, monkeypatch):
     monkeypatch.setattr(models, "ask", ask)
     monkeypatch.setattr(models, "ahead", lambda *_: None)
     monkeypatch.setattr(table.Table, "_embed", no_embedding)
+    monkeypatch.setattr(days, "begin", lambda world, land: (world.set("clock", 16 * 60), world.set("lived", -1)))  # the first afternoon, nothing before it
     monkeypatch.setattr(days, "OFTEN", 0)  # dealings before the player only where a test wants them
 
     class Play:
@@ -164,12 +169,12 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
 
 def test_one_characters_deed_reaches_another_later(play):
     first = play.born()
-    play.act(first, "The granary burns.", "TIME | 5 minutes\nGO | West Granary | silos | Baizha\nEVENT | A mortal burned the west granary of Baizha | town")
+    play.act(first, "The granary burns.", "TIME | 5 minutes\nGO | West Granary | silos | Baizha\nEVENT | A mortal burned the west granary of Baizha | town\nFACT | Cai Mo | counts coins by touch")
     soon = play.born()
     assert "burned the west granary" not in play.asked[-2]
     with play.game.world.saving():
         play.game.world.set("clock", play.game.world.now + 120)
-    play.act(soon, "People talk.", "TIME | 5 minutes")
+    assert play.act(soon, "People talk.", "TIME | 5 minutes\nGO | Cai Mo's lane | narrow | Baizha")["place"]["name"] == "Cai Mo's lane"  # not what is known of Cai Mo
     assert "burned the west granary" in play.asked[-2] and "elsewhere right now: " + play.game.world.thing(first["player"])["name"] in play.asked[-2]
     play.game.delete(first["player"])
     play.act(soon, "People still talk.", "TIME | 5 minutes")
@@ -249,6 +254,32 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     assert all({item["name"] for item in you["items"]} & {thing, *thing.split(" or ")} for thing in gear) and you["coin"] == purse + 10 * int(coin.split()[0])  # of some there is a choice
     assert (you["trial"], you["level"], you["aspect"], you["dao"]) == ("disciple", 1, names[1], "You hold on.") and seen["place"]["name"] == "Disciples' Terrace"
     assert you["hp"] == you["max_hp"] >= 7 and skill() == before + 2
+
+
+def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypatch):
+    monkeypatch.setattr(routes, "Bodies", lambda *_: Sheets())
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(table.Table, "play", lambda *_, **__: None)
+    monkeypatch.setattr(models, "ready", lambda row: False)
+    app = FastAPI()
+    routes.register_story_routes(app, settings=SimpleNamespace(data_dir=tmp_path), tabletop=None)
+    call = TestClient(app)
+    first, = call.get("/api/story").json()["worlds"]
+    born = lambda number: call.post("/api/story/lives", json={"world": number, "life": call.get(f"/api/story/draw?world={number}").json()}).json()["player"]
+    one = born(0)
+    call.put("/api/story/masters", json={"id": "codex"})
+    new, old = call.get("/api/story").json()["worlds"]
+    assert old["reign"] == first["reign"] != new["reign"] and new["number"] == 1 and call.get("/api/story/masters").json()["chosen"] == "codex"
+    other = born(1)
+    lives = call.get("/api/story").json()["lives"]
+    assert {life["id"]: life["world"] for life in lives} == {one: 0, other: 1}
+    assert call.get(f"/api/story/lives/{other}").json()["you"]["id"] == other and call.delete(f"/api/story/lives/{other}").json()["ok"]
+    assert [life["id"] for life in call.get("/api/story").json()["lives"]] == [one]
+    game, land = table.Table(tmp_path, Sheets(), 2), mortal.region("empire")
+    with game.world.turn:
+        days.go_on(game.world, land, game._embed)
+    dealt = [row["at"] // 1440 for row in game.world.rows("SELECT at FROM event ORDER BY at")]
+    assert game.world.now // 1440 - dealt[0] == days.PAST - 1 and len(dealt) > 2 * days.PAST and not game.world.setting("signs")
 
 
 def test_a_third_failed_roll_ends_the_trial_but_not_the_life(play, monkeypatch):

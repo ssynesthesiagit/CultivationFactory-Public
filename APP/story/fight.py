@@ -28,7 +28,7 @@ NO: anything else. They talk of a fight, remember one, threaten, warn, draw or c
     ("Cook Hu, Shen Lan, Brother Qi", "Cook Hu tells Brother Qi that the rice is gone.", "I walk up to Shen Lan, ask for a duel and lash out at them before they can answer.", "FIGHT | Shen Lan | bout"),
     ("Cook Hu, Shen Lan, Brother Qi", "Nobody in the yard speaks.", "I draw my sword so that all of them can see it, and wait.", "NO"),
     ("Cook Hu, Shen Lan, Brother Qi", "The practice post stands in the rain.", "I strike the post until my knuckles bleed.", "NO")))
-STOP = " Stop at the moment before the first blow lands: nobody has hit or parried anything yet."
+BREATH = """Write the breath before it and nothing more, 70 words at most, in one paragraph of full sentences: how {foe} sees {name} coming, what {foe} says or reaches for, and what whoever stands around them does. {name} is "you" and is still on the way when it ends."""
 RULE = " If another disciple or cultivator goes at {name}, write up to the moment before the first blow lands and stop there: the game fights it out."
 BEGUN = "\n(It comes to blows between {name} and {foe}, and the game fights that out. Nothing of it has happened yet.)"
 FAR = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement, and {name} is on the ground, hardly able to stand, and alive because {foe} let it be so. Write that.)"

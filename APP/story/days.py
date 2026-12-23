@@ -10,17 +10,20 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 import random
+import re
 
 from . import book, mind, mortal, spirits
-from .world import DAY, World, plain
+from .world import DAY, HOUR, World, plain
 
 SEASON = 15  # days
+PAST = 30  # days that a new world has had to itself before anybody is born in it
 MEETINGS = 3  # a day, in the whole land
 SELDOM = 1 / 4  # how often a spirit has to do with somebody, next to a person
 GRUDGE = -6  # from here on, force means a killing
 GRACE = 3 * DAY  # how long a promise may be late before it is broken
 
 OFTEN = 1 / 4  # of the turns that two people with a mind are around
+MIDST = re.compile(r"(?<=[a-z,;] )The (?=[A-Z])")  # somebody called "The Ash Scholar", in the middle of a sentence
 
 BEFORE = "(Something between two people here: {text} Show how {player} comes to see or hear of it in this passage. It is their affair until {player} steps in.)"
 DUE = "(The time is up for a promise. {who}: {what}. {name} has come about it, or has sent someone, and they {how}. Show that in this passage.\n{record})"
@@ -38,15 +41,22 @@ def cases() -> list[tuple[str, str, list[str]]]:
     return book.cases(Path(__file__).with_name("days.md"))
 
 
+def begin(world: World, land: dict) -> None:
+    """A new world begins on some afternoon of the year, and its people have had a month to themselves."""
+    today = PAST + mortal.chance.randrange(SEASON * len(land["year"]))
+    world.set("clock", today * DAY + 16 * HOUR)
+    world.set("lived", today - PAST)
+
+
 def go_on(world: World, land: dict, embed) -> None:
     """Let every day happen that has gone by since the last time."""
     today, lived = world.now // DAY, world.setting("lived")
     if lived == today:
         return
     told: dict[int, list[str]] = {}
-    since = range(max(lived + 1, today - 30), today + 1) if lived is not None else range(today, today)
+    since = range(max(lived, today - PAST) + 1, today + 1)
     with world.saving():
-        for day in since or [today]:
+        for day in since:
             spirits.arrive(world, land, day)
     new = [one for one in _people(world, land) if "being" not in one["data"]]
     for one in new:
@@ -54,8 +64,10 @@ def go_on(world: World, land: dict, embed) -> None:
     with world.saving():
         for one in new:
             world.change(one["id"], data=one["data"])
+        signs = world.things("kind='player'")  # what is secretly true waits for somebody to see it
         for day in since:
-            _signs(world, land, day)
+            if signs:
+                _signs(world, land, day)
             for _ in range(MEETINGS):
                 _meeting(world, land, day * DAY, told)
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
@@ -124,7 +136,7 @@ def _deal(world: World, one: dict, other: dict) -> dict:
     number = mortal.chance.choice([number for number in fit if number not in past[-len(fit) // 2:]] or fit)
     part, case, ways = cases()[number]
     did = mind.does(one, part.partition(",")[0], world.bond(one["id"], other["id"]))
-    return {"one": one, "other": other, "case": number, "did": did, "text": f"{case} {ways[did]}".format(a=one["name"], b=other["name"])}
+    return {"one": one, "other": other, "case": number, "did": did, "text": MIDST.sub("the ", f"{case} {ways[did]}".format(a=one["name"], b=other["name"]))}
 
 
 def happens(world: World, deal: dict, at: int, seen=()) -> None:

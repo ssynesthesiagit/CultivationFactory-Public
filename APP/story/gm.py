@@ -171,7 +171,7 @@ time ::= [1-9] [0-9]? " " ("minutes" | "hours" | "days") | "until " hour
 hour ::= {" | ".join(f'"{word}"' for word in HOURS)}
 promise ::= {kinds["PROMISE"]}
 record ::= {" | ".join(kind for key, kind in kinds.items() if key not in left_out)}
-cell ::= [^|\\n]+""")
+cell ::= ([^|\\n.!?(—] | [.!?]+ [0-9"',;])+ [.!?]*""")  # one sentence and nothing aside, or the model argues with itself in the records
 
 
 def minutes(text: str, now: int) -> int:
@@ -328,7 +328,7 @@ class Scene:
         inside = world.thing(place["place"]) if place["place"] else None
         today = days.season(self.land, world.now)
         here = [f"{today['name']}. {today['about']} The sky today: {today['sky']}.",
-                f"{clock_label(world.now)}. {place['name']}{', in ' + inside['name'] if inside else ''}: {place['about']}"]
+                f"{clock_label(world.now)}, in the reign called {world.reign}. {place['name']}{', in ' + inside['name'] if inside else ''}: {place['about']}"]
         here += [f"- {fact}" for fact in world.notes(place["id"], "fact", 6)]
         away = world.now - self.party["data"].get("last", world.now)
         if away > DAY:
@@ -505,7 +505,7 @@ class Scene:
         """The record of this kind with this name; something only heard of until now becomes one."""
         world = self.world
         found = world.named(name, kind, near=self.place["id"])
-        if not found and (found := world.named(name, "rumour")):
+        if not found and (found := next((row for row in world.things("kind='rumour'") if plain(row["name"]) == plain(name)), None)):  # Cai Mo's lane is not Cai Mo
             world.change(found["id"], kind=kind)
         return found
 

@@ -78,7 +78,10 @@ dt { color: var(--cf-muted); }
 .gate::after { inset: 46% 34% 13%; mask: var(--cf-scene) bottom / contain no-repeat; animation-delay: .35s; }
 @keyframes catch-light { from { opacity: 0; } }
 .door-text { display: grid; gap: var(--space-2); align-content: start; justify-items: start; }
-.door-text .primary { margin-top: var(--space-2); }
+.worlds { justify-self: stretch; margin-top: var(--space-2); }
+.worlds li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3) var(--space-4); align-items: center; padding: var(--space-3) 0; border-top: 1px solid var(--cf-line); }
+.worlds p { color: var(--cf-muted); }
+.worlds .talk { margin-top: var(--space-1); color: var(--cf-text); }
 .lives ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 0 var(--space-6); }
 .lives li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); align-items: start; padding: var(--space-4) 0; border-top: 1px solid var(--cf-line); }
 .lives li > .quiet { margin-top: calc(-1 * var(--space-2)); }
