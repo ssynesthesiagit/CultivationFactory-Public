@@ -19,6 +19,7 @@ THE WORLD is ancient, corrupt and mostly dark. Power takes, officials are bought
 HOW TO WRITE
 - 30 to 80 words in one or two short paragraphs, second person, present tense. The player wants to act, so be brief and stop at a point where they can. Leave most of what is in the room unsaid; they will ask.
 - Give what a person standing there would see, hear or smell, then let someone or something move. People speak in their own voices, in quotation marks.
+- The player knows of this world only what THE STORY SO FAR has told them. The first time a place, a power, an office or a custom comes up there, say in passing and in plain words what it is. When the character comes somewhere new, show the place and what goes on in it before anything else.
 - One telling detail beats three. When the player takes an interest in a person or thing, go deeper into that one: a habit, a want, a history, an opinion.
 - Leave the player's words, choices, thoughts and feelings to the player. Go straight to what happens; do not retell their action.
 - When the player waits, rests, sleeps or travels, let the time pass in a sentence: go to where they arrive or the hour they wake, or to what stops them on the way.
@@ -37,6 +38,13 @@ Difficulty: 10 easy, 13 fair, 16 hard, 19 very hard. Harm is dice or none: 1d4 a
 
 EXAMPLE of a passage
 The ferryman bites the coin, looks at it, and bites it again. "This one's been to a funeral." He hands it back wet. Out on the river the rope has started to hum, and the two goats tied in the bow turn their heads toward the far bank together. "You want to cross now," he says, "or you want to cross tomorrow with whoever that is?\""""
+
+ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write three paragraphs, 160 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
+First, in two or three sentences, the town as {name} walks into it: what kind of town it is, who lives off it, and what hangs over it.
+Then, in three or four, who {name} is, what they left and why they came; and what they came for, the trial of the {sect}: what that is, what it gives those who pass, that the climb begins at the {gate} when the bell is struck at dawn, and that most who climb fail.
+Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
+Nobody speaks to {name} yet, and nothing happens yet."""
+MOMENT = """Now the first thing that happens there, as {name} sees and hears it, in three to five sentences, 70 words at most: {text} {name} is a stranger and can only follow what is said above or now, so say outright who these people are, what has happened and why it matters here."""
 
 OFFER = """The passage is told and the player is reading it. What could the character do next? Answer with these four lines and nothing else, each with one thing:
 {four}
@@ -75,8 +83,11 @@ RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS, 'CHECK'])})\s*\|
 HOURS = {"dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
 
 # Shapes a local model cannot write outside of. The account models go by the words alone.
-PROSE = """prose ::= ["]? [A-Z] [a-z' ] [^|—]+\ncell ::= [^|\\n]+\n"""  # it starts like a sentence, never like another CHECK
+PROSE = """prose ::= ["]? [A-Z] [a-z' ] [^|—*]+\ncell ::= [^|\\n]+\n"""  # it starts like a sentence, never like another CHECK
 TOLD = PROSE + "root ::= prose"
+ONE = """\none ::= ["]? [A-Z] [^.!?|—*\\n]+ [.!?] ["]?"""  # a sentence
+ARRIVED = """root ::= one " " one (" " one)? "\\n\\n" one " " one " " one (" " one)? "\\n\\n" one " " one (" " one)?""" + ONE
+HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " cell " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " ("none" | [1-4] "d" ("4" | "6" | "8"))'
 RECORDED = ('root ::= "TIME | " time ("\\n" record)*\ntime ::= [1-9] [0-9]? " " ("minutes" | "hours" | "days") | "until " (' + " | ".join(f'"{word}"' for word in HOURS) + ")\n"
             "record ::= " + " | ".join(f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key != "TIME") + "\ncell ::= [^|\\n]+")
