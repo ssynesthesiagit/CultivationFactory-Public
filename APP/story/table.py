@@ -273,7 +273,7 @@ class Table:
                 return gm.ARRIVE.format(**first)
             return (("Answer with a CHECK line alone, or write the passage. " if kind == "you" and not rolls else "Write the passage now. ")
                     + (trial.rule(scene, rolls) if climbing else
-                       f"80 words at most. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
+                       f"130 words at most, in two or three paragraphs of full sentences. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
                     + (fate.get(rolls[0]["left"], "") if rolls else ""))
 
         def show(so_far: str) -> bool:
