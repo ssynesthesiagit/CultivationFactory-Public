@@ -248,17 +248,22 @@ function choice(text, { dao, shadow }) {
   return one;
 }
 
-/** The Dao the trial read, and the ways it opens. The player takes one of them, and a path. */
+/** The Dao the trial read, and the ways it opens. The player takes one of them, a path, and the path's gear or coin. */
 function reading() {
   const ways = view.offer.map((way, index) => el("label", { className: "way" }, el("input", { type: "radio", name: "way", value: way.name, checked: !index }), hexagram(way.lines),
     el("span", {}, el("strong", {}, way.name), el("span", {}, way.why), el("span", { className: "muted" }, `${way.principle} It goes wrong as ${way.shadow[0].toLowerCase()}${way.shadow.slice(1)}`))));
   const paths = el("select", { name: "path" }), means = el("span"), explain = () => means.replaceChildren(PATHS[paths.value]);
   const fill = name => paths.replaceChildren(...view.offer.find(way => way.name === name).paths.map(path => el("option", {}, path)));
-  fill(view.offer[0].name); explain();
-  return el("form", { className: "reading", onchange: event => { if (event.target.name === "way") fill(event.target.value); explain(); },
-    onsubmit: event => { event.preventDefault(); const chosen = new FormData(event.target); send("vow", `${chosen.get("way")} | ${chosen.get("path")}`); } },
+  const kit = el("fieldset"), choose = () => {
+    const { gear, purse, coin } = view.you.offer.kits[paths.value];
+    const one = (value, name, text) => el("label", { className: "way kit" }, el("input", { type: "radio", name: "kit", value, checked: value === "gear" }), el("span", {}, el("strong", {}, name), el("span", {}, text)));
+    kit.replaceChildren(el("legend", {}, "The sect gives a new disciple one of these."), one("gear", "Gear", `${gear.join(", ")} and ${purse}`), one("coin", "Coin", coin));
+  };
+  fill(view.offer[0].name); explain(); choose();
+  return el("form", { className: "reading", onchange: event => { if (event.target.name === "kit") return; if (event.target.name === "way") fill(event.target.value); explain(); choose(); },
+    onsubmit: event => { event.preventDefault(); const chosen = new FormData(event.target); send("vow", `${chosen.get("way")} | ${chosen.get("path")} | ${chosen.get("kit")}`); } },
   el("p", { className: "dao" }, view.you.offer.dao), el("fieldset", {}, el("legend", {}, "Three ways answer you. Take one."), ways),
-  el("label", { className: "path" }, el("span", {}, "Your path"), paths, means), el("button", { className: "primary" }, "Swallow the grey pill"));
+  el("label", { className: "path" }, el("span", {}, "Your path"), paths, means), kit, el("button", { className: "primary" }, "Swallow the grey pill"));
 }
 const PATHS = { "Body Refining": "Flesh and bone become the weapon.", "Qi Cultivation": "You breathe in the world's qi and shape it.", "Spirit Awakening": "The soul wakes, and you hear things." };
 const hexagram = lines => el("span", { className: "hexagram", ariaHidden: "true" }, lines.map(whole => el("i", { className: whole ? "" : "broken" })).reverse());

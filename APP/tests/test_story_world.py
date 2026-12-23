@@ -164,8 +164,11 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     assert all(f"Deed {number}." in play.asked[-1] for number in range(trial.EVENTS))
     assert [way["name"] for way in seen["offer"]] == names
     before = mortal.check(seen["you"], seen["you"]["trained"][0], "10")["bonus"]
-    seen = play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=f"{names[1]} | {seen['offer'][1]['paths'][0]}")
+    path, purse = seen["offer"][1]["paths"][0], seen["you"]["coin"]
+    kit = seen["you"]["offer"]["kits"][path]
+    seen = play.act(who, "You wake.", "TIME | 1 hour", "The climb, summed up.", kind="vow", text=f"{names[1]} | {path} | gear")  # by now the old lines are folded
     you = seen["you"]
+    assert set(kit["gear"]) <= {item["name"] for item in you["items"]} and you["coin"] == purse + 10 * int(kit["purse"].split()[0])
     assert (you["trial"], you["level"], you["aspect"], you["dao"]) == ("disciple", 1, names[1], "You hold on.") and seen["place"]["name"] == "Disciples' Terrace"
     assert you["hp"] == you["max_hp"] >= 7 and mortal.check(you, you["trained"][0], "10")["bonus"] == before + 2
 
