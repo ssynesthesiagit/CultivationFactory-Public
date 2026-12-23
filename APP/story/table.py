@@ -140,6 +140,7 @@ class Table:
                 if kind == "weigh":
                     question, shape = dao.reading(scene)
                     offer = dao.read(models.ask(model, dao.READER, [question], heat=0.4, shape=shape))
+                    offer["kits"] = {path: mortal.kit(path) for path in mortal.kits()}
                     with world.saving():
                         scene.actor["data"].update(trial="offered", offer=offer)
                         scene.keep()
@@ -348,19 +349,26 @@ class Table:
         return f"(The dawn bell is struck and {one['name']} starts to climb.)"
 
     def _vow(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
-        """The way and the path the climber chose, and the pill that opens them."""
+        """The way, the path and the starting kit the climber chose, and the pill that opens them."""
         one, land, marks = scene.actor, scene.land, []
-        aspect, path = (part.strip() for part in chosen.split("|"))
+        aspect, path, taken = (part.strip() for part in chosen.split("|"))
+        kit = one["data"]["offer"]["kits"][path]
+        gear, coin = (kit["gear"], kit["purse"]) if taken == "gear" else ([], kit["coin"])
         way, host = dao.aspects()[aspect], land["host"].split(",")[0]
         mortal.awaken(one["data"], path, aspect)
         woke = self._line(party_id, "note", None, f"{one['name']} wakes to the {aspect}", {"type": "trial"})
         one["data"].update(trial="disciple", dao=one["data"]["offer"]["dao"], leaned={"dao": 0, "shadow": 0}, read=woke)
         self.world.happened(f"{one['name']} passed the trial of the {land['sect']} and was taken in.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
         scene.on_go(marks, land["home"]["place"], land["home"]["about"], land["sect"])
+        for item in gear:
+            self.world.learns([one["id"]], self.world.add("item", item, holder=one["id"], region=scene.party["region"]))
+        if gear:
+            marks.append({"type": "got", "text": f"{one['name']} now carries: {', '.join(gear)}"})
+        scene.on_coin(marks, one["name"], coin, "a new disciple's allowance")
         self._marks(party_id, marks)
         return (f"({one['name']} has passed. {host} gave them a grey pill and they swallowed it. They wake to the {aspect}, on the path of {path}. What it rests on: "
                 f"{way['principle']} Write the waking: what it does to the body, and the first qi that moves when told, in the image of {way['nature']}, and what it costs, in the "
-                f"image of {way['tested']}. Then {host} writes one line in the ledger, and {one['name']} stands in {land['home']['place']}, one of the new ones.)")
+                f"image of {way['tested']}. Then {host} writes one line in the ledger and hands over what a new disciple gets: {', '.join([*gear, coin])}. {one['name']} stands in {land['home']['place']}, one of the new ones.)")
 
     # Between turns
 

@@ -92,6 +92,7 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     lean = chance.choice("fm")
     name = names.generate(chance.randrange(2**40), style=chance.choice(("classic", "double", "double", "compound")), lean=lean, avoid=taken)
     count, sides, worth = PURSE[past["wealth"]]
+    printed = re.search(r"purse.*?\((\S+) (\w+)\)", "; ".join(past["equipment"]))  # two backgrounds bring a purse of their own
     hp = max(1, 6 + mod(scores["CON"]))
     return {
         "region": region_key, "name": name["name"], "hanzi": name["hanzi"], "meaning": name["meaning"], "lean": lean,
@@ -100,7 +101,24 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
         "bought": bought, "rise": rise, "rises": past["abilities"],  # what the birth page needs to spend the points anew
         "trained": list(dict.fromkeys(trained)),
         "insight": {"name": insight["name"], "text": insight["text"]}, "equipment": _gear(past["equipment"], trades),
-        "coin": sum(chance.randint(1, sides) for _ in range(count)) * worth, "hp": hp, "max_hp": hp, "level": 0}
+        "coin": roll(printed[1])[0] * COINS[printed[2]] if printed else roll(f"{count}d{sides}")[0] * worth, "hp": hp, "max_hp": hp, "level": 0}
+
+
+@lru_cache(maxsize=1)
+def kits() -> dict[str, tuple[str, str]]:
+    """The Path Starting Kits as the Bible prints them: the gear bundle and the coin of each path."""
+    text = (BOOK / "12_economy_equipment_and_treasures.md").read_text(encoding="utf-8").split("## Path Starting Kits", 1)[1].split("\n---", 1)[0]
+    return {path: (gear, coin) for path, gear, coin in re.findall(r"^\| \*\*(.+?)\*\* \| (.+) \| \*\*(.+?)\*\* \|$", text, re.M)}
+
+
+def kit(path: str) -> dict:
+    """What a new disciple may take: the gear bundle with its choices made and the purse that belongs to it, or the coin."""
+    printed, coin = kits()[path]
+    parts = printed.replace("*", "").split("; ")
+    arms = [re.split(r",\s*(?:or\s+)?", listed) for listed in re.findall(r"weapon \((.+?)\)", "; ".join(parts))]
+    gear = [chance.choice(re.split(r" or (?![^(]*\))", part)) for part in parts[:-1]]  # an "or" inside brackets belongs to the brackets
+    gear = [chance.choice(arms[0]) if "weapon" in item else re.sub(r"^1 ", "", item) for item in gear]
+    return {"gear": [item[0].upper() + item[1:] for item in gear], "purse": parts[-1], "coin": coin}
 
 
 def _settled(named: str) -> str:

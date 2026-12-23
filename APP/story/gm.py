@@ -42,7 +42,7 @@ The ferryman bites the coin, looks at it, and bites it again. "This one's been t
 Out on the river the tow rope has started to hum, a low note that comes up through the planks before it reaches the ear. The two goats in the bow stop chewing and turn their heads toward the far bank together, and one after another the porters on the landing find a reason to carry their loads somewhere else. The ferryman watches them go. "You want to cross now," he says, "or you want to cross tomorrow with whoever that is?\""""
 
 ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write three paragraphs, 160 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
-First, in two or three sentences, the town as {name} walks into it: what kind of town it is, who lives off it, and what hangs over it.
+First, in two or three sentences, the town as {name} walks into it: what kind of town it is, who lives off it, and what a newcomer sees, hears and smells first. Only plain facts, nothing that is just talk.
 Then, in three or four, who {name} is, what they left and why they came; and what they came for, the trial of the {sect}: what that is, what it gives those who pass, that the climb begins at the {gate} when the bell is struck at dawn, and that most who climb fail.
 Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
@@ -87,7 +87,7 @@ HOURS = {"dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "after
 # Shapes a local model cannot write outside of. The account models go by the words alone.
 PROSE = """prose ::= part ("\\n\\n" part)*\npart ::= ["]? [A-Z] [a-z' ] [^|—*\\n]+\ncell ::= [^|\\n]+\n"""  # every paragraph starts like a sentence, never like a CHECK
 TOLD = PROSE + "root ::= prose"
-ONE = """\none ::= ["]? [A-Z] [^.!?|—*\\n]+ [.!?] ["]?"""  # a sentence
+ONE = """\none ::= [A-Z] text+ ([.!?] | speech) | speech (" " [a-z] text+ ([.!?] | speech))?\ntext ::= [^".!?|—*\\n] | speech\nspeech ::= "\\"" [^"|—*\\n]+ "\\""\n"""  # a sentence; whatever is said in one go counts as one, and its quotation marks close
 ARRIVED = """root ::= one " " one (" " one)? "\\n\\n" one " " one " " one (" " one)? "\\n\\n" one " " one (" " one)?""" + ONE
 HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " skill " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " ("none" | [1-4] "d" ("4" | "6" | "8"))\nskill ::= ' + " | ".join(f'"{name}"' for name in (*mortal.SKILLS, "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"))
@@ -255,7 +255,7 @@ class Scene:
             out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits, and record HEARD with its number.\n"
                        + "\n".join(f"- {row['id']}: {row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
         out.append("FROM THE WORLD BOOK: what is true in this land. The records above outrank it. Use what the moment calls for, in your own words. "
-                   "Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows.\n" + "\n".join(f"- {page}" for page in self._pages(action, meaning, talked)))
+                   "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows.\n" + "\n".join(f"- {page}" for page in self._pages(action, meaning, talked)))
         out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self._strangers()))
         return "\n\n".join(out)
 
