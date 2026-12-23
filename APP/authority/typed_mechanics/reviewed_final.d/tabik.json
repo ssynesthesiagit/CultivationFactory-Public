@@ -1098,6 +1098,46 @@
   "tianxia.talent.flowing_river.bend_the_blade_response_redirection": {
    "text_sha256": "30dfd247843ef93c38bc7c802671ca77815a27a6e87eaec1616e83aa8057c5ed",
    "modifier": null,
+   "effects": [
+    {
+     "type": "redirect_miss"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "modifies": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger": "When a melee attack misses you due to Flowing Response",
+    "trigger_reading": {
+     "kind": "missed",
+     "where": {
+      "answered_with": [
+       "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+      ],
+      "melee": true
+     }
+    }
+   },
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies": {
+   "text_sha256": "5af6802c8ea05c2cdd5cc1ce44e1dfe8bb8d594ce55114a02f6ae486bf295fcc",
+   "modifier": null,
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -1112,48 +1152,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
-  },
-  "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies": {
-   "text_sha256": "5af6802c8ea05c2cdd5cc1ce44e1dfe8bb8d594ce55114a02f6ae486bf295fcc",
-   "modifier": null,
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 4,
-        "sides": 10
-       },
-       "damage_types": [
-        "force",
-        "bludgeoning"
-       ],
-       "duration": "instant"
-      }
-     ],
-     "origin": "model_v2"
-    }
-   ],
-   "activation": {
-    "economy": "passive",
-    "modifies": "Flowing Response",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When a melee attack misses you because of Flowing Response"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "RIDERS_ONLY",
    "notes": [
     "Not typed in this row: River That Carries Armies (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:116).",
     "Not typed in this row: Drown the Killing Intent (CL 17+) (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117)."

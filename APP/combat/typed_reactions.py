@@ -1821,8 +1821,7 @@ def can_react(engine: Any, actor: Any, row: dict[str, Any] | None = None, *, use
 
 def _row_refused(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
     """Whether the engine's admission rules refuse this reaction row now: its printed CL gate
-    (activation_requirements), its Path alignment (cultivation_limits), a paid-use deadline
-    (reaction_economy), a printed use limit (response_limits) or an absent reactor (spatial_absence).
+    (activation_requirements), its Path alignment (cultivation_limits), a printed use limit (response_limits) or an absent reactor (spatial_absence).
     Every rule is asked; any False refuses."""
     from .technique_interception import generic_row_below_printed_gate
     from .technique_interception import reaction_alignment
@@ -1832,7 +1831,6 @@ def _row_refused(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
     return any(reply is False for reply in (
         generic_row_below_printed_gate(engine, actor, row),
         reaction_alignment(engine, actor, row),
-        allowed(engine, actor, row),
         use_limit_allowed(engine, actor, row),
         absent_reactions(engine, actor, row)))
 
@@ -2098,9 +2096,12 @@ def _generic_kind_ok(row: dict[str, Any], *, ranged: bool, melee: bool) -> bool:
 def _attack_ok(engine: Any, owner: Any, row: dict[str, Any], attacker: Any, target: Any, spec: dict[str, Any], ranged: bool) -> bool:
     """Whether the row answers this attack: its reach, the area the attacker must be in, and the ``where`` line of its trigger."""
     from . import zones
+    from .attack_declaration import answerable
     from .event_filters import fits
 
     if row.get("crosses") and not any(zones._inside(engine, attacker, zone) for zone in zones.owned(engine, owner, row["crosses"])):
+        return False
+    if not answerable(engine, owner, attacker, spec, row):
         return False
     return _generic_kind_ok(row, ranged=ranged, melee=not ranged) and (not row.get("where") or fits(
         engine, owner, row["where"], {"actor": attacker, "subject": target, "source_id": spec.get("source_definition_id"), "ranged": ranged}))
@@ -2584,14 +2585,9 @@ def _consent(engine: Any, row: dict[str, Any], reactor: Any, checkpoint: str, *,
     if not _asking(engine, reactor, row):
         return True
     from .technique_interception import consent as technique_consent
-    # A pending technique's own result, or one question for both consent and a paid grant.
-    answers = [answer for answer in (dispatch(technique_consent, engine, row, reactor, checkpoint),
-                                     dispatch(payment_consent, engine, row, reactor, checkpoint))
-               if answer is not None]
-    if answers:
-        if len(answers) != 1 or type(answers[0]) is not bool:
-            raise ValueError('reaction_consent requires one owning boolean reply')
-        return answers[0]
+    answer = dispatch(technique_consent, engine, row, reactor, checkpoint)  # a pending technique's own result
+    if answer is not None:
+        return answer
     if mode_decision is not None:
         return True
     intent = intent if intent is not None else getattr(engine, "_active_intent", None)
@@ -4105,6 +4101,8 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
     fire when the Reaction itself was already spent this round."""
     _expire_marks(engine)
     ranged = bool(spec["attack_is_ranged"]) if "attack_is_ranged" in spec else spec.get("range_ft") is not None and int(spec.get("range_ft") or 0) > 5
+    if not after_roll:
+        on_event(engine, {"kind": "attacked", "actor": attacker, "subject": target, "ranged": ranged, "source_id": spec.get("source_definition_id")})
     for row in _ordered_generic_rows(engine, target.entity_id, "attacked"):
         try:
             if bool(row.get("after_attack_roll")) != after_roll:
@@ -4246,7 +4244,7 @@ def _offer_ally_missed(engine: Any, target: Any, attacker: Any, spec: dict[str, 
                     if not _spend_generic(engine, bystander, row):
                         continue
                     spend_reaction(engine, bystander, row)
-                    _run_generic_effects(engine, bystander, attacker, row, row.get("effects") or [], intent, protects=target)
+                    _run_generic_effects(engine, bystander, attacker, row, row.get("effects") or [], intent, protects=target, attack_spec=spec)
                     engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=bystander.entity_id, target_ids=(attacker.entity_id,),
                                          payload={"checkpoint": "ATTACK_MISSED", "protects": target.entity_id})
                     return
@@ -4306,7 +4304,7 @@ def on_attack_missed(engine: Any, attacker: Any, target: Any, spec: dict[str, An
                 if not _spend_generic(engine, target, row):
                     continue
                 spend_reaction(engine, target, row)
-                _run_generic_effects(engine, target, attacker, row, row.get("effects") or [], intent)
+                _run_generic_effects(engine, target, attacker, row, row.get("effects") or [], intent, attack_spec=spec)
                 engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=target.entity_id, target_ids=(attacker.entity_id,),
                                      payload={"checkpoint": "ATTACK_MISSED"})
                 break
@@ -4479,7 +4477,7 @@ def _on_event_matches(engine: Any, owner: Any, row: dict[str, Any], event: dict[
         if event_mark is not None:
             if str(mark) != "*" and _on_event_name(event_mark) != _on_event_name(mark):
                 return False
-        elif subject is None or not bears(subject, str(mark)):
+        elif not bears(actor if subject is owner else subject, str(mark)):
             return False
     if row.get("condition") and _on_event_name(event.get("condition")) != _on_event_name(row["condition"]):
         return False
@@ -4531,6 +4529,8 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                     if not _spend_generic(engine, owner, row):
                         continue
                     subject = event.get("subject") or event.get("actor")
+                    if subject is owner and event.get("actor") is not None:
+                        subject = event["actor"]  # what happens to the owner is answered on whoever did it
                     engine._append_event("PASSIVE_TRIGGERED", row["feature_id"], actor_id=owner.entity_id,
                                          target_ids=(subject.entity_id,) if subject is not None else (),
                                          payload={"on_event": str(event.get("kind")), "limit": str(row.get("once") or "")})
@@ -5877,7 +5877,7 @@ def mode_text(engine, context, rules):
 #   {"block": "reaction_economy", "grant": "free", "covers": {...}, "while_state": "<state>"}
 #         "once per round, you may use Static Guard without spending your Reaction" (Lightning Sovereign Incarnation): one
 #         covered reaction a round does not spend the Reaction -- used first, so the Reaction stays for something else; it also
-#         lets that reaction be taken when the Reaction is already spent.
+#         lets that reaction be taken when the Reaction is already spent. "every_time": true has no limit (Extensive Defense).
 #   {"block": "reaction_economy", "grant": "extra", "covers": {...}, "while_state": "<state>"}
 #         "gain one additional Reaction each round" (Adamant Guardian Incarnation; "usable only for Scoundrel talents"): once a
 #         round, a covered reaction may be taken after the Reaction is spent. The engine still lets one reaction answer one
@@ -5885,15 +5885,6 @@ def mode_text(engine, context, rules):
 #   {"block": "reaction_economy", "grant": "no_cost", "covers": {...}, "while_state": "<state>"}
 #         "you may use Twist of Fate without spending CP" (Fate-Sovereign Incarnation): a covered generic reaction costs nothing.
 #         (Twist of Fate is once a round by its own rule.)
-#   {"block": "reaction_economy", "grant": "focus_instead", "pay": {"resource_id": "...", "amount": 1,
-#    "until_owner_turn": true}, "covers": {...}}
-#         "you may expend Martial Focus to use this without spending your Reaction" (Shield's Active Defense, Drunken
-#         Style's Swaying Guard): the covered reaction does not spend the Reaction and costs ``pay.amount`` of
-#         ``pay.resource_id`` (default 1 Martial Focus) instead -- ``pay`` is a nested dict so the row's own flat cost keys
-#         are untouched. ``pay.until_owner_turn`` blocks every covered use after payment until the owner's turn, where the text adds one
-#         ("Once you do so, you cannot use Swaying Guard again until the start of your next turn"); a printed sentence
-#         with no extra limit leaves it off and the resource itself is the limit. Manual/Ask-me owners choose the
-#         Reaction or Focus through the existing journalled choice transport. AI uses its Reaction first, then Focus.
 #   "grants": [{...}, {...}]  several grants of one feature (Chaos-Step Incarnation: a free Swaying Guard and an extra Reaction).
 #         A grant may start at a level ("from_cl"); several like ones are told apart by "use": 1, 2, 3 (Patrol's free responses).
 #   covers  {"features": ["<mechanic id>", ...]} the named reactions; {"Aspect": "<Aspect id>"} every reaction of that Aspect's
@@ -5908,103 +5899,6 @@ def mode_text(engine, context, rules):
 
 BLOCK = "reaction_economy"
 FLAG = "_round_reaction_economy:"
-COOLDOWN = "reaction_economy_until_turn:"
-
-
-def _paid_grants(engine, actor, row):
-    return [g for g in _economy_rows(engine, actor) if g.get("grant") == "focus_instead"
-            and covers(g, row) and _on(engine, actor, g)]
-
-
-def owns_paid_payment(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
-    """Whether typed economy owns this alternative, even with a Reaction left.
-
-    Shield's legacy payment adapter uses this to defer consent, quote and commit
-    to one provider. No owned active grant leaves legacy saved bundles unchanged.
-    """
-    return bool(_paid_grants(engine, actor, row))
-
-
-def allowed(engine, actor, row):
-    """A paid-use deadline covers every subsequent use, regardless of payment."""
-    for grant in _paid_grants(engine, actor, row):
-        if (grant.get("pay") or {}).get("until_owner_turn") and actor.turn_flags.get(COOLDOWN + str(grant["feature_id"])):
-            return False
-    return None
-
-
-def _affordable(engine, actor, grant):
-    pay = grant.get("pay") or {}
-    return _holds(engine, actor, str(pay.get("resource_id") or "resource:core.martial_focus"),
-                  max(1, int(pay.get("amount") or 1)))
-
-
-def _usable_paid_grants(engine, actor, row):
-    """Pure shared eligibility for consent, text, preview and committed payment.
-
-    Saved once-per-round grants retain their counters; affordability alone
-    must never advertise an exhausted alternative to the ordinary Reaction.
-    """
-    if allowed(engine, actor, row) is False:
-        return []
-    return [g for g in _paid_grants(engine, actor, row)
-            if (not (g.get("pay") or {}).get("once_per_round") or _unused(engine, actor, g))
-            and _affordable(engine, actor, g)]
-
-
-def payment_consent(engine, row, actor, checkpoint):
-    """Ask once for both consent and payment, using the journalled choice transport."""
-    grants = _usable_paid_grants(engine, actor, row)
-    if not grants:
-        return None
-    # A free/extra grant already selected by the shared economy has no paid choice.
-    if any(g.get("grant") in ("free", "extra") and covers(g, row) and _on(engine, actor, g)
-           and _unused(engine, actor, g) and (g["grant"] == "free" or not actor.reaction_available)
-           for g in _economy_rows(engine, actor)):
-        return None
-    grant = grants[0]
-    from .resource_labels import resource_name
-    intent = getattr(engine, "_active_intent", None)
-    if intent is None:
-        return False
-    pay = grant.get("pay") or {}
-    cost = f"{max(1, int(pay.get('amount') or 1))} {resource_name(pay.get('resource_id') or 'resource:core.martial_focus')}"
-    options = (["reaction"] if actor.reaction_available else []) + ["focus"]
-    limit = f" If you pay {cost}, you cannot use this ability again until the start of your next turn." if pay.get("until_owner_turn") else ""
-    trigger = getattr(engine, "_reaction_trigger", None) or {}
-    action_name = trigger.get("action_name") or "the triggering attack"
-    attacker = engine.state.actors.get(trigger.get("actor_id") or trigger.get("source_actor_id") or "")
-    threat = f"{attacker.display_name}'s {action_name}" if attacker is not None else action_name
-    context = {**trigger, "spend_options": options,
-               "automatic_spend": options[0], "labels": {"reaction": "Spend your Reaction", "focus": f"Spend {cost}; no Reaction spent"},
-               "feature_id": row["feature_id"], "name": row.get("name"),
-               "cost": (f"Choose your Reaction or {cost}" if actor.reaction_available else f"{cost}; no Reaction") + limit,
-               "payment_note": "Paying Martial Focus keeps your Reaction available." + limit,
-               "prompt": f"{row.get('name', 'This ability')}: choose how {actor.display_name} pays to defend against {threat}, or pass." + limit}
-    decision = engine._reaction_decision(intent, ask_key(checkpoint, engine), actor.entity_id,
-                                        "reaction:typed." + row["feature_id"], context=context)
-    if decision is None or decision.selection != "USE":
-        return False
-    engine.__dict__.setdefault("_reaction_economy_payment", {})[(actor.entity_id, row["feature_id"])] = (
-        getattr(engine, "_transaction_id", None), decision.option_ids[0])
-    return True
-
-
-def payment_text(engine, context, printed_rules):
-    if (context.get("choice_trigger") or {}).get("spend_options"):
-        return None  # spend_choice owns the selectable payment summary
-    feature = str(context.get("reaction_source_id", "")).removeprefix("reaction:typed.")
-    actor = engine.state.actors.get(context.get("reactor_id"))
-    if actor is None:
-        return None
-    grants = _usable_paid_grants(engine, actor, {"feature_id": feature})
-    grant = next(iter(grants), None)
-    if grant is None or actor.reaction_available:
-        return None
-    from .resource_labels import resource_name
-    pay = grant.get("pay") or {}
-    cost = f"{max(1, int(pay.get('amount') or 1))} {resource_name(pay.get('resource_id') or 'resource:core.martial_focus')}; no Reaction"
-    return {"cost": cost, "table_note": "After paying, you cannot use this ability again until the start of your next turn." if pay.get("until_owner_turn") else ""}
 
 
 def _vessel_compile(block: str, spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any]) -> list[dict[str, Any]] | None:
@@ -6084,10 +5978,6 @@ def _grant_identity(grant: dict[str, Any]) -> str:
     identity = {key: grant.get(key) for key in ("grant", "covers", "while_state")}
     if grant.get("use"):
         identity["use"] = grant["use"]
-    # Only grants that print a limit take part, so every existing grant keeps its original fingerprint
-    # (and therefore its saved per-round counter).
-    if (grant.get("pay") or {}).get("once_per_round"):
-        identity["once_per_round"] = True
     return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -6120,6 +6010,8 @@ def _on(engine: Any, actor: Any, grant: dict[str, Any]) -> bool:
 
 
 def _unused(engine: Any, actor: Any, grant: dict[str, Any]) -> bool:
+    if grant.get("every_time"):
+        return True
     legacy = FLAG + str(grant.get("feature_id"))
     round_number = int(engine.state.round_number)
     return actor.turn_flags.get(legacy) != round_number and actor.turn_flags.get(_usage_key(grant)) != round_number
@@ -6132,12 +6024,9 @@ def _usage_key(grant: dict[str, Any]) -> str:
 
 
 def waive(engine: Any, reactor: Any, row: dict[str, Any], commit: bool) -> str | None:
-    if allowed(engine, reactor, row) is False:
-        return None
-    grants = [g for g in _economy_rows(engine, reactor) if g.get("grant") in ("free", "extra")]
-    if not grants:
-        return _focus_instead(engine, reactor, row, commit)
-    for grant in grants:
+    for grant in _economy_rows(engine, reactor):
+        if grant.get("grant") not in ("free", "extra"):
+            continue
         if grant["grant"] == "extra" and reactor.reaction_available:
             continue  # the ordinary Reaction first
         if not (covers(grant, row) and _on(engine, reactor, grant) and _unused(engine, reactor, grant)):
@@ -6149,46 +6038,8 @@ def waive(engine: Any, reactor: Any, row: dict[str, Any], commit: bool) -> str |
             name = grant.get("name") or str(grant.get("feature_id")).rsplit(".", 1)[-1]
             what = row.get("name") or "the reaction"
             note(engine, str(grant.get("feature_id")), reactor,
-                 f"{name}: {reactor.display_name} uses {what} without spending its Reaction (once this round)." if grant["grant"] == "free"
+                 f"{name}: {reactor.display_name} uses {what} without spending its Reaction{'' if grant.get('every_time') else ' (once this round)'}." if grant["grant"] == "free"
                  else f"{name}: {reactor.display_name} uses its additional Reaction of this round for {what}.")
-        return "free"
-    return _focus_instead(engine, reactor, row, commit)
-
-
-def _focus_instead(engine: Any, reactor: Any, row: dict[str, Any], commit: bool) -> str | None:
-    """Pay the selected alternative once, or the automatic fallback after a spent Reaction.
-
-    The preview is pure. Consent journals the player's payment; commit consumes
-    a transaction-bound receipt. The owner's ordinary turn-flag reset removes
-    the integer deadline at their next turn. Legacy once_per_round data keeps
-    its old interpretation for saved bundles; newly compiled rows use the
-    owner-turn deadline. Inert without an owned, affordable grant.
-    """
-    selected = None
-    if commit:
-        receipt = engine.__dict__.setdefault("_reaction_economy_payment", {}).pop((reactor.entity_id, row.get("feature_id")), None)
-        if receipt and receipt[0] == getattr(engine, "_transaction_id", None):
-            selected = receipt[1]
-    if selected == "reaction" or (reactor.reaction_available and selected != "focus"):
-        return None
-    for grant in _usable_paid_grants(engine, reactor, row):
-        pay = grant.get("pay") or {}
-        resource = str(pay.get("resource_id") or "resource:core.martial_focus")
-        amount = max(1, int(pay.get("amount") or 1))
-        if commit:
-            if pay.get("until_owner_turn"):
-                reactor.turn_flags[COOLDOWN + str(grant["feature_id"])] = 1
-            if pay.get("once_per_round"):
-                reactor.turn_flags[_usage_key(grant)] = int(engine.state.round_number)
-            engine._spend_resource(reactor, resource, amount, str(grant.get("feature_id") or row.get("feature_id") or ""))
-            from .resource_labels import resource_name
-            from .history_feed import note
-
-            name = grant.get("name") or row.get("name") or str(grant.get("feature_id") or "").rsplit(".", 1)[-1]
-            what = row.get("name") or name
-            note(engine, str(grant.get("feature_id")), reactor,
-                 f"{name}: {reactor.display_name} spends {amount} {resource_name(resource)} to use {what} "
-                 f"without spending its Reaction.")
         return "free"
     return None
 

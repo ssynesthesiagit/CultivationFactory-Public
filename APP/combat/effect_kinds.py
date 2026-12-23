@@ -20,7 +20,7 @@ from __future__ import annotations
 from typing import Any, Callable
 
 from . import (
-    ability_checks, action_availability, action_text as escape_options, area_safety, armour, attack_completion,
+    ability_checks, action_availability, action_text as escape_options, area_safety, armour, attack_completion, attack_declaration,
     carry, concentration, condition_text, creature_passage, creature_types,
     critical_attacks as attack_modifiers, defense_conversion, dynamic_size, effect_cover,
     effect_choose_from, effect_cover as docket_walls, effect_eligibility, effect_eligibility as menus, effect_endings,
@@ -1083,6 +1083,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "if_adjacent": typed_executor.if_adjacent,
     "cone_passage": typed_executor.cone_passage,
     "choose_hit_target": typed_executor.choose_hit_target,
+    "redirect_miss": attack_declaration.redirect_miss,
     "save_bonus": save_adjustments.save_bonus,
     "save_proficiency": save_adjustments.grant_proficiency,
     "remember_failed_save_recipient": save_context.remember_failed_save_recipient,

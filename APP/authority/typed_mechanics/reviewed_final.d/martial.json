@@ -3646,41 +3646,54 @@
   },
   "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus": {
    "text_sha256": "4a4ca728a647c1d38877a8c298ff0c72ad245493ae4494b71d169e7b039a0137",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "martial",
-    "targets": [
-     "Active Defense"
-    ],
-    "scope": "named",
-    "when": "miss",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "martial_focus": true,
-    "effects": [
+   "modifier": null,
+   "effects": [
+    {
+     "type": "redirect_miss"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "modifies": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger": "When a weapon attack misses a creature benefiting from your Active Defense",
+    "trigger_reading": [
      {
-      "type": "rider",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:40"
+      "kind": "missed",
+      "where": {
+       "answered_with": [
+        "SHIELD_BASE_ACTIVE_DEFENSE"
+       ],
+       "weapon": true
+      }
+     },
+     {
+      "kind": "ally_missed",
+      "where": {
+       "answered_with": [
+        "SHIELD_BASE_ACTIVE_DEFENSE"
+       ],
+       "weapon": true
+      }
      }
     ]
    },
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "modifies": "Active Defense",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When a weapon attack misses a creature benefiting from your Active Defense"
-   },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.shield.sacrificial_shield_deflect": {
    "text_sha256": "82880a5fb99af1055ca0e05799e7d77c16816c7d527eaaaebe3e89bcbfeb3a92",

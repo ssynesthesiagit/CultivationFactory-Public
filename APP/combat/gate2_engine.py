@@ -3220,14 +3220,19 @@ class Gate2Engine:
                 spec["critical_threshold"] = critical_threshold
             else:
                 spec.pop('critical_threshold', None)
-            attack_roll = self.roller.d20(modifier=attack_bonus, actor_id=actor.entity_id, reason=f"ATTACK:{source_definition_id}:{attack_index}", mode=mode)
-            self._record_roll(attack_roll)
-            attack_modes.spend_incoming_advantage(self, actor, target)
-            attack_modes.spend_shared_next_attack(self, actor, target)
+            turned = spec.get("turned")  # a missed attack turned on this creature keeps the roll it was made with
+            if turned:
+                attack_roll = turned["roll"]
+            else:
+                attack_roll = self.roller.d20(modifier=attack_bonus, actor_id=actor.entity_id, reason=f"ATTACK:{source_definition_id}:{attack_index}", mode=mode)
+                self._record_roll(attack_roll)
+                attack_modes.spend_incoming_advantage(self, actor, target)
+                attack_modes.spend_shared_next_attack(self, actor, target)
             spec['attack_roll_occurred'] = True
             spec['attack_roll_id'] = attack_roll.roll_id
             spec['attack_natural_result'] = attack_roll.natural_result
-            attack_penalty = self._consume_attack_modifiers(actor, target)
+            attack_penalty = turned["penalty"] if turned else self._consume_attack_modifiers(actor, target)
+            spec["settled_roll"] = {"roll": attack_roll, "penalty": attack_penalty}
             # Native rolls spend target-specific next-roll benefits before any
             # damage or nested hit aftermath can grant/use a fresh one. Typed
             # callers retain their later, Context-aware consumption phase.

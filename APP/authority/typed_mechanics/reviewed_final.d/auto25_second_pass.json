@@ -13,7 +13,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -27,10 +27,12 @@
         "dc": "technique_save_dc",
         "on_fail": [
          {
-          "type": "condition",
-          "condition": "off_rhythm",
+          "type": "mark",
+          "mark": "Off-Rhythm",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
          }
         ],
         "on_success": []

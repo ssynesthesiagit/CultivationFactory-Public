@@ -535,17 +535,98 @@
      "count": 1,
      "on_hit": [
       {
+       "type": "if_marked",
+       "mark": "Off-Rhythm",
+       "at": "hit",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 4
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           4
+          ],
+          [
+           5,
+           9,
+           1,
+           6
+          ],
+          [
+           10,
+           14,
+           1,
+           8
+          ],
+          [
+           15,
+           20,
+           1,
+           10
+          ]
+         ],
+         "inherit_damage_type": true
+        }
+       ]
+      },
+      {
        "type": "mark",
        "mark": "Off-Rhythm",
        "applies_to": "target",
        "duration": {
         "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:40"
+       }
       }
      ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:40"
+     "on_miss": [
+      {
+       "type": "if_missed_by",
+       "max": 5,
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "False Opening",
+         "count": 1,
+         "options": [
+          {
+           "label": "Grant it a False Opening",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "False Opening",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             }
+            },
+            {
+             "type": "advantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "attack",
+              "vs": true,
+              "next": true
+             },
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Keep your guard",
+           "effects": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "weapon_delivery": {
@@ -571,7 +652,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "TAL_DRUNKEN_STYLE_REELING_STEP": {
    "text_sha256": "95668663cbb93c1bbb4b1a529581a384ddd0146db9908f3a1407a02f84d97120",
@@ -580,14 +662,14 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:32",
      "on_fail": [
       {
-       "type": "condition",
-       "condition": "off_rhythm",
+       "type": "mark",
+       "mark": "Off-Rhythm",
        "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:32"
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
       }
      ],
      "on_success": []
@@ -609,8 +691,7 @@
       ]
      ],
      "label": "Reeling Step",
-     "no_oa_from_target": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:32"
+     "no_oa_from_target": true
     }
    ],
    "activation": {
@@ -631,16 +712,59 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "TAL_DRUNKEN_STYLE_SWAYING_GUARD": {
    "text_sha256": "156690ab5028b9fafcc4c28dea04ed15f8c8e427bb301b6c47aa2f4ccf9666c5",
-   "effects": [],
+   "effects": [
+    {
+     "type": "if_marked",
+     "mark": "Off-Rhythm",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "attacker",
+       "roll_target": {
+        "kind": "attack"
+       },
+       "roll": "triggering_attack",
+       "on": "the triggering attack roll"
+      }
+     ]
+    },
+    {
+     "type": "if_not_marked",
+     "mark": "Off-Rhythm",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "formula": "pb",
+       "flat": 0,
+       "duration": "triggering_attack"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "trigger": "A creature you can see makes an attack roll against you",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "reviewed",
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "requires_mark": "Off-Rhythm"
+     },
+     {
+      "kind": "attacked",
+      "where": {
+       "walked_ft": 5
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -652,7 +776,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING": {
    "text_sha256": "26e4af609146e1267149b54d1804c36c1a8b28fb8203446d575a51f126f012bb",

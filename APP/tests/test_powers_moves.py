@@ -81,7 +81,7 @@ def test_a_free_step_answers_the_event(steps):
         steps.clear()
         f = Fight([slip])
         if off_rhythm:
-            f.e._apply_condition(f.foe, "condition:typed.off_rhythm", "test", ME, expires_on="UNTIL_REMOVED")
+            f._give(FOE, {"type": "mark", "mark": "Off-Rhythm", "applies_to": "target", "duration": {"kind": "until_end_of_your_next_turn"}})
         f.foe_misses()
         assert len(steps) == count and all("up to 5 feet" in prompt for prompt in steps), off_rhythm
     f = Fight([T + "sound.tremor_listening_silent_step_between_notes#silent_step_between_notes"])

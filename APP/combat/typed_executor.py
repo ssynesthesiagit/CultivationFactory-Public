@@ -1913,7 +1913,7 @@ def block_sustainer_damage(ctx: Context, effect: dict[str, Any]) -> None:
 
 
 def block_half_damage(ctx: Context, effect: dict[str, Any]) -> None:
-    """Handled by block_save: a successful save halves the failed branch's damage."""
+    """Handled by block_save and block_attack: a successful save halves the failed branch's damage, a miss the hit's."""
 
 
 def _gated_damage(row: dict[str, Any]) -> dict[str, Any] | None:
@@ -2456,6 +2456,15 @@ def block_attack(ctx: Context, effect: dict[str, Any]) -> None:
         _block_attack_in_chain(ctx, effect)
 
 
+def _strike_again(ctx: Context, effect: dict[str, Any], turned: dict[str, Any], roll: dict[str, Any]) -> None:
+    """The missed attack strikes the creature it was turned on, with the roll it was made with (attack_declaration.redirect_miss)."""
+    foe = ctx.engine.state.actors[turned["foes"][0]]
+    block_attack(replace(ctx, targets=[foe], target=foe), {
+        **effect, "count": 1, "count_by_cl": None, "continues_hit": True, "turned": {**roll, "foes": turned["foes"][1:]},
+        "on_hit": [*(effect.get("on_hit") or []), *(turned.get("on_hit") or [])],
+        "on_miss": [*(effect.get("on_miss") or []), *(turned.get("on_miss") or [])]})
+
+
 def resolve_attack_damage(ctx: Context, effect: dict[str, Any]) -> tuple[Any, list[str], str, Any, dict[str, Any]]:
     """Resolve the sealed primary attack damage for creature or object delivery.
 
@@ -2692,6 +2701,8 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                 # declared typed attack, including area/triggered deliveries
                 # without a separate action reach and reaction-specific reach.
                 def recipient_reaches(subject):
+                    if effect.get("turned"):
+                        return True  # attack_declaration.turn_targets chose who it can reach
                     return (typed_reactions.attack_reaches(ctx.engine, ctx.actor, subject, effect,
                             ctx.typed.get("reaction_range_ft"), action=ctx.action)
                             if ctx.typed.get("reaction_attack") else _still_in_reach(ctx, subject))
@@ -2708,6 +2719,8 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                         "recipient_reach_check": recipient_reaches,
                         "target_check": lambda: (not _attack_refused(ctx, target, effect)
                                                  and recipient_reaches(target))})
+                if effect.get("turned"):
+                    spec["turned"] = effect["turned"]
                 if index == 0 and effect.get("first_roll_bonus"):
                     # A talent's own penalty or bonus to the maneuver's attack roll ("take a -5 penalty to the attack roll": Deadly
                     # Shot), on that one attack of the Attack action (docket 2026-09-28, combat/ext/docket_maneuvers.py).
@@ -2745,7 +2758,8 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                         resolved_spec["attack_bonus"] += int(held["amount"])
                         if held["mode"]:
                             add_strike_mode(held["mode"], "roll_modifier")
-                spec["before_attack_d20"] = before_attack_d20
+                if not effect.get("turned"):  # that roll is already made
+                    spec["before_attack_d20"] = before_attack_d20
                 primary_kind = "weapon" if weapon and ctx.weapon_damage_dice else "technique"
                 def before_attack_damage(engine, attacker, defender, resolved_spec, provenance):
                     from .hit_settlement import begin
@@ -2998,12 +3012,18 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                 if not hit and target.active and target.entity_id in getattr(ctx.engine, "typed_actor_ids", set()):
                     from . import typed_reactions
                     typed_reactions.on_attack_missed(ctx.engine, ctx.actor, target, spec, ctx.intent)
+                    turned = spec.get("turned_on") or effect.get("turned") or {}
+                    if turned.get("foes"):  # an answer turned it on another creature, or it bounces on
+                        _strike_again(attack_context, effect, turned, spec["settled_roll"])
                 if not hit and on_miss and target.active:
                     from .effect_eligibility import attack_damage_occurrence
                     with attack_damage_occurrence(ctx):
-                        run_effects(Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [target], target, ctx.damage_cache,
-                                            area_harmful_scope=ctx.area_harmful_scope,
-                                            explicit_self_recipient=getattr(ctx, "explicit_self_recipient", False)), on_miss)
+                        missed_ctx = Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [target], target, ctx.damage_cache,
+                                             area_harmful_scope=ctx.area_harmful_scope,
+                                             explicit_self_recipient=getattr(ctx, "explicit_self_recipient", False))
+                        if any(row.get("type") == "half_damage" for row in on_miss):
+                            _half_save_damage(missed_ctx, on_hit if damage is not None else [{"type": "damage", "weapon_damage": True}, *on_hit])
+                        run_effects(missed_ctx, on_miss)
                 aftermath_ctx = ctx
                 def aftermath(aftermath_ctx=aftermath_ctx, target=target, hit=hit, spec=spec, ranged_attack=ranged_attack):
                     if hit and aftermath_ctx.typed.get("pair_role"):

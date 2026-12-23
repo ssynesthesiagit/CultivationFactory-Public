@@ -204,3 +204,138 @@ def test_standing_triggers():
             ("Ten-Angle Refraction", ten_angle, 5, 0)]:
         assert probe(True) == met, (name, "met")
         assert probe(False) == unmet, (name, "not met")
+
+
+FLOW, SHIELD = "TAL_FLOWING_RIVER_FLOWING_RESPONSE", "SHIELD_BASE_ACTIVE_DEFENSE"
+BEND = T + "flowing_river.bend_the_blade_response_redirection"
+MOUNTAIN = T + "flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies#return_the_mountain_to_the_mountain"
+TURN = T + "shield.redirecting_shield_deflect_counter_expend_focus"
+BOUNCE = T + "shield.core_shield_mastery#thousand_ricochet_scripture"
+LAUGH = T + "drunken_style.afterimage_sway_laughing_qi_misdirection#laughing_qi_misdirection"
+
+
+def switch_off(f, ability):
+    """As the player's reaction plan does."""
+    f.e.typed_reaction_rows[ME] = [row for row in f.e.typed_reaction_rows[ME] if row.get("feature_id") != ability]
+
+
+def missed_blow(ids, at=(0, 1), others=(5,), marked=(), ac=10, reaction=True, **pools):
+    """The foe's Unarmed Strike (11) misses me; its friends (one AC each) stand ``at`` this step from it. Returns what each lost."""
+    f = Fight(ids, focus=1, kit=SWORD_KIT, **pools)
+    switch_off(f, "TAL_DRUNKEN_STYLE_SWAYING_GUARD")
+    friends = [f.e.state.actors[ALLY]]
+    for n in range(1, len(others)):
+        friends.append(friends[0].model_copy(deep=True, update={"entity_id": f"{ALLY}.{n}"}))
+        f.e.state.actors[friends[n].entity_id] = friends[n]
+    for n, (friend, armor) in enumerate(zip(friends, others)):
+        friend.team_id, friend.armor_class = f.foe.team_id, armor
+        friend.position = f.foe.position.model_copy(update={"x": f.foe.position.x + at[0] + n, "y": f.foe.position.y + at[1]})
+    for name in marked:
+        mark(f, name)
+    f.me.armor_class, f.me.reaction_available, f.foe.action_available, f.e.state.current_actor_id = ac, reaction, True, FOE
+    before = [friend.current_hp for friend in friends]
+    script(f.e, (9,) + (4,) * 12)
+    use(f.e, "Unarmed Strike", ME, actor_id=FOE)
+    return f, [hp - friend.current_hp for hp, friend in zip(before, friends)], f.pool("focus")
+
+
+def test_a_missed_attack_strikes_another():
+    """The same roll, against the new target's own AC; nothing is paid when nobody can be struck."""
+    for name, ids, setting, lost, focus in [
+            ("Bend the Blade", [FLOW, BEND], {}, [1], 0),
+            ("the roll does not beat its AC", [FLOW, BEND], {"others": (12,)}, [0], 0),
+            ("nobody in reach", [FLOW, BEND], {"at": (3, 3)}, [0], 1),
+            ("not missed because of Flowing Response", [FLOW, BEND], {"ac": 12, "reaction": False}, [0], 1),
+            ("Return the Mountain", [FLOW, BEND, MOUNTAIN], {"at": (3, 3), "cl": 15}, [1 + 16], 0),
+            ("half of it on a miss", [FLOW, BEND, MOUNTAIN], {"others": (30,), "cl": 15}, [1 + 8], 0),
+            ("Redirecting Shield", [SHIELD, TURN], {}, [1], 0),
+            ("one foe only", [SHIELD, TURN], {"others": (12, 5)}, [0, 0], 0),
+            ("Thousand-Ricochet Scripture", [SHIELD, TURN, BOUNCE], {"others": (12, 5)}, [0, 1], 0),
+            ("Laughing Qi Misdirection", [LAUGH], {"ac": 25, "marked": ("Off-Rhythm",)}, [1], 0),
+            ("not Off-Rhythm", [LAUGH], {"ac": 25}, [0], 1)]:
+        assert missed_blow(ids, **setting)[1:] == (lost, focus), name
+    for name, attack, lost, qi in [  # an answer to a hit and to a miss does what it prints for each
+            ("Conductor's Palm catches a projectile", {"attack_is_ranged": True, "range_ft": 60}, 30 - 14, 8),
+            ("a melee hit is no projectile", {}, 30, 9),
+            ("Conductor's Palm turns a miss", {"die": 2}, 0, 8)]:
+        f = Fight([T + "metal.conductor_s_palm_reaction_1_cp"], cl=5, qi=9, kit=SWORD_KIT)
+        friend, before = f.e.state.actors[ALLY], f.me.current_hp
+        friend.team_id, friend.position = f.foe.team_id, f.me.position.model_copy(update={"x": f.me.position.x + 1})
+        sword = next(action.source_definition_id for action in f.e.action_catalog.values() if "jian" in action.source_definition_id.lower())
+        f.foe_hits(30, source=sword, **attack)
+        assert (before - f.me.current_hp, f.pool("qi")) == (lost, qi), name
+
+
+def test_half_damage_on_a_missed_attack():
+    f = Fight([T + "berserker.the_blow_heaven_refused_to_receive"], cl=17, focus=1)
+    f.foe.armor_class = 40
+    f.e.state.current_actor_id = ME; ready(f.e)
+    before = f.foe.current_hp
+    script(f.e, (2,) + (4,) * 40)
+    use(f.e, next(a.display_name for a in f.e.action_catalog.values() if "blow" in a.source_definition_id and a.owner_id == ME), FOE)
+    assert before - f.foe.current_hp == (4 + 19 * 4) // 2  # its weapon die and 19d10
+
+
+DRUNK, RHYTHM = T + "drunken_style.", "TAL_DRUNKEN_STYLE_"
+DRUNKEN = ["DRUNKEN_STYLE_BASE_DRUNKEN_MASTER_TRAINING", RHYTHM + "REELING_STEP", RHYTHM + "SWAYING_GUARD", RHYTHM + "BROKEN_RHYTHM_STRIKE"]
+
+
+def test_a_baited_attack():
+    """Broken-Rhythm Strike misses by 4: a False Opening. The next attack against me has Advantage and makes the foe Off-Rhythm;
+    each row: my other powers, my AC, Reaction left, then the modes of the foe's next two attacks, what they cost it and my Focus."""
+    counter, wrong, lucky, sway = (DRUNK + name for name in (
+        "accidental_counter_counter_reaction", "wrong_target_right_lesson_counter_expend_focus", "lucky_looking_miss_counter",
+        "afterimage_sway_laughing_qi_misdirection"))
+    for name, extra, reaction, modes, lost, focus in [
+            ("False Opening", [], False, ["ADVANTAGE", "NORMAL"], 0, 0),
+            ("Swaying Guard against an Off-Rhythm foe", [], True, ["NORMAL", "DISADVANTAGE"], 0, 0),
+            ("Afterimage Sway", [sway], "once", ["NORMAL", "DISADVANTAGE"], 0, 0),
+            ("Lucky-Looking Miss", [lucky], False, ["ADVANTAGE", "NORMAL"], 0, 1),
+            ("Wrong Target, Right Lesson", [lucky, wrong], False, ["ADVANTAGE", "NORMAL"], 1, 0)]:
+        f = Fight(DRUNKEN + extra, cl=5, focus=0, kit=SWORD_KIT)
+        f.foe.armor_class, f.me.armor_class = 15, 30
+        friend = f.e.state.actors[ALLY]
+        friend.team_id, friend.armor_class, friend.position = f.foe.team_id, 5, f.foe.position.model_copy(update={"y": f.foe.position.y + 1})
+        f.e.state.current_actor_id = ME; ready(f.e); script(f.e, (9,) + (4,) * 12)
+        use(f.e, "Jian (Straight Sword) attack: Broken-Rhythm Strike", FOE)
+        before, start = friend.current_hp, len(f.e.events)
+        for n in range(2):
+            f.foe.action_available, f.me.reaction_available, f.e.state.current_actor_id = True, bool(reaction) and (n == 0 or reaction is True), FOE
+            script(f.e, (9, 9) + (4,) * 12)
+            use(f.e, "Unarmed Strike", ME, actor_id=FOE)
+        assert [x.payload["mode"] for x in f.e.events[start:] if x.event_type == "ATTACK_ROLLED" and x.target_ids[0] == ME] == modes, name
+        assert (before - friend.current_hp, f.pool("focus"), has(f, FOE, "off_rhythm")) == (lost, focus, True), name
+
+
+def test_off_rhythm_answers():
+    """Against an Off-Rhythm foe: Broken-Rhythm Strike's extra die, the counter's Advantage."""
+    for marked, damage, mode in [(True, 6 + 4, "ADVANTAGE"), (False, 6, "NORMAL")]:
+        f = Fight(DRUNKEN[:1] + DRUNKEN[3:] + [DRUNK + "accidental_counter_counter_reaction"], cl=5, focus=0, kit=SWORD_KIT)
+        f.me.armor_class = 30
+        switch_off(f, RHYTHM + "SWAYING_GUARD")
+        if marked:
+            mark(f, "Off-Rhythm")
+        f.foe.action_available, f.me.reaction_available, f.e.state.current_actor_id = True, True, FOE
+        script(f.e, (9, 9) + (4,) * 12)
+        use(f.e, "Unarmed Strike", ME, actor_id=FOE)
+        assert [x.payload["mode"] for x in f.e.events if x.event_type == "ATTACK_ROLLED" and x.actor_id == ME] == [mode]
+        f.e.state.current_actor_id = ME; ready(f.e); script(f.e, (15,) + (4,) * 12)
+        before = f.foe.current_hp
+        use(f.e, "Jian (Straight Sword) attack: Broken-Rhythm Strike", FOE)
+        assert before - f.foe.current_hp == damage
+
+
+def test_more_active_defenses():
+    """Extensive Defense: every attack, and the Reaction stays. The Court: one more a round, and a foe it makes miss takes 2d8 and is pushed."""
+    for name, armor, left, hurt in [("extensive_defense_focus_no_action", [19, 19, 19], True, 0),
+                                    ("court_of_ten_thousand_turning_faces_domain", [19, 19, 17], False, 16)]:
+        f = Fight([T + "shield." + name, SHIELD], cl=10, focus=1, kit=SWORD_KIT)
+        f.me.armor_class, f.e.state.current_actor_id = 17, ME; ready(f.e)
+        use(f.e, next(a.display_name for a in f.e.action_catalog.values() if name in a.source_definition_id), None)
+        before, place, rolled = f.foe.current_hp, f.foe.position, len(f.e.events)
+        for _ in range(3):
+            f.foe.position, f.foe.action_available, f.e.state.current_actor_id = place, True, FOE
+            script(f.e, (16,) + (4,) * 9)
+            use(f.e, "Unarmed Strike", ME, actor_id=FOE)
+        assert [x.payload["target_ac"] for x in f.e.events[rolled:] if x.event_type == "ATTACK_ROLLED"] == armor, name
+        assert (f.me.reaction_available, before - f.foe.current_hp, f.pool("focus")) == (left, hurt, 0), name

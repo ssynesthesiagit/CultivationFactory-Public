@@ -21,6 +21,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   inside          the owner stands in an area of its own of this name ("darkness")
   margin          the attack hit or missed by no more than this
   advantage       whether the attack was rolled with Advantage; unseen: true: its target could not see the attacker
+  answered_with   the owner answered this attack with one of these abilities
   hits            {"least": 2, "of": [...]}: the owner has hit this creature that often this turn, with these abilities
   least           at least this much (CP paid, HP regained)
   self, subject   a state each must be in, or several: the name of a condition (prone, dodging), hidden (when it attacked),
@@ -205,6 +206,18 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
                 or line.get("self") and not _in_state(engine, owner, owner, line["self"]))
 
 
+def _answered_with(engine: Any, owner: Any, attacker: Any, abilities: list[str]) -> bool:
+    """Whether the owner used one of these abilities on the attack being settled: since the attacker's roll before it."""
+    rolls = 0
+    for event in reversed(engine.events):
+        if event.event_type == "REACTION_RESOLVED" and event.actor_id == owner.entity_id and event.source_definition_id in abilities:
+            return True
+        rolls += event.event_type == "ATTACK_ROLLED" and event.actor_id == attacker.entity_id
+        if rolls == 2 or event.event_type == "TURN_STARTED":
+            return False
+    return False
+
+
 def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -> bool:
     """Whether the event is one the line names."""
     if not ready(engine, owner, line):
@@ -237,6 +250,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     if line.get("margin") and _margin(engine, actor) > line["margin"]:
         return False
     if "advantage" in line and (_attack(engine, actor)[0].payload.get("mode") == "ADVANTAGE") != line["advantage"]:
+        return False
+    if line.get("answered_with") and not _answered_with(engine, owner, actor, line["answered_with"]):
         return False
     if line.get("hits") and _hits(engine, owner, subject, line["hits"].get("of")) < line["hits"]["least"]:
         return False

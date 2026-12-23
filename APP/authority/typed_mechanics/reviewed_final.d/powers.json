@@ -1637,6 +1637,311 @@
      ]
     }
    ]
+  },
+  "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies#return_the_mountain_to_the_mountain": {
+   "text_sha256": "a4a9c95b231bd9d3eeb301d1f66edf2c12edcd2f86f504dc2bd38727073a77aa",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.flowing_river.bend_the_blade_response_redirection"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "redirect_miss",
+        "range_ft": 30,
+        "on_hit": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 10
+          },
+          "damage_types": [
+           "force",
+           "bludgeoning"
+          ]
+         }
+        ],
+        "on_miss": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.talent.shield.foundation_deflections_rescue_arts#perfect_redirection": {
+   "text_sha256": "33a996c06195b081a58aeba122a3858f920e2bf331e771aa7c775ea1b4ec5696",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus"
+     ],
+     "set": {
+      "activation": {
+       "economy": "no_action",
+       "requirement": null,
+       "source": "reviewed",
+       "modifies": null,
+       "trigger": "When an attack misses a creature benefiting from your Active Defense",
+       "trigger_reading": [
+        {
+         "kind": "missed",
+         "where": {
+          "answered_with": [
+           "SHIELD_BASE_ACTIVE_DEFENSE"
+          ]
+         }
+        },
+        {
+         "kind": "ally_missed",
+         "where": {
+          "answered_with": [
+           "SHIELD_BASE_ACTIVE_DEFENSE"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "tianxia.talent.shield.core_shield_mastery#thousand_ricochet_scripture": {
+   "text_sha256": "368b2e6da26ee588700cbdc8ed8e1c55b6f40d1198b2fed06ca0b45541b54b2d",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "redirect_miss",
+        "foes": 3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "DRUNKEN_STYLE_BASE_DRUNKEN_MASTER_TRAINING": {
+   "text_sha256": "5ac1ed695c4b0da33278075627d8888928867d484e72d989802f96cb94616c0e",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "on": "self",
+     "by": "enemy",
+     "mark": "False Opening",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Off-Rhythm",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "on": "self",
+     "by": "enemy",
+     "mark": "False Opening",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "False Opening",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "mark": "False Opening",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "False Opening",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.drunken_style.accidental_counter_counter_reaction": {
+   "text_sha256": "20404c944a14394d8ac52bc172a4ec6e2aa734e3582d5801ff211943c1dce6de",
+   "effects": [
+    {
+     "type": "if_marked",
+     "mark": "Off-Rhythm",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack",
+        "vs": true,
+        "next": true
+       },
+       "expires_on": "END_OF_CURRENT_TURN"
+      }
+     ]
+    },
+    {
+     "type": "attack",
+     "attack_kind": "weapon_melee",
+     "count": 1,
+     "on_hit": [],
+     "on_miss": []
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When a melee attack within reach misses you",
+    "requirement": null,
+    "source": "reviewed",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "missed",
+     "melee_only": true
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.drunken_style.wrong_target_right_lesson_counter_expend_focus": {
+   "text_sha256": "ba4595e7bb43530a8a410c4fdb2395be5a43a7b0e58816493c3f70ba40d70731",
+   "effects": [
+    {
+     "type": "redirect_miss"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "When a False Opening attack misses you",
+    "requirement": null,
+    "source": "reviewed",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "missed",
+     "requires_mark": "False Opening"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
   }
  }
 }
