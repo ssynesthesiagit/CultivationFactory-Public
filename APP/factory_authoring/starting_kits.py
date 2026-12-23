@@ -199,6 +199,19 @@ def _weapon_option(option, catalog):
     return any(catalog[item_id].get("category") == "weapon" for item_id in _option_item_ids(option))
 
 
+def kit_places(background_id: str, path_id: str, path_option: str = "option_a", category: str = "weapon") -> dict[str, list[tuple[str, int | None]]]:
+    """The weapons (or shields) a kit can hold, each with the places it comes from: the choice and the number of the pick, or None where it is always there."""
+    catalog, found = _authorities().catalog, {}
+    for source, entries in _kit_entries(background_id, path_id, path_option):
+        for index, entry in enumerate(entries):
+            choice = entry["kind"] == "choice"
+            for number, option in enumerate(_options(entry) if choice else [entry]):
+                for item_id in _option_item_ids(option):
+                    if catalog[item_id].get("category") == category:
+                        found.setdefault(item_id, []).append((f"{source}:{index}", number if choice else None))
+    return found
+
+
 def _item_requirements(requirements):
     # Every character can make an unarmed strike without carrying an item.
     return [row for row in requirements if "unarmed" not in row.get("kinds", ())]
@@ -299,6 +312,7 @@ def choice_menus(background_id: str, path_id: str, path_option: str = "option_a"
                     "choice_id": f"{source}:{index}",
                     "printed": entry.get("printed"),
                     "options": [_label(option, catalog) for option in _options(entry)],
+                    "items": [catalog.get(option.get("item_id")) or {} for option in _options(entry)],
                     "fallback_index": None if any(_weapon_option(option, catalog) for option in _options(entry)) else 0,
                     "allowed_indices": allowed.get(f"{source}:{index}", list(range(len(_options(entry))))),
                 })

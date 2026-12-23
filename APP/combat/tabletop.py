@@ -2404,8 +2404,9 @@ def _button_rank(button: dict[str, Any], ready: list[str]) -> int:
 def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[str, Any]]:
     """Buttons generated from the compiled combat bundle and the sheet (see docs/tabletop/BUTTON_SCHEMA.md)."""
     from .settings_service import is_setting_action
-    from .critical_attacks import variant_replaced
+    from .critical_attacks import modifier_index, variant_replaced
 
+    modifiers = modifier_index(bundle.get("action_catalog") or [])
     buttons: list[dict[str, Any]] = []
     shapes: list[dict[str, Any]] = []
     loadouts = {row["source_definition_id"]: (row.get("parameters") or {}).get("augment_loadout") or {}
@@ -2414,7 +2415,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
     names = {((row.get("parameters") or {}).get("typed") or {}).get("source"): row["display_name"] for row in reversed(bundle.get("action_catalog") or [])}
     for row in bundle.get("action_catalog") or []:
         parameters = row.get("parameters") or {}
-        if variant_replaced(row, bundle.get("action_catalog") or []):
+        if variant_replaced(row, modifiers):
             continue  # legacy/AI variants are represented by one player toggle
         setting = parameters.get("attack_modifier_setting")
         if setting:

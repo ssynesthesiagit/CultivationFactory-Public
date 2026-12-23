@@ -18,8 +18,8 @@ import re
 from pathlib import Path
 
 BUILD_HEADER = "X-Factory-Build"
-PAGES = {"/tabletop": "tabletop/tabletop.html"}
-TABLE_DIRS = ("tabletop",)
+PAGES = {"/tabletop": "tabletop/tabletop.html", "/create": "create/create.html"}
+TABLE_DIRS = ("tabletop", "create")
 
 # import ... from "./x.js?v=y"  |  import("/static/tabletop/x.js")  |  import "./x.js"
 _MODULE_SPEC = re.compile(r'''(\b(?:from|import)\s*\(?\s*)(["'])((?:\.{1,2}/|/static/)[^"'\n?]*?\.m?js)(?:\?[^"'\n]*)?\2''')

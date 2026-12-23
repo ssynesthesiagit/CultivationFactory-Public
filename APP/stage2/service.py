@@ -714,7 +714,7 @@ HF1_KINDS = {
 # blocker; they are never copied into an Advancement Event.
 KIND_PARAMETER_KEYS: dict[str, frozenset[str]] = {
     "starting_state": frozenset({"ability_scores"}),
-    "background_acquisition": frozenset({"ability", "amount"}),
+    "background_acquisition": frozenset({"ability", "amount", "increases"}),
     "background_aspect_acquisition": frozenset(),
     "background_talent_acquisition": frozenset(),
     "origin_insight_acquisition": frozenset(),
@@ -3611,7 +3611,8 @@ class RulesCausalStage2Service:
             insight_blockers, insight_repeat_index = self._insight_occurrence_blockers(state, record, choice, pointer)
             blockers.extend(insight_blockers)
         minimum_cl = record.get("legality", {}).get("minimum_cl")
-        if isinstance(minimum_cl, int) and choice["effective_cl"] < minimum_cl:
+        # A Background grants its talent by name, whatever level that talent asks for elsewhere.
+        if isinstance(minimum_cl, int) and choice["effective_cl"] < minimum_cl and kind != "background_talent_acquisition":
             blockers.append(_block("ACQUISITION_BEFORE_MINIMUM_CL", pointer, "The event occurs before the record's published minimum CL.", minimum_cl=minimum_cl, effective_cl=choice["effective_cl"]))
         event_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"tianxia-stage2-hf1-event:{row['proposal_id']}:{index+1}:{sha256_json(choice)}"))
         # Legal phase ordering.
@@ -4052,15 +4053,17 @@ class RulesCausalStage2Service:
                     if not state["ability_scores"]:
                         blockers.append(_block("ABILITY_SCORES_NOT_ESTABLISHED", pointer, "Background ability adjustment requires legal starting scores first."))
                     else:
-                        ability = details.get("ability")
-                        amount = details.get("amount")
-                        if ability not in adjustment.get("allowed_abilities", []) or amount != int(adjustment.get("amount", 2)):
-                            blockers.append(_block("BACKGROUND_ABILITY_ADJUSTMENT_INVALID", pointer, "The Background ability adjustment does not match its published bounded authority.", authority=adjustment, supplied={"ability": ability, "amount": amount}))
+                        # +2 to one of the Background's abilities, or +1 to each of two.
+                        increases = details.get("increases") or {details.get("ability"): details.get("amount")}
+                        if not set(increases) <= set(adjustment.get("allowed_abilities", [])) or sorted(increases.values()) not in ([2], [1, 1]):
+                            blockers.append(_block("BACKGROUND_ABILITY_ADJUSTMENT_INVALID", pointer, "The Background raises one of its abilities by 2, or two of them by 1.", authority=adjustment, supplied=increases))
                         else:
-                            new_scores = deepcopy(state["ability_scores"]); new_scores[ability] += amount
-                            if new_scores[ability] > int(adjustment.get("cap", 20)):
+                            new_scores = deepcopy(state["ability_scores"])
+                            for ability, amount in increases.items():
+                                new_scores[ability] += amount
+                            if max(new_scores.values()) > int(adjustment.get("cap", 20)):
                                 blockers.append(_block("ABILITY_SCORE_CAP_EXCEEDED", pointer, "The Background adjustment exceeds its published ability cap."))
-                            calculation["inputs"] = {"prior_scores": state["ability_scores"], "ability": ability, "amount": amount, "authority": adjustment}
+                            calculation["inputs"] = {"prior_scores": state["ability_scores"], "increases": increases, "authority": adjustment}
                             calculation["outputs"] = {"ability_scores": new_scores, "ability_modifiers": {a: _ability_modifier(v) for a, v in new_scores.items()}}
             if kind == "background_aspect_acquisition" and state["background_aspect"]:
                 blockers.append(_block("DUPLICATE_BACKGROUND_ASPECT_ACQUISITION", pointer, "A Background Aspect cannot be acquired twice."))
@@ -4128,7 +4131,7 @@ class RulesCausalStage2Service:
                 ):
                     blockers.append(_block("EXACT_ACQUISITION_PROVENANCE_REQUIRED", pointer, "Restricted post-creation acquisition requires an existing exact project-bound authority record; a Talent ID cannot satisfy this requirement.", talent_record_id=record["record_id"]))
             minimum_cl = auth.get("minimum_cl")
-            if isinstance(minimum_cl, int) and cl < minimum_cl:
+            if isinstance(minimum_cl, int) and cl < minimum_cl and kind != "background_talent_acquisition":
                 blockers.append(_block("CATALOG_RECORD_ACQUIRED_TOO_EARLY", pointer, "The record cannot be acquired before its exact published minimum CL.", record_id=record["record_id"], minimum_cl=minimum_cl, cl=cl))
             if kind == "subpath_acquisition":
                 from character_creation.acquisition_choices import for_acquisition

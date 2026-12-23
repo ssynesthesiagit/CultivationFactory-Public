@@ -177,6 +177,7 @@ _SYNERGY_KINDS = {"aspect", "talent", "subpath", "tradition"}
 _REALM_WORDS = ("mortal", "foundation", "core formation", "nascent soul", "realm")
 
 
+@lru_cache(maxsize=None)
 def _words(value):
     return " ".join(re.sub(r"^tianxia\.(?:aspect|path|subpath|tradition|talent)\.|[._\-]+|\baspect\b", " ",
                            str(value).lower()).split())
@@ -196,25 +197,33 @@ def unverified_prerequisites(row, present_ids):
     nothing typed or owned (a bond, a package, a feature) is unverifiable, so an
     automatic build does not recommend the Insight; owners may still pick it.
     """
-    match = re.search(r"\*\*Prerequisites?:\*\*\s*([^\n]*)", _printed_text(row))
-    if not match:
+    clauses = _prerequisite_clauses(_printed_text(row))
+    if not clauses:
         return []
+    known = [_words(relation.get("target_id")) for relation in row.get("prerequisites") or []
+             if isinstance(relation, dict) and relation.get("target_id")]
+    known = [name for name in (*known, *map(_words, present_ids)) if name]
+    names = "\n".join(known)
+    return [clause for clause, options in clauses
+            if not any(option in names or any(name in option for name in known) for option in options)]
+
+
+@lru_cache(maxsize=None)
+def _prerequisite_clauses(text):
+    """((clause, its alternatives), ...) of a printed prerequisite, without levels and Realms."""
+    match = re.search(r"\*\*Prerequisites?:\*\*\s*([^\n]*)", text)
+    if not match:
+        return ()
     # The Bible prints prerequisite, Ability Bonus and Repeatable as one
     # middle-dot separated header line; the prerequisite clause ends at the
     # next printed field (the cat3 compiler splits the same way).
     prerequisite_text = re.split(r"\s+[\u00b7|]\s+", match.group(1), maxsplit=1)[0]
-    known = [_words(relation.get("target_id")) for relation in row.get("prerequisites") or []
-             if isinstance(relation, dict) and relation.get("target_id")]
-    known += [_words(value) for value in present_ids]
-    missing = []
+    found = []
     for clause in re.split(r",|;|\band\b", prerequisite_text.rstrip(". ")):
         clause = _words(re.sub(r"\bCL\s*\d+\+?", "", clause, flags=re.I))
-        if not clause or any(word in clause for word in _REALM_WORDS):
-            continue
-        options = [option.strip() for option in re.split(r"\bor\b", clause) if option.strip()]
-        if not any(name and (option in name or name in option) for option in options for name in known):
-            missing.append(clause)
-    return missing
+        if clause and not any(word in clause for word in _REALM_WORDS):
+            found.append((clause, tuple(option.strip() for option in re.split(r"\bor\b", clause) if option.strip())))
+    return tuple(found)
 
 
 def insight_use(row, present_ids, names=None):

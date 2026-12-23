@@ -168,7 +168,8 @@ def attach_aspect_automatic_component_receipt(state: dict[str, Any], record: dic
     receipts = state.setdefault("automatic_aspect_component_receipts", [])
     existing = next((row for row in receipts if row.get("parent_aspect_id") == packet["parent_aspect_id"]), None)
     if existing:
-        if existing.get("package_hash") != packet.get("package_hash") or existing.get("parent_record_hash") != packet.get("parent_record_hash"):
+        # The Background's grant and the Aspect's own page are two records of one Aspect: only their contents must agree.
+        if existing.get("package_hash") != packet.get("package_hash"):
             raise FoundryError("ASPECT_AUTOMATIC_COMPONENT_CONFLICT", "The same acquired Aspect was presented with conflicting automatic-component authority.", details={"parent_aspect_id": packet["parent_aspect_id"]})
         return packet
     receipt = {

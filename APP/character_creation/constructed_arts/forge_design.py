@@ -47,11 +47,16 @@ def _same_recipients(child_scope, enclosing_scope):
     return child_scope == DEFAULT_SAVE_SCOPE and enclosing_scope in AREA_SAVE_SCOPES
 
 
+def branches(row):
+    """The effect lists inside an effect; on an ended effect ``on_success`` is a word ("end", "suppress"), not a list."""
+    return [(key, row[key]) for key in BRANCHES if isinstance(row.get(key), list)]
+
+
 def walk(rows):
     for row in rows or []:
         yield row
-        for key in BRANCHES:
-            yield from walk(row.get(key, []))
+        for _, inner in branches(row):
+            yield from walk(inner)
 
 
 def collapse_repeated_saves(rows):
@@ -93,9 +98,8 @@ def _fold(rows, enclosing, enclosing_dc, enclosing_scope):
             if row.get("on_success"):
                 row["on_success"] = _fold(row["on_success"], None, None, None)
         else:
-            for key in BRANCHES:
-                if row.get(key):
-                    row[key] = _fold(row[key], enclosing, enclosing_dc, enclosing_scope)
+            for key, inner in branches(row):
+                row[key] = _fold(inner, enclosing, enclosing_dc, enclosing_scope)
         result.append(row)
     return result
 
@@ -117,8 +121,8 @@ def design_issues(mechanic):
                 issues.add("severe_without_recovery")
             if row.get("type") == "condition" and row.get("condition") in SEVERE and not (row.get("duration") or row.get("expires_on")):
                 issues.add("severe_without_expiry")
-            for key in BRANCHES:
-                visit(row.get(key, []), depth + int(gate))
+            for _, inner in branches(row):
+                visit(inner, depth + int(gate))
     visit(mechanic.get("effects", []))
     rows = list(walk(mechanic.get("effects", [])))
     meaningful = [r for r in rows if r.get("type") not in GATES | {"half_damage", "ignore_resistance"}

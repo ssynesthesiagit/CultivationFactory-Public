@@ -1,0 +1,538 @@
+"""Walk through a draft once, in the order a character grows: what each step offers, what is chosen, what is missing.
+
+/look walks to show the choices; /fill walks with dice, which take a legal option wherever a choice is open.
+"""
+from __future__ import annotations
+
+from typing import Any, Callable, Iterable
+
+import path_keys
+from character_creation import acquisition_choices, feature_choices
+from combat import table_advance, table_foundation, table_growth
+from combat.resource_labels import resource_name
+from combat.table_levelup import source
+from factory_authoring import path_access, treasure_armor, treasure_catalog, treasure_weapons
+from factory_authoring.starting_kits import choice_menus, highest_path, item_definition, kit_places
+from non_aspect_authority.foundation_features import expression_choice
+from non_aspect_authority.foundation_mechanics import initial_foundation_options, stage_at, verified_foundation_records
+from proficiency_bonus import proficiency_bonus
+from stage2.ability_changes import ability_change_rule, published_path_records
+
+from .dice import Dice
+from .menus import SCORE_RISES, kit_label, line, weapon_line
+from .rows import ABILITIES, numbers, path_level
+
+CHAPTERS = (("idea", "Idea"), ("path", "Path"), ("dao", "Dao"), ("origin", "Origin"), ("body", "Body"), ("arts", "Arts"), ("gear", "Gear"), ("person", "Person"))
+POINTS = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
+BUDGET = 27
+CAP = 20
+RISE_LEVELS = (4, 8, 12, 16, 19)
+
+Option = dict[str, Any]
+Why = Callable[[str], str | None]
+
+
+def sentence(reasons: list[str]) -> str:
+    words = "; ".join(dict.fromkeys(reason.removeprefix("GM: ") for reason in reasons)).rstrip(".")
+    return words[:1].upper() + words[1:] + "."
+
+
+def treasure_rows(rows: list[dict[str, Any]], key: str, text: str = "text") -> list[Option]:
+    """Treasury and Armory entries as options: grade and the first words of what each does."""
+    return [{"id": row[key], "name": row["name"], "line": line(row[text]), "group": row.get("grade") or row.get("minimum_grade") or ""} for row in rows]
+
+
+def level_features(rules: Any, paths: list[str], subpaths: list[str], cl: int) -> list[dict[str, str]]:
+    """The Path and Subpath features gained at this level, by id and name."""
+    rows = []
+    for entry in path_level(rules, {"path": paths}, cl):
+        by_id = {row["canonical_id"]: row for row in published_path_records()[entry["path_id"]]["compatibility"]["factory"]["stage2_authority"]["features"]}
+        rows += [by_id[key] for key in entry["automatic_feature_record_ids"]]
+    for key in subpaths:
+        rows += [row for row in source().subpaths[key]["feature_progression"] if row["granted_at_cl"] == cl]
+    return [{"canonical_id": row["canonical_id"], "display_name": row["display_name"]} for row in rows]
+
+
+class Walk:
+    def __init__(self, rules: Any, menus: Any, draft: dict[str, Any], dice: Any = None, fills: list[str] | None = None, quiet: bool = False) -> None:
+        self.rules, self.menus, self.draft, self.dice = rules, menus, draft, dice
+        self.quiet = quiet or bool(dice)  # nobody reads the options of this walk, only what it chose
+        self.fills = fills or [key for key, _ in CHAPTERS]
+        self.level, self.wanted = draft["level"], draft["choices"]
+        self.choices: dict[str, list[str]] = {}
+        self.assumed: dict[str, list[str]] = {}  # what the sheet reckons with where a choice is still open
+        self.chapters: dict[str, list[dict[str, Any]]] = {key: [] for key, _ in CHAPTERS}
+        self.missing: list[str] = []
+        self.dropped: list[dict[str, str]] = []
+        self.opens: dict[str, int] = {}  # the level from which this character may take an Aspect, talent or Insight
+        self.have: dict[str, Any] = {"cl": 1, "pb": 2, "paths": [], "aspects": set(), "talents": set()}
+        self.insights: list[str] = []
+        self.subpaths: list[str] = []
+        self.built: dict[str, dict[str, str]] = {}
+        self.taught: dict[str, list[str]] = {}
+        self.path()
+        self.origin()
+        self.body()
+        self.note(1, (row["id"] for row in self.menus.aspects), lambda key: self.why_aspect(key, known_is_fine=True))
+        self.dao()
+        for cl in range(1, self.level + 1):
+            self.grow(cl)
+        self.craft()
+        self.gear()
+
+    # ------------------------------------------------------------------ one choice
+
+    def slot(self, chapter: str, name: str, label: str, options: list[Option], *, needs: int = 1, why: Why = lambda _: None,
+             optional: bool = False, shared: str | None = None, usual: bool = False, **extra: Any) -> list[str]:
+        """Keep the legal picks of this choice, let the dice take what is open, and note what is missing."""
+        known = {row["id"]: row for row in options}
+        picked: list[str] = []
+        for record_id in self.wanted.get(name, []):
+            reason = "Not one of the choices here any more." if record_id not in known else why(record_id)
+            if reason is None and len(picked) < needs and record_id not in picked:
+                picked.append(record_id)
+            elif reason is not None:
+                self.dropped.append({"slot": name, "label": label, "id": record_id, "name": known.get(record_id, {}).get("name") or self.menus.names.get(record_id, ""), "why": reason})
+        # An optional choice left empty on purpose stays empty.
+        if self.rolls(chapter) and len(picked) < needs and not (optional and name in self.wanted):
+            picked += self.dice.pick(self, name, [row for row in options if row["id"] not in picked and why(row["id"]) is None], needs - len(picked), optional)
+        if usual and not self.dice and not picked:
+            picked = [options[0]["id"]]
+        return self.show(chapter, name, label, picked, options, needs, why, optional, shared, **extra)
+
+    def rolls(self, chapter: str) -> bool:
+        return bool(self.dice) and chapter in self.fills
+
+    def show(self, chapter: str, name: str, label: str, picked: list[str], options: list[Option], needs: int, why: Why, optional: bool, shared: str | None, **extra: Any) -> list[str]:
+        if picked or optional and name in self.wanted:
+            self.choices[name] = picked
+        if len(picked) < needs and not optional:
+            self.missing.append(name)
+        if self.quiet:
+            return picked
+        row = {"slot": name, "label": label, "needs": needs, "picked": picked, **extra}
+        if optional:
+            row["optional"] = True
+        if shared:
+            row["list"] = shared
+        else:
+            row["options"] = [{**option, "legal": False, "why_not": reason} if (reason := why(option["id"])) else option for option in options]
+        self.chapters[chapter].append(row)
+        return picked
+
+    def rise(self, chapter: str, name: str, label: str, abilities: list[str], scores: dict[str, int], more: list[Option] = (), why: Why = lambda _: None, **extra: Any) -> list[str]:
+        """+2 to one ability or +1 to two; ``more`` holds what may be taken instead."""
+        options = [row for row in SCORE_RISES if row["id"][:3] in abilities]
+
+        def reason(record_id: str) -> str | None:
+            if ":" not in record_id:
+                return why(record_id)
+            key, plus = record_id.split(":")
+            return f"No score rises above {CAP}." if scores.get(key, 0) + int(plus) > CAP else None
+
+        first = (self.wanted.get(name) or [""])[0]
+        shown = [*options, *more]
+        if self.rolls(chapter) and not first:
+            first = self.dice.rise(self, scores, [row["id"] for row in shown if reason(row["id"]) is None])
+            shown = [row for row in shown if row["id"].partition(":")[2] == first.partition(":")[2]]
+        needs = 2 if first.endswith(":1") else 1
+        return self.slot(chapter, name, label, shown, needs=needs, why=reason, **extra)
+
+    # ------------------------------------------------------------------ the steps
+
+    def path(self) -> None:
+        wanted = self.wanted.get("path", [])
+        paths = self.slot("path", "path", "Path", self.menus.paths, needs=max(1, len(wanted)), most=3)
+        paths.sort(key=[row["id"] for row in self.menus.paths].index)
+        self.have["paths"] = paths
+        for path_id in paths:
+            keys = [{"id": key, "name": path_keys.ABILITY_NAMES[key]} for key in path_keys.key_options(path_id)]
+            self.one_or_ask("path", f"key:{path_id}", f"Key ability for {path_keys.path_name(path_id)}", keys, usual=True)
+        taught = {row["id"]: row["paths"] for row in self.menus.methods}
+
+        def why(method_id: str) -> str | None:
+            if not paths or set(taught[method_id]) == set(paths):
+                return None
+            return f"Teaches {' and '.join(path_keys.path_name(path_id) for path_id in taught[method_id])}."
+
+        self.slot("path", "method", "Cultivation Method", self.menus.methods, why=why)
+
+    def one_or_ask(self, chapter: str, name: str, label: str, options: list[Option], **more: Any) -> list[str]:
+        """A choice with one possible answer is made without asking."""
+        if len(options) == 1:
+            self.choices[name] = [options[0]["id"]]
+            return self.choices[name]
+        return self.slot(chapter, name, label, options, **more)
+
+    def origin(self) -> None:
+        picked = self.slot("origin", "background", "Background", self.menus.backgrounds, shared="backgrounds")
+        if picked:
+            routes = self.menus.routes(picked[0])
+            options = [{"id": row["background_talent_choice_id"], "name": self.menus.talents[row["canonical_talent_id"]]["option"]["name"],
+                        "line": self.menus.talents[row["canonical_talent_id"]]["option"]["line"], "group": row["background_aspect_name"]} for row in routes]
+            talent = self.one_or_ask("origin", "background_talent", "Talent from the Background", options)
+            if talent:
+                route = next(row for row in routes if row["background_talent_choice_id"] == talent[0])
+                self.choices["background_aspect"] = [route["background_aspect_choice_id"]]
+                self.learn_aspect(route["canonical_aspect_id"])
+                self.have["talents"].add(route["canonical_talent_id"])
+                self.learned(route["canonical_talent_id"], 1)
+            abilities = self.menus.background_abilities(picked[0])
+            self.rise("origin", "background_ability", "Ability scores the Background raises", abilities, {})
+        origin = self.slot("origin", "origin", "Origin Insight", self.menus.origins, shared="origins")
+        if origin:
+            self.one_or_ask("origin", "origin_skill", "Trained by the Origin Insight", [{"id": name, "name": name[:1].upper() + name[1:]} for name in self.menus.origin_skills(origin[0])])
+
+    def body(self) -> None:
+        scores = numbers(self.wanted.get("scores", []))
+        # Until the player spends the points, the usual spread for the Path stands.
+        usual = not self.dice and not scores and bool(self.have["paths"])
+        if usual or self.rolls("body") and len(scores) < len(ABILITIES):
+            scores = (self.dice or Dice()).scores(self)
+        spent = sum(POINTS[value] for value in scores.values())
+        full = len(scores) == len(ABILITIES) and spent <= BUDGET
+        self.choices.update({"scores": [f"{name}:{scores[name]}" for name in ABILITIES if name in scores]} if scores else {})
+        if not full:
+            self.missing.append("scores")
+        self.chapters["body"].append({"slot": "scores", "label": "Ability scores", "needs": 6, **({"suggested": True} if usual else {}), "picked": self.choices.get("scores", []),
+                                      "points": {"left": BUDGET - spent, "of": BUDGET, "costs": POINTS}, "options": [{"id": name, "name": path_keys.ABILITY_NAMES[name]} for name in ABILITIES]})
+        rise = numbers(self.choices.get("background_ability", []))
+        self.scores = {name: scores.get(name, 8) + rise.get(name, 0) for name in ABILITIES}
+        held = {name: "the Background" for name in self.menus.background_skills(self.choices["background"][0])} if "background" in self.choices else {}
+        held.update({name: "the Origin Insight" for name in self.choices.get("origin_skill", []) if name not in held})
+        for path_id in self.have["paths"]:
+            options = [{"id": name, "name": name} for name in self.menus.path_skills(path_id)]
+            picked = self.slot("body", f"skills:{path_id}", f"Skills from {path_keys.path_name(path_id)}", options, needs=2,
+                               why=lambda name: f"Already trained by {held[name]}." if name in held else None)
+            held.update({name: path_keys.path_name(path_id) for name in picked})
+
+    def dao(self) -> None:
+        aspect = self.slot("dao", "aspect", "First Aspect", self.menus.aspects, why=lambda key: self.why_aspect(key, known_is_fine=True), shared="aspects")
+        if aspect:
+            self.learn_aspect(aspect[0])
+            self.talent_slot("arts", "aspect_talent", f"First talent of {self.menus.names[aspect[0]]}", 1, aspect[0])
+
+    def grow(self, cl: int) -> None:
+        self.have.update(cl=cl, pb=proficiency_bonus(cl))
+        paths = self.have["paths"]
+        for path_id in paths:
+            if cl == 3:
+                picked = self.slot("path", f"subpath:{path_id}", f"Subpath of {path_keys.path_name(path_id)}", self.menus.subpaths(path_id), level=cl)
+                self.subpaths += picked
+                scar = acquisition_choices.definitions()["void_scar"]
+                if scar["parent_id"] in picked:
+                    marks = scar["prompt"].split("Examples include ")[1].split(". ")[0].replace(" or ", " ").split(", ")
+                    self.slot("path", "scar", "The Void Scar", [{"id": mark, "name": mark[:1].upper() + mark[1:]} for mark in marks], level=cl)
+        for row in level_features(self.rules, paths, self.subpaths, cl) if paths else []:
+            self.pick_feature("path", row, cl)
+        if cl >= 5 and paths:
+            self.foundation(cl)
+        if cl in RISE_LEVELS:
+            self.advance(cl)
+        self.train(cl)
+        self.note(cl, (row["id"] for row in self.menus.aspects), self.why_aspect)
+        self.note(cl, self.near(), self.why_talent)
+        self.talent_slot("arts", f"talent:{cl}", f"Talent of level {cl}", cl)
+
+    def pick_feature(self, chapter: str, feature: dict[str, str], cl: int) -> None:
+        """A lasting choice printed in something the character has."""
+        for row in feature_choices.menu([feature], self.built):
+            if row.get("acquisition"):
+                continue
+            key = row["feature_id"]
+            options = [{"id": option["id"], "name": option.get("name") or option["id"]} for option in row["options"]]
+            picked = self.slot(chapter, f"pick:{key}", feature["display_name"], options, level=cl, line=row["prompt"])
+            if picked:
+                self.built[key] = {"choice": picked[0]}
+
+    def foundation(self, cl: int) -> None:
+        paths = self.have["paths"]
+        if cl == 5:
+            method_id = (self.choices.get("method") or [""])[0]
+            records = verified_foundation_records()
+            verdicts = {key: table_foundation.status(record, paths, method_id, self.rules.authority) for key, record in records.items()}
+            picked = self.slot("path", "foundation", "Foundation", self.menus.foundations(), level=cl, why=lambda key: None if verdicts[key]["legal"] else sentence(verdicts[key]["reasons"]))
+            if picked:
+                stages = initial_foundation_options(records[picked[0]], paths)["stage_options"]
+                self.one_or_ask("path", "foundation_stage", "Foundation quality", [{"id": stage, "name": stage} for stage in stages], level=cl)
+        if self.choices.get("foundation_stage") and stage_at(self.choices["foundation_stage"][0], cl) in ("Refined", "Perfected"):
+            key = expression_choice(self.choices["foundation"][0])
+            if key in feature_choices.contracts() and f"pick:{key}" not in self.choices and f"pick:{key}" not in self.missing:
+                self.pick_feature("path", {"canonical_id": key, "display_name": "Refined expression of the Foundation"}, cl)
+
+    def advance(self, cl: int) -> None:
+        sheet = self.insight_sheet()
+        verdicts: dict[str, str | None] = {}
+
+        def why(record_id: str) -> str | None:
+            if record_id not in verdicts:
+                verdicts[record_id] = self.why_insight(record_id, sheet)
+            return verdicts[record_id]
+
+        self.note(cl, self.menus.insights, why)
+        picked = self.rise("arts", f"rise:{cl}", f"Rise of level {cl}", list(ABILITIES), self.scores, [row["option"] for row in self.menus.insights.values()], why, level=cl, shared="insights")
+        if not picked:
+            return
+        if ":" in picked[0]:
+            gains = numbers(picked)
+        else:
+            self.insights.append(picked[0])
+            rule = self.menus.insight_rise(picked[0])
+            options = [{"id": f"{key}:{rule['amount']}", "name": f"{path_keys.ABILITY_NAMES[key]} +{rule['amount']}"} for key in rule["allowed_abilities"]] if rule else []
+            gains = numbers(self.one_or_ask("arts", f"rise_ability:{cl}", f"Score raised by {self.menus.names[picked[0]]}", options, level=cl,
+                                            why=lambda key: f"No score rises above {CAP}." if self.scores[key[:3]] + int(key[4:]) > CAP else None)) if options else {}
+            self.pick_feature("arts", {"canonical_id": picked[0], "display_name": self.menus.names[picked[0]]}, cl)
+        for key, plus in gains.items():
+            self.scores[key] += plus
+
+    def train(self, cl: int) -> None:
+        """Up to three extra arts: a new Aspect with one of its talents, or another talent."""
+        name, label = f"training:{cl}", f"Extra arts of level {cl}"
+        wanted = sorted(self.wanted.get(name, []), key=lambda key: key in self.menus.talents)
+        picked: list[str] = []
+        for record_id in wanted[:3]:
+            reason = self.why_talent(record_id) if record_id in self.menus.talents else self.why_aspect(record_id)
+            if reason:
+                self.dropped.append({"slot": name, "label": label, "id": record_id, "name": self.menus.names.get(record_id, ""), "why": reason})
+            else:
+                picked.append(record_id)
+                self.train_one(cl, record_id)
+        while self.rolls("arts") and name not in self.wanted and len(picked) < self.dice.extra(self, cl):
+            record_id = self.dice.train(self, cl)
+            if record_id is None:
+                break
+            picked.append(record_id)
+            self.train_one(cl, record_id)
+        self.show("arts", name, label, picked, [], 3, lambda _: None, True, "talents", more="aspects", level=cl)
+
+    def train_one(self, cl: int, record_id: str) -> None:
+        if record_id in self.menus.talents:
+            self.learn_talent(record_id, cl)
+        else:
+            self.learn_aspect(record_id)
+            self.talent_slot("arts", f"bonus:{record_id}", f"First talent of {self.menus.names[record_id]}", cl, record_id)
+
+    def talent_slot(self, chapter: str, name: str, label: str, cl: int, aspect_id: str | None = None) -> None:
+        options = [self.menus.talents[key]["option"] for key in self.near(aspect_id)] if self.quiet else self.menus.talent_options
+        extra = {"group": self.menus.names[aspect_id]} if aspect_id else {}
+
+        def why(key: str) -> str | None:
+            if aspect_id and self.menus.talents[key]["aspect"] != aspect_id:
+                return f"Not a talent of {self.menus.names[aspect_id]}."
+            return self.why_talent(key)
+
+        for record_id in self.slot(chapter, name, label, options, why=why, shared="talents", level=cl, **extra):
+            self.learn_talent(record_id, cl)
+
+    def stack(self, chapter: str, name: str, label: str, options: list[Option], needs: int, legal: Callable[[list[str]], list[str]], **extra: Any) -> list[str]:
+        """Several picks, each limited by the ones before it: enchantments of one weapon, purchases from one purse."""
+        names = {row["id"]: row["name"] for row in options}
+        picked: list[str] = []
+        for record_id in self.wanted.get(name, []):
+            if record_id in legal(picked):
+                picked.append(record_id)
+            else:
+                self.dropped.append({"slot": name, "label": label, "id": record_id, "name": names.get(record_id, ""), "why": "No room or budget left for it."})
+        while self.rolls(chapter) and name not in self.wanted and len(picked) < needs and (left := set(legal(picked))):
+            picked.append(self.dice.one([row for row in options if row["id"] in left], lambda row: self.dice.graded(self, row))["id"])
+        open_ids = set() if self.quiet else {*legal(picked), *picked}
+        return self.show(chapter, name, label, picked, options, needs, lambda key: None if key in open_ids else "No room or budget left for it.", True, None, **extra)
+
+    def craft(self) -> None:
+        """What the finished character makes of its arts: Forged Techniques from level 5, Immortal Arts from level 15."""
+        if self.level >= 5:
+            effects = self.menus.forge_effects(self.have["talents"], self.have["aspects"])
+            for effect_id in self.slot("arts", "forged", "Forged Techniques", effects, needs=self.have["pb"], optional=True, level=self.level):
+                forms = self.menus.forge_forms(effect_id)
+                self.slot("arts", f"forged_form:{effect_id}", f"Form of {next(row['name'] for row in effects if row['id'] == effect_id)}", [row for row in self.menus.forms if row["id"] in forms], level=self.level)
+        if self.level >= 15 and self.have["paths"]:
+            arts = self.menus.immortal_arts(tuple(self.have["paths"]), self.level)
+            self.slot("arts", "immortal", "Immortal Arts", arts, needs=min(self.level - 14, len(arts)), level=self.level)
+
+    def gear(self) -> None:
+        if not self.choices.get("background") or not self.have["paths"]:
+            return
+        path_id = highest_path(self.have["paths"], {str(self.level): self.have["paths"][0]})
+        option = self.slot("gear", "kit", f"Gear of {path_keys.path_name(path_id)}", self.menus.kits(path_id))
+        if not option:
+            return
+        labels: list[str] = []
+        for menu in choice_menus(self.choices["background"][0], path_id, option[0]):
+            rows = {menu["options"][index]: {"id": str(index), "name": menu["options"][index], "line": weapon_line(menu["items"][index])} for index in reversed(menu["allowed_indices"])}
+            labels.append(menu["printed"] or kit_label(menu, labels))
+            name, options = f"kit:{menu['choice_id']}", list(reversed(rows.values()))
+            if not self.one_or_ask("gear", name, labels[-1], options):
+                self.assumed[name] = [options[0]["id"]]
+        if self.level > 1:
+            self.treasures(path_id, self.choices["background"][0])
+        # The best weapon is in hand unless the player says which one, or that the hands stay free.
+        owned = [key for key, ways in kit_places(self.choices["background"][0], path_id, option[0]).items()
+                 if any(number is None or self.choices.get(f"kit:{menu}") == [str(number)] for menu, number in ways)]
+        self.slot("gear", "wielded", "In hand when a fight begins", [
+            *([{"id": "treasure_weapon", "name": "The treasure weapon"}] if self.choices.get("treasure_weapon") else []),
+            *({"id": key, "name": item_definition(key)["name"]} for key in owned), {"id": "unarmed", "name": "Bare hands"}], optional=True)
+
+    def treasures(self, path_id: str, background_id: str) -> None:
+        """What the starting budget of a higher level buys: a weapon, armour, wonders and supplies."""
+        plan = treasure_catalog.treasure_plan(self.level, background_id, path_id)
+        if plan is None:
+            return
+        fits = {row["item_id"] for row in treasure_weapons.aspect_fit_chassis(self.have["aspects"], path_id, self.scores)
+                if not treasure_weapons.heavy_unfit(row, self.scores) and Dice.hand(self, row["properties"] or "") >= 12}
+        grade = plan["weapon_grade"]
+        weapons = [{"id": row["item_id"], "name": row["name"], "line": weapon_line(row), "group": "Suits the character" if row["item_id"] in fits else "Other weapons"}
+                   for row in treasure_weapons.chassis_options()]
+        weapon = self.slot("gear", "treasure_weapon", f"{grade} treasure weapon", weapons, optional=True, level=self.level)
+        if weapon:
+            material = self.slot("gear", "treasure_weapon_material", "Material of the weapon", treasure_rows(treasure_weapons.material_options(grade), "material_id", "property_text"), level=self.level)
+            if material:
+                self.stack("gear", "treasure_weapon_enchantments", "Enchantments of the weapon", treasure_rows(treasure_weapons.authority()["enchantments"], "enchantment_id"), 6,
+                           lambda chosen: [row["enchantment_id"] for row in treasure_weapons.enchantment_options(weapon[0], material[0], grade, chosen)], level=self.level)
+        if plan["armor_grade"]:
+            grade = plan["armor_grade"]
+            armours = [{"id": row["item_id"], "name": row["name"], "line": f"Armor Class {row['armor_class']}."} for row in treasure_armor.chassis_options(path_id)]
+            armour = self.slot("gear", "treasure_armor", f"{grade} treasure armour", armours, optional=True, level=self.level)
+            if armour:
+                stuff = self.slot("gear", "treasure_armor_material", "Material of the armour", treasure_rows(treasure_armor.material_options(grade, armour[0]), "material_id", "property_text"), level=self.level)
+                if stuff:
+                    self.stack("gear", "treasure_armor_enhancements", "Enhancements of the armour", treasure_rows(treasure_armor.authority()["enhancements"], "enhancement_id"), 6,
+                               lambda chosen: [row["enhancement_id"] for row in treasure_armor.enhancement_options(armour[0], stuff[0], grade, chosen)], level=self.level)
+        self.stack("gear", "wondrous", "Wondrous treasures", treasure_rows(treasure_catalog.authority()["wondrous"], "treasure_id"), treasure_catalog.MAX_WONDROUS,
+                   lambda chosen: [row["treasure_id"] for row in treasure_catalog.wondrous_options(plan, chosen)], level=self.level)
+        self.stack("gear", "consumables", "Pills, talismans and other supplies", treasure_rows(treasure_catalog.authority()["consumables"], "consumable_id"), treasure_catalog.MAX_CONSUMABLE_BATCHES,
+                   lambda chosen: [row["consumable_id"] for row in treasure_catalog.consumable_options(plan, chosen)], level=self.level)
+
+    # ------------------------------------------------------------------ what may be learned
+
+    def note(self, cl: int, record_ids: Iterable[str], why: Why) -> None:
+        if not self.quiet:
+            self.opens.update({key: cl for key in record_ids if key not in self.opens and why(key) is None})
+
+    def near(self, aspect_id: str | None = None) -> list[str]:
+        """The talents of the Aspects the character knows."""
+        return [key for known in ([aspect_id] if aspect_id else sorted(self.have["aspects"])) for key in self.menus.talents_of.get(known, [])]
+
+    def why_aspect(self, aspect_id: str, known_is_fine: bool = False) -> str | None:
+        have = {**self.have, "aspects": set()} if known_is_fine else self.have
+        status = table_advance.aspect_status(aspect_id, have)
+        return None if status["legal"] else sentence(status["reasons"])
+
+    def why_talent(self, record_id: str) -> str | None:
+        row = self.menus.talents[record_id]
+        if record_id in self.have["talents"]:
+            return "Already known."
+        if not row["open"]:
+            return "A secret inheritance, only won in play."
+        if row["aspect"] not in self.have["aspects"]:
+            return f"Needs {row['option']['group']}."
+        if row["minimum"] > self.have["cl"]:
+            return f"Needs level {row['minimum']}."
+        status = table_advance.talent_status(row["record"], self.have)
+        if not status["legal"]:
+            return sentence(status["reasons"])
+        refused = path_access.blocked(record_id, self.have["paths"], owned_ids=self.have["talents"])
+        return sentence([refused]) if refused else None
+
+    def why_insight(self, record_id: str, sheet: dict[str, Any]) -> str | None:
+        record = self.menus.insights[record_id]["record"]
+        if (record.get("minimum_cl") or 1) > self.have["cl"]:
+            return f"Needs level {record['minimum_cl']}."
+        status = table_growth.insight_status(record, sheet)
+        return None if status["legal"] else sentence(status["reasons"])
+
+    def insight_sheet(self) -> dict[str, Any]:
+        names = [{"name": resource_name(resource["resource_id"])} for path_id in self.have["paths"]
+                 for resource in published_path_records()[path_id]["compatibility"]["factory"]["stage2_authority"]["resources"]]
+        return {
+            "identity": {"cultivation_level": self.have["cl"], "path_ids": self.have["paths"], "proficiency_bonus": self.have["pb"]},
+            "aspects_and_talents": {"aspect_record_ids": sorted(self.have["aspects"]), "learned_talent_record_ids": sorted(self.have["talents"]),
+                                    "cultivation_insight_record_ids": list(self.insights), "cultivation_insight_occurrences": [{"insight_id": key} for key in self.insights]},
+            "path_and_subpath": {"subpath_record_ids": self.subpaths},
+            "ability_scores_and_statistics": {"primary_resource": {"name": names[0]["name"] if names else "", "definitions": names}},
+        }
+
+    def learn_aspect(self, aspect_id: str) -> None:
+        if aspect_id in self.have["aspects"]:
+            return  # the life before can teach the Aspect they chose
+        self.have["aspects"].add(aspect_id)
+        self.have["talents"].update(table_advance.base_ability_index().get(aspect_id, []))
+        self.learned(aspect_id, self.have["cl"])
+
+    def learn_talent(self, record_id: str, cl: int) -> None:
+        self.have["talents"].add(record_id)
+        self.learned(record_id, cl)
+
+    def learned(self, record_id: str, cl: int) -> None:
+        """Something just learned may ask for a lasting choice of its own."""
+        for key, contract in feature_choices.contracts().items():
+            asks = contract.get("acquisition")
+            if asks and record_id in (asks.get("aspect_id"), asks.get("talent_id")):
+                self.pick_learning(key, contract, cl)
+            elif not asks and key.split("#")[0] == record_id and record_id in self.menus.talents:
+                self.pick_feature("arts", {"canonical_id": key, "display_name": contract["name"]}, cl)
+
+    def pick_learning(self, key: str, contract: dict[str, Any], cl: int) -> None:
+        """Which of several forms was learned: a formation pattern, a saber method."""
+        field = contract["acquisition"]["field"]
+        known = self.taught.setdefault(field, [])
+        options = [{"id": option["id"], "name": option["name"]} for option in contract["options"] if not set(option["grants"][field]) & set(known)]
+        picked = self.slot("arts", f"pick:{key}", contract["name"], options, level=cl)
+        if not picked:
+            chosen = {choice for name, picks in self.wanted.items() if name.startswith("pick:") for choice in picks}
+            picked = self.assumed[f"pick:{key}"] = [next(option["id"] for option in options if option["id"] not in chosen)]
+        known += [value for option in contract["options"] if option["id"] in picked for value in option["grants"][field]]
+
+    # ------------------------------------------------------------------ the answer
+
+    def lists(self) -> dict[str, dict[str, dict[str, Any]]]:
+        """What this character may take of each shared list, by id: the level it opens at, or why it stays closed. A talent
+        left out belongs to an Aspect the character does not know."""
+        def state(record_id: str, why: Why) -> dict[str, Any]:
+            if record_id in self.opens:
+                return {"cl": self.opens[record_id]}
+            after = self.after(record_id) if record_id in self.menus.talents else []
+            waits = {"after": after, "cl": self.menus.talents[record_id]["minimum"]} if after else {}
+            return {"legal": False, "why_not": why(record_id), **waits}
+
+        lists = {
+            "backgrounds": {}, "origins": {},
+            "aspects": {row["id"]: state(row["id"], self.why_aspect) for row in self.menus.aspects},
+            "talents": {key: state(key, self.why_talent) for key in self.near()},
+        }
+        if self.have["paths"] and self.level >= RISE_LEVELS[0]:
+            sheet = self.insight_sheet()
+            lists["insights"] = {key: state(key, lambda key: self.why_insight(key, sheet)) for key in self.menus.insights}
+        if self.have["paths"]:
+            self.suggest(lists)
+        return lists
+
+    def suggest(self, lists: dict[str, dict[str, dict[str, Any]]], count: int = 6) -> None:
+        """Mark the handful of each list that the dice would weigh highest for this character."""
+        dice = Dice()
+        chosen = {key for picks in self.choices.values() for key in picks}
+        for name, weigh in (("aspects", dice._aspect), ("talents", dice._talent), ("backgrounds", dice._background)):
+            rows = [row for row in self.menus.lists[name] if row["id"] not in chosen | self.have["talents"] | self.have["aspects"] and
+                    (name == "backgrounds" or lists[name].get(row["id"], {"legal": False}).get("legal", True))]
+            weights = {row["id"]: weigh(self, name, row) for row in rows}
+            for key in sorted(weights, key=weights.get, reverse=True)[:count]:
+                if weights[key] > min(weights.values()):
+                    lists[name].setdefault(key, {})["best"] = True
+
+    def after(self, record_id: str) -> list[str]:
+        """The talents still to learn first, when nothing else stands in the way."""
+        row = self.menus.talents[record_id]
+        if not row["open"] or row["aspect"] not in self.have["aspects"]:
+            return []
+        wanted = [rule["target_id"] for rule in row["record"].get("typed_constraints") or []
+                  if rule.get("kind") == "talent" and rule.get("target_id") in self.menus.talents and rule["target_id"] not in self.have["talents"]]
+        ready = {**self.have, "cl": 20, "talents": self.have["talents"] | set(wanted)}
+        return wanted if wanted and table_advance.talent_status(row["record"], ready)["legal"] and not path_access.blocked(record_id, self.have["paths"]) else []
+
+    def look(self) -> dict[str, Any]:
+        missing = set(self.missing)
+        done = {key: all(row["slot"] not in missing for row in rows) and (bool(rows) or key in ("idea", "person")) for key, rows in self.chapters.items()}
+        done["idea"], done["person"] = bool(self.draft.get("idea")), bool(self.draft.get("name"))
+        return {
+            "chapters": [{"id": key, "label": label, "done": done[key], "slots": self.chapters[key]} for key, label in CHAPTERS],
+            "lists": self.lists(), "missing": self.missing, "dropped": self.dropped,
+        }

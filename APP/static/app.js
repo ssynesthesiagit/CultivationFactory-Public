@@ -104,7 +104,6 @@ document.querySelectorAll("button[data-screen]").forEach(btn => btn.addEventList
     showScreen(btn.dataset.screen);
     if (btn.dataset.screen === "projects") await loadProjects().catch(error => setGuidedStatus(plainAPIError(error, "Character Sheets could not be loaded."), true));
     if (btn.dataset.screen === "catalog") await loadCatalog().catch(() => {});
-    if (btn.dataset.screen === "quickbuild") await loadQuickBuildScreen().catch(error => quickBuildStatus(plainAPIError(error, "Quick Build could not load."), true));
     if (btn.dataset.screen === "items") await loadItemsScreen().catch(error => itemsStatus(plainAPIError(error, "Items could not load."), true));
   }
 }));
@@ -424,119 +423,11 @@ document.getElementById("itemsGive")?.addEventListener("click", async () => {
   }
 });
 
-// Quick Build (owner 2026-09-24): many seeded or Local AI characters in one go.
 function quickBuildSeed() {
   const bytes = crypto.getRandomValues(new Uint8Array(3));
   return "QB-" + Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("").toUpperCase();
 }
-
-function quickBuildStatus(text, isError = false) {
-  const node = document.getElementById("quickBuildStatus");
-  if (!node) return;
-  node.textContent = text;
-  node.classList.toggle("error", Boolean(isError));
-}
-
-function renderQuickBuildRows() {
-  const body = document.getElementById("quickBuildRows");
-  const count = Math.max(1, Math.min(12, Number(document.getElementById("quickBuildCount").value) || 1));
-  const existing = [...body.querySelectorAll("tr")].map(row => ({seed: row.querySelector("input").value, route: row.querySelector("select").value}));
-  clearNode(body);
-  for (let index = 0; index < count; index += 1) {
-    const prior = existing[index] || {seed: quickBuildSeed(), route: "seeded"};
-    const row = document.createElement("tr");
-    const seed = Object.assign(document.createElement("input"), {value: prior.seed, maxLength: 64, spellcheck: false, autocomplete: "off"});
-    seed.setAttribute("aria-label", `Seed for character ${index + 1}`);
-    const roll = Object.assign(document.createElement("button"), {type: "button", className: "icon-button", title: "Roll a new seed", innerHTML: '<svg class="icon" aria-hidden="true"><use href="#icon-dice"/></svg>'});
-    roll.setAttribute("aria-label", `Roll a new seed for character ${index + 1}`);
-    roll.addEventListener("click", () => { seed.value = quickBuildSeed(); });
-    const route = document.createElement("select");
-    route.setAttribute("aria-label", `Who builds character ${index + 1}`);
-    route.append(new Option("Seed (no AI, fast)", "seeded"), new Option("Local AI", "local_ai"));
-    route.value = prior.route;
-    const sync = () => { seed.disabled = roll.disabled = route.value === "local_ai"; };
-    route.addEventListener("change", sync); sync();
-    const number = document.createElement("td"); number.textContent = String(index + 1);
-    const seedCell = document.createElement("td"); seedCell.className = "seed-input-row"; seedCell.append(seed, roll);
-    const routeCell = document.createElement("td"); routeCell.append(route);
-    row.append(number, seedCell, routeCell);
-    body.appendChild(row);
-  }
-}
-
-const QUICK_BUILD_ACTIVE = new Set(["queued", "waiting_to_build", "building", "waiting_to_finalize", "finalizing"]);
-const QUICK_BUILD_LABELS = {queued: "Queued", waiting_to_build: "Waiting to build", building: "Building", waiting_to_finalize: "Waiting to finalize", finalizing: "Finalizing",
-  finished: "Finished", ready: "Ready for review", needs_review: "Needs review", failed: "Failed", interrupted: "Interrupted"};
-let quickBuildPoll = null;
-
-async function loadQuickBuilds() {
-  const host = document.getElementById("quickBuildBatches");
-  if (!host) return;
-  const {batches = []} = await api("/api/quick-builds");
-  clearNode(host);
-  if (!batches.length) host.appendChild(Object.assign(document.createElement("p"), {textContent: "No quick builds yet."}));
-  let active = false;
-  for (const batch of batches) {
-    const card = document.createElement("article"); card.className = "quick-build-batch";
-    const done = batch.items.filter(item => item.status === "finished").length;
-    card.appendChild(Object.assign(document.createElement("h4"), {textContent:
-      `CL ${batch.target_cl} · ${batch.items.length} ${batch.items.length === 1 ? "character" : "characters"} · ${done} finished · started ${new Date(batch.created_at).toLocaleString()}`}));
-    const list = document.createElement("ol");
-    for (const item of batch.items) {
-      active = active || QUICK_BUILD_ACTIVE.has(item.status);
-      const line = document.createElement("li"); line.className = `quick-build-item status-${item.status}`;
-      const badge = Object.assign(document.createElement("span"), {className: "owner-status-pill", textContent: QUICK_BUILD_LABELS[item.status] || item.status});
-      const who = item.name || (item.route === "seeded" ? `Seed ${item.seed}` : "Local AI character");
-      const timing = [item.walk_seconds != null ? `walk ${item.walk_seconds} s` : "", item.finalize_seconds != null ? `finalize ${Math.round(item.finalize_seconds / 60)} min` : ""].filter(Boolean).join(" · ");
-      line.append(badge, Object.assign(document.createElement("strong"), {textContent: ` ${who}`}),
-        Object.assign(document.createElement("span"), {className: "field-help", textContent: [item.name && item.seed ? `seed ${item.seed}` : "", timing, item.message].filter(Boolean).join(" · ")}));
-      list.appendChild(line);
-    }
-    card.appendChild(list);
-    host.appendChild(card);
-  }
-  clearTimeout(quickBuildPoll);
-  if (active && document.getElementById("screen-quickbuild")?.classList.contains("active")) quickBuildPoll = setTimeout(() => loadQuickBuilds().catch(() => {}), 5000);
-}
-
-async function loadQuickBuildScreen() {
-  if (!document.querySelector("#quickBuildRows tr")) renderQuickBuildRows();
-  await loadQuickBuilds();
-}
-
-document.getElementById("quickBuildCount")?.addEventListener("change", renderQuickBuildRows);
-document.getElementById("quickBuildRollAll")?.addEventListener("click", () => {
-  for (const row of document.querySelectorAll("#quickBuildRows tr")) {
-    const input = row.querySelector("input");
-    if (!input.disabled) input.value = quickBuildSeed();
-  }
-});
 document.getElementById("guidedSeedRoll")?.addEventListener("click", () => { document.getElementById("guidedSeed").value = quickBuildSeed(); });
-document.getElementById("quickBuildForm")?.addEventListener("submit", async event => {
-  event.preventDefault();
-  const submit = document.getElementById("quickBuildSubmit");
-  const items = [...document.querySelectorAll("#quickBuildRows tr")].map(row => {
-    const route = row.querySelector("select").value;
-    return route === "seeded" ? {route, seed: row.querySelector("input").value.trim() || null} : {route};
-  });
-  const bad = items.find(item => item.seed && !/^[A-Za-z0-9._:-]{1,64}$/.test(item.seed));
-  if (bad) { quickBuildStatus(`Seed "${bad.seed}" can only use letters, digits, dots, dashes, colons and underscores.`, true); return; }
-  submit.disabled = true;
-  try {
-    await api("/api/quick-builds", {method: "POST", body: JSON.stringify({
-      items, target_cl: Number(document.getElementById("quickBuildLevel").value) || 5,
-      power_band: document.getElementById("quickBuildPower").value,
-      finalize: document.getElementById("quickBuildFinalize").checked})});
-    quickBuildStatus(`Started ${items.length} ${items.length === 1 ? "build" : "builds"}. Progress shows below; you can leave this page.`);
-    renderQuickBuildRows();
-    for (const row of document.querySelectorAll("#quickBuildRows tr")) { const input = row.querySelector("input"); if (!input.disabled) input.value = quickBuildSeed(); }
-    await loadQuickBuilds();
-  } catch (error) {
-    quickBuildStatus(plainAPIError(error, "Quick Build could not start."), true);
-  } finally {
-    submit.disabled = false;
-  }
-});
 
 // One-page review (plan 2026-09-13, Part A): the wizard is four steps and step
 // 4 is the single "Your character" page.  Steps 5-8 no longer exist as screens;
@@ -3909,78 +3800,6 @@ function recoveryActionButton(label, handler, primary = false) {
   if (primary) button.className = "primary-action";
   button.addEventListener("click", event => { event.stopPropagation(); void handler(); });
   return button;
-}
-
-function renderActiveBuildRecovery(characters = []) {
-  const host = document.getElementById("activeBuildRecovery");
-  if (!host) return;
-  clearNode(host);
-  const recoveries = characters
-    .filter(row => row.workflow?.active_run)
-    .sort((a, b) => activeBuildRecency(b).localeCompare(activeBuildRecency(a)))
-    .map(row => ({
-      ...row.workflow,
-      project_name: row.name || row.workflow.project_name,
-      character_title: row.title || null,
-      target_cl: row.target_cl ?? null,
-      background: row.background || null,
-      paths: Array.isArray(row.paths) ? row.paths : [],
-    }));
-  if (!recoveries.length) {
-    host.hidden = true;
-    return;
-  }
-  host.hidden = false;
-  const disclosure = document.createElement("details"); disclosure.className = "disclosure";
-  const heading = document.createElement("summary"); heading.textContent = `Characters in progress (${recoveries.length})`;
-  disclosure.appendChild(heading); host.appendChild(disclosure);
-  for (const recovery of recoveries) {
-    const run = recovery.active_run;
-    const card = document.createElement("article");
-    const title = document.createElement("strong");
-    title.textContent = `${recovery.project_name || "Character in progress"}${recovery.character_title ? ` — ${recovery.character_title}` : ""}`;
-    const facts = [
-      recovery.target_cl ? `CL ${recovery.target_cl}` : null,
-      recovery.background,
-      recovery.paths.length ? recovery.paths.join(" / ") : null,
-    ].filter(Boolean);
-    const meta = document.createElement("p"); meta.className = "active-build-facts"; meta.textContent = facts.join(" · ");
-    meta.hidden = !facts.length;
-    const status = String(run.status || "").toUpperCase();
-    const ownerMessage = status === "WAITING_FOR_RESPONSE"
-      ? "The character request is ready. Continue when you have the AI response."
-      : status === "NEEDS_REVIEW"
-        ? "The draft is ready for you to review."
-        : ["READY_TO_FINALIZE", "FINALIZE_READY", "CLEAN"].includes(status)
-          ? "The character is ready for a final review."
-          : "Continue from where you left off.";
-    const touched = String(run.updated_at || run.created_at || "").replace("T", " ").replace(/\.\d+/, "").replace(/(Z|\+00:00)$/, " UTC");
-    // One compact row per draft:
-    // name and facts, a short status with the date, the buttons, and the advanced details folded behind "⋯".
-    const shortStatus = status === "WAITING_FOR_RESPONSE" ? "Waiting for the AI response"
-      : status === "NEEDS_REVIEW" ? "Ready to review"
-        : ["READY_TO_FINALIZE", "FINALIZE_READY", "CLEAN"].includes(status) ? "Ready to finalize" : "In progress";
-    const detail = document.createElement("span"); detail.className = "recovery-when";
-    detail.textContent = touched ? `${shortStatus} · ${touched.replace(/:\d\d UTC$/, " UTC")}` : shortStatus;
-    detail.title = touched ? `${ownerMessage} Last worked on ${touched}.` : ownerMessage;
-    const actions = document.createElement("div"); actions.className = "recovery-actions";
-    actions.append(
-      recoveryActionButton("Continue", () => restoreGuidedActiveBuild(recovery.project_id, run.run_id), true),
-      recoveryActionButton("View Character", async () => { selectedProject = recovery.project_id; showScreen("projects"); await openOwnerCharacterSheet(recovery.project_id); }),
-    );
-    const inspectDetails = document.createElement("details"); inspectDetails.className = "recovery-inspect-disclosure";
-    const inspectSummary = document.createElement("summary"); inspectSummary.textContent = "⋯"; inspectSummary.title = "Advanced details";
-    inspectSummary.setAttribute("aria-label", "Advanced details");
-    const technicalIdentity = document.createElement("p"); technicalIdentity.className = "technical-build-identity";
-    technicalIdentity.textContent = `Run ${run.run_id} · ${run.status} · Step ${run.owner_stage || run.stage}. ${run.next_legal_action}`;
-    const inspectActions = document.createElement("div"); inspectActions.className = "recovery-actions";
-    inspectActions.append(recoveryActionButton("Look at the build", () => restoreGuidedActiveBuild(recovery.project_id, run.run_id, true)));
-    inspectDetails.append(inspectSummary, technicalIdentity, inspectActions);
-    card.className = "recovery-row";
-    const main = document.createElement("div"); main.className = "recovery-main";
-    main.append(title, meta);
-    card.append(main, detail, actions, inspectDetails); disclosure.appendChild(card);
-  }
 }
 
 document.getElementById("guidedBriefContinue")?.addEventListener("click", () => {
@@ -7574,14 +7393,11 @@ function showCharacterSheet(host, projectId, name) {
 }
 
 function showUnfinishedCharacter(host, row) {
-  const run = row.workflow?.active_run, blocker = (run?.blockers || []).find(item => item.message || item.title);
   const box = gmEl("section", "gm-attention");
-  box.append(gmEl("h3", null, row.name), gmEl("p", null, blocker ? "This character needs a choice from you before it is finished." : "This character is not finished yet, so there is no sheet to show."));
-  if (blocker) box.append(gmEl("p", null, [blocker.title, blocker.message].filter(Boolean).join(": ")));
-  box.append(recoveryActionButton("Open in the builder", async () => {
-    if (!run) { await resumeCharacterLibraryDraft(row.project_id); return; }
-    showScreen("builder"); await restoreGuidedActiveBuild(row.project_id, run.run_id);
-  }, true));
+  box.append(gmEl("h3", null, row.name), gmEl("p", null, "This character was never finished, so there is no sheet to show."));
+  const anew = gmEl("a", "button-link", "Create a character");
+  anew.href = "/create";
+  box.append(anew);
   host.replaceChildren(box);
 }
 
@@ -8033,8 +7849,6 @@ function gmCharacterCardActionSignature(character) {
     character.deletion_status || "",
     character.archived_at || "",
     (character.lifecycle || character.builder_lifecycle || {}).persistence_state || "",
-    gmCharacterLibraryIsResumableDraft(character) ? "resume" : "",
-    character.workflow?.active_run ? "continue" : "",
   ].filter(Boolean).join("|");
 }
 
@@ -8083,11 +7897,8 @@ function gmApplyCharacterLibraryCardFacts(card, character) {
 // loses an action; the card element and its disclosure are left alone.
 function gmBuildCharacterLibraryCardActions(card, character) {
   const actions = card.querySelector(".character-card-actions");
-  const advanced = card.querySelector(".character-card-advanced");
-  if (actions) clearNode(actions);
-  const inspect = card.querySelector(".character-card-inspect-actions");
-  if (inspect) inspect.remove();
   if (!actions) return;
+  clearNode(actions);
   if (character.deletion_status) {
     actions.appendChild(recoveryActionButton("Undo delete", async () => {
       try {
@@ -8098,15 +7909,6 @@ function gmBuildCharacterLibraryCardActions(card, character) {
     return;
   }
   const persistence = (character.lifecycle || character.builder_lifecycle || {}).persistence_state;
-  if (gmCharacterLibraryIsResumableDraft(character)) {
-    actions.appendChild(recoveryActionButton("Resume draft", () => resumeCharacterLibraryDraft(character.project_id), false));
-  }
-  if (character.workflow?.active_run) {
-    actions.appendChild(recoveryActionButton("Continue build", () => {
-      const run = gmLibraryCardRows.get(card)?.workflow?.active_run;
-      if (run) void restoreGuidedActiveBuild(character.project_id, run.run_id);
-    }, false));
-  }
   if (character.archived_at || persistence === "temporary" || persistence === "saved_draft") {
     actions.appendChild(recoveryActionButton("Delete permanently", async () => {
       const displayName = card.querySelector(".character-card-name").textContent;
@@ -8123,14 +7925,6 @@ function gmBuildCharacterLibraryCardActions(card, character) {
       } catch (error) { window.alert(error.message || "The character could not be deleted."); }
     }, false));
   }
-  if (!character.workflow?.active_run || !advanced) return;
-  const inspectActions = document.createElement("div");
-  inspectActions.className = "recovery-actions character-card-inspect-actions";
-  inspectActions.appendChild(recoveryActionButton("Look at the build", () => {
-    const run = gmLibraryCardRows.get(card)?.workflow?.active_run;
-    if (run) void restoreGuidedActiveBuild(character.project_id, run.run_id, true);
-  }, false));
-  advanced.appendChild(inspectActions);
 }
 
 function gmCreateCharacterLibraryCard(character) {
@@ -8188,7 +7982,6 @@ function gmRenderCharacterLibraryRows(characters) {
     ? {project_id: activeCharacter.project_id, project_name: activeCharacter.name, active_run: activeCharacter.workflow.active_run}
     : null;
   const host = document.getElementById("characterCardList");
-  renderActiveBuildRecovery(characters);
   setSelectedCharacterWorkspaceVisible(Boolean(selectedProject));
   if (!characters.length) {
     setSelectedCharacterWorkspaceVisible(false);
@@ -8196,7 +7989,7 @@ function gmRenderCharacterLibraryRows(characters) {
     const empty = document.createElement("div");
     const message = document.createElement("p"); message.textContent = "No saved characters yet. Create one, or import a Character ZIP.";
     const button = document.createElement("button"); button.type = "button"; button.className = "empty-library-actions"; button.textContent = "Create a Character";
-    button.addEventListener("click", () => startNewCharacter("quick")); empty.append(message, button); host.appendChild(empty); applyCharacterLibrarySearch(); return;
+    button.addEventListener("click", () => { location.href = "/create"; }); empty.append(message, button); host.appendChild(empty); applyCharacterLibrarySearch(); return;
   }
   // An automatic poll repaints this host every second or two, so cards are
   // updated and reordered in place: a focused control and an opened

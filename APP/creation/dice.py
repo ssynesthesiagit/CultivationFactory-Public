@@ -1,0 +1,219 @@
+"""Sensible choices without an AI, for whatever a draft leaves open."""
+from __future__ import annotations
+
+import random
+from typing import Any
+
+from combat.table_advance import default_spread
+from factory_authoring import names, path_access
+
+from .rows import ABILITIES, SKILL_ABILITY, numbers
+
+EXTRA = {"supporting": (1, 2), "heroic": (2, 2), "rival/boss": (3, 3)}
+
+
+class Dice:
+    def __init__(self, seed: Any = None) -> None:
+        self.random = random.Random(seed)
+
+    def one(self, options: list[dict[str, Any]], weight: Any = lambda row: 1.0) -> dict[str, Any]:
+        return self.random.choices(options, [weight(row) for row in options])[0]
+
+    @staticmethod
+    def start(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
+        """A Method the player chose first names the Paths it teaches."""
+        choices = draft["choices"]
+        if choices.get("path") or not choices.get("method"):
+            return draft
+        taught = next(row["paths"] for row in rules.menus.methods if row["id"] == choices["method"][0])
+        return {**draft, "choices": {**choices, "path": list(taught)}}
+
+    def pick(self, walk: Any, name: str, options: list[dict[str, Any]], needs: int, optional: bool) -> list[str]:
+        """``needs`` different options for this slot, the fitting ones more often."""
+        if optional:
+            needs = {"forged": self.forged(walk.level), "wielded": 0}.get(name, 1)
+        if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
+            options = [row for row in options if row["group"].startswith("Suits")]
+        kind = name.split(":")[0]
+        weigh = getattr(self, f"_{kind}", None)
+        picked: list[str] = []
+        while options and len(picked) < needs:
+            row = self.one(options, (lambda option: weigh(walk, name, option)) if weigh else lambda option: 1.0)
+            picked.append(row["id"])
+            # The two +1 of a score rise go to different abilities; two picks of a list are never the same.
+            options = [option for option in options if option["id"] != row["id"]]
+            if ":" in row["id"]:
+                options = [option for option in options if option["id"][-1] == row["id"][-1] and option["id"][:3] != row["id"][:3]]
+        return picked
+
+    @staticmethod
+    def forged(level: int) -> int:
+        """One Forged Technique per Realm from Foundation on."""
+        return sum(level >= cl for cl in (5, 10, 15, 20))
+
+    # How well an option fits, by slot. Every option a walk hands over is legal.
+
+    def _path(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        aspects = [key for slot in ("aspect", *(f"training:{cl}" for cl in range(1, 21))) for key in walk.wanted.get(slot, []) if key in path_access.access()]
+        return 0.001 + all(path_access.can_learn(key, [option["id"]]) for key in aspects)
+
+    def _key(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        return 4.0 ** numbers(walk.wanted.get("scores", [])).get(option["id"], 0)
+
+    def _aspect(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        """The Aspects the Subpaths print beside those the character has, the main one above all."""
+        primary = set(path_access.access()[option["id"]]["primary"]) & set(walk.have["paths"])
+        if option["id"] in self.needed(walk):
+            return 1000.0
+        if option["id"] in walk.have["aspects"]:
+            return 6.0
+        beside, main = walk.menus.beside, walk.choices.get("aspect", [])
+        near = sum(beside[key][option["id"]] for key in [*walk.have["aspects"], *main, *main]) + sum(walk.menus.named[path_id][option["id"]] for path_id in walk.have["paths"]) / 10
+        return (4.0 if primary else 1.0) * (0.02 + near)
+
+    @staticmethod
+    def needed(walk: Any) -> set[str]:
+        """The Aspects of talents the player already chose for later."""
+        chosen = {walk.menus.talents[key]["aspect"] for picks in walk.wanted.values() for key in picks if key in walk.menus.talents}
+        return chosen - walk.have["aspects"]
+
+    def _background(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        keys = {walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]}
+        wanted = walk.wanted.get("background_talent", [])
+        if wanted:
+            return 0.001 + any(row["background_talent_choice_id"] in wanted for row in walk.menus.routes(option["id"]))
+        beside, main = walk.menus.beside, (walk.choices.get("aspect") or walk.wanted.get("aspect") or [""])[0]
+        near = max(4 if row["canonical_aspect_id"] == main else beside[main][row["canonical_aspect_id"]] for row in walk.menus.routes(option["id"]))
+        return (4.0 if keys & set(walk.menus.background_abilities(option["id"])) else 1.0) * (1.0 + 2 * near)
+
+    def _background_ability(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        keys = [walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]]
+        return 20.0 if option["id"][:3] in keys else 3.0 if option["id"][:3] in ("CON", "DEX") else 1.0
+
+    @staticmethod
+    def hand(walk: Any, properties: str) -> int:
+        """The score a weapon with these properties is used with."""
+        near, far = walk.scores["STR"], walk.scores["DEX"]
+        return max(near, far) if "Finesse" in properties else far if "Ammunition" in properties else near
+
+    def _kit(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        if option.get("line") and ":" in name:
+            return 1.5 ** (self.hand(walk, option["line"]) - 10)
+        return 6.0 if option["id"] == "option_a" else 1.0
+
+    def _treasure_weapon(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        return 1.5 ** (self.hand(walk, option["line"]) - 10)
+
+    @staticmethod
+    def main(walk: Any, option: dict[str, Any]) -> bool:
+        """Whether an art is one of the character's first Aspect."""
+        return option["group"] == walk.menus.names.get(walk.choices.get("aspect", [""])[0])
+
+    def _forged(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        return (5.0 if option["does"] == "Attack" else 1.0) * (4.0 if self.main(walk, option) else 1.0)
+
+    def _foundation_stage(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        return 0.01 if option["id"] == "Unstable" else 1.0  # an unstable Foundation gives none of its features
+
+    def _pick(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        return 100.0 if option["id"].upper() in {walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]} else 1.0
+
+    def _immortal(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        known = f"tianxia.aspect.{option['id'].split('|')[1].rsplit('.', 1)[1]}"
+        return 50.0 if known in walk.choices["aspect"] else 10.0 if known in walk.have["aspects"] else 0.1
+
+    def graded(self, walk: Any, option: dict[str, Any]) -> float:
+        """The finer treasures more often, and those made for the character's Aspects."""
+        made_for = set(walk.menus.treasures[option["id"]].get("aspect_influences") or ()) & {path_access.access()[key]["name"] for key in walk.have["aspects"]}
+        return 3.0 ** ("Mortal", "Spiritual", "Saint", "Sovereign", "Imperial").index(option["group"]) * (10.0 if made_for else 1.0)
+
+    def _subpath(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        return (6.0 if option["group"] == "Open" else 1.0) * (0.2 + len(walk.menus.subpath_aspects[option["id"]] & walk.have["aspects"]))
+
+    def _skills(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        return 1.3 ** walk.scores[SKILL_ABILITY[option["id"]]]
+
+    def _rise(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        if ":" not in option["id"]:
+            keys = {walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]}
+            return 5.0 if keys & set((walk.menus.insight_rise(option["id"]) or {}).get("allowed_abilities", ())) else 1.0
+        ability, plus = option["id"].split(":")
+        keys = [walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]]
+        return 1000.0 if ability in keys else 60.0 if ability in ("CON", "DEX") else 5.0
+
+    def _rise_ability(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        return self._background_ability(walk, name, option)
+
+    def _talent(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        """Mostly the first Aspect's; higher arts first, attacks until there are a few, and the kinds the character lacks."""
+        row = walk.menus.talents[option["id"]]
+        have = [walk.menus.talents[key]["option"]["does"] for key in walk.have["talents"] if key in walk.menus.talents]
+        attacks = have.count("Attack")
+        fit = (1.0 + row["minimum"] / 4) * (12.0 if self.main(walk, option) else 1.0)
+        if option["does"] == "Attack":
+            fit *= 6.0 if attacks < 2 else 1.5
+        elif option["does"] not in have:
+            fit *= 2.0
+        return fit
+
+    _aspect_talent = _bonus = _talent
+
+    # ------------------------------------------------------------------ the few that are not a plain list
+
+    def rise(self, walk: Any, scores: dict[str, int], open_ids: list[str]) -> str:
+        """Which kind of rise: an Insight, +2 to one ability, or +1 to two when that makes a key ability even."""
+        insights = [key for key in open_ids if ":" not in key]
+        if insights and self.random.random() < 0.4:
+            return insights[0]
+        keys = [walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]]
+        uneven = any(scores.get(key, 0) % 2 for key in keys) if scores else self.random.random() < 0.4
+        return ":1" if uneven or not any(key.endswith(":2") for key in open_ids) else ":2"
+
+    def scores(self, walk: Any) -> dict[str, int]:
+        """The best spread of 27 points for the character's key abilities, around the scores the player chose."""
+        kept = numbers(walk.wanted.get("scores", []))
+        keys = [walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]]
+        order = list(dict.fromkeys(keys + [name for name in default_spread(keys[0]) if name != "STR"] + ["STR"]))
+        if kept:
+            return self._around(kept, order)
+        return dict(zip(order, (15, 14, 13, 12, 10, 8)))
+
+    @staticmethod
+    def _around(kept: dict[str, int], order: list[str]) -> dict[str, int]:
+        from .walk import BUDGET, POINTS
+
+        scores = {name: kept.get(name, 8) for name in ABILITIES}
+        rising = True
+        while rising:
+            rising = False
+            for name in order:
+                if name not in kept and scores[name] < 15 and sum(POINTS[value] for value in {**scores, name: scores[name] + 1}.values()) <= BUDGET:
+                    scores[name] += 1
+                    rising = True
+        return scores
+
+    def extra(self, walk: Any, cl: int) -> int:
+        """How many extra arts this level brings, by the power chosen."""
+        if not hasattr(walk, "extras"):
+            walk.extras = {}
+        return walk.extras.setdefault(cl, self.random.randint(*EXTRA[walk.draft["power"]]))
+
+    def train(self, walk: Any, cl: int) -> str | None:
+        """One extra art, mostly of the known Aspects: beside the first there are at most three more, unless the arts run
+        out. One talent stays open for the level itself."""
+        known, needed = len(walk.have["aspects"]), self.needed(walk)
+        aspects = [row for row in walk.menus.aspects if walk.why_aspect(row["id"]) is None]
+        talents = [walk.menus.talents[key]["option"] for key in walk.near() if walk.why_talent(key) is None]
+        if aspects and (len(talents) < 2 or needed & {row["id"] for row in aspects} or known < 2 + (cl >= 3) + (cl >= 9) and self.random.random() < 0.4):
+            return self.one(aspects, lambda row: self._aspect(walk, "", row))["id"]
+        return self.one(talents, lambda row: self._talent(walk, "", row))["id"] if talents else None
+
+    def person(self, draft: dict[str, Any], menus: Any) -> None:
+        """A name and a one-line idea when the player gave none."""
+        choices = draft["choices"]
+        aspects = [menus.names[key] for key in choices.get("aspect", [])]
+        if not draft.get("name"):
+            draft["name"] = names.generate(str(self.random.random()), themes=names.themes_for(aspects))["name"]
+        story = draft.setdefault("story", {})
+        if not story.get("concept"):
+            story["concept"] = draft.get("idea") or f"{menus.names[choices['background'][0]]} who follows the {', '.join(aspects)}"

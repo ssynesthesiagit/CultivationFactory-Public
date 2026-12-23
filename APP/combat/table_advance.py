@@ -196,7 +196,9 @@ def _formula_root(formula: dict[str, Any]) -> dict[str, Any]:
 
 @lru_cache(maxsize=1)
 def _published_formulas() -> dict[str, dict[str, Any]]:
-    """Resolve the formula IDs retained by projected Path resource definitions."""
+    """Resolve the formula IDs retained by projected Path and Method resource definitions."""
+    from non_aspect_authority.method_mechanics import compile_method_mechanics
+    from .table_levelup import source
     found = {}
     def visit(value: Any) -> None:
         if isinstance(value, dict):
@@ -210,6 +212,9 @@ def _published_formulas() -> dict[str, dict[str, Any]]:
     visit(published_records())
     visit(published_path_records())
     visit(insight_resources())
+    for method in source().methods.values():
+        for row in compile_method_mechanics(method, source().method_registry_commitment_sha256)["resource_modifiers"]:
+            visit(row["formula"])
     return found
 
 

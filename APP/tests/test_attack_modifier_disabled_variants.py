@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from combat import embedding_rank, menu_rank
-from combat.critical_attacks import CONDITION, enabled_variant, project_rows, variant_replaced
+from combat.critical_attacks import CONDITION, enabled_variant, modifier_index, project_rows, variant_replaced
 from combat.placement_menu import query as placement_query
 from tests.hunt36_support import LEFT, RIGHT, fight, reload, send, turn
 
@@ -29,7 +29,7 @@ def test_off_on_off_preserves_every_other_route_and_restores_exact_variants(tmp_
     combat.set_controller_mode(mid, actor_id=LEFT, controller_mode=mode)
     engine = reload(combat, mid)
     variants = {a.source_definition_id for a in engine.action_catalog.values()
-                if a.owner_id == LEFT and variant_replaced(a, engine.action_catalog.values())}
+                if a.owner_id == LEFT and variant_replaced(a, modifier_index(engine.action_catalog.values()))}
     assert variants
     toggles = [a.source_definition_id for a in engine.action_catalog.values()
                if a.owner_id == LEFT and (a.parameters.get("attack_modifier_setting") or {}).get("field") == "on"]

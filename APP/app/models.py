@@ -90,21 +90,6 @@ class OwnerItemChoicesRequest(StrictModel):
     chosen_ids: list[str] = Field(default_factory=list, max_length=12)
 
 
-class QuickBuildItemRequest(StrictModel):
-    """One Quick Build character: a seed (no AI) or the local AI (owner 2026-09-24)."""
-
-    route: str = Field(default="seeded", pattern="^(seeded|local_ai)$")
-    seed: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._:-]{1,64}$")
-    concept: str = Field(default="", max_length=2000)
-
-
-class QuickBuildRequest(StrictModel):
-    items: list[QuickBuildItemRequest] = Field(min_length=1, max_length=12)
-    target_cl: int = Field(default=5, ge=1, le=20)
-    power_band: str = Field(default=DEFAULT_POWER_BAND, min_length=1, max_length=100)
-    finalize: bool = True
-
-
 class CharacterBuilderMethodCompatibilityRequest(StrictModel):
     """Canonical Path requirements for the owner compatibility check."""
 

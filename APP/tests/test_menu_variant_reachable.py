@@ -9,7 +9,7 @@ import pytest
 from agent_seats.menu_pages import RankedPages
 from agent_seats.runner import SeatRunner
 from combat import embedding_rank, menu_rank
-from combat.critical_attacks import variant_replaced
+from combat.critical_attacks import modifier_index, variant_replaced
 from combat.placement_menu import query as placement_query
 from tests.hunt36_support import LEFT, RIGHT, fight, turn, send
 
@@ -45,8 +45,9 @@ def test_all_legal_candidates_reachable_in_table_and_seat_pages(tmp_path, monkey
         candidates = engine.legal_candidates()
     assert {c.source_definition_id for c in candidates} == native_sources
     expected = {c.candidate_id for c in candidates}
+    modifiers = modifier_index(engine.action_catalog.values())
     variants = {c.candidate_id for c in candidates if variant_replaced(
-        engine.action_catalog.get(c.source_definition_id), engine.action_catalog.values())}
+        engine.action_catalog.get(c.source_definition_id), modifiers)}
     assert variants, "fixture must exercise the formerly removed candidates"
 
     state = table.state(mid)

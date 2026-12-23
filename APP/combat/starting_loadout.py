@@ -3,7 +3,8 @@
 Only fresh Factory bundles seal this plan. Runtime Draw/Stow overrides it; losing
 an item never selects a replacement. Saved choices use inventory keys (or item /
 action ids): primary_weapon, wielded, or last_loadout on the sheet/kit/equipment
-row, and wielded/equipped flags on individual kit/given items.
+row, and wielded/equipped flags on individual kit/given items. "unarmed" keeps
+the hands free of weapons.
 """
 from __future__ import annotations
 
@@ -92,7 +93,8 @@ def select_loadout(actions: list[Any], carrying: dict, actor_id: str, preference
         flexible = "versatile" in properties.lower() and not re.search(r"\bTwo-Handed\b", properties, re.I)
         return max(resting_hands(action), 1 if flexible else (weapon_requirement(catalog, action) or ("", 1))[1])
     ordered = sorted(weapons, key=lambda a: (preference(a), *(-v for v in rank(a)), a.source_definition_id))
-    primary = next((action for action in ordered if need(action) <= hands), None)
+    bare = "unarmed" in preferences
+    primary = next((action for action in ordered if need(action) <= hands and not bare), None)
     from factory_authoring.starting_kits import item_definition
     shields = [item for item in items if item.get("shield")]
     focuses = [item for item in items if not item.get("weapon_action")
@@ -118,12 +120,12 @@ def select_loadout(actions: list[Any], carrying: dict, actor_id: str, preference
         names = [a.display_name.removesuffix(" attack") for a in weapons if a.source_definition_id in held]
         names += [item["name"] for item in items if item["key"] in held_items]
         note = "Starts wielding " + " and ".join(names) + ". Other weapons are carried; draw them before attacking."
-    elif weapons:
+    elif weapons and not bare:
         note = "Starts with hands free: none of the carried weapons can be used with the available hands. Weapons remain carried."
     else:
         if hands and shields:
             held_items.append(shields[0]["key"])
         note = ("Starts with " + shields[0]["name"] + " and no weapon drawn; Unarmed Strike is available."
-                if held_items else "Starts with hands free; no weapon is carried. Unarmed Strike is available.")
+                if held_items else "Starts with hands free. Unarmed Strike is available.")
     return {"weapons": held, "held_items": held_items,
             "primary_weapon": primary.source_definition_id if primary else "", "note": note}

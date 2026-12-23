@@ -449,48 +449,57 @@ def settings(actions: list[Any]) -> list[Any]:
     # Capture precedes final delivery. Some maneuvers deliberately emit only
     # talent variants, so their captured parent never becomes a usable action.
     # Hide a legacy route only when its owner's replacement toggle exists.
+    index = modifier_index([*actions, *added])
     for action in actions:
         typed = action.parameters.get("typed") or {}
         parent_id = typed.get("attack_modifier_variant")
-        if parent_id and not variant_replaced(action, [*actions, *added]):
+        if parent_id and not variant_replaced(action, index):
             typed.pop("attack_modifier_variant", None)
     return [*actions, *added]
 
 
-def variant_modifiers(action: Any, actions: Any) -> list[dict]:
+def _value(row: Any, field: str) -> Any:
+    return row.get(field) if isinstance(row, dict) else getattr(row, field, None)
+
+
+def modifier_index(actions: Any) -> tuple[dict, set]:
+    """What variant_modifiers looks up: the attacks with attached modifiers by owner and id, and which of their modifiers
+    have a toggle. Accepts compiled model rows or sheet bundle dictionaries."""
+    parents, toggles = {}, set()
+    for row in actions:
+        parameters, owner = _value(row, "parameters") or {}, _value(row, "owner_id")
+        typed, setting = parameters.get("typed") or {}, parameters.get("attack_modifier_setting")
+        if typed.get("attack_modifier_loadout"):
+            parents.setdefault((owner, _value(row, "source_definition_id")), typed)
+        if setting and setting.get("field") == "on":
+            toggles.add((owner, setting.get("family"), setting["modifier"]))
+    return parents, toggles
+
+
+def variant_modifiers(action: Any, index: tuple[dict, set]) -> list[dict]:
     """Owned parent groups controlling modifiers embedded in a captured variant.
 
-    Accept compiled model rows or sheet bundle dictionaries. Shared by candidate
-    admission and sheet replacement checks; missing parents/toggles are inert.
+    Shared by candidate admission and sheet replacement checks; missing parents/toggles are inert.
     """
-    def value(row, field):
-        return row.get(field) if isinstance(row, dict) else getattr(row, field, None)
-    typed = (value(action, "parameters") or {}).get("typed") or {}
+    typed = (_value(action, "parameters") or {}).get("typed") or {}
     parent_id = typed.get("attack_modifier_variant")
     if not parent_id:
         return []
-    rows = list(actions)
-    owner = value(action, "owner_id")
-    parent = next((a for a in rows if value(a, "source_definition_id") == parent_id
-                   and value(a, "owner_id") == owner), None)
-    parent_typed = (value(parent, "parameters") or {}).get("typed") or {}
-    groups = {g["id"]: g for g in parent_typed.get("attack_modifier_loadout") or []}
+    parents, toggles = index
+    owner = _value(action, "owner_id")
+    parent = parents.get((owner, parent_id))
+    if parent is None or parent.get("variant_of"):
+        return []
     modifiers = set((typed.get("modifier") or {}).get("id", "").split("+"))
     for modifier in typed.get("selected_modifiers") or []:
         modifiers.update(modifier.get("id", "").split("+"))
-    if parent is None or parent_typed.get("variant_of") or not groups:
-        return []
     item = _item_family(parent_id)
-    controlled = {spec["modifier"] for a in rows
-                  if (spec := (value(a, "parameters") or {}).get("attack_modifier_setting"))
-                  and value(a, "owner_id") == owner and spec.get("family") == item
-                  and spec.get("field") == "on" and spec.get("modifier") in modifiers}
-    return [group for key, group in groups.items() if key in controlled]
+    return [group for key, group in {g["id"]: g for g in parent["attack_modifier_loadout"]}.items() if key in modifiers and (owner, item, key) in toggles]
 
 
-def variant_replaced(action: Any, actions: Any) -> bool:
+def variant_replaced(action: Any, index: tuple[dict, set]) -> bool:
     """True only when a captured variant has an owned usable parent/toggle."""
-    return bool(variant_modifiers(action, actions))
+    return bool(variant_modifiers(action, index))
 
 
 def enabled_variant(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
@@ -506,7 +515,7 @@ def enabled_variant(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
     mode = (getattr(engine, "typed_control_modes", {}) or {}).get(actor.entity_id)
     if mode not in {"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}:
         return None  # No recorded human seat: preserve legacy engine/AI catalogs.
-    for group in variant_modifiers(action, engine.action_catalog.values()):
+    for group in variant_modifiers(action, modifier_index(engine.action_catalog.values())):
         saved = chosen(actor, _item_family(parent_id), group["id"])
         if not saved["on"] and not (group.get("legacy_paid") and not saved.get("family")):
             return False

@@ -23,6 +23,7 @@ from character_creation.feature_choices import feature_name, menu as feature_men
 from character_creation import feature_choices as build_choices
 from . import table_advance as ta
 from . import table_foundation
+from .ability_checks import proficiency_rank
 from .armour import UNARMORED_AC_RULE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -286,7 +287,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
                for key in selected.values()):
             reject("A recorded Subpath does not belong to this Path.")
         identity = out.setdefault("identity", {})
-        identity.update(cultivation_level=cl, proficiency_bonus=proficiency_bonus(cl), realm=ta.realm_of(cl))
+        identity.update(cultivation_level=cl, proficiency_bonus=proficiency_bonus(cl), realm=ta.realm_of(cl), realm_display=f"{ta.realm_of(cl)} Realm")
         for row in identity.get("paths") or []:
             if row.get("path_id") in ta.known(out)["paths"]:
                 row["effective_cl"] = cl
@@ -318,7 +319,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
                 ta._bump(block, field, delta_pb)
             for skill in block.get("skills") or []:
                 if skill.get("proficient") or skill.get("proficiency"):
-                    ta._bump(skill, "bonus", delta_pb * (2 if skill.get("expertise") else 1))
+                    ta._bump(skill, "bonus", delta_pb * (proficiency_rank(skill) or 1))
             declared = block.get("saving_throw_proficiencies") or []
             saves = block.get("saving_throws")
             if isinstance(saves, dict):
