@@ -89,3 +89,15 @@ def load(combat, match_id):
     if combat._fingerprint(match_id) != before:
         return None
     return PresentationSession(match_id, engine)
+
+
+def picture(engine):
+    """The engine as it stands, for drawing while the fight goes on: its own state and lists, the shared rules."""
+    from copy import copy
+    from .flight_decision import query_copy
+    view = query_copy(engine)
+    view.action_catalog = dict(engine.action_catalog)
+    for name in ('actor_templates', 'actor_footprints', 'summon_records', 'typed_reaction_rows', 'typed_passive_rows'):
+        setattr(view, name, copy(getattr(engine, name)))
+    view._cf_state_key = engine._cf_state_key
+    return view

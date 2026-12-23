@@ -7,6 +7,7 @@ Exported coordinates are integers with an explicit scale for authored stems
 (default: doubled integers); fractions are query-only.
 """
 from fractions import Fraction
+from functools import lru_cache
 from math import ceil, floor
 
 
@@ -160,26 +161,82 @@ def answers(grid):
     return grid.answers
 
 
-def hit(start, end, row, segments, *, near_endpoint=False):
-    bottom, top = row['bottom_ft'], row['top_ft']
-    if top is not None and top <= bottom:
+@lru_cache(maxsize=None)
+def _crossed_squares(dx, dy):
+    """The squares a ray crosses between two squares this far apart, in order, counted from the first."""
+    from types import SimpleNamespace
+    from .terrain_occlusion import crossed_cells
+    return tuple(crossed_cells(SimpleNamespace(x=0, y=0), SimpleNamespace(x=dx, y=dy)))
+
+
+@lru_cache(maxsize=None)
+def _crossed(dx, dy, width):
+    """The same squares on a map this wide, one bit each, counted from the corner of the box around the ray."""
+    bits = 0
+    for x, y in _crossed_squares(dx, dy):
+        bits |= 1 << ((y-min(dy, 0))*width + x-min(dx, 0))
+    return bits
+
+
+def _on_map(grid, start, end):
+    return (0 <= start.x < grid.width and 0 <= end.x < grid.width
+            and 0 <= start.y < grid.height and 0 <= end.y < grid.height)
+
+
+def meets_anything(grid, start, end):
+    """Whether the ray crosses a square with anything on it that could stop a ray. Most rays do not, and are clear."""
+    if not _on_map(grid, start, end):
+        return True
+    known, width = answers(grid), grid.width
+    filled = known.get('filled')
+    if filled is None:
+        filled = 0
+        for x, y in {*grid.sight_line_cells, *grid.blocked, *grid.opaque, *grid.occluder_spans, *grid.solid_cross_spans}:
+            if 0 <= x < width and 0 <= y < grid.height:
+                filled |= 1 << (y*width + x)
+        known['filled'] = filled
+    return bool(_crossed(end.x-start.x, end.y-start.y, width)
+                << (min(start.y, end.y)*width + min(start.x, end.x)) & filled)
+
+
+def _lines(grid):
+    """square -> the lines touching it, one row per source: kind, bottom, top, scale, the source's squares, and each
+    segment as (axis it stands on, where on that axis, from, to) in half units."""
+    known = answers(grid)
+    lines = known.get('lines')
+    if lines is None:
+        held = [frozenset(row['cells']) for row in grid.sight_line_sources]
+        lines = known['lines'] = {}
+        for square, sources in grid.sight_line_cells.items():
+            rows = lines[square] = []
+            for number, segments in sources.items():
+                row = grid.sight_line_sources[number]
+                shapes = []
+                for a, b in dict.fromkeys(segments):
+                    axis = 0 if a[0] == b[0] else 1
+                    shapes.append((axis, 2*a[axis], *sorted((2*a[1-axis], 2*b[1-axis]))))
+                rows.append((row['kind'], row['bottom_ft'], row['top_ft'], row.get('scale', 2), held[number], shapes))
+    return lines
+
+
+def hit(start, end, line, *, near_endpoint=False):
+    _, bottom, top, scale, cells, segments = line
+    altitude, finish = 5*start.z, 5*end.z
+    if (altitude < bottom and finish < bottom) or (
+            top is not None and (top <= bottom or (altitude >= top and finish >= top))):
         return False
-    scale = row.get('scale', 2)
     # Double the authored units so cell centres stay integral at odd scales.
     origin = (scale*(2*start.x+1), scale*(2*start.y+1))
     delta = (2*scale*(end.x-start.x), 2*scale*(end.y-start.y))
-    altitude = 5*start.z
-    dz = 5*(end.z-start.z)
+    dz = finish-altitude
     lower, upper, clip_den = 0, 1, 1
     occupied_start = False
     end_behind = start_behind = False
     if near_endpoint:
         # Only clip the part of the ray inside an occupied endpoint's cell.
         # Other cells in the same connected source still intervene.
-        def occupies(point):
-            return ((point.x, point.y) in row['cells'] and bottom <= 5*point.z
-                    and (top is None or 5*point.z < top))
-        occupied_start, occupied_end = occupies(start), occupies(end)
+        occupied_start = ((start.x, start.y) in cells and bottom <= altitude and (top is None or altitude < top))
+        occupied_end = ((end.x, end.y) in cells and bottom <= finish and (top is None or finish < top))
         if occupied_start or occupied_end:
             # A half-cell along the dominant axis reaches the first cell face.
             # For a vertical ray the endpoint's cell covers the entire ray.
@@ -200,7 +257,6 @@ def hit(start, end, row, segments, *, near_endpoint=False):
             if delta[0] or delta[1]:
                 axes = (0, 1) if abs(delta[0]) == abs(delta[1]) else (
                     (0,) if abs(delta[0]) > abs(delta[1]) else (1,))
-                cells = row['cells']
                 for axis in axes:
                     step = 1 if delta[axis] > 0 else -1
                     if occupied_end:
@@ -211,11 +267,8 @@ def hit(start, end, row, segments, *, near_endpoint=False):
                         after = [start.x, start.y]
                         after[axis] += step
                         start_behind = start_behind or tuple(after) in cells
-    for a, b in segments:
-        axis = 0 if a[0] == b[0] else 1
+    for axis, line, low, high in segments:
         other = 1-axis
-        low, high = sorted((2*a[other], 2*b[other]))
-        line = 2*a[axis]
         den = delta[axis]
         if den:
             num = line-origin[axis]
@@ -229,9 +282,12 @@ def hit(start, end, row, segments, *, near_endpoint=False):
                      (occupied_start and at == lo and not start_behind))):
                 continue
             coord = origin[other]*den + delta[other]*num
-            height = altitude*den + dz*num
-            if low*den <= coord <= high*den and bottom*den <= height and (top is None or height < top*den):
-                return True
+            if low*den <= coord <= high*den:
+                if not dz:
+                    return True
+                height = altitude*den + dz*num
+                if bottom*den <= height and (top is None or height < top*den):
+                    return True
         elif origin[axis] == line:
             # This segment overlaps the ray along an interval, not a point.
             from .terrain_occlusion import collinear_span_hit
@@ -258,22 +314,18 @@ def clear(grid, start, end, *, physical=False, near_endpoint=False, screens=Fals
     a screen never hides its own occupant, while a solid source's interior stays
     exact (terrain_occlusion.segment_clear, MAINREDMISC7F2).
     """
-    from .terrain_occlusion import crossed_cells
-    if all(type(value) is int for value in (start.x, start.y, end.x, end.y)):
-        cells = crossed_cells(start, end)
+    lines = _lines(grid)
+    if type(start.x) is type(start.y) is type(end.x) is type(end.y) is int:
+        x, y = start.x, start.y
+        cells = [(x+dx, y+dy) for dx, dy in _crossed_squares(end.x-x, end.y-y)]
     else:  # a surface-ended ray starts or stops between square centres
         (x0, x1), (y0, y1) = sorted((start.x, end.x)), sorted((start.y, end.y))
         cells = ((x, y) for x in range(floor(x0), ceil(x1)+1) for y in range(floor(y0), ceil(y1)+1))
-    met = {}
     for cell in cells:
-        for number, segments in grid.sight_line_cells.get(cell, {}).items():
-            met.setdefault(number, set()).update(segments)
-    for number, segments in met.items():
-        row = grid.sight_line_sources[number]
-        if (not physical or row['kind'] == 'BLOCKED') and hit(
-                start, end, row, segments,
-                near_endpoint=near_endpoint or (screens and row['kind'] == 'SIGHT_BLOCKED')):
-            return False
+        for line in lines.get(cell, ()):
+            if (not physical or line[0] == 'BLOCKED') and hit(
+                    start, end, line, near_endpoint=near_endpoint or (screens and line[0] == 'SIGHT_BLOCKED')):
+                return False
     return True
 
 

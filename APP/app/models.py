@@ -486,6 +486,12 @@ class CombatFactoryMatchRequest(StrictModel):
     prefight: dict[str, list[str]] | None = None
 
 
+class CombatFactoryLineupRequest(StrictModel):
+    """The fighters now on the setup page, first team first."""
+
+    project_ids: list[str] = Field(min_length=1, max_length=2 * MAX_FIGHTERS_PER_SIDE)
+
+
 class CombatFightParticipantRequest(StrictModel):
     actor_id: str = Field(min_length=1, max_length=240)
     team_id: str = Field(min_length=1, max_length=240)

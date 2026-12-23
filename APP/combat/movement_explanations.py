@@ -13,11 +13,14 @@ def label(engine, source, fallback):
 
 
 def describe(engine, actor_id, destination=None):
+    return describer(engine, actor_id)(destination)
+
+
+def describer(engine, actor_id):
+    """Every fact that is the same for all squares, worked out once; the answer takes one destination (or None)."""
     from .typed_executor import condition_rules
     from .target_knowledge import actors_for
     actor = engine.state.actors[actor_id]
-    if destination is not None and not isinstance(destination, Position):
-        raise TypeError('destination must be a Position or None')
     observed = {a.entity_id:a for a in actors_for(engine, actor)}
     from .movement_speeds import can_move, speed as mode_speed
     speed_reading = mode_speed(engine, actor, 'walk')
@@ -52,15 +55,9 @@ def describe(engine, actor_id, destination=None):
             add('SPEED_PENALTY', f'{name} reduces Speed by {-delta} feet.', delta_ft=delta,
                 source_id=c.source_definition_id)
         if c.condition_id == 'condition:typed.frightened' and c.source_actor_id in observed:
-            fear = observed[c.source_actor_id]
-            closer = None if destination is None else (
-                engine.grid.distance_ft(destination, fear.position) <
-                engine.grid.distance_ft(actor.position, fear.position))
-            add('FRIGHTENED_CLOSER', f'Frightened: you cannot willingly move closer to {fear.display_name}.',
-                blocks=closer, source_actor_id=fear.entity_id,
-                current_distance_ft=engine.grid.distance_ft(actor.position,fear.position),
-                **({'destination_distance_ft':engine.grid.distance_ft(destination,fear.position)}
-                   if destination is not None else {}))
+            add('FRIGHTENED_CLOSER', f'Frightened: you cannot willingly move closer to {observed[c.source_actor_id].display_name}.',
+                blocks=None, source_actor_id=c.source_actor_id,
+                current_distance_ft=engine.grid.distance_ft(actor.position, observed[c.source_actor_id].position))
     for m in actor.modifiers.values():
         if m.target_field == 'speed_ft' and m.movement_mode in (None, 'walk') and m.operation == 'ADD' and int(m.value) < 0:
             name = label(engine,m.source_definition_id,'A movement effect'); causes.append(name)
@@ -105,40 +102,42 @@ def describe(engine, actor_id, destination=None):
         from .flight import budget
         if not other_speed or budget(engine, actor).available_ft <= 0:
             add('MOVEMENT_SPENT', 'No movement remains this turn.', blocks=True)
-    # Check if destination is too far given remaining movement (including modifiers like crawling).
-    # Add a TOO_FAR reason with blocks_destination=True so it surfaces as the primary explanation.
-    # Only check when the actor has some effective movement capability.
-    if destination is not None and actor.movement_remaining_ft > 0:
-        effective_speed = max(0, engine._effective_speed(actor))
-        if effective_speed > 0:
-            dest_dist = engine.grid.distance_ft(actor.position, destination)
-            # Crawling doubles the effective cost (handled by CRAWLING reason already),
-            # so we check if the base distance already exceeds remaining movement.
-            if dest_dist > actor.movement_remaining_ft:
-                add('TOO_FAR', f'Too far: reaching it takes at least {dest_dist} feet of movement; you have {actor.movement_remaining_ft} feet left.',
-                    blocks=True, cost_ft=dest_dist, remaining_ft=actor.movement_remaining_ft)
+    effective_speed = max(0, engine._effective_speed(actor)) if actor.movement_remaining_ft > 0 else 0
     from . import motion
     with motion.terrain_for(engine, actor):
-        from .read_queries import memo
-        # All destination cards use this actor's unchanged origin and terrain.
-        # Reuse only inside a pure read frame (movement_presentation.for_menu);
-        # standalone diagnostics and later table answers compute it afresh.
-        # Keep the actor alive with the memo and copy the set for each reader.
-        origin = (actor.position.x, actor.position.y, actor.position.z)
-        difficult = set(memo(engine, ('movement_explanation_difficult', id(actor), origin),
-                             lambda: (actor, frozenset(engine._hostile_difficult_cells(actor))))[1])
+        difficult = set(engine._hostile_difficult_cells(actor))
         cells = difficult | {cell for cell, cost in motion.terrain_costs(engine.grid).items() if cost > 1}
-        details = {'cells':[{'x':x,'y':y} for x,y in sorted(cells,key=lambda p:(p[1],p[0]))]}
-        if destination is not None and engine.grid.distance_ft(actor.position, destination) == engine.grid.square_size_ft:
-            multiplier = engine.grid.movement_step_multiplier(
-                actor.position, destination, footprint=engine._footprint(actor), difficult_cells=difficult)
-            if multiplier > 1:
-                from .flight import step_cost
-                step = step_cost(engine, actor, actor.position, destination, difficult=difficult)
-                add('DIFFICULT_TERRAIN', f'Difficult terrain: this {engine.grid.square_size_ft}-foot step costs {step} feet of movement, including other movement costs.',
-                    step_cost_ft=step, **details)
+    details = {'cells':[{'x':x,'y':y} for x,y in sorted(cells,key=lambda p:(p[1],p[0]))]}
+
+    def at(destination):
+        if destination is not None and not isinstance(destination, Position):
+            raise TypeError('destination must be a Position or None')
+        found = list(reasons)
+        def add(code, message, *, blocks=False, **details):
+            found.append({'code':code, 'message':message, 'blocks_destination':blocks, **details})
+        distance = None if destination is None else engine.grid.distance_ft(actor.position, destination)
+        if destination is not None:
+            for index, reason in enumerate(found):
+                if reason['code'] == 'FRIGHTENED_CLOSER':
+                    away = engine.grid.distance_ft(destination, observed[reason['source_actor_id']].position)
+                    found[index] = {**reason, 'blocks_destination': away < reason['current_distance_ft'],
+                                    'destination_distance_ft': away}
+        # The base distance alone already exceeds the movement left. Crawling's extra cost has its own reason.
+        if destination is not None and effective_speed > 0 and distance > actor.movement_remaining_ft:
+            add('TOO_FAR', f'Too far: reaching it takes at least {distance} feet of movement; you have {actor.movement_remaining_ft} feet left.',
+                blocks=True, cost_ft=distance, remaining_ft=actor.movement_remaining_ft)
+        if distance == engine.grid.square_size_ft:
+            with motion.terrain_for(engine, actor):
+                multiplier = engine.grid.movement_step_multiplier(
+                    actor.position, destination, footprint=engine._footprint(actor), difficult_cells=difficult)
+                if multiplier > 1:
+                    from .flight import step_cost
+                    step = step_cost(engine, actor, actor.position, destination, difficult=difficult)
+                    add('DIFFICULT_TERRAIN', f'Difficult terrain: this {engine.grid.square_size_ft}-foot step costs {step} feet of movement, including other movement costs.',
+                        step_cost_ft=step, **details)
         elif cells:
             add('DIFFICULT_TERRAIN', 'Difficult terrain costs extra movement when entering it; the cost depends on the path.', **details)
-    return {'actor_id':actor_id, 'effective_speed_ft':speed,
-            'movement_remaining_ft':actor.movement_remaining_ft, 'reasons':reasons,
-            'explained_refusal':any(r['blocks_destination'] is True for r in reasons)}
+        return {'actor_id':actor_id, 'effective_speed_ft':speed,
+                'movement_remaining_ft':actor.movement_remaining_ft, 'reasons':found,
+                'explained_refusal':any(r['blocks_destination'] is True for r in found)}
+    return at

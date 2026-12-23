@@ -198,8 +198,11 @@ def safe_selector(engine, actor):
     zone_hazard = hazard_test(engine, actor)
     cache, edge_cache, hazard_cache = {}, {}, {}
     initial_free = int(actor.turn_flags.get('oa_free_ft') or 0)
+    positions = {}
     def pos(cell):
-        return Position(x=cell[0], y=cell[1], z=cell[2] if len(cell) > 2 else 0)
+        if cell not in positions:
+            positions[cell] = Position(x=cell[0], y=cell[1], z=cell[2] if len(cell) > 2 else 0)
+        return positions[cell]
     def score(a, b, free):
         a, b = a[:3], b[:3]
         key = (a, b, bool(free))
@@ -213,10 +216,24 @@ def safe_selector(engine, actor):
         return edge_cache[key]
     def select(start, previous, costs, legacy_parents=None):
         from .spatial_routes import horizontal_steps, projected_path
-        horizontal = horizontal_steps(start, previous, costs) if legacy_parents is not None else None
-        states = {start: {initial_free: ((0, 0), (start,))}}
         out = SelectedPaths()
-        for cell in sorted(previous, key=lambda c: (costs[c], c)):
+        order = sorted(previous, key=lambda c: (costs[c], c))
+        # A square no dangerous step leads to keeps its native path: nothing can rank below no danger at all.
+        native = len(start) == 2 or legacy_parents is not None
+        exposed = set() if native else set(order)
+        for cell in order if native else ():
+            if any(parent in exposed or score(parent, cell, 0) != (0, 0) for parent in previous[cell]):
+                exposed.add(cell)
+        out.ranks.update(dict.fromkeys(order, (0, 0)))
+        needed = set(exposed)
+        for cell in reversed(order):
+            if cell in needed:
+                needed.update(previous[cell])
+        horizontal = horizontal_steps(start, previous, costs) if exposed and legacy_parents is not None else None
+        states = {start: {initial_free: ((0, 0), (start,))}}
+        for cell in order:
+            if cell not in needed:
+                continue
             states[cell] = {}
             for parent in sorted(previous[cell]):
                 for free, (rank, path) in states[parent].items():
@@ -225,9 +242,11 @@ def safe_selector(engine, actor):
                     item = ((rank[0] + edge[0], rank[1] + edge[1]), (*path, cell))
                     if nxt_free not in states[cell] or item < states[cell][nxt_free]:
                         states[cell][nxt_free] = item
+            if cell not in exposed:
+                continue
             chosen = min(states[cell].values())
             out.ranks[cell] = chosen[0]
-            if len(start) == 2 or legacy_parents is not None:
+            if native:
                 if legacy_parents is not None:
                     legacy = tuple(reversed(projected_path(start, cell, previous, horizontal)))
                 else:

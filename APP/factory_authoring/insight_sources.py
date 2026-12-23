@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +19,6 @@ from typing import Any
 INSIGHT_KIND = "cultivation_insight"
 CATALOG_PATH = "catalog_authority/cat3/generated/catalog_authority.v1.json"
 SOURCE_PATH = CATALOG_PATH
-_CURRENT_CACHE: dict[tuple[str, str], dict[str, dict[str, Any]]] = {}
 
 
 def _text_sha(text: str) -> str:
@@ -65,24 +65,10 @@ def catalog_insight_sources(catalog: dict[str, Any]) -> list[dict[str, Any]]:
     return _insight_source_rows(catalog)
 
 
+@lru_cache(maxsize=None)
 def current_insight_sources(app: Path) -> dict[str, dict[str, Any]]:
-    """Return current source rows for admission; callers must not mutate them.
-
-    Reads the generated CAT3 catalogue (compiled from the pinned Bible) and
-    parses it only after a content change, detected by file hash rather than
-    timestamp.
-    """
-    path = app / CATALOG_PATH
-    source_bytes = path.read_bytes()
-    source_sha = hashlib.sha256(source_bytes).hexdigest()
-    stamp = (str(path.resolve()), source_sha)
-    if stamp in _CURRENT_CACHE:
-        return _CURRENT_CACHE[stamp]
-    catalog = json.loads(source_bytes)
+    """Current source rows for admission, from the generated catalogue; callers must not mutate them."""
+    catalog = json.loads((app / CATALOG_PATH).read_bytes())
     if not isinstance(catalog, dict) or not isinstance(catalog.get("insights"), list):
         raise ValueError("Cultivation Insight catalogue has an invalid shape")
-    result = {row["id"]: row for row in _insight_source_rows(catalog)}
-    if len(_CURRENT_CACHE) >= 4:
-        _CURRENT_CACHE.clear()
-    _CURRENT_CACHE[stamp] = result
-    return result
+    return {row["id"]: row for row in _insight_source_rows(catalog)}

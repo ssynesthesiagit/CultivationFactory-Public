@@ -24,7 +24,9 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import pickle
 import re
+from collections import OrderedDict
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -2287,7 +2289,26 @@ def prepare_fight_equipment(owner_sheet: dict[str, Any], *, actor_id: str,
     return FightEquipment(actor_key, kit, owner_items, attuning, weapons)
 
 
-def compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_authority: dict[str, Any] | None = None,
+_COMPILED: OrderedDict[bytes, bytes] = OrderedDict()
+
+
+def compile_character(owner_sheet: dict[str, Any], *, typed_authority: dict[str, Any] | None = None,
+                      **choices: Any) -> dict[str, Any]:
+    """``_compile_character``, worked out once for the same sheet and choices. Every caller gets its own copy."""
+    if typed_authority:
+        return _compile_character(owner_sheet, typed_authority=typed_authority, **choices)
+    _, authority_sha256 = _read_compilation_authority(TYPED_AUTHORITY)
+    key = hashlib.sha256(json.dumps([authority_sha256, owner_sheet, choices], default=vars).encode()).digest()
+    if key not in _COMPILED:
+        bundle = copy.deepcopy(_compile_character(owner_sheet, **choices))
+        _COMPILED[key] = pickle.dumps(bundle, pickle.HIGHEST_PROTOCOL)
+        while len(_COMPILED) > 64:
+            _COMPILED.popitem(last=False)
+    _COMPILED.move_to_end(key)
+    return pickle.loads(_COMPILED[key])
+
+
+def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_authority: dict[str, Any] | None = None,
                       owner_items: list[dict[str, Any]] | None = None, powering: dict[str, str] | None = None,
                       reaction_plan: dict[str, Any] | None = None, reaction_hold: str | None = None,
                       held_weapons: list[dict[str, Any]] | None = None, granted_aspects: list[str] | None = None,
@@ -4100,6 +4121,19 @@ _DISPELS_DARKNESS = re.compile(r"\b(?:dispels?|ends?|suppress(?:es)?|pierces?|re
                                r"\bdarkness\b[^.]{0,40}\b(?:is |are )?(?:suppressed|dispelled|ends?|revealed)\b", re.I)
 
 
+@lru_cache(maxsize=None)
+def mapped_name(value: str, *, generic: bool = False) -> str | None:
+    return next((material for word, material in _MATERIAL_BY_NAME
+                 if (word in _GENERIC_ZONE_HINT_WORDS) == generic
+                 and re.search(rf"\b{re.escape(word)}\b", value)), None)
+
+
+@lru_cache(maxsize=None)
+def mapped_aspect(value: str) -> str | None:
+    return next((material for word, material in _MATERIAL_BY_ASPECT.items()
+                 if re.search(rf"\b{re.escape(word)}\b", value)), None)
+
+
 def _zone_visual(mechanic: dict[str, Any], text: str, aspect_names: dict[str, str], obscured: str | None,
                  ground: str | None = None) -> dict[str, Any]:
     """How the table draws a zone: explicit visual, terrain it creates, then its identity (name, element, Aspect).
@@ -4120,15 +4154,6 @@ def _zone_visual(mechanic: dict[str, Any], text: str, aspect_names: dict[str, st
     if not isinstance(declared, str) or not declared.strip():
         declared = None
     by_ground = next((value for word, value in _MATERIAL_BY_GROUND if re.search(rf"\b{word}", ground or "", re.I)), None)
-    def mapped_name(value: str, *, generic: bool = False) -> str | None:
-        return next((material for word, material in _MATERIAL_BY_NAME
-                     if (word in _GENERIC_ZONE_HINT_WORDS) == generic
-                     and re.search(rf"\b{re.escape(word)}\b", value)), None)
-
-    def mapped_aspect(value: str) -> str | None:
-        return next((material for word, material in _MATERIAL_BY_ASPECT.items()
-                     if re.search(rf"\b{re.escape(word)}\b", value)), None)
-
     # Specific words in the printed ability name win first (Toxic Cloud is poison;
     # Volcanic Smoke is smoke). Element, subpath, then Aspect supply identity when
     # the name only says a broad form such as Court or Field. Match whole words so

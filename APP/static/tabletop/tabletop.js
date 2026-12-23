@@ -4764,6 +4764,7 @@ async function loadPrefight(entry, host, saved = null) {
     if (entry.prefightRequest === request) {
       entry.prefightLoading = false;
       updatePresetSaveButtons(entry.side);
+      entry.side?.changed?.();
     }
   }
   if (entry.prefightRequest !== request || entry.who.value !== pid) return false;
@@ -4873,12 +4874,22 @@ async function buildFightBuilder() {
   teams.className = "tt-teams";
   const sides = [];
   const teamBars = [];
+  // Once the line-up stands for a moment the server builds its fighters, so Start finds them ready.
+  let lineupTimer = null;
+  const lineupChanged = () => {
+    clearTimeout(lineupTimer);
+    lineupTimer = setTimeout(() => {
+      const picked = sides.map(side => side.slots.map(slot => slot.who.value).filter(Boolean));
+      if (!host.isConnected || !picked.every(team => team.length)) return;
+      api("/api/combat/factory-matches/prepare", {body: {project_ids: picked.flat()}}).catch(() => {});  // Start builds them itself
+    }, 700);
+  };
   for (const [index, title] of ["Team 1", "Team 2"].entries()) {
     const box = document.createElement("div");
     box.className = "tt-team";
     box.innerHTML = `<h4></h4><div class="tt-slots"></div><button type="button" class="tt-tool">+ Add fighter</button>`;
     box.querySelector("h4").textContent = title;
-    const side = {slots: [], host: box.querySelector(".tt-slots")};
+    const side = {slots: [], host: box.querySelector(".tt-slots"), changed: lineupChanged};
     const addButton = box.querySelector("button");
     const updateAddButton = () => {
       const atLimit = !canAddFighter(side.slots.length);
@@ -4913,7 +4924,7 @@ async function buildFightBuilder() {
       const entry = {who, control, slot, prefight: null, side};
       entry.showWho = () => fighterPicker.fillSlotFace(face, characters.find(row => row.project_id === who.value), title);
       entry.drop = () => { side.slots.splice(side.slots.indexOf(entry), 1); slot.remove(); updateAddButton(); };
-      remove.addEventListener("click", () => { if (side.slots.length > 1) entry.drop(); else { who.value = ""; entry.showWho(); loadPrefight(entry, buffs); } updatePresetSaveButtons(side); });
+      remove.addEventListener("click", () => { if (side.slots.length > 1) entry.drop(); else { who.value = ""; entry.showWho(); loadPrefight(entry, buffs); } updatePresetSaveButtons(side); side.changed(); });
       entry.buffs = buffs;
       who.addEventListener("change", () => { entry.showWho(); loadPrefight(entry, buffs); });
       face.addEventListener("click", () => choose(entry, false));
@@ -5423,6 +5434,19 @@ async function pollTable({readSeats = true} = {}) {
   } catch (error) { if (isCurrent()) await handleUnavailableFight(error, matchId); }
   finally { app.polling = false; }
 }
+// Each computer move is drawn as soon as it is saved, while the server works out the next one.
+async function showAutomaticStep() {
+  const matchId = app.matchId, fog = app.fog;
+  const isCurrent = () => app.matchId === matchId && app.fog === fog;
+  if (app.busy || document.hidden || !app.state || app.loadingMatch) return;
+  const events = await api(`/api/tabletop/matches/${enc(matchId)}/events?after=${app.lastSequence}`);
+  if (!isCurrent() || !(events.events || []).length) return;
+  const state = await readTableState(matchId, fog, false);
+  const complete = await eventsThroughState(events, state, matchId);
+  if (!isCurrent()) return;
+  await playEvents(complete, {fast: true});
+  if (isCurrent()) render(state);
+}
 const fightStream = createFightStream({
   poll: pollTable,
   seatStatus: async status => {
@@ -5432,7 +5456,7 @@ const fightStream = createFightStream({
       await refresh({observe: true});
     }
   },
-  events: () => pollTable({readSeats: false}),
+  events: () => app.automaticRun || app.seatStatus?.running ? showAutomaticStep() : pollTable({readSeats: false}),
   changed: () => refresh({observe: true}),
   onConnection: () => scheduleSeatPoll(),
 });

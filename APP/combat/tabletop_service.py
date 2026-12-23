@@ -52,6 +52,7 @@ _UNKNOWN_CREATURE = "a creature"
 _MATCH_LOCKS: dict[str, threading.RLock] = {}
 _MATCH_LOCKS_GUARD = threading.Lock()
 _MENU_BUILD_LOCKS: dict[str, threading.RLock] = {}
+_PICTURE_LOCKS: dict[str, threading.RLock] = {}
 
 
 def _match_lock(match_id: str) -> threading.RLock:
@@ -123,7 +124,13 @@ def _table_action_lock(match_dir: Path, match_id: str, wait_s: float | None = No
         return
 
 
-def _one_at_a_time(method):
+def _picture_lock(match_id: str) -> threading.RLock:
+    """One drawing read at a time per fight. It never waits for the turn being worked out."""
+    with _MATCH_LOCKS_GUARD:
+        return _PICTURE_LOCKS.setdefault(str(match_id), threading.RLock())
+
+
+def _one_at_a_time(method, lock=_match_lock):
     """Run one table request at a time per fight, and never answer a busy table with a server error.
 
     The in-process queue above stops this server racing itself. A second *window* is a second request that can
@@ -133,7 +140,7 @@ def _one_at_a_time(method):
     """
     @functools.wraps(method)
     def wrapper(self, match_id, *args, **kwargs):
-        with fight_stream.defer_notifications(), _match_lock(match_id):
+        with fight_stream.defer_notifications(), lock(match_id):
             try:
                 return method(self, match_id, *args, **kwargs)
             except Exception as exc:  # noqa: BLE001 - only the busy table is translated; everything else is raised
@@ -251,6 +258,20 @@ def _notify_driver(method):
             self._driver_depth.value = depth
         return driver.observe(match_id, result) if driver is not None and depth == 0 else result
     return wrapper
+
+
+@functools.lru_cache(maxsize=16)
+def _map_section(path: Path) -> dict[str, Any]:
+    """The page's map of one fight, read once: a fight's own arena is sealed when the fight is created."""
+    arena = json.loads(path.read_text(encoding="utf-8"))
+    tabletop = arena.get("tabletop")
+    # Authored geometry is presentation-only and independent of surviving
+    # engine objects. Expose every kind for contextual art (walls, props,
+    # future renderers), without rewriting the sealed arena or fight state.
+    objects = arena.get("map_objects") or []
+    if tabletop:
+        return {**tabletop, "objects": objects}
+    return {**table_section(battlefield_as_map(arena)), "map_id": None, "objects": objects}
 
 
 class TabletopService:
@@ -533,17 +554,7 @@ class TabletopService:
 
     def _map_section(self, match_id: str) -> dict[str, Any] | None:
         path = self._match_dir(match_id) / "Arena_Battlefield.json"
-        if not path.is_file():
-            return None
-        arena = json.loads(path.read_text(encoding="utf-8"))
-        tabletop = arena.get("tabletop")
-        # Authored geometry is presentation-only and independent of surviving
-        # engine objects. Expose every kind for contextual art (walls, props,
-        # future renderers), without rewriting the sealed arena or fight state.
-        objects = arena.get("map_objects") or []
-        if tabletop:
-            return {**tabletop, "objects": objects}
-        return {**table_section(battlefield_as_map(arena)), "map_id": None, "objects": objects}
+        return _map_section(path) if path.is_file() else None
 
     def map_changed(self, map_id):
         for match_id in fight_stream.subscribed_matches():
@@ -753,30 +764,36 @@ class TabletopService:
         return sorted(set(remembered_ids) & shown & in_fight)
 
     @_notify_driver
-    @_one_at_a_time
-    def state(self, match_id: str, *, fog: bool = False, fog_view: str | None = None,
-              fog_actor_ids: tuple[str, ...] = (), include_menu: bool = True, _session=None,
-              compact_moves: bool = False, lazy: bool = False, remembered_ids: tuple[str, ...] | None = None) -> dict[str, Any]:
+    def state(self, match_id: str, *, include_menu: bool = True, _session=None, **read) -> dict[str, Any]:
         """Read the current snapshot; choices may be requested separately.
 
         ``include_menu=False`` performs no next-decision enumeration or ranking.
         It clears candidate-bearing presentation and returns a version stamp;
         clients must discard their old menu and read a fresh full state before
         choosing. The default preserves the complete API/clipboard projection.
+        Without choices, and without a caller's own session, the answer is drawn
+        from the last saved step's own copy (CombatService.keep_picture), so it
+        never waits for the turn being worked out.
         A repeated read whose inputs are all unchanged is answered with a copy of
         the last build (combat/table_state_cache.py); the answer is the same.
         """
+        lock = _match_lock if include_menu or _session is not None else _picture_lock
+        return _one_at_a_time(TabletopService._state, lock)(self, match_id, include_menu=include_menu, _session=_session, **read)
+
+    def _state(self, match_id: str, *, fog: bool = False, fog_view: str | None = None,
+               fog_actor_ids: tuple[str, ...] = (), include_menu: bool = True, _session=None,
+               compact_moves: bool = False, lazy: bool = False, remembered_ids: tuple[str, ...] | None = None) -> dict[str, Any]:
         if lazy and include_menu:
             from .lazy_menu import query
             with query():
-                return self.state(match_id, fog=fog, fog_view=fog_view, fog_actor_ids=fog_actor_ids,
-                                  include_menu=include_menu, _session=_session, compact_moves=True,
-                                  remembered_ids=remembered_ids)
+                return self._state(match_id, fog=fog, fog_view=fog_view, fog_actor_ids=fog_actor_ids,
+                                   include_menu=include_menu, _session=_session, compact_moves=True,
+                                   remembered_ids=remembered_ids)
         if compact_moves and include_menu:
             from .movement_menu import capture
             with _menu_build_lock(match_id), capture():
-                return self.state(match_id, fog=fog, fog_view=fog_view, fog_actor_ids=fog_actor_ids,
-                                  include_menu=include_menu, _session=_session, remembered_ids=remembered_ids)
+                return self._state(match_id, fog=fog, fog_view=fog_view, fog_actor_ids=fog_actor_ids,
+                                   include_menu=include_menu, _session=_session, remembered_ids=remembered_ids)
         def build():
             return self._built_state(match_id, fog=fog, fog_view=fog_view, fog_actor_ids=fog_actor_ids,
                                      include_menu=include_menu, _session=_session, remembered_ids=remembered_ids)
@@ -2134,6 +2151,7 @@ class TabletopService:
         self._save_pending_action(match_id, None)
         self.fights.committed(match_id)
         if _receipt:
+            self._prepare_committed_menu(match_id, session)
             return self._execution_receipt(session, "COMMITTED")
         # menu_read (the client's own state-read arguments) answers with that state, built from the
         # committed engine: a free choice that leaves the menu as it was then needs no second read.
@@ -2276,7 +2294,7 @@ class TabletopService:
         # Local Auto already accepts a loaded session. Keep its choice/commit on
         # the decision checked above instead of reloading a later turn.
         local = decision["control_mode"] == "LOCAL_AUTO"
-        result = (self.combat.local_step(match_id, list(reactions or []), session=session, include_match=not _receipt)
+        result = (self.combat.local_step(match_id, list(reactions or []), session=session, include_match=False)
                   if local else self.combat.auto_step(match_id, list(reactions or [])))
         if result.get("status") == "AWAITING_REACTION":
             reaction = self._reaction_prompt(match_id, result.get("reaction_context") or {}, engine=session.engine)
@@ -2290,6 +2308,7 @@ class TabletopService:
         self._save_pending_action(match_id, None)
         self.fights.committed(match_id)
         if _receipt:
+            self._prepare_committed_menu(match_id, session)
             return self._execution_receipt(session, result.get("status"))
         # Local Auto committed the session loaded above. Use the same verified
         # presentation boundary as manual actions instead of replaying the full

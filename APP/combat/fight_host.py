@@ -108,8 +108,7 @@ class FightHost:
             self.acquisitions += 1
             warm.binding = binding
             warm.state_key = _revision(warm.session.engine.state)
-        metadata = self.combat._read_metadata(match_id, warm.session)
-        self.combat.refresh_execution_controls(warm.session, metadata)
+            self.combat.refresh_execution_controls(warm.session, self.combat._read_metadata(match_id, warm.session))
         return warm.session
 
     def committed(self, match_id):
@@ -123,10 +122,9 @@ class FightHost:
         if session is None or binding[2:] != warm.binding[2:]:
             self.drop(match_id)
             return
-        metadata = self.combat._read_metadata(match_id, session)
-        self.combat.refresh_execution_controls(session, metadata)
         warm.binding = binding
         warm.state_key = _revision(session.engine.state)
+        self.combat.keep_picture(session)
 
     def drop(self, match_id):
         with self._guard:

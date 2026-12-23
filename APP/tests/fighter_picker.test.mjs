@@ -129,6 +129,7 @@ async function builder() {
       posts.push(JSON.parse(JSON.stringify(options.body)));
       return {match_id: "new"};
     },
+    setTimeout: () => 0, clearTimeout: () => {},
     escapeHtml: value => value, updatePresetSaveButtons: () => {}, toast: message => { throw new Error(message); },
     loadPrefight: entry => loads.push(entry.who.value), serializePrefight: () => [], loadMatch: async () => true,
     singleTeamBar: side => { sides.push(side); return new Element("div"); },
