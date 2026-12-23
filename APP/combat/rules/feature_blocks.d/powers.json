@@ -840,6 +840,55 @@
      "limit": "round"
     }
    ]
+  },
+  "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_step": {
+   "block": "granted_action",
+   "action": {
+    "name": "Formation Step",
+    "economy": "bonus_action",
+    "requires_inside": "set array",
+    "teleport_where": "set array",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 120,
+      "where": "set array"
+     }
+    ]
+   }
+  },
+  "tianxia.talent.retribution.headfake_guard": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "oa_disadvantage",
+     "while": "martial_focus"
+    }
+   ]
+  },
+  "tianxia.talent.retribution.core_retribution_arts#thousand_tell_awareness": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [],
+     "against": [
+      "illusion",
+      "confused",
+      "confusion"
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.retribution.sovereign_counter_timing#returning_blade_across_empty_ground": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "oa_disadvantage",
+     "while": "condition:typed.state.returning_blade"
+    }
+   ]
   }
  }
 }

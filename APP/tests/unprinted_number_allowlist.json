@@ -125,5 +125,14 @@
  {"id": "tianxia.tradition.spirit.heartbinder.feature.vow_mark", "numbers": [2], "reason": "2 Resonance during combat, 03_spirit_awakening_traditions.md:4705"},
  {"id": "tianxia.tradition.spirit.seraphic_molter.feature.eyes_in_the_wings", "numbers": [10], "reason": "Heavy Soul, 06_spirit_awakening.md:21"},
  {"id": "tianxia.tradition.spirit.sovereign_will.feature.break_their_will", "numbers": [10], "reason": "Heavy Soul, one of the Spiritual Pressure effects: Speed reduced by 10 feet, 06_spirit_awakening.md:21"},
- {"id": "tianxia.tradition.spirit.sovereign_will.feature.commanding_voice", "numbers": [10], "reason": "Heavy Soul, 06_spirit_awakening.md:21"}
+ {"id": "tianxia.tradition.spirit.sovereign_will.feature.commanding_voice", "numbers": [10], "reason": "Heavy Soul, 06_spirit_awakening.md:21"},
+ {"id": "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come#i_will_come", "numbers": [1000], "reason": "anywhere on the same plane: farther than any battle map"},
+ {"id": "TAL_BRUTE_LIVING_BATTERING_RAM", "numbers": [2, 3, 4, 6, 10, 15], "reason": "it uses Brutal Shove's and the hammer's dice, 12_brute.md:29-31 and :51"},
+ {"id": "tianxia.subpath.qi.cloud_walker.feature.heavenly_leap", "numbers": [125], "reason": "120 feet plus the companion square beside you"},
+ {"id": "tianxia.subpath.qi.dragon_vein_geomancer.feature.dragon_road_passage", "numbers": [125, 130], "reason": "120 feet between anchors plus 5 feet at each end"},
+ {"id": "tianxia.subpath.qi.lantern_keeper.feature.lantern_passage", "numbers": [125, 130], "reason": "120 feet between lanterns plus 5 feet at each end"},
+ {"id": "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.star_piercing_catastrophe", "numbers": [10560], "reason": "2 miles in feet"},
+ {"id": "tianxia.talent.wax.guiding_candle_wick_talent", "numbers": [5, 20], "reason": "the candle floats beside you; every ally within the printed 15 feet"},
+ {"id": "MUSIC_BASE_KEEP_THE_MEASURE", "numbers": [10, 15, 60, 120], "reason": "the Measure's reach by level, Core Music Rules, music chapter line 21"},
+ {"id": "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#beautiful_warning", "numbers": [10], "reason": "Adorn the Moment grows at CL 10"}
 ]

@@ -89,35 +89,49 @@
   },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#launching_uppercut": {
    "text_sha256": "e59088ca41230e99201bd376b94229e2b5f9298f96a4b6c02960b6ae7b7a12a1",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "Counter",
-    "precondition": "",
-    "effects": []
-   },
+   "effects": [
+    {
+     "type": "if_size_at_most",
+     "larger": 1,
+     "effects": [
+      {
+       "type": "launch",
+       "feet": 15,
+       "dice": [
+        2,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "After your Counterstrike damages a creature no more than one size larger than you"
+    "source": "printed_text",
+    "trigger": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "tags": [
+    "Counter"
+   ]
   }
  }
 }

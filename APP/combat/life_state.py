@@ -378,7 +378,7 @@ def _soul_specs(action: Any) -> list[dict[str, Any]]:
 def window_of(engine: Any, actor: Any, spec: dict[str, Any]) -> int:
     """How many rounds back a soul-return talent of ``actor`` reaches: its own printed window, a Minute-Gate's minute for
     One-Breath, Unending Loyalty's minute for Recall Spirit."""
-    limit = int(spec.get("within_rounds") or 1)
+    limit = 10**6 if spec.get("within") == "scene" else int(spec.get("within_rounds") or 1)  # died this scene
     owned = rows(engine, actor)
     if (spec.get("minute_gate", True) and "minute_gate" in owned) or (spec.get("unending") and "unending_loyalty" in owned):
         limit = max(limit, ROUND_SLOTS_MINUTE)
@@ -1056,7 +1056,8 @@ def soul_return(ctx: Any, eff: dict[str, Any]) -> None:
             pool = _cp_pool(ctx.actor)
             if pool is not None and ctx.actor.resources.get(pool, 0) >= 1:
                 engine._spend_resource(ctx.actor, pool, 1, ctx.source)
-        hp = _hp_returned(ctx, eff, bool(eff.get("unending") and "unending_loyalty" in rows(engine, ctx.actor)))
+        hp = max(1, subject.maximum_hp // int(eff["max_hp_divisor"])) if eff.get("max_hp_divisor") else \
+            _hp_returned(ctx, eff, bool(eff.get("unending") and "unending_loyalty" in rows(engine, ctx.actor)))
         exhaustion = min(int(eff.get("exhaustion", 1)), max(0, int(eff.get("exhaustion_cap", 6)) - typed_executor.level(subject)))
         if _revive(engine, subject, hp, ctx.source, exhaustion=exhaustion, actor_id=ctx.actor.entity_id):
             hp = subject.current_hp

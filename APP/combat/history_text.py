@@ -382,6 +382,8 @@ effect on the character; those rows stay in raw events, outside the visible log.
     elif field == "healing_reduction" and str(value).removeprefix("next:").removesuffix(":temp_hp") in ("half", "none"):
         once = "next healing" if str(value).startswith("next:") else "healing received"
         effect = f"{once} {'halved' if str(value).removesuffix(':temp_hp').endswith('half') else 'prevented'}"
+    elif field == "healing_reduction" and re.fullmatch(r"(?:next:)?plus:\d+", str(value)):
+        effect = f"{'next healing' if str(value).startswith('next:') else 'healing'} raised by {str(value).rsplit(':', 1)[1]} hit points"
     elif field == "healing_reduction" and re.fullmatch(r"(?:next:)?minus:\d+(?::temp_hp)?", str(value)):
         once = "next healing" if str(value).startswith("next:") else "healing received"
         effect = f"{once} reduced by {re.search(r'minus:(\d+)', str(value)).group(1)} hit points"

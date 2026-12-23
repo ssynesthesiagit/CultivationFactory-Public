@@ -1229,6 +1229,7 @@ from .history_feed import note
 
 OPTION = "condition:typed.escape_option"
 SELF_ACTION = "system:combat.escape_option.self"
+BONUS_ACTION = "system:combat.escape_option.bonus"  # a hold whose text says a Bonus Action ("bonus": true)
 HELP_ACTION = "system:combat.escape_option.help"
 SOURCE = "system:escape_option"
 ASSIST = "condition:typed.escape_assistance"
@@ -1303,12 +1304,13 @@ def escape_option(ctx: Any, row: dict[str, Any]) -> None:
                 "abilities": [str(a).upper() for a in row.get("abilities") or ["STR"]], "skill": str(row.get("skill") or ""),
                 **({"skills": {str(a).upper(): str(k) for a, k in row["skills"].items()}} if row.get("skills") else {}),
                 "dc": int(ctx.numbers.get("save_dc") or 10), "name": str(row.get("name") or ctx.action.display_name),
-                "help": 1 if row.get("help") else 0, "end_of_turn": 1 if row.get("end_of_turn") else 0}
+                "help": 1 if row.get("help") else 0, "end_of_turn": 1 if row.get("end_of_turn") else 0,
+                **({"bonus": 1} if row.get("bonus") else {})}
         if row.get("help_mode") == "advantage":
             data["help_mode"] = "advantage"
         if row.get("skill_proficiency"):
             data["skill_proficiency"] = 1
-        data["label"] = _describe(data)
+        data["label"] = _describe(data, "Bonus Action" if row.get("bonus") else "Action")
         ctx.engine._apply_condition(subject, OPTION, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED", data=data)
 
 
@@ -1316,11 +1318,12 @@ def _install(engine: Any) -> None:
     from .gate2_runtime_models import ActionDefinition, EconomyKind
 
     common = {"economy": EconomyKind.ACTION, "resolution_kind": "TYPED", "owner_id": "*"}
-    engine.action_catalog[SELF_ACTION] = ActionDefinition(
-        source_definition_id=SELF_ACTION, display_name="Break free", target_kind="SELF", **common,
-        parameters={"typed": {"effects": [{"type": "escape_option_attempt"}], "numbers": {}, "duration": {"kind": "instant"}, "riders": []},
-                    "expected_damage": 0, "escape_option": "self",
-                    "description": "Use your Action to try to end a hold on you, as the hold's own text allows (a check or a repeated save)."})
+    for key, words, economy in ((SELF_ACTION, "Action", EconomyKind.ACTION), (BONUS_ACTION, "Bonus Action", EconomyKind.BONUS_ACTION)):
+        engine.action_catalog[key] = ActionDefinition(
+            source_definition_id=key, display_name="Break free", target_kind="SELF", **{**common, "economy": economy},
+            parameters={"typed": {"effects": [{"type": "escape_option_attempt"}], "numbers": {}, "duration": {"kind": "instant"}, "riders": []},
+                        "expected_damage": 0, "escape_option": "self",
+                        "description": f"Use your {words} to try to end a hold on you, as the hold's own text allows (a check or a repeated save)."})
     engine.action_catalog[HELP_ACTION] = ActionDefinition(
         source_definition_id=HELP_ACTION, display_name="Help a creature next to you break free", target_kind="ALLY_OR_SELF", range_ft=5,
         **common, parameters={"typed": {"effects": [{"type": "escape_option_attempt"}], "numbers": {}, "duration": {"kind": "instant"},
@@ -1338,8 +1341,8 @@ def _offered(engine: Any, actor: Any) -> list[str]:
     if SELF_ACTION not in engine.action_catalog:
         return []
     out = []
-    if any(live(actor, c) for _k, c in options(actor)):
-        out.append(SELF_ACTION)
+    held = {bool(c.data.get("bonus")) for _k, c in options(actor) if live(actor, c)}
+    out += [key for bonus, key in ((False, SELF_ACTION), (True, BONUS_ACTION)) if bonus in held]
     if any(_helpable(engine, actor, other) for other in engine.state.actors.values() if other is not actor):
         out.append(HELP_ACTION)
     return out
@@ -1348,7 +1351,7 @@ def _offered(engine: Any, actor: Any) -> list[str]:
 def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     kind = (getattr(action, "parameters", None) or {}).get("escape_option")
     if kind == "self":
-        return any(live(actor, c) for _k, c in options(actor))
+        return any(live(actor, c) and bool(c.data.get("bonus")) == (action.economy == "BONUS_ACTION") for _k, c in options(actor))
     if kind == "help":
         targets = [engine.state.actors.get(t) for t in getattr(candidate, "target_ids", None) or ()]
         return bool(targets) and all(t is not None and _helpable(engine, actor, t) for t in targets)

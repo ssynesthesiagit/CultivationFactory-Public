@@ -74,7 +74,7 @@ MIRROR_STEP_REFLEX = 'foundation.dream_mirror_soul_anchor_v0_2B.mirror_step_refl
 
 #: The foe's printed-style grapple: a Strength save whose failure Grapples
 #: until escape (the 2024 Unarmed Strike Grapple option's own save).
-GRAPPLE_SAVE = {'type': 'save', 'ability': 'STR', 'dc': 12, 'applies_to': 'target',
+GRAPPLE_SAVE = {'type': 'save', 'ability': 'STR', 'dc': 'technique_save_dc', 'applies_to': 'target',
                 'on_fail': [{'type': 'condition', 'condition': 'grappled',
                              'applies_to': 'target', 'until_escape': True,
                              'condition_data': {'escape_dc': 14}}],

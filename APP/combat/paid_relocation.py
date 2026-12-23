@@ -522,7 +522,19 @@ def landing_cells(engine: Any, actor: Any, action: Any) -> frozenset | None:
     Blood Thread") with the (x, y, z) cells that rule allows, or None; cells past the map edge are dropped here, once. The landing queries then walk only those cells instead
     of every square in reach; several answers intersect.
     """
-    return None
+    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
+    where = str(teleport_requirement(typed) or "")
+    if not where.startswith("beside:"):
+        return None
+    # From beside one of the mover's own anchors to beside another. The row's reach is the printed distance between
+    # the two anchors plus the 5 feet allowed at each end.
+    from . import zones
+    from .typed_executor import teleport_reach
+    anchors = [zone.center for zone in zones.owned(engine, actor, where[7:].replace("_", " "))]
+    between = (teleport_reach(engine, actor, action) or 0) - 10
+    ends = [second for second in anchors for first in anchors
+            if first != second and engine.grid.distance_ft(actor.position, first) <= 5 and engine.grid.distance_ft(first, second) <= between]
+    return frozenset((end.x + dx, end.y + dy, end.z) for end in ends for dx in (-1, 0, 1) for dy in (-1, 0, 1))
 
 
 def anchor_denial(engine: Any, actor: Any, action: Any, base: Any) -> list[Any]:
@@ -591,10 +603,15 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: str
             return False
     # The printed destination: "darkness" (from shadow to shadow), "shadowed" (only the landing), or the actor's or its
     # ally's own area of that name ("smoke veil").
+    if where == "beside_ally":
+        return any(ally.active and ally is not actor and ally.team_id == actor.team_id
+                   and engine._distance_actor_to_cell(ally, cell) <= 10 for ally in engine.state.actors.values())
     if where == "darkness":
         return motion.obscured(engine, actor) and motion.obscured_at(engine, cell)
     if where == "shadowed":
         return motion.obscured_at(engine, cell)
+    if where and where.startswith("beside:"):
+        return True  # the anchor cells above are the whole rule
     if where:
         return any(zones._inside(engine, actor, zone, position=cell) for owner in engine.state.actors.values()
                    if owner.team_id == actor.team_id for zone in zones.owned(engine, owner, where))

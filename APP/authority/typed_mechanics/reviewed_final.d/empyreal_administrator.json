@@ -30,22 +30,124 @@
     "amount": 1,
     "concentration": true
    },
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "ac_bonus",
-     "applies_to": "ally",
-     "flat": 1,
-     "duration": "concentration"
+     "label": "Empyreal Layer",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {
+      "text": "One willing ally, including yourself"
+     },
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "amount": 1,
+       "duration": "concentration"
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "target",
+       "formula": "pb",
+       "once_per_round": true,
+       "duration": "concentration"
+      }
+     ],
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     }
     },
     {
-     "type": "damage_reduction",
-     "applies_to": "ally",
-     "formula": "pb",
-     "once_per_round": true,
-     "duration": "concentration"
+     "label": "Judgment Saber",
+     "economy": "action",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "text": "One hostile creature"
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "radiant"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           5,
+           2,
+           8
+          ],
+          [
+           6,
+           9,
+           3,
+           8
+          ],
+          [
+           10,
+           13,
+           4,
+           8
+          ],
+          [
+           14,
+           17,
+           5,
+           8
+          ],
+          [
+           18,
+           20,
+           6,
+           8
+          ]
+         ]
+        }
+       ],
+       "on_miss": []
+      }
+     ],
+     "duration": {
+      "kind": "instantaneous"
+     }
     }
    ],
-   "options": null,
    "modifier": null,
    "weapon_delivery": null,
    "automation_coverage": "CORE_WITH_RIDERS"

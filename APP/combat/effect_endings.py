@@ -144,6 +144,10 @@ def remove_instance(engine: Any, holder: Any, kind: str, key: str, source: str, 
     )
     if kind == "condition":
         engine._reconcile_reaction_after_condition_removal(holder, [row])
+    if expiring and kind == "condition" and row.data.get("on_expire"):
+        from .typed_executor import expired
+
+        expired(engine, holder, row)
     return True
 
 
@@ -808,6 +812,9 @@ Effect type "end_effect" (an ability's typed effect):
                                           # -- leave "check" out and it works without a roll (Internal Hammer's failed save)
    "on_success": "end" | "suppress", "success_rounds": 10,     # "1 minute" is ten rounds
    "on_failure": "suppress" | "none", "failure_rounds": null,  # null: until the end of the holder's next turn
+   "by_cl_gap": [[1, "end"], [0, 10], [-20, 1]], "else_save": true,   # by the user's CL over the source's: end, or rounds held
+                                          # down; "else_save": a repeat save with Advantage when it does not end
+   "resource_id": "resource:named.ash_charge",   # gained once for each effect ended or suppressed
    "until": "holder" | "actor" | "actor_start",  # whose turn ends the suppression: the affected creature's (default) or the
                                           # user's -- "actor_start": until the START of the user's next turn (rider lane C11,
                                           # Formation-Piercing Point), restored by turn_start instead of turn_end
@@ -1421,16 +1428,18 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         for kind, key, item in eligible:
             label = name(item, kind)
             success = _check(ctx, holder, item, check) if check is not None else True
+            if success and eff.get("resource_id"):  # "when this ends or suppresses an effect, gain one ..."
+                ctx.engine._gain_resource(ctx.actor, eff["resource_id"], 1, ctx.source)
             graded = eff.get("by_cl_gap")  # [[lowest gap, "end" | rounds suppressed | 0], ...]: the user's CL over the source's
             if graded:
                 gap = int(ctx.numbers.get("cl") or 0) - source_cl(ctx, item)
                 outcome = next((result for floor, result in graded if gap >= floor), 0) if success else 0
                 if outcome != "end":
-                    origin = (item.data or {}).get("origin_save") or {}
+                    origin = (getattr(item, "data", None) or {}).get("origin_save") or {} if eff.get("else_save") else {}
                     if origin.get("ability") and origin.get("dc"):
                         ctx.engine.resolve_repeat_save(holder, key, item, dict(origin), "ENDING_ATTEMPT", extra_mode="ADVANTAGE",
                                                        roll_source=ctx.source)
-                    if key in holder.conditions and outcome:
+                    if outcome and (kind != "condition" or key in holder.conditions):  # the save may have ended it
                         suppress(holder, kind, key, item, engine=ctx.engine, rounds=outcome, by=None, at="end")
                         note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} suppresses {holder.display_name}'s {label}.", (holder,))
                     continue
@@ -1444,6 +1453,10 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} suppresses {holder.display_name}'s {label} {wording}.", (holder,))
             else:
                 note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name}'s check fails to move {holder.display_name}'s {label}.", (holder,))
+            if not success and eff.get("use_kept_on_failure"):  # "once you succeed ... you cannot use it again"
+                from .typed_executor import run_effects
+                run_effects(ctx, [{"type": "gain_resource", "applies_to": "self", "resource_id": resource, "flat": amount}
+                                  for resource, amount in ctx.action.costs if resource.startswith("resource:uses.")])
             if not success and eff.get("failure_advantage"):
                 _steady(ctx, holder, label, eff["failure_advantage"])
 

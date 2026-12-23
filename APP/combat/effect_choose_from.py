@@ -6,10 +6,24 @@ choice (needle.ask), and the options come from the static rows or from the affec
 """
 from __future__ import annotations
 
+import json
 from typing import Any
 
 
 def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
+    """Ask (picked_options), then run what was picked."""
+    from .typed_executor import run_effects
+
+    for row in picked_options(ctx, spec):
+        if row.get("_instance") is not None:
+            from .effect_removal import remove_instance
+
+            remove_instance(ctx, ctx.target, *row["_instance"])
+        else:
+            run_effects(ctx, json.loads(json.dumps(row.get("effects") or []).replace("$act", spec.get("act", ""))))
+
+
+def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     """One post-resolution choice: **who** decides, and where the options come from.
 
     ``chooser``: ``"actor"`` (the creature taking the action; the default) or ``"target"`` (the creature the
@@ -22,18 +36,17 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
     ``allow_decline``: the printed "may" -- the chooser can pass and take nothing.
     A static option with nothing to act on is not offered. A chooser that is down (inactive or at 0 HP) is not asked at all.
     """
-    from .typed_executor import run_effects
     from .needle import CHOICE, ask, checkpoint_id
     from .effect_eligibility import picks
 
     # A generic reaction's context (typed_reactions.triggered_context) has no typed source: its own feature id stands in
     # (rider lane C14: Smothering Mandate on Smother the Breath, Flaw Within the Golden Technique).
     if not (ctx.typed.get("source") or (ctx.typed.get("reaction_attack") and ctx.source)) or ctx.target is None:
-        return
+        return []
     subject = ctx.target
     chooser = subject if spec.get("chooser", "actor") == "target" else ctx.actor
     if not chooser.active or chooser.current_hp <= 0:
-        return  # a down creature cannot be asked to choose
+        return []  # a down creature cannot be asked to choose
     entries: dict[str, dict[str, Any]] = {}
     for row in spec.get("options") or []:
         if nothing_to_act_on(ctx, subject, row.get("effects") or []):
@@ -44,7 +57,7 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
         for label, display, instance, effects in live_options(ctx, subject, spec["options_from"]):
             entries[label] = {"label": label, "display_label": display, "effects": effects, "_instance": instance}
     if not entries:
-        return
+        return []
     count = min(len(entries), max(1, int(spec.get("count") or 1)))
     name = str(spec.get("name") or ctx.action.display_name)
     preferred = picks(ctx.engine, chooser, str(spec["preference_menu"])) if spec.get("preference_menu") else None
@@ -63,7 +76,7 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
         name=name, target_id=subject.entity_id, preferred=preferred,
         labels={label: str(row["display_label"]) for label, row in entries.items() if row.get("display_label")},
         prompt=f"{heading}{against} {moment}. {pick}")
-    used = set()
+    used, rows = set(), []
     for label in picked:
         row = entries[label]
         if row.get("rider", label) in used or not _affords(chooser, row):
@@ -71,24 +84,26 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
         used.add(row.get("rider", label))
         for resource, amount in row.get("costs") or ():
             ctx.engine._spend_resource(chooser, resource, amount, row["rider"])
-        instance = row.get("_instance")
-        if instance is not None:
-            from .effect_removal import remove_instance
-
-            kind, key, item = instance
-            remove_instance(ctx, subject, kind, key, item)
-        else:
-            run_effects(ctx, [dict(effect) for effect in row.get("effects") or []])
+        rows.append(row)
+    return rows
 
 
 def nothing_to_act_on(ctx: Any, subject: Any, effects: list[dict[str, Any]]) -> bool:
-    """Whether every effect of a menu option ends something the subject does not bear, or disarms a creature with no weapon in hand."""
+    """Whether every effect of a menu option ends something the subject does not bear, disarms a creature with no weapon in hand,
+    comes before a strike that is already made, fills a pool of its user that is full, or needs a Reaction that is spent."""
     from .effect_endings import found
     from .typed_executor import resolve_disarm_weapon
 
     def idle(effect: dict[str, Any]) -> bool:
         if effect.get("type") == "end_effect":
             return not found(ctx.engine, subject, effect)
+        if ctx.target is not ctx.actor and effect.get("when") == "before":
+            return True
+        if effect.get("type") == "with_reaction":
+            return not ctx.actor.reaction_available or all(map(idle, effect["effects"]))
+        if effect.get("type") == "gain_resource" and effect.get("applies_to") == "self":
+            pool = effect["resource_id"]
+            return ctx.actor.resources.get(pool, 0) >= ctx.actor.resource_maximums.get(pool, 0)
         return effect.get("condition") == "disarmed" and resolve_disarm_weapon(ctx.engine, ctx.actor, subject)[1] is None
     return bool(effects) and all(map(idle, effects))
 

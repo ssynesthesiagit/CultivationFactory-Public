@@ -2925,10 +2925,6 @@ def test_on_event_rows_fire_from_real_typed_blocks_and_stay_inert_without_a_row(
 _BELL_RINGING = "tianxia.talent.iron_fist.bell_ringing_body_shot_meridian"
 _COUNTER_PALM = "tianxia.talent.iron_fist.counter_palm_reaction_expend_focus"  # the real Counter Palm strike's source id (its mechanic id)
 _PILEDRIVER = "tianxia.talent.wrestling.piledriver_expend_focus_on_unarmed_attack_vs_grappled_foe"
-_RAGING_BULL = "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#raging_bull"
-_POWERFUL_COUNTER = "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#powerful_counter"
-_HAYMAKER = "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#haymaker"
-_INTENSE_CONDITIONING = "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#intense_conditioning"
 
 
 def _bell_probe_engine(source_id: str, *, opened: bool, pick: str | None = None):
@@ -3081,28 +3077,6 @@ def test_piledriver_rows_deal_scaled_damage_prone_and_con_save_stun():
     typed_executor.block_save(ctx, copy.deepcopy(save))
     assert any(c.condition_id == "condition:typed.prone" for c in foe.conditions.values())
     assert not any(c.condition_id == "condition:typed.stunned" for c in foe.conditions.values())
-
-
-def test_raging_bull_movement_grants_half_speed():
-    # Bible 56_retribution.md:43 Raging Bull: charge up to half your Speed before striking.
-    # The row is the real Counterstrike modifier's own movement row from the authority.
-    import copy
-
-    mechanics = _named_c_mechanics()
-    modifier = mechanics[_RAGING_BULL]["modifier"]
-    assert modifier["targets"] == ["Counterstrike"]
-    row = next(row for row in _named_c_rows(mechanics, _RAGING_BULL, "movement")
-               if row.get("applies_to") == "self")
-    assert row["distance_ft"] == "half_speed"
-    engine = factory_engine("RAGING-BULL")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    ctx = _on_event_context(engine, actor, "action:typed.hero.raging_bull", [actor])
-    half = engine._effective_speed(actor) // 2
-    before = actor.movement_remaining_ft
-    typed_executor.block_movement(ctx, copy.deepcopy(row))
-    assert actor.movement_remaining_ft == before + half
-    granted = [e for e in engine.events if e.event_type == "MOVEMENT_GRANTED"]
-    assert granted and granted[-1].payload["distance_ft"] == half
 
 
 # DUETRT-iron-fist: Sweeping Kick retyped from dead iron_* rows to an on_event condition_gained
@@ -3424,28 +3398,6 @@ def test_empty_bank_evasion_scales_damage_by_dex_save_outcome_only():
     assert any(c.condition_id == "condition:typed.prone" for c in foe.conditions.values())
 
 
-def test_powerful_counter_advantage_row_spends_focus_for_next_attack():
-    # Bible 56_retribution.md:42 Powerful Counter: "expend Martial Focus to gain Advantage
-    # on that attack roll". The row is the real Counterstrike modifier from the authority:
-    # a when=use advantage row whose variant pays Martial Focus (the forgone-attack dice
-    # stay a GM rider; no forgone-attack pool exists to charge).
-    import copy
-
-    mechanics = _named_c_mechanics()
-    modifier = mechanics[_POWERFUL_COUNTER]["modifier"]
-    assert modifier["targets"] == ["Counterstrike"]
-    assert modifier["when"] == "use" and modifier.get("martial_focus") is True
-    row = next(row for row in _named_c_rows(mechanics, _POWERFUL_COUNTER, "advantage")
-               if row.get("applies_to") == "self")
-    assert row["roll_target"]["kind"] == "attack"
-    engine = factory_engine("POWERFUL-COUNTER")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    ctx = _on_event_context(engine, actor, "action:typed.hero.powerful_counter", [actor])
-    typed_executor.block_advantage(ctx, copy.deepcopy(row))
-    assert any(m.target_field == "attack_mode" and m.value == "ADVANTAGE"
-               for m in actor.modifiers.values())
-
-
 def test_dizzying_combination_failed_save_halves_each_speed_until_repeat_success():
     # RETYPE6: Printed "Failed Save: Each of the target's Speeds is halved for
     # 1 minute" plus the end-of-turn repeat was a GM rider over an empty
@@ -3758,67 +3710,6 @@ def test_spirit_weighted_projectile_snipe_options_are_typed_and_land():
     typed_executor.state(ctx, copy.deepcopy(lodged))
     lodged_rows = [c for c in foe.conditions.values() if c.condition_id == "condition:typed.state.lodged_projectile"]
     assert len(lodged_rows) == 1 and lodged_rows[0].expires_on == "UNTIL_REMOVED"
-
-
-def test_haymaker_failed_save_applies_speech_damaged():
-    # Bible 56_retribution.md:40 Haymaker: a failed Dexterity save damages the target's
-    # speech and breath channel until magical healing or a rest. The row is the real
-    # Counterstrike modifier's save from the authority.
-    import copy
-
-    mechanics = _named_c_mechanics()
-    modifier = mechanics[_HAYMAKER]["modifier"]
-    assert modifier["targets"] == ["Counterstrike"] and modifier["when"] == "hit"
-    save = next(row for row in modifier["effects"]
-                if row.get("type") == "save" and row.get("ability") == "dex")
-    damaged = next(row for row in save["on_fail"] if row.get("type") == "condition")
-    assert damaged["condition"] == "speech_damaged" and damaged["duration"] == "until_removed"
-    engine = factory_engine("HAYMAKER-FAIL")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
-    ctx = _on_event_context(engine, actor, "action:typed.hero.haymaker", [foe])
-    foe.saving_throws["DEX"] = -20
-    typed_executor.block_save(ctx, copy.deepcopy(save))
-    assert any(c.condition_id == "condition:typed.speech_damaged" for c in foe.conditions.values())
-    # A successful Dexterity save: no damage to the speech and breath channel.
-    engine = factory_engine("HAYMAKER-SAVE")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
-    ctx = _on_event_context(engine, actor, "action:typed.hero.haymaker", [foe])
-    foe.saving_throws["DEX"] = 30
-    typed_executor.block_save(ctx, copy.deepcopy(save))
-    assert not any(c.condition_id == "condition:typed.speech_damaged" for c in foe.conditions.values())
-
-
-def test_conditioning_failed_save_applies_conditioned_one_minute():
-    # Bible 56_retribution.md:64 Intense Conditioning: expend Martial Focus; a failed
-    # Charisma save conditions the target for 1 minute. The row is the real
-    # Counterstrike modifier's save from the authority.
-    import copy
-
-    mechanics = _named_c_mechanics()
-    modifier = mechanics[_INTENSE_CONDITIONING]["modifier"]
-    assert modifier["targets"] == ["Counterstrike"] and modifier["when"] == "hit"
-    assert modifier.get("martial_focus") is True
-    save = next(row for row in modifier["effects"] if row.get("type") == "save")
-    assert save["ability"] == "cha"
-    conditioned = next(row for row in save["on_fail"] if row.get("type") == "condition")
-    assert conditioned["condition"] == "conditioned" and conditioned["duration"] == "one_minute"
-    engine = factory_engine("CONDITIONING-FAIL")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
-    ctx = _on_event_context(engine, actor, "action:typed.hero.conditioning", [foe])
-    foe.saving_throws["CHA"] = -20
-    typed_executor.block_save(ctx, copy.deepcopy(save))
-    assert any(c.condition_id == "condition:typed.conditioned" for c in foe.conditions.values())
-    # A successful Charisma save: no conditioning.
-    engine = factory_engine("CONDITIONING-SAVE")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
-    ctx = _on_event_context(engine, actor, "action:typed.hero.conditioning", [foe])
-    foe.saving_throws["CHA"] = 30
-    typed_executor.block_save(ctx, copy.deepcopy(save))
-    assert not any(c.condition_id == "condition:typed.conditioned" for c in foe.conditions.values())
 
 
 def test_dense_veil_makes_the_smoke_veil_heavily_obscured_only_for_its_owner():
@@ -5130,8 +5021,8 @@ def test_an_action_with_other_effects_stays_offered_when_nothing_can_repeat():
     engine = sweep._engine(sweep._bundle("", [], sweep.BOW_KIT))
     me = engine.state.actors[sweep.ME]
     candidate = SimpleNamespace(target_ids=(sweep.ME,))  # nothing poisoned
-    assert repeat_saves.bell_candidate(engine, me, candidate, _action(ADVANTAGE_ON_POISON, REPEAT_POISON)) is None
-    assert repeat_saves.bell_candidate(engine, me, candidate, _action(REPEAT_POISON)) is False
+    assert repeat_saves.repeat_candidate(engine, me, candidate, _action(ADVANTAGE_ON_POISON, REPEAT_POISON)) is None
+    assert repeat_saves.repeat_candidate(engine, me, candidate, _action(REPEAT_POISON)) is False
 
 
 def test_bronco_buster_repeats_its_charisma_save_at_turn_start():
@@ -5483,39 +5374,6 @@ def test_riderret_phase_step_creature_passage():
     held = [c for c in actor.conditions.values() if c.condition_id == "condition:typed.creature_passage"]
     assert len(held) == 1
     assert held[0].data["mode"] == "difficult" and held[0].data["no_oa"] == "all"
-
-
-def test_riderret_clinch_on_event_grapple():
-    # Bible 56_retribution.md:38: on a Counterstrike hit, Grapple the target (Str/Dex save).
-    mechanic = {
-        "mechanic_id": "test.riderret.clinch", "name": "Clinch Probe",
-        "effects": [{"type": "on_event", "event": "hit", "watcher": "self", "cause": "counterstrike",
-                     "effects": [{"type": "save", "applies_to": "target", "ability": "STR_OR_DEX",
-                                  "dc": "technique_save_dc", "target_choice": True,
-                                  "evidence": "Strength or Dexterity saving throw, choosing which",
-                                  "on_fail": [{"type": "condition", "condition": "grappled", "applies_to": "target",
-                                               "until_escape": True, "hold_kind": "ordinary_physical",
-                                               "evidence": "immediately Grapple the target"}],
-                                  "on_success": []}]}],
-    }
-
-    def run(seed, source_id):
-        engine = factory_engine(seed)
-        actor = engine.state.actors[engine.state.current_actor_id]
-        foe = next(r for r in engine.state.actors.values() if r.active and r.entity_id != actor.entity_id)
-        rows = typed_reactions.compile_blocks(
-            ["test.riderret.clinch"], pb=2, key_mod=0, saves={}, resource_ids={},
-            mechanics={"test.riderret.clinch": mechanic})["passives"]
-        assert rows, "the on_event declaration compiles to a passive row"
-        engine.typed_passive_rows[actor.entity_id] = rows
-        engine.typed_actor_ids.add(actor.entity_id)
-        foe.saving_throws["STR"] = -30
-        foe.saving_throws["DEX"] = -30
-        typed_reactions.on_event(engine, {"kind": "hit", "actor": actor, "subject": foe, "source_id": source_id})
-        return _holds(engine, foe.entity_id, "condition:typed.grappled")
-
-    assert run("RIDERRET-CLINCH-HIT", "action:typed.hero.counterstrike") is True
-    assert run("RIDERRET-CLINCH-OTHER", "action:typed.hero.other") is False
 
 
 def test_riderret_borrowed_momentum_on_event_off_rhythm_step():
@@ -6218,13 +6076,11 @@ def _rr7_run(engine, actor, action, typed, row, target):
 
 
 # RETYPE20: Keep the Measure's dead music_measure row (in no dispatch table) is the
-# general state block. Printed (rules_text, MUSIC_BASE_KEEP_THE_MEASURE): "Begin a
-# Music performance using one legal method", "Duration: 1 minute", "the performance
-# ends early if you become Incapacitated", and no automatic benefit of its own.
+# general state block; each printed tempo (March, Calm) starts it beside its area.
 def test_retype20_keep_the_measure_runs_as_the_general_state():
     mechanic = _rr7_mechanic("MUSIC_BASE_KEEP_THE_MEASURE")
-    assert "music_measure" not in [row.get("type") for row in mechanic["effects"]]
-    row = mechanic["effects"][0]
+    assert [option["label"] for option in mechanic["options"]] == ["March", "Calm"]
+    row = mechanic["options"][0]["effects"][0]
     assert row["type"] == "state" and row["name"] == "keep_the_measure"
     assert row["duration"] == "one_minute" and row["ends_if_incapacitated"] is True
     assert row["applies_to"] == "self"
@@ -6981,14 +6837,17 @@ def test_retyped_jester_end_scene_rows():
     # The spend ends the scene it names and leaves another Proposition's Foil
     # mark on the same creature standing.
     scene = {"effects": [
-        {"type": "mark", "mark": "Foil: Show Your Hand", "applies_to": "target",
-         "duration": {"kind": "until_start_of_your_next_turn"}},
-        {"type": "mark", "mark": "Foil: Come Closer", "applies_to": "target",
-         "duration": {"kind": "until_start_of_your_next_turn"}},
         {"type": "spend_mark", "mark": "Foil: Show Your Hand", "applies_to": "target",
          "evidence": "after you deliver a Punchline, Set the Scene ends"}],
         "numbers": {"pb": 4}, "duration": {"kind": "instant"}}
-    _, actor, target = _run_synthetic13(scene, "DUETRT-JESTER-END-SCENE")
+    engine, actor_id = _engine_with(scene, "DUETRT-JESTER-END-SCENE")
+    actor = engine.state.actors[actor_id]
+    offered = lambda: [c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test"]
+    assert not offered()  # no scene yet, no Punchline
+    target = next(a for a in engine.state.actors.values() if a.entity_id != actor_id)
+    for foil in ("Foil: Show Your Hand", "Foil: Come Closer"):
+        engine._apply_condition(target, typed_executor.mark_condition_id(foil, actor_id), "test:setup", actor_id, expires_on="UNTIL_REMOVED")
+    engine.execute_intent(_intent(offered()[0]))
     assert not typed_executor.bears_mark(target, actor.entity_id, "Foil: Show Your Hand")
     assert typed_executor.bears_mark(target, actor.entity_id, "Foil: Come Closer")
 

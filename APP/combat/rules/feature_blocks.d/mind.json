@@ -16,14 +16,6 @@
       "block": "unmaking",
       "kind": "last_inch_control"
     },
-    "tianxia.talent.unmaking.splintering_trace_trace": {
-      "block": "unmaking",
-      "kind": "splintering_trace"
-    },
-    "tianxia.talent.unmaking.crack_the_guard_crack": {
-      "block": "unmaking",
-      "kind": "crack_the_guard"
-    },
     "tianxia.talent.unmaking.sovereign_ruin_arts#black_star_vessel": {
       "block": "unmaking",
       "kind": "black_star_vessel"

@@ -188,6 +188,28 @@
        "resource_id": "resource:named.black_vein_strain",
        "flat": 1,
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "flat": 0,
+       "formula_by_cl": [
+        [
+         1,
+         9,
+         "pb"
+        ],
+        [
+         10,
+         20,
+         "double_pb"
+        ]
+       ],
+       "damage_types": [
+        "ruin"
+       ],
+       "bypass_temporary_hp": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:47"
       }
      ]
     },
@@ -257,6 +279,28 @@
        "resource_id": "resource:named.black_vein_strain",
        "flat": 1,
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "flat": 0,
+       "formula_by_cl": [
+        [
+         1,
+         9,
+         "pb"
+        ],
+        [
+         10,
+         20,
+         "double_pb"
+        ]
+       ],
+       "damage_types": [
+        "ruin"
+       ],
+       "bypass_temporary_hp": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:47"
       }
      ]
     }

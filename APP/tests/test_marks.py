@@ -142,20 +142,19 @@ def test_re_marking_the_same_creature_refreshes_rather_than_stacks():
     assert sum(1 for c in target.conditions.values() if c.condition_id == condition_id) == 1
 
 
-# ------------------------------------------------------------------ spend_mark removes it
-def test_spend_mark_removes_it():
+# ------------------------------------------------------------------ spend_mark needs the mark and removes it
+def test_spend_mark_is_aimed_only_at_the_marked_and_removes_it():
     typed = {"effects": [{"type": "spend_mark", "mark": "Faultline Mark", "applies_to": "target"}],
              "numbers": {"pb": 4}, "duration": {"kind": "instant"}}
     engine, actor_id = _engine_with(typed, "TYPED-MARK-SPEND")
-    probe = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
-    target = engine.state.actors[probe.target_ids[0]]
+    offered = lambda: [c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test"]
+    assert not offered()
+    me = engine.state.actors[actor_id]
+    target = next(a for a in engine.state.actors.values() if a.team_id != me.team_id)
     condition_id = typed_executor.mark_condition_id("Faultline Mark", actor_id)
     engine._apply_condition(target, condition_id, "test:setup", actor_id, expires_on="UNTIL_REMOVED")
-    assert any(c.condition_id == condition_id for c in target.conditions.values())
-    # Re-fetch: applying the condition above bumped the state version, so the earlier candidate is stale. Aim at the
-    # marked creature itself: the menu's order follows candidate ids, which change with the event sequence.
-    candidate = next(c for c in engine.legal_candidates()
-                     if c.source_definition_id == "action:typed.test" and c.target_ids == (target.entity_id,))
+    [candidate] = offered()
+    assert candidate.target_ids == (target.entity_id,)
     engine.execute_intent(_intent(candidate))
     assert not any(c.condition_id == condition_id for c in target.conditions.values())
 

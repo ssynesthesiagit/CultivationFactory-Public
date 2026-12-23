@@ -100,6 +100,7 @@ REST = "attack_action_rest"
 
 
 FLAG = "special_attack_rest"   # a plain turn flag: it ends with the turn
+FORGONE = "attacks_forgone"
 
 
 _PRINTED = re.compile(r"Timing Detail:\s*Special Attack|\bis a Special Attack\b|Replace one attack (?:when you take the Attack action|with one attack)|Replace 1 (?:melee |ranged )?attack", re.I)
@@ -261,19 +262,30 @@ def _slots(action: Any) -> int:
     return max(1, total)
 
 
+def forgo_rest(engine: Any, actor: Any, action: Any) -> int:
+    """Give up the attacks this act leaves in its user's Attack action; how many those were."""
+    if is_continuation(action.parameters):
+        left = int(actor.turn_flags.get(FLAG) or 0) - _slots(action)
+    else:
+        left = attacks_of(engine, actor) - _slots(action) if str(action.economy).upper() == "ACTION" else 0
+    actor.turn_flags[FORGONE] = max(0, left)
+    return max(0, left)
+
+
 def special_attack_made(engine: Any, actor: Any, economy: str, source_definition_id: str) -> None:
     action = engine.action_catalog.get(source_definition_id)
     if action is None:
         return
+    forgone = int(actor.turn_flags.pop(FORGONE, 0))
     if is_continuation(action.parameters):
-        actor.turn_flags[FLAG] = max(0, int(actor.turn_flags.get(FLAG) or 0) - _slots(action))
+        actor.turn_flags[FLAG] = max(0, int(actor.turn_flags.get(FLAG) or 0) - _slots(action) - forgone)
         return
     if (str(economy).upper() != "ACTION" or str(action.economy).upper() != "ACTION"
             or not (_special(action) or action.parameters.get("begins_attack_action"))):
         return
     attacks = attacks_of(engine, actor)
     own = _slots(action)
-    left = attacks - own
+    left = attacks - own - forgone
     if left <= 0:
         return
     actor.turn_flags[FLAG] = left

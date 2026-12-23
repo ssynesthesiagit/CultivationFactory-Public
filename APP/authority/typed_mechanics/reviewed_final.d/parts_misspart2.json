@@ -2091,8 +2091,7 @@
    },
    "cost": [],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "self"
    },
    "area": null,
    "use_limit": "once_per_long_rest",
@@ -2102,8 +2101,15 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 1000,
+     "where": "beside_ally"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:121",
    "origin": "reviewed"
   },
@@ -2532,9 +2538,68 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:101",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": [
+    {
+     "label": "Test the name",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "harmful": false,
+         "select": "any",
+         "count": "all",
+         "conditions": [
+          "invisible"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "It hides its identity",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "harmful": false,
+         "select": "any",
+         "count": "all",
+         "conditions": [
+          "invisible"
+         ]
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.jester.setups_roles_acrobatics#you_meng_s_borrowed_robes": {
    "text_sha256": "89503def8169c0800e6adc23303e9e4b212b38e509d7ceda2a0dcda2dc720483",

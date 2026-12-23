@@ -3627,13 +3627,24 @@
     "source": "model_v2",
     "modifies": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Pulse Seal",
+     "applies_to": "ally",
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     }
+    }
+   ],
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

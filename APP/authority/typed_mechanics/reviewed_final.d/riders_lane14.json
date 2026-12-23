@@ -663,14 +663,37 @@
    },
    "area": null,
    "target": {
-    "text": "One creature Analyzed by you"
+    "kind": "any_creature",
+    "requires_mark": "Analyzed"
    },
    "duration": {
-    "kind": "until_start_of_next_turn",
-    "amount": null,
-    "concentration": false
+    "kind": "until_start_of_next_turn"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "saves against it",
+     "duration": "until_start_of_next_turn",
+     "roll_target": {
+      "kind": "save",
+      "vs": true
+     }
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "checks against it",
+     "duration": "until_start_of_next_turn",
+     "roll_target": {
+      "kind": "check",
+      "vs": true,
+      "checks": [
+       "ALL"
+      ]
+     }
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -678,7 +701,7 @@
    "structure_source": "model_v2",
    "text_sha256": "08d355955e6e906b442925b4879d9ee78d252c81d97750fd4762070deab1e23a",
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.unblinking_phantom_omniscience_sovereign_hidden_eye_incarnation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

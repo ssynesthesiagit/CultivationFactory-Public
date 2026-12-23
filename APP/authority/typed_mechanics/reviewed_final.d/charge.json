@@ -1040,7 +1040,25 @@
   "tianxia.talent.lightning.core_circuit_storm_techniques#sky_fire_nerve_net": {
    "text_sha256": "37027dd2c24e59445e1fea1d40ddf86bbacddb510927108fb2c7d642b897571b",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": "pb",
+     "range_ft": 60,
+     "exclude_self": true,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Nerve Net",
+       "applies_to": "target",
+       "duration": {
+        "kind": "concentration"
+       }
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "source": "printed_action_type"
@@ -1051,14 +1069,38 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
    },
    "target": {
     "text": "up to PB willing allies"
-   }
+   },
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A linked ally begins its turn",
+      "trigger_reading": [
+       {
+        "kind": "ally_turn_start",
+        "requires_mark": "Nerve Net"
+       }
+      ]
+     },
+     "free": true,
+     "cost": [],
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "distance_ft": 15,
+       "choose_subject_destination": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure": {
    "text_sha256": "8c8d3782655d0a22fbb7b7d829c2a41c66e76d6da55a0d015470f8ee77fc35c1",

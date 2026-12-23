@@ -55,19 +55,24 @@ def generate(engine: Any, actor: Any, row: dict[str, Any], event: dict[str, Any]
         on_event(engine, {"kind": "pool_gained", "actor": actor, "source_id": row["feature_id"]})
 
 
-def schedule_expiry(engine: Any, actor: Any, resource: str, expires: str | None) -> None:
+def schedule_expiry(engine: Any, actor: Any, resource: str, expires: str | None,
+                    temporary: tuple[int, int] | None = None) -> None:
     """Arm an explicitly timed gain, including generic reaction gains.
 
-    Only end_of_next_turn opts in. Integer clock fields share the existing
-    pressure lifecycle and survive table commits and cold reloads.
+    Only end_of_next_turn and one_minute opt in. Integer clock fields share the existing
+    pressure lifecycle and survive table commits and cold reloads. ``temporary`` is (held before, gained) for
+    Temporary CP: only what was gained, and is still unspent, goes away; it is spent before the real points.
     """
-    if expires == "end_of_next_turn":
+    if expires in ("end_of_next_turn", "one_minute"):
         entry = _clock(engine, actor).setdefault(resource, {})
         # The newest arming owns the clock. A Returning Field timed gain may
         # still carry expires_after_turn; leaving it beside ends_left would
         # let a stale counter expire a later, untimed Dew gain.
         entry.pop("expires_after_turn", None)
-        entry["ends_left"] = 2 if engine.state.current_actor_id == actor.entity_id else 1
+        entry["ends_left"] = 10 if expires == "one_minute" else 2 if engine.state.current_actor_id == actor.entity_id else 1
+        if temporary:
+            base, amount = entry.get("temporary") or temporary
+            entry["temporary"] = [min(base, temporary[0]), amount + temporary[1] if "temporary" in entry else amount]
 
 
 def on_turn_ended(engine: Any, actor: Any) -> None:
@@ -91,6 +96,9 @@ def on_turn_ended(engine: Any, actor: Any) -> None:
         if entry["ends_left"] <= 0:
             del entry["ends_left"]
             held = int(actor.resources.get(resource, 0) or 0)
+            if "temporary" in entry:
+                base, amount = entry.pop("temporary")
+                held = min(amount, max(0, held - base))
             if held > 0:
                 engine._spend_resource(actor, resource, held, "passive:resource_clock.expired")
 

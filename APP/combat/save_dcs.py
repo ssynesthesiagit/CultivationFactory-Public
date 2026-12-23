@@ -55,6 +55,8 @@ def save_dc(engine: Any, actor: Any, basis: str = DEFAULT, *, aspect_id: str | N
     # stays accepted, and every basis uses the historical formula.
     sealed = numbers(engine, actor)
     pb = published_total(sealed.get("pb") if sealed.get("pb") is not None else getattr(actor, "proficiency_bonus", None), default=2)
+    if str(basis) == "ac":
+        return published_total(getattr(actor, "armor_class", None), default=10)
     if str(basis) == "ten_plus_pb":
         return 10 + pb
     formula = 8 + pb + key_modifier(engine, actor, numbers=sealed)

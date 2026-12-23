@@ -1,0 +1,8 @@
+APP/tests/test_a2_r11_foundations.py
+APP/tests/test_auto_docket.py
+APP/tests/test_marks.py
+APP/tests/test_powers_buttons_K.py
+APP/tests/test_powers_buttons_L.py
+APP/tests/test_powers_buttons_M.py
+APP/tests/test_powers_counterstrike.py
+APP/tests/test_powers_drunken_karma.py

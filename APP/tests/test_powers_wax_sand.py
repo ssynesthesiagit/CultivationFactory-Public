@@ -198,12 +198,13 @@ def test_dune_bank(monkeypatch, sand, spent, taken):
 
 # Corpse-Lamellar Shell adds PB to Lamellar Flow from CL 5.
 FORBIDDEN = T + "equipment.forbidden_armaments_branches_carry_corruption_sect_consequences"
+VEST = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.armor.light_lamellar_vest", "name": "Light Lamellar Vest", "quantity": 1}]}}
 
 
-@pytest.mark.parametrize("cl, talents, taken", [(9, [], 8), (9, [FORBIDDEN], 4), (3, [FORBIDDEN], 8)])
-def test_corpse_lamellar(monkeypatch, cl, talents, taken):
+@pytest.mark.parametrize("cl, talents, kit, taken", [(9, [], VEST, 8), (9, [FORBIDDEN], VEST, 4), (3, [FORBIDDEN], VEST, 8), (9, [], None, 24)])
+def test_corpse_lamellar(monkeypatch, cl, talents, kit, taken):
     pick(monkeypatch)
-    f = Fight([T + "equipment.lamellar_flow_guard", *talents], cl=cl, qi=9)
+    f = Fight([T + "equipment.lamellar_flow_guard", *talents], cl=cl, qi=9, kit=kit)
     hp = f.me.current_hp
     f.foe_hits(damage=24, kind="SLASHING")
     assert hp - f.me.current_hp == taken

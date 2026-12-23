@@ -512,16 +512,74 @@
     ]
    ],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "target": null,
    "duration": {
     "kind": "special",
-    "amount": null,
-    "concentration": false,
     "text": "Until the end of your current turn."
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "Folded Reach",
+     "applies_to": "self",
+     "duration": "end_of_turn"
+    },
+    {
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet_by_cl": [
+      [
+       1,
+       9,
+       10
+      ],
+      [
+       10,
+       14,
+       15
+      ],
+      [
+       15,
+       20,
+       20
+      ]
+     ],
+     "attacks": "melee",
+     "state": "Folded Reach"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "while": "folded_reach",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.folded_reach"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "melee": true,
+     "while": "folded_reach",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.folded_reach"
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -529,7 +587,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "adc5374268d311cfc908bb990847cd1bcfdcc8f65e7d08bcef4d9042132dbf52",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spear.core_piercing_supremacy#formation_piercing_point": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2037,7 +2095,41 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "8919137741fbdc1eaea218c3c2dc31853f0e6c15a4000b01a94e306c9bb44579"
+   "text_sha256": "8919137741fbdc1eaea218c3c2dc31853f0e6c15a4000b01a94e306c9bb44579",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "A pattern on a creature",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "harmful": true,
+       "select": "any",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Qiweaving Check"
+       },
+       "on_success": "end",
+       "on_failure": "none"
+      }
+     ]
+    },
+    {
+     "label": "A pattern on the ground",
+     "effects": [
+      {
+       "type": "suppress_area",
+       "check": {
+        "name": "Qiweaving Check"
+       },
+       "section": "all",
+       "end": true
+      }
+     ]
+    }
+   ]
   }
  }
 }

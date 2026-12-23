@@ -3,57 +3,65 @@
  "mechanics": {
   "tianxia.talent.retribution.counter_focus_focus": {
    "text_sha256": "eec82fbdb7a42d9814bae32105255f2a4314762a31c098fa13e1d277aa640a60",
-   "effects": [
-    {
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:47",
-     "flat": 1,
-     "formula": "none",
-     "origin": "reviewed",
-     "type": "gain_resource"
-    }
-   ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "After your Counterstrike deals damage to a meaningful hostile creature",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "when": "hit"
-   },
+   "effects": [],
+   "modifier": null,
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "requirement": null,
-    "source": "reviewed",
-    "trigger": "After your Counterstrike deals damage to a meaningful hostile creature",
-    "trigger_events": [
-     {
-      "kind": "own_ability",
-      "source_name": "Counterstrike"
-     }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
-    }
+    "source": "printed_text",
+    "trigger": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "prepare": {
+      "rows": [
+       {
+        "when": "hit",
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Counter Focus",
+          "result": "was hit by your Counterstrike",
+          "count": 1,
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "Spend your Reaction to regain Martial Focus",
+            "effects": [
+             {
+              "type": "with_reaction",
+              "effects": [
+               {
+                "type": "gain_resource",
+                "resource_id": "resource:core.martial_focus",
+                "flat": 1,
+                "applies_to": "self"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

@@ -1882,8 +1882,9 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "1 CP per talisman used"
+      "resource": "cp",
+      "amount": 1,
+      "amount_max_formula": "pb"
      }
     ]
    ],
@@ -8262,25 +8263,36 @@
   },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#spell_breaker": {
    "text_sha256": "38d23ead3cd6283699052a0d490571d50552953d5f183aa6639741b25975713a",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "effects": [
+    {
+     "type": "if_acting",
+     "of": "technique",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "con",
+       "dc": "damage_dealt",
+       "on_fail": [
+        {
+         "type": "fail_act",
+         "of": "technique"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_text",
+    "trigger": null,
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
@@ -8292,7 +8304,10 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Counter"
+   ]
   },
   "tianxia.talent.retribution.headfake_guard": {
    "text_sha256": "be928ea3d9797ddf819035e09e47c3e328f9ba41a1f15a1410e70e4e18967a8a",
@@ -8301,7 +8316,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
@@ -8312,7 +8330,9 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null
   },
   "RETRIBUTION_BASE_MARTIAL_FOCUS": {
    "text_sha256": "61a5465768025f6420ff53aa91197b90394b3e8541621bea161d16ed36ee6d02",
@@ -8341,36 +8361,41 @@
     {
      "type": "attack",
      "attack_kind": "cultivation_melee",
+     "strike_with": "weapon",
      "count": 1,
      "on_hit": [
       {
        "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:48",
-       "origin": "reviewed"
+       "weapon_damage": true
       },
       {
-       "roll_target": {
-        "kind": "opportunity_attack",
-        "next": true
-       },
        "type": "disadvantage",
        "applies_to": "target",
-       "on": "the triggering Opportunity Attack",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:48",
-       "origin": "reviewed"
+       "on": "this Opportunity Attack",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_end_of_turn"
       }
      ],
-     "on_miss": [],
-     "origin": "model_v2"
+     "on_miss": []
     }
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature within your reach makes an Opportunity Attack against you",
+    "trigger": "When a foe makes an Opportunity Attack against you",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "trigger_reading": {
+     "kind": "attacked",
+     "where": {
+      "opportunity": true
+     }
+    }
    },
    "range": null,
    "area": null,
@@ -8388,30 +8413,22 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL",
+   "modifier": null
   },
   "tianxia.talent.retribution.sovereign_counter_timing#two_answers_within_one_breath": {
    "text_sha256": "6672df72724056be652112c9831e429a761b75bb9d1ab296a483d9017898b32e",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "While Court of the Awaiting Blade is active",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
@@ -8423,95 +8440,67 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.retribution.court_of_the_awaiting_blade_domain"
+     ],
+     "from_cl": 17,
+     "effects": [
+      {
+       "type": "state",
+       "name": "two_answers_within_one_breath",
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "from_cl": 17,
+     "prepare": {
+      "while": "two_answers_within_one_breath",
+      "rows": [
+       {
+        "when": "hit",
+        "stays": true,
+        "effects": []
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#terrifying_hook": {
    "text_sha256": "26c7c767bf876a5c6e2164c3037f7b1869e52652dc4ef77e0025c7576b27c91d",
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "wis",
      "dc": "technique_save_dc",
      "on_fail": [
       {
        "type": "condition",
+       "applies_to": "target",
        "condition": "frightened",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:44",
        "duration": "until_end_of_its_next_turn"
       }
      ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:44",
-     "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "frightened",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:44",
-       "duration": "until_end_of_its_next_turn"
-      }
-     ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:44",
-     "origin": "parser"
+     "on_success": []
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "wis",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:44",
-      "origin": "model_v2",
-      "on_fail": [
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "frightened",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "until_end_of_its_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:44",
-        "origin": "model_v2"
-       }
-      ],
-      "on_success": []
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "After your Counterstrike hits",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
@@ -8523,7 +8512,10 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Counter"
+   ]
   },
   "tianxia.talent.earth.earth_domain_court_of_bearing_ground_earth_domain": {
    "text_sha256": "7740d1f6439597fe6725a0e150a473e8328e999579f66d6b16649abad988e726",
@@ -9043,26 +9035,15 @@
   "tianxia.talent.retribution.sovereign_counter_timing#heaven_reading_stillness": {
    "text_sha256": "85cd239f9e6e98437c3462db11e18faf453be4dc09f5dd9ecb1184acd5c93fc2",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Realm Evolution",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When you prepare Counterstrike",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2",
-    "modifies": "Counterstrike"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
@@ -9074,7 +9055,22 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "prepare": {
+      "waits_for": [
+       {
+        "id": "any",
+        "name": "begins ANY hostile action within reach"
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

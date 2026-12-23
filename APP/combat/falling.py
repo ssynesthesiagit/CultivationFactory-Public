@@ -210,7 +210,8 @@ def landing(engine, actor):
     return None
 
 
-def settle(engine, cause="system:combat.effect", intent=None):
+def settle(engine, cause="system:combat.effect", intent=None, *, dice=None):
+    """``dice``: what a printed launch says this fall deals, [count, sides], in place of the height's own."""
     if getattr(engine, "_settling_falls", False) or not hasattr(engine, "state"):
         return
     from .paid_relocation import observe_falls, falling_scope
@@ -234,12 +235,12 @@ def settle(engine, cause="system:combat.effect", intent=None):
 
                 on_creature_event(engine, actor, "starts_falling")
             with falling_scope(engine, actor):
-                _fall(engine, actor, cause, intent)
+                _fall(engine, actor, cause, intent, dice)
     finally:
         engine._settling_falls = False
 
 
-def _fall(engine, actor, cause, intent):
+def _fall(engine, actor, cause, intent, dice=None):
     # Each arrival is a native forced entry, in the accepted action transaction.
     # Entry may remove provisional support. Continue below it before calculating
     # one damage packet for the complete descent; zone receipts still enforce
@@ -287,7 +288,7 @@ def _fall(engine, actor, cause, intent):
     amount = 0
     if not immune:
         if distance >= 10:
-            roll = engine.roller.roll(DiceSpec(count=min(20, distance//10), sides=6), actor_id=actor.entity_id, reason="FALLING_DAMAGE")
+            roll = engine.roller.roll(DiceSpec(count=dice[0], sides=dice[1]) if dice else DiceSpec(count=min(20, distance//10), sides=6), actor_id=actor.entity_id, reason="FALLING_DAMAGE")
             engine._record_roll(roll)
             engine._append_event("DAMAGE_ROLLED", SOURCE, actor_id=actor.entity_id, target_ids=(actor.entity_id,), payload=roll.model_dump(mode="json"))
             amount = roll.total

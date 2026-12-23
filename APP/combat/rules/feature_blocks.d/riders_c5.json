@@ -1,25 +1,5 @@
 {
  "features": {
-  "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#meridian_ruin_shock": {
-   "block": "unmaking",
-   "kind": "meridian_ruin_shock"
-  },
-  "tianxia.talent.unmaking.ruin_needle_channel": {
-   "block": "unmaking",
-   "kind": "ruin_needle"
-  },
-  "tianxia.talent.unmaking.ruin_sheath_method_channel": {
-   "block": "unmaking",
-   "kind": "ruin_sheath_method"
-  },
-  "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#shred_the_temporary_shape": {
-   "block": "unmaking",
-   "kind": "shred_the_temporary_shape"
-  },
-  "tianxia.talent.unmaking.weapon_pays_first_channel_1_turn": {
-   "block": "unmaking",
-   "kind": "weapon_pays_first"
-  },
   "TAL_UNMAKING_BLACK_TRACE": {
    "block": "object_damage",
    "on": "direct",

@@ -103,8 +103,7 @@
    "\\btargets? you with a technique\\b"
   ],
   "technique_used": [
-   "\\bwithin \\d+ feet of you uses (?:a|an) technique\\b",
-   "\\buses (?:a|an) technique within \\d+ feet\\b"
+   "\\bcreature\\b[^.]*\\buses (?:a|an) technique\\b"
   ],
   "moved": [
    "\\bmoves? willingly\\b",

@@ -4,33 +4,67 @@
   "RETRIBUTION_BASE_COUNTERSTRIKE": {
    "effects": [
     {
-     "attack_kind": "melee weapon",
-     "count": 1,
-     "deferred": true,
-     "on_hit": [
+     "type": "prepare_attack",
+     "name": "Counterstrike",
+     "duration": "until_start_of_next_turn",
+     "waits_for": [
       {
-       "applies_to": "target",
-       "type": "damage",
-       "weapon_damage": true
+       "id": "attack",
+       "name": "begins an attack roll"
+      },
+      {
+       "id": "technique",
+       "name": "casts a spell or activates a technique"
+      },
+      {
+       "id": "leave",
+       "name": "willingly leaves its space"
+      },
+      {
+       "id": "ally",
+       "name": "targets an ally of yours within reach"
+      },
+      {
+       "id": "act",
+       "name": "takes a Bonus Action or uses an item"
+      },
+      {
+       "id": "check",
+       "name": "makes an opposed check"
       }
      ],
-     "on_miss": [],
-     "origin": "model_v2",
-     "type": "attack"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:21",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "auto_h2",
-     "type": "ready_counterstrike"
+     "count_by_cl": [
+      [
+       1,
+       4,
+       1
+      ],
+      [
+       5,
+       10,
+       2
+      ],
+      [
+       11,
+       16,
+       3
+      ],
+      [
+       17,
+       20,
+       4
+      ]
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "riders": "Counter",
+       "name": "Counter talent",
+       "result": "prepares a Counterstrike",
+       "count": 1,
+       "allow_decline": true
+      }
+     ]
     }
    ],
    "options": null,
@@ -39,111 +73,235 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "until_start_of_next_turn",
-    "amount": null,
-    "concentration": false
+    "kind": "until_start_of_next_turn"
    },
    "target": null,
-   "text_sha256": "f8d125387d6fb1ed600ed71b3a14f57a8d550557b87dda2b211935da8e6df3d1"
+   "text_sha256": "f8d125387d6fb1ed600ed71b3a14f57a8d550557b87dda2b211935da8e6df3d1",
+   "automation_coverage": "FULL",
+   "replaces_attack": 1,
+   "answers": [
+    {
+     "name": "Counterstrike",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When a trigger you chose begins",
+      "trigger_reading": [
+       {
+        "kind": "attacked",
+        "where": {
+         "prepared": "Counterstrike",
+         "for": [
+          "attack",
+          "any"
+         ]
+        }
+       },
+       {
+        "kind": "ally_attacked",
+        "where": {
+         "prepared": "Counterstrike",
+         "for": [
+          "attack",
+          "ally",
+          "any"
+         ]
+        }
+       },
+       {
+        "kind": "creature_d20",
+        "rolls": [
+         "check"
+        ],
+        "where": {
+         "prepared": "Counterstrike",
+         "for": [
+          "check",
+          "any"
+         ]
+        }
+       },
+       {
+        "kind": "leaves_space",
+        "where": {
+         "prepared": "Counterstrike",
+         "for": [
+          "leave",
+          "any"
+         ]
+        }
+       },
+       {
+        "kind": "technique_used",
+        "where": {
+         "prepared": "Counterstrike",
+         "for": [
+          "technique",
+          "any"
+         ]
+        }
+       },
+       {
+        "kind": "technique_used",
+        "where": {
+         "prepared": "Counterstrike",
+         "for": [
+          "ally",
+          "any"
+         ],
+         "on": "ally"
+        }
+       },
+       {
+        "kind": "creature_acts",
+        "economies": [
+         "BONUS_ACTION"
+        ],
+        "where": {
+         "prepared": "Counterstrike",
+         "for": [
+          "act",
+          "any"
+         ]
+        }
+       },
+       {
+        "kind": "technique_used",
+        "where": {
+         "prepared": "Counterstrike",
+         "for": [
+          "act",
+          "any"
+         ],
+         "item": true
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "prepared_riders",
+       "name": "Counterstrike",
+       "when": "before"
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "strike_with": "weapon",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        },
+        {
+         "type": "response_use",
+         "group": "counterstrike",
+         "name": "Counterstrike",
+         "second_while": "two_answers_within_one_breath"
+        },
+        {
+         "type": "response_use",
+         "group": "counterstrike_turn",
+         "name": "Counterstrike",
+         "per": "turn"
+        },
+        {
+         "type": "regain_reaction"
+        },
+        {
+         "type": "prepared_riders",
+         "name": "Counterstrike",
+         "when": "hit"
+        }
+       ],
+       "on_miss": [
+        {
+         "type": "prepared_riders",
+         "name": "Counterstrike",
+         "when": "miss"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.retribution.core_retribution_arts#reflexive_preparation": {
    "text_sha256": "199dc9bf02ef6f5c7391c50d2b3c3225d717144ca5e8cb26cc21e5d52b795aaa",
    "effects": [
     {
-     "type": "ready_counterstrike",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:82",
-     "origin": "auto_h2"
+     "type": "same_effects",
+     "of": "RETRIBUTION_BASE_COUNTERSTRIKE"
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "Focus",
-    "limit": "none",
-    "martial_focus": true,
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "source": "printed_text",
+    "trigger": null,
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "cost": [
     [
      {
-      "amount": 1,
-      "resource": "martial_focus"
+      "resource": "martial_focus",
+      "amount": 1
      }
     ]
    ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "until_start_of_next_turn"
+   },
+   "automation_coverage": "FULL",
+   "tags": [
+    "Focus"
+   ],
+   "range": {
+    "kind": "self"
    }
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#raging_bull": {
    "text_sha256": "e679b1cb17a563daab05f8832dfe5d1eed1707f961c3c3d0e95d69360e9e7e22",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Counter",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "distance_ft": "half_speed",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:43",
-      "origin": "auto_h2"
-     }
-    ]
-   },
+   "effects": [
+    {
+     "type": "charge",
+     "distance_ft": "half_speed",
+     "when": "before"
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Counterstrike",
+    "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When your chosen trigger begins"
+    "source": "printed_text",
+    "trigger": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "tags": [
+    "Counter"
+   ]
   },
   "tianxia.talent.beastmastery.meat_shield_bonus_action_0_cp": {
    "text_sha256": "767d9c943428dbc8f46f84af35ee014baa9225a7b6007c6967828988fda2c738",
@@ -175,53 +333,157 @@
    ],
    "effects": [
     {
-     "contest": "attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:50",
-     "origin": "reviewed",
-     "type": "negate_attack"
+     "type": "negate_attack",
+     "contest": "attack"
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "Guard",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "reviewed",
-    "trigger": "When the trigger begins",
-    "trigger_events": [
+    "source": "printed_text",
+    "trigger": "When a melee attack or a physical projectile comes within your reach",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
      {
-      "includes_self": true,
+      "kind": "attacked",
+      "source_within_reach": false,
+      "where": {
+       "melee": true
+      }
+     },
+     {
+      "kind": "attacked",
+      "source_within_reach": false,
+      "where": {
+       "melee": false,
+       "weapon": true
+      }
+     },
+     {
       "kind": "ally_attacked",
-      "range_ft": 5
+      "source_within_reach": false,
+      "range_ft": 5,
+      "where": {
+       "melee": true
+      }
+     },
+     {
+      "kind": "ally_attacked",
+      "source_within_reach": false,
+      "range_ft": 5,
+      "where": {
+       "melee": false,
+       "weapon": true
+      }
      }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
-    }
+    ]
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "prepare": {
+      "waits_for": [
+       {
+        "id": "intercept",
+        "name": "a melee attack or projectile within reach, to intercept it"
+       }
+      ]
+     },
+     "answers": [
+      {
+       "name": "Intercepting Strike",
+       "activation": {
+        "economy": "reaction",
+        "trigger": "When a melee attack or a physical projectile comes within your reach",
+        "trigger_reading": [
+         {
+          "kind": "attacked",
+          "source_within_reach": false,
+          "where": {
+           "melee": true,
+           "prepared": "Counterstrike",
+           "for": [
+            "intercept"
+           ]
+          }
+         },
+         {
+          "kind": "attacked",
+          "source_within_reach": false,
+          "where": {
+           "melee": false,
+           "weapon": true,
+           "prepared": "Counterstrike",
+           "for": [
+            "intercept"
+           ]
+          }
+         },
+         {
+          "kind": "ally_attacked",
+          "source_within_reach": false,
+          "range_ft": 5,
+          "where": {
+           "melee": true,
+           "prepared": "Counterstrike",
+           "for": [
+            "intercept"
+           ]
+          }
+         },
+         {
+          "kind": "ally_attacked",
+          "source_within_reach": false,
+          "range_ft": 5,
+          "where": {
+           "melee": false,
+           "weapon": true,
+           "prepared": "Counterstrike",
+           "for": [
+            "intercept"
+           ]
+          }
+         }
+        ]
+       },
+       "effects": [
+        {
+         "type": "negate_attack",
+         "contest": "attack"
+        },
+        {
+         "type": "response_use",
+         "group": "counterstrike",
+         "name": "Counterstrike",
+         "second_while": "two_answers_within_one_breath"
+        },
+        {
+         "type": "response_use",
+         "group": "counterstrike_turn",
+         "name": "Counterstrike",
+         "per": "turn"
+        },
+        {
+         "type": "prepared_riders",
+         "name": "Counterstrike",
+         "when": "intercept"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sniper.intercepting_shot_reaction_via_ready": {
    "text_sha256": "492198945ed0e08d8d1c080b0014bb7bea74778cf26be4690a3ec02ab2f74763",

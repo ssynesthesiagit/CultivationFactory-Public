@@ -3,10 +3,34 @@
  "mechanics": {
   "tianxia.subpath.qi.riverway_cultivator.feature.flowing_passage": {
    "text_sha256": "57a3f11925ba2d0373377a5611fbed9764f2982ef57882d67dcfa342e709f946",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "inside": [
+      {
+       "id": "flowing_passage",
+       "who": "ally",
+       "name": "Flowing Passage",
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 5
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "options": null,
-   "area": null,
+   "area": {
+    "shape": "line",
+    "size_ft": 30,
+    "placed": true,
+    "width_ft": 5
+   },
    "target": {
     "text": "One visible point"
    },
@@ -17,8 +41,8 @@
     "trigger": null
    },
    "range": {
-    "feet": 30,
-    "kind": "feet"
+    "kind": "feet",
+    "feet": 30
    },
    "cost": [
     [
@@ -30,11 +54,11 @@
     ]
    ],
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
+    "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

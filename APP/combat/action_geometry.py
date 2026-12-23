@@ -131,13 +131,15 @@ def choices(engine, actor, action):
 
 
 def _lent(actor, action):
-    """The "origin_choice" row a state on the user ("lends_origin") gives the next technique that is not Self only."""
+    """The "origin_choice" row a state on the user ("lends_origin") gives a technique that is not Self only; one with an
+    "aspect" gives it to that Aspect's techniques."""
     typed = (action.parameters or {}).get('typed')
     if not typed or typed.get('weapon') or action.target_kind == 'SELF' or any(
             row.get('type') == 'origin_choice' for row in typed.get('effects') or ()):
         return ()
     return [{**held.data['lends_origin'], 'lent': key} for key, held in actor.conditions.items()
-            if (held.data or {}).get('lends_origin') and held.data['lends_origin'].get('area_source') != typed.get('source')]
+            if (held.data or {}).get('lends_origin') and held.data['lends_origin'].get('area_source') != typed.get('source')
+            and held.data['lends_origin'].get('aspect') in (None, typed.get('aspect'))]
 
 
 def origins(engine, actor, action):
@@ -160,7 +162,7 @@ def origins(engine, actor, action):
                 continue
             if row.get('summon'):
                 mine = other.summon or {}
-                if mine.get('owner') != actor.entity_id or mine['group'] != row['summon']:
+                if mine.get('owner') != actor.entity_id or row['summon'] not in (mine['group'], mine.get('command_group')):
                     continue
                 reach_ft = mine['command_range_ft']
             elif bears_mark(other, actor.entity_id, row.get('mark')):

@@ -778,9 +778,10 @@ def occupancy(engine: Any, actor: Any, *, grips: dict[str, int] | None = None) -
     extra = stolen_object_hands(engine, actor)
     for part, who in (extra.items() if isinstance(extra, dict) else ()):
         place(str(who), str(part))
+    from .armour import orbiting
     for item in (carrying_of(engine, actor.entity_id) or {}).get("items") or []:
         if (item_definition(str(item.get("item_id") or "")) or {}).get("armor_category") == "shield" \
-                and holds(engine, actor, item["key"]):
+                and holds(engine, actor, item["key"]) and not orbiting(engine, actor):  # a floating shield leaves both hands free
             location = owned_item_location(actor, item["key"])
             if location is None:
                 place("shield:" + item["key"])

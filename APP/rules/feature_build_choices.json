@@ -975,5 +975,877 @@
         "grants": {}
       }
     ]
+  },
+  "tianxia.subpath.qi.shugenja.feature.elemental_prayer": {
+    "source_id": "tianxia.subpath.qi.shugenja.feature.elemental_prayer",
+    "options": [
+      {
+        "id": "air",
+        "name": "Air",
+        "grants": {
+          "patron": "air"
+        }
+      },
+      {
+        "id": "lightning",
+        "name": "Lightning",
+        "grants": {
+          "patron": "lightning"
+        }
+      },
+      {
+        "id": "metal",
+        "name": "Metal",
+        "grants": {
+          "patron": "metal"
+        }
+      },
+      {
+        "id": "cold",
+        "name": "Cold",
+        "grants": {
+          "patron": "cold"
+        }
+      },
+      {
+        "id": "earth",
+        "name": "Earth",
+        "grants": {
+          "patron": "earth"
+        }
+      },
+      {
+        "id": "fire",
+        "name": "Fire",
+        "grants": {
+          "patron": "fire"
+        }
+      },
+      {
+        "id": "water",
+        "name": "Water",
+        "grants": {
+          "patron": "water"
+        }
+      },
+      {
+        "id": "wood",
+        "name": "Wood",
+        "grants": {
+          "patron": "wood"
+        }
+      }
+    ]
+  },
+  "tianxia.subpath.qi.samsara_wheel_cultivator.feature.echoes_of_former_lives": {
+    "source_id": "tianxia.subpath.qi.samsara_wheel_cultivator.feature.echoes_of_former_lives",
+    "name": "Three Former-Life Mantles",
+    "options": [
+      {
+        "id": "warrior+saint+scholar",
+        "name": "Warrior of a Fallen Age / Wandering Sword-Saint / Forgotten Scholar",
+        "grants": {
+          "known": [
+            "warrior",
+            "saint",
+            "scholar"
+          ]
+        }
+      },
+      {
+        "id": "warrior+saint+physician",
+        "name": "Warrior of a Fallen Age / Wandering Sword-Saint / Battlefield Physician",
+        "grants": {
+          "known": [
+            "warrior",
+            "saint",
+            "physician"
+          ]
+        }
+      },
+      {
+        "id": "warrior+saint+wanderer",
+        "name": "Warrior of a Fallen Age / Wandering Sword-Saint / Road-Born Wanderer",
+        "grants": {
+          "known": [
+            "warrior",
+            "saint",
+            "wanderer"
+          ]
+        }
+      },
+      {
+        "id": "warrior+saint+diplomat",
+        "name": "Warrior of a Fallen Age / Wandering Sword-Saint / Court Diplomat",
+        "grants": {
+          "known": [
+            "warrior",
+            "saint",
+            "diplomat"
+          ]
+        }
+      },
+      {
+        "id": "warrior+saint+artisan",
+        "name": "Warrior of a Fallen Age / Wandering Sword-Saint / Formation Artisan",
+        "grants": {
+          "known": [
+            "warrior",
+            "saint",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "warrior+saint+medium",
+        "name": "Warrior of a Fallen Age / Wandering Sword-Saint / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "warrior",
+            "saint",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "warrior+scholar+physician",
+        "name": "Warrior of a Fallen Age / Forgotten Scholar / Battlefield Physician",
+        "grants": {
+          "known": [
+            "warrior",
+            "scholar",
+            "physician"
+          ]
+        }
+      },
+      {
+        "id": "warrior+scholar+wanderer",
+        "name": "Warrior of a Fallen Age / Forgotten Scholar / Road-Born Wanderer",
+        "grants": {
+          "known": [
+            "warrior",
+            "scholar",
+            "wanderer"
+          ]
+        }
+      },
+      {
+        "id": "warrior+scholar+diplomat",
+        "name": "Warrior of a Fallen Age / Forgotten Scholar / Court Diplomat",
+        "grants": {
+          "known": [
+            "warrior",
+            "scholar",
+            "diplomat"
+          ]
+        }
+      },
+      {
+        "id": "warrior+scholar+artisan",
+        "name": "Warrior of a Fallen Age / Forgotten Scholar / Formation Artisan",
+        "grants": {
+          "known": [
+            "warrior",
+            "scholar",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "warrior+scholar+medium",
+        "name": "Warrior of a Fallen Age / Forgotten Scholar / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "warrior",
+            "scholar",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "warrior+physician+wanderer",
+        "name": "Warrior of a Fallen Age / Battlefield Physician / Road-Born Wanderer",
+        "grants": {
+          "known": [
+            "warrior",
+            "physician",
+            "wanderer"
+          ]
+        }
+      },
+      {
+        "id": "warrior+physician+diplomat",
+        "name": "Warrior of a Fallen Age / Battlefield Physician / Court Diplomat",
+        "grants": {
+          "known": [
+            "warrior",
+            "physician",
+            "diplomat"
+          ]
+        }
+      },
+      {
+        "id": "warrior+physician+artisan",
+        "name": "Warrior of a Fallen Age / Battlefield Physician / Formation Artisan",
+        "grants": {
+          "known": [
+            "warrior",
+            "physician",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "warrior+physician+medium",
+        "name": "Warrior of a Fallen Age / Battlefield Physician / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "warrior",
+            "physician",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "warrior+wanderer+diplomat",
+        "name": "Warrior of a Fallen Age / Road-Born Wanderer / Court Diplomat",
+        "grants": {
+          "known": [
+            "warrior",
+            "wanderer",
+            "diplomat"
+          ]
+        }
+      },
+      {
+        "id": "warrior+wanderer+artisan",
+        "name": "Warrior of a Fallen Age / Road-Born Wanderer / Formation Artisan",
+        "grants": {
+          "known": [
+            "warrior",
+            "wanderer",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "warrior+wanderer+medium",
+        "name": "Warrior of a Fallen Age / Road-Born Wanderer / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "warrior",
+            "wanderer",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "warrior+diplomat+artisan",
+        "name": "Warrior of a Fallen Age / Court Diplomat / Formation Artisan",
+        "grants": {
+          "known": [
+            "warrior",
+            "diplomat",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "warrior+diplomat+medium",
+        "name": "Warrior of a Fallen Age / Court Diplomat / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "warrior",
+            "diplomat",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "warrior+artisan+medium",
+        "name": "Warrior of a Fallen Age / Formation Artisan / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "warrior",
+            "artisan",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "saint+scholar+physician",
+        "name": "Wandering Sword-Saint / Forgotten Scholar / Battlefield Physician",
+        "grants": {
+          "known": [
+            "saint",
+            "scholar",
+            "physician"
+          ]
+        }
+      },
+      {
+        "id": "saint+scholar+wanderer",
+        "name": "Wandering Sword-Saint / Forgotten Scholar / Road-Born Wanderer",
+        "grants": {
+          "known": [
+            "saint",
+            "scholar",
+            "wanderer"
+          ]
+        }
+      },
+      {
+        "id": "saint+scholar+diplomat",
+        "name": "Wandering Sword-Saint / Forgotten Scholar / Court Diplomat",
+        "grants": {
+          "known": [
+            "saint",
+            "scholar",
+            "diplomat"
+          ]
+        }
+      },
+      {
+        "id": "saint+scholar+artisan",
+        "name": "Wandering Sword-Saint / Forgotten Scholar / Formation Artisan",
+        "grants": {
+          "known": [
+            "saint",
+            "scholar",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "saint+scholar+medium",
+        "name": "Wandering Sword-Saint / Forgotten Scholar / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "saint",
+            "scholar",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "saint+physician+wanderer",
+        "name": "Wandering Sword-Saint / Battlefield Physician / Road-Born Wanderer",
+        "grants": {
+          "known": [
+            "saint",
+            "physician",
+            "wanderer"
+          ]
+        }
+      },
+      {
+        "id": "saint+physician+diplomat",
+        "name": "Wandering Sword-Saint / Battlefield Physician / Court Diplomat",
+        "grants": {
+          "known": [
+            "saint",
+            "physician",
+            "diplomat"
+          ]
+        }
+      },
+      {
+        "id": "saint+physician+artisan",
+        "name": "Wandering Sword-Saint / Battlefield Physician / Formation Artisan",
+        "grants": {
+          "known": [
+            "saint",
+            "physician",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "saint+physician+medium",
+        "name": "Wandering Sword-Saint / Battlefield Physician / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "saint",
+            "physician",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "saint+wanderer+diplomat",
+        "name": "Wandering Sword-Saint / Road-Born Wanderer / Court Diplomat",
+        "grants": {
+          "known": [
+            "saint",
+            "wanderer",
+            "diplomat"
+          ]
+        }
+      },
+      {
+        "id": "saint+wanderer+artisan",
+        "name": "Wandering Sword-Saint / Road-Born Wanderer / Formation Artisan",
+        "grants": {
+          "known": [
+            "saint",
+            "wanderer",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "saint+wanderer+medium",
+        "name": "Wandering Sword-Saint / Road-Born Wanderer / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "saint",
+            "wanderer",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "saint+diplomat+artisan",
+        "name": "Wandering Sword-Saint / Court Diplomat / Formation Artisan",
+        "grants": {
+          "known": [
+            "saint",
+            "diplomat",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "saint+diplomat+medium",
+        "name": "Wandering Sword-Saint / Court Diplomat / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "saint",
+            "diplomat",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "saint+artisan+medium",
+        "name": "Wandering Sword-Saint / Formation Artisan / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "saint",
+            "artisan",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "scholar+physician+wanderer",
+        "name": "Forgotten Scholar / Battlefield Physician / Road-Born Wanderer",
+        "grants": {
+          "known": [
+            "scholar",
+            "physician",
+            "wanderer"
+          ]
+        }
+      },
+      {
+        "id": "scholar+physician+diplomat",
+        "name": "Forgotten Scholar / Battlefield Physician / Court Diplomat",
+        "grants": {
+          "known": [
+            "scholar",
+            "physician",
+            "diplomat"
+          ]
+        }
+      },
+      {
+        "id": "scholar+physician+artisan",
+        "name": "Forgotten Scholar / Battlefield Physician / Formation Artisan",
+        "grants": {
+          "known": [
+            "scholar",
+            "physician",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "scholar+physician+medium",
+        "name": "Forgotten Scholar / Battlefield Physician / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "scholar",
+            "physician",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "scholar+wanderer+diplomat",
+        "name": "Forgotten Scholar / Road-Born Wanderer / Court Diplomat",
+        "grants": {
+          "known": [
+            "scholar",
+            "wanderer",
+            "diplomat"
+          ]
+        }
+      },
+      {
+        "id": "scholar+wanderer+artisan",
+        "name": "Forgotten Scholar / Road-Born Wanderer / Formation Artisan",
+        "grants": {
+          "known": [
+            "scholar",
+            "wanderer",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "scholar+wanderer+medium",
+        "name": "Forgotten Scholar / Road-Born Wanderer / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "scholar",
+            "wanderer",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "scholar+diplomat+artisan",
+        "name": "Forgotten Scholar / Court Diplomat / Formation Artisan",
+        "grants": {
+          "known": [
+            "scholar",
+            "diplomat",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "scholar+diplomat+medium",
+        "name": "Forgotten Scholar / Court Diplomat / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "scholar",
+            "diplomat",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "scholar+artisan+medium",
+        "name": "Forgotten Scholar / Formation Artisan / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "scholar",
+            "artisan",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "physician+wanderer+diplomat",
+        "name": "Battlefield Physician / Road-Born Wanderer / Court Diplomat",
+        "grants": {
+          "known": [
+            "physician",
+            "wanderer",
+            "diplomat"
+          ]
+        }
+      },
+      {
+        "id": "physician+wanderer+artisan",
+        "name": "Battlefield Physician / Road-Born Wanderer / Formation Artisan",
+        "grants": {
+          "known": [
+            "physician",
+            "wanderer",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "physician+wanderer+medium",
+        "name": "Battlefield Physician / Road-Born Wanderer / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "physician",
+            "wanderer",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "physician+diplomat+artisan",
+        "name": "Battlefield Physician / Court Diplomat / Formation Artisan",
+        "grants": {
+          "known": [
+            "physician",
+            "diplomat",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "physician+diplomat+medium",
+        "name": "Battlefield Physician / Court Diplomat / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "physician",
+            "diplomat",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "physician+artisan+medium",
+        "name": "Battlefield Physician / Formation Artisan / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "physician",
+            "artisan",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "wanderer+diplomat+artisan",
+        "name": "Road-Born Wanderer / Court Diplomat / Formation Artisan",
+        "grants": {
+          "known": [
+            "wanderer",
+            "diplomat",
+            "artisan"
+          ]
+        }
+      },
+      {
+        "id": "wanderer+diplomat+medium",
+        "name": "Road-Born Wanderer / Court Diplomat / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "wanderer",
+            "diplomat",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "wanderer+artisan+medium",
+        "name": "Road-Born Wanderer / Formation Artisan / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "wanderer",
+            "artisan",
+            "medium"
+          ]
+        }
+      },
+      {
+        "id": "diplomat+artisan+medium",
+        "name": "Court Diplomat / Formation Artisan / Spirit Medium of a Previous Life",
+        "grants": {
+          "known": [
+            "diplomat",
+            "artisan",
+            "medium"
+          ]
+        }
+      }
+    ]
+  },
+  "tianxia.subpath.qi.alchemical_cultivator.feature.pill_master": {
+    "source_id": "tianxia.subpath.qi.alchemical_cultivator.feature.pill_master",
+    "name": "Known Field Pill Recipes",
+    "options": [
+      {
+        "id": "mending+iron+clear",
+        "name": "Mending / Iron-Breath / Clear-Meridian",
+        "grants": {
+          "known": [
+            "mending",
+            "iron",
+            "clear"
+          ]
+        }
+      },
+      {
+        "id": "mending+iron+swift",
+        "name": "Mending / Iron-Breath / Swift-Step",
+        "grants": {
+          "known": [
+            "mending",
+            "iron",
+            "swift"
+          ]
+        }
+      },
+      {
+        "id": "mending+iron+still",
+        "name": "Mending / Iron-Breath / Still-Mind",
+        "grants": {
+          "known": [
+            "mending",
+            "iron",
+            "still"
+          ]
+        }
+      },
+      {
+        "id": "mending+clear+swift",
+        "name": "Mending / Clear-Meridian / Swift-Step",
+        "grants": {
+          "known": [
+            "mending",
+            "clear",
+            "swift"
+          ]
+        }
+      },
+      {
+        "id": "mending+clear+still",
+        "name": "Mending / Clear-Meridian / Still-Mind",
+        "grants": {
+          "known": [
+            "mending",
+            "clear",
+            "still"
+          ]
+        }
+      },
+      {
+        "id": "mending+swift+still",
+        "name": "Mending / Swift-Step / Still-Mind",
+        "grants": {
+          "known": [
+            "mending",
+            "swift",
+            "still"
+          ]
+        }
+      },
+      {
+        "id": "iron+clear+swift",
+        "name": "Iron-Breath / Clear-Meridian / Swift-Step",
+        "grants": {
+          "known": [
+            "iron",
+            "clear",
+            "swift"
+          ]
+        }
+      },
+      {
+        "id": "iron+clear+still",
+        "name": "Iron-Breath / Clear-Meridian / Still-Mind",
+        "grants": {
+          "known": [
+            "iron",
+            "clear",
+            "still"
+          ]
+        }
+      },
+      {
+        "id": "iron+swift+still",
+        "name": "Iron-Breath / Swift-Step / Still-Mind",
+        "grants": {
+          "known": [
+            "iron",
+            "swift",
+            "still"
+          ]
+        }
+      },
+      {
+        "id": "clear+swift+still",
+        "name": "Clear-Meridian / Swift-Step / Still-Mind",
+        "grants": {
+          "known": [
+            "clear",
+            "swift",
+            "still"
+          ]
+        }
+      },
+      {
+        "id": "mending+iron+clear+swift",
+        "name": "Mending / Iron-Breath / Clear-Meridian / Swift-Step",
+        "grants": {
+          "known": [
+            "mending",
+            "iron",
+            "clear",
+            "swift"
+          ]
+        }
+      },
+      {
+        "id": "mending+iron+clear+still",
+        "name": "Mending / Iron-Breath / Clear-Meridian / Still-Mind",
+        "grants": {
+          "known": [
+            "mending",
+            "iron",
+            "clear",
+            "still"
+          ]
+        }
+      },
+      {
+        "id": "mending+iron+swift+still",
+        "name": "Mending / Iron-Breath / Swift-Step / Still-Mind",
+        "grants": {
+          "known": [
+            "mending",
+            "iron",
+            "swift",
+            "still"
+          ]
+        }
+      },
+      {
+        "id": "mending+clear+swift+still",
+        "name": "Mending / Clear-Meridian / Swift-Step / Still-Mind",
+        "grants": {
+          "known": [
+            "mending",
+            "clear",
+            "swift",
+            "still"
+          ]
+        }
+      },
+      {
+        "id": "iron+clear+swift+still",
+        "name": "Iron-Breath / Clear-Meridian / Swift-Step / Still-Mind",
+        "grants": {
+          "known": [
+            "iron",
+            "clear",
+            "swift",
+            "still"
+          ]
+        }
+      },
+      {
+        "id": "mending+iron+clear+swift+still",
+        "name": "Mending / Iron-Breath / Clear-Meridian / Swift-Step / Still-Mind",
+        "grants": {
+          "known": [
+            "mending",
+            "iron",
+            "clear",
+            "swift",
+            "still"
+          ]
+        }
+      }
+    ]
   }
 }

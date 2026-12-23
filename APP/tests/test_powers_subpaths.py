@@ -55,7 +55,7 @@ def _swing(f, die):
 
 def test_paid_moves():
     for fid, button, target, mover, cost in (
-            ("cloud_walker.feature.heavenly_leap", "Heavenly Leap", None, ME, 3),
+            ("cloud_walker.feature.heavenly_leap", "Heavenly Leap: Alone to 0,10", None, ME, 3),
             ("kite_cultivator.feature.wind_tether", "Wind Tether", ALLY, ALLY, 2)):
         f = Fight([QI + fid], qi=9)
         who = f.e.state.actors[mover]
@@ -68,7 +68,7 @@ def test_paid_moves():
 def test_self_layer():
     f = Fight([QI + "empyreal_administrator.feature.empyreal_investiture"], qi=9)
     ac = f.me.armor_class + f.e._ac_modifier(f.me)
-    f.me_uses("Empyreal Investiture", ME)
+    f.me_uses("Empyreal Investiture: Empyreal Layer", ME)
     assert f.me.armor_class + f.e._ac_modifier(f.me) == ac + 1
     losses = []
     for new_round in (False, False, True):
@@ -110,7 +110,7 @@ def test_damage_answers():
     assert hp - f.me.current_hp == 10 and f.pool("qi") == 6 and _at(f.me) != before
     hp = f.me.current_hp
     f.foe_hits(20, "COLD")
-    assert hp - f.me.current_hp == 20 and f.pool("qi") == 6, "once a round"
+    assert hp - f.me.current_hp == 10 and f.pool("qi") == 6, "the resistance lasts its minute, at no second price"
 
 
 def test_own_hit_riders():
@@ -203,10 +203,12 @@ def test_hearth():
     script(f.e, [1, 20])
     force_save(f.e, ALLY, "WIS", dc=15, typed=True, condition="frightened", forcer=FOE)
     assert "frightened" not in _conditions(f.ally), "advantage takes the 20"
-    f = Fight([hearth + "carry_the_hearth"], qi=9)
+    f = Fight([hearth + "kindled_hearth", hearth + "carry_the_hearth"], qi=9)
     f.e.state.current_actor_id = ME
+    assert not any("Carry the Hearth" in c.display_name for c in f.e.legal_candidates()), "there is no Hearth yet"
+    _press(f, "Kindled Hearth", "3,6")
     f.me_uses("Carry the Hearth")
-    assert f.pool("qi") == 5
+    assert f.pool("qi") == 4
     losses = []
     for who, die in ((f.ally, 10), (f.foe, 2), (f.foe, 19)):
         f.e.state.current_actor_id = who.entity_id

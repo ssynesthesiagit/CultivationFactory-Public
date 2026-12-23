@@ -1438,64 +1438,63 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 30,
-     "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:73",
-     "origin": "model_v2",
      "follows_owner": true
     },
     {
-     "type": "movement",
-     "mode": "move",
-     "distance_ft": 10,
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:73",
-     "origin": "parser",
-     "deferred": true
+     "type": "state",
+     "name": "court_of_the_awaiting_blade",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "while": "court_of_the_awaiting_blade",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "none",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "on_hit_bonus": null,
+       "dice_by_cl": [
+        [
+         1,
+         14,
+         2,
+         8
+        ],
+        [
+         15,
+         40,
+         3,
+         8
+        ]
+       ],
+       "inherit_damage_type": true
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike",
-     "Read the Tell"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 10,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:73",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": {
@@ -1534,7 +1533,55 @@
    },
    "target": null,
    "text_sha256": "8083c972e93095592a41cb88f31e7535c09de5f27c5fa518e455cfe7293b5f12",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "prepare": {
+      "while": "court_of_the_awaiting_blade",
+      "count": 1,
+      "rows": [
+       {
+        "when": "before",
+        "where": {
+         "subject": "hurt_team"
+        },
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "self",
+          "on": "this Counterstrike",
+          "roll_target": {
+           "kind": "attack",
+           "next": true
+          },
+          "duration": "until_end_of_turn"
+         }
+        ]
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "if_state",
+       "names": [
+        "court_of_the_awaiting_blade"
+       ],
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "self",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true,
+         "optional": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#liver_shot": {
    "effects": [
@@ -1542,45 +1589,19 @@
      "type": "speed",
      "applies_to": "target",
      "becomes": 5,
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:41",
-     "origin": "reviewed"
+     "duration": "until_end_of_its_next_turn"
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Counter",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "speed",
-      "applies_to": "target",
-      "becomes": 5,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:41",
-      "duration": "until_end_of_its_next_turn"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "After your Counterstrike hits",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
@@ -1592,76 +1613,68 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "fa21eb345a8f8e09a306234f018781011651fcdedc7b41824ecfc0a00d7b3fed"
+   "text_sha256": "fa21eb345a8f8e09a306234f018781011651fcdedc7b41824ecfc0a00d7b3fed",
+   "automation_coverage": "FULL",
+   "tags": [
+    "Counter"
+   ]
   },
   "tianxia.talent.retribution.tight_guard_guard": {
    "effects": [
     {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:53",
-     "origin": "model_v2"
+     "type": "on_event",
+     "event": "own_action",
+     "action": "dodge",
+     "self": "shieldless",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "min_cl": 11,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "condition": "state.counterstrike",
+     "on": "self",
+     "self": "shieldless",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "min_cl": 11,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Dodge Action",
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "ac_bonus",
-      "applies_to": "self",
-      "flat": 1,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:53",
-      "origin": "model_v2"
-     },
-     {
-      "type": "ac_bonus",
-      "applies_to": "self",
-      "flat": 1,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:53",
-      "origin": "model_v2",
-      "min_cl": 11
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "Whenever you take the Dodge Action or prepare Counterstrike",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
@@ -1673,86 +1686,21 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "9ef726e0518be02828906cefadb7800f7de695950485f91912cf255b68b3e282"
+   "text_sha256": "9ef726e0518be02828906cefadb7800f7de695950485f91912cf255b68b3e282",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.retribution.violent_pressure_bonus_action_when_preparing_counterstrike": {
-   "effects": [
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "frightened",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_end_of_its_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:54",
-       "origin": "model_v2"
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "One enemy within 30 feet",
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "wis",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:54",
-      "origin": "model_v2",
-      "on_fail": [
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "frightened",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "until_end_of_its_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:54",
-        "origin": "model_v2"
-       }
-      ],
-      "on_success": []
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
-    "economy": "bonus_action",
-    "trigger": "When you prepare Counterstrike",
+    "economy": "passive",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": {
     "kind": "feet",
@@ -1767,68 +1715,62 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "851a8c4b86a4a9d394851b59d88f398c24ea5d6d8acd5d4454c0328933394a9b"
+   "text_sha256": "851a8c4b86a4a9d394851b59d88f398c24ea5d6d8acd5d4454c0328933394a9b",
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Violent Pressure",
+     "state": "counterstrike",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "use_limit": "text:once per target per long rest",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "frightened",
+         "duration": "until_end_of_its_next_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#dug_in_blow": {
    "effects": [
     {
-     "type": "resistance",
+     "type": "resistance_next",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
      "damage_types": [
       "bludgeoning",
       "piercing",
       "slashing"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:39",
-     "origin": "model",
-     "deferred": true
+     "from": "target",
+     "duration": "until_start_of_next_turn"
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "Counter",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "resistance_next",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [
-       "bludgeoning",
-       "piercing",
-       "slashing"
-      ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:39"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "After your Counterstrike hits",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
@@ -1840,87 +1782,53 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "e47bc0a7388ab4187a2c63e050fa972fbf8cacc45aecb586e01e631150350f6a"
+   "text_sha256": "e47bc0a7388ab4187a2c63e050fa972fbf8cacc45aecb586e01e631150350f6a",
+   "automation_coverage": "FULL",
+   "tags": [
+    "Counter"
+   ]
   },
   "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#haymaker": {
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "dex",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:40",
-     "origin": "parser"
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "speech_damaged",
+       "duration": "until_removed"
+      }
+     ],
+     "on_success": []
     },
     {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:40",
-     "origin": "parser",
-     "deferred": true
-    },
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:40",
-     "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:40",
-     "origin": "parser",
-     "deferred": true
+     "type": "on_event",
+     "event": "healed",
+     "on": "enemy",
+     "subject": "speech_damaged",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "speech_damaged"
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Counterstrike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Counter",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "save",
-      "ability": "dex",
-      "dc": "technique_save_dc",
-      "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:40",
-      "on_fail": [
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "condition": "speech_damaged",
-        "duration": "until_removed",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:40"
-       }
-      ],
-      "on_success": []
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "After your Counterstrike hits",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed_text",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
@@ -1932,7 +1840,63 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "ec73ae36a19310e99b5b505f0a30e7f74c6ff09168848ec68775b5e91f5f0896"
+   "text_sha256": "ec73ae36a19310e99b5b505f0a30e7f74c6ff09168848ec68775b5e91f5f0896",
+   "automation_coverage": "FULL",
+   "tags": [
+    "Counter"
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "answers": [
+      {
+       "name": "Haymaker",
+       "free": true,
+       "activation": {
+        "economy": "no_action",
+        "trigger": "When a creature with a damaged voice uses it",
+        "trigger_reading": {
+         "kind": "technique_used",
+         "where": {
+          "by": "enemy",
+          "actor": "speech_damaged",
+          "voice": true
+         }
+        }
+       },
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": 10,
+         "on_fail": [
+          {
+           "type": "fail_act",
+           "of": "technique"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "speech_damaged"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "speech_damaged",
+           "duration": "until_end_of_its_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

@@ -145,7 +145,40 @@
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#needle_through_ten_thousand_guards": {
    "text_sha256": "269476079d0a8ad69674015f610223aba87b6a21c9542f2fbeff3c79301ae09b",
-   "effects": [],
+   "effects": [
+    {
+     "type": "move_then_attack",
+     "distance_ft": "speed",
+     "no_oa": true,
+     "weapon_attack": true,
+     "strike_passed": "pb",
+     "advantage_each": true
+    },
+    {
+     "type": "attack",
+     "attack_kind": "melee weapon",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "weapon_damage": true
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "damage_types": [
+        "piercing",
+        "force"
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -163,11 +196,13 @@
    ],
    "use_limit": "once_per_long_rest",
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   }
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#repositioning_strike": {
    "text_sha256": "ba738128070cb053ef373cb131d9479c2332467f71cf0a8d2e2be51176f827d8",

@@ -208,21 +208,13 @@
    "text_sha256": "1994439da3a2652757e0d342c3e2db7380f1af8792d29260ac43f4383584711a",
    "effects": [
     {
-     "type": "condition",
+     "type": "state",
+     "name": "silken_whip",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "silken_whip",
-     "distance_ft": 0,
-     "on": "",
      "duration": {
       "kind": "hours",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:958",
-     "origin": "reviewed"
+     }
     }
    ],
    "activation": {
@@ -245,7 +237,43 @@
     "amount": 1,
     "concentration": false,
     "kind": "hours"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Silken Whip attack",
+     "state": "silken_whip",
+     "economy": "action",
+     "range": {
+      "kind": "reach",
+      "feet": 15
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning",
+          "slashing",
+          "force"
+         ]
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.paper_cultivator.feature.paper_dragon": {
    "text_sha256": "e3f13d73b8c866029337b420cafe0589706465ebbf3135d607983a90d9a593a4",
