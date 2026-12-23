@@ -161,7 +161,7 @@ export function createFight(sheet, {press, presets}) {
     const turn = actor?.turn, mine = Boolean(turn?.is_current), asked = mine && actor.pending_choice;
     put(turnTitle, looking ? "Looking for the table…" : !actor ? "No fight is open" : mine ? turn.manual ? "Your turn" : "Your turn, played by the table" : "Not this character’s turn");
     put(turnNote, looking ? "" : !actor ? "Checks, saves and skills roll here. The other buttons wait for a fight on the table."
-      : turn.waiting ? "Loading your choices…" : !asked ? "" : asked.prompt ? `Choose ${asked.prompt} on the table first.` : "Answer the question on the table first.");
+      : turn.waiting ? "Loading your choices…" : !asked ? "" : asked.waiting ? asked.waiting : asked.prompt ? `Choose ${asked.prompt} on the table first.` : "Answer the question on the table first.");
     turnNote.classList.toggle("is-asking", Boolean(asked));
     turnNote.classList.toggle("is-loading", Boolean(turn?.waiting));
     endTurn.hidden = !mine;

@@ -682,45 +682,6 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
     return f"Something just happened that {target} can react to."
 
 
-def _choice_summary(prompt: dict, cost: str) -> str:
-    """The plain-language rule for a choice prompt whose printed feature text did not resolve.
-
-    A shared choice transport (``combat/ext/needle.py``'s ``ask``) carries sub-decisions of a printed
-    ability under their own name -- "Tempering Forms", "Reed Quench" -- which are not printed headings, so
-    no rules_text entry matches and the prompt would show "No printed rule summary is available". The
-    decision still knows what it is: the ability, when it is being asked, what each option does, and what
-    it costs. This states those in plain words for a player who knows only basic D&D, and is inert whenever
-    a printed rule summary resolved.
-    """
-    choice = prompt.get("choice") or {}
-    options = choice.get("options") or []
-    if not options:
-        return ""
-    name = str(prompt.get("reaction") or "").strip()
-    when = str(prompt.get("moment") or "").strip()
-    if name and when.lower().startswith(name.lower()):
-        # Drop only the name the first line already states. The rest of the moment is the part that carries
-        # the timing, the number of picks and the duration ("choose one Form until your next turn"), so it
-        # must survive: deleting the whole moment is what made the summary unexplained.
-        when = when[len(name):].lstrip(" :-\u2014").strip()
-    if when and not when.endswith((".", "?", "!")):
-        when += "."
-    if when:
-        when = when[:1].upper() + when[1:]
-    lines = [f"{name} asks you to choose what it does." if name else "This decision asks you to choose what happens."]
-    if when:
-        lines.append(when)
-    lines.append("Your options:")
-    for option in options:
-        label = str(option.get("label") or "").strip()
-        lines.append(f"- {label}" if label else "- (an unnamed option)")
-    pay = re.sub(r"^none$", "no cost", (str(cost or "none").strip().rstrip(".") or "none"))
-    lines.append(f"Cost: {pay}.")
-    if choice.get("allow_decline"):
-        lines.append("You may also decline and skip this.")
-    return "\n".join(lines)
-
-
 def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, definitions: dict, rules: dict) -> dict:
     """Enrich an existing response without changing its answer contract or mechanics."""
     metadata = {}
@@ -826,7 +787,8 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
         # lifting the selection would leave the player a summary of nothing.  The owner's wording is
         # the better of the two, so keep it.
         effect_lines = effect_text(printed)
-    summary = "\n".join(effect_lines[:4]) or _choice_summary(prompt, str(cost))
+    # A choice without printed words is told by its trigger, its cost and its own buttons.
+    summary = "\n".join(effect_lines[:4]) or ("" if offers_options else "No printed rule summary is available for this decision.")
     trigger_data = context.get("choice_trigger") or {}
     has_trigger_provenance = (bool(trigger_data.get("source_definition_id") or trigger_data.get("source_id")
                                   or trigger_data.get("roll_kind") or trigger_data.get("action_name"))
@@ -844,7 +806,7 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
         described_trigger = supplied_trigger or actual_trigger
     result = {**prompt, "reaction": metadata.get("name") or metadata.get("display_name") or prompt["reaction"],
               "trigger": described_trigger,
-              "summary": metadata.get("summary") or metadata.get("display_summary") or summary or "No printed rule summary is available for this decision.",
+              "summary": metadata.get("summary") or metadata.get("display_summary") or summary,
               "cost": str(cost), "table_note": note}
     # The summary comes first in every dialog: limits and full rules add only what it has not said yet.
     said = set(result["summary"].splitlines())

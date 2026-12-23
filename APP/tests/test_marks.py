@@ -128,6 +128,17 @@ def test_block_mark_applies_a_condition_and_the_feed_names_it():
     assert any(row["summary"] == "Lianhui placed the Dream Seed mark on Tang Zhenfeng." for row in feed)
 
 
+def test_an_effect_the_rules_do_not_name_is_told_by_what_caused_it():
+    """The story said "gained Save Against": only a name the Bible prints is one a player can look up."""
+    row = {"event_type": "CONDITION_APPLIED", "event_sequence": 1, "actor_id": "a", "target_ids": ["b"], "source_definition_id": "action:src",
+           "payload": {"condition_id": "condition:typed.save_against", "instance_id": "i",
+                       "gate3_condition_after": {"source_definition_id": "action:src", "data": {}}}}
+    end = {**row, "event_type": "CONDITION_REMOVED", "event_sequence": 2, "payload": {"condition_id": "condition:typed.save_against", "instance_id": "i"}}
+    feed = format_history_feed([row, end], [], pre_state=None, post_state={"actors": {}}, actor_names={"a": "Lianhui", "b": "Tang"},
+                               definition_names={"action:src": "Dream Refinement"})
+    assert [line["summary"].split(";")[0].rstrip(".") for line in feed] == ["Tang is affected by Dream Refinement", "Dream Refinement no longer affects Tang"]
+
+
 def test_re_marking_the_same_creature_refreshes_rather_than_stacks():
     typed = {"effects": [{"type": "mark", "mark": "Dream Seed", "applies_to": "target"}],
              "numbers": {"pb": 4}, "duration": {"kind": "instant"}}

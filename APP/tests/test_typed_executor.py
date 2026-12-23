@@ -5445,6 +5445,13 @@ def test_unarmed_fixed_damage_is_not_sent_to_dice_tray(tmp_path, monkeypatch):
     assert row["groups"] and row["groups"][0]["sides"] == 20
 
 
+def test_a_dropped_d20_is_shown_once():
+    """Every attack with Advantage showed "3 + 15 (15 struck)": the die that does not count is only the struck one."""
+    (row,) = dice_rows([{"roll_id": "r", "kind": "D20", "expression": "1d20+6", "dice": [3, 15], "discarded": [15],
+                         "modifier": 6, "total": 9, "mode": "DISADVANTAGE"}], {}, {})
+    assert ([die["value"] for die in row["groups"]], [die["value"] for die in row["discarded"]]) == ([3], [15])
+
+
 # --- Merged from tests/test_l9_stagger_cost_pairs.py ---
 # Staggering Blow's persisted pair cost must survive the table prompt and reload.
 FEATURE = "tianxia.subpath.body.drunken_fist.feature.staggering_blow"

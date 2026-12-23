@@ -5,7 +5,7 @@
 // Channel "tianxia-tabletop"
 //   sends    sheet-hello, button {button_id, button}, roll {label, expression, result}, settings-pending/-saved/-flushed, sheet-closed
 //   handles  actor (the fight's live state), result {ok, message}, fight-closed, settings-flush
-import {createFight, createVitals, drawChecks} from "./character-sheet.js?v=tablelook1";
+import {createFight, createVitals, drawChecks} from "./character-sheet.js?v=tablerules1";
 import {armTips, h, icon, put} from "./dom.js?v=tablelook1";
 import {playerError, sheetLoadMessage} from "./error-text.js?v=olddata1";
 import {PresetQueue} from "./preset-queue.mjs?v=live-b3";

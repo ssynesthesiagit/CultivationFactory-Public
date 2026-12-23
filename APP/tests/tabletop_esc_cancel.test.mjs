@@ -45,7 +45,9 @@ function harness() {
       body: {classList: {add: (...names) => names.forEach(name => classes.add(name)),
         remove: (...names) => names.forEach(name => classes.delete(name))}}},
     escapeHtml: String, enc: encodeURIComponent, broadcastActors() {}, renderHighlights() {},
-    renderShapePanel() {}, renderActionBar() {}, currentViewer: () => ({ready: true}),
+    renderShapePanel() {}, renderActionBar() {}, currentViewer: () => ({ready: true}), isGMView: () => false,
+    actorById: id => app.state?.presentation?.actors.find(actor => actor.entity_id === id),
+    isOwnedActor: actor => actor?.entity_id === 'hero', openViewerPicker() {},
     modelOwner: (status, actor) => status.modelActor === actor?.entity_id,
     synchronizePresets: async () => {}, toast: message => { throw Error(message); },
     api: async path => { sent.push(path); return {events: []}; },
@@ -59,7 +61,8 @@ function harness() {
   runInNewContext(`let refreshSequence = 0; let deferredMenuRead = null;
     ${source.match(/^const isManualActor = .*$/m)[0]}
     ${source.match(/^const automaticSlot = .*$/m)[0]}
-    ${['hint', 'closeChoice', 'cancelTargeting', 'refuseCoveredView', 'abilityChoiceActive', 'abilityReserved', 'releaseMapPick', 'cancelAbilityChoice',
+    ${source.match(/^const playerOf = .*$/m)[0]}
+    ${['hint', 'answersHere', 'waitingFor', 'otherQuestion', 'closeChoice', 'cancelTargeting', 'refuseCoveredView', 'abilityChoiceActive', 'abilityReserved', 'releaseMapPick', 'cancelAbilityChoice',
       'wireReactionDialog', 'showChoiceDialog', 'askChoice', 'askReactionInput', 'askReactionMenu', 'reactionMenuAnswers', 'reactionMenuRows', 'reactionMenuChoice', 'requestDeferredMenu', 'refresh', 'resumeServerPrompt', 'askReaction', 'pollTable',
       'reconcileRemoteDecision', 'appendReactionAnswer', 'withReactions', 'act', 'actOnce', 'useGroup', 'aimComposedAction', 'autoStep', 'modelTurnNow'].map(piece).join('\n')}
     ${source.slice(source.indexOf('$("#ttViewport").addEventListener("contextmenu"'),
@@ -776,4 +779,24 @@ test('an auto-step saved prompt is reserved: Esc passes an optional rider, requi
       assert.equal(bodies.at(-1).reactions.at(-1).selection, 'DECLINE', 'Esc on an optional saved rider sends Pass');
     }
   }
+});
+
+// The shared rule for every question: it is asked only on the screen of the fighter who must answer it.
+test("another player's question is saved for their screen, and this one waits until they have answered", async () => {
+  const h = harness();
+  const foe = {entity_id: 'foe', display_name: 'Lian Feng', controller: 'MANUAL', active: true};
+  h.app.state.presentation.actors.push(foe);
+  const prompt = {context: {checkpoint: 'HIT', reactor_id: 'foe'}, reaction: 'Parry'}, gathers = [];
+  h.context.api = async (path, options) => {
+    if (path.endsWith('/act')) { gathers.push(Boolean(options.body.gather)); return {status: 'REACTION_REQUIRED', reaction: prompt, events: {}}; }
+    return {events: []};
+  };
+  const pending = h.context.act('strike');
+  await until(() => h.app.waitingReaction);
+  assert.deepEqual(gathers, [true, false], 'the action is saved, so the question reaches the other screen');
+  assert.equal(h.nodes.get('#ttHint').firstChild.textContent, 'Waiting for Lian Feng…');
+  assert.equal(h.app.finishReaction, undefined, 'nothing can be answered here');
+  h.app.waitingReaction.stop({menu: null, pending_action: null});
+  assert.equal(await pending, true, 'the answered action finishes here too');
+  assert.deepEqual(gathers, [true, false], 'no answer was sent from this screen');
 });

@@ -77,6 +77,8 @@ function harness(actors = {}) {
     broadcastActors: () => broadcasts.push(app.pendingChoice ? {...app.pendingChoice} : null),
   };
   const code = [
+    slice('function costNow(prompt)', '// What is asked and what it costs'),
+    'function otherQuestion() { return null; }',
     slice('function moveHeight()', 'function renderHighlights('),
     slice('function renderHighlights(', '// A fresh board selection'),
     slice('async function onCellClick(cell)', 'async function moveTo(move)'),

@@ -420,7 +420,7 @@ def gate(ctx: Any, start: Any, destination: Any) -> bool | None:
         return None
     from .zones import note
 
-    note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} cannot teleport: it stays at ({start.x}, {start.y}).")
+    note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} cannot teleport and stays where it is.")
     return False
 
 

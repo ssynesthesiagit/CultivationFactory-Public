@@ -135,6 +135,9 @@ function harness(prompts) {
   };
   const code = [
     // LIVE renderTokens also calls this helper; these picker fixtures use fog off.
+    slice('const playerOf = ', 'function suspendViewerDialogs()'),
+    slice('function costNow(prompt)', '// What is asked and what it costs'),
+    slice('function otherQuestion()', 'function pendingChoiceText()'),
     slice('function fogGeometry(seen)', '// Invisible or Hidden'),
     slice('function tokenLabels()', '// Lasting zones'),
     slice('function tokenImage(actor)', 'function renderInitiative()'),

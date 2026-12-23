@@ -3644,7 +3644,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     actions, core_rows = _core_modifier_pass([*actions, opportunity], owned, mechanics, primary, pools, automated=set(blocks["automated"]),
                                              foundation_resource=foundation_resource, actor_id=actor_id, numbers=numbers)
     opportunity = next(a for a in actions if a.source_definition_id == opportunity.source_definition_id)
-    actions = [a for a in actions if a.source_definition_id != opportunity.source_definition_id]
+    # Only the reaction uses it: neither the attack nor a version of it with a modifier is an action of one's own turn.
+    actions = [a for a in actions if not (a.parameters.get("typed") or {}).get("opportunity_of")]
     # Existing choice-owner metadata makes the reactor's manual choice visible
     # even when the active creature is controlled by AI.
     paid_owners = {choice["id"]: choice["name"] for action in [*actions, opportunity]

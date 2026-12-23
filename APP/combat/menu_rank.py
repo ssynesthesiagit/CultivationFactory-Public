@@ -322,12 +322,13 @@ def native_scores(combat, engine, known: set[str], *, session=None, candidate_id
     return dict(result)
 
 
-def rank_menu(menu, engine, *, combat=None, known=None, destination_provider=None, session=None):
+def rank_menu(menu, engine, *, combat=None, known=None, destination_provider=None, session=None, refused=()):
     """One presentation seam: preserve full menu, expose ranked slot ids.
 
     SUGGESTED is the engine's existing player-owned Assisted mode. No new
     controller enum, turn automation, legality, or saved-fight data is needed.
     destination_provider is the public VISIONMOVE2 hook (see destination_order).
+    refused: the buttons ("act:<source>") that cannot be used now.
     """
     if not menu or not menu.get("manual") or engine is None or not enabled():
         return
@@ -371,7 +372,8 @@ def rank_menu(menu, engine, *, combat=None, known=None, destination_provider=Non
                     for token in (hidden_id, getattr(hidden, 'display_name', '')):
                         if token:
                             text = text.replace(token, 'an unseen creature')
-            rows.append((key, text, 0))
+            rows.append((key, text, -1 if 'act:' + group['source_definition_id'] in refused
+                         else worth(engine.action_catalog.get(group['source_definition_id']))))
         for option in group.get("options") or []:
             key = option["candidate_id"]
             slots[key] = slot_for(group.get("economy", "ACTION"))
@@ -415,6 +417,18 @@ def rank_menu(menu, engine, *, combat=None, known=None, destination_provider=Non
         slots[movement[0]] = 'Movement'
     menu["ranked_slots"] = bounded_slots([*movement, *ordered], slots)
     menu["turn_mode"] = "Assisted" if menu.get("control_mode") == "SUGGESTED" else "Manual"
+
+
+def worth(action) -> int:
+    """How much an ability does by the compiler's own estimate, before its targets are known. A printed ability
+    without an estimate counts 1; the table's own chores (search, stow, strike a wall) count 0."""
+    if action is None or action.economy == "NONE":
+        return 0
+    parameters = action.parameters or {}
+    if parameters.get("basic"):
+        return 0
+    estimate = int(parameters.get("expected_damage") or 0) + int(parameters.get("rider_utility") or 0)
+    return estimate or int(bool((parameters.get("typed") or {}).get("source")))
 
 
 def tier_from_hostile_effect(expected_damage: int | None, has_target: bool) -> int:

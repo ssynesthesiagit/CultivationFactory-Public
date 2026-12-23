@@ -106,6 +106,19 @@ def test_assisted_top_five_are_across_abilities_per_slot_and_hidden_targets_neve
     assert any(o["candidate_id"] == "hidden-hit" for g in menu["actions"] for o in g["options"])
 
 
+def test_abilities_without_loaded_targets_lead_by_what_they_do(monkeypatch):
+    """"Hold position" and "Drop" led the list: an ability counts by its own estimate before its targets are known."""
+    monkeypatch.setattr(menu_rank, "_CLIENT", _down_client())
+    catalog = {key: SimpleNamespace(economy="ACTION", parameters=parameters) for key, parameters in {
+        "search": {"basic": True}, "ward": {"typed": {"source": "ward"}}, "strike": {"expected_damage": 9}, "far": {"expected_damage": 30}}.items()}
+    engine = _engine()
+    engine.action_catalog = catalog
+    menu = {"manual": True, "actor_id": "p1", "moves": [], "actions": [
+        {"source_definition_id": key, "label": key, "economy": "ACTION", "lazy": True, "options": []} for key in catalog]}
+    TabletopService._rank_menu(menu, engine, known={"p1"}, refused={"act:far": "Out of range"})
+    assert menu["ranked_slots"]["Action"] == ["source:strike", "source:ward", "source:search", "source:far"]
+
+
 def test_assisted_real_table_commit_reload_preserves_mode_and_menu(tmp_path, monkeypatch):
     import time
     from pathlib import Path

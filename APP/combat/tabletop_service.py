@@ -496,6 +496,8 @@ class TabletopService:
                 path.unlink(missing_ok=True)
             else:
                 atomic_write_bytes(path, json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+        if value is not None:  # a saved question reaches every screen; a commit announces itself
+            fight_stream.publish_changed(match_id)
 
     def _next_attempt_id(self, match_id: str, session) -> str:
         """One saved aim's id, deterministic for a saved state and new for each aim.
@@ -1005,7 +1007,8 @@ class TabletopService:
         # offered. Menu CONSTRUCTION (how many groups/options exist per turn) is a
         # separate concern owned by MENUBLOAT (perf/menu-lazy-targets); this is the
         # one marked spot where the two lanes touch the same file.
-        self._rank_menu(menu, engine, combat=self.combat, session=session)
+        unavailable = self._unavailable_reasons(engine, menu, presentation=presentation)
+        self._rank_menu(menu, engine, combat=self.combat, session=session, refused=unavailable)
         if engine is not None:
             # Named terrain painted on the map (owner 2026-09-28; combat/zones.py map_zones): read from the arena, not the
             # fight's state, so it is added here for the table to draw and describe like any other area.
@@ -1093,7 +1096,7 @@ class TabletopService:
             "shapes": shapes,
             # Snapshot reads carry no choice-derived button flags; the full read keeps them.
             "button_states": self._button_states(engine, shapes) if include_menu else {},
-            "unavailable_reasons": self._unavailable_reasons(engine, menu, presentation=presentation),
+            "unavailable_reasons": unavailable,
             # The rules decision used by the tabletop fog. The browser only unions the
             # selected viewers' answers; it does not infer sight from rendered zones.
             "fog_perception": fog_perception,
@@ -1556,7 +1559,8 @@ class TabletopService:
 
     @staticmethod
     def _source_refusal(engine: Any, actor: Any, action: Any) -> str | None:
-        """Why this action as a whole cannot be used now (grip, hands, Martial Focus regain, scene check, rest left)."""
+        """Why this action as a whole cannot be used now (grip, hands, Martial Focus regain, scene check, rest left, reach)."""
+        from .action_legality import no_foe_in_range
         from .carry import explain_grip_choice, explain_weapon_hands
         from .prepared_actions import regain_header_refused
         from .ability_checks import scene_check_unavailable
@@ -1565,7 +1569,8 @@ class TabletopService:
                                        explain_weapon_hands(engine, actor, None, action),
                                        regain_header_refused(engine, actor, action),
                                        scene_check_unavailable(engine, actor, action),
-                                       rest_left_source_unavailable(engine, actor, action))
+                                       rest_left_source_unavailable(engine, actor, action),
+                                       no_foe_in_range(engine, actor, action))
                      if isinstance(text, str) and text.strip()), None)
 
     @staticmethod
@@ -2033,6 +2038,7 @@ class TabletopService:
         if (pending.get('pending_id') or '') != (pending_id or ''):
             raise TabletopError('TABLETOP_STALE', 'That placement is no longer waiting. Refresh the table.', 409)
         self._save_pending_action(match_id, None)
+        fight_stream.publish_changed(match_id)
         return {'status': 'CANCELLED', 'state': self.state(match_id)}
 
     @_notify_driver
@@ -2508,7 +2514,7 @@ class TabletopService:
             # choice was caused by their warhorse's Disengage (HUNT108). Only the trigger's own named action describes
             # this question, so `action` and the clause below are re-derived from it and never from the outer turn.
             action = str(trigger.get("action_name") or definitions.get(trigger.get("source_definition_id") or trigger.get("source_id"), ""))
-            if action and affected and attacker_id:
+            if action and affected and attacker_id and action not in said:
                 said += (f" — {actors.get(attacker_id, attacker_id)} "
                          f"{_uses_phrase(action, affected, actors.get(attacker_id, attacker_id), affected_id=affected_id, actor_id=attacker_id)}.")
             return {

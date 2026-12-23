@@ -7,7 +7,7 @@ from tests.foundation_fight import *
 P = "tianxia.path.spirit_awakening.feature."
 IDS = [P + name for name in ("soulward_response", "spiritual_sense", "mind_spike", "soul_gaze", "domain_pressure", "astral_projection",
                              "soul_vessel", "soul_armor", "spiritual_exorcism", "domain_manifestation", "soul_splitting", "immortal_spirit")]
-FRAGMENT = " from Soul Fragment (5,6)"
+FRAGMENT = " from Soul Fragment (10 ft east of you)"
 MARK = mark_condition_id("Resonance", ME)
 
 

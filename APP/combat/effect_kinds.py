@@ -983,13 +983,14 @@ def move_zone(ctx: Any, eff: dict[str, Any]) -> None:
         return
     zone = min(rows, key=lambda row: (engine.grid.distance_ft(row.center, aim), row.zone_id))
     if eff.get("choose_zone"):
+        from .gate2_engine import _area_label
         from .needle import CHOICE, ask, checkpoint_id
 
         eligible = sorted((row for row in rows if engine.grid.distance_ft(row.center, aim) <= int(eff.get("max_ft") or 30)),
                           key=lambda row: row.zone_id)
         selected = ask(engine, ctx.intent, checkpoint_id(engine, "ROLLING_BLACKOUT_AREA", ctx.actor.entity_id),
             ctx.actor, CHOICE + "rolling_blackout_area", [row.zone_id for row in eligible],
-            labels={row.zone_id: f"{name} centered at ({row.center.x}, {row.center.y})" for row in eligible},
+            labels={row.zone_id: _area_label(row, ctx.actor) for row in eligible},
             preferred=[zone.zone_id], prompt=f"Rolling Blackout: {ctx.actor.display_name} moves Darkness; choose the area to move up to 30 feet")
         if not selected:
             return
@@ -1013,12 +1014,13 @@ def free_feet(ctx: Any, eff: dict[str, Any]) -> None:
 def anchor_area(ctx: Any, eff: dict[str, Any]) -> None:
     """One of the user's own areas of this name now rides with the user."""
     from . import zones
+    from .gate2_engine import _area_label
     from .needle import CHOICE, ask, checkpoint_id
 
     engine, actor = ctx.engine, ctx.actor
     rows = {zone.zone_id: zone for zone in zones.owned(engine, actor, eff["area"]) if zone.trigger_profile.get("anchor_id") != actor.entity_id}
     picked = ask(engine, ctx.intent, checkpoint_id(engine, "anchor_area", actor.entity_id), actor, CHOICE + "anchor_area", sorted(rows),
-                 labels={key: f"{zone.trigger_profile.get('name')} at ({zone.center.x}, {zone.center.y})" for key, zone in rows.items()},
+                 labels={key: _area_label(zone, actor) for key, zone in rows.items()},
                  prompt=f"{ctx.action.display_name}: choose the area that moves with you") if len(rows) > 1 else list(rows)
     if not picked:
         ctx.rider(f"No {eff['area']} of yours to carry.")

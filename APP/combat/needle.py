@@ -183,12 +183,9 @@ def manual_inline_choice_owners(engine: Any) -> tuple[str, ...]:
 def riding_cost(engine: Any, chooser: Any) -> str:
     """The price of the action being resolved right now, as the table reads it.
 
-    This is the *enclosing action's* cost, not the choice's own. A choice asked inside an
-    action commits that action's payment (Spinning Shot's "Expend Martial Focus" is paid by
-    the Barrage primary that asks for the second target), so a choice that pays nothing of
-    its own quotes this rather than reading "none". Read from the same compiled action row
-    the spending code charges, at the moment the choice is raised, while that action is
-    still the one executing.
+    This is the *enclosing action's* cost, not the choice's own. Read from the same compiled
+    action row the spending code charges, at the moment the choice is raised, while that action
+    is still the one executing.
 
     Returns "" when the choice is not riding the chooser's own action -- a choice raised by
     someone else's action, or outside any action -- so those keep the table's default wording
@@ -197,7 +194,7 @@ def riding_cost(engine: Any, chooser: Any) -> str:
     A choice that *does* pay for itself (see alternative_payments.Payment) quotes its own price and
     this one apart; it must never adopt this figure as its own.
 
-    Used by ask() to fill a choice prompt's cost; safe to call from any plugin."""
+    Used by ask() to tell the two apart; safe to call from any plugin."""
     source = getattr(engine, "_active_action_source_id", None)
     if not source:
         return ""
@@ -253,8 +250,7 @@ def ask(engine: Any, intent: Any, checkpoint: str, chooser: Any, choice_id: str,
     Strike's 1 point, Crimson Feast's 2). Passing it states the choice's *own* price, so the
     enclosing action's price is quoted beside it rather than in place of it, and the caller
     pays with ``payment.pay(...)`` -- one object, quoted and spent, so they cannot disagree.
-    With no payment of its own, a choice quotes the action it rides (see :func:`riding_cost`),
-    so it never reads "no cost" for a payment the table is about to make.
+    With no payment of its own, a choice inside the chooser's own action costs nothing more.
     ``automatic_options`` optionally limits a computer-controlled chooser to a subset of
     the offered options. An empty subset selects nobody; human-controlled choosers retain
     the full menu. Preferences only order selections and never restrict the pool.
@@ -308,11 +304,8 @@ def ask(engine: Any, intent: Any, checkpoint: str, chooser: Any, choice_id: str,
 
         context.update(payment.context())
         context["cost"] = separating(riding_cost(engine, chooser), payment.quote())
-    elif "cost" not in context:
-        # The plugin declared no cost of its own, so describe the action this choice is part of.
-        cost = riding_cost(engine, chooser)
-        if cost:
-            context["cost"] = cost
+    elif "cost" not in context and riding_cost(engine, chooser):
+        context["cost"] = "none"  # the action it is part of named its price on its button and has paid it
     # Presentation must describe positions at this pause, before transaction rollback.
     squares = {str(key): square for key, value in (positions or {}).items()
                if (square := _position_dict(value)) is not None}

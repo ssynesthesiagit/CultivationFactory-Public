@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Iterable
 from .history_text import reaction_words, duration_clause, expiry_text, history_name, modifier_text, passive_text, rider_text
-from .condition_names import condition_label
+from .condition_names import condition_label, printed_name
 from .item_uses import DESTROYED
 from .state_events import is_retained_update
 from .feed_brief import brief
@@ -383,6 +383,7 @@ def format_history_feed(
     # Which area is which: any area the caller's state still knows, then every creation
     # event in this window as it is read (see the ZONE_* branches below).
     zones: dict[str, dict[str, Any]] = _state_zones(pre_state, post_state)
+    conditions = {key: row for state in states for key, row in (state.get("conditions") or {}).items()}
     # A map object reads by its printed name ("Wooden door"), not "Map 1": its name is in the record its events carry.
     actor_names = {**{str(row["object"]["object_id"]): _object_name(row["object"]) for row in (event.get("payload") or {} for event in events)
                       if isinstance(row.get("object"), dict) and row["object"].get("object_id")}, **actor_names}
@@ -602,6 +603,7 @@ def format_history_feed(
             if str(payload.get("instance_id") or "") in (concealed_condition_instance_ids or set()):
                 continue
             record = payload.get("gate3_condition_after") or {}
+            conditions[str(payload.get("instance_id"))] = record  # so the line for its end can name it
             data = record.get("data") or {}
             if data.get("hidden"):
                 continue
@@ -622,9 +624,15 @@ def format_history_feed(
             elif condition_id == "condition:typed.size_change" and data.get("reading"):
                 condition_name = str(data.get("label") or "Size change")
                 summary = f"{targets or actor}: {condition_name}. {data['reading']}"
+            elif data.get("object_location"):
+                verb = "holds" if data["object_location"].startswith("hand:") else "carries"
+                condition_line = summary = f"{targets or actor} {verb} {data['item_name']}."
             elif mark:
-                condition_name = f"{mark} mark"
-                summary = f"{actor} placed the {mark} mark on {targets or _actor_name(payload.get('target_id'), actor_names)}"
+                if printed_name(mark):
+                    condition_name = f"{mark} mark"
+                    summary = f"{actor} placed the {mark} mark on {targets or _actor_name(payload.get('target_id'), actor_names)}"
+                else:
+                    condition_line = summary = f"{targets or actor} is affected by {source}"
                 if payload.get("expires_on", record.get("expires_on")) not in (None, "UNTIL_REMOVED"):
                     summary += f"; {duration}"
                 summary += "."
@@ -659,18 +667,30 @@ def format_history_feed(
                     condition = {"condition:typed.no_temp_hp": "cannot gain temporary hit points",
                                  "condition:typed.no_invisible": "cannot become Invisible from ordinary temporary effects"}.get(payload.get("condition_id"), condition)
                     condition = f"{str(data['companion_of']).replace('_', ' ').title()}: {condition}"
-                condition_name = condition
-                summary = f"{actor} applied {condition} to {targets or _actor_name(payload.get('target_id'), actor_names)} ({source}){duration_clause(duration)}."
+                if data.get("companion_of") or printed_name(condition):
+                    condition_name = condition
+                    summary = f"{actor} applied {condition} to {targets or _actor_name(payload.get('target_id'), actor_names)} ({source}){duration_clause(duration)}."
+                else:
+                    condition_line = f"{targets or actor} is affected by {source}"
+                    summary = condition_line + duration_clause(duration) + "."
         elif event_type == "FOOTPRINT_CHANGED":
             summary = str(payload["log"])
         elif event_type == "CONDITION_REMOVED":
-            record = payload.get("gate3_condition_before") or payload.get("gate3_condition_after") or {}
+            record = (payload.get("gate3_condition_before") or payload.get("gate3_condition_after")
+                      or conditions.get(str(payload.get("instance_id"))) or {})
             data = record.get("data") or {}
             if data.get("hidden") or payload.get("concealed"):
                 continue
             condition_id = payload.get("condition_id") or record.get("condition_id")
             mark = _mark_name_from_condition(condition_id)
-            if mark:
+            named = data.get("name") or data.get("label") or mark or condition_label(condition_id)
+            if data.get("object_location"):
+                verb = "holds" if data["object_location"].startswith("hand:") else "carries"
+                condition_line = summary = f"{targets or actor} no longer {verb} {data['item_name']}."
+            elif not (data.get("name") or data.get("label")) and not printed_name(named) and not str(condition_id or "").endswith(_CARRY + _STEALTH):
+                condition_line = f"{_name(record.get('source_definition_id'), definition_names) if record else source} no longer affects {targets or actor}"
+                summary = condition_line + "."
+            elif mark:
                 condition_name = f"{mark} mark"
                 summary = f"The {mark} was removed from {targets or actor}."
             elif str(condition_id or "").endswith(_CARRY):
