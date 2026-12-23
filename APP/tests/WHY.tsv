@@ -67,7 +67,7 @@ APP/tests/test_bible_source.py	typed rows carry pinned Bible lines and costs	APP
 APP/tests/test_builtin_arenas.py	shipped arenas validate, start fighters, replay AI fights	APP/combat/tabletop.py:normalize_map
 APP/tests/test_c12_kind_recipients.py	kind-gated heals exclude undead and constructs correctly	APP/combat/creature_types.py:kind_candidate_allowed
 APP/tests/test_candidate_gm_context.py	creation capture binds sealed candidate cards for GM	APP/character_creation/service.py:candidate_gm_summary
-APP/tests/test_carry.py	dropping gear lightens load and gates weapon attacks	APP/combat/carry.py:speed_limit
+APP/tests/test_carry.py	dropping gear lightens load and gates weapon attacks; magic armour left at home takes the armour it was made from along	APP/combat/carry.py:speed_limit
 APP/tests/test_cat3_p1r_persistence.py	clean character save, reopen, export and import	APP/project_store/service.py:export_project
 APP/tests/test_cat3_p1r_r2_r1_prerequisite_scope.py	talent prerequisites lock creation picks until met	APP/canonical_catalog/service.py:creator_projection_for_initial_creation
 APP/tests/test_cg1_character_creation_modes.py	three creation modes submit, reload and finalize cleanly; building a character leaves the Story's open database alone, so no saved progress is lost	APP/character_creation/service.py:finalize
@@ -113,7 +113,7 @@ APP/tests/test_equal_initial_path_attainment.py	equal initial path attainment co
 APP/tests/test_equipment_armor_class.py	armour dexterity caps shield and strength speed in compile	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_expiry_fixes_data.py	reviewed expiry rows match printed words in authority	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_factory_live_match.py	factory character fights saved match and resumes	APP/combat/gate5_service.py:create_match
-APP/tests/test_fd16_empty_cards.py	no player card renders with empty body	APP/tools/empty_card_inventory.py:inventory
+APP/tests/test_fd16_empty_cards.py	no player card renders with empty body; every effect in the records can be put into words	APP/tools/empty_card_inventory.py:inventory; APP/combat/action_text.py:_outcome
 APP/tests/test_feed_summary.py	default combat log one glanceable entry per action	APP/combat/feed_brief.py:brief
 APP/tests/test_fighter_picker.py	new fight picker lists characters searchably with tokens	owner order 2026-10-04
 APP/tests/test_fight_size.py	ten per side fights place and persist correctly	APP/combat/gate5_service.py:create_match
@@ -382,7 +382,7 @@ APP/tests/test_sysv2_objects.py	map objects take damage by material and size rul
 APP/tests/test_t17_wrap_the_head_cost.py	Wrap the Head reaction charges printed Edge Momentum	APP/combat/typed_reactions.py:on_attack_missed
 APP/tests/test_table_advance.py	learning and forged techniques work at the table	APP/combat/table_advance.py:talent_status
 APP/tests/test_table_speed_automatic.py	warm table commits match cold loads, crashes recover	APP/combat/tabletop_service.py:auto_step
-APP/tests/test_tabletop_activity.py	viewer presence distinguishes polling from player commands	APP/combat/tabletop_service.py:activity
+APP/tests/test_tabletop_activity.py	viewer presence distinguishes polling from player commands; a design or a painting keeps an update waiting	APP/combat/tabletop_service.py:activity; APP/combat/busy.py
 APP/tests/test_tabletop_busy_table.py	busy second window gets plain try-again, not error	APP/combat/tabletop_service.py:auto_step
 APP/tests/test_tabletop_event_sync.py	manual, automatic and model commits share event cursor	APP/combat/tabletop_service.py:events
 APP/tests/test_tabletop_fight_opening_log.py	fight opening log shows initiative and round one	APP/combat/journal_feed.py:retained_history
@@ -465,7 +465,7 @@ APP/static/tabletop/vision.test.mjs	Fog shows perceived and fallen tokens, hides
 APP/static/tabletop/wall-art.test.mjs	Every wall look draws lines, fills, boulders or pillars with unique ids	APP/static/tabletop/wall-art.js:wallLookMarkup/wallPatternDefs/wallLook
 APP/static/tabletop/zones.test.mjs	Zones paint, tooltip, block sight and overlay on table and editor	APP/static/tabletop/zonepaint.js:paintMaterial/paintLayer; vision.js:wallSightCells/lineOfSight; board.js:createBoard; mapeditor-zones.js:previewTerrainZones
 APP/tests/action_tooltip_rules.test.mjs	Action tooltips use printed rules and resolve library button text	APP/static/tabletop/rules.js:rulesTextFor
-APP/tests/action_variants.test.mjs	Action families, variants and chips stay grouped and reachable	APP/static/tabletop/attack-groups.js:renderVariantGroups/groupAttackRows; tabletop.js vm
+APP/tests/action_variants.test.mjs	Tooltips name the ability and the chosen variant	APP/static/tabletop/attack-groups.js:variantActionLabel
 APP/tests/ai_tier_control.test.mjs	AI tier control loads against the tabletop DOM/vm harness	APP/static/tabletop/tabletop.js source harness
 APP/tests/altitude_badge.test.mjs	Altitude badge shows roof-walker and temporary z heights	APP/static/tabletop/tabletop.js via viewer_identity_harness createTableHarness
 APP/tests/altsight.test.mjs	Roof sight, fog shadows and altitude visibility compute	APP/static/tabletop/fog_polygon.js:fogPointVisible/paintFogMask; fog-altitude.js; roof-regions.js
@@ -522,7 +522,7 @@ APP/tests/optdraft_sheet_overlay.test.mjs	draft overlays only its sheet and sync
 APP/tests/option_composition.test.mjs	option draft composes choices locally and rebinds across menu changes	APP/static/tabletop/option-composition.js:OptionDraft; vm-run tabletop.js chooseLocalOption,useGroup,useOptionCandidate
 APP/tests/optionspeed1_sheet_controller_public.test.mjs	targeting choices close, refusals name the cause, augments toggle	APP/static/tabletop/tabletop.js:runButton,useGroup,act,actOnce,pickTarget,onCellClick,cancelTargeting,closeChoice,reconcileOptionDraft,render,refusalFor via declaration/runInNewContext; render_bindings.mjs:renderBindings; viewer-identity.js:resolveViewerIdentity; option-composition.js:draftButtonStates
 APP/tests/owner_ui_contract.test.mjs	hover cards, instant toggles, Escape cancel and pop-out sheet work	APP/static/tabletop/instant-toggle.js:InstantToggles,isInstantToggle; board.js:createBoard; viewer_identity_harness.mjs:functionSource,createTableHarness,tableState,actor; vm-run tabletop.js act,runButton,useGroup,chooseLocalOption,reconcileOptionDraft,cancelMapPick,openSheetFor
-APP/tests/prefight_row_dom.test.mjs	pre-fight rows title their effect, cost and duration	APP/static/tabletop/prefight_row.js:createPrefightRow
+APP/tests/prefight_row_dom.test.mjs	pre-fight rows title their effect, cost and duration; one fold per ability	APP/static/tabletop/prefight_row.js:createPrefightRow/renderPrefightList
 APP/tests/preset_queue.test.mjs	preset edits coalesce, save failures roll back, table actions wait for flush	APP/static/tabletop/preset-queue.mjs:PresetQueue; vm-run tabletop.js synchronizePresets,pendingPresets,act,channel and sheet.js lifecycle via actionPreparationSource/coveredGuard
 APP/tests/reactui2_card.test.mjs	reaction card sorts, binds contexts, and commits or declines answers	APP/tests/reaction_card_harness.mjs:reactionCardHarness; viewer_identity_harness.mjs:functionSource; vm-run tabletop.js appendReactionAnswer,withReactions; askReactionMenu card UI
 APP/tests/resumecancel1_library.test.mjs	cancelled or failed drafts resume only at matching revision	APP/static/app.js:guidedDraftCandidate,gmCharacterLibraryIsResumableDraft (vm load-and-run extracted functions)
@@ -644,4 +644,4 @@ APP/tests/test_powers_yb.py	Hiding, traps, theft, climbing on a bigger foe, Init
 APP/tests/test_powers_yf.py	Darkness, death, sleep, illusion and star powers: hiding in the dark, sleep that ends on damage, halved techniques	APP/authority/bible/02_aspects_of_the_dao/15_dark.md
 APP/tests/test_powers_yd.py	Ground, made walls, metal and wax things, Smoke and Glass answers act as printed, one test per shared rule	APP/combat/terrain_patches.py; APP/combat/zones.py; APP/combat/carry.py; APP/combat/technique_interception.py
 APP/tests/create_draft.test.mjs	The new character page: an art takes the lowest place it fits, AI and dice leave what the player keeps, dropped picks free their place	APP/static/create/draft.js
-APP/tests/test_creation_mind.py	Whatever the local AI writes inside the shape it is given becomes a whole, legal draft; silver buys only what it can pay for	APP/creation/mind.py; APP/creation/walk.py
+APP/tests/test_creation_mind.py	Whatever the local AI writes inside the shape it is given becomes a whole, legal draft; silver buys only what it can pay for; a finished fighter leaves at home what it cannot carry into a fight	APP/creation/mind.py; APP/creation/walk.py; APP/creation/make.py

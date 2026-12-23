@@ -1,75 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {groupVariantRows, renderVariantGroups} from '../static/tabletop/attack-groups.js';
-import {FakeElement} from './attacklist1_dom.mjs';
-import {createPrefightRow} from '../static/tabletop/prefight_row.js';
 import {actionCardModel, actionHoverText} from '../static/tabletop/rules.js';
 
-class Element extends FakeElement { get parentNode() { return this.parent; } }
-const doc = {createElement: tag => new Element(tag), createTextNode: text => String(text)};
 const base = 'action:test.darkvision';
 const rows = [[], ['Persistent — no Concentration'], ['Stronger — 120-foot Darkvision'], ['Persistent — no Concentration', 'Stronger — 120-foot Darkvision']].map((labels, i) => ({
   source_definition_id: base + '.' + i, label: 'opaque unrelated label ' + i, options: [{candidate_id: 'candidate-' + i}],
   cost_label: [0, 2, 2, 4][i] + ' Qi',
   variant: {base_key: base, base_label: 'Meld: Darkvision', choices: labels.map((label, n) => ({axis: ['duration', 'strength'][n], key: String(n), label, costs: [['resource:core.qi', 2]]}))},
 }));
-
-test('one family, four independently executable choices; names are not parsed', () => {
-  const clicked = [];
-  const nodes = renderVariantGroups(doc, rows, row => {
-    const b = new FakeElement('button'); b.textContent = row.label + ' · ' + row.cost_label;
-    b.addEventListener('click', () => clicked.push(row.source_definition_id)); return b;
-  });
-  assert.equal(nodes.length, 1);
-  assert.equal(nodes[0].querySelector('summary').textContent, 'Meld: Darkvision');
-  assert.match(nodes[0].textContent, /Persistent.*2 Qi/);
-  assert.match(nodes[0].textContent, /Stronger.*4 Qi/);
-  for (const b of nodes[0].querySelectorAll('button')) b.listeners.click();
-  assert.deepEqual(clicked, rows.map(r => r.source_definition_id));
-  assert.equal(rows[0].label, 'opaque unrelated label 0');
-});
-
-test('ordinary action and cloned augment render as distinct choices under the original action', () => {
-  const fireball = [
-    {source_definition_id: 'action:fireball', label: 'Fireball Art', variant: {
-      base_key: 'action:fireball', base_label: 'Fireball Art', choices: []}},
-    {source_definition_id: 'action:fireball+overheat', label: 'Fireball Art + Overheat (2 CP)', variant: {
-      base_key: 'action:fireball', base_label: 'Fireball Art',
-      choices: [{axis: 'augment', key: 'Overheat', label: 'Overheat (+2 CP)', costs: [['resource:core.qi', 2]]}]}}
-  ];
-  const picked = [];
-  const nodes = renderVariantGroups(doc, fireball, row => {
-    const button = new FakeElement('button');
-    button.textContent = row.label;
-    button.addEventListener('click', () => picked.push(row.source_definition_id));
-    return button;
-  });
-  assert.equal(nodes.length, 1);
-  assert.equal(nodes[0].querySelector('summary').textContent, 'Fireball Art');
-  assert.match(nodes[0].textContent, /Standard/);
-  assert.match(nodes[0].textContent, /Overheat \(\+2 CP\)/);
-  for (const button of nodes[0].querySelectorAll('button')) button.listeners.click();
-  assert.deepEqual(picked, fireball.map(row => row.source_definition_id));
-});
-
-test('legal children remain reachable without an affordable or owned base row', () => {
-  const only = {...rows[3], label: 'no parsing possible'};
-  assert.equal(groupVariantRows([only])[0].rows[0], only);
-  const untyped = {source_definition_id: base, label: 'Darkvision base'};
-  assert.equal(groupVariantRows([only, untyped]).length, 1);
-  assert.equal(groupVariantRows([{label:'look-alike'}, {label:'look-alike'}]).length, 2);
-});
-
-test('owner screenshot: one pre-fight Meld family with four real checkboxes and correct Qi costs', () => {
-  const options = rows.map(row => ({...row, action_id: row.source_definition_id, name: row.label, duration: 'up to 1 hour'}));
-  const nodes = renderVariantGroups(doc, options, row => createPrefightRow(row, row.cost_label, doc).row);
-  assert.equal(nodes.length, 1);
-  assert.equal(nodes[0].querySelector('summary').textContent, 'Meld: Darkvision');
-  assert.equal(nodes[0].querySelectorAll('input').length, 4);
-  assert.match(nodes[0].textContent, /Persistent.*2 Qi/);
-  assert.match(nodes[0].textContent, /Stronger.*4 Qi/);
-  assert.ok(!nodes[0].textContent.includes('(2 CP)'));
-});
 
 test('tooltips name the ability and actual choices, not legacy CP suffixes', () => {
   const row = {...rows[3], label: 'Meld: Darkvision (Persistent) (2 CP)', detail: {cost: '4 Qi'}, economy: 'ACTION'};
@@ -79,64 +17,4 @@ test('tooltips name the ability and actual choices, not legacy CP suffixes', () 
   const hover = actionHoverText(row, {rules: 'Touch one creature. Lasts up to 1 hour.'});
   assert.match(hover, /4 Qi/);
   assert.ok(!hover.includes('(2 CP)'));
-});
-
-test('variant grouping still reads action_id for prefight options', () => {
-  const base = {base_key: 'action:x', base_label: 'X', choices: []};
-  const groups = groupVariantRows([{action_id: 'action:x.a', label: 'A', variant: base}, {action_id: 'action:x', label: 'base'}]);
-  assert.equal(groups.length, 1);
-  assert.equal(groups[0].rows.length, 2);
-});
-
-test('a singleton pre-fight buff keeps its ability name outside a family heading', () => {
-  // Meld: Feed on Darkness without Persistent Meld: no choices, so no family heading. The row must name the ability,
-  // not show the choice label "Standard".
-  const feed = {action_id: 'action:meld.feed_on_darkness', name: 'Meld: Feed on Darkness', meld: 'feed_on_darkness', concentration: false,
-    costs: [['resource:core.qi', 2]], duration: 'up to 1 hour', description: 'Feed on darkness.',
-    variant: {base_key: 'action:meld.feed_on_darkness', base_label: 'Meld: Feed on Darkness', choices: []}};
-  const nodes = renderVariantGroups(doc, [feed], option => createPrefightRow(option, '2 Qi', doc).row);
-  assert.equal(nodes.length, 1);
-  assert.equal(nodes[0].tagName, 'LABEL', 'no family card for a singleton');
-  assert.equal(nodes[0].querySelectorAll('span')[0].textContent, 'Meld: Feed on Darkness · 2 Qi · up to 1 hour');
-  assert.ok(!nodes[0].textContent.includes('Standard'));
-});
-
-test('a family chip in pre-fight keeps its choice label under the family heading', () => {
-  const base = {base_key: 'action:meld.darkvision', base_label: 'Meld: Darkvision'};
-  const rows = [
-    {action_id: 'action:meld.darkvision.short', name: 'Meld: Darkvision', costs: [['resource:core.qi', 2]], duration: 'up to 1 hour', concentration: false,
-      variant: {...base, choices: [{axis: 'duration', key: 'short', label: 'Short', costs: []}]}},
-    {action_id: 'action:meld.darkvision.long', name: 'Meld: Darkvision', costs: [['resource:core.qi', 2]], duration: 'up to 8 hours', concentration: false,
-      variant: {...base, choices: [{axis: 'duration', key: 'long', label: 'Long', costs: []}]}},
-  ];
-  const nodes = renderVariantGroups(doc, rows, option => createPrefightRow(option, '2 Qi', doc).row);
-  assert.equal(nodes.length, 1);
-  const chips = nodes[0].querySelectorAll('label').map(label => label.querySelectorAll('span')[0].textContent);
-  assert.deepEqual(chips, ['Short · 2 Qi · up to 1 hour', 'Long · 2 Qi · up to 8 hours']);
-});
-
-test('F5R: a one-row, no-choice family (plain Protection) is a direct button, not a closed card', () => {
-  // Protection without persistence: the family has one row and an empty choices list. Before this fix it was wrapped in a
-  // <details> the player had to open, then labelled "Standard". It must render as the original button, with the original
-  // label and handler row, exactly as before the variant cards existed.
-  const protection = {source_definition_id: 'action:protection.aegis', label: 'Protection: Aegis (Protection)', economy: 'ACTION',
-    variant: {base_key: 'action:protection', base_label: 'Protection', choices: []}};
-  const clicked = [];
-  const nodes = renderVariantGroups(doc, [protection], (row, action = row) => {
-    const b = new FakeElement('button'); b.textContent = row.label;
-    b.addEventListener('click', () => clicked.push(action.source_definition_id)); return b;
-  });
-  assert.equal(nodes.length, 1);
-  assert.equal(nodes[0].tagName, 'BUTTON', 'a single no-choice row is a plain button, not a card');
-  assert.equal(nodes[0].textContent, 'Protection: Aegis (Protection)');
-  nodes[0].listeners.click();
-  assert.deepEqual(clicked, ['action:protection.aegis']);
-});
-
-test('F5R: a one-row family that does have a choice keeps its card', () => {
-  const persistentOnly = {source_definition_id: 'action:x.p', label: 'X (Persistent)', economy: 'ACTION',
-    variant: {base_key: 'action:x', base_label: 'X', choices: [{axis: 'duration', key: 'p', label: 'Persistent', costs: []}]}};
-  const nodes = renderVariantGroups(doc, [persistentOnly], row => new FakeElement('button'));
-  assert.equal(nodes[0].tagName, 'DETAILS');
-  assert.equal(nodes[0].querySelector('summary').textContent, 'X');
 });

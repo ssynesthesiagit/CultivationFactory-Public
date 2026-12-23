@@ -12,7 +12,8 @@ from tests.synthetic_printed_rules_support import use_synthetic_printed_rules
 
 NIGHT_SIGHT = "tianxia.talent.stars.night_sight_meridian_bonus_action_1_hour_1_cp"  # 1 Qi, 1 hour, no Concentration
 KARMIC_SIGHT = "tianxia.talent.karma.karmic_sight_action_60_ft_conc_10_min_1_cp"  # 1 Qi, Concentration, up to 10 minutes
-SHEET = _sheet([*DARK, "TAL_DARK_DARKVISION", "TAL_DARK_CLEARSIGHT", NIGHT_SIGHT, KARMIC_SIGHT],
+RAPID_MELD = "tianxia.talent.dark.rapid_meld_cl_5"
+SHEET = _sheet([*DARK, "TAL_DARK_DARKVISION", "TAL_DARK_CLEARSIGHT", NIGHT_SIGHT, KARMIC_SIGHT, RAPID_MELD],
                aspects=["tianxia.aspect.dark", "tianxia.aspect.stars", "tianxia.aspect.karma"])
 
 # Synthetic printed wording for the Melds and the Night-Sight option read by the hover test. Written for this test.
@@ -40,6 +41,7 @@ def test_the_options_are_long_buffs():
     options = {option["name"]: option for option in _compiled()["prefight"]["options"]}
     assert {"Night-Sight Meridian", "Karmic Sight", "Meld: Clearsight", "Meld: Darkvision"} <= set(options)
     assert not any(name.startswith("Darkness") for name in options)  # an area to place is not a buff cast beforehand
+    assert not any(name.startswith("Rapid Meld") for name in options)  # the same Meld cast faster is no second choice before a fight
     assert options["Meld: Clearsight"]["costs"] == [] and options["Meld: Clearsight"]["concentration"] is True
     persistent = options["Meld: Clearsight + Persistent Meld"]
     assert persistent["costs"] == [[QI, 2]] and persistent["concentration"] is False

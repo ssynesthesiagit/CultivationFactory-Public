@@ -3,6 +3,7 @@ import {playerError} from "./error-text.js?v=p20261010-06";
 import {expandTableTexts} from './table-text-pool.js';
 import {checkBuild} from './build-check.js';
 let tokenPromise = null;
+let leaving = false; // the game was updated and this page is about to load again
 
 export function sessionToken() {
   if (!tokenPromise) {
@@ -27,8 +28,9 @@ export async function api(path, options = {}) {
   try { return await request(path, options); }
   catch (error) {
     // The Factory issues a new session token each time it starts; a page opened before a restart still holds the old
-    // one. Fetch the new one and try once more.
-    if (error.status !== 403 || !/session token/i.test(error.diagnosticMessage)) throw error;
+    // one. Fetch the new one and try once more, but not from a page that is leaving: the change would be made and its
+    // answer lost.
+    if (leaving || error.status !== 403 || !/session token/i.test(error.diagnosticMessage)) throw error;
     tokenPromise = null;
     return request(path, options);
   }
@@ -47,7 +49,7 @@ async function request(path, {method, body, raw, contentType} = {}) {
   let text;
   try { text = await response.text(); }
   catch (_error) { throw new ApiError("Response interrupted", "NETWORK_ERROR", 0); }
-  checkBuild(response.headers.get("X-Factory-Build"));
+  leaving = checkBuild(response.headers.get("X-Factory-Build"));
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch (_error) { data = {raw: text}; }
   if (!response.ok) {

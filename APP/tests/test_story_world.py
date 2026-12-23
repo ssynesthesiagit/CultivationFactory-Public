@@ -280,8 +280,13 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     other = born(1)
     lives = call.get("/api/story").json()["lives"]
     assert {life["id"]: life["world"] for life in lives} == {one: 0, other: 1}
-    assert call.get(f"/api/story/lives/{other}").json()["you"]["id"] == other and call.delete(f"/api/story/lives/{other}").json()["ok"]
-    assert [life["id"] for life in call.get("/api/story").json()["lives"]] == [one]
+    assert call.get(f"/api/story/lives/{other}").json()["you"]["id"] == other
+    theirs = table.Table(tmp_path / "story", Sheets(), 1).world  # a character sheet belongs to the life that woke with it, until that life is deleted
+    with theirs.saving():
+        theirs.change(other, data=theirs.thing(other)["data"] | {"project": "theirs"})
+    assert app.state.living_in_story("theirs") == theirs.thing(other)["name"] and not app.state.living_in_story("nobody's")
+    assert call.delete(f"/api/story/lives/{other}").json()["ok"]
+    assert [life["id"] for life in call.get("/api/story").json()["lives"]] == [one] and not app.state.living_in_story("theirs")
     game, land = table.Table(tmp_path, Sheets(), 2), mortal.region("empire")
     with game.world.turn:
         days.go_on(game.world, land, game._embed)

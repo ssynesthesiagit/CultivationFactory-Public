@@ -6,6 +6,7 @@ import re
 import pytest
 
 from app.api import create_app
+from combat.factory_compiler import equipment_list
 from creation import core, mind, sheet
 from creation.walk import Walk
 
@@ -75,3 +76,14 @@ def test_silver_buys_what_it_can_pay_for(catalog_environment):
     assert walk.choices["wielded"] == [sword]
     kit = sheet.starting_kit({**draft, "choices": {**walk.assumed, **walk.choices}}, "x")["resolved"]
     assert [row["name"] for row in kit["items"] if row["source"] == "purchase"] == ["Jian (Straight Sword)"]
+
+
+def test_a_rolled_fighter_leaves_at_home_what_it_cannot_carry(catalog_environment):
+    state = create_app(catalog_environment["settings"]).state
+    rules, table = state.creation.rules(), state.agent_seats.table
+    draft = core.fill(rules, {"id": "x", "level": 8, "power": "heroic", "choices": {"path": ["tianxia.path.body_refining"]}}, seed=2)
+    made = state.creation.make(draft)
+    carried = equipment_list(table.combat._factory_owner_sheet(made))
+    home = table.buttons.get(made)["left_behind"]
+    assert carried["over"] and "treasure_armor" in home and not table.sheet(made)["carrying"]["over"]
+    assert all(row["key"] not in home for row in carried["items"] if row["worn"] or ".weapon." in row["item_id"])
