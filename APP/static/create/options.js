@@ -205,7 +205,7 @@ export function createPicker(title, actions) {
     if (most) both.checked = together ||= picks(tab.slots[0]).length > 1;
     slots = most && together ? [{...tab.slots[0], needs: most, optional: true}] : tab.slots;
     put(hint, tab.hint ?? group.hint ?? "");
-    if (now !== drawn) { drawn = now; redraw(); } else rows.forEach(row => { row.option = byId.get(row.option.id); paintRow(row); });
+    if (now !== drawn) { drawn = now; rows.forEach((row, id) => byId.has(id) || rows.delete(id)); redraw(); } else rows.forEach(row => { row.option = byId.get(row.option.id); paintRow(row); });
     drawTabs();
     drawPlaces();
   }

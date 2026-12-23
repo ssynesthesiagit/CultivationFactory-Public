@@ -12,7 +12,7 @@ from combat import table_advance, table_foundation, table_growth
 from combat.resource_labels import resource_name
 from combat.table_levelup import source
 from factory_authoring import path_access, treasure_armor, treasure_catalog, treasure_weapons
-from factory_authoring.starting_kits import choice_menus, highest_path, item_definition, kit_places
+from factory_authoring.starting_kits import choice_menus, deterministic_kit_coin_cc, highest_path, item_definition, kit_places
 from non_aspect_authority.foundation_features import expression_choice
 from non_aspect_authority.foundation_mechanics import initial_foundation_options, stage_at, verified_foundation_records
 from proficiency_bonus import proficiency_bonus
@@ -324,7 +324,7 @@ class Walk:
         for record_id in self.slot(chapter, name, label, options, why=why, shared="talents", level=cl, **extra):
             self.learn_talent(record_id, cl)
 
-    def stack(self, chapter: str, name: str, label: str, options: list[Option], needs: int, legal: Callable[[list[str]], list[str]], **extra: Any) -> list[str]:
+    def stack(self, chapter: str, name: str, label: str, options: list[Option], needs: int, legal: Callable[[list[str]], list[str]], rolled: int = CAP, **extra: Any) -> list[str]:
         """Several picks, each limited by the ones before it: enchantments of one weapon, purchases from one purse."""
         names = {row["id"]: row["name"] for row in options}
         picked: list[str] = []
@@ -333,7 +333,7 @@ class Walk:
                 picked.append(record_id)
             else:
                 self.dropped.append({"slot": name, "label": label, "id": record_id, "name": names.get(record_id, ""), "why": "No room or budget left for it."})
-        while self.rolls(chapter) and name not in self.wanted and len(picked) < needs and (left := set(legal(picked))):
+        while self.rolls(chapter) and name not in self.wanted and len(picked) < min(needs, rolled) and (left := set(legal(picked))):
             picked.append(self.dice.one([row for row in options if row["id"] in left], lambda row: self.dice.graded(self, row))["id"])
         open_ids = set() if self.quiet else {*legal(picked), *picked}
         return self.show(chapter, name, label, picked, options, needs, lambda key: None if key in open_ids else "No room or budget left for it.", True, None, **extra)
@@ -363,14 +363,31 @@ class Walk:
             name, options = f"kit:{menu['choice_id']}", list(reversed(rows.values()))
             if not self.one_or_ask("gear", name, labels[-1], options):
                 self.assumed[name] = [options[0]["id"]]
+        bought = self.shop(path_id, self.choices["background"][0]) if option[0] == "option_b" else []
         if self.level > 1:
             self.treasures(path_id, self.choices["background"][0])
         # The best weapon is in hand unless the player says which one, or that the hands stay free.
         owned = [key for key, ways in kit_places(self.choices["background"][0], path_id, option[0]).items()
                  if any(number is None or self.choices.get(f"kit:{menu}") == [str(number)] for menu, number in ways)]
+        owned += [key for key in bought if key not in owned and item_definition(key)["category"] == "weapon"]
         self.slot("gear", "wielded", "In hand when a fight begins", [
             *([{"id": "treasure_weapon", "name": "The treasure weapon"}] if self.choices.get("treasure_weapon") else []),
             *({"id": key, "name": item_definition(key)["name"]} for key in owned), {"id": "unarmed", "name": "Bare hands"}], optional=True)
+
+    def shop(self, path_id: str, background_id: str) -> list[str]:
+        """What the silver of a kit without ready gear buys."""
+        goods = {row["id"]: row for row in self.menus.goods}
+        picks = {name[4:]: int(chosen[0]) for name, chosen in {**self.assumed, **self.choices}.items() if name.startswith("kit:")}
+        purse = deterministic_kit_coin_cc(background_id, path_id, "option_b", picks=picks)
+
+        def left(chosen: list[str]) -> int:
+            return purse - sum(goods[key]["price"] for key in chosen if key in goods)
+
+        bought = self.stack("gear", "bought", "Bought with silver", self.menus.goods, 12,
+                          lambda chosen: [key for key, row in goods.items() if key not in chosen and row["price"] <= left(chosen)], rolled=3)
+        if not self.quiet:
+            self.chapters["gear"][-1]["line"] = f"{left(bought) / 10:g} of {purse / 10:g} silver taels left."
+        return bought
 
     def treasures(self, path_id: str, background_id: str) -> None:
         """What the starting budget of a higher level buys: a weapon, armour, wonders and supplies."""

@@ -6,7 +6,7 @@ import re
 import pytest
 
 from app.api import create_app
-from creation import mind
+from creation import core, mind, sheet
 from creation.walk import Walk
 
 
@@ -62,3 +62,16 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
 
         person = mind.imagine(rules, made, heard.append, chapters=["person"])
         assert {slot for slot, picks in person["choices"].items() if picks != made["choices"][slot]} == set()
+
+
+def test_silver_buys_what_it_can_pay_for(catalog_environment):
+    rules = create_app(catalog_environment["settings"]).state.creation.rules()
+    draft = core.fill(rules, {"id": "x", "level": 1, "power": "heroic", "choices": {}}, seed=1)
+    kept = {slot: picks for slot, picks in draft["choices"].items() if slot != "wielded" and not slot.startswith("kit")}
+    dear = [row["id"] for row in rules.menus.goods if row["group"] == "Armour" and row["price"] > 1000]
+    sword = "tianxia.mortal.weapon.jian"
+    walk = Walk(rules, rules.menus, {**draft, "choices": {**kept, "kit": ["option_b"], "bought": [sword, *dear], "wielded": [sword]}})
+    assert walk.choices["bought"] == [sword] and len(walk.dropped) == len(dear) > 0
+    assert walk.choices["wielded"] == [sword]
+    kit = sheet.starting_kit({**draft, "choices": {**walk.assumed, **walk.choices}}, "x")["resolved"]
+    assert [row["name"] for row in kit["items"] if row["source"] == "purchase"] == ["Jian (Straight Sword)"]

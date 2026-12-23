@@ -13,13 +13,13 @@ from character_creation.constructed_arts.forged_technique import _action_type, v
 from character_creation.constructed_arts.forging_authority import load_forging_authority
 from character_creation.starting_proficiency_authority import build_starting_proficiency_choice_contract
 from combat.factory_compiler import TYPED_AUTHORITY
-from combat import table_growth
+from combat import summons, table_growth
 from combat.table_advance import base_abilities
 from combat.table_foundation import fm
 from combat.table_levelup import ROOT
 from factory_authoring import path_access, treasure_armor, treasure_catalog, treasure_weapons
 from factory_authoring.record_display import record_display
-from factory_authoring.starting_kits import path_kit_summary
+from factory_authoring.starting_kits import mundane_goods, path_kit_summary
 from non_aspect_authority.service import COMPACT_TO_CANONICAL
 from rule_files import rule_json
 from stage2.insight_authority import compile_insight_stage2_authority
@@ -36,7 +36,6 @@ SCORE_RISES = [{"id": f"{key}:{plus}", "name": f"{path_keys.ABILITY_NAMES[key]} 
 
 # What an art is for: the first kind whose effects it has.
 PURPOSES = (
-    ("Summon", {"summon"}),
     ("Heal", {"healing", "stabilize", "soul_return", "heal_to_half"}),
     ("Attack", {"attack", "damage", "extra_damage", "granted_weapon_attack", "damage_modifier", "periodic_damage_state"}),
     ("Protect", {"ac_bonus", "resistance", "temp_hp", "negate_attack", "immunity", "hold_at_1hp", "damage_reduction", "remove_condition", "redirect_miss"}),
@@ -128,9 +127,19 @@ def does_line(text: str) -> str:
     return line("\n".join(says)) or line(text)
 
 
+@lru_cache(maxsize=1)
+def allies() -> set[str]:
+    """Every ability that brings a creature onto the board, with the printed entry it is part of."""
+    sources = summons.rules()["sources"]
+    found = {source.get("ability") or key for key, source in sources.items()} | {"BEASTMASTERY_BASE_TAMER_PACKAGE", "BEASTMASTERY_BASE_RIDER_PACKAGE"}
+    return found | {key.partition("#")[0] for key in found}
+
+
 def purpose(record_id: str, text: str) -> str:
     mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
     row = mechanics.get(record_id) or {}
+    if record_id in allies():
+        return "Summon"
     found: set[str] = set()
     for part in (row, *(mechanics[key] for key in row.get("split_into") or [])):
         _effect_types([part.get(key) for key in ("effects", "options", "while_active", "answers")], found)
@@ -185,6 +194,9 @@ class Menus:
         self.talents_of: dict[str, list[str]] = {}
         for option in self.talent_options:
             self.talents_of.setdefault(self.talents[option["id"]]["aspect"], []).append(option["id"])
+        for row in self.aspects:
+            if level := self._allies_from(row["id"]):
+                row["line"] = f"Brings allies onto the board{f' from level {level}' if level > 1 else ''}. {row['line']}"
         self.insights = {
             row["canonical_insight_id"]: {"record": row, "option": {"id": row["canonical_insight_id"], "name": row["display_name"], "line": insight_line(row)}}
             for row in rules.catalog.list_insights(include_full=True)["records"] if row["selectable"]
@@ -229,6 +241,14 @@ class Menus:
             found.update({row[key]: row for name, key in lists.items() for row in table[name]})
         return found
 
+    def _allies_from(self, aspect_id: str) -> int | None:
+        """The level from which an Aspect gives companions that stay: by its base abilities, or as one that starts the fight beside you."""
+        if allies() & set(base_abilities(aspect_id, rule_json(TYPED_AUTHORITY)["mechanics"])):
+            return 1
+        stay = {key.partition("#")[0] for key, source in summons.rules()["sources"].items() if source.get("arrives", "start") == "start"}
+        first = min((self.talents[key]["minimum"] for key in self.talents_of.get(aspect_id, ()) if key in stay), default=None)
+        return first if first and first <= 5 else None
+
     @staticmethod
     def _aspect_group(aspect_id: str) -> str:
         entry = path_access.access()[aspect_id]
@@ -266,6 +286,15 @@ class Menus:
 
     def kits(self, path_id: str) -> list[dict[str, Any]]:
         return [{"id": key, "name": name, "line": path_kit_summary(path_id, key)} for key, name in (("option_a", "Ready gear"), ("option_b", "Silver to spend"))]
+
+    @cached_property
+    def goods(self) -> list[dict[str, Any]]:
+        """What silver buys: weapons, armour and shields first, then everything else."""
+        groups = {"weapon": "Weapons", "armor": "Armour", "shield": "Shields", "focus": "Focuses"}
+        rows = [{"id": row["item_id"], "name": row["name"], "group": groups.get(row["category"], "Other goods"), "price": row["price_cc"],
+                 "line": " ".join(filter(None, [f"{row['price_display']}.", weapon_line(row), f"Armor Class {row['armor_class']}." if row.get("armor_class") else ""]))}
+                for row in mundane_goods()]
+        return sorted(rows, key=lambda row: ([*groups.values(), "Other goods"].index(row["group"]), row["name"]))
 
     @lru_cache(maxsize=1)
     def foundations(self) -> list[dict[str, Any]]:
