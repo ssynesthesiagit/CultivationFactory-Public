@@ -674,7 +674,6 @@ class PortableCharacterPackageService:
             raise FoundryError("PORTABLE_CHARACTER_SOURCE_MISSING", "The sealed Command 5 candidate or canonical project export is missing.")
         with zipfile.ZipFile(candidate_zip) as zf:
             candidate_manifest = json.loads(zf.read("PACKAGE_MANIFEST.json")) if "PACKAGE_MANIFEST.json" in zf.namelist() else {}
-            mortal_candidate = candidate_manifest.get("build_profile") == "MORTAL_LEVEL0_CANDIDATE"
             files = {i.filename: zf.read(i.filename) for i in zf.infolist() if not i.is_dir() and i.filename not in {"PACKAGE_MANIFEST.json", "SHA256SUMS.txt"}}
             if LEGACY_GM_MODEL_NAME not in zf.namelist():
                 raise FoundryError(
@@ -727,15 +726,8 @@ class PortableCharacterPackageService:
         # containers.  The portable root is the only place where the typed
         # none/resource/state containers are normalized for display.
         source_model_bytes = _canon(gm2_model)
-        if mortal_candidate:
-            # The existing exporter owns archive assembly, while the mortal
-            # adapter intentionally carries only the level-0 source fields;
-            # the full CL1+ display projection would invent Path/combat data.
-            display_model = copy.deepcopy(gm2_model)
-            display_view = copy.deepcopy(original_view)
-        else:
-            display_model = _normalise_display_container(gm2_model)
-            display_view = _normalise_display_container(normalize_view(display_model))
+        display_model = _normalise_display_container(gm2_model)
+        display_view = _normalise_display_container(normalize_view(display_model))
         files[GM_MODEL_NAME] = _canon(display_model)
         files[GM_VIEW_NAME] = _canon(display_view)
         files[source_model_member] = source_model_bytes
@@ -802,7 +794,7 @@ class PortableCharacterPackageService:
             "event_head_hash": project_manifest["latest_event_hash"], "replay_state_hash": project_manifest["state_hash"],
             "content_lock_hash": project_manifest["content_lock_hash"], "canonical_project_hash": project_manifest["canonical_project_hash"],
             "source_command5_candidate_sha256": sha256_file(candidate_zip),
-            "build_profile": "MORTAL_LEVEL0_SOURCE_VALIDATED" if mortal_candidate else "CHARACTER_GM_MODEL",
+            "build_profile": "CHARACTER_GM_MODEL",
             "typed_choice_snapshot_sha256": (gm2_model.get("metadata") or {}).get("typed_choice_snapshot_sha256"),
             "canonical_project_export": PROJECT_MEMBER,
             "canonical_project_export_sha256": sha256_file(project_export),
@@ -828,18 +820,6 @@ class PortableCharacterPackageService:
             "native_or_interactive_acceptance": "NOT_RUN", **copy.deepcopy(combat_fields),
             "created_at": project_doc.get("updated_at") or project_doc.get("created_at"), "files": [],
         }
-        if mortal_candidate:
-            level0_authority = candidate_manifest.get("level0_authority")
-            source_producer = candidate_manifest.get("source_producer")
-            if not isinstance(level0_authority, dict) or not isinstance(source_producer, dict):
-                raise FoundryError(
-                    "MORTAL_LEVEL0_CANDIDATE_AUTHORITY_MISSING",
-                    "A mortal candidate must carry its creator-owned authority binding.",
-                )
-            manifest.update({
-                "level0_authority": copy.deepcopy(level0_authority),
-                "source_producer": copy.deepcopy(source_producer),
-            })
         for name, data in sorted(files.items()):
             manifest["files"].append({"path": name, "sha256": sha256_bytes(data), "bytes": len(data)})
         files["PACKAGE_MANIFEST.json"] = _canon(manifest)
@@ -899,16 +879,8 @@ class PortableCharacterPackageService:
                     disposition = "IDENTICAL" if existing_identity == expected else "CONFLICT"
         environment_ready = bool(environment and environment["portable_import"]["ready"])
         blocking = list((environment or {}).get("blocking_reasons") or [])
-        opening_only = manifest.get("build_profile") == "MORTAL_LEVEL0_SOURCE_VALIDATED"
-        if opening_only:
-            blocking.insert(0, {
-                "code": "MORTAL_LEVEL0_OPENING_ONLY",
-                "message": "This valid mortal level-0 package is available through the server-owned /opening route; ordinary Character import requires a complete project package.",
-            })
-        can_import = not opening_only and disposition != "CONFLICT" and environment_ready
-        if opening_only:
-            owner_message = "Valid mortal level-0 package. Use the server-owned /opening route; ordinary Character Import requires a complete project package."
-        elif disposition == "CONFLICT":
+        can_import = disposition != "CONFLICT" and environment_ready
+        if disposition == "CONFLICT":
             owner_message = "A different character package already uses this project ID. Import is blocked."
         elif not environment_ready:
             reason = "; ".join(str(item.get("message") or item.get("code")) for item in blocking) or "Product bootstrap is incomplete."
@@ -1038,12 +1010,6 @@ class PortableCharacterPackageService:
             raise RuntimeError("A Database is required for Factory import.")
         audit = self.audit(package)
         manifest = audit["manifest"]
-        if manifest.get("build_profile") == "MORTAL_LEVEL0_SOURCE_VALIDATED":
-            raise FoundryError(
-                "MORTAL_LEVEL0_OPENING_ONLY",
-                "This valid mortal level-0 package is available through the server-owned /opening route; ordinary Character import requires a complete project package.",
-                status_code=409,
-            )
         product_readiness = ProductReadinessService(self.db).report()
         if not product_readiness["portable_import"]["ready"]:
             raise FoundryError(

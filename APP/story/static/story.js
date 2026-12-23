@@ -1,0 +1,366 @@
+const page = document.querySelector("#page");
+const HOURS = [["卯", "Rabbit", 5], ["辰", "Dragon", 7], ["巳", "Snake", 9], ["午", "Horse", 11], ["未", "Goat", 13], ["申", "Monkey", 15],
+  ["酉", "Rooster", 17], ["戌", "Dog", 19], ["亥", "Pig", 21], ["子", "Rat", 23], ["丑", "Ox", 1], ["寅", "Tiger", 3]];
+const TITLES = new Set("auntie uncle clerk sergeant steward old young master mister madam lady lord captain elder brother sister inspector doctor the and house hall".split(" "));
+const wide = matchMedia("(min-width: 861px)");
+let token, home, view, tab = "you", card = null, older = [], playing = 0, atEnd = true;
+
+// Small tools
+
+function el(tag, props = {}, ...inside) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (key in node && key !== "list") node[key] = value;
+    else node.setAttribute(key, value);
+  }
+  node.append(...inside.flat(9).filter(one => one !== null && one !== undefined && one !== false));
+  return node;
+}
+const icon = name => {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "icon"); svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = `<use href="#${name}"></use>`;
+  return svg;
+};
+const button = (text, onclick, className = "") => el("button", { type: "button", className, onclick }, text);
+
+async function call(path, body, method = "POST") {
+  const options = body === undefined ? {} : { method, headers: { "content-type": "application/json", "x-foundry-token": token }, body: JSON.stringify(body) };
+  const answer = await fetch(`/api/story${path}`, options);
+  const data = await answer.json().catch(() => ({}));
+  if (!answer.ok) throw new Error(typeof data.detail === "string" ? data.detail : data.detail?.message || "The Factory did not accept that. Reload the page and try again.");
+  return data;
+}
+
+// The game master
+
+async function showMasters() {
+  const { chosen, masters } = await call("/masters");
+  const now = masters.find(one => one.id === chosen);
+  document.querySelector("#master-name").textContent = `Game master: ${now.name}`;
+  const pick = one => el("button", { type: "button", className: "master", ariaPressed: String(one.id === chosen), onclick: async () => { await call("/masters", { id: one.id }, "PUT"); showMasters(); } },
+    el("strong", {}, one.name), el("span", {}, one.about), el("span", {}, one.ready ? "Ready" : one.local ? "Not running" : "Not installed"));
+  document.querySelector("#master-list").replaceChildren(...masters.map(pick), el("p", {}, "Accounts are for playing alone. With friends, use a local one."));
+}
+
+// The threshold
+
+function threshold() {
+  view = null;
+  document.body.dataset.view = "threshold";
+  document.querySelector("#rail-place").hidden = document.querySelector("#hours").hidden = true;
+  const empire = home.regions[0];
+  const living = home.lives.filter(one => one.state !== "dead"), dead = home.lives.filter(one => one.state === "dead");
+  const life = one => el("li", {}, el("a", { className: "life", href: `#${one.id}` },
+    el("span", { className: "hanzi", lang: "zh-Hant" }, one.hanzi), el("span", { className: "life-text" }, el("strong", {}, one.name),
+      el("span", {}, one.state === "dead" ? `${one.background}. Died at ${one.place}.` : `${one.background}, at ${one.place}`),
+      one.last && one.state !== "dead" && el("span", { className: "life-last" }, one.last))));
+  page.replaceChildren(
+    ...(living.length ? [el("section", { className: "lives" }, el("h1", {}, "Go on with a life"), el("ul", {}, living.map(life)))] : []),
+    el("section", { className: "doors" },
+      el(living.length ? "h2" : "h1", {}, living.length ? "Begin another" : "Where are you born?"),
+      el("div", { className: "door-row" },
+        el("article", { className: "door open" }, el("div", { className: "gate", ariaHidden: "true" }),
+          el("div", { className: "door-text" }, el("h3", {}, `${empire.name}, ${empire.native}`), el("p", {}, empire.line),
+            el("p", { className: "muted" }, `Its trial belongs to the ${empire.sect}.`), button("Be born here", () => birth(), "primary"))),
+        home.regions.slice(1).map(one => el("article", { className: "door" }, el("p", { className: "hanzi", lang: "zh-Hant" }, el("span", {}, one.hanzi)),
+          el("div", { className: "door-text" }, el("h3", {}, one.name), el("p", {}, one.line), el("p", { className: "muted" }, "Opens later")))))),
+    ...(dead.length ? [el("section", { className: "lives the-dead" }, el("h2", {}, "The dead"), el("ul", {}, dead.map(life)))] : []));
+  scrollTo(0, 0);
+}
+
+// The birth: a mortal drawn at random, on the form every candidate carries
+
+async function birth(background = "") {
+  const life = await call(`/draw?region=empire${background ? `&background=${encodeURIComponent(background)}` : ""}`);
+  document.body.dataset.view = "birth";
+  const name = el("input", { id: "name", value: life.name, maxLength: 40, autocomplete: "off", spellcheck: false });
+  const beside = el("select", { id: "beside" }, el("option", { value: "" }, "Alone"),
+    home.lives.filter(one => one.state !== "dead" && one.trial === "waiting").map(one => el("option", { value: one.party }, `Beside ${one.name}`)));
+  const kinds = el("select", { id: "background", onchange: event => birth(event.target.value) }, el("option", { value: "" }, "Any background"),
+    home.backgrounds.map(one => el("option", { value: one, selected: one === background }, one)));
+  const wrong = el("p", { className: "wrong", role: "alert" });
+  const begin = button("Begin this life", async () => {
+    slip.classList.add("stamped");
+    begin.disabled = again.disabled = true;
+    try {
+      const [made] = await Promise.all([call("/lives", { life: { ...life, name: name.value.trim() || life.name }, party: Number(beside.value) || null }), new Promise(done => setTimeout(done, 700))]);
+      location.hash = made.player;
+    } catch (problem) { wrong.textContent = problem.message; begin.disabled = again.disabled = false; slip.classList.remove("stamped"); }
+  }, "primary");
+  const again = button("Draw another life", () => birth(kinds.value));
+  const field = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
+  const slip = el("section", { className: "slip", ariaLabel: "Trial candidate slip" },
+    el("div", { className: "slip-name", lang: "zh-Hant", ariaHidden: "true" }, [...life.hanzi].map(one => el("span", {}, one))),
+    el("div", { className: "slip-form" },
+      el("h2", {}, "Trial candidate slip"),
+      el("label", { htmlFor: "name" }, "Name", name), el("p", { className: "slip-meaning" }, `Means ${life.meaning}`),
+      el("dl", {}, field("Age", life.age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field("Reason for climbing", life.reason)),
+      el("div", { className: "seal", lang: "zh-Hant", ariaHidden: "true" }, el("span", {}, "准"), el("span", {}, "考"))));
+  const mod = score => { const bonus = Math.floor((score - 10) / 2); return bonus < 0 ? `−${-bonus}` : `+${bonus}`; };
+  page.replaceChildren(el("section", { className: "birth" },
+    el("div", { className: "birth-head" }, el("h1", {}, "You are born a mortal"), el("p", {}, "Nobody chooses this part. Take the life on the slip, or draw another.")),
+    slip,
+    el("div", { className: "birth-facts" },
+      el("ul", { className: "scores" }, Object.entries(life.abilities).map(([key, score]) => el("li", {}, el("span", {}, key), el("strong", {}, mod(score)), el("span", {}, score)))),
+      el("dl", {}, field("Hit points", life.max_hp), field("Trained in", life.trained.join(", ")),
+        field(`Insight: ${life.insight.name}`, life.insight.text), field("Carries", life.equipment.join(", ")))),
+    el("div", { className: "birth-how" }, el("label", { htmlFor: "background" }, "Background", kinds), el("label", { htmlFor: "beside" }, "Start", beside)),
+    el("div", { className: "birth-act" }, wrong, again, begin)));
+  scrollTo(0, 0);
+}
+
+// The play page
+
+async function play(player) {
+  const mine = ++playing;
+  older = []; card = null; tab = "you";
+  try { view = await call(`/lives/${player}`); } catch { location.hash = ""; return; }
+  document.body.dataset.view = "play";
+  const box = el("textarea", { id: "say", rows: 1, placeholder: "What do you do?", ariaLabel: "What you do or say", enterKeyHint: "send", oninput: grow,
+    onkeydown: event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); send("you"); } } });
+  page.replaceChildren(
+    el("section", { className: "story", id: "story" }, el("div", { className: "scroll", id: "scroll" }, el("div", { className: "lines", id: "lines" }), el("div", { className: "now", id: "now" })),
+      el("div", { className: "act", id: "act" }, el("p", { className: "wrong", id: "wrong", role: "alert" }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
+        el("div", { className: "act-row" }, button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Climb at the bell"), el("button", { className: "primary" }, "Act"))), el("div", { id: "instead", hidden: true }))),
+    el("aside", { className: "side", id: "side", ariaLabel: "Character, place and journal" }));
+  const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (atEnd) scroll.scrollTop = scroll.scrollHeight; });
+  scroll.addEventListener("scroll", () => { atEnd = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 140; });
+  for (const each of [scroll, ...scroll.children]) keep.observe(each);
+  show(); bottom();
+  if (wide.matches) box.focus();
+  let seen = -1;
+  while (mine === playing) {
+    let live;
+    try { live = await call(`/lives/${player}/live?seen=${seen}`); } catch { await new Promise(done => setTimeout(done, 3000)); continue; }
+    if (mine !== playing) return;
+    if (live.turn === seen) continue;
+    const settled = seen >= 0 && !live.busy;
+    seen = live.turn;
+    if (live.error) { wrong(live.error); if (live.lost && !box.value) { box.value = live.lost; grow(); } }
+    if (settled) { view = await call(`/lives/${player}`); show(); }
+    now(live);
+  }
+}
+
+function grow() { const box = document.querySelector("#say"); box.style.height = "auto"; box.style.height = `${box.scrollHeight + 2}px`; }
+function wrong(text) { document.querySelector("#wrong").textContent = text; }
+function bottom() { const box = document.querySelector("#scroll"); atEnd = true; box.scrollTop = box.scrollHeight; }
+
+async function send(kind, text = document.querySelector("#say").value.trim()) {
+  const box = document.querySelector("#say");
+  if (!text && (kind === "you" || kind === "ask")) return box.focus();
+  wrong("");
+  if (!wide.matches) { box.blur(); lower(); } // the answer needs the room the keyboard or the sheet takes
+  try {
+    await call(`/lives/${view.you.id}/turn`, { text, kind });
+    box.value = ""; grow(); bottom();
+  } catch (problem) { wrong(problem.message); }
+}
+
+/** Put words in the composer for the player to finish. */
+function suggest(text) {
+  const box = document.querySelector("#say");
+  box.value = text; grow(); box.focus(); box.setSelectionRange(text.length, text.length);
+  lower();
+}
+
+function show() {
+  document.querySelector("#lines").replaceChildren(...(view.more && !older.done ? [button("Show what came before", before, "quiet")] : []), ...drawn([...older, ...view.lines]));
+  rail(); composer(); side();
+}
+
+async function before() {
+  const box = document.querySelector("#scroll"), from = box.scrollHeight - box.scrollTop;
+  const { lines } = await call(`/lives/${view.you.id}?before=${(older[0] || view.lines[0]).id}`);
+  const done = lines.length < 60;
+  older = [...lines, ...older]; older.done = done;
+  show(); box.scrollTop = box.scrollHeight - from;
+}
+
+/** The transcript as elements; small changes that follow each other share one line. */
+function drawn(lines) {
+  const out = [];
+  for (const line of lines) {
+    if (line.kind === "gm") out.push(passage(line.text));
+    else if (line.kind === "you") out.push(said(line.who, line.text));
+    else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
+    else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
+    else if (line.kind === "roll") out.push(rolled(line.data));
+    else if (line.data?.type === "go") out.push(el("p", { className: "arrive" }, line.text));
+    else {
+      const mark = el("span", { className: `mark ${line.data?.type || ""}` }, line.data?.type === "death" ? `${line.text} (rolled ${line.data.die})` : line.text);
+      if (out.at(-1)?.className === "marks") out.at(-1).append(mark); else out.push(el("p", { className: "marks" }, mark));
+    }
+  }
+  return out;
+}
+const passage = text => el("div", { className: "passage" }, ...prose(text));
+const said = (who, text) => el("p", { className: "said" }, view.others.length ? el("strong", {}, `${[view.you, ...view.others].find(one => one.id === who)?.name || ""} `) : null, text);
+function rolled(roll) {
+  return el("div", { className: `roll ${roll.passed ? "passed" : "failed"}` }, el("span", { className: "die" }, icon("die"), el("b", {}, roll.kept)),
+    el("p", {}, el("strong", {}, `${roll.skill} ${roll.total}, needed ${roll.dc}. ${roll.passed ? "Success." : "Failure."}`), " ",
+      roll.text.split("At stake: ")[1], roll.dice.length > 1 ? ` Rolled ${roll.dice.join(" and ")} with ${roll.edge}.` : ""));
+}
+
+/** Paragraphs in which every person, place and thing you know can be opened. */
+function prose(text) {
+  const names = known();
+  const find = names.size && new RegExp(`(?<![\\p{L}\\p{N}])(${[...names.keys()].sort((a, b) => b.length - a.length).map(one => one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}])`, "gu");
+  return text.split(/\n\s*\n|\n/).filter(part => part.trim()).map(part => {
+    const line = el("p");
+    let from = 0;
+    if (find) for (const hit of part.matchAll(find)) {
+      line.append(part.slice(from, hit.index), el("button", { type: "button", className: "name", onclick: () => open(names.get(hit[0])) }, hit[0]));
+      from = hit.index + hit[0].length;
+    }
+    line.append(part.slice(from));
+    return line;
+  });
+}
+function known() {
+  if (view.names) return view.names;
+  const names = new Map(), parts = new Map();
+  for (const one of view.known) {
+    if (one.kind === "item" && !one.name.includes(" ")) continue; // a "blanket" in the prose is rarely that blanket
+    names.set(one.name, one.id);
+    if (one.kind === "person") for (const part of one.name.split(" ")) if (part.length > 2 && !TITLES.has(part.toLowerCase())) parts.set(part, parts.has(part) ? 0 : one.id);
+  }
+  for (const [part, id] of parts) if (id && !names.has(part)) names.set(part, id);
+  return view.names = names;
+}
+
+function now(live) {
+  const inside = [];
+  if (live.busy) {
+    if (live.you) inside.push(live.kind === "ask" ? el("p", { className: "said aside" }, live.you) : said(live.who, live.you));
+    inside.push(...live.rolls.map(rolled));
+    inside.push(live.text ? passage(live.text) : el("p", { className: "thinking" }, live.kind === "open" ? "The game master is setting the scene" : live.rolls.length ? "The game master is seeing it through" : "The game master is deciding"));
+  }
+  document.querySelector("#now").replaceChildren(...inside);
+  for (const each of document.querySelectorAll("#composer button, #instead button")) each.disabled = Boolean(live.busy);
+}
+
+/** What stands in place of the composer when this character cannot act. */
+function composer() {
+  const you = view.you, instead = document.querySelector("#instead");
+  let inside = null;
+  if (you.state === "dead") inside = [el("p", {}, `${you.name} is dead. The world keeps what they did.`), button("Begin another life", () => { location.hash = ""; }, "primary")];
+  else if (you.dying) inside = [el("p", {}, `${you.name} is dying. Each roll of 10 or more is a success. Three successes and the bleeding stops, three failures and this life is over.`),
+    el("p", { className: "tally" }, `Successes ${you.dying.good} of 3. Failures ${you.dying.bad} of 3.`), button("Hold on", () => send("cling", ""), "primary")];
+  else if (you.trial === "at the gate") inside = [el("p", {}, `The bell has rung, and ${you.name} stands on the Stair. The trial is the next part to be built. This life waits here and goes on from this step.`), button("Back to the threshold", () => { location.hash = ""; })];
+  document.querySelector("#composer").hidden = Boolean(inside);
+  document.querySelector("#climb").hidden = !view.gate;
+  instead.hidden = !inside;
+  instead.replaceChildren(...(inside || []));
+}
+
+function rail() {
+  const { place, clock, hour, you } = view;
+  const spot = document.querySelector("#rail-place"), hours = document.querySelector("#hours");
+  spot.hidden = hours.hidden = false;
+  spot.replaceChildren(el("h1", {}, place.name), el("p", {}, place.in ? `In ${place.in}` : view.region.name), el("p", { className: "rail-clock" }, clock));
+  const at = HOURS.findIndex(([, , from]) => from === (Math.floor((hour + 1) / 2) * 2 - 1 + 24) % 24);
+  hours.replaceChildren(...HOURS.map(([sign, beast], index) => el("li", { className: index === at ? "current" : "", ariaCurrent: index === at ? "time" : null },
+    el("span", { lang: "zh-Hant" }, sign), index === at && el("span", { className: "hour-name" }, `Hour of the ${beast}`))),
+    ...(you.trial === "waiting" ? [el("li", { className: "bell" }, icon("bell"), el("span", { className: "hour-name" }, "Trial bell"))] : []));
+}
+
+// The side: you, who and what is here, the journal, or one card
+
+const row = (one, note) => el("li", {}, el("button", { type: "button", className: "row", onclick: () => open(one.id) }, el("strong", {}, one.name), note && el("span", {}, note)));
+const toward = bond => !bond ? "" : bond.score <= -4 ? "Hates you" : bond.score < 0 ? "Wary of you" : bond.score === 0 ? "" : bond.score < 4 ? "Warm to you" : "Trusts you";
+const group = (title, rows, empty) => rows.length || empty ? el("section", { className: "group" }, el("h3", {}, title), rows.length ? el("ul", {}, rows) : el("p", { className: "muted" }, empty)) : null;
+
+/** On a phone the side is a sheet over the story, and the phone's own Back closes it. */
+function lift() { if (!wide.matches && !document.body.classList.contains("side-open")) history.pushState("sheet", ""); document.body.classList.add("side-open"); }
+function lower() { if (history.state === "sheet") history.back(); else document.body.classList.remove("side-open"); }
+
+function open(id) { card = id; side(); lift(); }
+
+function side() {
+  const box = document.querySelector("#side");
+  const choose = key => el("button", { type: "button", role: "tab", ariaSelected: String(tab === key && !card), onclick: () => { tab = key; card = null; side(); lift(); } }, { you: "You", here: "Here", journal: "Journal" }[key]);
+  const one = card && view.known.find(each => each.id === card);
+  box.replaceChildren(el("div", { className: "tabs", role: "tablist" }, ["you", "here", "journal"].map(choose),
+    el("button", { type: "button", className: "side-close", ariaLabel: "Close", onclick: lower }, icon("close"))),
+    el("div", { className: "side-page" }, (one ? about(one) : { you, here, journal }[tab]()).filter(Boolean)));
+}
+
+function you() {
+  const one = view.you;
+  return [el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, [...one.hanzi].map(sign => el("span", {}, sign))),
+    el("div", {}, el("h2", {}, one.name), el("p", {}, `${one.background}, ${one.age}`), el("p", {}, "Mortal, level 0"))),
+  el("div", { className: "life-points" }, el("p", {}, el("strong", {}, `${one.hp} of ${one.max_hp}`), " hit points"),
+    el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" })))),
+  el("ul", { className: "scores" }, Object.entries(one.mods).map(([key, bonus]) => el("li", {}, el("span", {}, key), el("strong", {}, bonus.replace("-", "−"))))),
+  document.querySelector("#composer").hidden ? null : el("div", { className: "act-row" }, button("Rest an hour", () => send("rest", "")), button("Sleep", () => send("sleep", ""))),
+  el("p", {}, el("strong", {}, one.purse), " in the purse"),
+  group("Carrying", one.items.map(item => row(item)), "Nothing."),
+  el("section", { className: "group" }, el("h3", {}, "Trained in"), el("p", {}, `${one.trained.join(", ")}.`)),
+  el("section", { className: "group" }, el("h3", {}, `Insight: ${one.insight.name}`), el("p", {}, one.insight.text)),
+  el("section", { className: "group" }, el("h3", {}, "Before"), el("p", {}, `From ${one.home}. ${one.reason}`)),
+  view.others.length ? group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))) : null];
+}
+
+function here() {
+  const all = view.known.filter(one => one.here);
+  return [el("h2", {}, view.place.name), el("p", {}, view.place.about),
+    group("People", all.filter(one => one.kind === "person").map(one => row(one, [one.about, toward(one.bond)].filter(Boolean).join(" "))), "Nobody you know by name."),
+    group("Lying here", view.known.filter(one => one.kind === "item" && one.at === view.place.name && !one.state).map(one => row(one, one.about))),
+    group("Nearby", view.known.filter(one => one.kind === "place" && one.id !== view.place.id && (one.at === view.place.in || one.at === view.place.name)).map(one => row(one)))];
+}
+
+const where = one => one.at ? `${one.held ? "With" : one.kind === "place" ? "In" : "Last at"} ${one.at}` : "";
+let looking = "";
+function journal() {
+  const list = el("div", { className: "journal-lists" });
+  const fill = () => {
+    const match = one => !looking || `${one.name} ${one.about} ${(one.facts || []).join(" ")}`.toLowerCase().includes(looking.toLowerCase());
+    const carried = new Set(view.you.items.map(item => item.id));
+    const of = kind => view.known.filter(one => one.kind === kind && !carried.has(one.id) && match(one));
+    const note = one => one.state || where(one);
+    list.replaceChildren(...[
+      group("Kept in mind", view.known.filter(one => one.pinned && match(one)).map(one => row(one, one.about))),
+      group("Promises", view.promises.filter(match).map(one => el("li", { className: "row" }, el("strong", {}, one.about), el("span", {}, [one.name, one.state && `${one.state}`].filter(Boolean).join(", "))))),
+      group("People", of("person").map(one => row(one, note(one)))), group("Places", of("place").map(one => row(one))),
+      group("Powers", of("faction").map(one => row(one))), group("Things", of("item").map(one => row(one, note(one)))),
+      group("Only heard of", of("rumour").map(one => row(one, (one.facts || [])[0]))),
+      group("Heard from others", view.news.filter(one => !looking || one.text.toLowerCase().includes(looking.toLowerCase())).map(one => el("li", { className: "row" }, el("span", {}, one.text))))].filter(Boolean));
+    if (!list.children.length) list.append(el("p", { className: "muted" }, looking ? "Nothing in the journal matches." : "People, places and promises are written here as you meet them."));
+  };
+  fill();
+  return [el("label", { className: "find" }, "Find in the journal", el("input", { type: "search", value: looking, oninput: event => { looking = event.target.value; fill(); } })), list];
+}
+
+function about(one) {
+  const mine = view.you.items.some(item => item.id === one.id);
+  const list = (title, rows) => rows.length ? el("section", { className: "group" }, el("h3", {}, title), el("ul", { className: "plain" }, rows.map(text => el("li", {}, text)))) : null;
+  return [el("button", { type: "button", className: "quiet back", onclick: () => { card = null; side(); } }, icon("back"), "Back"),
+    el("h2", {}, one.name), el("p", {}, one.about || "You know little of this yet."),
+    el("p", { className: "muted" }, one.state ? `${one.state[0].toUpperCase()}${one.state.slice(1)}.` : mine ? "You carry it." : where(one) && `${where(one)}.`),
+    one.bond && toward(one.bond) ? el("p", {}, `${toward(one.bond)}: ${one.bond.why}.`) : null,
+    el("div", { className: "act-row" },
+      one.kind === "person" && one.here ? button("Talk", () => suggest(`I say to ${one.name}, "`)) : null,
+      one.here || mine ? button("Look closer", () => send("you", `I look closely at ${one.name}.`)) : null,
+      one.kind === "place" && one.id !== view.place.id ? button("Go there", () => send("you", `I go to ${one.name}.`)) : null,
+      el("button", { type: "button", ariaPressed: String(Boolean(one.pinned)), onclick: async () => { await call(`/things/${one.id}/pin`, { pinned: !one.pinned }, "PUT"); one.pinned = !one.pinned; side(); } }, icon("pin"), one.pinned ? "Kept in mind" : "Keep in mind")),
+    list("What you know", one.facts), list("What happened", one.events), list("Changes", one.history)];
+}
+
+// Start
+
+async function route() {
+  playing++;
+  document.body.classList.remove("side-open");
+  const player = Number(location.hash.slice(1));
+  if (player) return play(player);
+  home = await call("");
+  threshold();
+}
+token = (await (await fetch("/api/session")).json()).token;
+addEventListener("popstate", () => document.body.classList.remove("side-open"));
+addEventListener("hashchange", route);
+showMasters();
+await route();

@@ -41,20 +41,6 @@ _VALIDATOR_INPUT_KEYS = {
 }
 
 
-def validate_mortal_level0_completion(*, target_cl: int, selected_paths: Sequence[str]) -> dict[str, Any]:
-    """Validate the explicit mortal completion lane before export.
-
-    The normal delegated validator remains CL1--20.  This small dispatch is
-    deliberately separate so a level-0 completion cannot weaken that route.
-    """
-
-    if type(target_cl) is not int or target_cl != 0:
-        raise ValueError("MORTAL_LEVEL0_TARGET_REQUIRED")
-    if not isinstance(selected_paths, (list, tuple)) or selected_paths:
-        raise ValueError("MORTAL_LEVEL0_PATHS_FORBIDDEN")
-    return {"route": "completed_level0_mortal", "target_cl": 0, "selected_paths": []}
-
-
 def _normalise_provider_slot_ids(values: Sequence[str] | None) -> list[str]:
     if values is None:
         rows: list[Any] = []

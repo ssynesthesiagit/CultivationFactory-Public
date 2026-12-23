@@ -43,16 +43,6 @@ _CREATION_STATIC_CONTEXT_SLOTS = frozenset({
 })
 
 
-def validate_mortal_level0_training(*, target_cl: int, training_choices: list[Any] | tuple[Any, ...]) -> dict[str, Any]:
-    """Keep the pretrial mortal lane free of CL1 training acquisitions."""
-
-    if type(target_cl) is not int or target_cl != 0:
-        raise ValueError("MORTAL_LEVEL0_TARGET_REQUIRED")
-    if not isinstance(training_choices, (list, tuple)) or training_choices:
-        raise ValueError("MORTAL_LEVEL0_TRAINING_FORBIDDEN")
-    return {"route": "completed_level0_mortal", "target_cl": 0, "training_choices": []}
-
-
 class SealedBackgroundAspectResolutionError(ValueError):
     """A selected Background Aspect cannot be bound to one sealed Aspect ID."""
 

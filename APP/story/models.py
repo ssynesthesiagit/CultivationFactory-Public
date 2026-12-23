@@ -1,0 +1,66 @@
+"""The game master models: local servers first, an account login as an option for playing alone.
+
+The list can be changed in ``story/models.json`` in the data folder. A row has ``url`` (an OpenAI-style server) or
+``argv`` (an official command-line login, run unmodified on this computer).
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import shutil
+from urllib.request import Request, urlopen
+
+DEFAULTS = [
+    {"id": "inkling", "name": "Inkling", "about": "Local, on Tabik", "url": "http://127.0.0.1:11447/v1", "model": "inkling-dm",
+     "options": {"cache_prompt": True}},
+    {"id": "qwen4-tabik", "name": "Qwen 4", "about": "Local, on Tabik", "url": "http://127.0.0.1:11449/v1", "model": "qwen4-35b-a3b",
+     "options": {"chat_template_kwargs": {"enable_thinking": False}}},
+    {"id": "qwen4-swarmlord", "name": "Qwen 4", "about": "Local, on Swarmlord", "url": "http://127.0.0.1:8187/v1", "model": "qwen4-35b-a3b",
+     "options": {"chat_template_kwargs": {"enable_thinking": False}}},
+    {"id": "claude", "name": "Claude", "about": "Your own account, for playing alone", "account": "claude"},
+    {"id": "codex", "name": "ChatGPT", "about": "Your own account, for playing alone", "account": "codex"},
+]
+
+
+def listed(folder: Path) -> list[dict]:
+    own = folder / "models.json"
+    return json.loads(own.read_text(encoding="utf-8")) if own.exists() else DEFAULTS
+
+
+def _argv(row: dict) -> list[str]:
+    from ai_provider.service import ACCOUNT_CLI_PRESETS
+    return row.get("argv") or ACCOUNT_CLI_PRESETS[row["account"]][1]
+
+
+def ready(row: dict) -> bool:
+    if "url" not in row:
+        return bool(shutil.which(_argv(row)[0]))
+    try:
+        with urlopen(row["url"] + "/models", timeout=1.5) as answer:
+            return answer.status == 200
+    except OSError:
+        return False
+
+
+def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, limit: int = 500, heat: float = 0.8) -> str:
+    """The model's answer to ``talk`` (what was asked, its answer, what is asked now). ``on_text`` gets the answer so far
+    as it arrives, and stops it by returning True."""
+    if "url" not in row:
+        from provider_transport import cli_completion
+        text = cli_completion(_argv(row), "\n\n".join([system, *talk]), timeout=240)
+        on_text(text)
+        return text
+    messages = [{"role": "system", "content": system},
+                *({"role": "assistant" if turn % 2 else "user", "content": text} for turn, text in enumerate(talk))]
+    body = {"model": row["model"], "stream": True, "max_tokens": limit, "temperature": heat, "messages": messages, **row.get("options", {})}
+    request = Request(row["url"] + "/chat/completions", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    text = ""
+    with urlopen(request, timeout=240) as answer:
+        for line in answer:
+            if line.startswith(b"data: {"):
+                for choice in json.loads(line[6:]).get("choices", ()):
+                    if piece := choice.get("delta", {}).get("content"):
+                        text += piece
+                        if on_text(text):
+                            return text
+    return text
