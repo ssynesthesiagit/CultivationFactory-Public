@@ -16,12 +16,6 @@ CANONICAL_PATH_IDS = (
 )
 
 
-def mortal_level0_path_attainment() -> dict[str, int]:
-    """Represent the owner's internal all-Paths-zero mortal baseline."""
-
-    return {path_id: 0 for path_id in CANONICAL_PATH_IDS}
-
-
 FACTORY_SUPPORT_BLOCKER_CODES = frozenset({
     "CG1_IMMORTAL_ART_AUTHORITY_MISSING",
     "CG1_IMMORTAL_ART_SOURCE_UNAVAILABLE",

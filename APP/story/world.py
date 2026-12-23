@@ -1,0 +1,228 @@
+"""The world file: everything that exists, everything that happened, and who knows it.
+
+Records are never deleted. A thing that is lost, broken or dead keeps its row and changes its ``state``; each change is
+kept as a note. All characters share this one world and one clock.
+"""
+from __future__ import annotations
+
+import array
+from contextlib import contextmanager
+import json
+from pathlib import Path
+import re
+import sqlite3
+import threading
+import time
+
+HOUR, DAY = 60, 1440
+# How long news takes to reach people elsewhere, by how far it carries. "here" stays with those who saw it.
+NEWS_DELAY = {"town": HOUR, "region": 3 * DAY, "world": 14 * DAY}
+GONE = {"dead", "destroyed", "used up", "gone"}
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS setting(key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS thing(
+  id INTEGER PRIMARY KEY, kind TEXT, name TEXT, about TEXT DEFAULT '', hidden TEXT DEFAULT '', state TEXT DEFAULT '',
+  place INTEGER, holder INTEGER, region TEXT, pinned INTEGER DEFAULT 0, at INTEGER, data TEXT DEFAULT '{}');
+CREATE TABLE IF NOT EXISTS note(id INTEGER PRIMARY KEY, thing INTEGER, at INTEGER, kind TEXT, text TEXT);
+CREATE TABLE IF NOT EXISTS event(id INTEGER PRIMARY KEY, at INTEGER, place INTEGER, region TEXT, reach TEXT, text TEXT);
+CREATE TABLE IF NOT EXISTS part(event INTEGER, thing INTEGER, PRIMARY KEY(event, thing)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS heard(who INTEGER, event INTEGER, PRIMARY KEY(who, event)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS knows(who INTEGER, thing INTEGER, PRIMARY KEY(who, thing)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS bond(person INTEGER, toward INTEGER, score INTEGER, why TEXT, PRIMARY KEY(person, toward));
+CREATE TABLE IF NOT EXISTS line(id INTEGER PRIMARY KEY, party INTEGER, at INTEGER, kind TEXT, who INTEGER, text TEXT, data TEXT);
+CREATE TABLE IF NOT EXISTS summary(id INTEGER PRIMARY KEY, party INTEGER, upto INTEGER, at INTEGER, text TEXT);
+CREATE TABLE IF NOT EXISTS vector(ref TEXT PRIMARY KEY, v BLOB);
+CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5(text, ref UNINDEXED, tokenize='porter unicode61');
+CREATE INDEX IF NOT EXISTS thing_place ON thing(place);
+CREATE INDEX IF NOT EXISTS thing_holder ON thing(holder);
+CREATE INDEX IF NOT EXISTS note_thing ON note(thing);
+CREATE INDEX IF NOT EXISTS part_thing ON part(thing);
+CREATE INDEX IF NOT EXISTS line_party ON line(party, id);
+"""
+
+
+def clock_label(at: int) -> str:
+    hour = at % DAY // HOUR
+    names = ((5, "before dawn"), (8, "early morning"), (11, "morning"), (13, "midday"), (16, "afternoon"),
+             (18, "late afternoon"), (21, "evening"), (24, "night"))
+    return f"Day {at // DAY + 1}, {next(name for end, name in names if hour < end)}"
+
+
+def plain(name: str) -> str:
+    return re.sub(r"\W+", " ", name.lower().removeprefix("the ").removeprefix("a ").removeprefix("an ")).strip()
+
+
+class World:
+    def __init__(self, folder: Path):
+        folder.mkdir(parents=True, exist_ok=True)
+        self.folder = folder
+        self.lock = threading.RLock()
+        self.turn = threading.Lock()  # one turn at a time: one clock, one game master
+        self.db = sqlite3.connect(folder / "world.db", check_same_thread=False)
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.executescript(SCHEMA)
+        self._daily_copy()
+
+    def _daily_copy(self) -> None:
+        """Keep one copy of the world per day played, the newest fourteen."""
+        copies = self.folder / "copies"
+        today = copies / time.strftime("world-%Y-%m-%d.db")
+        if today.exists() or not self.db.execute("SELECT 1 FROM thing LIMIT 1").fetchone():
+            return
+        copies.mkdir(exist_ok=True)
+        self.db.execute("VACUUM INTO ?", (str(today),))
+        for old in sorted(copies.glob("world-*.db"))[:-14]:
+            old.unlink()
+
+    @contextmanager
+    def saving(self):
+        """Everything inside is saved together or not at all."""
+        with self.lock:
+            try:
+                yield
+                self.db.commit()
+            except BaseException:
+                self.db.rollback()
+                raise
+
+    def rows(self, sql: str, *args) -> list[dict]:
+        with self.lock:
+            return [dict(row) for row in self.db.execute(sql, args)]
+
+    def one(self, sql: str, *args) -> dict | None:
+        rows = self.rows(sql, *args)
+        return rows[0] if rows else None
+
+    # Settings and the clock
+
+    def setting(self, key: str, default=None):
+        row = self.one("SELECT value FROM setting WHERE key=?", key)
+        return json.loads(row["value"]) if row else default
+
+    def set(self, key: str, value) -> None:
+        self.db.execute("INSERT OR REPLACE INTO setting VALUES(?,?)", (key, json.dumps(value)))
+
+    @property
+    def now(self) -> int:
+        return self.setting("clock", 16 * HOUR)
+
+    # Things
+
+    def thing(self, thing_id: int | None) -> dict | None:
+        row = self.one("SELECT * FROM thing WHERE id=?", thing_id)
+        return row and {**row, "data": json.loads(row["data"])}
+
+    def things(self, where: str, *args) -> list[dict]:
+        return [{**row, "data": json.loads(row["data"])} for row in self.rows(f"SELECT * FROM thing WHERE {where}", *args)]
+
+    def add(self, kind: str, name: str, about: str = "", *, hidden="", state="", place=None, holder=None, region=None,
+            data=None) -> int:
+        cursor = self.db.execute(
+            "INSERT INTO thing(kind,name,about,hidden,state,place,holder,region,at,data) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            (kind, name, about, hidden, state, place, holder, region, self.now, json.dumps(data or {})))
+        self._index(f"t{cursor.lastrowid}", f"{name}. {about}")
+        return cursor.lastrowid
+
+    def change(self, thing_id: int, why: str = "", **fields) -> None:
+        """Change a record and keep what changed in its history."""
+        if "data" in fields:
+            fields["data"] = json.dumps(fields["data"])
+        self.db.execute(f"UPDATE thing SET {','.join(f'{key}=?' for key in fields)} WHERE id=?", (*fields.values(), thing_id))
+        if why:
+            self.note(thing_id, why, kind="change")
+        if "name" in fields or "about" in fields:
+            row = self.thing(thing_id)
+            self._index(f"t{thing_id}", f"{row['name']}. {row['about']}")
+
+    def note(self, thing_id: int, text: str, kind: str = "fact") -> None:
+        cursor = self.db.execute("INSERT INTO note(thing,at,kind,text) VALUES(?,?,?,?)", (thing_id, self.now, kind, text))
+        if kind == "fact":
+            self._index(f"n{cursor.lastrowid}", f"{self.thing(thing_id)['name']}: {text}")
+
+    def notes(self, thing_id: int, kind: str, limit: int = 8) -> list[str]:
+        return [row["text"] for row in self.rows(
+            "SELECT text FROM (SELECT id,text FROM note WHERE thing=? AND kind=? ORDER BY id DESC LIMIT ?) ORDER BY id",
+            thing_id, kind, limit)]
+
+    def named(self, name: str, kind: str | None = None, *, near: int | None = None) -> dict | None:
+        """The record a name means: the same name first, then a part of one, nearest to the scene first."""
+        wanted = plain(name)
+        if not wanted:
+            return None
+        rows = self.things("kind=?" if kind else "kind!='promise' AND ?=''", kind or "")
+        exact = [row for row in rows if plain(row["name"]) == wanted]
+        words = set(wanted.split())
+        partly = [row for row in rows if (have := set(plain(row["name"]).split())) and (words <= have or have <= words)]
+        order = lambda row: (row["state"] in GONE, row["place"] != near, -row["id"])
+        here = [row for row in partly if near is not None and row["place"] == near]
+        return min(exact or here or (partly if len(partly) == 1 else []), key=order, default=None)
+
+    def town(self, place_id: int | None) -> int | None:
+        """The outermost place this one lies in."""
+        while place_id and (row := self.thing(place_id)) and row["place"]:
+            place_id = row["place"]
+        return place_id
+
+    # Events and who knows of them
+
+    def happened(self, text: str, *, place: int, region: str, reach: str = "here", about=()) -> int:
+        event = self.db.execute("INSERT INTO event(at,place,region,reach,text) VALUES(?,?,?,?,?)",
+                                (self.now, place, region, reach, text)).lastrowid
+        self.db.executemany("INSERT OR IGNORE INTO part VALUES(?,?)", [(event, thing) for thing in about])
+        self._index(f"e{event}", text)
+        return event
+
+    def remembers(self, thing_id: int, limit: int = 4) -> list[dict]:
+        return self.rows("SELECT * FROM (SELECT e.* FROM event e JOIN part p ON p.event=e.id WHERE p.thing=? "
+                         "ORDER BY e.id DESC LIMIT ?) ORDER BY id", thing_id, limit)
+
+    def learns(self, who: list[int], thing_id: int) -> None:
+        self.db.executemany("INSERT OR IGNORE INTO knows VALUES(?,?)", [(one, thing_id) for one in who])
+
+    def news(self, who: dict, limit: int = 2) -> list[dict]:
+        """Events that others caused and that have travelled this far, not yet heard by this character."""
+        town, found = self.town(who["place"]), []
+        for row in self.rows(
+                "SELECT * FROM event e WHERE reach!='here' AND at>? AND NOT EXISTS(SELECT 1 FROM part WHERE event=e.id AND thing=?) "
+                "AND NOT EXISTS(SELECT 1 FROM heard WHERE event=e.id AND who=?) ORDER BY id DESC LIMIT 60",
+                self.now - 60 * DAY, who["id"], who["id"]):
+            near = self.town(row["place"]) == town
+            delay = HOUR if near else NEWS_DELAY[row["reach"]]
+            carries = near or row["reach"] == "world" or (row["reach"] == "region" and row["region"] == who["region"])
+            if carries and row["at"] + delay <= self.now:
+                found.append(row)
+        return found[:limit]
+
+    # Finding old records again
+
+    def _index(self, ref: str, text: str) -> None:
+        self.db.execute("DELETE FROM words WHERE ref=?", (ref,))
+        self.db.execute("DELETE FROM vector WHERE ref=?", (ref,))
+        self.db.execute("INSERT INTO words(text,ref) VALUES(?,?)", (text, ref))
+
+    def unread(self, limit: int = 32) -> list[dict]:
+        """Records that have no meaning vector yet."""
+        return self.rows("SELECT ref,text FROM words WHERE ref NOT IN (SELECT ref FROM vector) LIMIT ?", limit)
+
+    def keep_vectors(self, refs: list[str], vectors: list[list[float]]) -> None:
+        with self.saving():
+            self.db.executemany("INSERT OR REPLACE INTO vector VALUES(?,?)",
+                                [(ref, array.array("f", v).tobytes()) for ref, v in zip(refs, vectors)])
+
+    def recall(self, text: str, meaning: list[float] | None, limit: int = 24) -> list[str]:
+        """Refs of the records closest to ``text``, by shared words and by meaning, best first."""
+        score: dict[str, float] = {}
+        words = [word for word in re.findall(r"[^\W\d_]{4,}", text.lower())]
+        if words:
+            query = " OR ".join(f'"{word}"' for word in dict.fromkeys(words))
+            for place, row in enumerate(self.rows("SELECT ref FROM words WHERE words MATCH ? ORDER BY rank LIMIT 40", query)):
+                score[row["ref"]] = 1 / (10 + place)
+        if meaning:
+            near = []
+            for row in self.rows("SELECT ref,v FROM vector"):
+                near.append((sum(a * b for a, b in zip(meaning, array.array("f", row["v"]))), row["ref"]))
+            for place, (_, ref) in enumerate(sorted(near, reverse=True)[:40]):
+                score[ref] = score.get(ref, 0) + 1 / (10 + place)
+        return sorted(score, key=score.get, reverse=True)[:limit]

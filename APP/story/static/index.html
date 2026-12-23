@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>The Story · Tianxia</title>
+  <link rel="stylesheet" href="/static/themes.css?v=ui4">
+  <script src="/static/appearance-boot.js?v=ui4"></script>
+  <link rel="stylesheet" href="/story/static/story.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="die" viewBox="0 0 40 44"><path d="M20 1 38 11.5v21L20 43 2 32.5v-21Z M20 9 33 31H7Z M20 1v8 M38 11.5 33 31 M2 11.5 7 31 M38 32.5 33 31 20 43 7 31 2 32.5 M2 11.5 20 9l18 2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 20 20"><path d="M7 3h6l-1 6 3 3H5l3-3Z M10 12v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="back" viewBox="0 0 20 20"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="bell" viewBox="0 0 20 20"><path d="M10 2v2M5 15V9a5 5 0 0 1 10 0v6l1.5 1.5h-13Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  </svg>
+  <header class="rail">
+    <a class="brand" href="/story"><span class="brand-mark" aria-hidden="true">天</span><span>Tianxia</span></a>
+    <div class="rail-place" id="rail-place" hidden></div>
+    <ol class="hours" id="hours" hidden></ol>
+    <nav class="rail-foot">
+      <details class="masters" id="masters"><summary id="master-name">Game master</summary><div id="master-list"></div></details>
+      <a class="rail-link" href="/">Factory</a>
+    </nav>
+  </header>
+  <main id="page"></main>
+  <script src="/story/static/story.js" type="module"></script>
+</body>
+</html>

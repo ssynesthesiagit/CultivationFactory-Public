@@ -5,7 +5,7 @@ quiet, dark and warm; one inlaid strip of mother-of-pearl shows where you are. T
 listed under Ornament, and is done well there. Forms, lists, tables and rules text stay plain.
 
 Colours, font names and the size and spacing scales live only in `APP/static/themes.css`. Components live in
-`APP/static/styles.css`; the pop-out sheet, the map editor and the opening page have their own small sheets on the same
+`APP/static/styles.css`; the pop-out sheet, the map editor and the Story have their own small sheets on the same
 tokens. The fight table, the phone play page and the fight view inside the app (`data-surface="table"`) keep their own
 colours and are not part of this system.
 
@@ -46,7 +46,7 @@ Where it goes, and nowhere else:
 
 - The foot of the menu column: the picture, in windows at least 820 px tall.
 - Under a page title: the band.
-- The opening page: the gate with the look's picture inside it. An empty Character Sheets page: the gate.
+- The Story's first page: the gate with the look's picture inside it. An empty Character Sheets page: the gate.
 - A character's name plate, the pop-out sheet and the map editor: lacquer with a thin shell edge below.
 - The portrait and the selected character card: a thin shell frame.
 - The style cards in Settings: each look's own picture.
@@ -85,4 +85,18 @@ Text never sits on a drawing. A new look needs its own `--cf-scene`, `--cf-rule`
 - **Sheet:** name and facts on a lacquer plate on top, portrait, key numbers and section list on the left, one section on the right.
 - **Icons:** inline SVG symbols from `index.html`, never emoji.
 - **Motion:** an answer to a click: light crosses the menu strip once, a button sinks by one pixel. The one exception is the
-  opening page, where the gate and its picture fade in once. Nothing loops, and all of it is off under Reduce motion.
+  Story's first page, where the gate and its picture fade in once. Nothing loops, and all of it is off under Reduce motion.
+
+## The Story
+
+The same cabinet, opened to read. The words are the page; everything else stays at the edge.
+
+- **The lacquer column** holds the place's name and the twelve double-hours from dawn to dawn. The shell strip marks the hour
+  it is now, and a bell waits at the foot until the trial. On a phone the column becomes a bar with place and time.
+- **The slip.** A new character is a candidate's paper slip in the look's `rail-active` colour, with the name in brush
+  characters down the torn edge. Starting the life stamps it. It is the one bright sheet in the Story.
+- **Brush characters** use LXGW WenKai TC Bold ("Clerk"), cut down to the characters names can use. For names, hours and seals only.
+- **Passages** use the body face at `--text-md`, 42rem wide. The player's own words are indented in the accent colour. Names of
+  people, places and things are dotted underlines that open a card beside the story.
+- **Small print** (money, items, promises, rolls) sits between passages as one muted line. A roll shows its die and what was needed.
+- **Beside the story**: You, Here and Journal. On a phone they are a bar at the bottom that opens a full sheet.

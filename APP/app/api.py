@@ -5037,9 +5037,7 @@ def create_app(
     def service_contracts() -> dict[str, Any]:
         return json.loads((settings.root_dir / "contracts/Service_API_Contracts.json").read_text(encoding="utf-8"))
 
-    # The opening gameplay slice is namespaced so the existing Character
-    # Foundry root, session and creation routes remain unchanged.
-    from opening_ui.integration import register_opening_routes
+    from story.routes import register_story_routes
 
     # ------------------------------------------------------------------
     # Tabletop (owner 2026-09-25): a local MapTool/Roll20-style table for
@@ -5073,7 +5071,7 @@ def create_app(
         if served is not None:
             return served
         response = await call_next(request)
-        if request.url.path.startswith("/static/tabletop/") or request.url.path.startswith("/tabletop") or request.url.path == "/play":
+        if request.url.path.startswith(("/static/tabletop/", "/tabletop", "/story")) or request.url.path == "/play":
             response.headers.setdefault("Cache-Control", "no-cache")
         return response
 
@@ -5471,7 +5469,7 @@ def create_app(
     def tabletop_character_powering(project_id: str, body: TabletopPoweringRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.save_powering(project_id, body.model_dump(mode="json")))
 
-    register_opening_routes(app, settings=settings, session_token=lambda: session_token)
+    register_story_routes(app, settings=settings)
 
     def _warm_list_caches() -> None:
         # Fill the per-project list caches once at startup so the first visit to the
