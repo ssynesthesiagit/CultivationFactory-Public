@@ -788,9 +788,8 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     if (companion && !companion.data.hidden) {
       html += `<div class="tt-card-companion"><span class="tt-card-none">${data.ridingOn ? "Riding" : "Ridden by"} ${escapeText(companion.data.name)}</span>${section(describe(companion))}</div>`;
     }
-    // Long condition rules are cut to a few lines here; the mini sheet (click the token) shows each in full (owner
-    // 2026-09-30: a Smoke Veil card ran off the map). The card scrolls now, and it never sits on the token.
-    if (html.includes("tt-card-cond-text")) {
+    // Long condition rules are cut to a few lines here; the mini sheet (click the token) shows each in full.
+    if (html.includes("tt-card-cond-row")) {
       html += `<span class="tt-card-none">Click the token for each effect's full rules.</span>`;
     }
     if (move) {

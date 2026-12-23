@@ -6,20 +6,16 @@ body.me-app { grid-template-rows: auto 1fr; font-size: var(--text-sm); accent-co
 .me-app :is(select, .me-input, .tt-card input:not([type="checkbox"], [type="range"], [type="color"])) { min-height: 34px; padding: var(--space-1) var(--space-2); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: var(--cf-input); color: var(--cf-text); }
 .me-app :is(select, input):hover { border-color: var(--cf-accent); }
 .me-app input[type="checkbox"] { flex: none; width: 16px; height: 16px; margin: 0; }
-.me-app .tt-tool { justify-content: center; min-height: 34px; padding: var(--space-1) var(--space-3); border-color: var(--cf-line-strong); border-radius: var(--cf-radius); background: transparent; font-size: var(--text-sm); font-weight: 600; }
-.me-app .tt-tool:hover:not(:disabled) { border-color: var(--cf-accent); background: var(--cf-tile); }
 .me-app .tt-tool:disabled { border-color: var(--cf-line); color: var(--cf-faint); cursor: default; }
 
 /* The lacquer band: the same surface as the Factory's side column. */
-.me-app .tt-top { gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-4); border: 0; background: var(--cf-rail-shell) bottom / 100% 3px no-repeat, var(--cf-lacquer) var(--cf-rail); color: var(--cf-rail-text); }
+.me-app .tt-top { flex-wrap: wrap; gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-4); border: 0; background: var(--cf-rail-shell) bottom / 100% 3px no-repeat, var(--cf-lacquer) var(--cf-rail); color: var(--cf-rail-text); }
 .me-app .tt-top :focus-visible { outline-color: var(--cf-rail-text); }
-.me-app .tt-brand { color: inherit; font-size: var(--text-lg); }
-.me-app .tt-brand span { width: auto; height: auto; border: 0; }
 .me-app .tt-top :is(.tt-select-label, .tt-sub) { gap: var(--space-2); color: inherit; font-size: var(--text-xs); }
 .me-app .tt-top .tt-tool { border-color: color-mix(in srgb, var(--cf-rail-text) 55%, transparent); color: inherit; }
 .me-app .tt-top .tt-tool:hover { border-color: var(--cf-rail-text); background: var(--cf-rail-deep); }
 .me-app .tt-top .tt-tool[aria-pressed="true"], .me-app .tt-top .tt-primary { border-color: transparent; background: var(--cf-rail-active); color: var(--cf-on-rail-active); }
-.me-app .tt-top-tools { gap: var(--space-2); margin-left: auto; }
+.me-app .tt-top-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-left: auto; }
 .me-app .me-num { width: 4rem; }
 #meName { width: 10rem; }
 #meMaps { width: 9.5rem; }
@@ -29,10 +25,12 @@ body.me-app { grid-template-rows: auto 1fr; font-size: var(--text-sm); accent-co
 .me-main > .me-tools { grid-area: tools; min-width: 0; overflow-x: hidden; }
 .me-main > .tt-stage { grid-area: stage; background: var(--cf-bg-deep); }
 .me-main > .tt-right { grid-area: right; }
-.me-app :is(.tt-left, .tt-right) { gap: 0; padding: 0 var(--space-4); grid-template-rows: none; }
-.me-app .tt-card { min-width: 0; padding: var(--space-4) 0; border: 0; border-radius: 0; background: transparent; }
+.me-app :is(.tt-left, .tt-right) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; padding: 0 var(--space-4); overflow-y: auto; background: var(--cf-panel); }
+.me-main > .tt-left { border-right: 1px solid var(--cf-line); }
+.me-main > .tt-right { border-left: 1px solid var(--cf-line); }
+.me-app .tt-card { min-width: 0; padding: var(--space-4) 0; }
 .me-app .tt-card + .tt-card { border-top: 1px solid var(--cf-line); }
-.me-app .tt-card-title { margin-bottom: var(--space-3); color: var(--cf-text); font-size: var(--text-md); letter-spacing: 0; text-transform: none; }
+.me-app .tt-card-title { margin: 0 0 var(--space-3); font-size: var(--text-md); }
 .me-app .tt-card p { margin: var(--space-2) 0; }
 .me-note { font-size: var(--text-xs); }
 .me-toolgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: var(--space-1); }

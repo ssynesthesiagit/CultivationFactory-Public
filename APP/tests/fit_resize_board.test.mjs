@@ -9,8 +9,8 @@ import {createBoard} from '../static/tabletop/board.js';
 // viewport resizes, and a view the player zoomed, panned or centred must stay where they left it.
 function setup() {
   const observers = [];
-  globalThis.ResizeObserver = class { constructor(fn) { this.fn = fn; observers.push(this); } observe(node) { this.node = node; } };
   const doc = installDOM('<body></body>'), viewport = doc.body;
+  globalThis.ResizeObserver = class { constructor(fn) { this.fn = fn; observers.push(this); } observe(node) { this.node = node; } };
   let rect = {left: 0, top: 0, right: 800, bottom: 600, width: 800, height: 600};
   viewport.getBoundingClientRect = () => rect;
   const board = createBoard(viewport);

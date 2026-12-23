@@ -67,7 +67,7 @@ export function tableState(roster, {matchId = 'match', sequence = 1, perception 
 
 export function createTableHarness({viewId = 'view-one', storage = memoryStorage(), boundIds = null,
   gm = false, fog = null, roster = [actor('own',OUT)], state = null, seats = {seats:{}},
-  matchId = 'match', initialize = true, source = TABLE_SOURCE, boardFactory = createBoard} = {}) {
+  matchId = 'match', initialize = true, source = TABLE_SOURCE, boardFactory = createBoard, onPhone = false} = {}) {
   // Real markup includes the first-frame player-view gate and the real picker.
   const html = readFileSync(new URL('../static/tabletop/tabletop.html', import.meta.url), 'utf8');
   const document = installDOM(html);
@@ -114,7 +114,7 @@ export function createTableHarness({viewId = 'view-one', storage = memoryStorage
     fogMemoryStore:createFogMemoryStore({storage, backend:{supported:false,
       get:async()=>undefined, set:async()=>{}}}),
     shownCondition:()=>false, conditionText:()=>'', conditionTone:()=>'',
-    ...renderBindings,
+    ...renderBindings, phone: {...renderBindings.phone, on: onPhone},
     hoverCard:{close:noop},
     appendFeed:rows=>{ for (const row of rows) { const item=document.createElement('li'); item.textContent=row.summary; document.querySelector('#ttFeed').appendChild(item); } },
     appendTableLine:text=>{ const item=document.createElement('li'); item.textContent=text; document.querySelector('#ttFeed').appendChild(item); }, gmNotice:noop, hint:noop,
@@ -144,7 +144,7 @@ export function createTableHarness({viewId = 'view-one', storage = memoryStorage
   assert.ok(pickerStart >= 0 && pickerEnd > pickerStart, 'production identity picker handlers');
   const funcs = ['currentViewer','isGMView','suspendViewerDialogs','resumeViewerDialogs','resetViewerPresentation','renderViewerIdentity','reconcileViewerIdentity',
     'applyViewerChange','savePlayerView','selectGMView','openViewerPicker',
-    'rememberFogView','setFogPicker','mapFromState','groveCells','loadMatch','readTableState','render',
+    'rememberFogView','setFogPicker','mapFromState','groveCells','loadMatch','readTableState','playsHere','menuHere','render',
     'fogAudience','roofAudience','visibility','rememberedCells','squareFogDebug','tabletopUrl','fogGeometry',
     'viewerIds','unseenByViewers','tokenLabels','tokenGeometry','tokenImage','renderTokens','playEvents','playEventBatch',
     'setSeatStatus','loadSeats','play','pollTable','refresh','requestDeferredMenu','renderObservedState','eventsThroughState','resumeServerPrompt','reconcileOptionDraft','handleUnavailableFight',

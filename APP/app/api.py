@@ -20,7 +20,7 @@ from character_creation.path_attainment import factory_support_blocker
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.routing import APIRoute
 
@@ -5080,8 +5080,8 @@ def create_app(
         return static_build.response_for("/tabletop")  # the middleware serves it first; this keeps the route honest
 
     @app.get("/play", include_in_schema=False)
-    def mobile_play_page() -> Response:
-        return static_build.response_for("/play")  # served by the middleware, like /tabletop
+    def old_phone_page(request: Request) -> RedirectResponse:
+        return RedirectResponse(f"/tabletop?{request.url.query}")  # links on phones keep working
 
     @app.get("/tabletop/sheet", include_in_schema=False)
     def tabletop_sheet_page() -> FileResponse:

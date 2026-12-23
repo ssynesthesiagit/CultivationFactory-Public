@@ -42,10 +42,7 @@ assert.equal(app.userPaused, true, 'an idle poll cannot retry an uncertain start
 seatStatus = {paused: false, running: true, status: 'RUNNING'};
 await loadSeats();
 assert.equal(app.userPaused, false, 'a confirmed other-tab run may be observed');
-for (const file of ['static/tabletop/tabletop.js', 'static/play/play-client.js']) {
-  const source = fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-  const start = file.includes('tabletop.js') ? source.indexOf('async function play()') : source.indexOf('async function step()');
-  const body = source.slice(start, source.indexOf('\n}', start) + 2 || undefined);
-  assert.match(body, /automaticTurn/);
-  assert.doesNotMatch(body, /auto-step|requestDeferredMenu|app\.speed \* 1000/);
-}
+const playStart = desktop.indexOf('async function play()');
+const body = desktop.slice(playStart, desktop.indexOf('\n}', playStart) + 2);
+assert.match(body, /automaticTurn/);
+assert.doesNotMatch(body, /auto-step|requestDeferredMenu|app\.speed \* 1000/);

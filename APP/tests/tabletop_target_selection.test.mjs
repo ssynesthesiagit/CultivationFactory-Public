@@ -33,8 +33,8 @@ function harness() {
     act: async candidate => { calls.push(candidate); return true; },
     // The player's view is available here, so the covered-view guard stands aside.
     currentViewer: () => ({ready: true}),
-    toast(message) { context.messages.push(message); }, hint(text) { context.hintText = text; }, renderHighlights() {}, renderTokens() {}, renderRoster() {}, renderInspector() {},
-    broadcastActors() {}, renderShapePanel() {}, renderActionBar() {},
+    toast(message) { context.messages.push(message); }, hint(text) { context.hintText = text; }, renderHighlights() {}, renderTokens() {}, renderInspector() {},
+    broadcastActors() {}, renderShapePanel() {}, renderActionBar() {}, phone: {on: false},
     chooseFromList() { throw new Error("unexpected list"); },
   };
   for (const name of ["refuseCoveredView", "closeChoice", "cancelTargeting", "abilityChoiceActive", "abilityReserved", "releaseMapPick", "cancelAbilityChoice", "reactionMenuAnswers", "reactionMenuMapAnswer", "actOnce", "preferredTargets", "useGroup", "onTokenClick", "selectActor", "pickTarget", "pickObjectInSquare", "targetChoiceAt", "takeTargetChoice"]) {
@@ -175,7 +175,7 @@ test("Escape on the hint-bar list uses the same cancellation as its Cancel butto
     addEventListener(name, handler) { this[name] = handler; },
     insertBefore(child) { this.children.push(child); }, appendChild(child) { this.children.push(child); }});
   const node = element();
-  context.$ = () => node;
+  Object.assign(context, {$: () => node, actorById: () => null});
   let keydown;
   context.document = {createElement: () => element(), addEventListener: (_, handler) => { keydown = handler; }};
   runInNewContext(declaration("chooseFromList"), context);
@@ -307,12 +307,12 @@ test("the dice tray renders cancellation reasons on its Normal roll label", () =
   assert.notEqual(end, -1, "showChip is closed");
   const children = [];
   const chip = {className: "", dataset: {}, style: {setProperty() {}}, classList: {add() {}},
-    replaceChildren(...items) { children.splice(0, children.length, ...items); }, offsetWidth: 0};
+    replaceChildren() {}, offsetWidth: 0};
   const context = {
     summary: {label: "", dice: ["7"], dropped: [], modifier: 0, showTotal: true, total: 7,
       crit: false, fumble: false, mode: "NORMAL", sources: [CANOPY_SOURCE,
         {kind: "advantage", effect: "Rallying Standard", owner: "Left", why: "the banner offsets the canopy penalty"}]},
-    chip, dice: [{x1: 100, y1: 100, size: 20}], doc: {createElement: () => ({className: "", textContent: "", style: {}})},
+    chip, dice: [{x1: 100, y1: 100, size: 20}], doc: {createElement: () => { const node = {style: {}, append() {}}; children.push(node); return node; }},
     rollModeWord, rollModeHover, theme: {glow: "", edge: ""}, W: 400, clamp: value => value,
   };
   runInNewContext(diceSource.slice(start, end), context);

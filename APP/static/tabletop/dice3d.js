@@ -338,11 +338,11 @@ function resolveTheme(t) {
 const STYLE_ID = 'dice3d-style';
 const CSS = `.dice3d-canvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483000;display:none}
 .dice3d-chip{position:fixed;z-index:2147483001;pointer-events:none;transform:translate(-50%,-100%) translateY(8px);opacity:0;
-transition:opacity .22s ease,transform .22s ease;font:500 15px/1.35 system-ui,"Segoe UI",sans-serif;color:#f5efe2;
-background:rgba(17,13,20,.9);border:1px solid var(--dice3d-accent,#c9a45a);border-radius:999px;padding:6px 16px;
-white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
+transition:opacity .22s ease,transform .22s ease;font:500 var(--text-sm,15px)/1.35 var(--font,sans-serif);color:var(--cf-text,#f5efe2);
+background:var(--cf-panel,#110d14);border:1px solid var(--dice3d-accent,#c9a45a);border-radius:10px;padding:6px 16px;
+width:max-content;max-width:calc(100vw - 24px);text-align:center;text-wrap:balance;box-shadow:0 6px 22px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
 .dice3d-chip.show{opacity:1;transform:translate(-50%,-100%)}
-.dice3d-chip .d3-label{opacity:.75}.dice3d-chip .d3-sep{opacity:.45;margin:0 .45em}
+.dice3d-chip .d3-label{opacity:.75}.dice3d-chip .d3-numbers{display:inline-block;margin-left:.45em}
 .dice3d-chip .d3-drop{opacity:.45;text-decoration:line-through;margin-left:.35em}
 .dice3d-chip .d3-total{font-weight:700;font-size:1.3em;margin-left:.2em}
 .dice3d-chip .d3-tag{font-size:.7em;font-weight:800;letter-spacing:.1em;margin-left:.7em;vertical-align:.15em}
@@ -541,7 +541,6 @@ export function createDiceTray(options = {}) {
   function showChip() {
     const s = summary, el = (cls, txt) => { const e = doc.createElement('span'); e.className = cls; e.textContent = txt; return e; };
     const parts = [];
-    if (s.label) parts.push(el('d3-label', s.label), el('d3-sep', '·'));
     parts.push(el('d3-dice', s.dice.join(' + ')));
     if (s.dropped.length) parts.push(el('d3-drop', s.dropped.join(' ')));
     if (s.modifier) parts.push(el('d3-mod', s.modifier > 0 ? ` + ${s.modifier}` : ` − ${-s.modifier}`));
@@ -549,7 +548,7 @@ export function createDiceTray(options = {}) {
     else parts[parts.length - 1].className += ' d3-total';
     if (s.crit) parts.push(el('d3-tag', 'CRITICAL'));
     else if (s.fumble) parts.push(el('d3-tag', 'FUMBLE'));
-    // Owner 2026-10-15 04:39Z: the roll display itself says Advantage/Disadvantage and
+    // The roll display itself says Advantage/Disadvantage and
     // hovering that word lists the reasons underneath, one line per source.
     const hasCancellation = s.mode === 'NORMAL' &&
       s.sources.some(source => source && source.kind === 'advantage') &&
@@ -560,12 +559,15 @@ export function createDiceTray(options = {}) {
       tag.title = rollModeHover(s.mode, s.sources);
       parts.push(tag);
     }
-    chip.replaceChildren(...parts);
+    const numbers = el('d3-numbers', '');
+    numbers.append(...parts);
+    chip.replaceChildren(...(s.label ? [el('d3-label', s.label), ' '] : []), numbers); // a long name takes its own line
     chip.className = `dice3d-chip${s.crit ? ' crit' : s.fumble ? ' fumble' : ''}`;
     chip.dataset.kind = s.kind || 'plain';
     chip.style.setProperty('--dice3d-accent', theme.glow || theme.edge);
     const xs = dice.map((d) => d.x1), top = Math.min(...dice.map((d) => d.y1 - d.size * 1.35));
-    chip.style.left = `${clamp((Math.min(...xs) + Math.max(...xs)) / 2, 140, W - 140)}px`;
+    const half = chip.offsetWidth / 2 + 12;
+    chip.style.left = `${clamp((Math.min(...xs) + Math.max(...xs)) / 2, half, W - half)}px`;
     chip.style.top = `${Math.max(52, top)}px`;
     void chip.offsetWidth; // restart the fade-in transition
     chip.classList.add('show');

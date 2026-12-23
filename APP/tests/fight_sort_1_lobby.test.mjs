@@ -16,7 +16,7 @@ class El {
   constructor(tag) { this.tag = tag; this.children = []; this.listeners = {}; this.open = false; this.disabled = false; this.text = undefined; }
   get textContent() { return this.text ?? this.children.map(child => child.textContent).join(""); }
   set textContent(value) { this.text = String(value); this.children = []; }
-  set innerHTML(value) { this.text = undefined; this.children = value === "<span></span><small></small>" ? [new El("span"), new El("small")] : []; }
+  set innerHTML(value) { this.text = undefined; this.children = value === "<b></b><small></small>" ? [new El("span"), new El("small")] : []; }
   get firstChild() { return this.children[0]; }
   get lastChild() { return this.children.at(-1); }
   append(...children) { this.children.push(...children); }
@@ -71,8 +71,8 @@ test("the lobby renders saved fights in the order the API sends them, with their
   const labels = slot("#ttSaved").children.map(line => line.children[0].children[0].textContent);
   assert.deepEqual(labels, ["Newest", "Middle", "Oldest"]);
   const small = index => slot("#ttSaved").children[index].children[0].children[1].textContent;
-  assert.equal(small(0), "step 38 · played 5 min ago");
-  assert.equal(small(1), "step 4 · played yesterday");
+  assert.equal(small(0), "played 5 min ago");
+  assert.equal(small(1), "played yesterday");
   assert.equal(small(2), "finished");
   assert.deepEqual(remembered[0], rows, "the fighter picker's Recent list gets the same rows");
 });

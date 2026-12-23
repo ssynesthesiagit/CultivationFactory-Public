@@ -113,7 +113,7 @@ function harness(prompts) {
     initials, TEAM_HEX: ['#abcdef'], treeCells, wallCells, visibilityPolygons, altitudeVisibilityPolygons, altitudeFogKey, viewerEye, blockerSegments, wallSightCells,
     $: selector => document.querySelector(selector),
     cleanRules: text => String(text || '').replace(/<[^>]*>/g, '').trim(),
-    escapeHtml: text => String(text ?? ''),
+    escapeHtml: text => String(text ?? ''), paragraph: text => text, phone: {on: false},
     toast() {}, renderActionBar() {}, render() {
       // This clickability fixture commits no movement and leaves the original
       // positions in place. Model arrival of that final snapshot: real render()
@@ -145,7 +145,7 @@ function harness(prompts) {
     slice('function askChoice(prompt)', 'async function askReaction(prompt'),
     slice('async function askReaction(prompt', 'async function withReactions(send'),
     slice('async function withReactions(send', '// A reload has no withReactions closure'),
-    slice('async function resumePendingAction(pending', '// The Items panel'),
+    slice('async function resumePendingAction(pending', '// The Items card'),
     slice('function refuseCoveredView(', '// Act on one candidate that needs no further choice'),
     slice('function invalidateTargeting()', 'function cancelTargeting('),
     slice('async function handleUnavailableFight(', '// A native action may commit before its menu is built'),
@@ -227,11 +227,11 @@ test('the prompt says whose choice this is, what set it off, and what it costs',
   const shown = h.hint.firstChild.textContent;
   assert.match(shown, /Mei Jiang/, 'the player is told whose teleport this is');
   assert.match(shown, /Empty Step/, 'and which ability is asking');
-  assert.match(shown, /teleports/, 'and what set it off');
-  assert.match(shown, /Teleport to an unoccupied square you can see\./, 'and what the choice does');
   assert.match(shown, /Cost now: the Bonus Action/, 'and what it costs');
-  assert.match(shown, /Click a highlighted square on the map/, 'then how to answer');
-  assert.match(shown, /Press Esc to cancel the ability\./, 'and how to change your mind');
+  assert.match(shown, /Click a highlighted square to land there/, 'then how to answer');
+  const more = h.hint.querySelector('details').innerHTML;
+  assert.match(more, /teleports/, 'what set it off opens below');
+  assert.match(more, /Teleport to an unoccupied square you can see\./, 'and what the choice does');
   assert.doesNotMatch(shown, /choice:|reaction_source|cell:/, 'no internal ids in a player-facing prompt');
 
   h.clickSquare({x: 2, y: 6});

@@ -1,4 +1,3 @@
-@import url("./action-variants.css?v=variants1");
 /* Tianxia Table (owner 2026-09-25): one layout, several skins via CSS variables. */
 /* Colours and fonts follow the app style chosen in Settings > Appearance (/static/themes.css, --cf-*
    tokens on <html>). The table keeps its own short names for them. Map art (floors, walls, team and
@@ -17,61 +16,156 @@
 
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body.tt-app { --dock: max(28vh, 236px); margin: 0; background: var(--bg); color: var(--text); font: calc(14px * var(--cf-text-scale, 1))/1.4 var(--font); overflow: hidden;
-  display: grid; grid-template-rows: auto 1fr auto; }
+body.tt-app { margin: 0; background: var(--bg); color: var(--text); font: var(--text-sm)/1.4 var(--font); overflow: hidden;
+  display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
 button, select, input { font: inherit; color: inherit; }
 a { color: var(--accent); }
 .tt-muted { color: var(--muted); }
-.tt-sub { color: var(--muted); font-size: calc(12px * var(--cf-text-scale, 1)); }
+.tt-sub { color: var(--muted); font-size: var(--text-xs); }
+.tt-phone { display: none; } /* phone.css shows these */
 
-/* ---------- top bar */
-.tt-top { display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: linear-gradient(var(--panel-2), var(--panel));
-  border-bottom: 1px solid var(--line); min-height: 52px; }
-.tt-brand { font: 700 calc(18px * var(--cf-text-scale, 1)) var(--font-display); color: var(--accent); text-decoration: none; white-space: nowrap; }
-.tt-brand span { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--accent); border-radius: 6px; margin-right: 4px; }
-.tt-title { display: grid; min-width: 160px; max-width: 320px; }
-.tt-title strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* The turn order stands beside the title; the tools have the rows below, so they can never squeeze it out. */
-.tt-initiative { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; overflow-x: auto; flex: 1 1 280px; min-width: 0; }
-.tt-initiative li button { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--panel); cursor: pointer; white-space: nowrap; }
-.tt-initiative li.is-current button { border-color: var(--accent); box-shadow: 0 0 0 2px var(--glow); }
-.tt-initiative li.is-down button { opacity: .45; text-decoration: line-through; }
-.tt-init-dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: calc(10px * var(--cf-text-scale, 1)); font-weight: 700;
-  background: var(--panel-2); border: 2px solid var(--team, var(--accent)); }
-.tt-init-dot { overflow: hidden; }
-.tt-init-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tt-initiative .tt-init-dot { width: 34px; height: 34px; }
-.tt-top-tools { display: flex; align-items: center; gap: 6px; flex: 1 1 100%; flex-wrap: wrap; }
-.tt-tool[hidden] { display: none !important; }
-.tt-tool { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--line);
-  background: var(--panel); cursor: pointer; text-decoration: none; color: var(--text); font-size: calc(13px * var(--cf-text-scale, 1)); }
-.tt-tool:hover { border-color: var(--line-strong); }
-.tt-tool.is-on { border-color: var(--accent); }
-.tt-tool:focus-visible, .tt-btn:focus-visible, .tt-token:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.tt-primary { background: var(--cf-accent); color: var(--cf-on-accent); border-color: var(--cf-accent); font-weight: 700; }
+/* ---------- shared with the map editor */
+.tt-top { display: flex; align-items: center; min-width: 0; }
+.tt-brand { font: 700 var(--text-lg) var(--font-display); color: inherit; text-decoration: none; white-space: nowrap; }
+.tt-tool { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: var(--space-2); min-height: 34px; padding: var(--space-1) var(--space-3); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: transparent; color: var(--text); font-size: var(--text-sm); font-weight: 600; text-decoration: none; cursor: pointer; }
+.tt-tool:hover:not(:disabled) { border-color: var(--cf-accent); background: var(--cf-tile); }
+.tt-tool:disabled { opacity: .5; cursor: default; }
+.tt-tool[aria-pressed="true"] { border-color: var(--cf-accent); background: var(--cf-chip); color: var(--cf-chip-text); }
+.tt-tool[hidden] { display: none; }
+.tt-tool:focus-visible, .tt-token:focus-visible { outline: 2px solid var(--cf-focus); outline-offset: 2px; }
+.tt-primary, .tt-primary:hover:not(:disabled) { border-color: transparent; background: var(--cf-accent); color: var(--cf-on-accent); }
+.tt-primary:hover:not(:disabled) { background: var(--cf-accent-hover); }
 .tt-zoom { display: inline-flex; gap: 2px; }
-.tt-select-label { display: inline-flex; align-items: center; gap: 4px; font-size: calc(12px * var(--cf-text-scale, 1)); color: var(--muted); }
-select { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 4px 6px; }
-
-/* ---------- main area */
-.tt-main { display: grid; grid-template-columns: 270px 1fr 320px; min-height: 0; }
-.tt-app.panels-hidden .tt-main { grid-template-columns: 0 1fr 0; }
-.tt-app.panels-hidden .tt-left, .tt-app.panels-hidden .tt-right { display: none; }
-.tt-left, .tt-right { overflow-y: auto; padding: 8px; display: grid; gap: 8px; align-content: start; grid-template-columns: minmax(0, 1fr); background: var(--panel); }
-.tt-left { border-right: 1px solid var(--line); }
-.tt-right { border-left: 1px solid var(--line); grid-template-rows: 1fr; }
-.tt-card { border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); padding: 10px; }
-.tt-card-title { font: 700 calc(12px * var(--cf-text-scale, 1)) var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
-.tt-stage { position: relative; min-width: 0; min-height: 0; background: radial-gradient(circle at 50% 40%, var(--panel-2), var(--bg)); }
+.tt-select-label { display: inline-flex; align-items: center; gap: var(--space-2); }
+.tt-check { display: inline-flex; gap: var(--space-1); align-items: center; font-size: var(--text-xs); color: var(--muted); }
+select { min-height: 34px; padding: var(--space-1) var(--space-2); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: var(--cf-input); }
+.tt-main { display: grid; min-width: 0; min-height: 0; }
+.tt-stage { position: relative; min-width: 0; min-height: 0; }
 #ttViewport, .tt-stage > .tt-viewport { position: absolute; inset: 0; }
+
+/* ---------- the layout of the table on a computer
+   One sheet of lacquer runs along the top and down over the head of the panel; the map and what you can do lie in it, edged
+   with shell. The map takes all the room beside the panel. Everything here is for a window of 700 px and wider. */
+body.tt-table { background: var(--cf-lacquer) top / 100% 17rem no-repeat, var(--cf-rail-deep); accent-color: var(--cf-accent); scrollbar-color: var(--cf-line-strong) transparent; }
+.tt-table :focus-visible { outline: 2px solid var(--cf-focus); outline-offset: 2px; }
+.tt-table :is(.tt-top, .tt-plate) :focus-visible { outline-color: var(--cf-rail-text); }
+.tt-table > .tt-top { gap: var(--space-4); padding: 0 var(--space-3); min-height: 60px; color: var(--cf-rail-text); }
+.tt-round { flex: none; font: 700 var(--text-lg)/1.1 var(--font-display); }
+.tt-round:empty { display: none; }
+.tt-initiative { display: flex; flex: 1; gap: var(--space-1); min-width: 0; margin: 0; padding: var(--space-1) 0; overflow-x: auto; scrollbar-width: thin; list-style: none; }
+.tt-initiative li { flex: 0 1 auto; min-width: 8.5rem; }
+.tt-initiative button { display: flex; gap: var(--space-2); align-items: center; width: 100%; min-height: 48px; padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1); border: 0; border-radius: var(--cf-radius); background: transparent; text-align: left; cursor: pointer; }
+.tt-initiative button:hover { background: var(--cf-rail-deep); }
+.tt-initiative button > span:last-child { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.tt-initiative :is(b, small) { overflow: hidden; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.tt-initiative small { font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.tt-initiative .is-current button { background: var(--cf-rail-active) linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--cf-accent) 32%, transparent) 78%, color-mix(in srgb, var(--cf-rail) 14%, transparent)); color: var(--cf-on-rail-active); animation: tt-light .19s ease-out; }
+.tt-initiative .is-down b { text-decoration: line-through; }
+.tt-initiative .is-down .tt-face { filter: grayscale(1); }
+@keyframes tt-light { from { background-position: -9rem 0; } }
+.tt-face { display: grid; flex: none; place-items: center; width: 36px; height: 36px; overflow: hidden; border: 3px solid var(--team, var(--cf-line-strong)); border-radius: 50%; background: var(--cf-rail-deep); color: var(--cf-rail-text); font-weight: 700; font-size: var(--text-xs); }
+.tt-face img { width: 100%; height: 100%; object-fit: cover; }
+.tt-top > .tt-tool { border-color: color-mix(in srgb, var(--cf-rail-text) 55%, transparent); background: transparent; color: inherit; }
+.tt-top > .tt-tool:hover { border-color: var(--cf-rail-text); background: var(--cf-rail-deep); }
+
+.tt-table > .tt-main { grid-template-columns: minmax(0, 1fr) clamp(21.5rem, 29vw, 38rem); }
+.tt-table.panels-hidden > .tt-main { grid-template-columns: minmax(0, 1fr); }
+.tt-table.panels-hidden .tt-side { display: none; }
+.tt-table .tt-stage { overflow: clip; border: solid transparent; border-width: 3px 3px 0 0; border-radius: 0 var(--cf-radius-lg) 0 0; background: linear-gradient(var(--cf-bg-deep), var(--cf-bg-deep)) padding-box, var(--cf-rail-shell) border-box; }
+.tt-table.panels-hidden .tt-stage { border-right: 0; border-radius: 0; }
+.tt-corner { position: absolute; top: var(--space-3); right: var(--space-3); z-index: 5; display: grid; gap: var(--space-2); justify-items: end; max-height: calc(100% - 5rem); overflow-y: auto; }
+.tt-look { width: min(21rem, 60vw); padding: var(--space-3); border-radius: var(--cf-radius-lg); background: var(--cf-panel); box-shadow: 0 8px 24px color-mix(in srgb, var(--cf-shadow) 45%, transparent); animation: tt-open .16s ease-out; }
+.tt-look[hidden] { display: none; }
+@keyframes tt-open { from { opacity: 0; transform: translateY(-6px); } }
+/* On the lower edge of the map: moving and what you carry on the left, the size of the map on the right. */
+.tt-map-tools { position: absolute; inset: auto var(--space-3) var(--space-3); z-index: 5; display: flex; gap: var(--space-2); align-items: end; justify-content: space-between; pointer-events: none; }
+.tt-main:not(:has(.tt-dock .turn)) #ttMoving { visibility: hidden; }
+.tt-map-tools :is(.tt-moving, .tt-zoom) { display: flex; flex-wrap: wrap; gap: 0; align-items: center; border-radius: var(--cf-radius); background: var(--cf-panel); box-shadow: 0 4px 14px color-mix(in srgb, var(--cf-shadow) 40%, transparent); pointer-events: auto; }
+.tt-map-tools .tt-zoom { flex: none; }
+.tt-map-tools :is(.btn, .tt-tool) { min-width: 38px; border-color: transparent; }
+.tt-moving .btn.is-on { background: var(--cf-chip); color: var(--cf-chip-text); }
+.tt-moving .btn.is-over { color: var(--cf-danger-text); }
+.tt-flight-control { display: flex; gap: var(--space-2); align-items: center; padding: 0 var(--space-2); white-space: nowrap; }
+
+.tt-side { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tt-plate { flex: none; padding: var(--space-1) var(--space-3) var(--space-3); color: var(--cf-rail-text); }
+/* Five columns: the face, then the name, the tools and the hit points beside it, then the other numbers in one row. */
+.tt-table :is(.tt-plate, .tt-look:not(.tt-items)) { display: grid; grid-template-columns: 3.4fr 3.2fr 3.4fr 4.2fr 4.2fr; gap: 0 var(--space-2); align-items: center; }
+.tt-table :is(.tt-plate:empty, .tt-look[hidden]) { display: none; }
+:is(.tt-plate, .tt-look) > * { grid-column: 1 / -1; }
+.tt-plate-head, .tt-table :is(.tt-plate, .tt-look) .numbers { display: contents; }
+.tt-plate-head .tt-face { grid-area: 1 / 1 / span 3; width: 56px; height: 56px; font-size: var(--text-md); }
+.tt-plate-head h2 { grid-area: 1 / 2 / 1 / 5; overflow: hidden; margin: 0; font: 700 var(--text-lg)/1.3 var(--font-display); text-overflow: ellipsis; white-space: nowrap; }
+.tt-plate-head p { grid-area: 2 / 2 / 2 / -1; margin: 0; font-size: var(--text-xs); }
+.tt-plate-head p:empty { display: none; }
+.tt-plate-tools { display: flex; grid-area: 1 / 4 / 1 / -1; justify-content: end; }
+.tt-plate .icon-btn { color: inherit; }
+.tt-plate .icon-btn:hover, .tt-plate button.number:hover { background: var(--cf-rail-deep); color: inherit; }
+.tt-table :is(.tt-plate, .tt-look) .number { grid-row: 4; grid-template-rows: 1fr auto; align-self: stretch; margin-top: var(--space-2); padding: 0; line-height: 1.2; white-space: normal; }
+.tt-table :is(.tt-plate, .tt-look) .number > :first-child { align-self: end; }
+.tt-table :is(.tt-plate, .tt-look) .number b { font-size: var(--text-lg); white-space: nowrap; }
+.tt-table :is(.tt-plate, .tt-look) .number-hp { grid-area: 3 / 2 / 3 / -1; grid-template: auto auto / auto minmax(0, 1fr); gap: 0 var(--space-2); align-items: baseline; margin: 0; }
+.tt-table :is(.tt-plate, .tt-look) .number-hp .meter { grid-column: 1 / -1; height: 6px; margin-top: 2px; border-radius: 3px; }
+.tt-plate .number-hp .meter i { background: var(--cf-rail-shell); }
+.tt-look .number-hp .meter { color: var(--cf-accent); }
+
+.tt-side-body { flex: 1 1 auto; min-height: 0; padding: 0 var(--space-3) var(--space-3); overflow-y: auto; border-top: 3px solid transparent; background: linear-gradient(var(--cf-bg), var(--cf-bg)) padding-box, var(--cf-rail-shell) border-box; }
+.tt-side p { margin: var(--space-1) 0; }
+.tt-table :is(.tt-side-body, .tt-look) .state { gap: var(--space-1) var(--space-3); min-height: 0; padding-bottom: var(--space-1); }
+.tt-control { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); }
+.tt-dock .turn { position: sticky; top: 0; z-index: 4; flex-wrap: nowrap; min-height: 48px; border-bottom: 1px solid var(--cf-line); background: var(--cf-bg); }
+/* The strip never changes its height: a question takes the place of the pips; loading shows on the End turn button. */
+.tt-dock .turn > :is(b, .is-loading) { position: absolute; clip-path: inset(50%); }
+.tt-dock .turn:has(> .is-asking) > .pips { display: none; }
+.tt-dock .turn > .btn { order: 1; }
+.tt-dock .turn > :is(.pips, .is-asking) { flex: 1; order: 0; gap: 2px var(--space-2); font-size: var(--text-xs); }
+.tt-dock .turn > [role="status"]:empty { display: none; }
+.tt-dock > .tt-muted:empty { display: none; }
+/* The sections and the search share one row: the search is a glass until you use it. */
+.tt-dock .tools-row { position: static; gap: var(--space-1); padding: var(--space-2) 0; }
+.tt-dock .filters { flex: 1; gap: 0; min-width: 0; margin-left: calc(-1 * var(--space-2)); overflow-x: auto; scrollbar-width: none; padding-right: var(--space-4); mask: linear-gradient(to left, transparent, #000 24px); }
+.tt-dock .filter { min-height: 32px; padding: 0 var(--space-2); font-size: var(--text-xs); }
+.tt-dock .search:not(:focus-within, :has(input:not(:placeholder-shown))) .input { width: 34px; padding-right: 0; border-color: transparent; background: none; cursor: pointer; }
+.tt-dock .sections { gap: var(--space-4); }
+.tt-dock .suggested { margin-bottom: var(--space-4); }
+.tt-dock h2 { font-size: var(--text-md); }
+.tt-ab-who { display: grid; gap: var(--space-1); padding: var(--space-3) 0 var(--space-2); }
+.tt-ab-who strong { font-size: var(--text-md); }
+.tt-ab-auto { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+/* On your turn the story is closed to its newest entry, in two lines; on another creature's turn it takes all the room. */
+.tt-story { position: relative; display: flex; flex: none; flex-direction: column; height: 60%; min-height: 0; padding: var(--space-2) var(--space-3) 0; border-top: 1px solid var(--cf-line-strong); background: var(--cf-panel); }
+body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt-story {
+  flex-direction: row-reverse; gap: var(--space-3); align-items: center; height: 3.5rem; padding-block: 0;
+  & :is(.tt-story-head > :not(#ttStoryOpen), li:not(.is-newest), .tt-feed-lines, .tt-feed-jump) { display: none; }
+  & .tt-feed { padding: 0 !important; overflow: hidden; }
+  & li { display: -webkit-box; overflow: hidden; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+}
+#ttStoryOpen[aria-expanded="true"] > :first-child, #ttStoryOpen[aria-expanded="false"] > :last-child { display: none; }
+.tt-side:not(:has(.tt-dock)) .tt-side-body { flex-grow: 0; }
+.tt-side:not(:has(.tt-dock)) .tt-story { flex: 1 1 0; }
+.tt-side:not(:has(.tt-dock)) #ttStoryOpen { display: none; }
+.tt-story-head { display: flex; gap: var(--space-3); align-items: center; padding-bottom: var(--space-1); }
+.tt-story-head .tt-tool { min-height: 28px; font-size: var(--text-xs); }
+.tt-story-head h2 { flex: 1; margin: 0; font-size: var(--text-md); }
+
+.tt-menu { inset: 64px var(--space-3) auto auto; width: min(21rem, 90vw); max-height: calc(100vh - 80px); margin: 0; padding: var(--space-4); overflow-y: auto; border: 0; border-radius: var(--cf-radius-lg); background: var(--cf-panel); color: var(--cf-text); box-shadow: 0 12px 32px color-mix(in srgb, var(--cf-shadow) 55%, transparent); }
+.tt-menu:popover-open { display: grid; gap: var(--space-4); animation: tt-open .16s ease-out; }
+.tt-menu :is(h2, h3, p) { margin: 0; }
+.tt-menu h2 { font-size: var(--text-md); }
+.tt-menu h3 { flex-basis: 100%; font-size: var(--text-sm); }
+.tt-menu p { color: var(--cf-muted); font-size: var(--text-xs); }
+.tt-menu section { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tt-menu .tt-select-label { flex-basis: 100%; }
+.tt-menu select { flex: 1; min-width: 0; }
+.tt-menu > div { display: grid; gap: var(--space-2); }
+@supports (position-area: block-end) { .tt-who { inset: auto; position-area: block-end span-inline-start; } }
 
 /* The cover is present in HTML before JavaScript starts. Only a complete render
    with a validated local identity releases it, including after view changes. */
 .is-viewer-pending #ttViewport,
-.is-viewer-pending .tt-left,
-.is-viewer-pending .tt-right,
-.is-viewer-pending #ttActionBar,
+.is-viewer-pending .tt-side,
+.is-viewer-pending #ttCorner,
 .is-viewer-pending #ttRound,
 .is-viewer-pending #ttHint,
 .is-viewer-pending #ttReaction,
@@ -82,16 +176,8 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .is-viewer-pending #ttInitiative { visibility: hidden; }
 .tt-viewer-gate { display: none; }
 .is-viewer-pending .tt-viewer-gate { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center;
-  align-items: center; justify-content: center; gap: 10px; padding: 24px; background: var(--bg); text-align: center; }
+  align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-5); background: var(--cf-bg); text-align: center; }
 .tt-viewer-gate p { flex-basis: 100%; max-width: 42rem; }
-.tt-viewer-picker { max-width: min(620px, 94vw); }
-.tt-viewer-fieldset { border: 1px solid var(--line); border-radius: 9px; }
-.tt-viewer-choices { display: grid; gap: 6px; max-height: 45vh; overflow-y: auto; }
-.tt-viewer-choice { display: flex; align-items: center; gap: 10px; padding: 9px; border-radius: 7px; cursor: pointer; }
-.tt-viewer-choice:hover { background: var(--panel-2); }
-.tt-viewer-choice input { width: 18px; height: 18px; flex-shrink: 0; }
-.tt-viewer-choice > span { display: grid; gap: 2px; }
-.tt-viewer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 #ttRoofs[hidden], #ttViewerRetry[hidden] { display: none; }
 
 /* ---------- board */
@@ -125,8 +211,9 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .tt-wall-sight.tt-wall-line, .tt-wall-sight.tt-wall-outline { fill: none; stroke-width: .16; }
 .tt-mark-move { fill: rgba(95, 184, 232, .16); stroke: rgba(95, 184, 232, .55); stroke-width: .03; }
 .tt-mark-path { fill: none; stroke: var(--accent); stroke-width: .08; stroke-dasharray: .2 .12; stroke-linecap: round; }
-.tt-mark-area { fill: rgba(232, 121, 95, .28); stroke: rgba(232, 121, 95, .6); stroke-width: .02; }
-.tt-mark-center { fill: rgba(232, 121, 95, .75); stroke: #fff; stroke-width: .03; cursor: pointer; }
+/* What the area reaches is bright; the squares it could also go to stay quiet. */
+.tt-mark-area { fill: rgba(232, 100, 70, .5); stroke: #fff; stroke-width: .05; }
+.tt-mark-center { fill: rgba(232, 121, 95, .4); stroke: rgba(255, 255, 255, .6); stroke-width: .02; cursor: pointer; }
 .tt-mark-target { fill: none; stroke: var(--danger); stroke-width: .07; stroke-dasharray: .3 .12; animation: tt-spin 3s linear infinite; transform-box: fill-box; transform-origin: center; }
 .tt-mark-line { stroke: var(--accent); stroke-width: .05; stroke-dasharray: .15 .1; }
 .tt-mark-line.is-blocked { stroke: var(--danger); }
@@ -169,7 +256,6 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .tt-token-height { position: absolute; right: -3px; bottom: 12px; padding: 1px 4px; border-radius: 4px;
   background: #172b40; color: #fff; border: 1px solid #b5dcff; font-size: 11px; line-height: 15px; white-space: nowrap; pointer-events: none; }
 .tt-token-height[hidden] { display: none; }
-.tt-flight-control { display: flex; align-items: center; gap: 6px; margin: 0; white-space: nowrap; }
 .tt-flight-now { color: var(--muted); }
 /* A soft floor shadow behind the existing face/ring; it follows token visibility. */
 .tt-token.is-airborne::before { content: ""; position: absolute; inset: 9px; border-radius: 50%;
@@ -194,141 +280,133 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 @keyframes tt-rise { from { opacity: 0; transform: translate(-50%, 10px) scale(.8); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } to { opacity: 0; transform: translate(-50%, -48px) scale(1); } }
 
 /* ---------- hints and toasts */
-.tt-hint { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); padding: 8px 14px; border-radius: 10px; background: color-mix(in srgb, var(--panel) 94%, transparent);
-  color: var(--text); border: 1px solid var(--accent); font-weight: 600; box-shadow: 0 6px 20px color-mix(in srgb, var(--cf-shadow) 50%, transparent); display: flex; gap: 10px; align-items: center; }
-.tt-hint button { background: none; border: 1px solid color-mix(in srgb, var(--text) 35%, transparent); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
-.tt-toasts { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 6px; max-width: 360px; }
-.tt-toast { padding: 8px 12px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line-strong); box-shadow: 0 6px 16px color-mix(in srgb, var(--cf-shadow) 40%, transparent); animation: tt-toast 4s forwards; }
+.tt-hint { position: absolute; left: 50%; top: var(--space-3); z-index: 6; display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; width: max-content; max-width: min(100% - 24px, 44rem); padding: var(--space-2) var(--space-3); transform: translateX(-50%);
+  border-radius: var(--cf-radius-lg); background: var(--cf-panel); font-weight: 600; box-shadow: inset 0 0 0 1px var(--cf-gold), 0 6px 20px color-mix(in srgb, var(--cf-shadow) 50%, transparent); }
+.tt-hint[hidden] { display: none; }
+.tt-hint > span { white-space: pre-line; } /* who is choosing and what it costs, then how to answer */
+.tt-hint > details { flex-basis: 100%; max-height: 30vh; overflow-y: auto; color: var(--cf-muted); font-size: var(--text-sm); }
+.tt-hint button { display: inline-flex; gap: var(--space-2); align-items: center; min-height: 32px; padding: 2px var(--space-3); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: none; cursor: pointer; }
+.tt-hint button:hover { border-color: var(--cf-accent); background: var(--cf-tile); }
+.tt-hint kbd { color: var(--cf-muted); font: inherit; font-weight: 400; }
+.tt-toasts { position: absolute; left: var(--space-3); bottom: 4rem; z-index: 6; display: grid; gap: var(--space-2); max-width: 360px; }
+.tt-toast { padding: var(--space-2) var(--space-3); border-radius: var(--cf-radius); background: var(--cf-panel); border: 1px solid var(--line-strong); box-shadow: 0 6px 16px color-mix(in srgb, var(--cf-shadow) 40%, transparent); animation: tt-toast 4s forwards; }
 .tt-toast.is-error { border-color: var(--danger); }
 @keyframes tt-toast { 0% { opacity: 0; transform: translateY(8px); } 8%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
-/* ---------- inspector (mini sheet) */
-.tt-inspector h2 { margin: 0; font: 700 calc(18px * var(--cf-text-scale, 1)) var(--font-display); }
-.tt-mini-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
-.tt-mini-portrait { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 800 calc(17px * var(--cf-text-scale, 1)) var(--font-display);
-  border: 3px solid var(--team, var(--accent)); background: var(--panel); }
-.tt-inspector .numbers { gap: var(--space-1) var(--space-3); }
-.tt-inspector .number { padding: 0; }
-.tt-inspector .number b { font-size: var(--text-lg); }
-.tt-inspector .number-hp { flex: 1 0 100%; }
-.tt-inspector .pips { margin-top: var(--space-2); }
-.tt-mini-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.tt-roster { display: grid; gap: 4px; }
-.tt-roster button { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; padding: 5px 6px; border-radius: 8px;
-  border: 1px solid transparent; background: none; cursor: pointer; text-align: left; }
-.tt-roster button:hover, .tt-roster button.is-selected { border-color: var(--line-strong); background: var(--panel); }
-.tt-roster .tt-init-dot { width: 26px; height: 26px; }
-.tt-roster small { color: var(--muted); }
-.tt-roster-team { font-size: calc(11px * var(--cf-text-scale, 1)); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 6px 2px 0; }
+/* ---------- the story: short lines under a heading for each turn */
+.tt-feed { position: relative; display: grid; flex: 1; gap: var(--space-1); align-content: start; min-height: 0; margin: 0; padding: 0 0 var(--space-2); overflow-y: auto; list-style: none; }
+.tt-feed li { padding: 1px 0; overflow-wrap: anywhere; line-height: 1.35; }
+.tt-feed li.is-step { margin-top: var(--space-2); color: var(--cf-muted); font-size: var(--text-xs); font-weight: 600; }
+.tt-feed li:is(.is-table, .is-gm) { color: var(--cf-muted); }
+.tt-feed li.is-end { font-weight: 700; }
+/* One line for each action; a click opens its details. The lines keep their breaks. */
+.tt-feed li.is-summary { cursor: pointer; white-space: pre-line; }
+.tt-feed li.is-summary:hover { background: var(--cf-tile); }
+.tt-feed-part.is-damage { color: var(--cf-debuff-text); }
+.tt-feed-part.is-heal { color: var(--cf-buff-text); }
+.tt-feed-part.is-roll { color: var(--cf-muted); }
+.tt-feed-lines { display: grid; margin: var(--space-1) 0; padding: 0 0 0 var(--space-3); border-left: 2px solid var(--cf-line-strong); color: var(--cf-muted); font-size: var(--text-xs); list-style: none; cursor: auto; }
+.tt-roll-mode { font-weight: 700; white-space: nowrap; cursor: help; }
+.tt-roll-mode.is-advantage { color: var(--cf-buff-text); }
+.tt-roll-mode.is-disadvantage { color: var(--cf-debuff-text); }
+.tt-feed-jump { position: absolute; left: 50%; bottom: var(--space-2); min-height: 28px; padding: 0 var(--space-3); transform: translateX(-50%); border: 0; border-radius: var(--cf-radius); background: var(--cf-chip); color: var(--cf-chip-text); font-weight: 600; cursor: pointer; }
+.tt-feed-jump[hidden] { display: none; }
 
-/* ---------- feed */
-.tt-feed-card { display: flex; flex-direction: column; min-height: 0; height: 100%; }
-.tt-feed-head { display: flex; justify-content: space-between; align-items: baseline; }
-.tt-check { font-size: calc(12px * var(--cf-text-scale, 1)); color: var(--muted); display: inline-flex; gap: 4px; align-items: center; }
-.tt-feed { position: relative; list-style: none; margin: 0; padding: 0; overflow-y: auto; display: grid; gap: 4px; align-content: start; flex: 1; min-height: 0; }
-.tt-feed li { padding: 5px 8px; border-radius: 7px; background: var(--panel); border-left: 3px solid var(--line); font-size: calc(12.5px * var(--cf-text-scale, 1)); }
-.tt-feed li.is-step { background: none; border: 0; padding: 8px 2px 0; font-size: calc(11px * var(--cf-text-scale, 1)); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.tt-feed li.is-damage { border-left-color: var(--danger); }
-.tt-feed li.is-roll { border-left-color: var(--accent); }
-/* Owner 2026-10-15 04:39Z: every roll shows a visible Advantage/Disadvantage label; hovering
-   that label lists the reasons underneath (one line per source, cancellation explained). */
-.tt-roll-mode { display: inline-block; margin-right: .35em; padding: 0 7px; border-radius: 999px;
-  font-size: calc(11px * var(--cf-text-scale, 1)); font-weight: 700; letter-spacing: .04em; cursor: help;
-  border: 1px solid var(--line); white-space: nowrap; }
-.tt-roll-mode.is-advantage { color: var(--ok); border-color: var(--ok); }
-.tt-roll-mode.is-disadvantage { color: var(--danger); border-color: var(--danger); }
-.tt-roll-mode.is-normal { color: var(--muted); }
-.tt-feed li.is-heal { border-left-color: var(--ok); }
-.tt-feed li.is-gm { border-left-color: var(--cf-info); }
-.tt-feed li.is-table { border-left-color: var(--accent-2); font-style: italic; }
-.tt-feed li.is-end { border-left-color: var(--accent); font-weight: 700; }
-/* The default log: one entry per action; a click opens its detailed lines (owner 2026-11-13). */
-.tt-feed li.is-summary { cursor: pointer; }
-/* Preserve outcome line breaks in the compact combat log. */
-#ttFeed .is-summary { white-space: pre-line; }
-.tt-feed-part.is-damage { color: var(--danger); }
-.tt-feed-part.is-heal { color: var(--ok); }
-.tt-feed-part.is-roll { color: var(--accent); }
-.tt-feed-lines { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; cursor: auto; }
-.tt-feed-lines li { background: var(--panel-2); }
-
-/* ---------- action bar */
-/* The bar keeps its height, so the map never moves under the pointer; what does not fit scrolls inside it. */
-.tt-actionbar { display: flex; gap: 12px; align-items: stretch; min-width: 0; min-height: 72px; max-height: 40vh; overflow: auto; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--panel); }
-.tt-dock { display: flex; flex: 1; flex-direction: column; min-width: 0; height: var(--dock); }
-.tt-dock-head { display: flex; gap: var(--space-2) var(--space-4); align-items: center; }
-.tt-dock-head > strong { font: 700 var(--text-md)/1.2 var(--font-display); }
-.tt-dock-head > .turn { flex: 1; flex-wrap: nowrap; }
-.tt-dock-head > .turn > [role="status"] { min-width: 0; }
-.tt-dock-head > :empty { display: none; }
-.tt-dock-controls { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.tt-dock-controls .btn.is-on { border-color: var(--cf-accent); background: var(--cf-chip); color: var(--cf-chip-text); }
-.tt-dock-controls .btn.is-over { color: var(--cf-danger-text); }
-.tt-dock .tools-row { padding: var(--space-1) 0; }
-.tt-dock .sections { gap: var(--space-3); }
-.tt-dock .sections h2 { margin-bottom: var(--space-1); font-size: var(--text-sm); }
-.tt-dock-body { flex: 1; min-height: 0; overflow-y: auto; }
-.tt-dock .tools-row { background: var(--panel); }
-.tt-dock .entry { background: var(--panel-2); }
-.tt-ab-who { display: grid; gap: 4px; align-content: center; min-width: 190px; }
-.tt-ab-who strong { font: 700 calc(16px * var(--cf-text-scale, 1)) var(--font-display); }
-.tt-ab-groups { display: grid; gap: var(--space-2); padding-top: var(--space-2); }
-.tt-ab-group { display: grid; gap: 4px; }
-.tt-ab-group h3 { margin: 0; font-size: calc(10px * var(--cf-text-scale, 1)); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
-.tt-ab-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
-.tt-ab-buttons > .action-variant-group { min-width: 200px; flex: 0 0 auto; }
-.tt-ab-buttons > .action-variant-group > summary { overflow-wrap: normal; }
 .rule-table { border-collapse: collapse; width: 100%; }
-.rule-table th, .rule-table td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; }
-.tt-btn { display: grid; gap: 1px; min-width: 110px; max-width: 170px; padding: 6px 9px; border-radius: 9px; cursor: pointer; text-align: left;
-  border: 1px solid var(--line-strong); background: linear-gradient(var(--panel-2), var(--panel)); box-shadow: 0 2px 0 color-mix(in srgb, var(--cf-shadow) 35%, transparent); }
-.tt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
-.tt-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
-.tt-btn:disabled { opacity: .38; cursor: not-allowed; }
-.tt-btn b { font-size: calc(13px * var(--cf-text-scale, 1)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tt-btn small { font-size: calc(11px * var(--cf-text-scale, 1)); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tt-ab-auto { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rule-table :is(th, td) { padding: var(--space-1) var(--space-2); border: 1px solid var(--cf-line); text-align: left; }
 .tt-ab-auto input[type=range] { width: 120px; }
 
-/* ---------- lobby */
-.tt-dialog { width: min(1100px, 94vw); max-height: 88vh; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--panel); color: var(--text); padding: 18px 20px; }
+/* ---------- windows over the table: the name stands on a plate of lacquer, what you choose from lies on tiles below it */
+.tt-dialog { --pad: var(--space-5); width: min(68rem, 94vw); max-height: 88vh; padding: 0 var(--pad) var(--pad); overflow-y: auto; border: 0; border-radius: var(--cf-radius-lg); background: var(--cf-bg); color: var(--cf-text); box-shadow: 0 16px 48px color-mix(in srgb, var(--cf-shadow) 60%, transparent); }
+.tt-dialog > h2:focus { outline: none; }
+.tt-dialog[open] { animation: tt-open .16s ease-out; }
 .tt-dialog::backdrop { background: color-mix(in srgb, var(--cf-scrim) 60%, transparent); }
-.tt-dialog h2 { margin: 0 0 10px; font: 700 calc(22px * var(--cf-text-scale, 1)) var(--font-display); }
-.tt-dialog-close { position: absolute; right: 14px; top: 12px; }
-.tt-reaction { width: min(460px, 92vw); }
-.tt-reaction-buttons { display: flex; gap: 10px; justify-content: flex-end; }
-.tt-lobby { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
-.tt-lobby h3 { margin: 0 0 6px; }
-.tt-builder { display: grid; gap: 10px; }
-.tt-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.tt-team { border: 1px solid var(--line); border-radius: 10px; padding: 8px; display: grid; gap: 6px; align-content: start; }
-.tt-team h4 { margin: 0; }
-.tt-slot { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; align-items: center; }
-/* The "Who plays" dropdown lists model names; cap it so long names never squeeze the fighter face/name (owner 2026-10-08). */
-.tt-slot select { min-width: 0; max-width: 6.5em; field-sizing: content; text-overflow: ellipsis; }
-.tt-prefight { grid-column: 1 / -1; font-size: 0.85em; }
-.tt-prefight summary { cursor: pointer; }
-.tt-prefight-row { display: flex; gap: 6px; align-items: baseline; padding: 1px 0 1px 12px; }
-.tt-builder-foot { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.tt-builder-foot .tt-tool[hidden] { display: none; }
-.tt-builder-foot input { flex: 1 1 180px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; }
-.tt-saved { display: grid; gap: 6px; max-height: 60vh; overflow-y: auto; }
-.tt-saved button { display: flex; justify-content: space-between; gap: 8px; text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; }
-.tt-saved button:hover { border-color: var(--accent); }
-.tt-saved small { color: var(--muted); }
+.tt-dialog > h2 { position: sticky; top: 0; z-index: 2; margin: 0 calc(-1 * var(--pad)) var(--space-4); padding: var(--space-2) 4rem var(--space-2) var(--pad); border-bottom: 3px solid transparent; background: var(--cf-lacquer) padding-box, linear-gradient(var(--cf-rail-deep), var(--cf-rail-deep)) padding-box, var(--cf-rail-shell) border-box; color: var(--cf-rail-text); font: 700 var(--text-lg)/1.5 var(--font-display); }
+.tt-dialog-close { position: sticky; top: var(--space-2); z-index: 3; float: right; height: 0; margin-right: calc(var(--space-2) - var(--pad)); color: var(--cf-rail-text); }
+.tt-dialog-close .tt-tool { width: 34px; padding: 0; border-color: transparent; color: inherit; }
+.tt-dialog-close .tt-tool:hover { background: var(--cf-rail-deep); }
+.tt-dialog-close :focus-visible { outline-color: var(--cf-rail-text); }
+.tt-dialog :is(h3, h4, p, fieldset) { margin: 0 0 var(--space-2); }
+.tt-dialog h3 { font-size: var(--text-md); }
+.tt-dialog h4 { font-size: var(--text-sm); }
+.tt-dialog fieldset { min-width: 0; padding: 0; border: 0; }
+.tt-dialog details { margin-bottom: var(--space-2); }
+.tt-dialog legend { margin-bottom: var(--space-2); padding: 0; font-weight: 700; }
+.tt-dialog input:is([type="search"], [type="number"], :not([type])) { min-height: 34px; padding: var(--space-1) var(--space-2); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: var(--cf-input); }
+.tt-dialog summary { width: fit-content; padding: var(--space-1) var(--space-1) var(--space-1) 0; color: var(--cf-muted); cursor: pointer; }
+.tt-dialog summary:hover { color: var(--cf-text); }
+.tt-tile { padding: var(--space-2) var(--space-3); border: 1px solid transparent; border-radius: var(--cf-radius); background: var(--cf-panel); }
+:is(button, label).tt-tile { cursor: pointer; }
+:is(button, label).tt-tile:hover:not(:disabled) { border-color: var(--cf-accent); background: var(--cf-tile); }
+.tt-tile:has(> :is([type="radio"], [type="checkbox"])) { display: flex; gap: var(--space-3); align-items: center; }
+.tt-tile:has(> :checked) { border-color: var(--cf-accent); }
+.tt-tile > span { display: grid; min-width: 0; }
+.tt-tiles { display: grid; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.tt-answers { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; }
+
+/* A question about a reaction stands over your panel, so that the map it is about stays in view. */
+.tt-reaction { --pad: var(--space-4); width: clamp(21.5rem, 29vw, 38rem); margin-right: 0; }
+.tt-reaction[open] { display: flex; flex-direction: column; overflow: hidden; }
+.tt-reaction::backdrop { background: color-mix(in srgb, var(--cf-scrim) 25%, transparent); }
+.tt-reaction > h2 { flex: none; padding-right: var(--pad); }
+#ttReactionText { min-height: 0; margin-bottom: var(--space-3); overflow-y: auto; }
+.tt-choice-list { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
+.tt-choice-list .tt-tile { text-align: left; }
+.tt-choice-list small { color: var(--cf-muted); font-size: var(--text-xs); }
+.tt-reaction-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-3); }
+.tt-reaction-entry > * { grid-column: 1 / -1; }
+.tt-reaction-entry > h3 { grid-column: 1; align-self: center; margin: 0; }
+.tt-reaction-entry > [data-reaction-use] { grid-area: 1 / 2; min-width: 4.5rem; }
+.tt-reaction-entry label:has(select) { display: flex; gap: var(--space-2); align-items: center; margin: var(--space-1) 0 var(--space-2); }
+.tt-reaction-entry select { min-width: 0; }
+.tt-space-scroll { overflow: auto; max-height: 18rem; }
+.tt-space-grid { display: grid; gap: 2px; width: max-content; margin: var(--space-2) auto; }
+.tt-space { width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid var(--cf-line-strong); background: var(--cf-tile); font-size: var(--text-xs); }
+.tt-space:disabled { opacity: .65; }
+.tt-space.is-wall { background: var(--cf-line-strong); }
+.tt-space.is-legal { border: 2px solid var(--cf-info); background: var(--cf-info-bg); cursor: pointer; }
+.tt-space.is-chooser { outline: 2px solid var(--cf-warn); outline-offset: -4px; }
+.tt-space:focus-visible, .tt-space[aria-pressed="true"] { outline: 3px solid var(--cf-focus); outline-offset: -3px; }
+
+/* ---------- Fights: a new one, and the saved ones */
+.tt-lobby { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--space-6); }
+.tt-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
+.tt-team { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-3); border-top: 3px solid var(--team); border-radius: var(--cf-radius); background: var(--cf-panel); }
+.tt-slots { display: grid; gap: var(--space-3); }
+.tt-slot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1); }
+.tt-slot > .tt-tool { width: 34px; padding: 0; border-color: transparent; }
+.tt-slot > select, .tt-prefight { grid-column: 1 / -1; min-width: 0; }
+.tt-slot-face { display: flex; gap: var(--space-2); align-items: center; min-width: 0; padding: var(--space-1); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: none; text-align: left; cursor: pointer; }
+.tt-slot-face:hover { border-color: var(--cf-accent); background: var(--cf-tile); }
+.tt-slot-face .tt-pick-face { width: 40px; height: 40px; font-size: var(--text-sm); }
+.tt-slot-face-text { display: grid; min-width: 0; line-height: 1.3; }
+.tt-slot-face-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tt-slot-face-text small { color: var(--cf-muted); font-size: var(--text-xs); }
+.tt-prefight { font-size: var(--text-xs); }
+.tt-prefight-row { display: flex; gap: var(--space-2); align-items: baseline; padding: 2px 0 2px var(--space-3); }
+.action-variant-group > .attack-chips { display: grid; }
+.tt-presets > div { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; padding-bottom: var(--space-1); }
+.tt-presets select { flex: 1 1 100%; min-width: 0; }
+.tt-builder-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); }
+.tt-builder-foot > label { display: grid; gap: var(--space-1); color: var(--cf-muted); font-size: var(--text-xs); }
+.tt-builder-foot > label > * { color: var(--cf-text); font-size: var(--text-sm); }
+.tt-builder-foot > :is(p, .tt-answers) { grid-column: 1 / -1; margin: 0; }
+.tt-builder-foot .tt-primary { min-width: 10rem; min-height: 40px; }
+.tt-saved { display: grid; gap: var(--space-2); }
+.tt-saved-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; border-radius: var(--cf-radius); background: var(--cf-panel); }
+.tt-saved-row .tt-tile { display: grid; text-align: left; }
+.tt-saved-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tt-saved-row small { color: var(--cf-muted); font-size: var(--text-xs); }
+.tt-saved-delete { padding: 0 var(--space-3); border: 0; border-radius: var(--cf-radius); background: none; color: var(--cf-danger-text); font-size: var(--text-xs); cursor: pointer; }
+.tt-saved-delete:hover { background: var(--cf-tile); }
 
 @media (max-width: 1100px) {
-  .tt-main { grid-template-columns: 220px 1fr 250px; }
   .tt-lobby { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .tt-initiative button, .tt-look, .tt-menu:popover-open { animation: none !important; }
   .tt-token, .tt-token .tt-token-ring, .tt-float, .tt-mark-target, .tt-token.is-targetable .tt-token-ring { animation: none !important; transition: none !important; }
 }
-.tt-hint[hidden], .tt-inspector [hidden] { display: none !important; }
-.tt-btn { min-width: 132px; max-width: 210px; }
-.tt-btn b { white-space: normal; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.tt-saved-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
-.tt-saved .tt-saved-delete { padding: 6px 10px; color: var(--danger); }
 
 .tt-token-face { letter-spacing: -.02em; }
 .tt-token-face:is([data-long]) { font-size: 16px; }
@@ -383,18 +461,16 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .tt-light { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
   transition: transform .18s ease, opacity .5s ease; animation: tt-light-breathe 5s ease-in-out infinite alternate; }
 .tt-light.is-dim { animation-duration: 7s; }
-/* The hover cards themselves are the shared .tt-hovercard (hovercard.css, owner 2026-10-03: it has to be a real
-   scroll box that takes the pointer). This file only styles the words, and it is linked after hovercard.css, so
-   these looks win while the interactive rules there still apply. */
-.tt-zone-tip { max-width: 250px; padding: 7px 10px;
-  border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line-strong); box-shadow: 0 6px 16px color-mix(in srgb, var(--cf-shadow) 45%, transparent);
-  font-size: calc(12px * var(--cf-text-scale, 1)); line-height: 1.4; color: var(--text); }
-.tt-zone-tip[hidden] { display: none; }
-.tt-zone-tip b { display: flex; align-items: center; gap: 6px; font-size: calc(13px * var(--cf-text-scale, 1)); }
-.tt-zone-tip b::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--tt-zone-team, var(--accent)); }
-.tt-zone-tip span { display: block; color: var(--muted); }
-.tt-zone-tip-item + .tt-zone-tip-item { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
-.tt-square-coord { margin-top: 6px; color: var(--muted); font-size: calc(11px * var(--cf-text-scale, 1)); }
+/* The hover cards themselves are the shared .tt-hovercard (hovercard.css): a scroll box that takes the pointer. This file
+   only styles the words, and it is linked after hovercard.css, so these looks win while the rules there still apply. */
+.tt-zone-tip, .tt-token-card { max-width: 20rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: var(--cf-panel); color: var(--cf-text); box-shadow: 0 6px 18px color-mix(in srgb, var(--cf-shadow) 50%, transparent); font-size: var(--text-xs); line-height: 1.4; text-align: left; }
+:is(.tt-zone-tip, .tt-token-card)[hidden] { display: none; }
+:is(.tt-zone-tip, .tt-token-card) b { font-size: var(--text-sm); }
+.tt-zone-tip b { display: flex; gap: var(--space-2); align-items: center; }
+.tt-zone-tip b::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--tt-zone-team, var(--cf-accent)); }
+.tt-zone-tip span { display: block; color: var(--cf-muted); }
+.tt-zone-tip-item + .tt-zone-tip-item, .tt-card-companion { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--cf-line); }
+.tt-square-coord { margin-top: var(--space-1); color: var(--cf-muted); }
 
 /* Animation: transforms and opacity only, so the compositor moves layers without repainting. */
 .tt-anim-drift { animation: tt-zone-drift linear infinite; }
@@ -418,109 +494,46 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 }
 
 /* ---------- token hover card and condition marker */
-.tt-token-card { display: grid; gap: 3px; min-width: 140px; max-width: 260px; padding: 7px 10px; border-radius: 9px;
-  background: color-mix(in srgb, var(--panel) 94%, var(--cf-shadow)); border: 1px solid var(--line-strong); box-shadow: 0 6px 18px color-mix(in srgb, var(--cf-shadow) 50%, transparent);
-  font-size: calc(12.5px * var(--cf-text-scale, 1)); color: var(--text); text-align: left; }
-.tt-token-card[hidden] { display: none; }
-.tt-card-companion { display: grid; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--text) 20%, transparent); }
-.tt-token-card b { font: 700 calc(13px * var(--cf-text-scale, 1)) var(--font-display); }
-.tt-card-hp { color: var(--muted); font-size: calc(11.5px * var(--cf-text-scale, 1)); }
-.tt-card-conds { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-.tt-card-cond { padding: 1px 7px; border-radius: 999px; font-size: calc(11.5px * var(--cf-text-scale, 1)); font-weight: 700; text-transform: capitalize;
-  color: var(--cf-debuff-text); background: var(--cf-debuff-bg); border: 1px solid var(--danger); }
-.tt-card-none { color: var(--muted); font-size: calc(11px * var(--cf-text-scale, 1)); font-style: italic; }
-/* A pill that helps its bearer is green, a bookkeeping note is grey (owner 2026-09-28); everything else keeps the red above.
-   The class comes from the server's `tone` (combat/condition_tone.py), so this matches the inspector and the sheet.
-   `is-buff` is kept as an alias so a stale board.js cannot leave a pill red. */
-.tt-card-cond-row.is-beneficial .tt-card-cond,
-.tt-card-cond-row.is-buff .tt-card-cond { color: var(--cf-buff-text); background: var(--cf-buff-bg); border-color: var(--cf-buff); }
-.tt-card-cond-row.is-beneficial .tt-card-cond-text,
-.tt-card-cond-row.is-buff .tt-card-cond-text { color: color-mix(in srgb, var(--text) 82%, var(--good)); }
-.tt-card-cond-row.is-neutral .tt-card-cond { color: var(--text); background: color-mix(in srgb, var(--muted) 30%, transparent); border-color: var(--muted); }
-.tt-card-cond-row.is-neutral .tt-card-cond-text { color: var(--muted); }
-.tt-card-temp { color: var(--good); font-weight: 700; }
+.tt-token-card, .tt-card-companion, .tt-card-conds { display: grid; gap: var(--space-1); }
+.tt-card-hp, .tt-card-none { color: var(--cf-muted); }
+.tt-card-temp { color: var(--cf-buff-text); font-weight: 700; }
+/* The tone comes from the server (combat/condition_tone.py), as on the sheet: against its bearer, for it, or a note. */
+.tt-card-cond-row { display: grid; gap: 2px; justify-items: start; }
+.tt-card-cond { padding: 0 var(--space-2); border-radius: var(--cf-radius); background: var(--cf-debuff-bg); color: var(--cf-debuff-text); font-weight: 600; }
+.is-beneficial > .tt-card-cond { background: var(--cf-buff-bg); color: var(--cf-buff-text); }
+.is-neutral > .tt-card-cond { background: var(--cf-chip); color: var(--cf-chip-text); }
+.tt-card-cond-text { display: -webkit-box; overflow: hidden; color: var(--cf-muted); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.tt-token-card .tt-card-cond-row > article { max-height: 9em; overflow: hidden; mask-image: linear-gradient(#000 70%, transparent); }
 .tt-token-conds { position: absolute; left: -2px; top: -2px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 999px;
   background: var(--danger); border: 2px solid rgba(0,0,0,.6); color: #fff; font: 700 9px/10px var(--font); text-align: center;
   box-shadow: 0 0 6px color-mix(in srgb, var(--danger) 70%, transparent); pointer-events: none; }
 .tt-token-conds[hidden] { display: none; }
 
-/* ---------- narrow windows.
-   The page never grows wider than the window: the top bar wraps, the columns shrink, and a narrow window stacks the
-   log and fighters under the map with their own scrolling. */
-body.tt-app { grid-template-columns: minmax(0, 1fr); }
-.tt-top { flex-wrap: wrap; row-gap: 6px; min-width: 0; }
-.tt-main { grid-template-columns: minmax(180px, 270px) minmax(0, 1fr) minmax(200px, 320px); min-width: 0; }
-.tt-left, .tt-right, .tt-feed-card, .tt-feed, .tt-stage { min-width: 0; }
-.tt-feed li { overflow-wrap: anywhere; }
-@media (max-width: 900px) {
-  body.tt-app { --dock: 45vh; overflow-y: auto; grid-template-rows: auto auto auto; height: auto; min-height: 100%; }
-  .tt-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(55vh, 70vh) auto auto; }
-  .tt-stage { order: 1; }
-  .tt-right { order: 2; max-height: 45vh; border-left: 0; border-top: 1px solid var(--line); }
-  .tt-left { order: 3; max-height: 45vh; border-right: 0; border-top: 1px solid var(--line); }
-  .tt-actionbar { position: sticky; bottom: 0; z-index: 5; max-height: 50vh; }
-  .tt-dock-head { flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
-  .tt-dock-head > strong { flex: 1; min-width: 0; }
-  .tt-dock-head > .turn { display: contents; }
-  .tt-dock-head > .turn > b { display: none; }
-  .tt-dock-head > :is(span, .tt-dock-controls) { flex-basis: 100%; order: 2; }
-  .tt-top-tools { flex-wrap: nowrap; overflow-x: auto; }
-  .tt-top-tools > * { flex: none; }
-}
-
-/* The log's "back to the newest entries" button (owner 2026-09-27, like a chat's). */
-.tt-feed-card { position: relative; }
-.tt-feed-jump { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 3; padding: 5px 12px; border-radius: 999px;
-  border: 1px solid var(--accent); background: color-mix(in srgb, var(--panel) 85%, var(--cf-shadow)); color: var(--accent); font-size: calc(12px * var(--cf-text-scale, 1)); font-weight: 700;
-  cursor: pointer; box-shadow: 0 4px 12px color-mix(in srgb, var(--cf-shadow) 50%, transparent); }
-.tt-feed-jump:hover { background: var(--cf-accent); color: var(--cf-on-accent); }
-.tt-feed-jump[hidden] { display: none; }
-.tt-card-conds { display: grid; gap: 5px; }
-.tt-card-cond-row { display: grid; gap: 2px; justify-items: start; }
-.tt-card-cond-text { font-size: calc(11px * var(--cf-text-scale, 1)); line-height: 1.3; color: color-mix(in srgb, var(--text) 82%, var(--danger)); }
-.tt-token-card { max-width: 320px; }
-/* The card used to clip itself here (`max-height: calc(100vh - 8px); overflow: hidden`), which cut the text off with no
-   way to reach the rest. The shared .tt-hovercard above caps the height and scrolls instead, and picks the side, so
-   the old `is-below` flip is gone: a card is placed beside its token, never on top of it. */
-.tt-card-cond-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-
-/* ---------- Items panel */
-.tt-items { position: fixed; z-index: 40; left: 50%; bottom: calc(var(--dock) + 26px); transform: translateX(-50%); width: min(520px, calc(100vw - 24px));
-  max-height: 50vh; overflow-y: auto; padding: 10px 12px; box-shadow: 0 10px 30px color-mix(in srgb, var(--cf-shadow) 55%, transparent); }
-.tt-items-head { display: flex; align-items: baseline; gap: 10px; }
-.tt-items-head .tt-card-title { margin: 0; }
-.tt-items-head [data-close] { margin-left: auto; }
-.tt-items-over { color: var(--danger); font-weight: 700; }
-.tt-items-note { font-size: calc(11.5px * var(--cf-text-scale, 1)); margin: 4px 0 6px; }
-.tt-items-sub { margin: 8px 0 2px; font-size: calc(11px * var(--cf-text-scale, 1)); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.tt-items-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
-.tt-items-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; font-size: calc(12.5px * var(--cf-text-scale, 1));
-  padding: 3px 6px; border-radius: 6px; background: var(--panel-2); }
-.tt-items-list li.is-dropped { opacity: .75; border: 1px dashed var(--line-strong); }
-.tt-items-list li .tt-tool { padding: 2px 10px; font-size: calc(12px * var(--cf-text-scale, 1)); }
-.tt-items-list li.is-active { outline: 1px solid var(--accent); border-radius: 6px; }
+/* ---------- Items: a card on the corner of the map */
+.tt-items-head { display: flex; align-items: center; justify-content: space-between; }
+.tt-items-head h2 { margin: 0; font-size: var(--text-md); }
+.tt-items-over { color: var(--cf-danger-text); font-weight: 700; }
+.tt-items-note { margin: var(--space-1) 0 var(--space-2); font-size: var(--text-xs); }
+.tt-items-sub { margin: var(--space-3) 0 var(--space-1); color: var(--muted); font-size: var(--text-xs); font-weight: 600; }
+.tt-items-list { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.tt-items-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--space-2); align-items: center; }
+.tt-items-list li.is-dropped { color: var(--cf-muted); }
+.tt-items-list li .tt-tool { min-height: 28px; padding: 0 var(--space-2); font-size: var(--text-xs); }
+.tt-items-list li.is-active { box-shadow: inset 3px 0 var(--cf-accent); padding-left: var(--space-2); }
 /* A move on its way: the path and a pulsing outline at the destination until the fight answers (owner 2026-09-28). */
 .tt-mark-path.is-pending { stroke-dasharray: 0.18 0.12; opacity: 0.95; }
 .tt-mark-pending { fill: none; stroke: var(--accent); stroke-width: 0.07; stroke-dasharray: 0.22 0.12; animation: tt-pending 0.9s ease-in-out infinite; }
 @keyframes tt-pending { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-/* Who plays a character: two buttons, the current one marked (owner 2026-09-29) */
-.tt-control { display: inline-flex; gap: 4px; margin-left: 6px; }
-.tt-control .tt-tool.is-active { border-color: var(--accent); background: var(--glow); font-weight: 600; }
-
-/* Saved team setups on the new-fight screen (owner 2026-09-29) */
-.tt-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
-.tt-presets select { min-width: 12rem; }
 
 /* An Invisible or Hidden fighter, where the view still shows it (GM view, its own side, or someone who perceives it) */
 .tt-token.is-unseen { opacity: 0.45; }
 
 /* An action being worked out by the fight (owner 2026-09-29: clicks during a slow step looked cancelled) */
 body.is-working, body.is-working * { cursor: progress !important; }
-body.is-working #ttRound::after { content: " · working…"; opacity: 0.8; }
+
 /* Working (AI step / pending action): a subtle cue, not a curtain. */
-:is(#ttActionBar, #ttItems, #ttViewport, #ttInspector, #ttHint) { transition: opacity 220ms ease, filter 220ms ease; }
-body.is-working :is(#ttActionBar, #ttItems, #ttViewport, #ttInspector, #ttHint) { pointer-events: none; opacity: 0.93; filter: saturate(0.85); }
+:is(.tt-side-body, #ttCorner, #ttViewport, #ttHint) { transition: opacity 220ms ease, filter 220ms ease; }
+body.is-working :is(.tt-side-body, #ttCorner, #ttViewport, #ttHint) { pointer-events: none; opacity: 0.93; filter: saturate(0.85); }
 /* A place choice is asked while the fight is still working the action that raised it, and a teleport is asked
    that way by definition (the question travels back inside the same request), so the two surfaces the picker needs
    -- the board it lit squares up on, and the hint holding the way out -- have to be live again. Restoring them is
@@ -532,8 +545,6 @@ body.is-working.is-map-pick #ttHint button { cursor: pointer !important; }
 /* Loading an ability must leave its Cancel button and map right-click usable. */
 body.is-working.is-ability-choice :is(#ttViewport, #ttHint) { pointer-events: auto; }
 body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
-/* The map prompt reads as two lines: who is choosing and what it costs, then how to answer. */
-#ttHint > span { white-space: pre-line; }
 
 /* A door, gate, pillar or crate standing on the map (combat/ext/objects.py): a square token with hit points; it is only ever aimed at. */
 .tt-token.is-object .tt-token-ring { border-radius: 6px; border-style: solid; }
@@ -578,104 +589,56 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
 @media (prefers-reduced-motion: reduce) { .tt-token.is-afterimage .tt-token-face { animation: none; } }
 
 
-/* A choice riding the reaction prompt (Exploit, Footwork): one button per option, or checkboxes for choose-N. */
-.tt-choice-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 50vh; overflow-y: auto; }
-.tt-choice-list .tt-tool { text-align: left; }
-.tt-choice-list label { display: flex; gap: 8px; align-items: center; }
-.tt-reaction-entry { border: 1px solid var(--line-strong); border-radius: 8px; padding: 12px; }
-.tt-reaction-entry h3 { margin: 0 0 8px; }
-.tt-reaction-entry select { max-width: 100%; }
-.tt-reaction-entry [data-reaction-choice] { margin-bottom: 10px; }
-.tt-space-scroll { overflow: auto; max-height: 18rem; }
-.tt-space-grid { display: grid; gap: 2px; width: max-content; margin: .5rem auto; }
-.tt-space { width: 2.5rem; height: 2.5rem; border: 1px solid var(--line-strong); background: var(--cf-tile); color: var(--text); font-size: .7rem; padding: 0; }
-.tt-space:disabled { opacity: .65; cursor: default; }
-.tt-space.is-wall { background: var(--cf-line-strong); }
-.tt-space.is-legal { background: var(--cf-info-bg); border: 2px solid var(--cf-info); cursor: pointer; }
-.tt-space.is-chooser { outline: 2px solid var(--cf-warn); outline-offset: -4px; }
-.tt-space:focus-visible, .tt-space[aria-pressed="true"] { outline: 3px solid var(--cf-focus); outline-offset: -3px; }
-
-/* ---------- fighter picker (Fights > New fight; owner 2026-10-04, fighter-picker.js) */
-.tt-slot-face { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 8px 4px 4px; text-align: left; cursor: pointer;
-  background: var(--cf-panel-2); color: var(--cf-text); border: 1px solid var(--cf-line); border-radius: var(--cf-radius, 8px); }
-.tt-slot-face:hover, .tt-slot-face:focus-visible { border-color: var(--cf-accent); }
-.tt-slot-face:focus-visible, .tt-pick-card:focus-visible { outline: 2px solid var(--cf-focus); outline-offset: 2px; }
-.tt-slot-face .tt-pick-face { width: 36px; height: 36px; font-size: calc(13px * var(--cf-text-scale, 1)); }
-.tt-slot-face-text { display: grid; min-width: 0; }
-.tt-slot-face-text strong, .tt-slot-face-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tt-slot-face-text small { color: var(--cf-muted); }
-.tt-pick-face { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; overflow: hidden;
-  border: 2px solid var(--cf-line-strong); background: var(--cf-chip); color: var(--cf-chip-text);
-  font: 700 calc(22px * var(--cf-text-scale, 1)) var(--cf-font-display); }
-.tt-pick-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* ---------- choosing a fighter (fighter-picker.js) */
+.tt-pick-face { display: grid; flex: none; place-items: center; width: 64px; height: 64px; overflow: hidden; border: 2px solid var(--cf-line-strong); border-radius: 50%; background: var(--cf-rail-deep); color: var(--cf-rail-text); font: 700 var(--text-lg) var(--font-display); }
+.tt-pick-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tt-pick-face.is-empty { border-style: dashed; background: transparent; color: var(--cf-muted); }
+.tt-dialog.tt-picker { width: min(74rem, 96vw); height: 88vh; }
+.tt-dialog.tt-picker[open] { display: flex; flex-direction: column; overflow: hidden; }
+.tt-picker > h2 { flex: none; }
+.tt-picker > .tt-dialog-close { position: absolute; right: var(--pad); }
+.tt-picker-bar { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; }
+.tt-picker-search { flex: 1 1 100%; min-width: 0; font-size: var(--text-md); }
+.tt-picker-field { display: inline-flex; gap: var(--space-2); align-items: center; color: var(--cf-muted); }
+.tt-picker-field > label { color: var(--cf-text); }
+.tt-picker-cl input { width: 5em; }
+.tt-dialog .tt-picker-count { margin: var(--space-2) 0; }
+.tt-picker-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.tt-picker-section { margin-bottom: var(--space-4); }
+.tt-picker-row { display: grid; grid-auto-columns: 10.5rem; grid-auto-flow: column; gap: var(--space-2); overflow-x: auto; }
+.tt-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: var(--space-2); }
+.tt-pick-card { position: relative; display: flex; flex-direction: column; gap: var(--space-1); align-items: center; min-width: 0; text-align: center; content-visibility: auto; contain-intrinsic-size: auto 190px; }
+.tt-pick-card:focus-visible { outline-offset: -2px; }
+.tt-pick-card:disabled { opacity: .55; }
+.tt-pick-name { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
+.tt-pick-line { max-width: 100%; color: var(--cf-muted); font-size: var(--text-xs); line-height: 1.3; overflow-wrap: anywhere; }
+.tt-pick-aspects { display: flex; flex-wrap: wrap; gap: var(--space-1); justify-content: center; }
+.tt-pick-aspects > *, .tt-pick-taken { padding: 0 var(--space-2); border-radius: var(--cf-radius); background: var(--cf-chip); color: var(--cf-chip-text); font-size: var(--text-xs); }
+.tt-pick-taken { position: absolute; top: var(--space-2); right: var(--space-2); }
 
-.tt-dialog.tt-picker { width: min(1180px, 96vw); height: min(90vh, 960px); max-height: 90vh; }
-.tt-dialog.tt-picker[open] { display: flex; flex-direction: column; gap: 8px; }
-.tt-picker h2 { margin-right: 44px; }
-.tt-picker-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-.tt-picker-bar input, .tt-picker-bar select { background: var(--cf-input); color: var(--cf-text); border: 1px solid var(--cf-line); border-radius: var(--cf-radius-sm, 6px); padding: 6px 8px; }
-.tt-picker-search { flex: 1 1 260px; min-width: 0; font-size: calc(16px * var(--cf-text-scale, 1)); }
-.tt-picker-field { display: inline-flex; align-items: center; gap: 6px; color: var(--cf-muted); }
-.tt-picker-cl input { width: 5.2em; }
-.tt-picker-mode { display: inline-flex; gap: 10px; align-items: center; margin: 0; padding: 2px 10px 4px; border: 1px solid var(--cf-line); border-radius: var(--cf-radius-sm, 6px); }
-.tt-picker-mode legend { padding: 0 4px; color: var(--cf-muted); font-size: 0.85em; }
-.tt-picker-count { margin: 0; }
-.tt-picker-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 8px; }
-.tt-picker-section h3 { margin: 6px 0; font: 600 calc(15px * var(--cf-text-scale, 1)) var(--cf-font-display); color: var(--cf-muted); }
-.tt-picker-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 170px); gap: 10px; overflow-x: auto; padding: 2px 2px 8px; }
-.tt-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; padding: 2px; }
-.tt-pick-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px 10px; min-width: 0;
-  text-align: center; cursor: pointer; content-visibility: auto; contain-intrinsic-size: auto 200px;
-  background: var(--cf-panel-2); color: var(--cf-text); border: 1px solid var(--cf-line); border-radius: var(--cf-radius-lg, 12px); }
-.tt-pick-card:hover:not(:disabled), .tt-pick-card:focus-visible { border-color: var(--cf-accent); background: var(--cf-tile); }
-.tt-pick-card:hover:not(:disabled) .tt-pick-face, .tt-pick-card:focus-visible .tt-pick-face { border-color: var(--cf-accent); }
-.tt-pick-card.is-taken { cursor: not-allowed; opacity: .55; }
-.tt-pick-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tt-pick-line { color: var(--cf-muted); line-height: 1.25; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-.tt-pick-aspects { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-.tt-pick-chip { padding: 1px 7px; border-radius: 999px; background: var(--cf-chip); color: var(--cf-chip-text); font-size: 0.78em; }
-.tt-pick-taken { position: absolute; top: 6px; right: 6px; padding: 1px 6px; border-radius: 999px; background: var(--cf-warn-bg); color: var(--cf-warn-text); font-size: 0.75em; }
-@media (max-width: 640px) {
-  .tt-dialog.tt-picker { width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; padding: 12px; }
-  .tt-picker-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
-  .tt-picker-row { grid-auto-columns: minmax(130px, 140px); }
-  .tt-pick-face { width: 56px; height: 56px; }
-}
-
-/* End-of-fight summary (fight-summary.js) */
-.tt-summary { position: relative; }
-.tt-sum-highlights { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-.tt-sum-hi { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); min-width: 180px; }
-.tt-sum-hi .tt-num { font: 700 calc(20px * var(--cf-text-scale, 1)) var(--font-display); color: var(--accent); }
-.tt-sum-team h3 { margin: 14px 0 6px; }
+/* ---------- the end of a fight (fight-summary.js) */
+.tt-sum-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--space-2); margin-bottom: var(--space-4); }
+.tt-sum-hi { display: grid; align-content: space-between; }
+.tt-sum-hi .tt-num { color: var(--cf-accent-text); font: 700 var(--text-xl)/1.3 var(--font-display); }
+.tt-sum-team { margin-bottom: var(--space-4); }
 .tt-sum-scroll { overflow-x: auto; }
-.tt-sum-table { width: 100%; border-collapse: collapse; font-size: calc(13px * var(--cf-text-scale, 1)); }
-.tt-sum-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: help; }
-.tt-sum-table td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
-.tt-sum-table .tt-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tt-sum-table tr.is-summon .tt-sum-who { padding-left: 28px; }
-.tt-sum-table tfoot td { border-bottom: 0; border-top: 2px solid var(--line-strong); }
-.tt-sum-who { display: flex; align-items: center; gap: 8px; min-width: 200px; }
+.tt-sum-table { width: 100%; border-collapse: collapse; font-size: var(--text-xs); }
+.tt-sum-table :is(th, td) { padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--cf-line); text-align: left; white-space: nowrap; }
+.tt-sum-table th { color: var(--cf-muted); font-weight: 600; }
+.tt-sum-table :is(th, td):first-child { position: sticky; left: 0; background: var(--cf-bg); }
+.tt-num { font-variant-numeric: tabular-nums; }
+.tt-sum-table .is-summon td:first-child { padding-left: var(--space-5); }
+.tt-sum-table tfoot td { border-top: 2px solid var(--cf-line-strong); border-bottom: 0; }
+.tt-sum-who { display: flex; gap: var(--space-2); align-items: center; }
 .tt-sum-who > span:last-child { display: grid; }
-.tt-sum-who .tt-init-dot { width: 30px; height: 30px; flex: none; }
-.tt-sum-tag { font-size: calc(10px * var(--cf-text-scale, 1)); text-transform: uppercase; letter-spacing: .05em; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); }
-.tt-sum-limits { margin-bottom: 12px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel-2); font-size: calc(13px * var(--cf-text-scale, 1)); }
-.tt-sum-limits ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); }
+.tt-sum-tag { padding: 0 var(--space-2); border-radius: var(--cf-radius); background: var(--cf-chip); color: var(--cf-chip-text); font-size: var(--text-xs); }
+.tt-sum-limits { margin-bottom: var(--space-3); }
+.tt-sum-limits ul { margin: var(--space-1) 0 0; padding-left: var(--space-4); color: var(--cf-muted); }
 
-/* Model seats (seats.js) */
-.tt-seat { position: relative; width: min(640px, 94vw); }
-.tt-seat-providers { display: grid; gap: 8px; margin: 10px 0; }
-.tt-seat-provider { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); cursor: pointer; }
-.tt-seat-provider > span { display: grid; gap: 2px; }
-.tt-seat-style { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.tt-seat-style legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
-.tt-seat-actions { display: flex; justify-content: flex-end; }
-.tt-seat-note { margin-top: 4px; }
-.tt-link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; font: inherit; }
-.tt-seat-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 60vh; overflow-y: auto; }
-.tt-seat-log li { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
-.tt-seat-log li.is-fallback { border-color: var(--line-strong); }
+/* ---------- who plays: you or a model (seats.js), and which fighters are yours */
+.tt-seat, .tt-viewer-picker { width: min(40rem, 94vw); }
+.tt-seat-log .tt-tile { display: grid; }
+.tt-link { padding: 0; border: 0; background: none; color: var(--cf-accent-text); font: inherit; text-decoration: underline; cursor: pointer; }
 /* Concentration stays on the fighter sheet, using the theme's quiet accent. */
 .tt-concentration-line { color: var(--accent); cursor: help; }
 

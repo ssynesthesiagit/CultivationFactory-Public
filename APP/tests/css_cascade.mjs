@@ -162,11 +162,10 @@ function parseCompound(text) {
 
 function specificity(simple) {
   let ids = simple.ids.length, classes = simple.classes.length + simple.attrs.length, types = simple.tag ? 1 : 0;
-  for (const group of [simple.is, simple.not]) {
-    for (const entry of group) {
-      const own = specificity(entry);
-      ids = Math.max(ids, own[0]); classes = Math.max(classes, own[1]); types = Math.max(types, own[2]);
-    }
+  // A list counts as its most specific entry.
+  for (const group of [simple.is, simple.not].filter(entries => entries.length)) {
+    const own = group.map(specificity).sort(compareSpecificity).at(-1);
+    ids += own[0]; classes += own[1]; types += own[2];
   }
   return [ids, classes, types];
 }
@@ -187,7 +186,7 @@ function parseSelector(selector) {
     compounds.push(parsed);
   }
   if (!compounds.length) return null;
-  return {compounds, combinators, specificity: specificity(compounds.at(-1))};
+  return {compounds, combinators, specificity: compounds.map(specificity).reduce((sum, own) => sum.map((n, i) => n + own[i]))};
 }
 
 function nodeTag(node) { return String(node?.tagName || node?.tag || '').toLowerCase(); }

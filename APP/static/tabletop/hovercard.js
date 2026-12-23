@@ -218,7 +218,8 @@ export function createHoverCard({doc = globalThis.document, win = globalThis.win
   }
 
   function view() {
-    return {width: win?.innerWidth || doc.documentElement?.clientWidth || 0,
+    const stage = trigger?.closest?.(".tt-stage")?.getBoundingClientRect(); // a card about the map stays on the map
+    return {width: stage?.right || win?.innerWidth || doc.documentElement?.clientWidth || 0,
             height: win?.innerHeight || doc.documentElement?.clientHeight || 0};
   }
 
@@ -505,6 +506,7 @@ export function bindTipTargets(card, root = null, {selector = "[data-tip]", dela
   const forget = clearTimer || (id => clearTimeout(id));
   let timer = null;
   let pendingTarget = null;
+  let pressed = null; // where a button was last pressed: a redraw under that resting pointer opens no card
   const cancelPending = () => {
     if (timer !== null) forget(timer);
     timer = null;
@@ -553,6 +555,8 @@ export function bindTipTargets(card, root = null, {selector = "[data-tip]", dela
                }});
   };
   on("pointerover", event => {
+    if (pressed && Math.hypot(pressed.x - event.clientX, pressed.y - event.clientY) < 2) return;
+    pressed = null;
     const element = event.target?.closest?.(selector);
     if (element && pendingTarget === element) return; // Moving between children keeps the original delay.
     cancelPending();
@@ -576,7 +580,7 @@ export function bindTipTargets(card, root = null, {selector = "[data-tip]", dela
   on("focusin", event => {
     cancelPending();
     const element = event.target?.closest?.(selector);
-    if (element && contentOf(element)) show(element);
+    if (element && !pressed && contentOf(element)) show(element);
   });
   on("focusout", event => {
     const element = event.target?.closest?.(selector);
@@ -588,9 +592,10 @@ export function bindTipTargets(card, root = null, {selector = "[data-tip]", dela
   on("click", event => {
     const element = event.target?.closest?.(selector);
     if (element?.hasAttribute("data-tip-click")) { cancelPending(); show(element); }
-    else if (element?.tagName === "BUTTON") { cancelPending(); if (card.trigger === element) card.close(); } // pressed: its answer comes next
+    else if (event.target?.closest?.("button")) { pressed = {x: event.clientX, y: event.clientY}; cancelPending(); if (card.trigger === element) card.close(); } // pressed: its answer comes next
   });
   on("keydown", event => {
+    pressed = null;
     const element = event.target?.closest?.(selector);
     if (element?.hasAttribute("data-tip-click") && (event.key === "Enter" || event.key === " ")) {
       // Real buttons must keep their native Enter/Space click (and action).

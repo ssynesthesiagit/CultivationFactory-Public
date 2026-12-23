@@ -47,7 +47,7 @@ export function playedByHtml(providers) {
     ? `<button class="tt-tool" type="button" data-control="MODEL" title="Let a model you set up play this fighter">Model</button>` : "";
   return `<span class="tt-control" role="group" aria-label="Played by">
         <button class="tt-tool" type="button" data-control="MANUAL">You</button>
-        <button class="tt-tool" type="button" data-control="SUGGESTED" title="Assisted: see five ranked choices per turn slot and pick yourself">Assisted</button>
+        <button class="tt-tool" type="button" data-control="SUGGESTED" title="You choose; the best abilities for the moment stand first">Assisted</button>
         <button class="tt-tool" type="button" data-control="LOCAL_AUTO">AI (Dao)</button>${model}
       </span>`;
 }
@@ -58,7 +58,7 @@ export function pickerHtml(providers, currentId) {
     const id = `ttSeatProvider${index}`;
     const kind = {openai_compatible: "API", local: "Local", cli: "Signed-in app"}[p.kind] || p.kind || "";
     const detail = [kind, p.model, p.vision ? "sees the map" : ""].filter(Boolean).map(esc).join(" · ");
-    return `<label class="tt-seat-provider" for="${id}"><input type="radio" name="ttSeatProvider" id="${id}" value="${esc(p.id)}"${p.id === currentId || (!currentId && index === 0) ? " checked" : ""}>
+    return `<label class="tt-tile" for="${id}"><input type="radio" name="ttSeatProvider" id="${id}" value="${esc(p.id)}"${p.id === currentId || (!currentId && index === 0) ? " checked" : ""}>
       <span><strong>${esc(p.label || p.id)}</strong><span class="tt-sub">${detail}</span></span></label>`;
   }).join("");
   return rows || `<p class="tt-muted">No models are set up yet. Add one in APP/agent_seats/providers.json (see its README), then reopen this.</p>`;
@@ -75,13 +75,13 @@ function clock(seconds) {
 export function decisionsHtml(rows, nameOf = id => id) {
   const shown = (rows || []).filter(row => row.kind !== "STEP").slice().reverse();
   if (!shown.length) return `<p class="tt-muted">No model decisions yet in this fight.</p>`;
-  return `<ol class="tt-seat-log">${shown.map(row => {
+  return `<ol class="tt-tiles tt-seat-log">${shown.map(row => {
     const builtIn = row.built_in_menu?.action;
     const chose = (row.chosen_menu || []).map(option => option.action).filter(Boolean);
     const differs = builtIn && chose.length && chose[0] !== builtIn;
     const meta = [row.model, row.latency_ms != null ? `${(row.latency_ms / 1000).toFixed(1)} s` : "",
       row.tokens?.total_tokens ? `${row.tokens.total_tokens} tokens` : ""].filter(Boolean).map(esc).join(" · ");
-    return `<li class="${row.fallback || row.kind === "ERROR" ? "is-fallback" : ""}">
+    return `<li class="tt-tile ${row.fallback || row.kind === "ERROR" ? "is-fallback" : ""}">
       <span class="tt-sub">${esc(clock(row.recorded_at))}${row.actor_id ? ` · ${esc(nameOf(row.actor_id))}` : ""}</span>
       <span>${esc(row.text || row.error || "")}</span>
       ${differs ? `<span class="tt-sub">The built-in AI would have chosen: ${esc(builtIn)}</span>` : ""}
@@ -112,10 +112,10 @@ export function styleHtml(provider, currentStyle) {
   ].map(([value, title, help], index) => {
     const id = `ttSeatStyle${index}`;
     const note = value === suggested ? " (suggested for this model)" : "";
-    return `<label class="tt-seat-provider" for="${id}"><input type="radio" name="ttSeatStyle" id="${id}" value="${value}"${value === chosen ? " checked" : ""}>
+    return `<label class="tt-tile" for="${id}"><input type="radio" name="ttSeatStyle" id="${id}" value="${value}"${value === chosen ? " checked" : ""}>
       <span><strong>${esc(title)}${esc(note)}</strong><span class="tt-sub">${esc(help)}</span></span></label>`;
   }).join("");
-  return `<fieldset class="tt-seat-style"><legend>How the model plays</legend>${rows}</fieldset>`;
+  return `<fieldset><legend>How the model plays</legend><div class="tt-tiles">${rows}</div></fieldset>`;
 }
 
 // Fight setup "Who plays" dropdown (owner 2026-10-08): You, AI, then each installed model as "MODEL:<provider id>".
@@ -124,7 +124,7 @@ export const MODEL_PREFIX = "MODEL:";
 
 export function setupControlHtml(providers) {
   const models = (providers || []).map((p, index) => `<option value="${esc(MODEL_PREFIX + p.id)}">${esc(p.label || p.model || `Installed model ${index + 1}`)}</option>`).join("");
-  return `<option value="MANUAL">Manual — you choose</option><option value="SUGGESTED">Assisted — ranked choices, you choose</option><option value="LOCAL_AUTO">Auto — AI chooses</option>${models}`;
+  return `<option value="MANUAL">You</option><option value="SUGGESTED">You, with suggestions</option><option value="LOCAL_AUTO">AI, following their Dao</option>${models}`;
 }
 
 // Re-renders one "Who plays" menu after the model list changes (SEATLIST1), keeping the chosen mode when it still exists.

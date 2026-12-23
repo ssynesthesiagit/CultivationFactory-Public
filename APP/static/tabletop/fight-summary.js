@@ -16,7 +16,7 @@ function fighterCell(row, ctx) {
   const image = ctx.imageOf?.(row.entity_id);
   const dot = image ? `<img src="${esc(image)}" alt="">` : esc(ctx.initials?.(row.display_name) ?? "");
   const state = row.final_hp <= 0 || !row.active ? (LIFE[row.life_state] || (row.active ? "" : "Off the field")) : "";
-  return `<td class="tt-sum-who"><span class="tt-init-dot" style="--team:${esc(ctx.teamColor?.(row.team) || "var(--accent)")}">${dot}</span>`
+  return `<td class="tt-sum-who"><span class="tt-face" style="--team:${esc(ctx.teamColor?.(row.team) || "var(--accent)")}">${dot}</span>`
     + `<span><strong>${esc(row.display_name)}</strong>${row.summoner ? ` <span class="tt-sum-tag">summon</span>` : ""}`
     + `<span class="tt-sub">HP ${row.final_hp} / ${row.maximum_hp}${state ? ` · ${esc(state)}` : ""}</span></span></td>`;
 }
@@ -56,7 +56,7 @@ function highlight(label, row, ctx, names_) {
   if (!row || !row.entity_ids?.length || !row.value) return "";
   // Names come from the summary's own rows first: a destroyed or dismissed summon is no longer on the table.
   const names = row.entity_ids.map(id => esc(names_.get(id) || ctx.nameOf?.(id) || "A fighter")).join(" & ");
-  return `<div class="tt-sum-hi"><span class="tt-sub">${label}</span><strong>${names}</strong><span class="tt-num">${row.value}</span></div>`;
+  return `<div class="tt-tile tt-sum-hi"><span class="tt-sub">${label}</span><strong>${names}</strong><span class="tt-num">${row.value}</span></div>`;
 }
 
 // Order fighters by team, owners before their summons, then by damage dealt.
@@ -80,7 +80,7 @@ export function fightSummaryHtml(summary, ctx = {}) {
     highlight("Most damage taken", h.most_damage_taken, ctx, names)].join("");
   // An older fight's log can lack some details; say so instead of letting a zero look exact.
   const limits = (summary.limitations || []).length
-    ? `<div class="tt-sum-limits"><strong>Some numbers are incomplete for this fight:</strong><ul>${summary.limitations.map(note => `<li>${esc(note)}</li>`).join("")}</ul></div>` : "";
+    ? `<div class="tt-tile tt-sum-limits"><strong>Some numbers are incomplete for this fight:</strong><ul>${summary.limitations.map(note => `<li>${esc(note)}</li>`).join("")}</ul></div>` : "";
   const teams = [...new Set(summary.actors.map(row => row.team))];
   const sections = teams.map(team => {
     const rows = ordered(summary.actors.filter(row => row.team === team));

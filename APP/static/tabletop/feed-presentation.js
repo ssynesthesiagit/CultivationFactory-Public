@@ -64,7 +64,10 @@ export function summaryPieces(entry) {
     if (pieces.length) pieces.push({text: '\n'});
     if (part.head) {
       const {actor, targets, ability} = part.head;
-      pieces.push({text: `${actor}${targets ? ` → ${targets}` : ''}: `}, {text: ability, strong: true}, {text: '.'});
+      // Under the heading of its own turn a creature is not named again.
+      const own = entry.turn && entry.turn === part.row.actor_id;
+      if (own) pieces.push({text: ability, strong: true}, {text: targets ? ` → ${targets}.` : '.'});
+      else pieces.push({text: `${actor}${targets ? ` → ${targets}` : ''}: `}, {text: ability, strong: true}, {text: '.'});
     } else pieces.push({text: part.text, row: part.row});
   }
   return pieces;

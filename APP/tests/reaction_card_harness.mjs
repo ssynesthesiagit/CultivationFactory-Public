@@ -29,7 +29,7 @@ export function reactionCardHarness() {
     ...renderBindings,
     cancelTargeting: () => {},
   };
-  for (const name of ['decisionText', 'spaceOptionLabel', 'reactionMenuRows', 'reactionMenuChoice', 'reactionMenuAnswers', 'reactionMenuMapAnswer', 'wireReactionDialog', 'releaseMapPick', 'cancelAbilityChoice', 'askReactionMenu']) {
+  for (const name of ['decisionText', 'paragraph', 'howMany', 'rulesText', 'spaceOptionLabel', 'reactionMenuRows', 'reactionMenuChoice', 'reactionMenuAnswers', 'reactionMenuMapAnswer', 'wireReactionDialog', 'releaseMapPick', 'cancelAbilityChoice', 'askReactionMenu']) {
     runInNewContext(functionSource(name), context);
   }
   return {root, dialog, calls, context};

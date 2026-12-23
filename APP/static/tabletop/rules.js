@@ -2,7 +2,7 @@
 // All content becomes text nodes; printed rules never become executable HTML.
 import {layoutText} from "./presentation.js?v=mmx104r2";
 import {variantActionLabel} from "./attack-groups.js?v=variants1";
-import {ECONOMY_LABELS} from "./entries.js?v=onesheet4";
+import {ECONOMY_LABELS} from "./entries.js?v=tablelook1";
 
 // The server's read-only history projection owns evidence-to-player wording.
 // Never toast raw evidence, and never cut a reminder through a rule sentence.
@@ -157,9 +157,9 @@ export function actionCardModel(row, {rules = rulesTextFor(null, row), extra = [
     const card = row.hover.player_card;
     const live = [["Action", ECONOMY_LABELS[row.economy]], ["Cost", row.detail?.cost],
       ["Range", row.detail?.range], ["Save", row.detail?.save]];
-    const context = live.filter(([label, value]) => value && !(card.facts || []).some(
+    const context = live.filter(([label, value]) => value && !row.hover.context?.includes(`${label}: ${value}`) && !(card.facts || []).some(
       ([key, printed]) => key === label && factWords(printed) === factWords(value)))
-      .map(([label, value]) => `${label}: ${value}`).join(" · ");
+      .map(([label, value]) => label === "Action" ? value : `${label}: ${value}`).join(" · ");
     return {player_card: card, related_cards: row.hover.related_cards,
       context: [row.hover.context, context, ...actionNotes(row, extra, note, layoutText(row.hover))].filter(Boolean).join(" · ")};
   }

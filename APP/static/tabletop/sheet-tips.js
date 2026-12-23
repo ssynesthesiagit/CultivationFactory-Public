@@ -1,13 +1,13 @@
 // The words behind the character sheet's hover cards (dom.js loadTips).
 import "../sheet_view_model.js?v=ui5";
-import {actionHoverText, actionTipCard, additionalRuleText, renderTipCard, rulesTextFor} from "./rules.js?v=onesheet4";
-import {byHand} from "./entries.js?v=onesheet4";
+import {actionHoverText, actionTipCard, additionalRuleText, renderTipCard, rulesTextFor} from "./rules.js?v=tablelook1";
+import {byHand} from "./entries.js?v=tablelook1";
 import {glossaryDefinitions, installGlossary, resourceText} from "./newcomer.js?v=olddata1";
 import {bindTipTargets, createHoverCard} from "./hovercard.js?v=barheight-4";
 
-export function bindCards() {
+export function bindCards(card = createHoverCard({doc: document, win: window})) {
   installGlossary();
-  bindTipTargets(createHoverCard({doc: document, win: window}), document, {glossary: text => glossaryDefinitions(text, false)});
+  bindTipTargets(card, document, {glossary: text => glossaryDefinitions(text, false)});
 }
 
 const View = globalThis.TianxiaSheetViewModel;

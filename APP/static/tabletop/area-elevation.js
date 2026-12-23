@@ -1,4 +1,4 @@
-// Shared table /play area composition. Height is a presentation plane, not a
+// Table area composition. Height is a presentation plane, not a
 // new targeting or volume rule.
 //
 // Presentation-height contract (AURALAYER1 F3, finding 1). An area is drawn on

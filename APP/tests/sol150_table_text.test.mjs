@@ -10,7 +10,7 @@ const pollStart = source.indexOf('async function pollTable(');
 const poll = source.slice(pollStart, source.indexOf('\n}', pollStart) + 2);
 // REACTUI's continuation calls this shared answer helper. Include it rather
 // than masking a missing dependency as a failed combat/network continuation.
-const continuation = source.slice(source.indexOf('function appendReactionAnswer('), source.indexOf('// The Items panel over the action bar'));
+const continuation = source.slice(source.indexOf('function appendReactionAnswer('), source.indexOf('// The Items card on the corner of the map'));
 const playback = source.slice(source.indexOf('function playEvents('), source.indexOf('// ------------------------------------------------------------------ sheets over BroadcastChannel'));
 const eventTail = source.slice(source.indexOf('async function eventsThroughState('), source.indexOf('async function refresh('));
 

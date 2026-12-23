@@ -20,7 +20,7 @@ const slice = (from, to) => {
 // because hint() writes markup and then talks to the button it just created.
 const el = () => {
   const node = {hidden: true, children: [], listeners: {},
-    replaceChildren() { this.children = []; },
+    replaceChildren() { this.children = []; }, after(node) { this.below = node; },
     appendChild(child) { this.children.push(child); },
     addEventListener(event, handler) { (this.listeners[event] ||= []).push(handler); },
     click() { for (const handler of this.listeners.click || []) handler(); },
@@ -33,7 +33,7 @@ const el = () => {
     this._html = value;
     const span = el(); span.tag = 'span'; span.textContent = '';
     this.children = [span];
-    for (const m of (value.match(/<button[^>]*>[^<]*<\/button>/g) || [])) {
+    for (const m of (value.match(/<button[^>]*>.*?<\/button>/g) || [])) {
       this.children.push(button(m.replace(/<[^>]*>/g, '')));
     }
   }});
@@ -63,7 +63,7 @@ function harness(actors = {}) {
     enc: text => encodeURIComponent(String(text)),
     playEvents: () => {},
     // Prose and markup helpers the list dialog calls; these tests check the dialog's wiring, not its wording.
-    decisionText: () => '', spaceGrid: () => '', spaceOptionLabel: option => option.label,
+    decisionText: () => '', paragraph: text => text, spaceGrid: () => '', spaceOptionLabel: option => option.label,
     escapeHtml: text => String(text ?? ''),
     document: {createElement: () => el(), addEventListener: (event, handler) => { if (event === 'keydown') keydowns.push(handler); },
                fullscreenElement: null, exitFullscreen() {}, body: {classList}},
@@ -77,8 +77,8 @@ function harness(actors = {}) {
     broadcastActors: () => broadcasts.push(app.pendingChoice ? {...app.pendingChoice} : null),
   };
   const code = [
-    slice('function moveHeight()', 'function renderHighlights()'),
-    slice('function renderHighlights()', '// A fresh board selection'),
+    slice('function moveHeight()', 'function renderHighlights('),
+    slice('function renderHighlights(', '// A fresh board selection'),
     slice('async function onCellClick(cell)', 'async function moveTo(move)'),
     slice('function askChoice(prompt)', 'async function askReaction(prompt'),
     slice('async function withReactions(', '// A reload has no withReactions closure'),
@@ -114,11 +114,11 @@ test('a teleport lights up its legal squares on the main map instead of opening 
   assert.deepEqual(shown.moves, [{x: 4, y: 6}, {x: 4, y: 8}, {x: 2, y: 6}], 'the main map must highlight every legal square');
   assert.equal(shown.areas, undefined);
   assert.equal(h.hint.hidden, false);
-  assert.match(h.hint.firstChild.textContent, /click a highlighted square on the map/i);
+  assert.match(h.hint.firstChild.textContent, /Click a highlighted square to land there/);
   assert.match(h.hint.firstChild.textContent, /Empty Step/, 'the hint names the ability');
   assert.equal(h.reaction.hidden, true, 'the list dialog must stay closed');
   assert.equal(h.reaction.innerHTML, '', 'no list of squares and no tooltip grid');
-  assert.match(h.hint.innerHTML, /Cancel ability \(Esc\)/, 'Esc says what it does: it cancels the ability');
+  assert.match(h.hint.innerHTML, /Cancel ability<kbd> \(Esc\)<\/kbd>/, 'Esc says what it does: it cancels the ability');
   assert.match(h.hint.innerHTML, /<button[^>]*>Stay here<\/button>/, 'an optional square has its own skip answer');
   h.cancelMapPick();
   await pending;
@@ -217,7 +217,7 @@ test('a real placement prompt keeps the concise line beside its chooser, effect 
   const shown = h.hint.firstChild.textContent;
   assert.match(shown, /Cultivate Blossom: choose where the blossom blooms\./, "the ability's concise instruction stays");
   assert.match(shown, /Guo Yuan/, 'the hint names whose choice this is');
-  assert.match(shown, /A flower blooms in the chosen square\./, 'the effect text stays');
+  assert.match(h.hint.firstChild.below.innerHTML, /A flower blooms in the chosen square\./, 'the effect text opens below');
   assert.match(shown, /Cost now: 1 Stamina/, 'the cost stays beside the instruction');
   h.onCellClick({x: 3, y: 6});
   assert.deepEqual(await pending, {selection: 'USE', option_ids: ['cell:3,6']});

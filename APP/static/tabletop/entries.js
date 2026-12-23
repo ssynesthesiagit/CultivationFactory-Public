@@ -9,6 +9,7 @@ export const SECTIONS = [["attacks", "Attacks"], ["actions", "Actions"], ["bonus
 const SECTION_OF = {ACTION: "actions", BONUS_ACTION: "bonus", REACTION: "reactions"};
 const SPENDS = {ACTION: "action", BONUS_ACTION: "bonus_action", REACTION: "reaction"};
 export const UNSAID = "The table is not offering this now. Press it to see why.";
+export const ASKED = "Used when its moment comes.";
 
 export const sectionOf = row => row.kind === "combo" ? "combos"
   : row.group === "attacks" && row.economy === "ACTION" ? "attacks" : SECTION_OF[row.economy] || "free";
@@ -118,12 +119,13 @@ export function refuser(actor, byId) {
       const first = row.steps.map(step => byId.get(step.button)).find(b => b?.kind === "combat");
       return first ? refuse(first) : "";
     }
-    if (reasons[row.id]) return reasons[row.id];
     if (legal.has(row.id)) return "";
+    if (row.economy === "REACTION") return turn.reaction ? ASKED : "Reaction already used."; // never begun by a press
+    if (reasons[row.id]) return reasons[row.id];
     return SPENDS[row.economy] && !turn[SPENDS[row.economy]] ? `${ECONOMY_LABELS[row.economy]} already used this turn.` : UNSAID;
   };
   refuse.waiting = waiting;
-  refuse.known = row => reasons[row.id] || "";
+  refuse.known = row => row.economy === "REACTION" ? refuse(row) : reasons[row.id] || "";
   refuse.carried = actor ? new Set(actor.weapon_copies) : null;
   return refuse;
 }

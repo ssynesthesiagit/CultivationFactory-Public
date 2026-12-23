@@ -1,7 +1,5 @@
-"""Synthetic table checkpoint/cache and phone DOM regressions; no live data/model."""
+"""Synthetic table checkpoint/cache regressions; no live data/model."""
 import json
-from pathlib import Path
-import subprocess
 from types import SimpleNamespace
 
 from combat.factory_compiler import compile_character
@@ -10,7 +8,6 @@ from combat.gate5_service import CombatService
 from combat.tabletop import normalize_map, to_battlefield
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
-from tests.stateload1_node_support import require_runtime_assets
 
 ME = 'actor:factory.a0000000-0000-4000-8000-000000000001'
 FOE = 'actor:factory.a0000000-0000-4000-8000-000000000002'
@@ -92,12 +89,3 @@ def test_compact_cache_is_copied_bounded_and_invalidated_by_inputs_and_viewers(t
     for index in range(12):
         reuse.read(('fight', index), build_for(('fight', index)), inputs)
     assert len([k for k in reuse._entries if k[0] == 'fight']) <= 8
-
-
-def test_phone_paints_before_its_deferred_menu_and_ignores_late_reads(capsys):
-    require_runtime_assets()
-    result = subprocess.run(['node', '--test', '--test-isolation=none', '--test-reporter=tap',
-        str(Path(__file__).with_name('stateload1.test.mjs'))], capture_output=True, text=True, timeout=120)
-    with capsys.disabled():
-        print(result.stdout)
-    assert result.returncode == 0, result.stdout + result.stderr

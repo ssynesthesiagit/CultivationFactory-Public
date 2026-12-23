@@ -14,7 +14,7 @@ test("fight setup caps each side at ten and disables the add button", async () =
   // Execute the real builder and its event handlers with an in-process DOM.
   // This is an interaction regression, not a browser/rendering claim.
   class Element {
-    constructor(tag) { this.tag = tag; this.children = []; this.handlers = {}; this.value = ""; this.dataset = {}; }
+    constructor(tag) { this.tag = tag; this.children = []; this.handlers = {}; this.value = ""; this.dataset = {}; this.style = {setProperty() {}}; }
     set innerHTML(value) {
       this.children = [];
       if (value.startsWith("<h4>")) {
@@ -23,7 +23,7 @@ test("fight setup caps each side at ten and disables the add button", async () =
       }
     }
     append(...elements) { elements.forEach(element => this.appendChild(element)); }
-    appendChild(element) { element.parent = this; this.children.push(element); }
+    appendChild(element) { if (typeof element === "object") { element.parent = this; this.children.push(element); } }
     replaceChildren(...elements) { this.children = []; this.append(...elements); }
     setAttribute(name, value) { this[name] = value; }
     addEventListener(name, handler) { this.handlers[name] = handler; }

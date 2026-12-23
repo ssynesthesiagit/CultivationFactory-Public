@@ -11,7 +11,7 @@ import {createTableHarness, actor, tableState, functionSource} from './viewer_id
 import {renderBindings} from './render_bindings.mjs';
 
 class Element {
-  constructor(tag) { this.tag = tag; this.children = []; this.handlers = {}; this._value = ''; this.selectors = new Map(); this.dataset = {}; }
+  constructor(tag) { this.tag = tag; this.children = []; this.handlers = {}; this._value = ''; this.selectors = new Map(); this.dataset = {}; this.style = {setProperty() {}}; }
   set value(value) { this._value = this.tag === 'select' && this.options && !this.options.some(o => o.value === value) ? '' : value; }
   get value() { return this._value; }
   set innerHTML(html) {
@@ -26,7 +26,7 @@ class Element {
     }
   }
   append(...items) { items.forEach(item => this.appendChild(item)); }
-  appendChild(item) { item.parent = this; this.children.push(item); }
+  appendChild(item) { if (typeof item === 'object') { item.parent = this; this.children.push(item); } }
   replaceChildren(...items) { this.children = []; this.append(...items); if (this.tag === 'select') this.options = items; }
   querySelector(selector) {
     if (selector.startsWith('[data-')) {
@@ -167,8 +167,7 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
   const sides = bars.map(bar => bar.querySelector('[data-team-save]').presetSides[0]);
   sides.forEach((side, i) => {side.slots[0].who.value = characters[i].project_id; side.slots[0].prefight = new Set();});
   const foot = host.children.at(-1);
-  const create = foot.children.find(node => node.textContent === 'Create fight');
-  const openCreated = foot.children.find(node => node.textContent === 'Open created fight');
+  const [openCreated, create] = foot.children.at(-1).children;
   return {ctx, host, sides, bars, create, openCreated, calls, notices, picker, seats, faults,
     paused: () => paused, sequence: () => sequence, creates: () => creates};
 }

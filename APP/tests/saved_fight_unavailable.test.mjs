@@ -19,7 +19,7 @@ class Element {
   appendChild(child) { this.append(child); }
   replaceChildren(...children) { this.children = children; }
   set innerHTML(value) {
-    this.children = value === "<span></span><small></small>" ? [new Element("span"), new Element("small")] : [];
+    this.children = value === "<b></b><small></small>" ? [new Element("span"), new Element("small")] : [];
   }
   get firstChild() { return this.children[0]; }
   get lastChild() { return this.children.at(-1); }
@@ -119,7 +119,7 @@ const unsupported = () => new ApiError("old saved shape", "COMBAT_SAVED_FIGHT_UN
 function tableHarness() {
   const oldActor = {entity_id: "actor:old", display_name: "Old fighter"};
   const oldMenu = {actor_id: oldActor.entity_id, state_version: 1, moves: [], actions: [], end_turn: "old-turn"};
-  const app = {docks: new Map(), matchId: "old-fight", state: {menu: oldMenu, presentation: {match_id: "old-fight", actors: [oldActor]}},
+  const app = {docks: new Map(), chips: new Map(), matchId: "old-fight", state: {menu: oldMenu, presentation: {match_id: "old-fight", actors: [oldActor]}},
     menu: oldMenu, selected: new Set([oldActor.entity_id]), fog: "off", busy: false, playing: false,
     lastSequence: 1, seatPoll: 42, seatStatus: {old: true}, pendingChoice: null, sheets: new Map()};
   const slots = new Map(), boardState = {}, messages = [], requests = [], toasts = [], clearedTimers = [];

@@ -158,15 +158,15 @@ function fillSlotFace(button, row, teamName) {
 }
 
 function card(row, teamName, taken) {
-  const button = el("button", "tt-pick-card");
+  const button = el("button", "tt-tile tt-pick-card");
   button.type = "button";
   button.dataset.pid = row.project_id;
   button.tabIndex = -1;
   if (taken) { button.disabled = true; button.classList.add("is-taken"); }
   button.setAttribute("aria-label", cardLabel(row, teamName, taken));
   const aspects = el("span", "tt-pick-aspects");
-  for (const name of (row.aspects || []).slice(0, 4)) aspects.appendChild(el("span", "tt-pick-chip", name));
-  if ((row.aspects || []).length > 4) aspects.appendChild(el("span", "tt-pick-chip", `+${row.aspects.length - 4}`));
+  for (const name of (row.aspects || []).slice(0, 4)) aspects.appendChild(el("span", "", name));
+  if ((row.aspects || []).length > 4) aspects.appendChild(el("span", "", `+${row.aspects.length - 4}`));
   button.append(face(row, "tt-pick-face"), el("strong", "tt-pick-name", row.display_name), el("small", "tt-pick-line", describe(row)), aspects);
   if (taken) button.appendChild(el("span", "tt-pick-taken", "In this fight"));
   button.title = [row.display_name, describe(row), (row.aspects || []).length ? `Aspects: ${row.aspects.join(", ")}` : "", taken ? "Already in this fight" : ""].filter(Boolean).join("\n");
@@ -213,6 +213,7 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
 
   const bar = el("div", "tt-picker-bar");
   const search = el("input", "tt-picker-search");
+  search.title = "Enter adds the first fighter shown; the arrow keys move between the cards.";
   search.type = "search";
   search.placeholder = "Search by name, Path, Subpath or Aspect";
   search.setAttribute("aria-label", "Search characters by name, Path, Subpath or Aspect");
@@ -236,8 +237,9 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
   sortSelect.value = remembered.sort;
   const sortLabel = el("label", "tt-picker-field", "Sort ");
   sortLabel.appendChild(sortSelect);
-  const modes = el("fieldset", "tt-picker-mode");
-  modes.appendChild(el("legend", "", "Who plays them"));
+  const modes = el("div", "tt-picker-field", "Who plays them");
+  modes.setAttribute("role", "radiogroup");
+  modes.setAttribute("aria-label", "Who plays them");
   const modeInputs = {};
   for (const [value, words, help] of [["MANUAL", "You", "You choose every move with the action buttons."], ["LOCAL_AUTO", "AI", "The Local AI plays them, following the character's Dao."]]) {
     const label = el("label");
@@ -248,7 +250,7 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
     modeInputs[value] = radio;
     modes.appendChild(label);
   }
-  const keepLabel = el("label", "tt-picker-field tt-picker-keep");
+  const keepLabel = el("label", "tt-picker-field");
   const keep = el("input");
   keep.type = "checkbox"; keep.checked = remembered.keepOpen;
   keepLabel.append(keep, " Keep open to add more");
@@ -271,6 +273,7 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
     const shown = sortCharacters(filterCharacters(characters, filters()), sortSelect.value, recency);
     const sections = [];
     const plain = !search.value.trim() && !pathSelect.value && !clMin.value && !clMax.value;
+    clear.hidden = plain;
     const recent = plain ? recentlyUsed(characters, recency) : [];
     if (recent.length) {
       const section = el("section", "tt-picker-section");
@@ -288,8 +291,7 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
     if (!shown.length) section.appendChild(el("p", "tt-muted", "No character matches. Try fewer words or clear the filters."));
     sections.push(section);
     scroller.replaceChildren(...sections);
-    count.textContent = `${shown.length} of ${characters.length} character${characters.length === 1 ? "" : "s"}`
-      + (shown.length ? " — Enter adds the first; arrow keys move between cards." : "");
+    count.textContent = `${shown.length} of ${characters.length} character${characters.length === 1 ? "" : "s"}`;
     const first = cards()[0];
     if (first) first.tabIndex = 0;
   }

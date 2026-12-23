@@ -233,7 +233,7 @@ async function main() {
   assert.ok(textIn(entry.buffs).some(text => /Saved setup choices were updated/.test(text)));
   // Actual builder mounts a team bar on each panel and retains the whole setup bar.
   assert.match(body('buildFightBuilder'), /box.appendChild\(singleTeamBar\(side, characters, teamBars, title\)\)/);
-  assert.match(body('buildFightBuilder'), /host.append\(presetBar\(sides, name, mapSelect, characters, describeArena\), teams, foot\)/);
+  assert.match(body('buildFightBuilder'), /host.append\(teams, presetBar\(sides, name, mapSelect, characters, describeArena\), foot\)/);
   console.log('team saves: existing flows, delayed/failed restoration, empty casts, setup guards and stale responses PASS');
 }
 main().catch(error => {console.error(error); process.exitCode = 1;});

@@ -192,6 +192,5 @@ def test_http_scoped_preview_and_play_share_table_path(draft_fight, tmp_path, mo
                 headers={'x-foundry-token': token}, json=payload)
             assert reply.status_code == 200, reply.text
             assert reply.json()['menu']['actions']
-            assert b'play.js' in (await client.get('/play')).content
             assert b'tabletop.js' in (await client.get('/tabletop')).content
     run_asgi(exercise())

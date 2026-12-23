@@ -163,11 +163,11 @@ async function control() {
     }
     if (url.pathname.endsWith('/automatic-run')) return {status: 'COMMITTED'};
   };
-  await h.dom.querySelector('#ttInspector [data-control="LOCAL_AUTO"]').click();
+  await h.dom.querySelector('#ttFighter [data-control="LOCAL_AUTO"]').click();
   await until(() => h.count('/automatic-run') === 1 && app.automaticRun === null, 'handing over starts the current AI turn');
   assert.equal(confirmations, 0); assert.equal(h.count('/controller-mode'), 1);
   assert.equal(h.count('/automatic-run'), 1);
-  await h.dom.querySelector('#ttInspector [data-control="MANUAL"]').click();
+  await h.dom.querySelector('#ttFighter [data-control="MANUAL"]').click();
   await until(() => app.menu?.manual && h.count('/controller-mode') === 2, 'taking control applies immediately');
   assert.equal(confirmations, 0); assert.equal(h.count('/controller-mode'), 2);
   h.checkRequests();

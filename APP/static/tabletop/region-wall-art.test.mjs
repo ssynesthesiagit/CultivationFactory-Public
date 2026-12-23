@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {regionWallRows, regionWallIndex, regionWallCellMarkup} from './region-wall-art.js';
 import {unsealShapes} from './unseal-shapes.js';
-import {mapFromState as playMapFromState} from '../play/play-model.js';
 
 const row = {region_id: 'wall.height.south-rim', terrain_type: 'BLOCKED', height_ft: 10,
   cells: [{x: 0, y: 0}, {x: 1, y: 0}, {x: 0, y: 1}, {x: 1, y: 1}]};
@@ -15,8 +14,6 @@ test('table state carries arena regions with their heights to the board', () => 
   const convert = new Function('centerlineTerrain', 'groveCells', 'unsealShapes', `${body}; return mapFromState;`)(() => [], () => new Set(), unsealShapes);
   const map = convert({presentation: {battlefield: {width_squares: 4, height_squares: 4, terrain_regions: [row]}}});
   assert.deepEqual(map.terrainRegions, [row]);
-  const playMap = playMapFromState({presentation: {battlefield: {width_squares: 4, height_squares: 4, terrain_regions: [row]}}});
-  assert.deepEqual(playMap.terrainRegions, [row]);
 
   for (const table of [
     {scale: 100, feature_scale: 1000, walls: [{points: [[0, 0], [100, 100]]}],
@@ -25,9 +22,7 @@ test('table state carries arena regions with their heights to the board', () => 
       features: [{floor: 'shallows', area: [[0, 0], [0.504, 1]], path: [[0, 0], [0.504, 1]], width: 0.504}]},
   ]) {
     const state = {map: table, presentation: {battlefield: {width_squares: 4, height_squares: 4}}};
-    const board = convert(state), player = playMapFromState(state);
-    assert.deepEqual(board.features, player.features);
-    assert.deepEqual(board.walls, player.walls);
+    const board = convert(state);
     assert.equal(board.features[0].area[1][0], 0.504);
     assert.equal(board.features[0].path[1][0], 0.504);
     assert.equal(board.features[0].width, 0.504);

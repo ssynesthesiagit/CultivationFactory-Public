@@ -134,9 +134,9 @@ test('clicking either square of a Large token submits that square at the selecte
   const board = {cellAt: (x, y) => ({x, y})};
   let height = 2;
   const click = new Function('app', 'board', 'actorById', 'moveHeight', 'selectedMoves', 'moveTo',
-    'renderTokens', 'renderRoster', 'renderInspector', code + '\nreturn onTokenClick;')(
+    'renderTokens', 'renderInspector', 'phone', code + '\nreturn onTokenClick;')(
     app, board, () => ({size: 'Large', position: {x: 3, y: 4}}), () => height, () => movesAtHeight(routes, height),
-    row => sent.push(row.candidate_id), () => {}, () => {}, () => {});
+    row => sent.push(row.candidate_id), () => {}, () => {}, {on: false});
   click('a', {clientX: 4, clientY: 4});
   click('a', {clientX: 3, clientY: 4});
   assert.deepEqual(sent, ['above-4', 'above-3']);

@@ -28,7 +28,7 @@ export const FOG_VIEWS = [
   {
     value: "selected",
     label: "Chosen tokens",
-    help: "You see only through tokens you choose. Pick a fighter in the Fighters list or on the map, "
+    help: "You see only through tokens you choose. Pick a fighter in the turn order or on the map, "
       + "or Shift-click to add more. This does not change My fighters or which roofs open for you.",
   },
   {

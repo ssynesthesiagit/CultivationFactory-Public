@@ -12,22 +12,20 @@ import {InstantToggles} from './instant-toggle.js';
 import {combineLightPayloads} from "./light_layer.js";
 import {compactStatePath, expandMovementGrid} from './movement-grid.js?v=menuspeed6f3';
 import {OptionDraft} from "./option-composition.js?v=optdraft1";
-import {createFight, createPips, createVitals} from "./character-sheet.js?v=onesheet4";
-import {h, loadTips} from "./dom.js?v=onesheet4";
-import {conditionText, conditionTone, liveActor, NO_SHEET, shownCondition} from "./live-state.js?v=onesheet4";
+import {createFight, createPips, createVitals} from "./character-sheet.js?v=tablelook1";
+import {armTips, h, icon, put} from "./dom.js?v=tablelook1";
+import {conditionText, conditionTone, liveActor, NO_SHEET, shownCondition} from "./live-state.js?v=tablelook1";
 import {doorMenu} from "./door-interaction.js";
-import {renderRankedMenu} from "./ranked-menu.js?v=embedmenus-3";
-import {expandSource, checkMove, retainMenuInspection, menuInspectionKey, moveKey, copyMoveInspection} from './assisted-menu.js';
+import {expandSource, retainMenuInspection, menuInspectionKey} from './assisted-menu.js';
 import {renderVariantGroups} from "./attack-groups.js?v=variants1";
 import {heightControl, heightFeet, flightText, movesAtHeight, heightMovement, startHeightLevel, roofLevelsAt, movementVerb, routeText, movementControl, appendTip} from "./flight-ui.js?v=rel6-2";
 import {renderFightSetup} from "./fight-setup-prompt.js?v=setupgate1";
-import {foldSummary, mapObjectFeed, summaryPieces} from "./feed-presentation.js?v=feedsummary1";
+import {foldSummary, mapObjectFeed, summaryPieces} from "./feed-presentation.js?v=tablelook1";
 import {rollModeHover, rollModeLabel} from "./roll_mode_display.js?v=rollreason1";
 import {concentrationCard} from "./concentration.js?v=sol179";
 import {renderInformation} from "./information.js?v=bloodsense-1";
-import {glossaryDefinitions, installGlossary} from "./newcomer.js?v=olddata1";
-import {cleanRules, riderNotice} from "./rules.js?v=onesheet4";
-import {bindTipTargets, createHoverCard} from "./hovercard.js?v=barheight-4";
+import {cleanRules, riderNotice} from "./rules.js?v=tablelook1";
+import {createHoverCard} from "./hovercard.js?v=barheight-4";
 import {decisionChanged} from "./pending-decision.js?v=live-b3";
 import {offerSavedFightRemoval} from "../saved_fight_unavailable.js?v=p20261010-06";
 import {CELL, createBoard, initials, treeCells} from "./board.js?v=routernl1-route-newlines-ruler4-attacklist1-3-aimslow1-barheight3-setupgate1-walllookf5-variantpick1-auralayer1-feedsummary1";
@@ -41,7 +39,7 @@ import {automaticTurn} from "./automatic-turn.js";
 import {createFightStream} from "./fight-stream.js";
 import {controlOf, decisionsHtml, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving, styleHtml, styleToSend, MODEL_PREFIX, setupControlHtml, splitSetupControl, refreshSetupControl} from "./seats.js?v=setup-models-r2";
 import {createProviderList} from "./provider-list.js";
-import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=sol143-2";
+import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1";
 import {canAddFighter} from "./limits.js?v=r25";
 import {applyPick, fighterPicker} from "./fighter-picker.js?v=sol197";
 import {blockerSegments, visibilityPolygons} from "./fog_polygon.js?v=loslines3f5";
@@ -49,8 +47,7 @@ import {altitudeVisibilityPolygons, altitudeFogKey, viewerEye} from './fog-altit
 import {DEFAULT_FOG_VIEW, NO_FOG_VIEW, fogOn, fogView, fogViewers} from "./fog_view.js?v=uirel-1";
 import {createViewerStore, isPrimaryFighter, isValidViewId, mintViewId, resolveViewerIdentity} from "./viewer-identity.js?v=uirel-1";
 import {createMapRuler} from "./ruler.js?v=ruler2";
-
-installGlossary();
+import {createPhone} from "./phone.js?v=phone1";
 
 // The shared hover card.
 // The condition pills, the action buttons and the sheet rows used to hang their text off the browser's own tooltip,
@@ -58,8 +55,7 @@ installGlossary();
 // same card as the map's zone and token cards, so all of them wait, keep still while the pointer travels onto them,
 // scroll, take a selection, and close on Escape. The words are unchanged; only the way they are shown moved.
 const hoverCard = createHoverCard({doc: document, win: window});
-bindTipTargets(hoverCard, document, {glossary: text => glossaryDefinitions(text, false)});
-void loadTips();
+armTips(hoverCard);
 
 const $ = selector => document.querySelector(selector);
 const TEAM_COLORS = ["var(--team-0)", "var(--team-1)", "var(--team-2)", "var(--team-3)"];
@@ -76,13 +72,13 @@ function loadConditionInfo() {
   return conditionInfo.loading;
 }
 // The combat log follows new entries unless the owner has scrolled up to read (settleFeed below).
-const feedFollow = {on: true, unseen: 0};
+const feedFollow = {on: true, unseen: 0, top: 0};
 const app = {
   matchId: null, state: null, menu: null, lastSequence: 0, busy: false, playing: false,
   instantToggles: new InstantToggles(),
   selected: new Set(), pendingTurnSelection: null, fog: DEFAULT_FOG_VIEW, explored: null, fogGeometryKey: "", fogPolygons: [], dice: null, diceOn: true, speed: 0.7,
   viewerKey: "", viewerPromptKey: "",
-  targeting: null, mapPick: null, showMoves: true, sheets: new Map(), docks: new Map(), inspected: null, hoverCell: null, dragMove: null, mapKey: "", opaqueKey: "",
+  targeting: null, mapPick: null, showMoves: true, sheets: new Map(), docks: new Map(), chips: new Map(), shown: {}, picked: null, hoverCell: null, dragMove: null, mapKey: "", opaqueKey: "",
   // One open choice for the whole table, shared by the main window and every pop-out sheet. The
   // sheet asks the table to act, so the choice lives here and both windows see the same one
   // (owner playtest 2026-10-03 23:01: a sheet click was refused as "not your turn" while the table
@@ -120,6 +116,7 @@ function writePreference(key, value) {
 }
 
 // ------------------------------------------------------------------ setup
+let phone = null;
 const board = createBoard($("#ttViewport"), {
   onCellClick: cell => onCellClick(cell),
   onCellHover: cell => onCellHover(cell),
@@ -127,7 +124,12 @@ const board = createBoard($("#ttViewport"), {
   onTokenDoubleClick: id => { if (!String(id).startsWith("item:") && !String(id).startsWith("object:")) openSheetFor(id); },
   onTokenPointerDown: (id, event) => onTokenPointerDown(id, event),
   onFloorReady: () => refreshFloorMemory(),
+  onView: () => phone?.markEdges(),
 }, {rightDragMeasures: true});
+phone = createPhone({app, board, actors: () => actors(), actorById: id => actorById(id), actingId: () => presentation()?.current_actor_id, isOwned: actor => isOwnedActor(actor), liveOf: actor => liveOf(actor),
+  teamIndex: actor => teamIndex(actor), faceOf: actor => faceOf(actor), select: id => selectActor(id), hint: (...words) => hint(...words),
+  tapCell: cell => onCellClick(cell), tapToken: (id, event) => onTokenClick(id, event), hoverCell: cell => onCellHover(cell),
+  choices: group => expandGroup(group), press: (row, node) => app.docks.get(app.menu.actor_id).press(row, node)});
 
 // RULER1 (feedback desk FD-17). The ruler reads the same squares the
 // engine measures from, using the engine's own distance rule (ruler.js), and writes nothing.
@@ -166,6 +168,7 @@ function toast(message, error = false) {
   node.textContent = message;
   $("#ttToasts").appendChild(node);
   setTimeout(() => node.remove(), 4200);
+  return node;
 }
 
 function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
@@ -320,10 +323,10 @@ function applyViewerChange() {
   resetViewerPresentation();
   app.fog = currentViewer().status === "gm" ? NO_FOG_VIEW : (viewerStore.readFog(app.matchId) || DEFAULT_FOG_VIEW);
   if (app.state) {
+    app.menu = menuHere(app.state);
     // A committed animation can be ahead of the last state snapshot. Repaint the
     // displayed positions without asking render() to accept an older snapshot.
     renderTokens();
-    renderRoster();
     renderInspector();
     renderHighlights();
     renderActionBar();
@@ -362,10 +365,9 @@ function openViewerPicker(selectedIds = null) {
     : binding?.role === "player" && Array.isArray(binding.actor_ids) ? binding.actor_ids : []);
   const roster = (presentation()?.actors || []).filter(isPrimaryFighter);
   app.viewerPicker = {matchId: app.matchId, roster};
-  choices.replaceChildren();
-  for (const actor of roster) {
+  const rows = roster.map(actor => {
     const row = document.createElement("label"), box = document.createElement("input"), text = document.createElement("span");
-    row.className = "tt-viewer-choice";
+    row.className = "tt-tile";
     box.type = "checkbox";
     box.name = "my-fighters";
     box.value = actor.entity_id;
@@ -377,12 +379,14 @@ function openViewerPicker(selectedIds = null) {
       + (isModelSeat(app.seatStatus, actor.entity_id) ? " · Played by a model" : !isManualActor(actor) ? " · Played by AI" : "");
     text.append(name, detail);
     row.append(box, text);
-    choices.appendChild(row);
-  }
+    return row;
+  });
+  // The fight goes on loading behind the open window; the same rows stay, so a tap is never lost under the finger.
+  if (selectedIds || !dialog.open || rows.length !== choices.children.length || rows.some((row, i) => !row.isEqualNode(choices.children[i]))) choices.replaceChildren(...rows);
   const note = $("#ttViewerPickerNote");
   if (note) note.textContent = roster.length
-    ? "Your summoned creatures follow their summoner automatically. Fighters played by AI or a model remain selected, but do not provide your view until manual play returns."
-    : "There are no primary fighters to choose in this fight. You can keep the map covered or explicitly open Game Master view.";
+    ? "Your summoned creatures come along. A fighter played by AI or a model shows you nothing until you play them again."
+    : "This fight has no fighters to choose. The Game Master view shows the whole map.";
   const apply = $("#ttViewerApply");
   if (apply) apply.disabled = !roster.length;
   if (!dialog.open) dialog.showModal();
@@ -480,8 +484,7 @@ async function loadMatch(matchId) {
   app.mapKey = "";
   history.replaceState(null, "", tabletopUrl(matchId));
   $("#ttFeed").replaceChildren();
-  Object.assign(feedFollow, {on: true, unseen: 0});
-  $("#ttFeedJump").hidden = true;
+  showNewest();
   let loaded = false;
   try {
     // The table is not settled until the initial history has been shown below: the first paint
@@ -500,6 +503,7 @@ async function loadMatch(matchId) {
     // and shown below, after that same render and in the same order as before.
     const everythingPromise = api(`/api/tabletop/matches/${enc(matchId)}/events?after=0`);
     everythingPromise.catch(() => {});  // handled again by the await below; this covers the reads and paint in between
+    binding?.actor_ids?.forEach(id => sheetFor(id)); // the slowest read, and your buttons wait for it
     const state = await readTableState(matchId, fog, false);
     await seats;
     if (!isCurrent()) return false;
@@ -572,7 +576,8 @@ function closeLoadedFight() {
   board.setHighlights({});
   board.setMovementExplanation(null);
   board.setFog(null);
-  for (const id of ["#ttInitiative", "#ttRoster", "#ttFeed"]) $(id).replaceChildren();
+  app.chips.clear();
+  for (const id of ["#ttInitiative", "#ttFeed"]) $(id).replaceChildren();
   $("#ttMatchName").textContent = "No fight open";
   $("#ttRound").textContent = "";
   $("#ttFeedJump").hidden = true;
@@ -612,6 +617,12 @@ function reconcileOptionDraft(state) {
   }
 }
 
+// The menu this view may press: a fighter played here, and not by a model on the server.
+function menuHere(state) {
+  const actor = state.menu && (state.presentation?.actors || []).find(a => a.entity_id === state.menu.actor_id);
+  return state.menu?.manual && playsHere(actor) && !modelOwner(app.seatStatus, actor) ? state.menu : null;
+}
+
 function render(state, {fit = false} = {}) {
   // Keep what the server actually sent, as a copy taken before anything touches it. A poll delivers the compact
   // movement grid, and the copy rendered below has it expanded. The rows are also written in place (useGroup,
@@ -632,15 +643,13 @@ function render(state, {fit = false} = {}) {
   if (!state.pending_action) {
     for (const [id, move] of app.movePositions || []) if (move.pause) app.movePositions.delete(id);
   }
-  // A model plays this decision on the server; its menu is not this player's to press.
-  const menuActor = state.menu && (state.presentation?.actors || []).find(a => a.entity_id === state.menu.actor_id);
-  app.menu = state.menu && state.menu.manual && !modelOwner(app.seatStatus, menuActor) ? state.menu : null;
+  app.menu = menuHere(state);
   reconcileOptionDraft(state);
   invalidateTargeting();
   app.lastSequence = Math.max(app.lastSequence, state.last_sequence || 0);
   const p = state.presentation;
   $("#ttMatchName").textContent = p.display_name || "Fight";
-  $("#ttRound").textContent = p.terminal ? "Fight over" : `Round ${p.round_number} · ${actorById(p.current_actor_id)?.display_name || "—"}'s turn`;
+  $("#ttRound").textContent = p.terminal ? "Fight over" : `Round ${p.round_number}`;
   const map = mapFromState(state);
   // The shared board defaults to GM for map-editor previews. Supply the table's
   // explicit role before setMap/setTokens can use that default, even under cover.
@@ -651,7 +660,7 @@ function render(state, {fit = false} = {}) {
     board.setMap(map);
     app.mapKey = key;
     app.explored = new Uint8Array(map.width * map.height);
-    if (fit) requestAnimationFrame(() => board.fit());
+    if (fit) requestAnimationFrame(() => phone.on ? phone.frame() : board.fit());
   }
   // Ambient changes redraw in place without resetting explored fog or the view.
   if (map.ambient?.time_of_day !== board.map?.ambient?.time_of_day) board.setMap(map);
@@ -688,12 +697,12 @@ function render(state, {fit = false} = {}) {
   renderTokens();
   if (app.fogMemoryInputs) board.setRemembered(rememberFog(...app.fogMemoryInputs));
   renderInitiative();
-  renderRoster();
   renderInspector();
   renderActionBar();
+  phone.update();
   renderItemsPanel();  // the Items panel follows the fight (it closes when it isn't your fighter's turn)
   scheduleAutoPlay();
-  renderHighlights();
+  renderHighlights({tokens: false});
   broadcastActors();
   renderPip();
   maybeOpenFightSummary();
@@ -723,7 +732,7 @@ function requestDeferredMenu(state = app.state) {
   // player waiting for their menu has choices to cancel here.
   const current = state?.presentation?.actors?.find(actor => actor.entity_id === state.presentation.current_actor_id);
   read.loadingHint = !!state?.menu_pending && !app.menu && current
-    && isManualActor(current) && current.active !== false;
+    && isManualActor(current) && playsHere(current) && current.active !== false;
   if (read.loadingHint) hint("Loading your turn choices…", () => cancelAbilityChoice());
   const matchId = app.matchId, fog = app.fog;
   const request = ++refreshSequence;
@@ -1089,63 +1098,44 @@ function tokenImage(actor) {
   return (app.state.tokens || {})[actor.entity_id] || (actor.visual && actor.visual.kind === "image" ? actor.visual.public_url : null);
 }
 
-function renderInitiative() {
-  const list = $("#ttInitiative");
-  list.replaceChildren();
-  const p = presentation();
-  for (const id of p.initiative_order || []) {
-    const actor = actorById(id);
-    if (!actor) continue;
-    const item = document.createElement("li");
-    item.className = `${!p.terminal && id === p.current_actor_id ? "is-current" : ""} ${actor.active ? "" : "is-down"}`;
-    const button = document.createElement("button");
-    button.type = "button";
-    // Its token art when it has one (owner 2026-10-06), else its initials, ringed in its team colour.
-    const dot = document.createElement("span");
-    dot.className = "tt-init-dot";
-    dot.style.setProperty("--team", TEAM_COLORS[teamIndex(actor)] || TEAM_COLORS[0]);
-    const image = tokenImage(actor);
-    if (image) {
-      const img = document.createElement("img");
-      img.src = image;
-      img.alt = "";
-      img.addEventListener("error", () => { dot.replaceChildren(initials(actor.display_name)); });
-      dot.appendChild(img);
-    } else dot.textContent = initials(actor.display_name);
-    button.append(dot, document.createElement("span"));
-    // Labelled so a newcomer can read it: hit points, and the initiative it rolled (owner 2026-10-06).
-    const init = actor.initiative ?? null;
-    button.lastChild.textContent = `${actor.display_name} · HP ${actor.hit_points.current}${init === null ? "" : ` · Init ${init}`}${actor.life_state ? ` · ${actor.life_state === "DYING" ? "Dying" : actor.life_state === "CONSCIOUS" ? "Conscious at 0 HP" : "Stable"}` : ""}`;
-    button.title = `${actor.display_name} — ${isManualActor(actor) ? "played by you" : "AI"}`;
-    button.addEventListener("click", () => { selectActor(id); board.centerOn(actor.position.x, actor.position.y); });
-    item.appendChild(button);
-    list.appendChild(item);
-  }
+// The face of a creature: its token art when it has one, else its initials, ringed in its team colour.
+function faceOf(actor) {
+  const image = tokenImage(actor), letters = initials(actor.display_name);
+  return h("span", {class: "tt-face", style: {"--team": TEAM_COLORS[teamIndex(actor)] || TEAM_COLORS[0]}},
+    image ? h("img", {src: image, alt: "", onerror: event => event.target.replaceWith(letters)}) : letters);
 }
 
-function renderRoster() {
-  const host = $("#ttRoster");
-  host.replaceChildren();
-  const teams = presentation().teams || [];
-  for (const team of teams) {
-    const heading = document.createElement("div");
-    heading.className = "tt-roster-team";
-    heading.textContent = team.display_name;
-    host.appendChild(heading);
-    for (const id of team.actor_ids) {
-      const actor = actorById(id);
-      if (!actor) continue;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = app.selected.has(id) ? "is-selected" : "";
-      button.innerHTML = `<span class="tt-init-dot" style="--team:${TEAM_COLORS[teamIndex(actor)]}">${initials(actor.display_name)}</span><span><strong></strong><br><small></small></span><small></small>`;
-      button.querySelector("strong").textContent = actor.display_name;
-      button.querySelectorAll("small")[0].textContent = playedByWord(actor);
-      button.querySelectorAll("small")[1].textContent = actor.life_status_text || (actor.life_state ? (actor.life_state === "DYING" ? "Dying" : actor.life_state === "CONSCIOUS" ? "Conscious at 0 HP" : "Stable") : actor.active ? `${actor.hit_points.current}/${actor.hit_points.maximum}` : "Defeated");
-      button.addEventListener("click", () => { selectActor(id); board.centerOn(actor.position.x, actor.position.y); });
-      host.appendChild(button);
-    }
+const lifeWord = actor => ({DYING: "Dying", CONSCIOUS: "Conscious at 0 HP"})[actor.life_state] || (actor.life_state ? "Stable" : "");
+
+// One chip for each creature, drawn once: a redraw changes only its numbers, so the meter glides and the light of a new turn
+// crosses the strip once. Creatures without a place of their own in the order (a mount, a summon) stand after it.
+function chipFor(actor) {
+  const id = actor.entity_id;
+  if (!app.chips.has(id)) {
+    const chip = {numbers: h("small"), meter: h("i")};
+    chip.button = h("button", {type: "button", onclick: () => { selectActor(id); if (phone.on) return phone.aim(id); const {x, y} = actorById(id).position; board.centerOn(x, y); }},
+      faceOf(actor), h("span", null, h("b", null, actor.display_name), chip.numbers, h("span", {class: "meter", "aria-hidden": "true"}, chip.meter)));
+    chip.node = h("li", null, chip.button);
+    app.chips.set(id, chip);
   }
+  return app.chips.get(id);
+}
+
+function renderInitiative() {
+  const p = presentation(), order = p.initiative_order || [];
+  const rows = [...order, ...(p.teams || []).flatMap(team => team.actor_ids).filter(id => !order.includes(id))].map(actorById).filter(Boolean);
+  const chips = rows.map(actor => {
+    const chip = chipFor(actor), {current, maximum} = actor.hit_points, now = !p.terminal && actor.entity_id === p.current_actor_id;
+    put(chip.numbers, [`HP ${current}`, lifeWord(actor)].filter(Boolean).join(" · "));
+    chip.meter.style.setProperty("--fill", maximum ? Math.min(1, current / maximum) : 0);
+    chip.node.className = `${now ? "is-current" : ""} ${actor.active ? "" : "is-down"}`;
+    chip.button.setAttribute("aria-current", String(now));
+    chip.button.dataset.tip = [actor.initiative == null ? "" : `Initiative ${actor.initiative}`, actor.team_display_name, `Played by ${playedBy(actor)}`].filter(Boolean).join(" · ");
+    return chip.node;
+  });
+  const list = $("#ttInitiative");
+  if (chips.length !== list.children.length || chips.some((node, i) => node !== list.children[i])) list.replaceChildren(...chips);
+  if (app.chipShown !== (app.chipShown = p.current_actor_id)) app.chips.get(p.current_actor_id)?.node.scrollIntoView({block: "nearest", inline: "nearest"});
 }
 
 function movementLeft(actor) {
@@ -1154,56 +1144,79 @@ function movementLeft(actor) {
   return walking + (actor.fly_speed_ft ? ` · fly up to ${actor.flying_movement_remaining_ft} ft` : "");
 }
 
-// The selected fighter: the numbers and state of its sheet, and what this screen can change about it. The sheet's parts are
-// drawn once for a fighter and updated; the rest is written again.
+// Whose sheet the panel shows: the fighter you play now; on another turn your own; with none of your own, whoever acts.
+function panelActor() {
+  const current = actorById(presentation()?.current_actor_id);
+  if (app.menu) return actorById(app.menu.actor_id);
+  const own = current && isManualActor(current) && isOwnedActor(current) ? [current] : actors().filter(isOwnedActor);
+  return own.find(actor => actor.entity_id === app.panelId) || own[0] || current;
+}
+
 function renderInspector() {
   renderInformation($("#ttInformation"), app.state,
     currentViewer().status === "player" && currentViewer().ready ? actors().filter(isOwnedActor) : []);
-  const host = $("#ttInspector");
-  const id = [...app.selected].at(-1);
-  const actor = id && actorById(id);
-  if (!actor) { app.inspected = null; host.innerHTML = `<p class="tt-muted">Click a token to see its numbers.</p>`; return; }
-  const primary = Boolean(actor.primary_combatant), sheet = loadedSheet(id) || NO_SHEET;
-  if (app.inspected?.id !== id || app.inspected.sheet !== sheet) {
-    const vitals = createVitals(sheet, row => void pressButton(row, id)), pips = createPips(), rest = h("div");
-    app.inspected = {id, sheet, vitals, pips, rest};
-    host.replaceChildren(h("div", {class: "tt-mini-head"}, h("span", {class: "tt-mini-portrait", style: {"--team": TEAM_COLORS[teamIndex(actor)]}}, initials(actor.display_name)),
-      h("div", null, h("h2", null, actor.display_name), h("div", {class: "tt-sub"}))), vitals.numbers, pips.node, vitals.state, rest);
+  const mine = panelActor(), picked = app.picked !== mine?.entity_id && actorById(app.picked);
+  app.panelId = mine?.entity_id;
+  showCreature("panel", mine, $("#ttFighter"), $("#ttFighterState"));
+  showCreature("picked", picked, $("#ttInspector"), $("#ttInspector"));
+  $("#ttInspector").hidden = !picked;
+}
+
+// A creature's name plate and state, as on its sheet, and what this screen can change about it. Drawn once for a creature and
+// updated; `plate` and `body` are where the two halves go.
+function showCreature(place, actor, plate, body) {
+  if (!actor) { delete app.shown[place]; plate.replaceChildren(); body.replaceChildren(); return; }
+  const id = actor.entity_id, sheet = loadedSheet(id) || NO_SHEET, primary = Boolean(actor.primary_combatant);
+  let shown = app.shown[place];
+  if (shown?.id !== id || shown.sheet !== sheet) {
+    const button = (name, label, attrs) => h("button", {type: "button", class: "icon-btn", "aria-label": label, title: label, ...attrs}, icon(name));
+    const vitals = createVitals(sheet, row => void pressButton(row, id)), pips = place === "picked" ? createPips() : null;
+    const controls = h("div");
+    shown = app.shown[place] = {id, sheet, vitals, pips, controls, name: h("p"), rest: h("div")};
+    plate.replaceChildren(...[h("div", {class: "tt-plate-head"}, faceOf(actor), h("h2", null, actor.display_name), shown.name,
+      h("div", {class: "tt-plate-tools"}, primary && button("person", "Who plays this fighter", {popovertarget: `ttWho-${place}`}),
+        primary && projectOf(id) && button("sheet", "Open the full sheet", {onclick: () => openSheetFor(id)}),
+        place === "picked" && button("close", "Close", {"data-opens": "", onclick: () => { app.picked = null; renderInspector(); }}))), vitals.numbers,
+      place === "panel" && h("button", {type: "button", class: "tt-phone tt-plate-more", "data-opens": "you", "aria-expanded": "false", "aria-label": `More about ${actor.display_name}`}),
+      primary && h("div", {class: "tt-menu tt-who", id: `ttWho-${place}`, popover: "auto"}, h("h2", null, `Who plays ${actor.display_name}`), controls)].filter(Boolean));
+    const parts = [pips?.node, vitals.state, shown.rest].filter(Boolean);
+    if (plate === body) body.append(...parts); else body.replaceChildren(...parts);
   }
-  const {vitals, pips, rest} = app.inspected, live = liveOf(actor);
+  const {vitals, pips, rest, controls} = shown, live = liveOf(actor);
   vitals.update(live);
-  pips.update(live);
-  host.querySelector(".tt-mini-head .tt-sub").textContent = `${actor.team_display_name || ""}${actor.controller ? ` · ${playedByWord(actor)}` : ""}`;
+  pips?.update(live);
+  const seat = modelOwner(app.seatStatus, actor);
+  if (place === "picked") put(shown.name, `${actor.team_display_name ? `${actor.team_display_name}, played` : "Played"} by ${playedBy(actor)}`);
   rest.innerHTML = `
     ${concentrationCard(actor, !unseenByViewers(actor))}
-    ${actor.death_saves ? `<div class="tt-sub">Death saving throws: ${actor.death_saves.ok} successes, ${actor.death_saves.bad} failures (3 successes: Stable; 3 failures: dies).</div>` : ""}
-    ${(actor.roll_effects || []).map(text => `<div class="tt-sub">${escapeHtml(text)}</div>`).join("")}
-    ${primary ? `<div class="tt-select-label">Played by
-      ${playedByHtml(app.providers)}
-    </div>${modelOwner(app.seatStatus, actor) ? `<div class="tt-sub tt-seat-note">Played by ${escapeHtml(providerLabel(app.providers, app.seatStatus.seats[modelOwner(app.seatStatus, actor)].provider_id))} · <button class="tt-link" type="button" data-seat-log>What it decided</button></div>` : ""}` : ""}
-    ${(app.state?.private_information?.[id] || []).map(row => `<p class="tt-sub"><strong>${escapeHtml(row.title || "Private reading")}</strong>: ${escapeHtml(row.text || "")}</p>`).join("")}
-    ${primary ? `<div class="tt-select-label">${escapeHtml(actor.ai_label || "AI: Tricky")} — this fight only
-      <button class="tt-tool" type="button" data-ai-tier="TRICKY">Tricky</button>
-      <button class="tt-tool" type="button" data-ai-tier="MASTERMIND" title="Picks a goal for the fight and checks its best plan one move ahead.">Mastermind</button></div>` : ""}
-    <div class="tt-mini-actions">
-      ${primary && projectOf(id) ? `<button class="tt-tool" data-sheet type="button">Open full sheet</button>` : ""}
-      <button class="tt-tool" data-center type="button">Center</button>
-    </div>`;
+    ${actor.death_saves ? `<p>Death saving throws: ${actor.death_saves.ok} successes, ${actor.death_saves.bad} failures (3 successes: Stable; 3 failures: dies).</p>` : ""}
+    ${(actor.roll_effects || []).map(text => `<p>${escapeHtml(text)}</p>`).join("")}
+    ${(app.state?.private_information?.[id] || []).map(row => `<p><strong>${escapeHtml(row.title || "Private reading")}</strong>: ${escapeHtml(row.text || "")}</p>`).join("")}`;
+  if (!primary) return;
+  const over = Boolean(presentation().terminal);
   // Buttons, not a dropdown: a focused <select> changed on a mouse-wheel turn or a typed "a" and handed a played
-  // character to the AI (owner 2026-09-29, Tabik). Only a click on the other button changes who plays.
-  const current = modelOwner(app.seatStatus, actor) ? "MODEL" : actor.controller === "SUGGESTED" ? "SUGGESTED" : controlOf(app.seatStatus, id, isManualActor(actor));
-  for (const control of rest.querySelectorAll("[data-control]")) {
+  // character to the AI. Only a click on the other button changes who plays.
+  const current = seat ? "MODEL" : actor.controller === "SUGGESTED" ? "SUGGESTED" : controlOf(app.seatStatus, id, isManualActor(actor));
+  const drawn = JSON.stringify([current, over, actor.ai_tier, actor.ai_label, app.providers]);
+  if (shown.drawn === drawn) return;
+  shown.drawn = drawn;
+  controls.innerHTML = `${playedByHtml(app.providers)}
+    ${seat ? `<button class="tt-link" type="button" data-seat-log>What it decided</button>` : ""}
+    <p>${escapeHtml(actor.ai_label || "AI: Tricky")}, in this fight only</p>
+    <span class="tt-control" role="group" aria-label="How the AI plays">
+      <button class="tt-tool" type="button" data-ai-tier="TRICKY">Tricky</button>
+      <button class="tt-tool" type="button" data-ai-tier="MASTERMIND" title="Picks a goal for the fight and checks its best plan one move ahead.">Mastermind</button></span>`;
+  for (const control of controls.querySelectorAll("[data-control]")) {
     const mine = control.dataset.control === current;
-    control.classList.toggle("is-active", mine);
     control.setAttribute("aria-pressed", String(mine));
-    control.disabled = Boolean(presentation().terminal);
+    control.disabled = over;
     control.addEventListener("click", () => {
       if (control.dataset.control === "MODEL") openSeatPicker(id);
       else if (!mine) setControl(id, control.dataset.control);
     });
   }
-  for (const button of rest.querySelectorAll("[data-ai-tier]")) {
-    button.disabled = Boolean(presentation().terminal);
+  for (const button of controls.querySelectorAll("[data-ai-tier]")) {
+    button.disabled = over;
     button.setAttribute("aria-pressed", String(button.dataset.aiTier === actor.ai_tier));
     button.addEventListener("click", async () => {
       try {
@@ -1217,9 +1230,7 @@ function renderInspector() {
       } catch (error) { toast(error.message, true); }
     });
   }
-  rest.querySelector("[data-sheet]")?.addEventListener("click", () => openSheetFor(id));
-  rest.querySelector("[data-seat-log]")?.addEventListener("click", openSeatLog);
-  rest.querySelector("[data-center]").addEventListener("click", () => { const {position} = actorById(id); board.centerOn(position.x, position.y); });
+  controls.querySelector("[data-seat-log]")?.addEventListener("click", openSeatLog);
 }
 
 function escapeHtml(text) {
@@ -1288,11 +1299,12 @@ function maybeOpenFightSummary() {
 }
 
 // ------------------------------------------------------------------ model seats (seats.js)
-// Who plays a fighter, in one word for the roster and the inspector.
-function playedByWord(actor) {
-  if (modelOwner(app.seatStatus, actor)) return "Model";
-  if (actor?.controller === "SUGGESTED") return "Assisted";
-  return isManualActor(actor) ? "You" : "AI";
+// Who plays a fighter, as it stands after "Played by".
+const PLAYERS = {MANUAL: "you", SUGGESTED: "you, with suggestions", LOCAL_AUTO: "the AI"};
+function playedBy(actor) {
+  const seat = modelOwner(app.seatStatus, actor);
+  if (seat) return providerLabel(app.providers, app.seatStatus.seats[seat].provider_id);
+  return PLAYERS[actor.controller === "SUGGESTED" ? "SUGGESTED" : isManualActor(actor) ? "MANUAL" : "LOCAL_AUTO"];
 }
 
 // Installed models for the setup "Who plays" menus. A failed fetch keeps the last list and retries (provider-list.js, SEATLIST1).
@@ -1461,7 +1473,7 @@ function renderActionBar() {
   const bar = $("#ttActionBar");
   const p = presentation();
   if (p && !currentViewer().ready) { bar.textContent = "Choose My fighters to open your view."; return; }
-  if (!p) { bar.innerHTML = `<div class="tt-ab-who"><strong>No fight open</strong><span class="tt-muted">Open or create a fight from Fights.</span></div>`; return; }
+  if (!p) { bar.innerHTML = `<div class="tt-ab-who"><strong>No fight open</strong><span class="tt-muted">Start one, or open a saved one.</span></div><div class="tt-ab-auto"><button class="tt-tool tt-primary" type="button" data-lobby>Fights</button></div>`; bar.querySelector("[data-lobby]").addEventListener("click", openLobby); return; }
   if (p.terminal) {
     const result = p.terminal_result || {};
     bar.innerHTML = `<div class="tt-ab-who"><strong>Fight over</strong><span class="tt-muted"></span></div><div class="tt-ab-auto"><button class="tt-tool" type="button" data-summary>Fight summary</button><button class="tt-tool tt-primary" type="button" data-lobby>New fight</button></div>`;
@@ -1476,11 +1488,11 @@ function renderActionBar() {
   const modelSeatOwner = modelOwner(app.seatStatus, current);
   const serverAI = serverDriving(app.seatStatus);
   const aiPlaying = serverAI ? !app.seatStatus.paused : app.playing;
-  const mine = Boolean(app.menu) || isManualActor(current) && !automaticSlot(current);
+  const mine = Boolean(app.menu) || isManualActor(current) && !automaticSlot(current) && playsHere(current);
   if (modelSeatOwner) {
     const seat = app.seatStatus.seats[modelSeatOwner];
     bar.innerHTML = `<div class="tt-ab-who"><strong></strong><span class="tt-muted"></span></div>
-      <div class="tt-ab-auto"><button class="tt-tool tt-primary" type="button" data-play>${aiPlaying ? "⏸ Pause" : "▶ Play AI turns"}</button><button class="tt-tool" type="button" data-seat-log>What it decided</button></div>`;
+      <div class="tt-ab-auto"><button class="tt-tool tt-primary" type="button" data-play>${aiPlaying ? "Pause" : "Play AI turns"}</button><button class="tt-tool" type="button" data-seat-log>What it decided</button></div>`;
     bar.querySelector("strong").textContent = current?.display_name || "—";
     bar.querySelector(".tt-muted").textContent = app.seatStatus.paused ? "Paused"
       : app.seatStatus.status === "DECIDING"
@@ -1490,14 +1502,18 @@ function renderActionBar() {
     bar.querySelector("[data-play]").addEventListener("click", toggleAIPlayback);
     return;
   }
+  if (!mine && isManualActor(current) && !automaticSlot(current)) {
+    bar.replaceChildren(h("div", {class: "tt-ab-who"}, h("strong", null, current.display_name), h("span", {class: "tt-muted"}, "is choosing…")));
+    return;
+  }
   if (!mine) {
     bar.innerHTML = `
-      <div class="tt-ab-who"><strong></strong><span class="tt-muted">is acting (AI, following their Dao)</span></div>
+      <div class="tt-ab-who"><strong></strong><span class="tt-muted">is acting, following their Dao</span></div>
       <div class="tt-ab-auto">
         <button class="tt-tool" type="button" data-step title="Run automatic turns until a player must choose (S)">Run turn</button>
-        <button class="tt-tool tt-primary" type="button" data-play>${aiPlaying ? "⏸ Pause" : "▶ Play AI turns"}</button>
-        <label class="tt-select-label">Speed <input type="range" min="0" max="1.5" step="0.1" data-speed title="Movement playback speed; AI decisions do not wait for animation"></label>
+        <button class="tt-tool tt-primary" type="button" data-play>${aiPlaying ? "Pause" : "Play AI turns"}</button>
         <button class="tt-tool" type="button" data-take title="Play this fighter yourself from now on">Take control</button>
+        <label class="tt-select-label">Speed <input type="range" min="0" max="1.5" step="0.1" data-speed title="Movement playback speed; AI decisions do not wait for animation"></label>
       </div>`;
     bar.querySelector("strong").textContent = current?.display_name || "—";
     bar.querySelector("[data-step]").disabled = aiPlaying || serverAI;
@@ -1511,7 +1527,7 @@ function renderActionBar() {
     if (automaticSlot(current)) {
       bar.querySelector(".tt-muted").textContent = "is down; this turn passes automatically";
       bar.querySelector("[data-step]").title = "Advance this turn (S)";
-      bar.querySelector("[data-play]").textContent = aiPlaying ? "⏸ Pause" : "▶ Advance turns";
+      bar.querySelector("[data-play]").textContent = aiPlaying ? "Pause" : "Advance turns";
       if (serverAI && app.seatStatus.paused) bar.querySelector(".tt-muted").textContent = "Paused";
       bar.querySelector("[data-take]").disabled = true;
     }
@@ -1520,7 +1536,7 @@ function renderActionBar() {
   // Setup is a transaction for all owners, not an action on the current turn.
   if (renderFightSetup(bar, app.state?.setup_owners, app.menu, actorById, useGroup, app.busy, app.state?.pending_action)) return;
   if (app.menu && ["DYING", "STABLE"].includes(current?.life_state)) {
-    bar.innerHTML = `<div class="tt-ab-who"><strong></strong><span class="tt-muted"></span></div><button class="tt-tool is-end" type="button" data-end>End turn</button>`;
+    bar.innerHTML = `<div class="tt-ab-who"><strong></strong><span class="tt-muted"></span></div><button class="tt-tool tt-primary" type="button" data-end>End turn</button>`;
     bar.querySelector("strong").textContent = current.display_name;
     bar.querySelector(".tt-muted").textContent = current.life_state === "STABLE"
       ? "Unconscious and Stable: no actions, reactions, or movement; no death saving throws unless damaged."
@@ -1531,15 +1547,16 @@ function renderActionBar() {
   }
   const actor = app.menu ? actorById(app.menu.actor_id) : current;
   const dock = dockFor(actor);
-  if (!dock) { bar.replaceChildren(h("div", {class: "tt-ab-who"}, h("strong", null, actor.display_name), h("span", {class: "tt-muted", role: "status"}, "Loading your choices…"))); return; }
-  if (bar.firstChild !== dock.node) bar.replaceChildren(dock.node);
-  dock.note.textContent = pausedNote();
-  dock.controls.inert = dock.ranked.inert = !app.menu;
-  if (app.menu) {
-    dock.controls.replaceChildren(...dockControls(app.menu, actor));
-    assist(dock, app.menu);
+  if (!dock) { bar.replaceChildren(h("p", {class: "tt-dock tt-muted", role: "status"}, "Loading your choices…")); return; }
+  if (bar.firstChild !== dock.node) {
+    bar.replaceChildren(dock.node);
+    if (phone.on) dock.view.turn.append(dock.controls); else $("#ttMoving").replaceChildren(dock.controls);
   }
+  dock.note.textContent = pausedNote();
+  dock.controls.inert = !app.menu;
+  if (app.menu) dock.controls.replaceChildren(...dockControls(app.menu, actor));
   dock.view.update(liveOf(actor));
+  phone.quick(dock.view);
 }
 
 const pausedNote = () => serverDriving(app.seatStatus) && app.seatStatus.paused ? "AI turns paused" : "";
@@ -1549,10 +1566,13 @@ const pausedNote = () => serverDriving(app.seatStatus) && app.seatStatus.paused 
 function dockFor(actor) {
   const id = actor.entity_id, sheet = loadedSheet(id);
   if (!sheet || app.docks.get(id)?.sheet === sheet) return sheet && app.docks.get(id);
-  const press = async row => {
+  const press = async (row, node) => {
+    if (row.id === "turn:end" && phone.asksFirst(node)) return;
     const known = view.known(row);
     if (known) { toast(known, true); return; }
-    if (!(await pressButton(row, id)).ok) return;
+    const targetId = phone.target;
+    phone.pressed(row, node);
+    if (!(await pressButton(row, id, targetId)).ok) return;
     view.sent(row);
     const now = actorById(id);
     if (now) view.update(liveOf(now));
@@ -1561,15 +1581,14 @@ function dockFor(actor) {
   const presets = {value: (key, picked) => picked, edit: (key, buttonId) => void pressButton({id: buttonId, label: "This choice", combat: {source_definition_id: buttonId.slice(4)}}, id)};
   const view = createFight(sheet, {press, presets});
   view.turn.querySelector(".btn-accent").title = "Space";
-  const dock = {sheet, view, note: h("span", {class: "tt-muted"}), controls: h("div", {class: "tt-dock-controls"}), ranked: h("div"),
-    body: h("div", {class: "tt-dock-body"}), more: h("details", null, h("summary", null, "All abilities"))};
-  dock.body.append(dock.ranked, view.fight);
-  dock.node = h("div", {class: "tt-dock"}, h("div", {class: "tt-dock-head"}, h("strong", null, actor.display_name), dock.note, dock.controls, view.turn), dock.body);
+  const dock = {sheet, view, press, note: h("span", {class: "tt-muted"}), controls: h("div", {class: "tt-moving"})};
+  dock.node = h("div", {class: "tt-dock"}, view.quick, h("button", {type: "button", class: "btn tt-phone", "data-opens": "list", "aria-expanded": "false"}, "Abilities"),
+    view.turn, dock.note, h("div", {class: "tt-dock-body"}, view.fight));
   app.docks.set(id, dock);
   return dock;
 }
 
-// Moving, height and carried items: what the map adds to the sheet.
+// Moving, height and carried items: what the map adds to the sheet. They stand on its edge.
 function dockControls(menu, actor) {
   const button = (label, {on, over, tip, onclick, disabled}) => h("button", {type: "button", class: `btn${on ? " is-on" : ""}${over ? " is-over" : ""}`, "aria-pressed": on == null ? null : String(on), title: tip, disabled, onclick}, label);
   const level = moveHeight(), here = actor.position.z || 0, canJumpDown = menu.moves.some(row => row.can_jump_down);
@@ -1600,57 +1619,28 @@ function dockControls(menu, actor) {
   }
   const load = (app.state.carrying || {})[menu.actor_id];
   if (load) {
-    controls.push(button(`Items, ${load.weight_lb} / ${load.capacity_lb} lb${load.over ? ", over capacity" : ""}`, {on: Boolean(app.showItems), over: load.over,
-      tip: load.over ? "Over capacity: Speed is at most 5 ft (from the start of your next turn). Drop something to lighten the load." : "What you carry: drop things (free) or pick them back up.",
+    controls.push(button(load.over ? "Items, over capacity" : "Items", {on: Boolean(app.showItems), over: load.over,
+      tip: load.over ? "Over capacity: Speed is at most 5 ft (from the start of your next turn). Drop something to lighten the load." : `What you carry, ${load.weight_lb} of ${load.capacity_lb} lb: drop things (free) or pick them back up.`,
       onclick: () => { app.showItems = !app.showItems; renderItemsPanel(); renderActionBar(); }}));
+    controls.at(-1).classList.add("tt-dock-items");
   }
   return controls;
 }
 
-// In Assisted turns the best few choices of each kind stand first, and everything else waits in a fold.
-function assist(dock, menu) {
-  const assisted = Boolean(menu.ranked_slots) && menu.turn_mode === "Assisted";
-  if (assisted !== dock.more.contains(dock.view.fight)) {
-    if (assisted) { dock.more.append(dock.view.fight); dock.body.append(dock.more); }
-    else { dock.more.remove(); dock.body.append(dock.view.fight); }
+// Asks the server for the options of one ability of the open menu. Compact polls rebuild the menu's objects even at the
+// same decision: the answer may cross such a refresh, but never a changed decision.
+async function expandGroup(group) {
+  const match = app.matchId, menu = app.menu, inspected = menuInspectionKey(app.state);
+  const current = () => app.matchId === match && app.menu && inspected !== null && app.menu === app.state?.menu
+    && menuInspectionKey(app.state) === inspected && !app.busy && !refuseCoveredView();
+  const expanded = await expandSource(menu, group, path => api(`/api/tabletop/matches/${enc(match)}${path}`), current);
+  if (!expanded || !current()) return null;
+  const row = app.menu.actions.find(g => g.source_definition_id === group.source_definition_id);
+  if (row && row !== expanded) {
+    Object.assign(row, expanded);
+    renderActionBar();
   }
-  dock.ranked.replaceChildren(...(assisted ? [rankedMenu(menu)] : []));
-}
-
-function rankedMenu(menu) {
-  const match = app.matchId;
-  const inspectionKey = menuInspectionKey(app.state);
-  // Compact polls rebuild menu objects even at the same decision. Read-only
-  // replies may cross that refresh, but never a changed authority boundary.
-  const inspectionCurrent = () => app.matchId === match && app.menu && inspectionKey !== null
-    && app.menu === app.state?.menu && menuInspectionKey(app.state) === inspectionKey
-    && !app.busy && !refuseCoveredView();
-  const loadInspection = (path, options) => api(`/api/tabletop/matches/${enc(match)}${path}`, options);
-  return renderRankedMenu(menu, {
-    onAct: id => actOnce(id), onMove: move => moveTo(move),
-    onSource: async group => {
-      const expanded = await expandSource(menu, group, loadInspection, inspectionCurrent);
-      if (!expanded || !inspectionCurrent()) return null;
-      const row = app.menu.actions.find(g => g.source_definition_id === group.source_definition_id);
-      if (!row) return null;
-      if (row !== expanded) {
-        Object.assign(row, expanded);
-        renderActionBar();
-      }
-      return row;
-    },
-    onPreviewMove: async move => {
-      const checked = await checkMove(menu, move, loadInspection, inspectionCurrent);
-      if (!checked || !inspectionCurrent()) return null;
-      const row = app.menu.moves.find(m => m.deferred_route && moveKey(m) === moveKey(move));
-      if (!row) return null;
-      if (row !== checked) {
-        // Preserve the fresh local handle and effective price after reordering.
-        copyMoveInspection(row, checked);
-        renderActionBar();
-      }
-      return row;
-    }});
+  return row;
 }
 
 // ------------------------------------------------------------------ highlights, targeting and movement
@@ -1672,7 +1662,8 @@ function selectedMoves() {
     ? moves.filter(row => row.can_jump_down).map(row => ({...row, movement_mode: 'jump_down'})) : moves;
 }
 
-function renderHighlights() {
+// `tokens`: false where the tokens on the map are already right (a redraw of them cuts the fog again).
+function renderHighlights({tokens = true} = {}) {
   const highlights = {};
   const menu = app.menu;
   if (app.targeting) {
@@ -1717,15 +1708,17 @@ function renderHighlights() {
   board.setHighlights(highlights);
   board.setMovementExplanation(app.targeting ? null : heightMovement(app.state?.menu?.movement_explanation,
     selectedMoves(), moveHeight()));
-  renderTokens();
+  if (tokens) renderTokens();
 }
 
 // skip ({label, onClick}) is an optional rider's own answer (Pass / Stay here). It sits after Cancel and never replaces it.
 function hint(text, onCancel = () => cancelAbilityChoice(), label = "Cancel (Esc)", skip = null) {
   const node = $("#ttHint");
+  // Words that end in "…" ask for nothing on the map.
+  node.className = text?.endsWith("…") ? "tt-hint is-waiting" : "tt-hint";
   if (!text) { node.hidden = true; node.replaceChildren(); return; }
   node.hidden = false;
-  node.innerHTML = `<span></span>${onCancel ? `<button type="button">${escapeHtml(label)}</button>` : ""}`
+  node.innerHTML = `<span></span>${onCancel ? `<button type="button">${escapeHtml(label).replace(" (Esc)", "<kbd> (Esc)</kbd>")}</button>` : ""}`
     + (skip ? `<button type="button">${escapeHtml(skip.label)}</button>` : "");
   node.firstChild.textContent = text;
   if (onCancel) (skip ? node.children[1] : node.lastChild).addEventListener("click", () => onCancel());
@@ -1896,31 +1889,26 @@ function setMapPick(pick) {
   document.body.classList.toggle(MAP_PICK_BODY_CLASS, Boolean(pick));
 }
 
-// What the prompt has to say before it asks for a square: whose choice this is,
-// what set it off, and what the ability does and costs. The choice dialog showed all of that through
-// decisionText(); a prompt that only said "click a square" left the player answering for the wrong creature, which
-// a reaction teleport asks during someone else's turn.
+// A question answered on the map keeps the map in view: whose choice it is, what it costs and how to answer.
+// What set it off and what it does open below (mapPickMore).
 function mapPickContext(prompt) {
-  // The per-ability square line (choice.map_pick.prompt) leads, and the
-  // chooser/trigger/summary/cost text assembled below stays beside it: the concise
-  // line alone left the player clicking without knowing whose square it is, what the
-  // choice does or what it spends. A marked prompt
-  // that carries no line, and every unmarked one, show only the context, as before.
-  const who = cleanRules(prompt.reactor || "");
-  const doing = cleanRules(prompt.reaction || prompt.title || "Choose a space");
-  const when = cleanRules(prompt.trigger || prompt.moment || "");
-  const why = cleanRules(prompt.summary || "");
-  const cost = cleanRules(prompt.cost || "");
-  const parts = [who && `${who}:`, doing, when && `(${when})`, why, cost && `Cost now: ${cost}`].filter(Boolean).join(" ");
-  const pick = cleanRules(prompt.choice?.map_pick?.prompt || "");
-  return [pick, parts].filter(Boolean).join("\n");
+  const who = cleanRules(prompt.reactor || ""), doing = cleanRules(prompt.reaction || prompt.title || "Choose a space");
+  const cost = cleanRules(prompt.cost || ""), pick = prompt.choice?.map_pick || {};
+  return [`${who && `${who}: `}${doing}${cost && `. Cost now: ${cost}`}`, cleanRules(pick.prompt || ""),
+    cleanRules(pick.instruction || "") || "Choose a highlighted square on the map."].filter(Boolean).join("\n");
+}
+
+function mapPickMore(prompt) {
+  const said = [prompt.trigger || prompt.moment, prompt.summary].map(text => cleanRules(text || "")).filter(Boolean).join("\n");
+  if (!said) return;
+  const more = document.createElement("details");
+  more.innerHTML = `<summary>What this does</summary><p>${paragraph(said)}</p>`;
+  $("#ttHint").firstChild.after(more);
 }
 
 function mapPickChoice(prompt) {
   const choice = prompt.choice, pick = choice.map_pick || {}, {options, altitudes, cells} = mapPickCells(choice);
   const reserved = abilityReserved();
-  const how = "Click a highlighted square on the map to choose it. "
-    + (reserved ? "" : "Press Esc to cancel the ability.");
   return new Promise(resolve => {
     let settled = false;
     const declineHere = () => close("DECLINE");
@@ -1928,7 +1916,7 @@ function mapPickChoice(prompt) {
       if (settled) return;
       settled = true;
       if (app.declineReaction === declineHere) app.declineReaction = null;
-     setMapPick(null);
+      setMapPick(null);
       closeChoice();
       hint(null);
       renderHighlights();
@@ -1958,13 +1946,14 @@ function mapPickChoice(prompt) {
       // nothing until the view is available again (remote cleanup still calls close directly).
       onClick: () => { if (currentViewer().ready) close('DECLINE'); }} : null;
     app.declineReaction = skip ? declineHere : null;
-    const text = (mapPickContext(prompt) + '\n' + how + ' ' + cleanRules(pick.instruction || '')).trim();
+    const text = mapPickContext(prompt);
     // Shown again after each selection: the hint names the count and lists the choices that are not squares.
     const update = () => {
       const count = choice.maximum > 1
-        ? ' Choose ' + choice.minimum + '\u2013' + choice.maximum + '; ' + app.mapPick.selected.size + ' selected. Click again to unselect.'
+        ? ' Choose ' + choice.minimum + '\u2013' + choice.maximum + '; ' + app.mapPick.selected.size + ' selected. Choose one again to unselect it.'
         : '';
       hint(text + count, reserved ? null : cancelAbilityChoice, 'Cancel ability (Esc)', skip);
+      mapPickMore(prompt);
       for (const option of choice.options.filter(option => !option.cell)) {
         const button = document.createElement('button');
         button.type = 'button'; button.textContent = option.label || 'Use';
@@ -2055,7 +2044,7 @@ function actOnce(candidateId) {
 
 
 // Choose among an action's legal options (targets, area centres, destinations).
-async function useGroup(group, {preferTargets = [], composed = false} = {}) {
+async function useGroup(group, {preferTargets = [], previewed = false, composed = false} = {}) {
   // Local selections and queued settings may overlap a manual action, not an automatic run.
   if (!app.automaticRun) {
     if (group.options?.length === 1 && app.menu?.composition?.[group.options[0].candidate_id]
@@ -2076,7 +2065,7 @@ async function useGroup(group, {preferTargets = [], composed = false} = {}) {
   const serial = app.lazyChoiceSerial = (app.lazyChoiceSerial || 0) + 1;
   if (needsExpansion) {
     const match = app.matchId, menu = app.menu;
-    toast(`Loading ${group.label} choices…`);
+    const loading = toast(`Loading ${group.label} choices…`);
     try {
       const query = new URLSearchParams({source: group.source_definition_id,
         decision_id: menu.decision_id, state_version: menu.state_version});
@@ -2088,10 +2077,10 @@ async function useGroup(group, {preferTargets = [], composed = false} = {}) {
         toast(result.message || 'No legal options right now. Choose another action.', true);
         return false;
       }
-      Object.assign(group, expanded, {lazy: false, expanded_from_lazy: true});
+      Object.assign(group, {options_shown: undefined}, expanded, {lazy: false, expanded_from_lazy: true});
       const current = app.menu.actions?.find(row => row.source_definition_id === group.source_definition_id);
       if (current && current !== group) Object.assign(current, group);
-    } catch (error) { toast(error.message, true); return false; }
+    } catch (error) { toast(error.message, true); return false; } finally { loading?.remove(); }
   }
   const options = group.options;
   if (!Array.isArray(options) || !options.length) {
@@ -2099,6 +2088,7 @@ async function useGroup(group, {preferTargets = [], composed = false} = {}) {
     toast("No legal options right now. Choose another action.", true);
     return false;
   }
+  const previews = option => !previewed && Object.keys(option.roll_previews || {}).length;
   if (group.placement_picker && options.length > 1) return chooseFromList(group, options);
   // The resolving choice owns these landing squares. Submit one representative
   // candidate, then use its exact map choice; selected-token shortcuts must not
@@ -2106,10 +2096,10 @@ async function useGroup(group, {preferTargets = [], composed = false} = {}) {
   if (group.destination_choice && options.length) return actOnce(options[0].candidate_id);
   // A single legal square is still a placement, not consent to cast there.
   // In particular, a filtered area may have only the caster's square left.
-  if (options.length === 1 && !options[0].area?.center && !options[0].destination) return Object.keys(options[0].roll_previews || {}).length
+  if (options.length === 1 && !options[0].area?.center && !options[0].destination) return previews(options[0])
     ? chooseFromList(group, options) : actOnce(options[0].candidate_id);
   const preferred = preferTargets.length && options.find(option => option.target_ids.some(id => preferTargets.includes(id)));
-  if (preferred) return Object.keys(preferred.roll_previews || {}).length
+  if (preferred) return previews(preferred)
     ? chooseFromList(group, [preferred]) : actOnce(preferred.candidate_id);
   const actorId = app.menu?.actor_id;
   const byTarget = new Map();
@@ -2129,7 +2119,7 @@ async function useGroup(group, {preferTargets = [], composed = false} = {}) {
     // one cleanly: the older prompt resolves as "not used" instead of hanging, so clicking an
     // action in the pop-out sheet can no longer strand a placement on the main window.
     const open = app.targeting;
-    const what = [byTarget.size && "a creature or object", areas.length && "a centre square", destinations.length && "a destination square"].filter(Boolean).join(" or ");
+    const what = [byTarget.size && "a creature or object", (areas.length || destinations.length) && "a square"].filter(Boolean).join(" or ");
     app.targeting = {group, actorId, decisionId: app.menu?.decision_id, stateVersion: app.menu?.state_version,
                      byTarget, areas, destinations, resolve, hintText: `${group.label}: choose ${what}`};
     app.pendingChoice = {kind: areas.length || destinations.length ? "placement" : "target", label: group.label, actor_id: actorId,
@@ -2163,10 +2153,9 @@ function chooseFromList(group, options) {
     const addOption = (option, before) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = option.label || option.option_ids.join(", ") || "Use";
-      // Pre-commit preview (owner 2026-10-15 04:39Z): a visible Advantage/Disadvantage label
-      // whose hover lists each source on its own line, cancellation explained.The prose is
-      // still on the button and the map hints; the label does not replace legal options.
+      const target = (options.length === 1 || option.label === group.label) && actorById(option.target_ids?.[0]); // whom, when nothing else differs
+      button.textContent = target ? target.display_name : option.label || "Use";
+      // The roll's Advantage or Disadvantage stands on the button; its hover lists every source.
       const previews = Object.values(option.roll_previews || {});
       const labeled = previews.filter(row => row.mode === "NORMAL" || row.mode === "ADVANTAGE" || row.mode === "DISADVANTAGE");
       if (labeled.length) {
@@ -2188,9 +2177,7 @@ function chooseFromList(group, options) {
       });
       node.insertBefore(button, before || null);
     };
-    // Quick bar (owner 2026-10-13): the server already ranked these best-first
-    // (combat/menu_rank.py); show only the top options_shown, with the rest one
-    // click away behind "More…" so nothing here becomes unreachable.
+    // The server ranks these best first (combat/menu_rank.py) and says how many to show at once.
     const shown = Math.min(group.options_shown ?? options.length, options.length);
     for (const option of options.slice(0, shown)) addOption(option);
     const cancel = document.createElement("button");
@@ -2200,7 +2187,7 @@ function chooseFromList(group, options) {
     if (shown < options.length) {
       const more = document.createElement("button");
       more.type = "button";
-      more.textContent = `More… (+${options.length - shown})`;
+      more.textContent = `Show ${options.length - shown} more`;
       more.addEventListener("click", () => {
         for (const option of options.slice(shown)) addOption(option, more);
         more.remove();
@@ -2339,10 +2326,11 @@ function onTokenClick(id, event) {
   app.pendingTurnSelection = null;
   if (event.shiftKey) { app.selected.has(id) ? app.selected.delete(id) : app.selected.add(id); }
   else { app.selected.clear(); app.selected.add(id); }
+  app.picked = id;
   app.lastTarget = null;
   renderTokens();
-  renderRoster();
   renderInspector();
+  if (phone.on) phone.aim(id);
 }
 
 function selectActor(id) {
@@ -2350,9 +2338,9 @@ function selectActor(id) {
   app.pendingTurnSelection = null;
   app.selected.clear();
   app.selected.add(id);
+  app.picked = id;
   app.lastTarget = null;
   renderTokens();
-  renderRoster();
   renderInspector();
 }
 
@@ -2403,7 +2391,7 @@ function onCellHover(cell) {
       .map(option => option.roll_previews?.[app.hoverTarget]?.text).filter(Boolean);
     hint(previews.length ? `${app.targeting.group.label}: ${[...new Set(previews)].join("; ")}` : app.targeting.hintText);
   }
-  if (changed) renderHighlights();
+  if (changed) renderHighlights({tokens: false});
 }
 
 // Drag your own token to a blue square to move.
@@ -2437,16 +2425,22 @@ function onTokenPointerDown(id, event) {
 // Ask me reactions (step 16): a mode where manual reactions stop when a reaction can happen and hand priority over to the
 // player, who then hits something to keep going. Nothing is committed until every prompt is answered; the same call
 // is sent again with the answers so far.
-function decisionText(prompt) {
-  // Both dialogs share the same complete, escaped decision explanation.
-  const paragraph = text => escapeHtml(text || "").replace(/\n/g, "<br>");
+// What is asked and what it costs, then the answers (when the text lists them), then the full explanation.
+function decisionText(prompt, answers = "") {
   return `<strong>${escapeHtml(prompt.reactor)}</strong>: <strong>${escapeHtml(prompt.reaction)}</strong>`
     + `<p>${paragraph(prompt.trigger || prompt.moment)}</p>`
-    + `<p><strong>Cost now:</strong> ${paragraph(prompt.cost)}</p>`
-    + `<p>${paragraph(prompt.summary)}</p>`
-    + (prompt.limits ? `<p><strong>Limits:</strong> ${paragraph(prompt.limits)}</p>` : "")
-    + (prompt.table_note ? `<p><strong>At this table:</strong> ${paragraph(prompt.table_note)}</p>` : "")
-    + (prompt.rules ? `<details><summary>Full rules, targets and duration</summary><p>${paragraph(prompt.rules)}</p></details>` : "");
+    + `<p><strong>Cost now:</strong> ${paragraph(prompt.cost)}</p>` + answers
+    + `<p>${paragraph(prompt.summary)}</p>` + rulesText(prompt);
+}
+
+function paragraph(text) {
+  return escapeHtml(text || "").replace(/\n/g, "<br>");
+}
+
+function rulesText({summary, limits, table_note, rules}) {
+  return (limits ? `<p><strong>Limits:</strong> ${paragraph(limits)}</p>` : "")
+    + (table_note ? `<p><strong>At this table:</strong> ${paragraph(table_note)}</p>` : "")
+    + (rules && rules !== summary ? `<details><summary>Full rules, targets and duration</summary><p>${paragraph(rules)}</p></details>` : "");
 }
 
 function spaceTokenCells(token) {
@@ -2548,7 +2542,7 @@ function wireReactionDialog(dialog, done, decline) {
     cancelButton.hidden = abilityReserved();
     cancelButton.onclick = () => { if (!abilityReserved()) cancelAbilityChoice(); };
   }
-  if (!abilityReserved()) hint("Choose a response, or cancel this ability.", () => cancelAbilityChoice());
+  hint(null);  // the window asks now, and carries its own Cancel
   app.finishReaction = done;
   app.declineReaction = decline || null;
   return () => {
@@ -2560,20 +2554,24 @@ function wireReactionDialog(dialog, done, decline) {
   };
 }
 
+function howMany(choice) {
+  return `Choose ${choice.minimum === choice.maximum ? choice.maximum : `${choice.minimum} to ${choice.maximum}`}.`;
+}
+
 function showChoiceDialog(prompt) {
   const dialog = $("#ttReaction"), choice = prompt.choice;
   const many = choice.maximum > 1;
   $("#ttReactionTitle").textContent = prompt.title || prompt.reaction;
-  $("#ttReactionText").innerHTML = decisionText(prompt)
-    + (many ? ` <span class="tt-muted">(choose ${choice.minimum === choice.maximum ? choice.maximum : `${choice.minimum}–${choice.maximum}`})</span>` : "")
+  $("#ttReactionText").innerHTML = decisionText(prompt, (many ? `<p>${howMany(choice)}</p>` : "")
     + spaceGrid(choice, many)
     + `<div class="tt-choice-list" aria-label="${choice.space_map ? "Choose a space by description" : "Choices"}">${choice.options.map(option => {
       const label = choice.space_map ? spaceOptionLabel(option, choice.space_map) : option.label;
-      const description = option.description && option.description !== option.label ? `<br>${escapeHtml(option.description)}` : "";
+      const description = option.description && option.description !== option.label ? `<small>${escapeHtml(option.description)}</small>` : "";
+      const text = `<span><b>${escapeHtml(label)}</b>${description}</span>`;
       return many
-        ? `<label><input type="checkbox" value="${escapeHtml(option.id)}"> ${escapeHtml(label)}${description}</label>`
-        : `<button type="button" class="tt-tool" data-option="${escapeHtml(option.id)}">${escapeHtml(label)}${description}</button>`;
-    }).join("")}</div>`;
+        ? `<label class="tt-tile"><input type="checkbox" value="${escapeHtml(option.id)}">${text}</label>`
+        : `<button type="button" class="tt-tile" data-option="${escapeHtml(option.id)}">${text}</button>`;
+    }).join("")}</div>`);
   const buttons = [...dialog.querySelectorAll("[data-answer]")];
   const hidden = buttons.map(button => button.hidden);
   return new Promise(resolve => {
@@ -2605,7 +2603,7 @@ function showChoiceDialog(prompt) {
         button.hidden = !many;
         button.onclick = () => {
           const picked = [...dialog.querySelectorAll(".tt-choice-list input:checked")].map(input => input.value);
-          if (picked.length < choice.minimum || picked.length > choice.maximum) { toast(`Choose ${choice.minimum}–${choice.maximum}.`, true); return; }
+          if (picked.length < choice.minimum || picked.length > choice.maximum) { toast(howMany(choice), true); return; }
           done({selection: "USE", option_ids: picked});
         };
       } else {
@@ -2689,10 +2687,10 @@ function reactionMenuChoice(row, index) {
   const options = choice.options.map(option => {
     const text = label(option) + (option.description && option.description !== option.label ? ` — ${option.description}` : "");
     return choice.maximum > 1
-      ? `<label><input type="checkbox" value="${escapeHtml(option.id)}"> ${escapeHtml(text)}</label>`
+      ? `<label class="tt-tile"><input type="checkbox" value="${escapeHtml(option.id)}"><span>${escapeHtml(text)}</span></label>`
       : `<option value="${escapeHtml(option.id)}">${escapeHtml(text)}</option>`;
   }).join("");
-  return `<div data-reaction-choice="${index}"><label>Choose ${choice.maximum > 1 ? `${choice.minimum}–${choice.maximum}` : "one"} for ${escapeHtml(row.reaction)}</label>`
+  return `<div data-reaction-choice="${index}"><p>${howMany(choice)}</p>`
     + (choice.maximum > 1 ? options : `<select aria-label="${escapeHtml(row.reaction)} choice"><option value="">Choose one…</option>${options}</select>`)
     + `</div>`;
 }
@@ -2701,19 +2699,21 @@ function askReactionMenu(prompt) {
   app.restoreReactionButtons?.();
   const dialog = $("#ttReaction"), groups = reactionMenuRows(prompt);
   $("#ttReactionTitle").textContent = "Choose your reaction";
+  // Why you are asked stands once above the answers, and by an answer only where it differs.
+  const why = row => `<p><strong>${escapeHtml(row.reactor)}</strong>: ${paragraph(row.trigger || row.moment)}</p>`, asked = why(prompt.alternatives[0]);
   const entry = (group, groupIndex) =>
-      `<section class="tt-reaction-entry" data-reaction-entry="${groupIndex}"><h3>${escapeHtml(group.label)}</h3>`
+      `<section class="tt-tile tt-reaction-entry" data-reaction-entry="${groupIndex}"><h3>${escapeHtml(group.label)}</h3>`
       + (group.modes.length > 1 ? `<label>Choose one mode <select data-reaction-mode="${groupIndex}" aria-label="${escapeHtml(group.label)} mode">${group.modes.map(({row, index}) =>
         `<option value="${index}">${escapeHtml(row.reaction.split(" — ").slice(1).join(" — "))}</option>`).join("")}</select></label>` : "")
       + group.modes.map(({row, index}, modeIndex) => `<div data-reaction-detail="${index}"${modeIndex ? " hidden" : ""}>`
-        + (row.expected_effect ? `<p class="tt-reaction-expected">${escapeHtml(row.expected_effect)}</p>` : "")
-        + decisionText(row) + reactionMenuChoice(row, index) + `</div>`).join("")
-      + `<button type="button" class="tt-tool" data-reaction-use="${groupIndex}">Use ${escapeHtml(group.label)}</button></section>`;
+        + (why(row) === asked ? "" : why(row)) + `<p>${paragraph(row.expected_effect || row.summary)}</p><p class="tt-muted">Cost: ${paragraph(row.cost)}</p>`
+        + rulesText(row.expected_effect ? {...row, rules: row.rules || row.summary, summary: row.expected_effect} : row) + reactionMenuChoice(row, index) + `</div>`).join("")
+      + `<button type="button" class="tt-tool tt-primary" data-reaction-use="${groupIndex}" aria-label="Use ${escapeHtml(group.label)}">Use</button></section>`;
   const relevant = groups.map((group, index) => group.useful ? entry(group, index) : "").join("");
   const other = groups.map((group, index) => !group.useful ? entry(group, index) : "").join("");
-  $("#ttReactionText").innerHTML = `<p>Choose a reaction, or Skip to keep your remaining Reaction and resources.</p>`
-    + `<div class="tt-choice-list tt-reaction-list">${relevant || '<p>No reaction has a known useful effect now.</p>'}</div>`
-    + (other ? `<details data-other-reactions><summary>Other reactions</summary>${other}</details>` : "");
+  $("#ttReactionText").innerHTML = asked
+    + `<div class="tt-choice-list">${relevant || '<p>No reaction has a known useful effect now.</p>'}</div>`
+    + (other ? `<details data-other-reactions><summary>Other reactions</summary><div class="tt-choice-list">${other}</div></details>` : "");
   const buttons = [...dialog.querySelectorAll("[data-answer]")];
   buttons.forEach(button => { button.disabled = false; });
   const previous = buttons.map(button => ({hidden: button.hidden, text: button.textContent, onclick: button.onclick}));
@@ -2769,7 +2769,7 @@ function askReactionMenu(prompt) {
           ? [...inputs.querySelectorAll("input")].filter(input => input.checked).map(input => input.value)
           : [inputs.querySelector("select").value].filter(Boolean);
         if (answer.option_ids.length < row.choice.minimum || answer.option_ids.length > row.choice.maximum) {
-          toast(`Choose ${row.choice.minimum}–${row.choice.maximum} for ${row.reaction}.`, true); return;
+          toast(`${row.reaction}: ${howMany(row.choice)}`, true); return;
         }
       }
       finish(reactionMenuAnswers(prompt, index, answer));
@@ -2914,13 +2914,13 @@ async function reconcileRemoteDecision(state, present) {
   return result;
 }
 
-// The Items panel over the action bar: what the fighter whose turn it is carries, Drop / Pick up, and weapons lying
+// The Items card on the corner of the map: what the fighter whose turn it is carries, Drop / Pick up, and weapons lying
 // within reach (their own Pick up).
 function renderItemsPanel() {
   let panel = document.getElementById("ttItems");
   const menu = app.menu, load = menu?.manual ? (app.state?.carrying || {})[menu.actor_id] : null;
   if (!app.showItems || !load) { panel?.remove(); return; }
-  if (!panel) { panel = document.createElement("section"); panel.id = "ttItems"; panel.className = "tt-items tt-card"; document.body.appendChild(panel); }
+  if (!panel) { panel = document.createElement("section"); panel.id = "ttItems"; panel.className = "tt-look tt-items"; $("#ttCorner").append(panel); }
   const weaponPickups = (menu.actions || []).filter(group => group.item === "weapon_pickup");
   const row = item => {
     const button = item.drop ? `<button type="button" class="tt-tool" data-act="${escapeHtml(item.drop)}">Drop</button>`
@@ -2929,13 +2929,14 @@ function renderItemsPanel() {
     return `<li class="${item.on_ground ? "is-dropped" : ""}"><span>${escapeHtml(item.name)}${item.quantity > 1 ? ` ×${item.quantity}` : ""}`
       + `${state ? ` <em class="tt-muted">${state}</em>` : ""}</span><span class="tt-muted">${escapeHtml(item.weight_lb)} lb</span>${button}</li>`;
   };
-  panel.innerHTML = `<div class="tt-items-head"><h2 class="tt-card-title">Items</h2>`
+  panel.innerHTML = `<div class="tt-items-head"><h2>Items</h2>`
     + `<span class="${load.over ? "tt-items-over" : "tt-muted"}">${escapeHtml(load.weight_lb)} / ${load.capacity_lb} lb`
-    + `${load.over ? " · over capacity: Speed at most 5 ft" : ""}</span><button type="button" class="tt-tool" data-close>✕</button></div>`
+    + `${load.over ? " · over capacity: Speed at most 5 ft" : ""}</span><button type="button" class="icon-btn" data-close aria-label="Close"></button></div>`
     + `<p class="tt-muted tt-items-note">Dropping is free. A dropped item lies at your feet until you pick it up (within 5 ft). Speed follows the load from the start of your next turn.</p>`
     + `<ul class="tt-items-list">${load.items.map(row).join("")}</ul>`
     + (weaponPickups.length ? `<h3 class="tt-items-sub">Within reach</h3><ul class="tt-items-list">${weaponPickups.map(group =>
       `<li><span>${escapeHtml(group.label)}</span><span></span><button type="button" class="tt-tool tt-primary" data-act="${escapeHtml(group.options[0].candidate_id)}">Pick up</button></li>`).join("")}</ul>` : "");
+  panel.querySelector("[data-close]").append(icon("close"));
   panel.querySelector("[data-close]").addEventListener("click", () => { app.showItems = false; renderItemsPanel(); renderActionBar(); });
   panel.querySelectorAll("[data-act]").forEach(button => button.addEventListener("click", () => { button.disabled = true; void act(button.dataset.act); }));
 }
@@ -3263,6 +3264,11 @@ function hasManualFighter() {
   return (presentation()?.actors || []).some(actor => actor.active !== false && isManualActor(actor));
 }
 
+// A phone plays the fighters chosen on it; a computer may also be the table for every fighter that people play.
+function playsHere(actor) {
+  return !phone.on || isGMView() || isOwnedActor(actor);
+}
+
 // Whether this view has an eligible fighter, including an inactive bound owner.
 // An empty result never grants Game Master visibility.
 function playsAFighterHere() {
@@ -3410,7 +3416,7 @@ async function setControl(actorId, mode) {
     } else {
       await api(`/api/combat/matches/${enc(app.matchId)}/controller-mode`, {body: {actor_id: actorId, controller_mode: mode}});
     }
-    toast(`${actorById(actorId)?.display_name} is now played by ${mode === "SUGGESTED" ? "you with ranked suggestions" : mode === "MANUAL" ? "you" : "the AI"}.`);
+    toast(`${actorById(actorId)?.display_name} is now played by ${PLAYERS[mode]}.`);
     await refresh();
     // A fighter handed to Local AI on its current turn should not wait for Play
     // or another refresh cycle before the AI starts acting.
@@ -3438,14 +3444,15 @@ function refusalFor(actorId) {
 
 // Every press a player makes, on the table or on a sheet in another window, goes through here, so a refusal is said once,
 // here, and no caller can forget it. Lower-level action flows may already report an error or be cancelled.
-async function pressButton(button, actorId) {
-  const result = await runButton(button, actorId);
+async function pressButton(button, actorId, targetId) {
+  const result = await runButton(button, actorId, {targetId});
   if (!result.ok && !result.handled && result.message) toast(result.message, true);
   return result;
 }
 
 // Buttons from the action bar or the pop-out sheet; combos run their steps in order.
-async function runButton(button, actorId, reread = false) {
+// `targetId`: the player chose this target, and saw how the roll would be made, before the ability.
+async function runButton(button, actorId, {targetId = null, reread = false} = {}) {
   if (button.kind === "roll") { await localRoll(actorId, button.label, button.roll.expression); return {ok: true}; }
   try { await synchronizePresets(); }
   catch (error) { return {ok: false, message: error.message}; }
@@ -3463,7 +3470,7 @@ async function runButton(button, actorId, reread = false) {
     // The table window and every pop-out sheet hold their own copy of the fight, so this one can be
     // simply behind. Re-read it once before refusing, so a stale window is not told its fighter
     // may not act. The retry is bounded, so a real refusal still names its real reason.
-    if (!reread) { await refresh(); return runButton(button, actorId, true); }
+    if (!reread) { await refresh(); return runButton(button, actorId, {targetId, reread: true}); }
     return {ok: false, message: refusalFor(actorId)};
   }
 
@@ -3473,7 +3480,7 @@ async function runButton(button, actorId, reread = false) {
       const sheet = await sheetFor(actorId);
       const inner = (sheet?.buttons || []).find(row => row.id === step.button);
       if (!inner) return {ok: false, message: `Unknown step ${step.button}`};
-      const result = await runButton(inner, actorId);
+      const result = await runButton(inner, actorId, {targetId});
       if (!result.ok) return {...result, message: `${button.label} stopped at ${inner.label}: ${result.message}`};
     }
     return {ok: true, message: `${button.label} done`};
@@ -3504,7 +3511,7 @@ async function runButton(button, actorId, reread = false) {
   const group = menu.actions.find(row => row.source_definition_id === source) || menu.actions.find(row => row.alias_of === source)
     || (app.optionDraft?.dirty && source ? {source_definition_id: source, label: button.label, options: []} : null);
   if (!group) return {ok: false, message: app.state?.unavailable_reasons?.[button.id] || "This has no legal use right now."};
-  const done = await useGroup(group, {preferTargets: preferredTargets()});
+  const done = await useGroup(group, targetId ? {preferTargets: [targetId], previewed: true} : {preferTargets: preferredTargets()});
   return done ? {ok: true, message: `${button.label} used`} : {ok: false, message: `${button.label} not used`, handled: true};
 }
 
@@ -3528,7 +3535,7 @@ function feedClass(row) {
   return "";
 }
 
-// "All events" ticked: every row, one line each. Off: one entry per action (feed-presentation.js foldSummary).
+// "All details" ticked: every row, one line each. Off: one entry per action (feed-presentation.js foldSummary).
 function appendFeed(rows) {
   const feed = $("#ttFeed");
   if (!$("#ttFeedDetail").checked) return appendSummary(feed, rows);
@@ -3536,7 +3543,7 @@ function appendFeed(rows) {
   settleFeed(rows.length);
 }
 
-// One recorded row as its detailed line: the "All events" log, and an entry's detail when it is opened.
+// One recorded row as its detailed line: the "All details" log, and an entry's detail when it is opened.
 function feedLine(row) {
   const item = document.createElement("li");
   if (row.event_type === "INTENT_ACCEPTED") {
@@ -3573,7 +3580,10 @@ function feedLine(row) {
 // of the log extend that entry, so an action that arrives in two fetches stays one entry.
 function appendSummary(feed, rows) {
   let added = 0;
+  let turn = feed.lastElementChild?.summaryEntry?.turn;
   for (const entry of foldSummary(feed.lastElementChild?.summaryEntry || null, mapObjectFeed(rows))) {
+    if (entry.kind === "turn") turn = entry.rows[0].actor_id;
+    entry.turn = turn;
     if (!entry.item) {
       entry.item = document.createElement("li");
       entry.item.addEventListener("click", () => { entry.open = !entry.open; renderSummaryEntry(entry); });
@@ -3585,7 +3595,7 @@ function appendSummary(feed, rows) {
   settleFeed(added);
 }
 
-// Hover lists the action's detailed lines; a click opens them under the entry, exactly as "All events" shows them.
+// Hover lists the action's detailed lines; a click opens them under the entry, exactly as "All details" shows them.
 function renderSummaryEntry(entry) {
   const item = entry.item;
   item.summaryEntry = entry;
@@ -3632,42 +3642,44 @@ function appendTableLine(text) {
   settleFeed(1);
 }
 
-// The log follows new entries like a chat: scrolling up stops the follow, and a small button over the bottom of the feed brings it back down.
+// The story follows its newest entries, always from the top of one: a longer one is read downwards. Scrolling up stops that, and
+// a small button brings the newest back.
 function settleFeed(added) {
   const feed = $("#ttFeed");
+  feed.querySelector(".is-newest")?.classList.remove("is-newest");
+  phone.say(feed)?.classList.add("is-newest");
   // Keep what you are reading where it is: the first line
   // on screen stays at the same height while old lines are trimmed. (Subtracting the trimmed height doubled the
   // browser's own scroll anchoring once the log passed 600 lines.)
   const anchor = !feedFollow.on && [...feed.children].find(li => li.offsetTop + li.offsetHeight > feed.scrollTop);
   const offset = anchor ? anchor.offsetTop - feed.scrollTop : 0;
   while (feed.children.length > 600 && feed.firstChild !== anchor) feed.firstChild.remove();
-  if (feedFollow.on) {
-    feed.scrollTop = feed.scrollHeight;
-    return;
-  }
+  if (feedFollow.on) return showNewest();
   if (anchor) feed.scrollTop = anchor.offsetTop - offset;
   feedFollow.unseen += added;
   const jump = $("#ttFeedJump");
-  jump.textContent = `↓ ${feedFollow.unseen} new ${feedFollow.unseen === 1 ? "entry" : "entries"}`;
+  jump.textContent = `${feedFollow.unseen} new ${feedFollow.unseen === 1 ? "entry" : "entries"}`;
   jump.hidden = false;
 }
-function resumeFeed() {
-  const feed = $("#ttFeed");
-  feedFollow.on = true;
-  feedFollow.unseen = 0;
+
+// As many of the last entries as fit; the room below them lets the first of these stand at the very top.
+function showNewest() {
+  const feed = $("#ttFeed"), last = feed.lastElementChild, room = feed.clientHeight;
+  Object.assign(feedFollow, {on: true, unseen: 0});
   $("#ttFeedJump").hidden = true;
-  feed.scrollTo({top: feed.scrollHeight, behavior: "smooth"});
+  if (!last || !room) return;
+  const end = last.offsetTop + last.offsetHeight;
+  let first = last;
+  while (first.previousElementSibling && end - first.previousElementSibling.offsetTop <= room) first = first.previousElementSibling;
+  feed.style.paddingBottom = `${Math.max(0, room - end + first.offsetTop)}px`;
+  feed.scrollTop = feedFollow.top = first.offsetTop;
 }
-$("#ttFeed").addEventListener("scroll", () => {
-  const feed = $("#ttFeed");
-  const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 24;
-  if (atBottom) {
-    feedFollow.on = true;
-    feedFollow.unseen = 0;
-    $("#ttFeedJump").hidden = true;
-  } else feedFollow.on = false;
+$("#ttFeed").addEventListener("scroll", event => {
+  if (event.target.scrollTop < feedFollow.top - 24) feedFollow.on = false;
+  else if (!feedFollow.on) showNewest();
 }, {passive: true});
-$("#ttFeedJump").addEventListener("click", resumeFeed);
+$("#ttFeedJump").addEventListener("click", showNewest);
+new ResizeObserver(() => { if (feedFollow.on) showNewest(); }).observe($("#ttFeed"));
 
 // All callers (actions, AI and refresh) share one playback queue. Overlapping event
 // responses are filtered only when their turn begins, after the previous run finishes.
@@ -3822,7 +3834,7 @@ function openSheetFor(actorId) {
   if (!popup) toast("Your browser blocked the pop-up; allow pop-ups for this page.", true);
 }
 
-// The top bar's Characters button: the same pop-out sheet window, opened on the character list so a
+// The menu's Characters button: the same pop-out sheet window, opened on the character list so a
 // player can reach any saved sheet, in or out of a fight and even for a character not on the map.
 function openCharacterList() {
   const popup = window.open("/tabletop/sheet?pick=1", "tt-sheet-characters", "popup=yes,width=1280,height=860");
@@ -3915,19 +3927,19 @@ async function openLobby() {
     const rows = await api("/api/combat/matches");
     fighterPicker.rememberFights(rows);  // "Recent" in the fighter picker counts the fights each character played
     saved.replaceChildren();
-    if (!rows.length) saved.innerHTML = `<p class="tt-muted">No fights yet — make one on the left.</p>`;
+    if (!rows.length) saved.innerHTML = `<p class="tt-muted">No fights yet.</p>`;
     for (const row of rows) {  // the API lists fights newest-played first
       const line = document.createElement("div");
       line.className = "tt-saved-row";
       const button = document.createElement("button");
       button.type = "button";
-      button.innerHTML = `<span></span><small></small>`;
+      button.className = "tt-tile";
+      button.innerHTML = `<b></b><small></small>`;
       const label = savedFightLabel(row);
       button.firstChild.textContent = label;
       const status = row.unavailable_message || (row.status === "COMPLETE" || row.status === "COMPLETED"
-        ? "finished" : row.state_version == null ? "Saved fight" : `step ${row.state_version}`);
-      const played = playedAgo(row.last_played_at);
-      button.lastChild.textContent = played ? `${status} · ${played}` : status;
+        ? "finished" : "");
+      button.lastChild.textContent = [status, playedAgo(row.last_played_at)].filter(Boolean).join(" · ");
       button.addEventListener("click", () => { dialog.close(); loadMatch(row.match_id); });
       const remove = document.createElement("button");
       remove.type = "button";
@@ -4029,7 +4041,7 @@ async function loadPrefight(entry, host, saved = null) {
     box.appendChild(notice);
   }
   const byId = Object.fromEntries(data.options.map(option => [option.action_id, option]));
-  // Same family grouping as /play, the sheet and the table (VARIANTS26): a Meld's choices sit under one heading.
+  // Same family grouping as the sheet and the table (VARIANTS26): a Meld's choices sit under one heading.
   const prefightRow = view => {
     const option = byId[view.action_id];
     const {row, tick} = createPrefightRow(option, prefightCost(option.costs));
@@ -4111,6 +4123,7 @@ async function buildFightBuilder() {
   for (const [index, title] of ["Team 1", "Team 2"].entries()) {
     const box = document.createElement("div");
     box.className = "tt-team";
+    box.style.setProperty("--team", `var(--team-${index})`);
     box.innerHTML = `<h4></h4><div class="tt-slots"></div><button type="button" class="tt-tool">+ Add fighter</button>`;
     box.querySelector("h4").textContent = title;
     const side = {slots: [], host: box.querySelector(".tt-slots"), changed: lineupChanged};
@@ -4153,7 +4166,7 @@ async function buildFightBuilder() {
       who.addEventListener("change", () => { entry.showWho(); loadPrefight(entry, buffs); });
       face.addEventListener("click", () => choose(entry, false));
       entry.showWho();
-      slot.append(who, face, control, remove, buffs);
+      slot.append(who, face, remove, control, buffs);
       side.host.appendChild(slot);
       side.slots.push(entry);
       updateAddButton();
@@ -4189,8 +4202,13 @@ async function buildFightBuilder() {
   }
   const foot = document.createElement("div");
   foot.className = "tt-builder-foot";
+  const labelled = (words, field) => {
+    const label = document.createElement("label");
+    label.append(words, field);
+    return label;
+  };
   const name = document.createElement("input");
-  name.placeholder = "Fight name (optional)";
+  name.placeholder = "optional";
   const mapSelect = document.createElement("select");
   mapSelect.innerHTML = [...(maps.maps || []).map(row => `<option value="${escapeHtml(row.arena_id)}">${escapeHtml(row.display_name)} (${row.width_squares}×${row.height_squares})</option>`),
     ...(maps.builtin || []).map(row => `<option value="${escapeHtml(row.arena_id)}">${escapeHtml(row.display_name)} (built-in)</option>`)].join("");
@@ -4303,8 +4321,11 @@ async function buildFightBuilder() {
     finally { create.disabled = false; }
     create.textContent = pendingSetup ? "Retry fight setup" : "Create fight";
   });
-  foot.append(name, mapSelect, arenaDescription, openCreated, create);
-  host.append(presetBar(sides, name, mapSelect, characters, describeArena), teams, foot);
+  const answers = document.createElement("div");
+  answers.className = "tt-answers";
+  answers.append(openCreated, create);
+  foot.append(labelled("Map", mapSelect), labelled("Name of the fight", name), arenaDescription, answers);
+  host.append(teams, presetBar(sides, name, mapSelect, characters, describeArena), foot);
 }
 
 // Both team and whole-setup saves share restoration state and member snapshots.
@@ -4342,12 +4363,12 @@ async function fillSavedTeam(side, members, known) {
 
 // Single teams use a separate file/API; either side can load any team without changing the other side or the map.
 function singleTeamBar(side, characters, refreshers, sideName) {
-  const bar = document.createElement("div");
-  bar.className = "tt-presets tt-team-presets";
-  bar.innerHTML = `<label class="tt-select-label">Saved teams <select data-team><option value="">— saved teams —</option></select></label>
-    <button type="button" class="tt-tool" data-team-load>Load team</button>
-    <button type="button" class="tt-tool" data-team-save>Save team…</button>
-    <button type="button" class="tt-tool" data-team-delete>Delete saved team</button>`;
+  const bar = document.createElement("details");
+  bar.className = "tt-presets";
+  bar.innerHTML = `<summary>Saved teams</summary><div><select data-team><option value="">— saved teams —</option></select>
+    <button type="button" class="tt-tool" data-team-load>Load</button>
+    <button type="button" class="tt-tool" data-team-save>Save…</button>
+    <button type="button" class="tt-tool" data-team-delete>Delete</button></div>`;
   const select = bar.querySelector("[data-team]");
   const saveButton = bar.querySelector("[data-team-save]");
   saveButton.presetSides = [side];
@@ -4410,12 +4431,12 @@ function singleTeamBar(side, characters, refreshers, sideName) {
 // Saved team setups: sides, who plays each fighter, their buffs before the
 // fight, the map and the fight name, kept by the Factory under its data folder.
 function presetBar(sides, fightName, mapSelect, characters, onArenaChange = () => {}) {
-  const bar = document.createElement("div");
+  const bar = document.createElement("details");
   bar.className = "tt-presets";
-  bar.innerHTML = `<label class="tt-select-label">Whole fight setup <select data-preset><option value="">— saved setups —</option></select></label>
+  bar.innerHTML = `<summary>Saved setups: both sides, map and name</summary><div><select data-preset aria-label="Saved setups"><option value="">— saved setups —</option></select>
     <button type="button" class="tt-tool" data-preset-load>Load</button>
-    <button type="button" class="tt-tool" data-preset-save>Save current…</button>
-    <button type="button" class="tt-tool" data-preset-delete>Delete</button>`;
+    <button type="button" class="tt-tool" data-preset-save>Save…</button>
+    <button type="button" class="tt-tool" data-preset-delete>Delete</button></div>`;
   const select = bar.querySelector("[data-preset]");
   const saveButton = bar.querySelector("[data-preset-save]");
   saveButton.presetSides = sides;
@@ -4519,32 +4540,29 @@ $("#ttZoomOut").addEventListener("click", () => board.zoomBy(1 / 1.2));
 $("#ttFit").addEventListener("click", () => board.fit());
 $("#ttCharacters").addEventListener("click", openCharacterList);
 $("#ttLobbyOpen").addEventListener("click", openLobby);
-$("#ttPanels").addEventListener("click", () => document.body.classList.toggle("panels-hidden"));
+const pressed = (node, on) => node.setAttribute("aria-pressed", String(on));
+$("#ttPanels").addEventListener("click", event => pressed(event.currentTarget, document.body.classList.toggle("panels-hidden")));
 $("#ttFeedDetail").addEventListener("change", async () => {
   $("#ttFeed").replaceChildren();
-  Object.assign(feedFollow, {on: true, unseen: 0});
-  $("#ttFeedJump").hidden = true;
+  showNewest();
   if (app.matchId) appendFeed((await api(`/api/tabletop/matches/${enc(app.matchId)}/events?after=0`)).events);
 });
 $("#ttDiceToggle").addEventListener("click", event => {
   app.diceOn = !app.diceOn;
-  event.currentTarget.classList.toggle("is-on", app.diceOn);
-  event.currentTarget.setAttribute("aria-pressed", String(app.diceOn));
+  pressed(event.currentTarget, app.diceOn);
   writePreference("tt-dice", app.diceOn ? "on" : "off");
 });
 $("#ttFullscreen").addEventListener("click", toggleFullscreen);
 $("#ttNames").addEventListener("click", event => {
   const on = document.body.classList.toggle("show-names");
-  event.currentTarget.classList.toggle("is-on", on);
+  pressed(event.currentTarget, on);
   writePreference("tt-names", on ? "on" : "off");
 });
 function syncRulesOverlay(on = readPreference("tt-rules-overlay") === "true") {
-  const button = $("#ttRulesOverlay");
-  button.classList.toggle("is-on", on);
-  button.setAttribute("aria-pressed", String(on));
+  pressed($("#ttRulesOverlay"), on);
 }
 $("#ttRulesOverlay").addEventListener("click", () => {
-  const on = !$("#ttRulesOverlay").classList.contains("is-on");
+  const on = $("#ttRulesOverlay").getAttribute("aria-pressed") !== "true";
   board.setRulesOverlay(on); syncRulesOverlay(on);
 });
 syncRulesOverlay();
@@ -4577,7 +4595,7 @@ document.addEventListener("keydown", event => {
   if (event.target.closest("input, select, textarea, dialog")) return;
   if (event.shiftKey && event.key.toLowerCase() === "r") { event.preventDefault(); $("#ttRulesOverlay").click(); }
   if (event.key === "f" || event.key === "F") toggleFullscreen();
-  else if (event.key === "Tab") { event.preventDefault(); $("#ttPanels").click(); }
+  else if (event.key === "p" || event.key === "P") $("#ttPanels").click();
   // A covered view swallows these shortcuts instead of acting on a hidden turn. Space is left
   // unprevented on purpose so it still presses the focused Retry button.
   else if ((event.key === " " || event.code === "Space") && app.menu?.end_turn && currentViewer().ready) { event.preventDefault(); actOnce(app.menu.end_turn); }
@@ -4681,7 +4699,8 @@ const fightStream = createFightStream({
     }
   },
   events: () => app.automaticRun || app.seatStatus?.running ? showAutomaticStep() : pollTable({readSeats: false}),
-  changed: () => refresh({observe: true}),
+  // The read that follows a move usually carries the new menu already; only a table still without it asks again.
+  changed: (_, kind) => kind === "menu-ready" && !app.state?.menu_pending ? null : refresh({observe: true}),
   onConnection: () => scheduleSeatPoll(),
 });
 document.addEventListener("visibilitychange", () => {
@@ -4695,12 +4714,14 @@ document.addEventListener("visibilitychange", () => {
   app.fog = DEFAULT_FOG_VIEW;
   renderViewerIdentity();
   app.diceOn = readPreference("tt-dice") !== "off";
-  if (readPreference("tt-names") === "on") { document.body.classList.add("show-names"); $("#ttNames").classList.add("is-on"); }
-  $("#ttDiceToggle").classList.toggle("is-on", app.diceOn);
-  await loadDice();
+  if (readPreference("tt-names") === "on") { document.body.classList.add("show-names"); pressed($("#ttNames"), true); }
+  pressed($("#ttDiceToggle"), app.diceOn);
   const params = new URLSearchParams(location.search);
   const matchId = params.get("match");
+  // A link made for one fighter chooses that fighter, unless this screen has chosen already.
+  if (matchId && params.get("actor") && !viewerStore.read(matchId)) viewerStore.bindPlayer(matchId, [params.get("actor")]);
   if (matchId) await loadMatch(matchId);
   else { renderActionBar(); openLobby(); }
+  void loadDice();
   window.tabletop = {app, board, act, autoStep, loadMatch, runButton, useGroup};  // for smoke tests
 })();

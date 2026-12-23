@@ -1,5 +1,5 @@
-// The fight's live state of one creature, read once from the table's state for every view of it: the table's panels, the
-// pop-out sheet and the phone page. character-sheet.js draws it.
+// The fight's live state of one creature, read once from the table's state for every view of it: the table's panels and
+// the pop-out sheet. character-sheet.js draws it.
 import {plainSource} from "./attack-groups.js?v=variants1";
 import {draftButtonStates, overlayButtonStates} from "./option-composition.js?v=optdraft1";
 
@@ -8,6 +8,8 @@ import {draftButtonStates, overlayButtonStates} from "./option-composition.js?v=
 const BOOKKEEPING = /\.(dropped_item|unburdened|shaping|augments|[a-z_]+_(?:choice|pick)|destruction_(?:blast|tether)_type|open_the_gate)$/;
 // A mark named after a benefit ("Temporary Hit Point") is a misread line of a technique's text, not a mark any rule reads.
 const MISREAD = /^condition:typed\.mark\.temporary_hit_points?\./;
+// What stays as it is all fight long: a held item, a sense, a benefit waiting for its moment.
+const STEADY = /^condition:typed\.(?:held_object$|sense$|save_against$|mark\.)/;
 export const shownCondition = row => !row?.hidden && !BOOKKEEPING.test(row?.condition_id || "") && !MISREAD.test(row?.condition_id || "");
 
 // The engine decides the tone (combat/condition_tone.py): what the condition does to its bearer, and whose side applied it.
@@ -30,6 +32,7 @@ function condition(row, info) {
   // The engine's card also says who applied it and how long it lasts.
   const card = info[String(row.condition_id || "").split(".").pop()]?.player_card;
   return {condition_id: row.condition_id, display_name: row.display_name || row.condition_id, tone: conditionTone(row),
+    steady: STEADY.test(row.condition_id || "") && conditionTone(row) !== "harmful",
     hover: row.hover?.player_card ? row.hover : card && {player_card: card}, text: conditionText(row, info)};
 }
 
@@ -39,7 +42,7 @@ const armorClass = actor => actor.defenses?.find(row => row.defense_id === "defe
  * `state` is the table's state and `actor` a creature of its presentation. `manual`: a person plays it. `draft`: the option
  * draft open for its decision (option-composition.js), or null. `pendingChoice`: what the table is asking its player.
  */
-export function liveActor(actor, {state, matchId, manual, sheet = null, items = false, draft = null, pendingChoice = null, conditionInfo = {}}) {
+export function liveActor(actor, {state, matchId, manual, sheet = null, draft = null, pendingChoice = null, conditionInfo = {}}) {
   const p = state.presentation, menu = state.menu, id = actor.entity_id;
   const current = id === p.current_actor_id && !p.terminal;
   const own = current && menu?.manual ? menu : null;
@@ -55,6 +58,10 @@ export function liveActor(actor, {state, matchId, manual, sheet = null, items = 
   // be one the server already refuses.
   const offered = own ? [...own.actions.flatMap(group => [group.source_definition_id, group.alias_of]).filter(Boolean).map(source => `act:${source}`), ...drafted,
     ...(own.end_turn ? ["turn:end"] : [])].filter(key => !reasons[key]) : [];
+  // In an Assisted turn the server ranks the abilities (source:<ability>) and their targets (<candidate>).
+  const ability = ranked => own.actions.find(group => ranked === `source:${group.source_definition_id}` || group.options?.some(option => option.candidate_id === ranked));
+  const suggested = own?.turn_mode === "Assisted" ? [["Action", 3], ["Bonus action", 2]].map(([slot, most]) => ({most,
+    ids: (own.ranked_slots?.[slot] || []).map(ability).filter(Boolean).flatMap(group => [`act:${group.source_definition_id}`, ...group.alias_of ? [`act:${group.alias_of}`] : []])})) : [];
   const states = state.button_states?.[id] || {};
   return {
     type: "actor", actor_id: id, match_id: matchId, state_version: menu?.state_version,
@@ -72,7 +79,7 @@ export function liveActor(actor, {state, matchId, manual, sheet = null, items = 
     turn: {is_current: current, manual, waiting: current && manual && !menu, action: Boolean(actor.turn_state?.action), bonus_action: Boolean(actor.turn_state?.bonus_action),
       reaction: Boolean(actor.turn_state?.reaction), movement_ft: actor.movement_remaining_ft},
     pending_choice: pendingChoice || (state.pending_action ? {kind: "question"} : null),
-    legal_button_ids: offered, unavailable_reasons: reasons, menu_rows: own && sheet ? menuRows(own, reasons, sheet.buttons, items) : [],
+    legal_button_ids: offered, suggested, unavailable_reasons: reasons, menu_rows: own && sheet ? menuRows(own, reasons, sheet.buttons) : [],
     weapon_copies: actor.weapon_copies || [], equipment_state: actor.equipment_state || null,
     button_states: draft ? overlayButtonStates(states, draftButtonStates(draft, options)) : states,
     attack_modifier_rows: rows.flatMap(entry => entry.modifiers || []),
@@ -81,10 +88,10 @@ export function liveActor(actor, {state, matchId, manual, sheet = null, items = 
 
 // What the fight offers beyond the character's own buttons: a door in reach, a weapon picked up here, a rider's combination,
 // and everything a creature without a sheet can do. Settings show with their ability, and an ability with switches is offered
-// in each of its versions too. Items have their panel, except on the phone page (`items`).
-function menuRows(menu, reasons, buttons, items) {
+// in each of its versions too. Items have their panel.
+function menuRows(menu, reasons, buttons) {
   const own = new Set(buttons.map(b => b.id)), switched = new Set(buttons.map(b => b.parent));
-  return menu.actions.filter(group => (items || !group.item) && !group.shape && !group.stores_setting)
+  return menu.actions.filter(group => !group.item && !group.shape && !group.stores_setting)
     .map(group => ({id: `act:${group.source_definition_id}`, label: group.label, kind: "combat", economy: group.economy,
       description: group.description, hover: group.hover, detail: {cost: group.cost_label}, variant: group.variant,
       combat: {source_definition_id: group.source_definition_id}, alias: group.alias_of}))

@@ -1,5 +1,5 @@
 // The Set up tab: what a player decides before a fight. Every choice saves by itself.
-import {SECTIONS, sectionOf} from "./entries.js?v=onesheet4";
+import {SECTIONS, sectionOf} from "./entries.js?v=tablelook1";
 import {PoweringPicker} from "./powering_picker.js";
 
 const NEXT = "Applies to fights started after this is saved.";
@@ -94,7 +94,7 @@ export function initSetup(page) {
   }
 
   async function edit(combo) {
-    const {editCombo} = await import("./combo-editor.js?v=onesheet4");
+    const {editCombo} = await import("./combo-editor.js?v=tablelook1");
     editCombo({...page, combo, save: async next => {
       const others = combos(), at = others.findIndex(b => b.id === combo?.id), {hidden, pinned} = layout();
       others.splice(at < 0 ? others.length : at, at < 0 ? 0 : 1, ...(next ? [next] : []));
