@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from .attack_declaration import constraint
 from .relation_models import RelationChange, Relations
 
 ALLY, ENEMY, NEUTRAL = 'ALLY', 'ENEMY', 'NEUTRAL'
@@ -273,11 +272,7 @@ printed once-each-turn clock, so no stored state is added for it.
 
 The printed save is asked at the attack's *declaration* -- the engine's ``retarget_attack`` checkpoint, reached by
 native, typed and opportunity attacks alike -- because the Captivated consequence "it must choose you if legal"
-changes who the attack hits, and only this checkpoint can change a target before the die is rolled.  This plug-in
-registers a *constraint* on the shared owner combat/attack_declaration.py (the one owner of that hook) rather than a
-second owner: a constraint is a rule about what the attacker may declare, and it is asked before the ordinary
-redirection providers, which answer for the defender.  Winner-takes-first used to let Defensive Rider, Meat Shield,
-Misdirected Attack or Harmonious Body re-aim a Captivated creature's first attack without ever running its save.
+changes who the attack hits, and only this checkpoint can change a target before the die is rolled.
 A failure whose remedy is ``redirect`` really re-aims the attack at the applier (the engine records
 ATTACK_RETARGETED and rolls against it); a failure whose remedy is ``lost`` records that in the clock and the
 ``before_attack`` answer turns this one attack into the documented ``{"force_miss": True}`` miss -- no die or Armor
@@ -285,13 +280,9 @@ Class is touched -- and returns None, so a defender's own printed redirection is
 "Choose you if legal" is offered only when the engine's own recipient query and its own redirected-
 target test both accept the applier, so a returned target is one the resolver will take rather than one it rejects.
 
-A constraint's answer settles what the attacker may declare and nothing more (AUTO52r3f1).  The attack then faces the
-creature the answer names, and *its* own printed defensive redirection is answered for the attack it now faces -- the
-shared owner asks its providers with the resulting defender, without asking this constraint stage again -- so a captive
-aimed at a charmer who owns Meat Shield is still offered Reactive Cover, and one aimed at a charmer who rides is still
-offered Defensive Rider.  The recorded loss is likewise spent on the attack whose save failed, whoever that attack ends
-up facing: ``before_attack`` matches the recorded clock entry rather than re-reading the declaration predicate against
-the current defender, so a redirection cannot cancel a loss the creature already chose.
+The answer settles what the attacker may declare and nothing more. The attack then faces the creature the answer names,
+and an ally of that creature may still become its target instead. The recorded loss is spent on the attack whose save
+failed, whoever that attack ends up facing.
 
 The third printed consequence, "choose a legal non-hostile action", is NOT offered: the engine has no seam that cancels
 a declared attack and hands the creature a replacement action, so offering it would spend the attack and promise
@@ -427,6 +418,9 @@ def penalty(ctx: Any, target: Any) -> str | None:
     for instance_id, held, bar in bars(ctx.actor):
         rule = bar.get("penalty")
         if not rule or target.entity_id == held.source_actor_id:
+            continue
+        source = ctx.engine.state.actors.get(held.source_actor_id)
+        if source is not None and not source.active:
             continue
         if rule.get("first") == "turn":
             if ctx.engine.state.current_actor_id != ctx.actor.entity_id:
@@ -786,7 +780,6 @@ def _outcome_key(source_id: Any, index: Any) -> str:
     return f"{source_id}#{int(index or 1)}"
 
 
-@constraint(10)
 def declaration_redirect(engine: Any, attacker: Any, defender: Any, intent: Any,
                          context: dict[str, Any]) -> dict[str, Any] | None:
     """The printed declaration save, asked once per attacking creature per turn at the attack's own declaration.
@@ -796,18 +789,10 @@ def declaration_redirect(engine: Any, attacker: Any, defender: Any, intent: Any,
     Captivated's printed "it must choose you if legal" therefore really re-aims that attack here instead of
     only being written in a log line, and a loss is recorded for the ``before_attack`` hook to apply.
 
-    It is registered on the *constraint* stage of the shared owner combat/attack_declaration.py, not as an ordinary
-    redirection provider, because this is a rule about what the attacker may declare, while Defensive Rider,
-    Meat Shield, Misdirected Attack and Harmonious Body answer for the defender. Winner-takes-first let any of
-    them re-aim a Captivated creature's first attack without ever running its save, so the constraint stage is
-    asked first and its answer settles that declaration: no other constraint is asked about it, so this save is
-    never run twice on one attack and its once-each-turn clock is spent once. The attack it re-aims still faces
-    the applier's own printed defences, which the owner answers against the creature this answer names. A failure
-    with no printed choice -- the bare loss, and every old bar and saved fight -- returns None, which leaves the
-    declared attack alone and lets the ordinary providers answer for the defender exactly as before.
+    It is asked before any ally's "become the attack's target instead" (combat/attack_declaration.py retarget): the
+    attacker's own rule settles whom it may aim at, and the ally then answers for the creature the attack now faces.
 
-    Default-inert: no ``declare_save`` bar on the attacker or the declared target answers nothing, and an empty
-    constraint stage changes no attack at all.
+    Default-inert: no ``declare_save`` bar on the attacker or the declared target answers nothing.
     """
     from . import stealth
 

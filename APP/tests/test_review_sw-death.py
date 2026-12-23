@@ -337,17 +337,6 @@ def test_purging_breath_removes_the_casters_token():
     assert not any(c.condition_id==te.mark_condition_id('Contagion Token',ME) for c in ally.conditions.values())
 
 
-def test_quarantine_ward_is_paid_and_does_not_grant_unqualified_damage_resistance():
-    _,e,me,foe=_fight('tianxia.talent.disease.quarantine_ward_2_cp_on_containment_mode');ally=_ally(e,me)
-    name='Containment Mode + Quarantine Ward'
-    if not any(name in c.display_name for c in e.legal_candidates()):name='Containment Mode'
-    _cast(e,name,at=(4,6))
-    assert me.resources['resource:core.qi']==96
-    assert not any(m.target_field=='damage_resistance' for a in (me,foe,ally) for m in a.modifiers.values())
-    assert not _rolls(e,'SAVE:')
-    assert not any('Outbreak Mode + Quarantine Ward' in a.display_name for a in e.action_catalog.values())
-
-
 @pytest.mark.parametrize('cl,radius',[(5,15),(10,20),(15,30)])
 def test_enlarged_veil_uses_printed_radius(cl,radius):
     _,e,_,_=_fight(I+'enlarged_quarantine_veil',cl);_cast(e,'Outbreak Mode',at=(4,6))

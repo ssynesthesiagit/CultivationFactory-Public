@@ -502,6 +502,8 @@ def heal_to(engine: Any, target: Any, amount: int, source_id: str, actor_id: str
         engine, target, amount, healer=engine.state.actors.get(actor_id), source=source_id)
     before = target.current_hp
     target.current_hp = min(target.maximum_hp, target.current_hp + amount)
+    from .deferred_damage import reduce
+    reduce(engine, target, before + amount - target.current_hp, source_id)
     if target.current_hp > before:
         from . import typed_reactions
 

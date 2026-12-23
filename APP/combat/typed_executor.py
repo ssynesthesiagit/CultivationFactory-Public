@@ -3571,6 +3571,8 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
             # "for 1 minute": ten rounds (combat/effect_endings.py), or as long as the ability's Concentration when it has one
             counted = clock_expiry(ctx.engine, duration_kind, _clock_amount(ctx, effect.get("duration"), duration_kind), ctx.numbers)
             expires = ("CONCENTRATION_END" if counted and ctx.expires_on() == "CONCENTRATION_END" else counted) or "UNTIL_REMOVED"
+    if effect.get("bar"):
+        data = {**(data or {}), "bar": effect["bar"]}  # what the marked creature may not do freely (combat/relations.py)
     cap = mark_capacity(ctx, name)
     moving_source = str(effect.get("move_from") or "")
     moving = None
@@ -4758,6 +4760,11 @@ def block_cost_reduction(ctx: Context, effect: dict[str, Any]) -> None:
 
 
 def block_resistance(ctx: Context, effect: dict[str, Any]) -> None:
+    if effect.get("duration") == "triggering_attack":
+        from .attack_provenance import grant_resistance
+        for subject in _default_subject(ctx, effect, harmful=False):
+            grant_resistance(ctx.typed["triggering_attack_spec"], subject, ctx.source)
+        return
     field_name = "damage_immunity" if effect.get("type") == "immunity" else "damage_resistance"
     for kind in effect.get("damage_types") or []:
         _modifier(ctx, effect, field_name, str(kind).upper())
@@ -5730,43 +5737,67 @@ def block_reaction_move(ctx: Context, effect: dict[str, Any]) -> None:
         return
     aim = aim or other.position
     feet = movement_distance_ft(engine, actor, effect.get("distance_ft"), ctx.numbers)
-    from .technique_interception import movement_distance, movement_committed
+    from .technique_interception import movement_distance
     feet = movement_distance(engine, actor.entity_id, ctx.source, actor.entity_id, feet)
     toward = effect.get("direction") == "toward"
-    # Every square reachable within the distance (around allies and walls), then the one nearest to (or farthest from) the
-    # triggering creature; ties keep the shorter path.
+    # The square nearest to (or farthest from) the triggering creature; ties keep the shorter path.
+    walks = reaction_walks(engine, actor, feet)
+    gap = lambda square: engine.grid.distance_ft(square, aim)  # noqa: E731
+    best = min(walks, key=lambda square: (gap(square) if toward else -gap(square), len(walks[square]), square.x, square.y))
+    if gap(best) < gap(actor.position) if toward else gap(best) > gap(actor.position):
+        commit_reaction_walk(engine, actor, ctx.source, walks[best], reaction=bool(effect.get("as_reaction", True)))
+
+
+def block_opportunity_attack(ctx: Context, effect: dict[str, Any]) -> None:
+    """Make an opportunity attack against the triggering creature, walking up to ``move_ft`` to reach it."""
+    from . import typed_reactions
+
+    path = typed_reactions.opportunity_step(ctx.engine, ctx.actor, ctx.target, effect)
+    if path is None:
+        return
+    flags = ctx.actor.turn_flags
+    flags[typed_reactions.OPPORTUNITY_FEET] = int(flags.get(typed_reactions.OPPORTUNITY_FEET) or 0) + (len(path) - 1) * ctx.engine.grid.square_size_ft
+    commit_reaction_walk(ctx.engine, ctx.actor, ctx.source, path)
+    typed_reactions.opportunity_attack(ctx.engine, ctx.actor, ctx.target, ctx.intent, reaction_opened=True, uses_reaction=False, trigger="movement")
+
+
+def reaction_walks(engine: Any, actor: Any, feet: int) -> dict[Any, tuple[Any, ...]]:
+    """Every square a step taken as a reaction can reach within ``feet`` (around creatures and walls), nearest first, with
+    the path to it. The square it stands on comes first."""
+    from .gate2_runtime_models import Position
+
     occupied, footprint = engine._occupied_cells_except(actor.entity_id), engine._footprint(actor)
-    start = actor.position
-    came: dict[tuple[int, int], tuple[int, int] | None] = {(start.x, start.y): None}
-    frontier = [start]
+    walks = {actor.position: (actor.position,)}
+    seen = {(actor.position.x, actor.position.y)}
+    frontier = [actor.position]
     for _ in range(feet // engine.grid.square_size_ft):
-        nxt_frontier = []
+        reached = []
         for cell in frontier:
             for dx in (-1, 0, 1):
                 for dy in (-1, 0, 1):
                     x, y = cell.x + dx, cell.y + dy
-                    if not (dx or dy) or (x, y) in came or not (0 <= x < engine.grid.width and 0 <= y < engine.grid.height):
-                        continue  # off the map edge (fight audit 2026-09-29: a square at x=-1 was built before the check)
+                    if (x, y) in seen or not (0 <= x < engine.grid.width and 0 <= y < engine.grid.height):
+                        continue
                     step = Position(x=x, y=y)
                     if engine.grid.step_legal(cell, step, occupied_cells=occupied, footprint=footprint):
-                        came[(step.x, step.y)] = (cell.x, cell.y)
-                        nxt_frontier.append(step)
-        frontier = nxt_frontier
-    gap = lambda key: engine.grid.distance_ft(Position(x=key[0], y=key[1]), aim)  # noqa: E731
-    depth = lambda key: 0 if came[key] is None else 1 + depth(came[key])  # noqa: E731
-    best = min(came, key=lambda key: (gap(key) if toward else -gap(key), depth(key), key))
-    path, key = [], best
-    while key is not None:
-        path.append(Position(x=key[0], y=key[1]))
-        key = came[key]
-    path.reverse()
-    current = path[-1]
-    if len(path) > 1 and (gap(best) < gap((start.x, start.y)) if toward else gap(best) > gap((start.x, start.y))):
-        actor.position = current
-        movement_committed(engine, actor.entity_id, ctx.source, actor.entity_id, (len(path) - 1) * engine.grid.square_size_ft)
-        engine._append_event("MOVEMENT_COMMITTED", ctx.source, actor_id=actor.entity_id,
-                             payload={"destination": current.model_dump(mode="json"), "path": [row.model_dump(mode="json") for row in path],
-                                      "cost_ft": 0, "forced": False, "reaction": bool(effect.get("as_reaction", True))})
+                        seen.add((x, y))
+                        walks[step] = (*walks[cell], step)
+                        reached.append(step)
+        frontier = reached
+    return walks
+
+
+def commit_reaction_walk(engine: Any, actor: Any, source: str, path: tuple[Any, ...], *, reaction: bool = True) -> None:
+    """Walk a path from ``reaction_walks``: no opportunity attacks and no movement spent."""
+    from .technique_interception import movement_committed
+
+    if len(path) < 2:
+        return
+    actor.position = path[-1]
+    movement_committed(engine, actor.entity_id, source, actor.entity_id, (len(path) - 1) * engine.grid.square_size_ft)
+    engine._append_event("MOVEMENT_COMMITTED", source, actor_id=actor.entity_id,
+                         payload={"destination": path[-1].model_dump(mode="json"), "path": [row.model_dump(mode="json") for row in path],
+                                  "cost_ft": 0, "forced": False, "reaction": reaction})
 
 
 def block_set_outcome(ctx: Context, effect: dict[str, Any]) -> None:
@@ -5995,6 +6026,7 @@ BLOCKS: dict[str, Callable[[Context, dict[str, Any]], None]] = {
     # hook that runs them (combat/typed_reactions.py) and do nothing on their own.
     "negate_attack": block_negate_attack,
     "reaction_move": block_reaction_move,
+    "opportunity_attack": block_opportunity_attack,
     "set_outcome": block_set_outcome,
     "summon": block_summon,
     "zone": block_zone,
@@ -6016,6 +6048,9 @@ BLOCKS: dict[str, Callable[[Context, dict[str, Any]], None]] = {
     "counter_technique": block_counter_technique,
     "hold_at_1hp": _hold_above_current,
     "redirect_damage_to_self": lambda ctx, effect: None,
+    "defer_damage": lambda ctx, effect: None,  # combat/deferred_damage.py
+    "critical_becomes_normal": lambda ctx, effect: None,  # typed_reactions.offer_critical_hit
+    "redirect_attack": lambda ctx, effect: None,  # combat/attack_declaration.py take_the_attack
     "roll_die": lambda ctx, effect: None,
 }
 
@@ -7828,6 +7863,8 @@ def remember_choice_hits(ctx: Any, target: Any, hit: bool, critical: bool) -> No
 
 
 def passage_no_opportunity(engine: Any, reactor: Any, mover: Any) -> bool | None:
+    if any(rule.get("unprovoking") for rule in condition_rules(mover)):
+        return False  # Clear Path: allies inside the area provoke none
     for condition in reactor.conditions.values():
         if condition.condition_id != PASSAGE or (condition.data or {}).get("team") != mover.team_id:
             continue

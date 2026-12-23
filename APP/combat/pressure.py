@@ -71,7 +71,10 @@ def schedule_expiry(engine: Any, actor: Any, resource: str, expires: str | None)
 
 
 def on_turn_ended(engine: Any, actor: Any) -> None:
-    """A Pulse that lasts until the end of its holder's next turn runs out."""
+    """Waiting damage lands, and a Pulse that lasts until the end of its holder's next turn runs out."""
+    from . import deferred_damage
+
+    deferred_damage.on_turn_ended(engine, actor)
     clock = actor.turn_flags.get(CLOCK) or {}
     for resource, entry in list(clock.items()):
         if isinstance(entry, dict) and 'expires_after_turn' in entry:

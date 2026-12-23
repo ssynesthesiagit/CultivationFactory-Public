@@ -58,6 +58,70 @@
      ]
     }
    ]
+  },
+  "GUARDIAN_BASE_INTERPOSE": {
+   "block": "held_harm",
+   "base": true,
+   "per_cl": 3,
+   "keeps_compiling": true
+  },
+  "tianxia.talent.guardian.deep_reservoir_up_to_2": {
+   "block": "held_harm",
+   "per_cl": 1
+  },
+  "tianxia.talent.guardian.court_of_the_unbroken_gate_martial_domain": {
+   "block": "held_harm",
+   "per_cl": 1,
+   "while": [
+    "court_of_the_unbroken_gate"
+   ],
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "reaction_economy",
+     "grant": "free",
+     "covers": {
+      "features": [
+       "GUARDIAN_BASE_INTERPOSE"
+      ]
+     },
+     "while_state": "court_of_the_unbroken_gate",
+     "name": "Court of the Unbroken Gate"
+    }
+   ]
+  },
+  "GUARDIAN_BASE_CHALLENGE_PRACTICE": {
+   "block": "mark_caps",
+   "caps": {
+    "challenged": 1
+   },
+   "keeps_compiling": true
+  },
+  "GUARDIAN_BASE_PATROL_PRACTICE": {
+   "block": "reaction_economy",
+   "name": "Patrol",
+   "covers": {
+    "features": [
+     "GUARDIAN_BASE_PATROL_PRACTICE",
+     "tianxia.talent.guardian.punishing_rebuke_1_turn_per_foe"
+    ]
+   },
+   "grant": "extra",
+   "keeps_compiling": true,
+   "grants": [
+    {
+     "from_cl": 5,
+     "use": 1
+    },
+    {
+     "from_cl": 10,
+     "use": 2
+    },
+    {
+     "from_cl": 15,
+     "use": 3
+    }
+   ]
   }
  }
 }

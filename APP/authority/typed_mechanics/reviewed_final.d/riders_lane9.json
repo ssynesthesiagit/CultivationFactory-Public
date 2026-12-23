@@ -904,22 +904,7 @@
   },
   "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#sovereign_pulse": {
    "text_sha256": "fc6f3ad668ad2936abb73850345f15e63b02169953fab0de461d3fbcb9af9773",
-   "effects": [
-    {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 2,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:100",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -951,7 +936,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#spirit_lock_array": {
    "text_sha256": "74e1be97e61f4e66ec8958442687caf1e1960e12782edc35e69ff4e531e8e642",
@@ -3867,22 +3852,7 @@
   },
   "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#pulse_array_treatment": {
    "text_sha256": "5b2ff7eabf87dbf4295ed107033056e9fe462a6a7153c5c0c0572acc8bd01ae5",
-   "effects": [
-    {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 2,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:75",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -3917,7 +3887,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.life.shared_infirmary_hand_1_cp": {
    "text_sha256": "e9c08d951128dceb6f0ea055c8e3e44187378525a34f288c9d6afac57819fcbf",
@@ -3960,16 +3930,7 @@
   },
   "tianxia.talent.life.adrenaline_surge_1_cp_on_ally_life_ability": {
    "text_sha256": "b594df44fb8c0e5a3bb84c731481b7e4b5176e33270f0d5322778ad75260487d",
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "weapon",
-     "count": 1,
-     "on_hit": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:56",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -3999,7 +3960,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#life_preserving_diagnosis": {
    "text_sha256": "9fa1f3687e06de631a4f1913e65e74436048f052360d07a8dbf35a5bd1026644",

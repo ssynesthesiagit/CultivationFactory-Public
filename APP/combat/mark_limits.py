@@ -45,7 +45,7 @@ def _compile_block(block: str, spec: dict[str, Any], row: dict[str, Any], number
     caps = {str(name).lower(): _resolve(value, numbers) for name, value in (spec.get("caps") or {}).items()}
     if not caps:
         return None
-    return [{**row, "caps": caps}]
+    return [{**row, "caps": caps, **({"keeps_compiling": True} if spec.get("keeps_compiling") else {})}]
 
 
 # --- Folded from combat.ext.mark_choices (ENGINEIN2D).

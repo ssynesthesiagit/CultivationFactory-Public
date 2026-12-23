@@ -2031,6 +2031,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         "melee_only": match.melee_only, "ranged_only": match.ranged_only,
         "range_ft": _reaction_range_ft(mechanic_id, mechanic, match.range_ft, int(numbers.get("cl") or 1)),
         "natural_reach": match.natural_reach,
+        **({"melee_reach": True} if match.melee_reach else {}), **({"crosses": match.crosses} if match.crosses else {}),
         **({"requires_sight": True} if match.requires_sight or activation.get("requires_sight") is True else {}),
         **({"requires_sight_of_subject": True} if activation.get("requires_sight_of_subject") else {}),  # "an ally you can see"
         **({"requires_shield": True} if activation.get("requires_shield") is True else {}),
@@ -2821,6 +2822,14 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         # Use its level for ranges, areas, reaction rows and execution alike.
         source_numbers = subpath_numbers.get(mechanic_id, numbers)
         economy = mechanic["activation"]["economy"]
+        # What a button lets its user answer afterwards (Patrol: attack whoever crosses the area) is part of the same ability.
+        for number, answer in enumerate(mechanic.get("answers") or []):
+            compiled = _generic_reaction(mechanic_id, {**mechanic, "cost": [], "use_limit": None, "options": None, **answer}, pb=pb, numbers=source_numbers,
+                                         primary=primary, pools=pools, diagnostics=diagnostics, powering=powering,
+                                         foundation_resource=foundation_resource, free=bool(answer.get("free")))
+            for index, row in enumerate(compiled[0]):
+                generic_reactions[f"{mechanic_id}#answer{number}.{index}"] = {**row, "ability_mods": dict(mods), **({"optional": True} if answer.get("free") and row["costs"] else {})}
+            resources.extend(compiled[1])
         if economy not in {"action", "bonus_action"} and not button:
             if economy == "reaction":
                 compiled = _generic_reaction(mechanic_id, mechanic, pb=pb, numbers=source_numbers, primary=primary, pools=pools,
@@ -4406,6 +4415,7 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
             "source_profile": zone_sources.compile_profile(typed, mechanic, duration),
             **({"blocks": int(blocks)} if int(blocks or 1) > 1 else {}),
             **({"width_ft": area["width_ft"]} if area.get("width_ft") else {}),
+            **({"reach_plus_ft": area["reach_plus_ft"]} if area.get("reach_plus_ft") else {}),
             **({"height_ft": area["height_ft"]} if area.get("height_ft") is not None else {}),
             **({"menu_parts": menu_parts} if menu_parts else {}),
             **({"wall": _wall_fields(wall)} if wall else {}),
@@ -4641,7 +4651,7 @@ def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], 
                             "expected_damage": 0, "player_only": True, "setting_only": True, "zone_shape": family, "zone_name": name, "shape_talents": talents,
                             "shape_label": label, "shape_costs": need, "shape_default": talents == shaping["default"],
                             "shape_of": row.source_definition_id, "shape_summary": summary,
-                            "shape_partial": any(not row_["triggers"] and not row_["inside"] and not row_.get("move_through") for row_ in rows)}))
+                            "shape_partial": any(not row_["triggers"] and not row_["inside"] and not row_.get("move_through") and not row_.get("reviewed") for row_ in rows)}))
     return out
 
 
@@ -4984,7 +4994,9 @@ def _zone_shapes(name: str, family: str, mechanics: dict[str, Any], owned: list[
     this area makes the pairs, by id and never from printed text: {"zone": <this area's id>, "with": <the talent that must
     be one of the two>} or {"zone": ..., "any": true} (any two different ones); what it adds to the price is the row's own
     typed cost (``_talent_costs``). The default -- what an area carries until its user chooses, and what the AI's carries
-    -- is the talent that does the most damage, a free one first (paid when the area is made; left off if it can't be)."""
+    -- is the talent that does the most damage (else the first), a free one first (paid when the area is made; left off if it can't be)."""
+    from .typed_amounts import by_cl
+
     pattern = re.compile(rf"\b{re.escape(name)}\b", re.I)
     shapes: dict[str, Any] = {}
     pair = None
@@ -5054,9 +5066,12 @@ def _zone_shapes(name: str, family: str, mechanics: dict[str, Any], owned: list[
         # Keep the talent's compiled name/cost; snapshot its explicit runtime contract
         # instead of inferring one trigger from several unrelated prose clauses.
         if len(explicit) == 1:
-            for key in ("triggers", "inside", "obscured"):
+            shapes[linked_id]["reviewed"] = True
+            for key in ("triggers", "inside", "obscured", "difficult"):
                 if key in explicit[0]:
                     value = copy.deepcopy(explicit[0][key])
+                    for change in [change for rule in value for change in rule.get("modifiers") or []] if key == "inside" else []:
+                        change["value"] = by_cl(change.pop("value_by_cl", None), typed.get("numbers") or {}, change.get("value"))
                     if key == "triggers":
                         # These triggers are reviewed data too: keep their
                         # declared roster separate from the derived policy.
@@ -5067,7 +5082,7 @@ def _zone_shapes(name: str, family: str, mechanics: dict[str, Any], owned: list[
         pair = None  # the talent it needs is not one this character's area can carry
     numbers = typed.get("numbers") or {}
     worth = lambda talent: sum(_expected_damage(trigger["effects"], numbers, source=talent) for trigger in shapes[talent]["triggers"])  # noqa: E731
-    firing = [talent for talent, shape in shapes.items() if shape["triggers"]]
+    firing = [talent for talent, shape in shapes.items() if shape["triggers"]] or list(shapes)
     best = max([talent for talent in firing if not shapes[talent]["costs"]] or firing, key=worth, default=None)
     return {"shapes": shapes, "pair": pair, "default": [best] if best else []}
 
@@ -6475,7 +6490,7 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
             effects = _attach(folded, added_for_target, modifier.get("when") or "use", zone_saves=not broad, at_mark=at_mark) if added_for_target else folded
             # An ability whose effect is its area (Darkness) has no typed effects, yet an augment still changes it: its
             # size, range, duration or cost (owner 2026-09-27).
-            if not effects and not (optional and (modifier.get("area_size_ft") or modifier.get("add_area_ft") or modifier.get("add_range_ft") or _augment_traits(key, modifier))):
+            if not effects and not (optional and (modifier.get("economy") or modifier.get("area_size_ft") or modifier.get("add_area_ft") or modifier.get("add_range_ft") or _augment_traits(key, modifier))):
                 continue
             effects = _changed(effects, modifier)
             if not optional:
@@ -6521,6 +6536,11 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
             if replacement:
                 typed["replacement"] = {**replacement, "base_name": base["name"]}
             range_ft, economy, traits = _optional_variant_fields(base, typed, modifier, key)
+            target_kind = modifier.get("target_kind") or base["target_kind"]
+            if ((range_ft, economy, target_kind) == (base["range_ft"], base["economy"], base["target_kind"]) and not _cheaper(modifier)
+                    and all(value == base["typed"].get(name) for name, value in typed.items() if name not in _VARIANT_LABELS)):
+                entry.setdefault("unchanged", []).append(base["name"])
+                continue  # it would cost more and do what the ability does already
             for row, (way, costs, paying) in enumerate(payments):
                 # The first way to pay keeps the name and id the modifier's variant always had; each other is "... (2 Stamina)".
                 variant_id = f"{base['action_id']}+{hashlib.sha256((choice_key + (f'#pay{way}' if way else '')).encode('utf-8')).hexdigest()[:10]}"
@@ -6533,9 +6553,9 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
                 base["variants"].append({**base, "action_id": variant_id, "name": f"{base['name']} + {mechanic['name']}" + (f" ({paying})" if row else ""),
                                          "variant": identity,
                                          "costs": [*costs, *spend], "typed": typed if not row else copy.deepcopy(typed), "range_ft": range_ft,
-                                         "target_kind": modifier.get("target_kind") or base["target_kind"],
+                                         "target_kind": target_kind,
                                          "variants": [], "economy": economy,
-                                         "_compose": {"key": key, "name": mechanic["name"], "added": added, "when": modifier.get("when") or "use",
+                                         "_compose": {"key": key, "choice": choice_key, "name": mechanic["name"], "added": added, "when": modifier.get("when") or "use",
                                                       "modifier": modifier, "spend": spend, "traits": traits, "at_mark": at_mark}})
                 entry["variants"].append(variant_id)
             if family not in counted:  # one choice on the ability, however many ways it can be paid
@@ -6552,6 +6572,13 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
             lambda modifier, costs: _modifier_payments(modifier, costs, primary, pools, foundation_resource),
             _compose_recipe_modifier)
     return report
+
+
+_VARIANT_LABELS = {"variant_of", "modifier", "riders", "augments"}  # what a variant is called, not what it does
+
+
+def _cheaper(modifier: dict[str, Any]) -> bool:
+    return int(modifier.get("extra_cp") or 0) < 0 or bool(modifier.get("replace_cost"))
 
 
 def _absolute_range(modifier: dict[str, Any], range_ft: Any, typed: dict[str, Any]) -> Any:
@@ -6589,7 +6616,10 @@ def _optional_variant_fields(base, typed, modifier, key):
     if traits:
         typed['duration'] = _augmented_duration(typed.get('duration') or base['mechanic'].get('duration') or {}, traits)
         typed['augments'] = [*(typed.get('augments') or []), key]
-    return range_ft, modifier.get('economy') or base['economy'], traits
+    economy = modifier.get('economy') or base['economy']
+    if economy == 'faster':  # an Action becomes a Bonus Action, a Bonus Action no action at all
+        economy = {'action': 'bonus_action'}.get(base['economy'], 'no_action')
+    return range_ft, economy, traits
 
 
 def _compose_recipe_modifier(variant, part):
@@ -6707,11 +6737,13 @@ def _augment_combinations(base: dict[str, Any], primary: str) -> None:
     singles = [variant for variant in base["variants"] if (variant.get("_compose") or {}).get("traits")][:MAX_AUGMENTS_COMBINED]
     if not singles:
         return
-    combos = {variant["_compose"]["key"]: variant["action_id"] for variant in singles}
+    combos = {variant["_compose"]["choice"]: variant["action_id"] for variant in singles}
     pool_ids = set(RESOURCE_IDS.values()) - {RESOURCE_IDS["martial_focus"]}
     for size in range(2, len(singles) + 1):
         for chosen in itertools.combinations(singles, size):
             parts = [variant["_compose"] for variant in chosen]
+            if len({part["key"] for part in parts}) < size:
+                continue  # two options of one menu: picking one is the rule
             # An augment can forbid another on the same use (Eternal Darkness is stationary, so it
             # cannot carry Clinging Darkness). The relation lives on the reviewed modifier records;
             # compilation refuses to build a combination either printed record excludes.
@@ -6754,13 +6786,13 @@ def _augment_combinations(base: dict[str, Any], primary: str) -> None:
                 _modifier_area_duration(modifier, typed)
                 _grow_area(typed, modifier)
                 duration = _augmented_duration(modifier.get("duration") or duration, part["traits"])
-            keys = [part["key"] for part in parts]
+            keys = [part["choice"] for part in parts]
             names = [part["name"] for part in parts]
             if typed.get("area"):
                 from .area_recipients import preserve_transformed_payload_scopes
                 typed["area"] = preserve_transformed_payload_scopes(
                     typed["area"], base["typed"]["effects"], effects)
-            typed = {**typed, "effects": effects, "duration": duration, "augments": keys,
+            typed = {**typed, "effects": effects, "duration": duration, "augments": [part["key"] for part in parts],
                      "riders": [*base["typed"]["riders"], *[f"{part['name']}: {part['modifier']['precondition']}" for part in parts if part["modifier"].get("precondition")]],
                      "variant_of": base["action_id"], "modifier": {"id": "+".join(keys), "name": " + ".join(names), "precondition": ""}}
             action_id = f"{base['action_id']}+aug.{hashlib.sha256('|'.join(sorted(keys)).encode('utf-8')).hexdigest()[:10]}"
@@ -6769,10 +6801,13 @@ def _augment_combinations(base: dict[str, Any], primary: str) -> None:
                                      "variant": identity,
                                      "typed": typed, "range_ft": range_ft, "target_kind": target_kind, "variants": []})
             combos["|".join(sorted(keys))] = action_id
-    base["loadout"] = {"combos": combos, "augments": [{"key": variant["_compose"]["key"], "name": variant["_compose"]["name"],
+    def excluded(part: dict[str, Any]) -> list[str]:
+        return [*(part["modifier"].get("excludes") or ()), *[other["_compose"]["choice"] for other in singles
+                if other["_compose"]["key"] == part["key"] and other["_compose"]["choice"] != part["choice"]]]
+
+    base["loadout"] = {"combos": combos, "augments": [{"key": variant["_compose"]["choice"], "name": variant["_compose"]["name"],
                                                        "costs": [list(cost) for cost in variant["costs"] if cost not in base["costs"]],
-                                                       **({"excludes": list(variant["_compose"]["modifier"]["excludes"])}
-                                                          if variant["_compose"]["modifier"].get("excludes") else {}),
+                                                       **({"excludes": excluded(variant["_compose"])} if excluded(variant["_compose"]) else {}),
                                                        **({"exclude_reason": variant["_compose"]["modifier"]["exclude_reason"]}
                                                           if variant["_compose"]["modifier"].get("exclude_reason") else {})}
                                                       for variant in singles]}

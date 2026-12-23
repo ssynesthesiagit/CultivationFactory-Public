@@ -1,19 +1,7 @@
 {
  "schema": "TianxiaFoundry.FeatureStatus.v1",
  "features": {
-  "TAL_BEASTMASTERY_DEFENSIVE_RIDER": {
-   "status": "applied"
-  },
-  "tianxia.talent.beastmastery.meat_shield_bonus_action_0_cp": {
-   "status": "applied"
-  },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#patient_breath": {
-   "status": "applied"
-  },
-  "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus": {
-   "status": "applied"
-  },
-  "tianxia.talent.shield.foundation_deflections_rescue_arts#foundation_deflections": {
    "status": "applied"
   }
  }

@@ -1040,9 +1040,25 @@
      },
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [],
+     "applies_to": "target",
      "on_success": [],
-     "origin": "model_v2"
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Challenged",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "bar": {
+        "penalty": {
+         "mode": "DISADVANTAGE",
+         "vs": "others"
+        }
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -1068,7 +1084,7 @@
    "target": {
     "text": "One creature that can perceive your challenge"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.guardian.adamant_guardian_incarnation_sovereign_form": {
    "activation": {
@@ -1134,11 +1150,33 @@
      "type": "immunity",
      "applies_to": "self",
      "conditions": [
-      "prone"
+      "prone",
+      "grappled",
+      "restrained"
      ],
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110",
      "origin": "reviewed"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "while": "adamant_guardian_incarnation",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS"

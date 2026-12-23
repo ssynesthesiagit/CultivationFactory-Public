@@ -3340,9 +3340,14 @@
     "text_sha256": "de1b1cbe72074dc0a1c688828b0440af07222c43fd7cb31ec0c9c4a9b6b40afc"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger": "When a Challenged foe attacks someone else with Disadvantage",
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "requires_mark": "Challenged"
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -3358,24 +3363,18 @@
    "effects": [
     {
      "type": "damage",
-     "applies_to": "target",
-     "flat": 0,
+     "applies_to": "attacker",
      "formula": "cl",
      "damage_types": [
       "psychic",
       "radiant"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:74",
-     "origin": "model_v2"
+     ]
     }
    ],
    "modifier": null,
-   "text_sha256": "de1b1cbe72074dc0a1c688828b0440af07222c43fd7cb31ec0c9c4a9b6b40afc"
+   "text_sha256": "de1b1cbe72074dc0a1c688828b0440af07222c43fd7cb31ec0c9c4a9b6b40afc",
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.guardian.flush_of_victory_challenge": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3391,12 +3390,16 @@
     "text_sha256": "e41766e0ff5e6a0cec96ae4677e0d970c33efb63a24125b54db8aac9f7f74889"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "Dropping a Challenged meaningful threat to 0 HP",
     "requirement": null,
     "source": "model_v2",
     "trigger_reading": {
-     "kind": "any_drop_to_zero"
+     "kind": "any_drop_to_zero",
+     "requires_mark": "Challenged",
+     "where": {
+      "by": "self"
+     }
     }
    },
    "header_economy": false,
@@ -3414,19 +3417,12 @@
     {
      "type": "temp_hp",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "cl",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:54",
-     "origin": "model_v2"
+     "formula": "cl"
     }
    ],
-   "text_sha256": "e41766e0ff5e6a0cec96ae4677e0d970c33efb63a24125b54db8aac9f7f74889"
+   "text_sha256": "e41766e0ff5e6a0cec96ae4677e0d970c33efb63a24125b54db8aac9f7f74889",
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.guardian.inescapable_challenge_cl_7": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3503,8 +3499,23 @@
     "concentration": false
    },
    "effects": [],
-   "modifier": null,
-   "text_sha256": "744aa52e8f345656724a4ea6be6ea3561b7cd3352d3946c0e3a199f5fa1e48d0"
+   "modifier": {
+    "targets": [
+     "Challenge Practice",
+     "Patrol Practice"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "martial_focus": true,
+    "economy": "faster",
+    "effects": []
+   },
+   "text_sha256": "744aa52e8f345656724a4ea6be6ea3561b7cd3352d3946c0e3a199f5fa1e48d0",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_BERSERKER_MARAUDER": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

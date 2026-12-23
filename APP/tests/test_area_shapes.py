@@ -356,6 +356,10 @@ def test_printed_bible_area_headers_match_the_typed_rows():
             continue
         compared += 1
         printed_text = header.group(1).split(" |")[0].strip()
+        plus = (mechanic.get("area") or {}).get("reach_plus_ft")
+        if plus:  # measured from the fighter's own reach: the added distance is what is printed
+            assert f"melee reach + {plus} ft" in printed_text, (mechanic_id, printed_text)
+            continue
         printed = _printed_area(printed_text)
         typed = _typed_area(mechanic)
         area = mechanic.get("area") or {}

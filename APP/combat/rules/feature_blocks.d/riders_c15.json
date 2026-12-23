@@ -1,13 +1,26 @@
 {
  "features": {
   "tianxia.talent.guardian.adamant_guardian_incarnation_sovereign_form": {
-   "block": "reaction_economy",
-   "grant": "extra",
-   "covers": {
-    "any": true
-   },
-   "while_state": "adamant_guardian_incarnation",
-   "name": "Adamant Guardian Incarnation"
+   "block": "held_harm",
+   "times": 2,
+   "while": [
+    "adamant_guardian_incarnation"
+   ],
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "reaction_economy",
+     "grant": "free",
+     "covers": {
+      "features": [
+       "GUARDIAN_BASE_INTERPOSE",
+       "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#take_the_blow"
+      ]
+     },
+     "while_state": "adamant_guardian_incarnation",
+     "name": "Adamant Guardian Incarnation"
+    }
+   ]
   },
   "tianxia.talent.scoundrel.sovereign_of_ten_thousand_empty_sleeves_sovereign_form": {
    "block": "reaction_economy",

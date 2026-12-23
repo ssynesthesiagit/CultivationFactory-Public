@@ -814,7 +814,7 @@ def modifier_adds_something(modifier: dict[str, Any] | None) -> bool:
     return bool(modifier.get("effects") or modifier.get("damage_type") or modifier.get("add_range_ft") or modifier.get("range_ft")
                 or modifier.get("range_ft_by_cl")
                 or modifier.get("area_size_ft") or modifier.get("add_area_ft") or modifier.get("damage_die_steps")
-                or modifier.get("extra_attacks"))
+                or modifier.get("extra_attacks") or modifier.get("economy"))
 
 
 # ------------------------------------------------------------------ choose-one menu detection (owner 2026-09-26)

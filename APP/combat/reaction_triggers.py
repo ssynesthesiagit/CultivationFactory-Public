@@ -208,6 +208,8 @@ class TriggerMatch:
     requires_sight: bool = False
     range_ft: int | None = None
     natural_reach: bool = False
+    melee_reach: bool = False               # the range is how far the reactor's melee attack reaches
+    crosses: str | None = None              # whoever triggers it is in, or steps into or out of (moved, at_step), the reactor's own area of this name
     # Owner 2026-09-26 ("make sure the mechanics aren't damaged"): limits parsed from the printed
     # trigger that combat can actually check. save_abilities/damage_types/conditions empty means the
     # trigger named none, so the row is unrestricted on that axis (unchanged behavior).
@@ -364,7 +366,7 @@ _UNCHECKED_STATE = re.compile(r"\b(?:that|who) (?:is|are|you (?:damaged|hit|stru
 
 
 READINGS_PATH = Path(__file__).resolve().parents[1] / "authority" / "typed_mechanics" / "trigger_readings.jsonl"
-_READING_FIELDS = {"range_ft", "natural_reach", "melee_only", "ranged_only", "includes_self", "any_subject", "self_only", "mark_on", "opportunity_only",
+_READING_FIELDS = {"range_ft", "natural_reach", "melee_reach", "crosses", "melee_only", "ranged_only", "includes_self", "any_subject", "self_only", "mark_on", "opportunity_only",
                    "teleport_only", "min_move_ft", "source_within_reach", "requires_hearing_technique", "requires_sight", "outcome",
                    "toward", "needs", "requires_mark", "requires_resource", "action", "source_name", "min_cost", "grappling", "at_step", "where"}
 

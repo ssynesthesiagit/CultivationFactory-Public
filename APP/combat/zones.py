@@ -411,6 +411,10 @@ def create(ctx: Any, spec: dict[str, Any]) -> ZoneState | None:
 
         spec = menus.zone_parts(ctx, spec)
     spec = _shaped(ctx, spec)
+    if spec.get("reach_plus_ft"):  # an aura of "melee reach + 10 ft"
+        from .typed_reactions import physical_melee_reach
+
+        spec = {**spec, "size_ft": (physical_melee_reach(engine, actor) or 5) + int(spec["reach_plus_ft"])}
     zone = prospective_zone(ctx, spec, center, zone_id=zone_id)
     from .effect_cover import anchored_wall
     anchored = anchored_wall(zone, ctx)  # a wall placed against a surface or between solid anchors
@@ -585,7 +589,9 @@ def shaped_spec(engine: Any, actor: Any, spec: dict[str, Any]) -> tuple[dict[str
     # What the chosen talents' printed inside-clauses say (Pure Darkness's halved senses): text for the zone card, kept
     # apart from ``inside`` so it never becomes a condition on a creature (sync_inside reads that list).
     clauses = [clause for row in rows for clause in row.get("inside_text") or []]
-    return {**spec, "talents": [row["name"] for row in rows], **({"obscured": veil} if veil and not spec.get("obscured") else {}),
+    difficult = next((row["difficult"] for row in rows if row.get("difficult")), None)
+    return {**spec, "talents": [row["name"] for row in rows], **({"difficult": difficult} if difficult and not spec.get("difficult") else {}),
+            **({"obscured": veil} if veil and not spec.get("obscured") else {}),
             **({"move_through": through} if through else {}),
             **({"inside_text": clauses} if clauses else {}),
             "triggers": [*(spec.get("triggers") or []), *[trigger for row in rows for trigger in row.get("triggers") or []]],
@@ -755,6 +761,12 @@ def typed_zones(engine: Any) -> list[ZoneState]:
                 if zone.active and zone.trigger_profile.get("kind") == KIND] + map_zones(engine) + _hooked_zones(engine)
 
     return list(shared_query(engine, ('typed_zones',), collect))
+
+
+def owned(engine: Any, owner: Any, name: str) -> list[ZoneState]:
+    """The owner's areas of this name, or carrying the talent of this name (lower case)."""
+    return [zone for zone in typed_zones(engine) if zone.owner_id == owner.entity_id
+            and name in (str(row or "").lower() for row in (zone.trigger_profile.get("name"), *(zone.trigger_profile.get("talents") or ())))]
 
 
 def _hooked_zones(engine: Any) -> list[ZoneState]:

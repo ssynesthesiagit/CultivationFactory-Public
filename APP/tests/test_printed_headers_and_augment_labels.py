@@ -107,9 +107,9 @@ def test_the_fight_menu_description_says_what_a_free_ability_costs(tmp_path):
     rows = {group["label"]: str(group.get("description") or "") for group in menu["actions"]}
     # The menu description is player-card text (Clarity5), not the printed header
     # block: it relabels "Action Type:" to "Action:".  Base Darkness prints no
-    # cost at all now, and the priced Obfuscation variant states its charge, so
+    # cost at all now, and the priced Greater Darkness variant states its charge, so
     # this checks the action requirement and the never-a-code-value promise.
-    for label in ("Darkness", "Darkness + Obfuscation"):
+    for label in ("Darkness", "Darkness + Greater Darkness"):
         assert label in rows, f"the menu has no {label} row: {sorted(rows)}"
         description = rows[label]
         assert "Action: Action" in description, f"{label} lost its action requirement: {description[:200]!r}"
@@ -126,10 +126,10 @@ def test_the_augment_toggle_tooltip_reads_as_two_lines(tmp_path):
                if group["label"].startswith("Augment Darkness")}
     assert toggles, f"the menu has no augment buttons: {[g['label'] for g in menu['actions']]}"
     for label, description in toggles.items():
-        # Obfuscation costs 1 CP when used; selecting its setting is free.
+        # Greater Darkness costs 1 CP when used; selecting its setting is free.
         assert "Choosing this option takes no action and costs nothing" in description, description
-        if label.endswith("Obfuscation"):
-            assert "Obfuscation (+1 CP)" in description, description
+        if label.endswith("Greater Darkness"):
+            assert "Greater Darkness (+1 CP)" in description, description
         assert "NoneConcentration" not in description, f"{label} runs two header lines together: {description[:200]!r}"
         assert "no action or resource" not in description.casefold(), description[:200]
 

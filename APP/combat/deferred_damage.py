@@ -1,0 +1,82 @@
+"""Damage that lands later: a Guardian's Held Harm, or "delay this damage until the end of its next turn".
+
+It waits on its bearer as a condition that says how much. Healing past full Hit Points takes from it, and at the end of the
+bearer's turn it lands as it is: defenses were already applied to it when it was dealt."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from .typed_executor import CONDITION_PREFIX, active
+
+CONDITION = CONDITION_PREFIX + "deferred_damage"
+
+
+def _waiting(actor: Any) -> list[Any]:
+    return [held for held in actor.conditions.values() if held.condition_id == CONDITION]
+
+
+def held(actor: Any, source_id: str) -> int:
+    """How much damage waits on this creature from one ability."""
+    return sum(row.data["amount"] for row in _waiting(actor) if row.source_definition_id == source_id)
+
+
+def capacity(engine: Any, actor: Any) -> tuple[str | None, int]:
+    """The ability that stores this creature's damage, and how much it can store in all ("3 x CL", more while a state is on)."""
+    rows = [row for row in engine.typed_passive_rows.get(actor.entity_id, ()) if row.get("block") == "held_harm"
+            and (not row.get("while") or active(engine, actor, *row["while"]))]
+    base = next((row for row in rows if row.get("base")), None)
+    if base is None:
+        return None, 0
+    size = sum(row["per_cl"] * row["cl"] for row in rows if "per_cl" in row)
+    for row in rows:
+        size *= row.get("times", 1)
+    return base["feature_id"], size
+
+
+def store(engine: Any, target: Any, pending: int, source_id: str, source_actor_id: str) -> int:
+    """What is left of a packet after the bearer's own store has taken what it can hold."""
+    if pending <= 0 or target.entity_id not in getattr(engine, "typed_actor_ids", ()) or source_id == CONDITION:
+        return pending
+    keeper, size = capacity(engine, target)
+    taken = min(pending, size - held(target, keeper)) if keeper else 0
+    if taken > 0:
+        defer(engine, target, taken, keeper, source_actor_id, "Held Harm", turns=0)
+    return pending - max(0, taken)
+
+
+def defer(engine: Any, target: Any, amount: int, source_id: str, source_actor_id: str, name: str, *, turns: int = 1) -> None:
+    """Keep ``amount`` waiting on the target until the end of its next turn (``turns`` 0: of its current or next one)."""
+    due = target.turns_started + turns
+    waiting = next((row for row in _waiting(target) if row.source_definition_id == source_id and row.data["due"] == due), None)
+    amount += waiting.data["amount"] if waiting else 0
+    data = {"amount": amount, "due": due, "from": source_actor_id, "name": name, "label": f"{name}: {amount} damage waiting"}
+    if waiting:
+        engine._update_condition_data(target, waiting, data, source_id)
+    else:
+        engine._apply_condition(target, CONDITION, source_id, target.entity_id, expires_on=None, data=data, unavoidable=True)
+
+
+def reduce(engine: Any, target: Any, amount: int, source_id: str) -> int:
+    """Take up to ``amount`` off what waits, and return how much was taken."""
+    left = amount
+    for row in _waiting(target):
+        taken = min(left, row.data["amount"])
+        if taken <= 0:
+            continue
+        left -= taken
+        rest = row.data["amount"] - taken
+        if rest:
+            engine._update_condition_data(target, row, {**row.data, "amount": rest, "label": f"{row.data['name']}: {rest} damage waiting"}, source_id)
+        else:
+            engine._remove_condition_instance(target, row.instance_id, source_id)
+    return amount - left
+
+
+def on_turn_ended(engine: Any, actor: Any) -> None:
+    for row in _waiting(actor):
+        if row.data["due"] > actor.turns_started or not actor.active:
+            continue
+        engine._remove_condition_instance(actor, row.instance_id, row.source_definition_id)
+        engine._commit_damage(actor, row.data["amount"], "UNTYPED", CONDITION, row.data["from"], None, reaction_depth=0,
+                              damage_label=row.data["name"])
