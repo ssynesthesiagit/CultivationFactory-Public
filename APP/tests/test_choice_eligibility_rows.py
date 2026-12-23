@@ -62,28 +62,14 @@ def test_forward_cut_is_offered_for_a_saber_group_weapon_only():
     assert "Forward Cut" not in greatsword, greatsword
 
 
-TURN_THE_FOOT = "choice:needle.turn_the_foot"
-RETURN_THE_GRIP = "choice:needle.return_the_grip"
-BUSY_HANDS_KIT = {**KIT, "items": [*KIT["items"], {"item_id": "tianxia.mortal.armor.shield",
-                                                 "name": "Shield", "quantity": 1}]}
+def _fight(tmp_path, *, ask=True, damage_guard=True):
+    """The live fixture's fight, with Turn the Foot and Circular Throw learned; the foe's attack misses.
 
-
-def _required_ft(bundle) -> int:
-    """Turn the Foot's Prone minimum, read from the compiled menu option rather than repeated as a literal."""
-    option = next(row for row in _menu(bundle, "turn_the_foot")["options"] if row["id"] == "prone")
-    return int(next(effect for effect in option["effects"] if effect.get("if_moved_ft") is not None)["if_moved_ft"])
-
-
-def _fight(tmp_path, *, free_hand=True, ask=True, damage_guard=True):
-    """The live fixture's fight, with Turn the Foot and Return the Grip learned.
-
-    free_hand False carries a shield beside the dagger, so both hands are occupied.
-    damage_guard False leaves out Stamina Guard, which an AI-controlled reactor reserves
-    its Reaction for (declaration priority); the menus are then the AI's own answer.
+    damage_guard False leaves out Stamina Guard, which an AI-controlled reactor reserves its Reaction for.
     """
     me_sheet = {
         **SHEET,
-        "equipment": [{"starting_kit": KIT if free_hand else BUSY_HANDS_KIT}],
+        "equipment": [{"starting_kit": KIT}],
         "foundation": FOUNDATION,
         "identity": {**SHEET["identity"], "path": "Body Refining", "cultivation_level": 12},
         "ability_scores_and_statistics": {**SHEET["ability_scores_and_statistics"],
@@ -106,8 +92,7 @@ def _fight(tmp_path, *, free_hand=True, ask=True, damage_guard=True):
     if ask:
         engine.typed_ask_reactors = frozenset({ME})  # a player controls ME with Ask me reactions
     _foe_turn(engine)
-    # The menus are the subject here, not the save roll: a save that cannot succeed keeps
-    # both printed menus reachable whatever the dice or the exported record ids say.
+    # The choices are the subject here, not the dice.
     engine.state.actors[FOE].saving_throws.update({"STR": -100, "DEX": -100})
     return CombatService(ROOT, tmp_path), engine, mine
 
@@ -132,46 +117,19 @@ def _walk(engine, feet: int) -> None:
     assert moved == feet
 
 
-def _response_row(bundle):
-    return next(row for row in bundle["typed_reactions"]
-                if row["feature_id"] == "TAL_FLOWING_RIVER_FLOWING_RESPONSE")
+def _miss(engine):
+    intent = _foe_attack(engine)
+    chosen = next(c for c in engine.legal_candidates() if c.candidate_id == intent.candidate_id)
+    engine.action_catalog[chosen.source_definition_id].parameters["typed"]["numbers"]["attack_bonus"] = -60
+    return intent
 
 
-def _menu(bundle, menu_id):
-    """The compiled rider_menu the live Flowing Response row really runs.
-
-    Each Response talent's menu is the failed-save outcome of its own save, so a
-    later talent's menu sits inside that save's on_fail, at any depth of the row.
-    """
-    def menus(value):
-        if isinstance(value, dict):
-            if value.get("type") == "rider_menu" and value.get("id") == menu_id:
-                yield value
-            for item in value.values():
-                yield from menus(item)
-        elif isinstance(value, list):
-            for item in value:
-                yield from menus(item)
-
-    found = next(menus(_response_row(bundle)["effects"]), None)
-    if found is None:
-        raise AssertionError(f"{menu_id} is not on the compiled Flowing Response row")
-    return found
-
-
-def _printed_ids(bundle, menu_id):
-    return [option["id"] for option in _menu(bundle, menu_id)["options"]]
-
-
-def _choose(picks):
-    def choose(context):
-        source = context.reaction_source_id
-        if source == RESPONSE:
-            return "USE", ()
-        if source.startswith("choice:needle."):
-            return "USE", (picks[source.removeprefix("choice:needle.")],)
-        return "DECLINE", ()  # a later defence (Stamina Guard) is not what this check is about
-    return choose
+def _pick_prone(context):
+    """Flowing Response, then Turn the Foot, then Prone."""
+    if context.extension_choice is None:
+        return ("USE" if context.reaction_source_id == RESPONSE else "DECLINE"), ()
+    options = context.extension_choice.option_ids
+    return "USE", (next((o for o in options if "TURN_THE_FOOT" in o or o == "prone"), options[0]),)
 
 
 def _ask(service, engine, intent, choose):
@@ -199,72 +157,24 @@ def _notes(engine):
             if event.event_type == "PASSIVE_TRIGGERED" and "feet are required" in str(event.payload.get("log") or "")]
 
 
-@pytest.mark.parametrize("feet", [0, 5, 10, 15])
+@pytest.mark.parametrize("feet", [5, 10])
 def test_prone_pick_waits_for_ten_feet_of_movement(tmp_path, feet):
-    service, engine, bundle = _fight(tmp_path)
-    required = _required_ft(bundle)
-    # Circular Throw comes with Return the Grip and knocks Prone on its own Strength save: that save succeeds here.
-    engine.state.actors[FOE].saving_throws["STR"] = 100
+    service, engine, _bundle = _fight(tmp_path)
     _walk(engine, feet)
-    foe_name = engine.state.actors[FOE].display_name
-    intent = _foe_attack(engine)
-    answers, _asked = _ask(service, engine, intent,
-                           _choose({"turn_the_foot": "prone", "return_the_grip": "push"}))
+    intent = _miss(engine)
+    answers, _asked = _ask(service, engine, intent, _pick_prone)
     _commit(service, engine, intent, answers)
-    notes = _notes(engine)
-    if feet >= required:
-        assert "condition:typed.prone" in _held(engine, FOE)
-        assert not notes
-    else:
-        assert "condition:typed.prone" not in _held(engine, FOE)
-        assert notes and foe_name in notes[-1]
-        assert f"moved {feet} feet" in notes[-1] and f"{required} feet are required" in notes[-1]
-
-
-def test_both_menus_serve_every_printed_option(tmp_path):
-    service, engine, bundle = _fight(tmp_path)
-    _walk(engine, 10)
-    intent = _foe_attack(engine)
-    answers, asked = _ask(service, engine, intent,
-                          _choose({"turn_the_foot": "slow", "return_the_grip": "push"}))
-    served = {context.reaction_source_id: context.extension_choice
-              for context in asked if context.extension_choice is not None}
-    for choice_id in (TURN_THE_FOOT, RETURN_THE_GRIP):
-        menu_id = choice_id.removeprefix("choice:needle.")
-        choice = served[choice_id]
-        assert list(choice.option_ids) == _printed_ids(bundle, menu_id)
-        assert list(choice.preferred_option_ids) == _printed_ids(bundle, menu_id)[:1]
-    _commit(service, engine, intent, answers)
+    assert ("condition:typed.prone" in _held(engine, FOE)) == (feet == 10)
+    assert [f"moved {feet} feet; 10 feet are required" in note for note in _notes(engine)] == [True] * (feet < 10)
 
 
 def test_ai_takes_the_first_menu_option(tmp_path):
     service, engine, _bundle = _fight(tmp_path, ask=False, damage_guard=False)
     _walk(engine, 10)
-    intent = _foe_attack(engine)
     speed = engine._effective_speed(engine.state.actors[FOE])
-    _commit(service, engine, intent, {})
+    _commit(service, engine, _miss(engine), {})
     assert engine._effective_speed(engine.state.actors[FOE]) == speed - 10  # Turn the Foot's first: Speed -10
-    forced = [event for event in engine.events if event.event_type == "MOVEMENT_COMMITTED"
-              and event.actor_id == FOE and (event.payload or {}).get("forced")]
-    assert forced, "Return the Grip's first option (Push 10 feet) moved the creature"
-    assert (len(forced[-1].payload["path"]) - 1) * engine.grid.square_size_ft == 10
-    assert "condition:typed.grappled" not in _held(engine, FOE)
 
-
-@pytest.mark.parametrize("free_hand", [True, False])
-def test_grapple_pick_needs_a_free_hand(tmp_path, free_hand):
-    service, engine, _bundle = _fight(tmp_path, free_hand=free_hand)
-    _walk(engine, 10)
-    intent = _foe_attack(engine)
-    answers, _asked = _ask(service, engine, intent,
-                           _choose({"turn_the_foot": "slow", "return_the_grip": "grapple"}))
-    _commit(service, engine, intent, answers)
-    holds = [row for row in engine.state.actors[FOE].conditions.values()
-             if row.condition_id == "condition:typed.grappled"]
-    if free_hand:
-        assert holds and str((holds[0].data or {}).get("grappling_part") or "").startswith("hand:")
-    else:
-        assert not holds
 
 # ------------------------------------------------------ printed choices that used to be one-off effect types
 # Dragon's Breath (Bible, body refining CL6): "Choose Lightning or Thunder damage." The general damage

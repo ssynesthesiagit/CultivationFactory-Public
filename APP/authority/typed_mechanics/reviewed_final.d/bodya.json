@@ -275,6 +275,15 @@
        "mark": "Battered",
        "applies_to": "target",
        "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Exertion",
+       "group": "Exertion",
+       "count": 3,
+       "result": "was hit",
+       "options": [],
+       "free": true
       }
      ],
      "on_miss": [],
@@ -302,7 +311,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

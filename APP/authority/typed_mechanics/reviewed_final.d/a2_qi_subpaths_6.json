@@ -6,25 +6,34 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "effects": [],
    "text_sha256": "0f862a1c9b2d668dd2072b522a8dabc8b5cde0646e419e8db888811faeb28188",
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "RIDERS_ONLY"
+   "cost": null,
+   "duration": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
   },
   "tianxia.subpath.qi.culinary_cultivator.feature.sealed_field_rations": {
    "text_sha256": "9f2a37a631418c84cd52119006d5a23711c84c1d49cc63462706bde056903aa9",
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "modifies": null
    },
    "effects": [],
    "options": [
@@ -33,42 +42,299 @@
      "effects": [
       {
        "type": "healing",
-       "applies_to": "target",
+       "applies_to": "self",
+       "formula": "key_ability_modifier",
        "dice": {
         "count": 2,
         "sides": 8
-       },
-       "formula": "key_ability_modifier",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3432",
-       "origin": "reviewed"
+       }
       }
-     ]
+     ],
+     "target": {
+      "kind": "self"
+     }
     },
     {
      "label": "Fortifying Ration",
      "effects": [
       {
        "type": "temp_hp",
-       "applies_to": "target",
+       "applies_to": "self",
+       "formula": "key_ability_modifier",
        "dice": {
         "count": 2,
         "sides": 8
-       },
-       "formula": "key_ability_modifier",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3432",
-       "origin": "reviewed"
+       }
       }
-     ]
+     ],
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "label": "Bitter Ration",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "self",
+       "conditions": [
+        "poisoned",
+        "diseased"
+       ],
+       "count": 1,
+       "advantage": true
+      }
+     ],
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "label": "Courage Ration",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "self",
+       "conditions": [
+        "frightened"
+       ],
+       "count": 1,
+       "advantage": true
+      }
+     ],
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "label": "Marching Ration",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 15,
+       "no_opportunity_attacks": true
+      },
+      {
+       "type": "condition",
+       "condition": "marching_ration",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "condition_data": {
+        "label": "Ignores difficult terrain",
+        "rule": {
+         "ignore_difficult": true
+        }
+       }
+      }
+     ],
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "label": "Bracing Ration",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "its next Strength, Constitution or death saving throw",
+       "duration": "until_end_of_next_turn",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "STR",
+         "CON"
+        ]
+       }
+      }
+     ],
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "label": "Give a Restorative Ration",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       }
+      }
+     ],
+     "activation": {
+      "economy": "action"
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "kind": "ally_or_self"
+     }
+    },
+    {
+     "label": "Give a Fortifying Ration",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       }
+      }
+     ],
+     "activation": {
+      "economy": "action"
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "kind": "ally_or_self"
+     }
+    },
+    {
+     "label": "Give a Bitter Ration",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "target",
+       "conditions": [
+        "poisoned",
+        "diseased"
+       ],
+       "count": 1,
+       "advantage": true
+      }
+     ],
+     "activation": {
+      "economy": "action"
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "kind": "ally_or_self"
+     }
+    },
+    {
+     "label": "Give a Courage Ration",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "target",
+       "conditions": [
+        "frightened"
+       ],
+       "count": 1,
+       "advantage": true
+      }
+     ],
+     "activation": {
+      "economy": "action"
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "kind": "ally_or_self"
+     }
+    },
+    {
+     "label": "Give a Marching Ration",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 15,
+       "no_opportunity_attacks": true
+      },
+      {
+       "type": "condition",
+       "condition": "marching_ration",
+       "applies_to": "target",
+       "duration": "until_end_of_turn",
+       "condition_data": {
+        "label": "Ignores difficult terrain",
+        "rule": {
+         "ignore_difficult": true
+        }
+       }
+      }
+     ],
+     "activation": {
+      "economy": "action"
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "kind": "ally_or_self"
+     }
+    },
+    {
+     "label": "Give a Bracing Ration",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "on": "its next Strength, Constitution or death saving throw",
+       "duration": "until_end_of_next_turn",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "STR",
+         "CON"
+        ]
+       }
+      }
+     ],
+     "activation": {
+      "economy": "action"
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "kind": "ally_or_self"
+     }
     }
    ],
    "modifier": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "sealed_field_ration",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "self"
+   },
+   "use_limit": "once_per_turn"
   }
  }
 }

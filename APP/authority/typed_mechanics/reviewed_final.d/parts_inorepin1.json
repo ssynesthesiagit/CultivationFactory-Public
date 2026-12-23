@@ -22,7 +22,7 @@
    "area": {
     "shape": "sphere",
     "size_ft": 300,
-    "centered_on_self": false
+    "centered_on_self": true
    },
    "duration": {
     "kind": "minutes",
@@ -31,12 +31,267 @@
    },
    "effects": [
     {
-     "type": "ac_bonus",
-     "applies_to": "allies_in_area",
-     "amount": 2
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "inside": [
+      {
+       "id": "diagram_keyed",
+       "who": "ally",
+       "name": "Heaven and Earth Become the Diagram",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 2
+        }
+       ],
+       "reading": "Keyed allies inside have +2 AC."
+      },
+      {
+       "id": "diagram_sealed",
+       "who": "hostile",
+       "name": "Heaven and Earth Become the Diagram",
+       "reading": "Teleporting or leaving takes a Charisma save.",
+       "rule": {
+        "teleport_save": {
+         "ability": "CHA"
+        },
+        "save_to_cross": {
+         "ability": "cha",
+         "way": "out"
+        }
+       }
+      }
+     ],
+     "profile": {
+      "counts_as": "array"
+     }
+    },
+    {
+     "type": "state",
+     "name": "convergence_ready",
+     "label": "Grand Convergence Pulse unspent",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "state",
+     "name": "array_stands",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "label": "Formation Array"
+    },
+    {
+     "type": "choose_effects",
+     "name": "Pattern Layers",
+     "result": "is inscribed",
+     "added_to": "FORMATIONS_BASE_SET_ARRAY",
+     "count": 4,
+     "lasting": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "array_stands",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "label": "Formation Array"
+    },
+    {
+     "type": "choose_effects",
+     "name": "Pattern Layers",
+     "result": "is inscribed",
+     "added_to": "FORMATIONS_BASE_SET_ARRAY",
+     "count": 4,
+     "lasting": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "array_stands",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "label": "Formation Array"
+    },
+    {
+     "type": "choose_effects",
+     "applies_to": "self",
+     "name": "Pattern Layers",
+     "result": "is inscribed",
+     "added_to": "FORMATIONS_BASE_SET_ARRAY",
+     "count": 4,
+     "lasting": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "array_stands",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "label": "Formation Array"
+    },
+    {
+     "type": "choose_effects",
+     "applies_to": "self",
+     "name": "Pattern Layers",
+     "result": "is inscribed",
+     "added_to": "FORMATIONS_BASE_SET_ARRAY",
+     "count": 4,
+     "lasting": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "array_stands",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "label": "Formation Array"
+    },
+    {
+     "type": "choose_effects",
+     "applies_to": "self",
+     "name": "Pattern Layers",
+     "result": "is inscribed",
+     "added_to": "FORMATIONS_BASE_SET_ARRAY",
+     "count": 4,
+     "lasting": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "diagram_unfolded",
+     "label": "Heaven and Earth Become the Diagram",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "free_use": [
+      {
+       "of": [
+        "Locking Gate",
+        "Sensing Eye",
+        "Veiled Road",
+        "Nourishing Cycle",
+        "Suppressing Vein",
+        "Killing Line",
+        "Binding Array",
+        "Sealing Gate"
+       ],
+       "once": "turn"
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Grand Convergence Pulse",
+     "state": "convergence_ready",
+     "economy": "action",
+     "range": {
+      "kind": "self"
+     },
+     "area": {
+      "shape": "sphere",
+      "size_ft": 300,
+      "centered_on_self": true
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+       "only": true
+      },
+      {
+       "type": "save",
+       "applies_to": "enemies_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 15,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "restrained",
+         "duration": "until_end_of_target_next_turn"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "count": 1,
+         "choose_instance": true,
+         "on_success": "end"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "convergence_spent",
+       "label": "Grand Convergence Pulse spent",
+       "applies_to": "self",
+       "duration": "turn",
+       "ends": [
+        "convergence_ready"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Formation Step",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self",
+      "from_inside": "heaven and earth become the diagram",
+      "lent": true
+     },
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 30,
+       "where": "heaven and earth become the diagram"
+      }
+     ]
+    }
+   ]
   },
   "DEATH_BASE_UNDEAD_SERVANT_REFERENCE_STAT_BLOCKS": {
    "text_sha256": "bd653b7c2482ba80f307e4ec9ed5c878d2cb4d2c318b26f55df0a9af7f93b1eb",
@@ -53,7 +308,7 @@
     "concentration": false
    },
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD": {
    "text_sha256": "3ea45a235a98febae322ef984eac3ed116af82dc38c7de72a2605bcbc3ac0f64",
@@ -105,10 +360,75 @@
        "label": "Body Circuit"
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "mark": "Charged",
+     "while": "conduction_circuit",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Conductive",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
-   "upgrades": []
+   "upgrades": [],
+   "answers": [
+    {
+     "name": "Nerve Circuit",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "You make a save against losing Speed, falling Prone or losing Reactions",
+      "trigger_reading": {
+       "kind": "creature_d20",
+       "rolls": [
+        "save"
+       ],
+       "self_only": true,
+       "includes_self": true,
+       "conditions": [
+        "prone",
+        "speed_reduced",
+        "reaction_denied"
+       ],
+       "where": {
+        "self": "nerve_circuit"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "the triggering save",
+       "duration": "instant",
+       "roll_target": {
+        "kind": "save",
+        "next": true
+       }
+      },
+      {
+       "type": "state",
+       "name": "nerve_spent",
+       "label": "Nerve Circuit: discharged",
+       "duration": "turn",
+       "applies_to": "self",
+       "ends": [
+        "nerve_circuit"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

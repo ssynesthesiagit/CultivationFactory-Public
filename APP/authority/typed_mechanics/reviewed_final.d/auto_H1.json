@@ -10,30 +10,30 @@
    },
    "effects": [
     {
-     "type": "condition",
-     "condition": "auspice_harmonizing_cup",
-     "applies_to": "target",
-     "expires_on": "CONCENTRATION_END",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:98"
+     "type": "state",
+     "name": "auspice_harmonizing_cup",
+     "applies_to": "ally",
+     "duration": "concentration",
+     "label": "Harmonizing Cup"
     }
    ],
    "range": {
-    "feet": 5,
-    "kind": "touch"
+    "kind": "touch",
+    "feet": 5
    },
    "cost": [
     [
      {
+      "resource": "cp",
       "amount": 2,
-      "amount_formula": null,
-      "resource": "cp"
+      "amount_formula": null
      }
     ]
    ],
    "duration": {
+    "kind": "hours",
     "amount": 1,
-    "concentration": true,
-    "kind": "hours"
+    "concentration": true
    },
    "target": {
     "text": "One willing creature"
@@ -50,28 +50,21 @@
    },
    "effects": [
     {
-     "type": "condition",
-     "condition": "auspice_empty_road",
-     "applies_to": "target",
-     "expires_on": "CONCENTRATION_END",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:61"
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saving throws"
-      }
-     },
-     "type": "disadvantage",
-     "applies_to": "target",
-     "on": "saving throws",
+     "type": "state",
+     "name": "auspice_empty_road",
+     "applies_to": "ally",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:61"
+     "label": "Empty Road",
+     "rule": {
+      "save_mode": {
+       "STR": "DISADVANTAGE",
+       "DEX": "DISADVANTAGE",
+       "CON": "DISADVANTAGE",
+       "INT": "DISADVANTAGE",
+       "WIS": "DISADVANTAGE",
+       "CHA": "DISADVANTAGE"
+      }
+     }
     },
     {
      "type": "save_bonus",
@@ -79,27 +72,26 @@
      "flat": 5,
      "formula": "none",
      "against": [],
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:61"
+     "duration": "concentration"
     }
    ],
    "range": {
-    "feet": 5,
-    "kind": "touch"
+    "kind": "touch",
+    "feet": 5
    },
    "cost": [
     [
      {
+      "resource": "cp",
       "amount": 1,
-      "amount_formula": null,
-      "resource": "cp"
+      "amount_formula": null
      }
     ]
    ],
    "duration": {
+    "kind": "hours",
     "amount": 1,
-    "concentration": true,
-    "kind": "hours"
+    "concentration": true
    },
    "target": {
     "text": "One willing creature"

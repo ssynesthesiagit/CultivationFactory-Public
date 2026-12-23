@@ -61,33 +61,58 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.qiweaving.meridian_grammar_counterweave": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "counter_technique",
+     "check": {
+      "name": "Qiweaving Check",
+      "pattern": true,
+      "boost": {
+       "plus": 2,
+       "max_formula": "pb"
+      }
+     }
+    }
+   ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Unweave Pattern",
-     "Qi Bond"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [],
-    "add_range_ft": 30
-   },
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
+    "economy": "reaction",
+    "trigger": "A foe within 60 feet activates a technique",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 60
+    },
+    "trigger_events": [
+     {
+      "kind": "technique_used",
+      "range_ft": 60
+     }
+    ]
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     },
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -96,7 +121,21 @@
    },
    "target": null,
    "text_sha256": "6afa31f2972da57e2b9749dbdcce59f02c8565d8cf6c7cfc4b6feb8eccf306cd",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_QIWEAVING_UNWEAVE_PATTERN",
+      "TAL_QIWEAVING_QI_BOND"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 60
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.qiweaving.stable_modulation_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -206,7 +245,31 @@
     ]
    },
    "text_sha256": "598c99833b24fc3802e92bcb581010c61a38305b44ddbcc693d937dd7cf1fe08",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.qiweaving.foundation_weave_arts#borrowed_modulation"
+     ],
+     "options": [
+      {
+       "label": "Stable Modulation",
+       "effects": [
+        {
+         "type": "advantage",
+         "on": "Concentration saving throws",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "concentration",
+          "next": true
+         },
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.radiance.sovereign_dawn_arts": {
    "effects": [
@@ -564,7 +627,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "7798cfb1bf97a5097331c1d33b27d8a84bcad129647e08102928b4371074da37"
+   "text_sha256": "7798cfb1bf97a5097331c1d33b27d8a84bcad129647e08102928b4371074da37",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.court_of_unshadowed_dawn_domain": {
    "effects": [
@@ -828,7 +892,7 @@
    },
    "target": null,
    "text_sha256": "5fd71b62e54743824fb5aad19eba79a37aa20e70a821d97023cffb59fdb0b98e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.gentle_dawn_purification_action_30_ft_1_cp": {
    "effects": [],
@@ -1063,16 +1127,12 @@
          ]
         },
         {
-         "type": "disadvantage",
+         "type": "ongoing",
+         "condition": "purifying_radiance_glare",
          "applies_to": "target",
          "duration": "until_start_of_your_next_turn",
-         "on": "its attack rolls",
-         "roll_target": {
-          "kind": "attack",
-          "preview": {
-           "group": "attack",
-           "kind": "attack"
-          }
+         "rule": {
+          "attacks_have": "DISADVANTAGE"
          }
         }
        ],
@@ -1116,9 +1176,100 @@
    "effects": [
     {
      "type": "state",
-     "name": "searing_halo",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:54",
-     "origin": "reviewed"
+     "name": "searing_halo"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "RADIANCE_BASE_STRIKE"
+     ],
+     "limit": "once_per_turn",
+     "while": "searing_halo",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "damage_types": [
+        "radiant"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "enemy",
+     "on": "self",
+     "melee": true,
+     "by_within_ft": 5,
+     "to": "actor",
+     "while": "searing_halo",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "formula": "pb"
+      },
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "unclean"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "radiant"
+         ],
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "enemy",
+     "within_ft": 5,
+     "to": "actor",
+     "while": "searing_halo",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "formula": "pb"
+      },
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "unclean"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "radiant"
+         ],
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -1148,10 +1299,15 @@
    },
    "target": null,
    "text_sha256": "a370118c120091e52c5a55411f69055af756e2c80f479daafad847c2df793190",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#sever_the_possessing_shadow": {
    "effects": [
+    {
+     "type": "remove_condition",
+     "condition": "possessed",
+     "applies_to": "target"
+    },
     {
      "type": "end_effect",
      "applies_to": "target",
@@ -1171,7 +1327,9 @@
      "type": "if_creature_kind",
      "kinds": [
       "intruder",
-      "curse source"
+      "curse source",
+      "possession entity",
+      "possessing"
      ],
      "effects": [
       {
@@ -1243,7 +1401,7 @@
     "kind": "any_creature"
    },
    "text_sha256": "c500b60ff82894374642a0d046f1c4f7ac2f6ffdf138b16e5feb76a62f4f3c1f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.solar_flare_aura_action_60_ft_10_ft_radius_1_cp": {
    "effects": [

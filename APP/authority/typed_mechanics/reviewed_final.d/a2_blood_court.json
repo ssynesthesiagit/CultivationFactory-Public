@@ -15,15 +15,38 @@
      "distance_ft": 30,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:105",
      "origin": "model_v2",
      "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Blood Thread",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      },
       {
        "on": [
         "start"
        ],
        "who": "hostile",
        "effects": [
+        {
+         "type": "mark",
+         "mark": "Blood Thread",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        },
         {
          "type": "save",
          "applies_to": "enemies_in_area",
@@ -51,11 +74,9 @@
               "necrotic"
              ],
              "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:108",
              "origin": "reviewed"
             }
            ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:108",
            "origin": "reviewed"
           },
           {
@@ -74,7 +95,6 @@
             "necrotic"
            ],
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:108",
            "origin": "reviewed"
           },
           {
@@ -83,7 +103,6 @@
            "amount": "none",
            "duration": "until_start_of_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:108",
            "origin": "reviewed"
           }
          ],
@@ -93,7 +112,6 @@
            "origin": "reviewed"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:108",
          "origin": "reviewed"
         }
        ]
@@ -114,7 +132,41 @@
        }
       }
      ],
-     "recipient_text": "enemies starting their turn inside make a Constitution save or take **`3d8` Necrotic damage** (`4d8` if Bloodied) and **cannot regain HP** until their next turn (half damage on success)"
+     "recipient_text": "enemies starting their turn inside make a Constitution save or take **`3d8` Necrotic damage** (`4d8` if Bloodied) and **cannot regain HP** until their next turn (half damage on success)",
+     "follows_owner": true,
+     "holds_marks": [
+      "Blood Thread"
+     ]
+    },
+    {
+     "type": "mark",
+     "mark": "Blood Thread",
+     "applies_to": "enemies_in_area",
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
+    },
+    {
+     "type": "state",
+     "name": "crimson_court",
+     "applies_to": "self",
+     "duration": "concentration",
+     "label": "Crimson Court"
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "on": "team",
+     "within_ft": 30,
+     "while": "crimson_court",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
     }
    ],
    "activation": {
@@ -157,7 +209,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

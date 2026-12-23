@@ -13,7 +13,7 @@ Who uses it:
   * combat/ext/contests.py -- ``select_check``, so a defender picking between several printed
     DC alternatives ranks them, and combat/ext/contests.py's own prompt names the one used.
 
-Four bases, all read from the defender's own sealed numbers (``combat/ext/needle.numbers_of``
+Five bases, all read from the defender's own sealed numbers (``combat/ext/needle.numbers_of``
 -- the compiled numbers that survive a table commit and reload):
   ``save_dc``      the creature's own Save DC: the Save DC its sheet records, else
                    8 + Proficiency Bonus + Key Ability modifier.
@@ -22,7 +22,9 @@ Four bases, all read from the defender's own sealed numbers (``combat/ext/needle
   ``Aspect``      the same 8 + Proficiency Bonus + Key Ability modifier, because a named
                    Aspect's talent casts from the Key Ability too; it can differ from
                    ``save_dc`` only where a sheet records a Save DC of its own.
+  ``strength``     8 + Proficiency Bonus + Strength modifier: a Shove.
   ``ten_plus_pb``  10 + Proficiency Bonus: how hard the creature is to read (Analyze).
+  ``passive_perception``  10 + Wisdom (Perception): what a creature that does not notice the attempt answers with.
 
 A creature with no compiled numbers falls back to Proficiency Bonus + 2, the same default
 combat/ext/needle.py uses. This is a pure query: it reads no state, writes none, and rolls
@@ -36,7 +38,7 @@ from typing import Any
 from .sheet_fields import published_total
 
 # The printed names a typed row may use for a target check. Unknown names read as "own Save DC".
-BASES = ("save_dc", "cultivation", "aspect", "ten_plus_pb")
+BASES = ("save_dc", "cultivation", "aspect", "ten_plus_pb", "strength", "passive_perception")
 DEFAULT = "save_dc"
 
 
@@ -49,7 +51,7 @@ def numbers(engine: Any, actor: Any) -> dict[str, Any]:
 
 def save_dc(engine: Any, actor: Any, basis: str = DEFAULT, *, aspect_id: str | None = None) -> int:
     """The number a check is compared against for this printed basis (see the module docstring)."""
-    from .ability_checks import key_modifier
+    from .ability_checks import ability_modifier, key_modifier
 
     # No engine provider names a per-Aspect Save DC (STRIPALL); ``aspect_id``
     # stays accepted, and every basis uses the historical formula.
@@ -57,8 +59,14 @@ def save_dc(engine: Any, actor: Any, basis: str = DEFAULT, *, aspect_id: str | N
     pb = published_total(sealed.get("pb") if sealed.get("pb") is not None else getattr(actor, "proficiency_bonus", None), default=2)
     if str(basis) == "ac":
         return published_total(getattr(actor, "armor_class", None), default=10)
+    if str(basis) == "passive_perception":
+        from .ability_checks import ordinary_check_bonus, passive_score
+
+        return passive_score(ordinary_check_bonus(engine, actor, "WIS", "Perception", numbers=sealed) or 0)
     if str(basis) == "ten_plus_pb":
         return 10 + pb
+    if str(basis) == "strength":
+        return 8 + pb + ability_modifier(actor, "STR", engine=engine, numbers=sealed)
     formula = 8 + pb + key_modifier(engine, actor, numbers=sealed)
     if str(basis) in ("cultivation", "aspect"):
         return formula

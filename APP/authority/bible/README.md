@@ -13,7 +13,7 @@ This repository is the **single source of truth** for the Tianxia tabletop RPG a
 
 | Book | Folder | Compiled Output | Scope & Authoritative Coverage | Status |
 |---|---|---|---|---|
-| **Book 1: Cultivator's Handbook** | `01_cultivators_handbook/` | `compiled/CULTIVATORS_HANDBOOK.md` | 16 chapters: core rules, creation, 3 Paths, CL 1–20 progression, combat, flight/3D battlefields, manuals & forged techniques, economy & wealth, exploration/sects, **31 Backgrounds**, **50 Origin Insights** | Complete |
+| **Book 1: Cultivator's Handbook** | `01_cultivators_handbook/` | `compiled/CULTIVATORS_HANDBOOK.md` | 16 chapters: core rules, creation, 3 Paths, CL 1–20 progression, combat, flight/3D battlefields, manuals & forged techniques, economy & wealth, exploration/sects, **43 Backgrounds**, **74 Origin Insights** | Complete |
 | **Book 2: Aspects of the Dao** | `02_aspects_of_the_dao/` | `compiled/ASPECTS_OF_THE_DAO.md` | Shared Aspect rules, Path access, Dao Profiles, and **all 85 rebalanced Aspects** (`01_air.md`–`85_yin.md`) | Complete |
 | **Book 3: Paths & Subpaths Compendium** | `03_paths_and_subpaths/` | `compiled/PATHS_AND_SUBPATHS.md` | Subpath rules, **42 Body Refining Subpaths** (+ Body Variants), **80 Qi Cultivation Subpaths**, **34 Spirit Awakening Traditions**, and Bonded Companions | Complete |
 | **Book 4: Cultivation Methods & Foundations** | `04_methods_and_foundations/` | `compiled/METHODS_AND_FOUNDATIONS.md` | Method rules & AP routing, **all 102 Cultivation Methods**, and **all 30 Authoritative Foundations** | Complete |

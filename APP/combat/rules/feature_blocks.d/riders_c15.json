@@ -24,12 +24,32 @@
   },
   "tianxia.talent.scoundrel.sovereign_of_ten_thousand_empty_sleeves_sovereign_form": {
    "block": "reaction_economy",
+   "keeps_compiling": true,
+   "while_state": "sovereign_of_ten_thousand_empty_sleeves",
+   "name": "Sovereign of Ten Thousand Empty Sleeves",
    "grant": "extra",
    "covers": {
     "aspect": "tianxia.aspect.scoundrel"
    },
-   "while_state": "sovereign_of_ten_thousand_empty_sleeves",
-   "name": "Sovereign of Ten Thousand Empty Sleeves"
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Laughing Smoke",
+       "rolls": [
+        "attack"
+       ],
+       "who": "enemy",
+       "when": "hit",
+       "op": "disadvantage",
+       "while": "sovereign_of_ten_thousand_empty_sleeves",
+       "under_passive": "Sleight of Hand"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.drunken_style.sovereign_chaos_step_grandmaster_martial_tempo_apex": {
    "block": "reaction_economy",
@@ -74,15 +94,6 @@
    "while_state": "no_center_under_heaven",
    "name": "No Center Under Heaven"
   },
-  "tianxia.talent.jester.court_of_words_without_offense_martial_domain": {
-   "block": "reaction_economy",
-   "grant": "free",
-   "covers": {
-    "punchline": true
-   },
-   "while_state": "court_of_words_without_offense",
-   "name": "Court of Words Without Offense"
-  },
   "tianxia.talent.jester.recluse_at_court_incarnation_court_trickster_apex": {
    "block": "reaction_economy",
    "grant": "free",
@@ -90,7 +101,27 @@
     "punchline": true
    },
    "while_state": "recluse_at_court_incarnation",
-   "name": "Recluse-at-Court Incarnation"
+   "name": "Recluse-at-Court Incarnation",
+   "also": [
+    {
+     "block": "weapon_training",
+     "groups": [
+      "improvised"
+     ],
+     "in_state": {
+      "name": "recluse_at_court_incarnation",
+      "dice": [
+       5,
+       8
+      ],
+      "damage_types": [
+       "psychic",
+       "bludgeoning"
+      ]
+     },
+     "keeps_compiling": true
+    }
+   ]
   },
   "tianxia.talent.fate.fate_sovereign_incarnation_court_authority_apex": {
    "block": "reaction_economy",
@@ -123,26 +154,6 @@
     "DISADVANTAGE:obscured"
    ],
    "range_ft": 30
-  },
-  "tianxia.talent.force.returning_impact_counter_augment": {
-   "block": "reaction_economy",
-   "grant": "free",
-   "covers": {
-    "features": [
-     "tianxia.talent.force.returning_impact_counter_augment"
-    ]
-   },
-   "name": "Returning Impact"
-  },
-  "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds": {
-   "block": "reaction_economy",
-   "grant": "free",
-   "covers": {
-    "features": [
-     "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds"
-    ]
-   },
-   "name": "Ten Thousand Rebounds"
   }
  }
 }

@@ -4,14 +4,15 @@
   "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#independent_counsel": {
    "text_sha256": "6ff3f3b814ebdc854d85c5c78afe24b7d2118170caa43a9496f8f2c6ab6eaf5a",
    "activation": {
-    "economy": "passive"
+    "economy": "passive",
+    "trigger": null,
+    "trigger_kind": null,
+    "requirement": null,
+    "source": "printed",
+    "modifies": null
    },
-   "cost": [],
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "cost": null,
+   "duration": null,
    "range": null,
    "area": null,
    "target": null,
@@ -21,7 +22,7 @@
    "use_limit": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.ethical-exorcist": {
    "text_sha256": "7c2d148d05c3055bee5ecd13910b9ed5f2636aae7d1e72c6bb1e2d2649e58a53",

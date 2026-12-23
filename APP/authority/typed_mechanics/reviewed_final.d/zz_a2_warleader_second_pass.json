@@ -27,29 +27,50 @@
    "automation_coverage": "RIDERS_ONLY"
   },
   "insight.standard-bearer-adept": {
-   "text_sha256": "d4ca51525b9a15960fdfbf95bbadd7f8321e38754d3965426f4c2983d12fda57",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": [],
-   "modifier": null,
-   "automation_coverage": "RIDERS_ONLY",
    "range": null,
    "area": null,
-   "use_limit": null,
-   "target": null,
-   "after": null,
-   "min_cp_cost": null,
    "cost": [],
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
-   }
+   },
+   "target": null,
+   "after": null,
+   "options": [],
+   "min_cp_cost": null,
+   "text_sha256": "d4ca51525b9a15960fdfbf95bbadd7f8321e38754d3965426f4c2983d12fda57",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "WARLEADER_BASE_SET_THE_STANDARD"
+     ],
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "ally",
+       "range_ft": 60,
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "insight.voice-that-carries": {
    "effects": [],

@@ -802,7 +802,6 @@ class CharacterBuilderService:
                     choice["unavailable_reason"] = ORIGIN_PROFICIENCY_UNTYPED_REASON
         background_authority = authority.backgrounds
         route_authority_by_id: dict[str, dict[str, Any]] = {}
-        insight_authority_by_id: dict[str, dict[str, Any]] = {}
         insight_authority_by_name: dict[str, list[dict[str, Any]]] = {}
         for background_id, background in background_authority.items():
             exact = authority.background_route_authority.get(background_id, {})
@@ -815,7 +814,6 @@ class CharacterBuilderService:
                     **deepcopy(insight), "background_id": background_id,
                     "background_source": deepcopy(background.get("source") or {}),
                 }
-                insight_authority_by_id[insight["origin_insight_choice_id"]] = enriched_insight
                 insight_authority_by_name.setdefault(
                     _normalized_visible_name(insight["display_name"]), []
                 ).append(enriched_insight)
@@ -825,11 +823,7 @@ class CharacterBuilderService:
         ) -> None:
             """Attach the dedicated Background-Origin authority to its canonical choice.
 
-            The background pack stores one canonical Origin record per visible
-            name, while the route authority stores background-specific option
-            IDs.  The owner surface must retain the canonical choice identity
-            and expose every exact background binding without conflating that
-            route identity with an ordinary Insight preference.
+            It names every Background that suggests the Insight. Any Background may take any of them.
             """
             if not exact_insights:
                 return
@@ -896,9 +890,6 @@ class CharacterBuilderService:
         if origin_insight_category is not None:
             for choice in origin_insight_category.get("choices", []):
                 exact_insights = insight_authority_by_name.get(_normalized_visible_name(choice["name"]), [])
-                exact_by_route_id = insight_authority_by_id.get(choice["choice_id"])
-                if exact_by_route_id is not None and exact_by_route_id not in exact_insights:
-                    exact_insights = [exact_by_route_id, *exact_insights]
                 decorate_background_origin_choice(choice, exact_insights)
 
         insight_category = by_slot.get("insight_priorities")
@@ -1341,12 +1332,12 @@ class CharacterBuilderService:
         if background_ids:
             background = selected_choices[background_ids[0]]
             allowed = set(background.get("related_choice_ids") or [])
-            for slot_id in ("background_aspect_choice", "background_talent_choice", "origin_insight_choice"):
+            for slot_id in ("background_aspect_choice", "background_talent_choice"):
                 incompatible = [choice_id for choice_id in normalized.get(slot_id, []) if choice_id not in allowed]
                 if incompatible:
                     raise FoundryError(
                         "CHARACTER_SHEET_BACKGROUND_CHOICE_MISMATCH",
-                        "That Background does not offer the selected Aspect, Talent, or Origin Insight.",
+                        "That Background does not offer the selected Aspect or Talent.",
                         details={"background_id": background_ids[0], "category": slot_id, "choice_ids": incompatible},
                     )
         aspect_ids = normalized.get("background_aspect_choice", [])

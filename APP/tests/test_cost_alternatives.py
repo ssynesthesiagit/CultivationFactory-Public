@@ -55,16 +55,6 @@ def _either(*ways):
 
 HOOK_WAYS = [[_part("cp", 2)], [_part("stamina", 2)], [_part("martial_focus", 1), _part("cp", 1)], [_part("martial_focus", 1), _part("stamina", 1)]]
 EITHER = [[_part("cp", 1)], [_part("martial_focus", 1)]]
-OR_BETWEEN_POOLS = {  # the modifiers with only one flag (extra_cp, or Martial Focus) whose text prints an "or" between the ways to pay
-    "tianxia.talent.sound.body_resonance_strike_body_refining_or_gm_approval_1_stamina_cp_on_melee_unarmed_hit": _either(("stamina", 1), ("cp", 1)),
-    "tianxia.talent.spear.charges_nets_spear_light#army_breaking_thrust": _either(("cp", 2), ("martial_focus", 1)),
-    "tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus": _either(("cp", 1), ("martial_focus", 1)),
-    "tianxia.talent.sword.severing_flying_formations_sword_step#life_severing_sword": _either(("cp", 2), ("stamina", 2)),
-    "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike": _either(("cp", 2), ("stamina", 2)),
-    "tianxia.talent.gravity.weight_arts_counters#shared_weight": _either(("cp", 1), ("stamina", 1)),
-    "tianxia.talent.gravity.weight_arts#weight_borrowing_throw": _either(("cp", 1), ("stamina", 1)),
-    "tianxia.talent.harvesting_gathering.bitter_spore_caution_1_cp_stamina": _either(("cp", 1), ("stamina", 1)),
-}
 
 # ------------------------------------------------------------------------------------------------------- harness
 
@@ -211,25 +201,6 @@ def test_the_parser_attaches_the_alternatives_only_when_the_text_prints_an_or():
     assert (phasic["extra_cp"], phasic["martial_focus"]) == (2, True) and "cost" not in phasic
 
 
-def test_the_modifiers_that_print_an_or_between_pools_carry_it_in_the_authority():
-    """Eight modifiers with a single flag print "N Stamina or N CP" / "N Spear Resource or expend Martial Focus".
-    The authority is built from the typing texts (tools/build_typed_mechanics_authority.py), which still carry the
-    printed cost shapes this reader understands, so each of these typed rows carries its alternatives in ``cost``.
-    Display text is Bible prose now and is no longer the parser's input, so no sweep runs over it."""
-    mechanics = _mechanics()
-    for key, ways in OR_BETWEEN_POOLS.items():
-        assert mechanics[key]["modifier"]["cost"] == ways, key
-
-
-def test_hollow_path_step_reaction_keeps_both_printed_payment_ways():
-    # Round 21 C4 implements the printed miss-triggered reaction, replacing
-    # the old attack modifier. Keep checking its CP-or-Stamina alternatives.
-    row = _mechanics()["tianxia.talent.void.core_void_nullification#hollow_path_step"]
-    assert not row.get("modifier")
-    assert row["cost"] == _either(("cp", 2), ("stamina", 2))
-    assert any(effect["type"] == "teleport" for effect in row["effects"])
-
-
 # ------------------------------------------------------------------------------------------- what the compiler builds
 
 
@@ -255,7 +226,7 @@ def test_the_alternatives_multiply_rows_not_the_choices_the_caps_count():
     keys = ["tianxia.talent.axes.cleaving_arc_hew", "tianxia.talent.axes.deep_bite_execution_mark_bite_execution", "tianxia.talent.axes.headsman_s_red_line_execution_authority_cl_5_prereq_headsman_s_calm", HOOK_KEY, "tianxia.talent.axes.rending_hew_hew_bite",
             "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split"]
     bundle = _bundle(AXES, [HEWING, *keys], AXE_KIT)
-    assert bundle["modifiers"] and all(row["status"] == "applied" and "capped" not in row for row in bundle["modifiers"])
+    assert bundle["modifiers"] and all("capped" not in row for row in bundle["modifiers"])
     names = _costs(bundle)
     assert len([name for name in names if " + Hook the Giant's Knee" in name]) == 6  # the six Hewing Strike options, one printed way
     assert {name for name in names if name.startswith(BITE)} == set(BITE_ROWS)

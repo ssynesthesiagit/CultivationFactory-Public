@@ -149,7 +149,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "reaction",
     "source": "reviewed_final",
@@ -172,8 +172,13 @@
    "text_sha256": "aaf4e35c8aef10f139335e09a4b57d3154d0aea8a438a426efc8a12285385a55",
    "effects": [
     {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 120
+    },
+    {
      "type": "redirect_damage_to_self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:120"
+     "half": true
     },
     {
      "type": "damage",
@@ -184,21 +189,33 @@
      },
      "damage_types": [
       "lightning"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:120"
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "reaction",
     "source": "reviewed_final",
-    "trigger": "A ranged attack or technique is aimed at an ally",
+    "trigger": "A ranged attack or technique hurts an ally",
     "trigger_events": [
      {
       "kind": "ally_damaged",
       "range_ft": 120
      }
+    ],
+    "trigger_reading": [
+     {
+      "kind": "ally_damaged",
+      "range_ft": 120,
+      "where": {
+       "melee": false
+      }
+     }
     ]
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
    }
   },
   "tianxia.talent.the_piercing_needle.guard_thrust_arts#flash_point_lunge": {
@@ -208,8 +225,7 @@
      "type": "move_then_attack",
      "distance_ft": 30,
      "no_oa": true,
-     "weapon_attack": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+     "weapon_attack": true
     },
     {
      "type": "if_moved",
@@ -227,8 +243,7 @@
          "kind": "attack",
          "group": "attack"
         }
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+       }
       }
      ]
     },
@@ -240,46 +255,7 @@
       {
        "type": "damage",
        "applies_to": "target",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
-      },
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "sides": 6
-       },
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         6
-        ],
-        [
-         5,
-         9,
-         2,
-         6
-        ],
-        [
-         10,
-         14,
-         3,
-         6
-        ],
-        [
-         15,
-         20,
-         4,
-         6
-        ]
-       ],
-       "damage_types": [
-        "piercing"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+       "weapon_damage": true
       },
       {
        "type": "if_moved",
@@ -294,15 +270,12 @@
          },
          "damage_types": [
           "piercing"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+         ]
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+       ]
       }
      ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+     "on_miss": []
     }
    ],
    "automation_coverage": "FULL",
@@ -323,43 +296,6 @@
        "type": "damage",
        "applies_to": "target",
        "weapon_damage": true
-      },
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "sides": 6
-       },
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         6
-        ],
-        [
-         5,
-         9,
-         2,
-         6
-        ],
-        [
-         10,
-         14,
-         3,
-         6
-        ],
-        [
-         15,
-         20,
-         4,
-         6
-        ]
-       ],
-       "damage_types": [
-        "piercing"
-       ]
       }
      ],
      "on_miss": []
@@ -431,13 +367,13 @@
     {
      "type": "attack",
      "attack_kind": "cultivation_ranged",
+     "strike_with": "weapon",
      "count": 1,
      "on_hit": [
       {
        "type": "damage",
        "applies_to": "target",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:107"
+       "weapon_damage": true
       },
       {
        "type": "damage",
@@ -474,43 +410,33 @@
        ],
        "damage_types": [
         "piercing"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:107"
+       ]
       },
       {
        "type": "save",
        "ability": "con",
        "dc": "technique_save_dc",
        "applies_to": "target",
+       "harmful": true,
        "on_fail": [
         {
          "type": "disadvantage",
-         "applies_to": "target",
-         "on": "the triggering attack",
-         "duration": "until_end_of_turn",
+         "roll": "triggering_attack",
          "roll_target": {
-          "kind": "attack",
-          "next": true,
-          "preview": {
-           "kind": "attack",
-           "group": "attack"
-          }
-         }
+          "kind": "attack"
+         },
+         "applies_to": "target"
         },
         {
          "type": "lose_concentration",
          "applies_to": "target"
         }
-       ],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:107"
+       ]
       }
-     ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:107"
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -541,11 +467,17 @@
     {
      "type": "teleport",
      "applies_to": "self",
-     "distance_ft": 25,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:107"
+     "distance_ft": 25
+    },
+    {
+     "type": "state",
+     "name": "phantom_feint",
+     "applies_to": "self",
+     "expires_on": "END_OF_CURRENT_TURN"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "target": null
   },
   "tianxia.talent.the_piercing_needle.core_needle_arts#seven_star_piercing_line": {
    "text_sha256": "8f50e5b848f84a63bc850121b83ae774f25222ae435600244137e0b735a3ea93",
@@ -654,30 +586,57 @@
    "text_sha256": "6733b741066cd6f96186e2c2aa88eda7e46d7cdd27fc37157bc6846e6f85ca7c",
    "effects": [
     {
-     "type": "negate_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:131"
+     "type": "negate_attack"
     },
     {
-     "type": "damage",
-     "applies_to": "target",
-     "weapon_damage": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:131"
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "strike_with": "weapon",
+     "count": 1,
+     "auto_hit": true,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "weapon_damage": true
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 24,
+       "damage_types": [
+        "piercing"
+       ]
+      }
+     ]
     },
     {
-     "type": "damage",
+     "type": "condition",
+     "condition": "vital_point_bleed",
      "applies_to": "target",
-     "dice": {
-      "count": 0,
-      "sides": 6
-     },
-     "damage_types": [
-      "piercing"
-     ],
-     "flat": 24,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:131"
+     "duration": "until_start_of_its_next_turn",
+     "condition_data": {
+      "label": "Vital Point: Bleed at the start of its next turn"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "by": "any",
+     "condition": "vital_point_bleed",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "piercing"
+       ]
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "reaction",
     "source": "reviewed_final",
@@ -829,7 +788,7 @@
      }
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -868,7 +827,14 @@
        "kind": "feet",
        "feet": 120
       }
-     }
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "mark": "Ink Mark",
+       "reach_ft": 120
+      }
+     ]
     },
     {
      "of": [
@@ -900,7 +866,8 @@
        {
         "type": "teleport",
         "applies_to": "self",
-        "distance_ft": 60
+        "distance_ft": 60,
+        "where": "marked:Ink Mark"
        }
       ]
      }
@@ -1095,6 +1062,36 @@
    "text_sha256": "41b1059ecfa32c34bdf757a0d76685670dd90a0a01d9630d0a31485ba233eca1",
    "effects": [
     {
+     "type": "unweave_patterns",
+     "creatures": true,
+     "hostile": true,
+     "each": true,
+     "check": {
+      "name": "Qiweaving Check",
+      "pattern": true,
+      "advantage": true,
+      "bonus": 5
+     },
+     "feedback": {
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "most": 3,
+      "ability": "con",
+      "damage_types": [
+       "force"
+      ],
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "no_cp_spend",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    },
+    {
      "type": "gain_resource",
      "applies_to": "allies_in_area",
      "dice": {
@@ -1131,13 +1128,18 @@
     {
      "type": "healing",
      "applies_to": "ally",
-     "hit_dice": 1,
-     "formula": "key_ability_modifier"
+     "formula": "key_ability_modifier",
+     "hit_dice": 1
+    },
+    {
+     "type": "stabilize",
+     "applies_to": "ally"
     },
     {
      "type": "if_target_state",
      "states": [
-      "near sow living claim"
+      "near sow living claim",
+      "inside grove domain: court of root and branch"
      ],
      "effects": [
       {
@@ -1146,10 +1148,6 @@
        "formula": "pb"
       }
      ]
-    },
-    {
-     "type": "stabilize",
-     "applies_to": "ally"
     }
    ],
    "automation_coverage": "FULL",
@@ -1370,11 +1368,72 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:76"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
-   }
+   },
+   "answers": [
+    {
+     "name": "Command the Hidden Blade: Intercept",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 4
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When a metal weapon hits you or an ally",
+      "trigger_events": null,
+      "trigger_qualifiers": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "hit",
+        "where": {
+         "with": [
+          "metal"
+         ]
+        }
+       },
+       {
+        "kind": "ally_hit",
+        "range_ft": 60,
+        "where": {
+         "with": [
+          "metal"
+         ]
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "attacker",
+       "on_fail": [
+        {
+         "type": "negate_attack"
+        },
+        {
+         "type": "redirect_miss",
+         "from_attacker_ft": 10
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   }
  }
 }

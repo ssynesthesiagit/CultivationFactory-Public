@@ -2,27 +2,65 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.electric-fist-adept": {
-   "text_sha256": "d6474a99ebc6b9ccff5371b8ebe62714c30d28e93d723c8b7abe4564e7304ec9",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "of": [
+      "TAL_LIGHTNING_ELECTRIC_FIST_METHOD"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "limit": "once_per_scene",
+     "by": "self",
+     "of": [
+      "TAL_LIGHTNING_ELECTRIC_FIST_METHOD"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "source": "reviewed"
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "requirement": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
-   "automation_coverage": "RIDERS_ONLY",
-   "cost": [],
    "range": null,
    "area": null,
+   "cost": null,
    "use_limit": null,
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   }
+   "text_sha256": "d6474a99ebc6b9ccff5371b8ebe62714c30d28e93d723c8b7abe4564e7304ec9",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

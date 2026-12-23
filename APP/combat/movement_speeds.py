@@ -75,11 +75,12 @@ def land_speed_grant(engine, actor, mode='fly', numerator=1, denominator=1):
 
 def _mapped_rows(engine, actor):
     from .read_queries import memo
+    from .source_compilation import speed_grants
 
     def collect():
         with grant_basis(engine, actor):
             rows = [condition.data for condition in actor.conditions.values()]
-        return actor, rows
+        return actor, rows + speed_grants(engine, actor, ('swim', 'burrow'))
 
     return memo(engine, ('mapped_speed_rows', id(actor)), collect)[1]
 

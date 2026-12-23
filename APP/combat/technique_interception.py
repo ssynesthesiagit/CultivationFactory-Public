@@ -54,12 +54,17 @@ def frame(engine, actor_id, source):
 
 
 def damage_amount(engine, actor_id, source, roll_id, amount):
-    row = frame(engine, actor_id, source)
-    reduction = row.get('damage_roll_reduction', 0)
-    if not reduction:
-        return amount
-    first = row.setdefault('first_damage_roll_id', roll_id)
-    return max(0, amount - reduction) if first == roll_id else amount
+    """What a damage roll comes to after the responses that weakened this use: "halve" every roll, "cut" the first."""
+    actor = engine.state.actors.get(actor_id)
+    for held in actor.conditions.values() if actor is not None else ():
+        if held.condition_id != CONDITION or held.data.get('source') != source \
+                or held.data.get('intent_id') != getattr(getattr(engine, '_active_intent', None), 'intent_id', None):
+            continue
+        if held.data.get('halve'):
+            amount //= 2
+        if held.data.get('cut') and held.data.setdefault('cut_roll', roll_id) == roll_id:
+            amount = max(0, amount - held.data['cut'])
+    return amount
 
 
 def movement_distance(engine, actor_id, source, recipient_id, distance):
@@ -237,30 +242,96 @@ def apply(ctx: Any, row: dict) -> None:
     target = ctx.target
     intent = getattr(engine, '_active_intent', None)
     source = getattr(engine, '_active_action_source_id', None)
-    if target is None or pending.get('actor') != target.entity_id or intent is None or not source:
+    if row.get('shelters'):  # the creature aimed at is one the technique's save is asked of
+        user = engine.state.actors.get(pending.get('actor', ''))
+        if user is not None and intent is not None and source:
+            engine._apply_condition(user, CONDITION, ctx.source, ctx.actor.entity_id, expires_on='END_OF_CURRENT_TURN',
+                data={'intent_id': intent.intent_id, 'source': source, 'save_mode': row['save_mode'], 'saver': target.entity_id,
+                      'label': f'{ctx.action.display_name}: {target.display_name} is sheltered from this technique'})
+        return
+    from .typed_executor import _effect_dice, _roll
+
+    answered = pending.get('actor') or (getattr(engine, '_typed_pending_attack', None) or {}).get('attacker')
+    if target is None or answered != target.entity_id or intent is None or not source:
         if target is not None and row.get('otherwise'):  # nothing pending: no d20 Test to hinder
             from .typed_executor import run_effects
             run_effects(ctx, [dict(r) for r in row['otherwise']])
         return
     if row.get('cancel'):
         if row.get('refund'):  # "abandon ... before paying its cost": what was paid comes back
-            # The table spent the effective costs, not the listed ones, so each
-            # listed cost goes back through the one bounded refund
-            # (combat/technique_costs.refund): a discounted payment returns only
-            # what was paid, a substituted payment returns only its named pool's
-            # part, and the receipt stops a second refund paying twice.
-            from .technique_costs import refund as bounded_refund
-            action = pending['context'].action
-            for resource, amount in action.costs:
-                bounded_refund(engine, target, action.source_definition_id, action.costs,
-                               resource, int(amount), ctx.source)
+            give_back(ctx)
         engine._typed_countered = True
         return
+    if row.get('less'):  # the technique's first damage or healing roll is this much lower
+        from .typed_executor import _roll
+        frame(engine, target.entity_id, source)['damage_roll_reduction'] = _roll(ctx, ctx.dice(row['less']), 'WEAKEN')
     engine._apply_condition(target, CONDITION, ctx.source, ctx.actor.entity_id,
         expires_on='END_OF_CURRENT_TURN', data={'intent_id': intent.intent_id,
             'source': source, 'attack_mode': row.get('attack_mode'), 'save_mode': row.get('save_mode'),
-            'after': row.get('after'), 'otherwise': row.get('otherwise'), 'numbers': dict(ctx.numbers),
-            'label': f'{ctx.action.display_name}: this technique has Disadvantage on attacks; its targets have Advantage on saves'})
+            'saver': ctx.actor.entity_id if row.get('own_save') else None, 'after': row.get('after'), 'otherwise': row.get('otherwise'), 'numbers': dict(ctx.numbers),
+            'halve': row.get('halve'), 'cut': _roll(ctx, ctx.dice(_effect_dice(ctx, row), formula=row.get('formula')), 'REDUCTION') if row.get('dice') else 0,
+            'label': f'{ctx.action.display_name}: ' + ('its damage is halved' if row.get('halve') else 'its damage is reduced' if row.get('dice')
+                                                       else 'this technique has Disadvantage on attacks; its targets have Advantage on saves')})
+
+
+def lessen(ctx: Any, row: dict) -> None:
+    """The technique being answered arrives incomplete: without conditions (``no_conditions``), for no more than a round
+    (``one_round``), or easier to resist (``save_mode``)."""
+    if row.get('save_mode'):
+        apply(ctx, {'save_mode': row['save_mode']})
+    incoming = ctx.engine._typed_pending_technique['context'].typed
+    incoming['effects'] = lessened(incoming.get('effects') or [], row)
+    if row.get('one_round'):
+        incoming.update(_brief(incoming))
+
+
+def give_back(ctx: Any) -> None:
+    """What the technique being answered cost is returned, never more than was paid."""
+    from .technique_costs import refund
+
+    action = ctx.engine._typed_pending_technique['context'].action
+    for resource, amount in action.costs:
+        refund(ctx.engine, ctx.target, action.source_definition_id, action.costs, resource, int(amount), ctx.source)
+
+
+ONE_ROUND = {'kind': 'rounds', 'amount': 1, 'concentration': False}
+_HINDRANCES = {'condition', 'ongoing', 'mark', 'disadvantage', 'reaction_denied', 'speed', 'vulnerability', 'healing_reduction', 'roll_modifier'}
+
+
+def lasts(duration: Any) -> bool:
+    """Whether a duration, as an ability or one of its effects states it, is longer than a round."""
+    from .typed_executor import duration_round_count
+
+    held = duration if isinstance(duration, dict) else {'kind': duration}
+    return bool(held.get('concentration')) or held.get('kind') in ('concentration', 'scene', 'until_removed') \
+        or (duration_round_count(str(held.get('kind')), held.get('amount')) or 0) > 1
+
+
+def _brief(held: dict) -> dict:
+    """The durations of an ability or effect, and of the area it makes, cut to a round."""
+    made = {'duration': dict(ONE_ROUND)} if lasts(held.get('duration')) else {}
+    if held.get('zone_spec'):
+        made['zone_spec'] = {**held['zone_spec'], **_brief(held['zone_spec'])}
+    return made
+
+
+def lessened(effects: list, row: dict) -> list:
+    """A copy of the technique's effects as they arrive: without what they would hinder a creature with (``no_conditions``),
+    or with nothing that outlasts a round (``one_round``)."""
+    made = []
+    for effect in effects:
+        if not isinstance(effect, dict):
+            made.append(effect)
+            continue
+        if row.get('no_conditions') and effect.get('type') in _HINDRANCES and effect.get('applies_to') != 'self':
+            continue
+        effect = {name: lessened(value, row) if isinstance(value, list) else value for name, value in effect.items()}
+        if row.get('one_round'):
+            effect.update(_brief(effect))
+            if effect.get('expires_on') in ('CONCENTRATION_END', 'END_OF_SCENE', 'UNTIL_REMOVED'):
+                effect = {**effect, 'expires_on': None, 'duration': dict(ONE_ROUND)}
+        made.append(effect)
+    return made
 
 
 def policies(ctx: Any):
@@ -278,7 +349,11 @@ def attack_mode(ctx: Any, target: Any) -> str | None:
 
 
 def save_mode(ctx: Any, subject: Any, ability: str, named: Any) -> dict | None:
-    modes = [c.data['save_mode'] for c in policies(ctx) if c.data.get('save_mode')]
+    modes = [c.data['save_mode'] for c in policies(ctx) if c.data.get('save_mode')
+             and c.data.get('saver') in (None, subject.entity_id)]
+    if 'SUCCESS' in modes:  # "one ally passes": the outcome is settled whatever the die says
+        ctx.engine._typed_roll_outcome = {**(getattr(ctx.engine, '_typed_roll_outcome', None) or {}), subject.entity_id: 'success'}
+        modes.remove('SUCCESS')
     return {'modes': modes} if modes else None
 
 

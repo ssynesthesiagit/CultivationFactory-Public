@@ -146,7 +146,6 @@
      "distance_ft": 120,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:113",
      "origin": "model_v2",
      "inside": [
       {
@@ -158,7 +157,13 @@
          "Stealth": "ADVANTAGE"
         }
        },
-       "reading": "Allies inside have Advantage on Dexterity (Stealth) checks."
+       "reading": "Allies inside have Advantage on Dexterity (Stealth) checks and +2 AC against ranged attacks.",
+       "modifiers": [
+        {
+         "field": "armor_class_vs_ranged",
+         "value": 2
+        }
+       ]
       },
       {
        "id": "echoes_hostile_perception",
@@ -171,7 +176,35 @@
        },
        "reading": "Hostile creatures inside have Disadvantage on Wisdom (Perception) checks."
       }
+     ],
+     "name": "Ten-Thousand Echoes Field",
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its Opportunity Attacks",
+         "roll_target": {
+          "kind": "opportunity_attack"
+         },
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ]
+      }
      ]
+    },
+    {
+     "type": "state",
+     "name": "ten_thousand_echoes",
+     "applies_to": "self",
+     "duration": "concentration"
     }
    ],
    "options": null,
@@ -208,7 +241,54 @@
    },
    "target": null,
    "text_sha256": "cedfd82cf7cc877b0d29bac2e3467753924807b5126a840c9b340c5315012b67",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Phantom Echoes",
+     "free": true,
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An enemy inside the field attacks an obscured creature of your side",
+      "trigger_reading": [
+       {
+        "kind": "attacked",
+        "where": {
+         "while": "ten_thousand_echoes",
+         "subject": "obscured",
+         "actor": "inside ten-thousand echoes field"
+        }
+       },
+       {
+        "kind": "ally_attacked",
+        "range_ft": 120,
+        "where": {
+         "while": "ten_thousand_echoes",
+         "subject": "obscured",
+         "actor": "inside ten-thousand echoes field"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "attacker",
+       "on_fail": [
+        {
+         "type": "negate_attack"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sound.court_of_the_world_ringing_bell_domain": {
    "effects": [],
@@ -257,7 +337,6 @@
              "duration": {
               "kind": "until_start_of_your_next_turn"
              },
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
              "origin": "reviewed"
             },
             {
@@ -276,25 +355,21 @@
               "thunder"
              ],
              "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
              "origin": "reviewed"
             },
             {
              "type": "reaction_denied",
              "applies_to": "target",
              "duration": "until_start_of_your_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
              "origin": "reviewed"
             }
            ],
            "on_success": [],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
            "origin": "reviewed"
           }
          ]
         }
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
        "origin": "reviewed"
       }
      ]
@@ -318,8 +393,14 @@
          "reading": "Enemies inside have Disadvantage on Perception checks that rely on hearing."
         }
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:82",
-       "origin": "reviewed"
+       "origin": "reviewed",
+       "name": "Silent Court"
+      },
+      {
+       "type": "state",
+       "name": "silent_court",
+       "applies_to": "self",
+       "duration": "concentration"
       }
      ]
     }
@@ -354,7 +435,58 @@
    },
    "target": null,
    "text_sha256": "30c441b252e64d590a0c5c6da6a44282c141bd9da3e6131819fb038d7e3f15f6",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Silent Court",
+     "free": true,
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An enemy inside your Silent Court speaks to use an ability",
+      "trigger_reading": {
+       "kind": "technique_used",
+       "range_ft": 60,
+       "requires_hearing_technique": true,
+       "where": {
+        "while": "silent_court"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "pending_technique_result",
+       "applies_to": "target",
+       "attack_mode": "DISADVANTAGE",
+       "save_mode": "ADVANTAGE"
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic",
+          "thunder"
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#true_silence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -660,14 +792,29 @@
    },
    "target": null,
    "text_sha256": "e0f95ebf4438627d6b9c38ddfaff26a11729cb229601072edf358d5ffd7b84cd",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sound.the_first_sound_before_heaven": {
    "effects": [],
    "options": [
     {
-     "label": "Heaven-Ringing Mode",
+     "label": "Heaven-Ringing Mode: 60-foot radius",
      "effects": [
+      {
+       "type": "shatter_barriers"
+      },
+      {
+       "type": "end_areas",
+       "kinds": [
+        "any"
+       ],
+       "hostile": true,
+       "spares_secret": true
+      },
+      {
+       "type": "lose_concentration",
+       "applies_to": "enemies_in_area"
+      },
       {
        "type": "save",
        "applies_to": "enemies_in_area",
@@ -679,7 +826,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122",
        "on_fail": [
         {
          "type": "damage",
@@ -694,22 +840,24 @@
          "flat": 0,
          "formula": "none",
          "damage_types": [
-          "thunder"
+          "thunder",
+          "force",
+          "psychic"
          ],
          "ability": "none",
          "condition": "none",
          "distance_ft": 0,
          "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122"
+         "duration": "instant"
         },
         {
          "type": "ignore_resistance",
          "applies_to": "enemies_in_area",
          "damage_types": [
-          "thunder"
+          "thunder",
+          "force",
+          "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122",
          "origin": "reviewed"
         },
         {
@@ -722,8 +870,7 @@
          "condition": "deafened",
          "distance_ft": 0,
          "on": "",
-         "duration": "one_minute",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122"
+         "duration": "one_minute"
         },
         {
          "type": "condition",
@@ -735,32 +882,13 @@
          "condition": "stunned",
          "distance_ft": 0,
          "on": "",
-         "duration": "until_end_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122"
+         "duration": "until_end_of_your_next_turn"
         }
        ],
        "on_success": [
         {
          "type": "half_damage",
-         "applies_to": "enemies_in_area",
-         "dice": {
-          "count": 20,
-          "count_formula": null,
-          "sides": 10,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "thunder"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122"
+         "applies_to": "target"
         },
         {
          "type": "condition",
@@ -772,8 +900,7 @@
          "condition": "deafened",
          "distance_ft": 0,
          "on": "",
-         "duration": "one_round",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122"
+         "duration": "one_round"
         }
        ],
        "origin": "model_options"
@@ -782,31 +909,191 @@
        "type": "remove_condition",
        "applies_to": "allies_in_area",
        "condition": "charmed",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122",
        "origin": "reviewed"
       },
       {
        "type": "remove_condition",
        "applies_to": "allies_in_area",
        "condition": "frightened",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122",
        "origin": "reviewed"
       },
       {
        "type": "remove_condition",
        "applies_to": "allies_in_area",
        "condition": "deafened",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122",
        "origin": "reviewed"
       },
       {
        "type": "remove_condition",
        "applies_to": "allies_in_area",
        "condition": "stunned",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122",
        "origin": "reviewed"
+      },
+      {
+       "type": "roll_modifier",
+       "applies_to": "allies_in_area",
+       "roll": "attack",
+       "rolls": [
+        "attack",
+        "save"
+       ],
+       "mode": "ADVANTAGE",
+       "consume": "next",
+       "duration": "one_minute"
       }
      ]
+    },
+    {
+     "label": "Heaven-Ringing Mode: 300-foot line",
+     "effects": [
+      {
+       "type": "shatter_barriers"
+      },
+      {
+       "type": "end_areas",
+       "kinds": [
+        "any"
+       ],
+       "hostile": true,
+       "spares_secret": true
+      },
+      {
+       "type": "lose_concentration",
+       "applies_to": "enemies_in_area"
+      },
+      {
+       "type": "save",
+       "applies_to": "enemies_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "con",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "enemies_in_area",
+         "dice": {
+          "count": 20,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "thunder",
+          "force",
+          "psychic"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant"
+        },
+        {
+         "type": "ignore_resistance",
+         "applies_to": "enemies_in_area",
+         "damage_types": [
+          "thunder",
+          "force",
+          "psychic"
+         ],
+         "origin": "reviewed"
+        },
+        {
+         "type": "condition",
+         "applies_to": "enemies_in_area",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "deafened",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "one_minute"
+        },
+        {
+         "type": "condition",
+         "applies_to": "enemies_in_area",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "stunned",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "condition",
+         "applies_to": "enemies_in_area",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "deafened",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "one_round"
+        }
+       ],
+       "origin": "model_options"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "allies_in_area",
+       "condition": "charmed",
+       "origin": "reviewed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "allies_in_area",
+       "condition": "frightened",
+       "origin": "reviewed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "allies_in_area",
+       "condition": "deafened",
+       "origin": "reviewed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "allies_in_area",
+       "condition": "stunned",
+       "origin": "reviewed"
+      },
+      {
+       "type": "roll_modifier",
+       "applies_to": "allies_in_area",
+       "roll": "attack",
+       "rolls": [
+        "attack",
+        "save"
+       ],
+       "mode": "ADVANTAGE",
+       "consume": "next",
+       "duration": "one_minute"
+      }
+     ],
+     "area": {
+      "shape": "line",
+      "size_ft": 300,
+      "width_ft": 10,
+      "preserve_size": true
+     }
     },
     {
      "label": "Structure-Shattering Mode",
@@ -824,8 +1111,7 @@
         "thunder"
        ],
        "ignore_threshold": true,
-       "ignore_resistance": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:122"
+       "ignore_resistance": true
       }
      ]
     }
@@ -863,7 +1149,8 @@
    },
    "target": null,
    "text_sha256": "6dc565df1ec24f47c1a4592b42e2159e9895484234b242eda8d22aae39e29f40",
-   "min_cl": 17
+   "min_cl": 17,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#name_striking_tone": {
    "effects": [
@@ -1129,7 +1416,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#shatter_the_chant": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1152,7 +1440,6 @@
        }
       ]
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:96",
      "on_success": [
       {
        "type": "choose_effects",
@@ -1171,12 +1458,40 @@
          ]
         },
         {
-         "label": "Its targets save with Advantage",
+         "label": "Its targets save with Advantage and take half damage",
          "effects": [
           {
            "type": "pending_technique_result",
            "save_mode": "ADVANTAGE",
            "requires_voice": true
+          },
+          {
+           "type": "extra_targets",
+           "count": "any",
+           "who": "ally",
+           "range_ft": 90,
+           "effects": [
+            {
+             "type": "resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "acid",
+              "bludgeoning",
+              "cold",
+              "fire",
+              "force",
+              "lightning",
+              "necrotic",
+              "piercing",
+              "poison",
+              "psychic",
+              "radiant",
+              "slashing",
+              "thunder"
+             ],
+             "expires_on": "END_OF_CURRENT_TURN"
+            }
+           ]
           }
          ]
         }
@@ -1221,7 +1536,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

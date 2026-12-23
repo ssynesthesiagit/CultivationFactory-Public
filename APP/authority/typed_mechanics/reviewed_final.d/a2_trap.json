@@ -7,7 +7,9 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "modifies": null,
+    "trigger_reading": null
    },
    "modifier": null,
    "effects": [],
@@ -18,7 +20,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.core_rigging_arts#falling_sky_mechanism": {
    "text_sha256": "0657271c07fa89f43fd85d61ae7eaeecfabc75c8d185d8b1f9a82562ec8cd559",
@@ -26,10 +28,43 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "modifies": null,
+    "trigger_reading": null
    },
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "TRAP_BASE_DART_MECHANISM"
+     ],
+     "subject": "flying",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "STR",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "ongoing",
+         "condition": "grounded",
+         "condition_label": "Fly Speed 0",
+         "applies_to": "target",
+         "duration": "until_end_of_target_next_turn",
+         "rule": {
+          "flight_disabled": true
+         }
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
    "options": null,
    "cost": [],
    "duration": {
@@ -37,7 +72,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.sovereign_mechanism_warfare#heaven_net_battlefield": {
    "text_sha256": "d72b47e079738b2a21862312c0f930dd564fb1be8e18b6e4afc04d8caf771400",

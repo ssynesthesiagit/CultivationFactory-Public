@@ -6,10 +6,9 @@ two for every fighter, and the player may change them when setting up the fight.
 
 - options(): the buffs a compiled character may start with, stored in its bundle ("prefight": {"options", "picks",
   "chosen"}) by combat/factory_compiler.py. A qualifying buff helps its user or an ally (no attack, save, damage, forced
-  movement, summon or area to place) and lasts 10 minutes or longer. A Meld is cast by its ritual before a fight: no
-  Melds take one Action; Persistent Meld's 2 CP take it off Concentration.
+  movement, summon or area to place) and lasts 10 minutes or longer.
 - choose() / validate(): the AI's two picks, and a player's picks checked against the rules above (no more CP than the
-  fighter starts with; Melds stack since the owner struck the one-Meld sentence on 2026-09-29).
+  fighter starts with).
 - cast_all(): as the match is made (Gate2Engine.__init__, after the first turn starts), every fighter's picks are paid
   and take effect through the engine's evented methods; they are part of the match's genesis, so a saved fight keeps them.
 """
@@ -17,6 +16,7 @@ two for every fighter, and the player may change them when setting up the fight.
 from __future__ import annotations
 
 import copy
+import json
 from typing import Any
 
 MAX_PICKS = 2
@@ -33,10 +33,17 @@ def _long(duration: dict[str, Any] | None) -> bool:
     return kind == "minutes" and isinstance(amount, (int, float)) and amount >= 10
 
 
+def is_rite(mechanic: dict[str, Any]) -> bool:
+    """A finished rite that lasts 10 minutes or longer: the only time to cast it is before the fight."""
+    return mechanic.get("coverage") == "FULL" and bool(mechanic.get("effects") or mechanic.get("options")) and _long(mechanic.get("duration"))
+
+
 def _walk(effects: Any):
     for effect in effects or []:
         if isinstance(effect, dict):
             yield effect
+            if effect.get("type") == "on_event":  # what a gift adds to a later hit does no harm when it is given
+                continue
             for key in ("on_hit", "on_miss", "on_fail", "on_success", "effects"):
                 yield from _walk(effect.get(key))
 
@@ -50,6 +57,8 @@ def _duration_text(duration: dict[str, Any] | None, concentration: bool) -> str:
 
 def options(actions: list[Any], actor_id: str) -> list[dict[str, Any]]:
     """The buffs this fighter may start a fight with, in the order its actions compiled."""
+    from .typed_executor import rules
+
     out = []
     for action in actions:
         parameters = action.parameters or {}
@@ -61,29 +70,24 @@ def options(actions: list[Any], actor_id: str) -> list[dict[str, Any]]:
         costs = [[resource, int(amount)] for resource, amount in action.costs]
         # Pre-fight preparation lists the same executable variants as combat.
         presentation = {"variant": action.variant.model_dump(mode="json")} if action.variant is not None else {}
-        if parameters.get("meld_talent"):
-            # Ordinary Meld costs no CP; Persistent Meld's separate 2 CP cost remains.
-            concentration = any(effect.get("concentration") for effect in typed.get("effects") or [] if isinstance(effect, dict))
-            out.append({"action_id": action.source_definition_id, "name": action.display_name, "meld": parameters["meld_talent"],
-                        "concentration": concentration, "costs": costs, **presentation,
-                        "description": _description(action, typed, parameters),
-                        "duration": "Concentration, up to 1 hour" if concentration else "up to 1 hour"})
-            continue
         if parameters.get("player_only") or parameters.get("inert"):
             continue  # a free choice toggle, or an ability combat runs nothing for
-        if action.target_kind not in ("SELF", "ALLY", "ALLY_OR_SELF") or typed.get("area") or typed.get("zone_spec"):
+        place = parameters.get("before_fight") and typed.get("zone_spec")  # a rite too long for a fight may ready the ground around its user
+        if action.target_kind not in ("SELF", "ALLY", "ALLY_OR_SELF") or not place and (typed.get("area") or typed.get("zone_spec")):
             continue
-        if not _long(typed.get("duration")) or any(effect.get("type") in _HARMFUL for effect in _walk(typed.get("effects"))):
+        harmful = _HARMFUL - {"zone"} if place else _HARMFUL
+        if not _long(typed.get("duration")) or any(effect.get("type") in harmful for effect in _walk(typed.get("effects"))):
             continue
         concentration = bool((typed.get("duration") or {}).get("concentration"))
-        out.append({"action_id": action.source_definition_id, "name": action.display_name, "meld": None, "concentration": concentration,
+        out.append({"action_id": action.source_definition_id, "name": action.display_name, "concentration": concentration,
                     "costs": costs, **presentation, "duration": _duration_text(typed.get("duration"), concentration),
-                    "description": _description(action, typed, parameters)})
+                    "description": _description(action, typed, parameters), "gives": _gives(typed.get("effects"))})
         # Keep legal player choices; equipment changes and combat-disabling
         # forms require a deliberate choice rather than an automatic buff.
         if any(e.get('type') in {'drop_item', 'take_weapon', 'pickup_item', 'recover_weapon', 'equipment_grip'}
                or (e.get('type') == 'condition' and str(e.get('condition', '')).split('.')[-1]
                    in {'disarmed', 'unconscious', 'incapacitated'})
+               or (e.get('state') and rules()['conditions'].get(f"state.{e['state']}", {}).get('no_attacks'))
                for e in _walk(typed.get('effects'))):
             out[-1]['ai_eligible'] = False
     return out
@@ -95,10 +99,13 @@ def _description(action: Any, typed: dict[str, Any], parameters: dict[str, Any])
 
     row = {"source_definition_id": action.source_definition_id, "display_name": action.display_name,
            "parameters": {**parameters, "typed": typed}}
-    ability = describe_action(row)
-    if parameters.get("meld_talent") and ability:
-        return f"This affects this fighter. {ability}"
-    return ability
+    return describe_action(row)
+
+
+def _gives(effects: Any) -> list[str]:
+    """What the buff leaves on the fighter: the senses and conditions by name, anything else as its own row."""
+    return [named if named not in (None, "none") else json.dumps(effect, sort_keys=True)
+            for effect in effects or [] for named in (effect.get("sense") or effect.get("condition"),)]
 
 
 def _affordable(picked: list[dict[str, Any]], pools: dict[str, int]) -> bool:
@@ -121,28 +128,22 @@ def validate(picks: list[str], offered: list[dict[str, Any]], pools: dict[str, i
     if sum(1 for option in picked if option["concentration"]) > max_concentration:
         raise ValueError("At most one of them may use Concentration." if max_concentration == 1
                          else f"At most {max_concentration} of them may use Concentration.")
-    if len({option["meld"] for option in picked if option["meld"]}) < sum(1 for option in picked if option["meld"]):
-        raise ValueError("You can choose each Meld only once.")
     if not _affordable(picked, pools):
         raise ValueError("Not enough CP to have cast them before the fight.")
     return [option["action_id"] for option in picked]
 
 
-def choose(offered: list[dict[str, Any]], pools: dict[str, int], meld_order: list[str] | None = None, max_concentration: int = 1) -> list[str]:
-    """The AI's two: its best Meld first (Persistent when affordable, keeping Concentration free; the first known in the
-    Way of Darkness's list, so Clearsight when known), then other buffs without Concentration, then with it -- costlier first
-    -- and only then a second Meld."""
-    offered = [option for option in offered if option.get('ai_eligible', True)]
-    order = {talent: index for index, talent in enumerate(meld_order or [])}
-    melds = sorted((option for option in offered if option["meld"]),
-                   key=lambda option: (order.get(option["meld"], 99), option["concentration"]))
-    others = sorted((option for option in offered if not option["meld"]),
-                    key=lambda option: (option["concentration"], -sum(amount for _resource, amount in option["costs"]), option["name"]))
+def choose(offered: list[dict[str, Any]], pools: dict[str, int], max_concentration: int = 1) -> list[str]:
+    """The AI's two: buffs without Concentration first, then with it, costlier first; never a second one that gives only what
+    it already has."""
+    offered = sorted((option for option in offered if option.get('ai_eligible', True)),
+                     key=lambda option: (option["concentration"], -sum(amount for resource, amount in option["costs"] if not resource.startswith("resource:uses.")),
+                                         option["name"]))
     picked: list[dict[str, Any]] = []
-    for option in [*melds[:2], *others, *melds[2:]]:
+    for option in offered:
         trial = [*picked, option]
-        same_meld = len({row["meld"] for row in trial if row["meld"]}) < sum(1 for row in trial if row["meld"])
-        if len(trial) > MAX_PICKS or sum(1 for row in trial if row["concentration"]) > max_concentration or same_meld:
+        if len(trial) > MAX_PICKS or sum(1 for row in trial if row["concentration"]) > max_concentration \
+                or {*option["gives"]} <= {name for row in picked for name in row["gives"]}:
             continue
         if _affordable(trial, pools):
             picked = trial
@@ -175,7 +176,7 @@ def cast_all(engine: Any) -> None:
 
 
 def cast(engine: Any, actor: Any, bundle: dict[str, Any]) -> None:
-    """Pay for and cast this fighter's picks. Its Meld replaces the one it would otherwise have started with; a
+    """Pay for and cast this fighter's picks. A
     Concentration buff starts its Concentration."""
     from . import typed_executor
 
@@ -527,7 +528,6 @@ LANDING = "_c8_delayed_landing"
 def delay_condition(ctx: Any, effect_row: dict[str, Any], name: str) -> dict[str, Any]:
     """What to keep of a typed condition held back now and applied later (Fate Reader's Borrowed Ending, Grief Eater's Hold the Door)."""
     import copy
-
     return {"condition": name, "row": copy.deepcopy(effect_row), "source": ctx.source, "source_actor": ctx.actor.entity_id}
 
 

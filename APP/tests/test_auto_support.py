@@ -119,7 +119,7 @@ def test_dimensional_seal_blocks_the_targets_own_next_teleport():
 
 def test_meridian_snare_locks_exactly_the_chosen_channel():
     bundle = _bundle(["tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_snare"], "tianxia.aspect.thread")
-    expected = {"Arm Line": "attack_mode", "Foot Line": "speed_ft", "Breath Line": "concentration_mode", "Reflex Line": "reaction_denied"}
+    expected = {"Arm Line": "arm_line", "Foot Line": "speed_ft", "Breath Line": "concentration_mode", "Reflex Line": "reaction_denied"}
     names = {row["display_name"] for row in bundle["action_catalog"] if row["display_name"].startswith("Meridian Snare")}
     assert names == {f"Meridian Snare: {line}" for line in expected}
     for line, held in expected.items():
@@ -144,18 +144,24 @@ def test_qi_bond_marks_a_willing_target_or_one_that_fails_its_save():
     assert offer["effects"][0]["type"] == "mark" and offer["effects"][0]["mark"] == "qi_bond"
 
 
-def test_beast_tamer_failure_does_not_charm_and_success_grants_immunity():
-    # Bible 07_beastmastery.md Beast Tamer: a failed save makes the target a temporary Tame Creature (not typed: no
-    # effect hands over control), never Charmed; a success grants immunity to this tamer.
+def test_beast_tamer_failure_does_not_charm_and_success_grants_immunity(monkeypatch):
+    # Bible 07_beastmastery.md Beast Tamer: a failed save makes the target, a beast of Intelligence 4 or lower, a
+    # temporary Tame Creature, never Charmed; a success grants immunity to this tamer.
+    from combat import ability_checks
+
+    recorded = ability_checks._recorded_modifier
+    monkeypatch.setattr(ability_checks, "_recorded_modifier",
+                        lambda actor, ability, **more: -4 if actor.entity_id == FOE and ability.upper() == "INT" else recorded(actor, ability, **more))
     bundle = _bundle(["tianxia.talent.beastmastery.beast_tamer_tamer_coercive"], "tianxia.aspect.beastmastery")
     tamer = next(row for row in bundle["action_catalog"] if row["display_name"] == "Beast Tamer")
     save = tamer["parameters"]["typed"]["effects"][0]
-    assert save["on_fail"] == []
+    assert [row["condition"] for row in save["on_fail"]] == ["tamed"]
     succeeded = save["on_success"][0]
     assert succeeded["type"] == "resist_ability" and succeeded["mode"] == "immune" and succeeded["name"] == "Beast Tamer"
     engine = _engine(bundle)
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     me.resources['resource:core.martial_focus'] = 1
+    foe.creature_types = ("beast",)
     _do(engine, "Beast Tamer")
     assert not any(c.condition_id == CONDITION_PREFIX + "charmed" for c in foe.conditions.values())
     # Live success: a Charisma save the tamer cannot beat leaves immunity.
@@ -163,6 +169,7 @@ def test_beast_tamer_failure_does_not_charm_and_success_grants_immunity():
     engine = _engine(bundle)
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     me.resources['resource:core.martial_focus'] = 1
+    foe.creature_types = ("beast",)
     foe.saving_throws["CHA"] = 30
     before = next(c for c in engine.legal_candidates() if c.display_name == "Beast Tamer" and FOE in c.target_ids)
     assert offered(engine, me, before, None) is not False  # offered before the save
@@ -186,7 +193,7 @@ def test_press_mark_places_an_ink_mark_on_a_failed_resist_save():
     from combat.typed_executor import mark_condition_id
 
     bundle = _bundle(["INK_BASE_PRESS_MARK"], "tianxia.aspect.ink")
-    press = next(row for row in bundle["action_catalog"] if row["display_name"] == "Press Mark")
+    press = next(row for row in bundle["action_catalog"] if row["display_name"] == "Press Mark: Creature")
     effects = press["parameters"]["typed"]["effects"]
     assert [row["type"] for row in effects] == ["choose_willing"]
     # MAINREDMUSE22RB2 merge: main's NAMEDSTATE1CF1 retyped this same row independently; the merged row
@@ -197,7 +204,7 @@ def test_press_mark_places_an_ink_mark_on_a_failed_resist_save():
     assert effects[0]["effects"][0]["mark"] == "Ink Mark"
     engine = _engine(bundle)
     foe_press = next(c for c in engine.legal_candidates()
-                     if c.display_name == "Press Mark" and FOE in c.target_ids)
+                     if c.display_name == "Press Mark: Creature" and FOE in c.target_ids)
     engine.execute_intent(ActionIntent(intent_id="press", decision_id=foe_press.decision_id,
                                        candidate_id=foe_press.candidate_id, state_version=foe_press.state_version,
                                        actor_id=ME, target_ids=foe_press.target_ids,
@@ -230,12 +237,8 @@ def test_demon_subduing_tag_is_one_action_with_outcomes_on_the_right_branch():
     assert not save.get("on_success")
 
 
-def test_ruin_binding_tether_hit_tethers_the_target_at_thirty_feet():
-    # Ruin-Binding Tether's hit carried only the dead destruction_tether_lock
-    # effect type (no engine handler; its plug-in was stripped), so the
-    # printed tether never landed. The hit now places the generic condition
-    # tether (condition_data tether_ft, read by voluntary_movement's gate),
-    # the same form Set the Tether uses.
+def test_ruin_binding_tether_hit_keeps_the_target_from_moving_away():
+    # The hit places a tether (condition_data tether_ft, read by voluntary_movement's gate).
     bundle = _bundle(["TAL_DESTRUCTION_DESTRUCTIVE_BLAST",
                       "tianxia.talent.destruction.persistent_blast_shapes#ruin_binding_tether"], "tianxia.aspect.destruction")
     engine = _engine(bundle)
@@ -255,5 +258,5 @@ def test_ruin_binding_tether_hit_tethers_the_target_at_thirty_feet():
     held = next((c for c in foe.conditions.values()
                  if c.condition_id == CONDITION_PREFIX + "ruin_tether"), None)
     assert held is not None, sorted(c.condition_id for c in foe.conditions.values())
-    assert (held.data or {}).get("tether_ft") == 30
+    assert (held.data or {}).get("tether_ft") == "no_farther"
     assert held.source_actor_id == ME

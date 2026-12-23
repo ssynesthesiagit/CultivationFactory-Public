@@ -56,6 +56,14 @@ class CrossingConstraint:
         return phase == 2 or (phase == 0 and not self.required)
 
 
+def moving_intent(engine, actor, source):
+    """The action under way, or one of the mover's own: before the first turn nothing is under way."""
+    from .gate2_runtime_models import ActionIntent
+    return getattr(engine, '_active_intent', None) or ActionIntent(
+        intent_id=f'granted-move:{engine.state.event_sequence}', decision_id='granted-move', candidate_id=source,
+        state_version=engine.state.state_version, actor_id=actor.entity_id)
+
+
 def movement_mode(engine, actor, path, mode=None):
     from . import flight
     selected = mode or (path.mode if isinstance(path, Route) else None)
@@ -331,9 +339,7 @@ def resolve_path(engine, actor, path, source, *, feet, intent=None, provokes=Tru
     cost = native_path_cost(engine, actor, path, mode=mode, check_budget=True, grant_ft=grant_ft)
     if cost > feet:
         raise ValueError('Granted movement exceeds its distance allowance')
-    intent = intent or getattr(engine, '_active_intent', None)
-    if intent is None:
-        raise ValueError('Granted movement requires an active action')
+    intent = intent or moving_intent(engine, actor, source)
     candidate = LegalCandidate(candidate_id='grant:path', decision_id=intent.decision_id,
         state_version=intent.state_version, kind='MOVE', actor_id=actor.entity_id,
         source_definition_id=source, display_name='Granted movement', destination=path[-1],
@@ -646,12 +652,10 @@ def physical_routes(engine, subject, cells, feet, occupiable=None):
 
 
 def reposition(ctx, row):
-    if row.get("applies_to") not in {"target", "ally", "creatures_in_area", "enemies_in_area"} or not enabled(ctx.engine):
+    if row.get("applies_to") in (None, "self") or not enabled(ctx.engine):
         return None
     teleport = row.get("type") == "teleport" or row.get("mode") == "teleport"
-    if row.get("choose_subject_destination") is not True:
-        return None  # gates, reductions and ordinary grants retain their semantics
-    from .typed_executor import teleport_blocked, teleport_subject
+    from .typed_executor import _declared_subjects, teleport_blocked, teleport_subject
     from .movement_paths import resolve
     from .choice_checkpoints import InvalidChoiceOptions
     from . import zones
@@ -666,14 +670,8 @@ def reposition(ctx, row):
         if low <= int(ctx.numbers.get("cl") or 1) <= high:
             feet = int(value)
             break
-    protected = engine.state.actors.get(ctx.typed.get("protects") or "") if row.get("applies_to") == "ally" else None
-    subjects = [protected or ctx.target] if protected or ctx.target is not None else list(ctx.targets)
-    for subject in subjects:
-        if subject is None or not subject.active or feet <= 0:
-            continue
-        if row.get("applies_to") == "ally" and subject.team_id != controller.team_id:
-            continue
-        if row.get("applies_to") == "enemies_in_area" and subject.team_id == controller.team_id:
+    for subject in _declared_subjects(ctx, row, harmful=False):
+        if not subject.active or feet <= 0:
             continue
         hop = f"subject:{subject.entity_id}:{ctx.source}:{feet}:{'teleport' if teleport else 'move'}"
         if hop in ctx.hop_completed:
@@ -686,7 +684,7 @@ def reposition(ctx, row):
         # its ground-plane enumeration and terrain-cost routes.
         altitude = row.get("destination_requires_sight", True) is False
         requires_sight = not altitude
-        cells = destinations(engine, subject, feet, viewer=controller, requires_sight=requires_sight,
+        cells = destinations(engine, subject, feet, where=row.get("where"), viewer=controller, requires_sight=requires_sight,
                              include_altitude=altitude)
         if row.get("beside_user"):  # pulled or carried to the user's side
             cells = [cell for cell in cells if engine.grid.distance_ft(controller.position, cell) <= 5]
@@ -889,6 +887,9 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
     if chosen and chosen[0] in options:
         ignored = tuple(engine.state.actors) if row.get('no_oa') else ((ctx.target.entity_id,) if ctx.target else ())
         engine._resolve_movement(actor, options[chosen[0]], intent, granted_ft=feet, ignore_oa_from=ignored)
+        from .typed_reactions import on_event
+        on_event(engine, {"kind": "shifted", "actor": actor, "subject": actor, "source_id": ctx.source})
+
 
 def after_riders(ctx: Any) -> None:
     from dataclasses import replace

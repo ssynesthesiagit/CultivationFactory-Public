@@ -75,8 +75,11 @@ def test_scoundrel_answers():
         press(f, "Shove: Prone", ME, dice=(1 if fired else 20, 1, 4), who=FOE)
         assert (f.me.resources[FOCUS], held(f.me)) == (0 if fired else 1, []), fired
     f = rogue(S + "sovereign_heists#the_dao_of_shameless_survival", cl=15); f.me.current_hp = 1; f.me.reaction_available = True
-    press(f, "Unarmed Strike", ME, dice=(18, 4, 4), who=FOE)
-    assert (f.me.current_hp, f.me.temporary_hp, f.me.resources[FOCUS]) == (1, 25, 0)
+    press(f, "Unarmed Strike", ME, dice=(18, 4, 4), who=FOE)  # targeted: gone before the blow lands
+    assert (f.me.current_hp, at(f.me) != (3, 6), f.me.resources[FOCUS]) == (1, True, 0)
+    f.foe.position = f.me.position.model_copy(update={"y": f.me.position.y + 1}); f.me.reaction_available, f.me.resources[FOCUS] = True, 1
+    f.e._commit_damage(f.me, 5, "FORCE", "test:blow", FOE, None, reaction_depth=0)  # one use for all its answers
+    assert f.me.current_hp == 0 and f.me.resources[FOCUS] == 1
     f = rogue(S + "sovereign_heists#steal_the_decisive_moment", cl=15); f.me.current_hp -= 50
     for taken, focus in ((False, 0), (True, 0)):  # one theft per Long Rest
         hp = f.me.current_hp; f.me.reaction_available = True
@@ -109,7 +112,7 @@ def test_hidden_eye():
 def test_jester():
     f = Fight([SCENE, J + "setups_roles_acrobatics#mock_praise_scripture"], cl=12)
     press(f, "Set the Scene: Come Closer + Ignore the Fool", FOE)
-    assert len(held(f.foe)) == 2
+    assert len(held(f.foe)) == 3  # the Foil and both Propositions
     guest = J + "punchline_talents_reaction_on_fulfilled_proposition#after_you_honored_guest"
     for die, scene, hurt, shifted in ((1, True, 6, True), (19, True, 0, True), (1, False, 0, False)):
         f = Fight([SCENE, guest], cl=12, focus=1); f.foe.position = f.me.position.model_copy(update={"x": f.me.position.x + 6})

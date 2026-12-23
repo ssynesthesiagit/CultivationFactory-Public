@@ -2,30 +2,245 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.prison-warden": {
-   "text_sha256": "2b048c9fc07415f1b08ca00f93b7ab15f4d0e82efa8fe5c6cd7c34cf9840e9ab",
    "effects": [],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "manual_review_required"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
+   "text_sha256": "2b048c9fc07415f1b08ca00f93b7ab15f4d0e82efa8fe5c6cd7c34cf9840e9ab",
    "min_cl": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "bludgeoning",
+           "slashing"
+          ],
+          "dice": {
+           "count": 6,
+           "sides": 8
+          },
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "restrained",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "concentration",
+          "origin": "model_v2",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "concentration",
+          "origin": "model_v2"
+         },
+         {
+          "type": "save",
+          "ability": "cha",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "deny_teleport",
+            "applies_to": "target",
+            "duration": "concentration"
+           }
+          ],
+          "on_success": []
+         },
+         {
+          "type": "bound_object",
+          "name": "Chain Prison",
+          "kind": "chain",
+          "material": "chains",
+          "ac": "15+half_pb+2",
+          "hp": "5*cl+5*pb",
+          "native_lifecycle": true,
+          "guards": [
+           "restrained",
+           "reaction_denied",
+           "deny_teleport"
+          ],
+          "resist": [
+           "BLUDGEONING",
+           "PIERCING",
+           "SLASHING"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         },
+         {
+          "type": "condition",
+          "condition": "bound",
+          "applies_to": "target",
+          "duration": "concentration"
+         }
+        ],
+        "origin": "model_v2"
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.chains.shackling_chain_tether_prison"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "bludgeoning",
+           "slashing"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "restrained",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "concentration",
+          "origin": "model_v2",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
+         },
+         {
+          "type": "escape_option",
+          "guards": [
+           "restrained"
+          ],
+          "kind": "check",
+          "abilities": [
+           "STR",
+           "DEX"
+          ],
+          "skills": {
+           "STR": "Athletics",
+           "DEX": "Acrobatics"
+          },
+          "name": "Shackling Chain"
+         },
+         {
+          "type": "bound_object",
+          "name": "Shackle",
+          "kind": "chain",
+          "material": "chains",
+          "ac": "15+half_pb+2",
+          "hp": "5*cl+5*pb",
+          "guards": [
+           "restrained"
+          ],
+          "resist": [
+           "BLUDGEONING",
+           "PIERCING",
+           "SLASHING"
+          ],
+          "native_lifecycle": true
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         },
+         {
+          "type": "condition",
+          "condition": "bound",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         },
+         {
+          "type": "bound_object",
+          "name": "Shackle",
+          "kind": "chain",
+          "material": "chains",
+          "ac": "15+half_pb+2",
+          "hp": "5*cl+5*pb",
+          "guards": [
+           "bound"
+          ],
+          "resist": [
+           "BLUDGEONING",
+           "PIERCING",
+           "SLASHING"
+          ],
+          "native_lifecycle": true
+         }
+        ],
+        "origin": "model_v2"
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

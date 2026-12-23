@@ -80,9 +80,11 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         return int(numbers.get('key_mod', 0)), None
     if name == 'half_trigger_damage':
         return min(int(trigger_damage or 0) // 2, 5 * int(numbers.get('cl', 1) or 1)), None
-    if name in {'trigger_damage', 'trigger_damage_to_cl_x10'}:
-        # damage that rebounds: all of it, or no more than ten times the Cultivation Level
-        cap = 10 * int(numbers.get('cl', 1) or 1) if name.endswith('x10') else int(trigger_damage or 0)
+    if name == 'trigger_damage_to_double_pb':
+        return min(int(trigger_damage or 0), 2 * int(numbers.get('pb', 0))), None
+    if name in {'trigger_damage', 'trigger_damage_to_cl_x3', 'trigger_damage_to_cl_x10'}:
+        # damage that rebounds: all of it, or no more than three or ten times the Cultivation Level
+        cap = int(name.rpartition('x')[2]) * int(numbers.get('cl', 1) or 1) if '_x' in name else int(trigger_damage or 0)
         return min(int(trigger_damage or 0), cap), None
     if name.startswith('text:'):
         value, rest = text_formula(name[5:], numbers)
@@ -193,11 +195,11 @@ def _name_values(numbers=None, ability_mods=None, weapon=None, *, execution=Fals
     # ``pool_spent`` is the variable a spend_pool_scaled row publishes to its nested effects
     # (combat/resource_costs.py puts it in those effects' numbers), and ``speed`` is the one the
     # movement and target-count readers supply from the actor's effective Speed. Each resolves only
-    # when supplied: absent, it stays unknown here exactly as an untyped name does, never a silent zero.
-    if 'pool_spent' in numbers:
-        values['pool_spent'] = convert(numbers['pool_spent'])
-    if 'speed' in numbers:
-        values['speed'] = convert(numbers['speed'])
+    # when supplied: absent, it stays unknown here exactly as an untyped name does, never a silent zero. ``squares_left`` is
+    # the movement a collision cut short (typed_reactions.on_event).
+    for name in ('pool_spent', 'speed', 'squares_left'):
+        if name in numbers:
+            values[name] = convert(numbers[name])
     for ability, value in (ability_mods or {}).items():
         values[str(ability).lower()] = convert(value)
     return values

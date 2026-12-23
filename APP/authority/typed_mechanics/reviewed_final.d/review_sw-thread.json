@@ -108,106 +108,146 @@
    "options": [
     {
      "area": {
+      "shape": "square",
+      "size_ft": 15,
       "printed_recipient_seal": {
-       "chosen": false,
-       "cues": {
-        "allies": false,
-        "choice": false,
-        "enemy": true,
-        "in_area": false,
-        "self": false
-       },
        "inclusive": false,
        "other_creatures": false,
+       "chosen": false,
        "payload_scopes": {
-        "3a16674c784d62cd5a3366c0abff15da7fdafc5ec3dc3391ed6627f004c10375": "hostile"
+        "e23f15ed0eeaef6b6893d28fc0178fd6db07a63acc9a08086d22c521e9a65cbd": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": false,
+        "choice": false,
+        "in_area": false,
+        "self": false
        }
-      },
-      "shape": "square",
-      "size_ft": 15
+      }
      },
      "effects": [
       {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:65",
+       "type": "zone",
        "triggers": [
         {
-         "effects": [
-          {
-           "ability": "dex",
-           "applies_to": "enemies_in_area",
-           "on_fail": [
-            {
-             "applies_to": "target",
-             "becomes": 0,
-             "expires_on": "START_OF_TARGET_NEXT_TURN",
-             "type": "speed"
-            }
-           ],
-           "on_success": [],
-           "type": "save"
-          }
-         ],
          "on": [
           "enter",
           "start"
          ],
-         "who": "hostile"
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "enemies_in_area",
+           "ability": "dex",
+           "on_fail": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "becomes": 0,
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            },
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "count_formula": null,
+              "sides": 6,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [
+              "slashing"
+             ],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant"
+            }
+           ],
+           "on_success": []
+          }
+         ]
         }
-       ],
-       "type": "zone"
+       ]
       }
      ],
      "label": "15-foot square"
     },
     {
      "area": {
+      "shape": "sphere",
+      "size_ft": 10,
       "printed_recipient_seal": {
-       "chosen": false,
-       "cues": {
-        "allies": false,
-        "choice": false,
-        "enemy": true,
-        "in_area": false,
-        "self": false
-       },
        "inclusive": false,
        "other_creatures": false,
+       "chosen": false,
        "payload_scopes": {
-        "3a16674c784d62cd5a3366c0abff15da7fdafc5ec3dc3391ed6627f004c10375": "hostile"
+        "e23f15ed0eeaef6b6893d28fc0178fd6db07a63acc9a08086d22c521e9a65cbd": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": false,
+        "choice": false,
+        "in_area": false,
+        "self": false
        }
-      },
-      "shape": "sphere",
-      "size_ft": 10
+      }
      },
      "effects": [
       {
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:65",
+       "type": "zone",
        "triggers": [
         {
-         "effects": [
-          {
-           "ability": "dex",
-           "applies_to": "enemies_in_area",
-           "on_fail": [
-            {
-             "applies_to": "target",
-             "becomes": 0,
-             "expires_on": "START_OF_TARGET_NEXT_TURN",
-             "type": "speed"
-            }
-           ],
-           "on_success": [],
-           "type": "save"
-          }
-         ],
          "on": [
           "enter",
           "start"
          ],
-         "who": "hostile"
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "enemies_in_area",
+           "ability": "dex",
+           "on_fail": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "becomes": 0,
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            },
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "count_formula": null,
+              "sides": 6,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "none",
+             "damage_types": [
+              "slashing"
+             ],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant"
+            }
+           ],
+           "on_success": []
+          }
+         ]
         }
-       ],
-       "type": "zone"
+       ]
       }
      ],
      "label": "10-foot radius"
@@ -298,26 +338,171 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "d88a6842938c82b67abc902a144525a14f3f6426b12b718db6d786e32200a725"
+   "text_sha256": "d88a6842938c82b67abc902a144525a14f3f6426b12b718db6d786e32200a725",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_THREAD_THE_SINGLE_THREAD_THROUGH_HEAVEN": {
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "forced_movement",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 120,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:113",
-     "origin": "model_v2"
+     "label": "Sever the Thread",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "force",
+          "slashing"
+         ],
+         "dice": {
+          "count": 15,
+          "sides": 10
+         },
+         "ignore_resistance": true
+        },
+        {
+         "type": "choose_effects",
+         "name": "Sever two bonds",
+         "count": 2,
+         "options": [
+          {
+           "label": "Weapon from hand",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "disarmed",
+             "applies_to": "target",
+             "duration": "one_minute",
+             "repeat_save": {
+              "ability": "CHA",
+              "when": "end"
+             }
+            }
+           ]
+          },
+          {
+           "label": "Caster from spell",
+           "effects": [
+            {
+             "type": "lose_concentration",
+             "applies_to": "target"
+            }
+           ]
+          },
+          {
+           "label": "Life from healing",
+           "effects": [
+            {
+             "type": "ongoing",
+             "applies_to": "target",
+             "condition": "no_healing",
+             "duration": "one_minute",
+             "rule": {
+              "healing_denied": true
+             },
+             "turn_start_effects": [],
+             "repeat_save": {
+              "ability": "CHA",
+              "when": "end"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "force",
+          "slashing"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "ignore_resistance": true
+        },
+        {
+         "type": "choose_effects",
+         "name": "Sever two bonds",
+         "count": 2,
+         "options": [
+          {
+           "label": "Weapon from hand",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "disarmed",
+             "applies_to": "target",
+             "duration": "until_end_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Caster from spell",
+           "effects": [
+            {
+             "type": "lose_concentration",
+             "applies_to": "target"
+            }
+           ]
+          },
+          {
+           "label": "Life from healing",
+           "effects": [
+            {
+             "type": "ongoing",
+             "applies_to": "target",
+             "condition": "no_healing",
+             "duration": "until_end_of_your_next_turn",
+             "rule": {
+              "healing_denied": true
+             },
+             "turn_start_effects": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Tighten: an ally to your side",
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "distance_ft": 300,
+       "beside_user": true
+      }
+     ],
+     "target": {
+      "text": "One willing ally"
+     }
+    },
+    {
+     "label": "Tighten: yank an enemy to you",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 120,
+       "direction": "toward"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -346,13 +531,16 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "59afb5957c4edc9224382fdbf2e739abbf4f938dc0212208e4a85f17f75a6da1"
+   "text_sha256": "59afb5957c4edc9224382fdbf2e739abbf4f938dc0212208e4a85f17f75a6da1",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#threaded_weapon_orbit": {
    "effects": [
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:66"
+     "type": "state",
+     "name": "threaded_weapon_orbit",
+     "applies_to": "self",
+     "duration": "one_minute"
     }
    ],
    "options": null,
@@ -387,7 +575,40 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "91dcfc024a5f1d73165c386702da780ccce673cd7f7b97e45e5b1785154a7f20"
+   "text_sha256": "91dcfc024a5f1d73165c386702da780ccce673cd7f7b97e45e5b1785154a7f20",
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Orbiting Weapon",
+     "state": "threaded_weapon_orbit",
+     "economy": "action",
+     "replaces_attack": true,
+     "range": {
+      "kind": "feet",
+      "feet": 15
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "melee weapon",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 6,
+          "weapon": true,
+          "weapon_group": "melee"
+         },
+         "formula": "key_ability_modifier"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#thread_through_the_crowd": {
    "effects": [
@@ -396,8 +617,14 @@
      "applies_to": "self",
      "duration": "until_end_of_turn",
      "no_oa": "crossed",
-     "requires_mark": "Thread Line",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:71"
+     "requires_mark": "Thread Line"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 20,
+     "no_opportunity_attacks": true,
+     "duration": "instant"
     }
    ],
    "activation": {
@@ -430,7 +657,8 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "min_cl": null
+   "min_cl": null,
+   "automation_coverage": "FULL"
   },
   "THREAD_BASE_LISTEN_THROUGH_TENSION": {
    "effects": [
@@ -470,9 +698,8 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "special",
-    "feet": null,
-    "text": "any active Thread Line"
+    "kind": "feet",
+    "feet": 120
    },
    "area": null,
    "cost": [],
@@ -482,12 +709,65 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "text_sha256": "9ceb4d74b1c83e4b81b74bb212b51efc4096954e445f808c5be1a959cc9a6b6c"
+   "target": {
+    "text": "A creature on one of your Thread Lines",
+    "requires_mark": "Thread Line",
+    "kind": "any_creature"
+   },
+   "text_sha256": "9ceb4d74b1c83e4b81b74bb212b51efc4096954e445f808c5be1a959cc9a6b6c",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.cutting_thread_passive_0_cp_mundane_1_cp_qi": {
    "text_sha256": "c928183c379e80159931bb1dc5bd16f834d634a06cd463cc2462413540a9fda4",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "slashing"
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": {
     "damage_type": "slashing",
     "effects": [],
@@ -500,8 +780,7 @@
     "scope": "named",
     "source": "model_v2",
     "targets": [
-     "Draw the Line",
-     "Threaded Strike"
+     "Draw the Line"
     ],
     "when": "hit"
    },
@@ -517,7 +796,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -885,6 +1164,44 @@
   "tianxia.talent.thread.sovereign_thread_arts#heaven_net_casting": {
    "effects": [
     {
+     "type": "if_target_state",
+     "states": [
+      "flying"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "thread_net_flight",
+         "applies_to": "target",
+         "duration": "concentration",
+         "condition_data": {
+          "rule": {
+           "flight_disabled": true
+          },
+          "label": "Caught in the Heaven-Net: cannot fly"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -20,
+         "movement_mode": "fly",
+         "duration": "until_start_of_its_next_turn"
+        }
+       ]
+      }
+     ],
+     "else_effects": []
+    },
+    {
      "type": "save",
      "applies_to": "enemies_in_area",
      "ability": "dex",
@@ -906,7 +1223,6 @@
         "slashing"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:105",
        "origin": "reviewed"
       },
       {
@@ -914,17 +1230,14 @@
        "applies_to": "target",
        "condition": "restrained",
        "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:105",
        "origin": "reviewed"
       }
      ],
      "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:105",
      "origin": "reviewed"
     },
     {
-     "type": "zone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:105"
+     "type": "zone"
     }
    ],
    "activation": {
@@ -965,7 +1278,7 @@
    "min_cp_cost": null,
    "weapon_delivery": null,
    "min_cl": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#meridian_lock": {
    "effects": [
@@ -1025,12 +1338,15 @@
    "modifier": null,
    "area": null,
    "use_limit": null,
-   "target": null,
+   "target": {
+    "text": "One creature bearing your Thread Line",
+    "requires_mark": "Thread Line"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
    "min_cl": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#puppet_line_correction": {
    "effects": [],
@@ -1174,7 +1490,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "276cb557836abce06d04992639b3bf922c80b4ace936d729a5dfc79c475a79c0"
+   "text_sha256": "276cb557836abce06d04992639b3bf922c80b4ace936d729a5dfc79c475a79c0",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.snaring_crossing_reaction_when_foe_crosses_a_thread_line_1_cp_or_focus": {
    "effects": [
@@ -1256,7 +1573,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:47",
      "origin": "model_v2"
     },
     {
@@ -1264,8 +1580,13 @@
      "applies_to": "self",
      "duration": "until_end_of_turn",
      "no_oa": false,
-     "requires_mark": "Thread Line",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:47"
+     "requires_mark": "Thread Line"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 15,
+     "no_opportunity_attacks": false
     }
    ],
    "activation": {
@@ -1274,14 +1595,7 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "0 CP mundane / 1 CP Qi Thread"
-     }
-    ]
-   ],
+   "cost": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -1297,7 +1611,8 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "min_cl": null
+   "min_cl": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#soul_silk_thread": {
    "effects": [
@@ -1372,7 +1687,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "12077a77ab90cfff19e815345d2b3d5b06dbfae3c2236c724753c2b4472722af"
+   "text_sha256": "12077a77ab90cfff19e815345d2b3d5b06dbfae3c2236c724753c2b4472722af",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.surgeon_s_stitch_action_touch_1_cp_or_focus": {
    "use_limit": null,
@@ -1380,17 +1696,8 @@
     {
      "type": "healing",
      "applies_to": "target",
-     "flat": 0,
      "formula": "key_ability_modifier",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:51",
-     "origin": "model_v2",
-     "deferred": true
+     "hit_dice": 1
     },
     {
      "type": "mark",
@@ -1399,8 +1706,7 @@
      "duration": {
       "kind": "until_removed"
      },
-     "once_per_creature": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:51"
+     "once_per_creature": true
     }
    ],
    "options": null,
@@ -1439,119 +1745,139 @@
    "target": {
     "text": "One willing creature or yourself."
    },
-   "text_sha256": "677a23ed40b11b4b7f4d9423557dbd32eae9bf4530977f868786f543bf24f65d"
+   "text_sha256": "677a23ed40b11b4b7f4d9423557dbd32eae9bf4530977f868786f543bf24f65d",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.ten_thousand_thread_domain_domain_sovereign_loom": {
    "effects": [
     {
-     "type": "zone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:93"
-    }
-   ],
-   "options": [
-    {
-     "label": "Pull 10 Feet",
-     "effects": [
-      {
-       "type": "zone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:93"
-      },
-      {
-       "type": "rider",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:93"
+     "type": "state",
+     "name": "ten_thousand_thread_domain",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "rule": {
+      "mark_limit": {
+       "marks": [
+        "thread line"
+       ],
+       "plus": "pb"
       }
-     ]
-    },
-    {
-     "label": "Snare Speed",
-     "effects": [
-      {
-       "type": "zone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:93"
-      },
-      {
-       "type": "rider",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:93"
-      }
-     ]
-    },
-    {
-     "label": "Additional Force Damage",
-     "effects": [
-      {
-       "type": "zone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:93"
-      },
-      {
-       "type": "rider",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:93"
-      }
-     ]
-    }
-   ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "force"
-      ],
-      "deferred": true,
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:93",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "origin": "model_v2",
-      "type": "damage"
-     },
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "deferred": true,
-      "direction": "toward",
-      "distance_ft": 10,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:93",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "forced_movement"
-     },
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "deferred": true,
-      "distance_ft": 0,
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:93",
-      "flat": -20,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "speed"
      }
-    ],
-    "group": "",
-    "limit": "once_per_turn",
-    "optional": true,
-    "precondition": "a hostile creature in the Domain",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Thread Attack"
-    ],
-    "when": "hit"
-   },
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "difficult": "hostile",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "requires_mark": "Thread Line",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force",
+          "psychic",
+          "slashing"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.thread"
+     ],
+     "while": "ten_thousand_thread_domain",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Sovereign Loom",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "+PB Force damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "force"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Pull 10 ft",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "toward",
+           "distance_ft": 10
+          }
+         ]
+        },
+        {
+         "label": "Snare: -20 ft Speed",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -20,
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Trip",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Disarm",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "disarmed",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": null,
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1583,7 +1909,30 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "e2de29324f4369bef227a9b70fc64cab62a74c296d57846c8b53711f10bc2196"
+   "text_sha256": "e2de29324f4369bef227a9b70fc64cab62a74c296d57846c8b53711f10bc2196",
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Silk-Line Stride",
+     "state": "ten_thousand_thread_domain",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 40,
+       "mode": "move",
+       "no_opportunity_attacks": true
+      },
+      {
+       "type": "response_use",
+       "group": "silk_line_stride",
+       "name": "Silk-Line Stride",
+       "per": "turn"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.thread.threaded_guard_reaction_when_you_or_a_tethered_ally_is_hit_1_cp_or_focus": {
    "effects": [
@@ -1639,9 +1988,19 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When you or a tethered ally is hit",
+    "trigger": "You or a tethered ally is hit",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "hit"
+     },
+     {
+      "kind": "ally_hit",
+      "range_ft": 30,
+      "requires_mark": "Thread Line"
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -1667,7 +2026,7 @@
    },
    "target": null,
    "text_sha256": "055f6a755745a61f34b00c0ccd31ed636a56cf33e1621df459610627322e2844",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#webbed_mirror_defense": {
    "effects": [
@@ -1704,21 +2063,75 @@
        8
       ]
      ],
-     "formula": "pb",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:86"
+     "formula": "pb"
     },
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:86"
+     "type": "extra_targets",
+     "who": "hostile",
+     "range_ft": 30,
+     "count": 1,
+     "only_if_zero": true,
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "slashing",
+          "bludgeoning"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "You are hit by a ranged attack or line effect.",
+    "trigger": "A ranged attack hits you",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "hit",
+     "ranged_only": true
+    }
    },
    "range": null,
    "area": null,
@@ -1738,7 +2151,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "6d3e2743089c1d82033ead0a446573dde718985f289bac6ce79c98a40f4a7fb2"
+   "text_sha256": "6d3e2743089c1d82033ead0a446573dde718985f289bac6ce79c98a40f4a7fb2",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.weight_on_a_string_thread_the_weapon_unseen_hem": {
    "effects": [
@@ -1778,9 +2192,52 @@
      "name": "court_of_the_hidden_nail",
      "applies_to": "self",
      "duration": "one_minute",
-     "label": "Court of the Hidden Nail: trap limit +PB, one free trap a turn, Perception disadvantage, +2d8 shrapnel on trigger",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:79",
-     "origin": "reviewed"
+     "label": "Court of the Hidden Nail",
+     "free_use": [
+      {
+       "of": [
+        "Dart Mechanism",
+        "Tripwire",
+        "Net",
+        "Noose",
+        "Flash Trap",
+        "Terrain Trap",
+        "Alarm Trap"
+       ],
+       "once": "turn",
+       "costless": true,
+       "range_for": {
+        "TRAP_BASE_DART_MECHANISM": 30,
+        "TRAP_BASE_TRIPWIRE": 30,
+        "tianxia.talent.trap.net_dart_or_snare": 30,
+        "tianxia.talent.trap.noose_snare": 30,
+        "tianxia.talent.trap.flash_trap_snare": 30,
+        "tianxia.talent.trap.terrain_trap_snare": 30,
+        "tianxia.talent.trap.alarm_trap_snare": 30
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "trap_triggered",
+     "by": "self",
+     "while": "court_of_the_hidden_nail",
+     "within_ft": 30,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "piercing",
+        "slashing"
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -1820,14 +2277,146 @@
    },
    "target": null,
    "text_sha256": "8b0617f4ac410d58a6f70b3c9aa4a36bd5472321d7d0e7200da91dc3323ef83c",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.fifth_sixth_ruin_forms#fifth_ruin_form_domain_of_collapse": {
    "effects": [
     {
      "type": "zone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:107",
-     "origin": "reviewed"
+     "name": "Domain of Collapse",
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "concentrating"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count_formula": "pb",
+              "sides": 10
+             },
+             "damage_types": [
+              "force"
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target",
+             "dice": {
+              "count_formula": "pb",
+              "sides": 10
+             },
+             "damage_types": [
+              "force"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "on": [
+        "technique"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 10
+           },
+           "damage_types": [
+            "force"
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 10
+           },
+           "damage_types": [
+            "force"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "types": [
+      "force",
+      "necrotic"
+     ],
+     "subject": "inside domain of collapse",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "types": [
+      "force",
+      "necrotic"
+     ],
+     "subject": "inside domain of collapse",
+     "effects": [
+      {
+       "type": "healing_reduction",
+       "amount": "none",
+       "applies_to": "target",
+       "expires_on": "END_OF_CURRENT_TURN"
+      }
+     ]
     }
    ],
    "options": [],
@@ -1960,7 +2549,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "2ef62d4037e639a88b7249423294e7e81a77064d182685cdb8c3c66a3243d2b8",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#hollow_the_armor": {
    "effects": [
@@ -2215,7 +2804,7 @@
     "text": "One gate, wall section, fortress barrier, bridge support, or mountain seal"
    },
    "text_sha256": "063821a9cec3404ce20c98efe565e78fd52854d50ffe3d21817c95fb84d73428",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#shred_the_temporary_shape": {
    "effects": [
@@ -2333,7 +2922,7 @@
    },
    "target": null,
    "text_sha256": "fb3f579423e6b17d0551d78c849796dda222ad5fb43e8de393de090f33ba2c70",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.fifth_sixth_ruin_forms#sixth_ruin_form_star_sundering_cut": {
    "effects": [
@@ -2359,24 +2948,23 @@
        "type": "healing_reduction",
        "amount": "none",
        "applies_to": "target",
-       "duration": "until_end_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:108"
+       "duration": "until_end_of_next_turn"
       },
       {
        "type": "condition",
        "condition": "no_cp_regain",
        "applies_to": "target",
-       "duration": "until_end_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:108"
+       "duration": "until_end_of_next_turn"
       },
       {
        "type": "if_creature_kind",
        "kinds": [
-        "summoned constructs",
-        "puppet bodies",
-        "temporary clones",
-        "projected vessels",
-        "non-true bodies"
+        "summon",
+        "construct",
+        "puppet body",
+        "clone",
+        "projection",
+        "temporary body"
        ],
        "effects": [
         {
@@ -2388,8 +2976,7 @@
          },
          "damage_types": [
           "force"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:108"
+         ]
         }
        ]
       }
@@ -2414,7 +3001,6 @@
      "applies_to": "self",
      "resource_id": "resource:named.black_vein_strain",
      "flat": 2,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:108",
      "origin": "reviewed"
     }
    ],
@@ -2452,7 +3038,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "191a225a22f9068f994e60ca46c95cf95d1cb8d01243413ab0b772118b79ac72"
+   "text_sha256": "191a225a22f9068f994e60ca46c95cf95d1cb8d01243413ab0b772118b79ac72",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.third_fourth_ruin_forms#third_ruin_form_severing_wave": {
    "effects": [
@@ -2666,36 +3253,72 @@
   "tianxia.talent.unmaking.the_moment_nothing_answers": {
    "effects": [
     {
-     "type": "if_creature_kind",
-     "kinds": [
-      "temporary body",
-      "projection",
-      "construct",
-      "puppet body",
-      "clone",
-      "summoned construct",
-      "possession vessel"
-     ],
-     "effects": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 12,
-        "sides": 10
-       },
-       "damage_types": [
-        "force"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
-      }
+     "type": "ignore_resistance",
+     "damage_types": [
+      "force"
      ]
     },
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "con",
      "dc": "technique_save_dc",
      "on_fail": [
+      {
+       "type": "if_target_state",
+       "bloodied": true,
+       "conditions": [
+        "impaired",
+        "restrained",
+        "incapacitated",
+        "stunned",
+        "paralyzed",
+        "unconscious",
+        "petrified",
+        "reaction_denied"
+       ],
+       "states": [
+        "cannot_heal"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "temporary body",
+        "projection",
+        "construct",
+        "puppet body",
+        "clone",
+        "summoned construct",
+        "possession vessel"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 12,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      },
       {
        "type": "damage",
        "applies_to": "target",
@@ -2710,6 +3333,61 @@
      ],
      "on_success": [
       {
+       "type": "if_target_state",
+       "bloodied": true,
+       "conditions": [
+        "impaired",
+        "restrained",
+        "incapacitated",
+        "stunned",
+        "paralyzed",
+        "unconscious",
+        "petrified",
+        "reaction_denied"
+       ],
+       "states": [
+        "cannot_heal"
+       ],
+       "effects": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "temporary body",
+        "projection",
+        "construct",
+        "puppet body",
+        "clone",
+        "summoned construct",
+        "possession vessel"
+       ],
+       "effects": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 12,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      },
+      {
        "type": "half_damage",
        "applies_to": "target",
        "dice": {
@@ -2720,78 +3398,63 @@
         "force"
        ]
       }
+     ]
+    },
+    {
+     "type": "end_effect",
+     "applies_to": "target",
+     "harmful": true,
+     "select": "beneficial",
+     "count": "all",
+     "on_success": "end"
+    },
+    {
+     "type": "healing_reduction",
+     "amount": "none",
+     "applies_to": "target",
+     "duration": "until_end_of_your_next_turn"
+    },
+    {
+     "type": "condition",
+     "applies_to": "target",
+     "condition": "no_cp_regain",
+     "duration": "until_end_of_your_next_turn"
+    },
+    {
+     "type": "deny_temp_hp",
+     "applies_to": "target",
+     "expires_on": "END_OF_SOURCE_NEXT_TURN"
+    },
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 36,
+      "sides": 10
+     },
+     "damage_types": [
+      "force"
      ],
-     "origin": "model_v2"
+     "ignore_resistance": true,
+     "then": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.black_vein_strain",
+       "flat": 2
+      },
+      {
+       "type": "ruin_backlash"
+      }
+     ]
     },
     {
      "type": "gain_resource",
      "applies_to": "self",
      "resource_id": "resource:named.black_vein_strain",
-     "flat": 2,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
+     "flat": 2
     },
     {
-     "type": "damage",
-     "applies_to": "self",
-     "dice": {
-      "count": 2,
-      "sides": 6
-     },
-     "formula": "cl",
-     "damage_types": [
-      "force"
-     ],
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
-    },
-    {
-     "type": "choose_effects",
-     "name": "Ruin Backlash",
-     "count": 1,
-     "result": "is unmade",
-     "options": [
-      {
-       "label": "You cannot regain HP",
-       "effects": [
-        {
-         "type": "healing_reduction",
-         "applies_to": "self",
-         "duration": "until_start_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
-        }
-       ]
-      },
-      {
-       "label": "You have no Reactions",
-       "effects": [
-        {
-         "type": "reaction_denied",
-         "applies_to": "self",
-         "duration": "until_start_of_your_next_turn",
-         "evidence": "You cannot take Reactions until your next turn (Ruin Backlash: \"no Reactions\"; APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:24)"
-        }
-       ]
-      },
-      {
-       "label": "Disadvantage on your next roll",
-       "effects": [
-        {
-         "type": "roll_modifier",
-         "applies_to": "self",
-         "rolls": [
-          "attack",
-          "check",
-          "save"
-         ],
-         "mode": "DISADVANTAGE",
-         "consume": "next",
-         "duration": "until_start_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:24"
-        }
-       ]
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
+     "type": "ruin_backlash"
     }
    ],
    "options": null,
@@ -2826,7 +3489,7 @@
     "text": "One creature, Barrier, Construct, Formation node, or vessel"
    },
    "text_sha256": "f5be9c06ff76e7f1f8bb6980ef2740c07911736804bde5ae62c4c494d455604b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

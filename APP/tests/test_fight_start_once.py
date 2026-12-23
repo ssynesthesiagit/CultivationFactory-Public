@@ -172,7 +172,7 @@ def test_immediate_opening_uses_owner_setup_prefight_and_sheet_preset(tmp_path):
     preset_row, = (a for a in bundle["action_catalog"]
                    if (spec := (a.get("parameters") or {}).get("attack_modifier_setting"))
                    and spec.get("modifier") == "tianxia.talent.force.body_conducted_impact_1_turn_on_melee_hit_1_cp"
-                   and spec.get("field") == "damage" and spec.get("value") == "force")
+                   and spec["family"].endswith("weapon.bi_shou") and spec.get("field") == "damage" and spec.get("value") == "force")
     preset = preset_row["source_definition_id"]
     preset_family = preset_row["parameters"]["attack_modifier_setting"]["family"]
     service = CombatService(ROOT, tmp_path)

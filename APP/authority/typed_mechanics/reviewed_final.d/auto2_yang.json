@@ -3,13 +3,52 @@
  "mechanics": {
   "TAL_YANG_SUNLIT_OPENING": {
    "text_sha256": "378fc2ad3239a1e1dd6406abe548a73baec59dee4bd4680ea06e2bbecb1ba60f",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "team",
+     "actor": "aim_completed",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "incoming_attack"
+       },
+       "shared_next_attack": true,
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "subject": "aim_broke_it",
+     "on": "enemy",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "incoming_attack"
+       },
+       "shared_next_attack": true,
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You spend a Kindled Mark with Complete Aim"
+    "trigger": null,
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -17,7 +56,34 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_YANG_KINDLED_RESPONSES#complete_aim"
+     ],
+     "rewrite": {
+      "then": {
+       "success": [
+        {
+         "type": "condition",
+         "condition": "aim_completed",
+         "applies_to": "target",
+         "expires_on": "END_OF_CURRENT_TURN"
+        }
+       ],
+       "failure": [
+        {
+         "type": "condition",
+         "condition": "aim_broke_it",
+         "applies_to": "target",
+         "expires_on": "END_OF_CURRENT_TURN"
+        }
+       ]
+      }
+     }
+    }
+   ]
   }
  }
 }

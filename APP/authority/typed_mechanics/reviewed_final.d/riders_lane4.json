@@ -29,7 +29,8 @@
        "mark": "Thread Line",
        "duration": {
         "kind": "until_end_of_your_next_turn"
-       }
+       },
+       "stacking": "PB"
       }
      ],
      "on_miss": [],
@@ -65,7 +66,8 @@
          "mark": "Thread Line",
          "duration": {
           "kind": "until_end_of_your_next_turn"
-         }
+         },
+         "stacking": "PB"
         },
         {
          "type": "forced_movement",
@@ -108,7 +110,8 @@
          "mark": "Thread Line",
          "duration": {
           "kind": "until_end_of_your_next_turn"
-         }
+         },
+         "stacking": "PB"
         },
         {
          "type": "speed",
@@ -176,7 +179,8 @@
          "mark": "Thread Line",
          "duration": {
           "kind": "until_end_of_your_next_turn"
-         }
+         },
+         "stacking": "PB"
         },
         {
          "type": "forced_movement",
@@ -257,7 +261,8 @@
          "mark": "Thread Line",
          "duration": {
           "kind": "until_end_of_your_next_turn"
-         }
+         },
+         "stacking": "PB"
         },
         {
          "type": "speed",
@@ -322,31 +327,30 @@
         "applies_to": "self",
         "distance_ft": 5,
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:37",
         "type": "movement"
        },
        {
         "applies_to": "target",
         "duration": "until_end_of_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:37",
         "type": "ignore_oa_from_target"
        }
       ],
       "label": "Follow the Sleeve"
      },
      {
+      "label": "Tighten the Wrist",
       "effects": [
        {
+        "type": "disadvantage",
         "applies_to": "target",
-        "duration": {
-         "kind": "until_start_of_your_next_turn"
+        "on": "its next Opportunity Attack",
+        "roll_target": {
+         "kind": "opportunity_attack",
+         "next": true
         },
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:37",
-        "mark": "Tightened Wrist",
-        "type": "mark"
+        "duration": "until_start_of_your_next_turn"
        }
-      ],
-      "label": "Tighten the Wrist"
+      ]
      },
      {
       "effects": [
@@ -355,12 +359,35 @@
         "duration": {
          "kind": "until_end_of_your_next_turn"
         },
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:37",
         "mark": "Draw the Guard",
         "type": "mark"
        }
       ],
       "label": "Draw the Guard"
+     },
+     {
+      "label": "Weighted Knot",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "inherit_damage_type": true
+       }
+      ]
+     },
+     {
+      "label": "Attach a Thread Line",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Thread Line",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
      }
     ],
     "precondition": "",
@@ -393,7 +420,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.garrote_thread_action_5_ft_or_10_ft_on_tethered_foe_1_cp_or_focus": {
    "text_sha256": "6892483a9d6fb4242573f7079cb2e19d42f1a7698e3587e353726552531e9b68",
@@ -441,20 +468,17 @@
         "bludgeoning",
         "slashing"
        ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:50"
+       "duration": "instant"
       },
       {
        "type": "condition",
        "applies_to": "target",
        "condition": "silenced",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:50"
+       "duration": "until_start_of_your_next_turn"
       }
      ],
      "on_miss": [],
-     "origin": "structure",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:50"
+     "origin": "structure"
     }
    ],
    "activation": {
@@ -489,7 +513,136 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "5 ft",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning",
+          "slashing"
+         ],
+         "duration": "instant"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "silenced",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_miss": [],
+       "origin": "structure"
+      }
+     ]
+    },
+    {
+     "label": "Tethered foe, 10 ft",
+     "range": {
+      "kind": "feet",
+      "feet": 10
+     },
+     "target": {
+      "requires_mark": "Thread Line"
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning",
+          "slashing"
+         ],
+         "duration": "instant"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "silenced",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_miss": [],
+       "origin": "structure"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.thread.sovereign_thread_arts#life_line_stitch": {
    "text_sha256": "37617b48f2975b1f1d41669848592ca85601da39c210e15353bbf0342d41ec94",
@@ -505,8 +658,15 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:104",
      "origin": "model_v2"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "flat": 20,
+     "duration": {
+      "kind": "until_removed"
+     }
     },
     {
      "type": "condition",
@@ -519,7 +679,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:104",
      "origin": "model_v2",
      "stance": "helpful"
     },
@@ -534,7 +693,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "target_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:104",
      "origin": "model_v2",
      "stance": "helpful"
     }
@@ -548,7 +706,10 @@
      "kind": "any_drop_to_zero"
     }
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
    "area": null,
    "cost": [
     [
@@ -565,7 +726,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.needle_guide": {
    "text_sha256": "ec68325f038b8f8d4b2389c862a0a165bb288837086980d424c05dc7b4f15b39",
@@ -616,7 +778,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#binding_sleeve_method": {
    "effects": [],
@@ -638,16 +801,15 @@
       "label": "Weapon Hand",
       "effects": [
        {
-        "type": "disadvantage",
+        "type": "condition",
+        "condition": "grappled",
         "applies_to": "target",
-        "on": "attack rolls",
         "duration": "until_end_of_next_turn",
-        "roll_target": {
-         "kind": "attack",
-         "preview": {
-          "kind": "attack",
-          "group": "attack"
-         }
+        "condition_data": {
+         "rule": {
+          "attacks_have": "DISADVANTAGE"
+         },
+         "label": "Binding Knot: Weapon Hand"
         }
        }
       ]
@@ -656,10 +818,14 @@
       "label": "Foot",
       "effects": [
        {
-        "type": "speed",
+        "type": "condition",
+        "condition": "grappled",
         "applies_to": "target",
-        "flat": -15,
-        "duration": "until_end_of_next_turn"
+        "duration": "until_end_of_next_turn",
+        "condition_data": {
+         "rule": {},
+         "label": "Binding Knot: Foot"
+        }
        }
       ]
      },
@@ -667,11 +833,16 @@
       "label": "Wing",
       "effects": [
        {
-        "type": "speed",
+        "type": "condition",
+        "condition": "grappled",
         "applies_to": "target",
-        "flat": -20,
         "duration": "until_end_of_next_turn",
-        "movement_mode": "fly"
+        "condition_data": {
+         "rule": {
+          "flight_disabled": true
+         },
+         "label": "Binding Knot: Wing"
+        }
        }
       ]
      },
@@ -679,25 +850,18 @@
       "label": "Tail or Balance",
       "effects": [
        {
-        "roll_target": {
-         "kind": "save",
-         "abilities": [
-          "DEX"
-         ],
-         "preview": {
-          "kind": "save",
-          "group": "dexterity saving throws"
-         },
-         "inside": {
-          "saves": [
-           "DEX"
-          ]
-         }
-        },
-        "type": "disadvantage",
+        "type": "condition",
+        "condition": "grappled",
         "applies_to": "target",
-        "on": "Dexterity saving throws",
-        "duration": "until_end_of_next_turn"
+        "duration": "until_end_of_next_turn",
+        "condition_data": {
+         "rule": {
+          "save_mode": {
+           "DEX": "DISADVANTAGE"
+          }
+         },
+         "label": "Binding Knot: Tail or Balance"
+        }
        }
       ]
      }
@@ -726,7 +890,7 @@
    "min_cp_cost": null,
    "weapon_delivery": null,
    "min_cl": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#counter_archer_s_breath": {
    "text_sha256": "d98eff959a02b4c5b45919ec24ea0903282d8f4693952c054df1e46d3770d4c0",
@@ -752,8 +916,7 @@
         "applies_to": "self",
         "resource_id": "resource:core.martial_focus",
         "flat": 1,
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:70"
+        "duration": "instant"
        }
       ]
      },
@@ -771,7 +934,6 @@
         "distance_ft": 5,
         "on": "",
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:70",
         "origin": "model_options"
        }
       ]
@@ -780,19 +942,14 @@
       "label": "give them Disadvantage on their next ranged attack",
       "effects": [
        {
-        "roll_target": null,
         "type": "disadvantage",
         "applies_to": "attacker",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
         "on": "next ranged attack",
-        "duration": null,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:70",
-        "origin": "model_options"
+        "roll_target": {
+         "kind": "attack",
+         "next": true
+        },
+        "duration": "until_start_of_your_next_turn"
        }
       ]
      }
@@ -811,7 +968,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sniper.court_of_the_unerring_line_domain": {
    "text_sha256": "dde38a582032eb5a6cd054a12c22f8d7eb8402d93c1be5d4902505561d0b2a88",
@@ -923,14 +1081,12 @@
       "applies_to": "target",
       "ability": "dex",
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:42",
       "on_fail": [
        {
         "type": "condition",
         "applies_to": "target",
         "condition": "hindered",
-        "duration": "until_removed",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:42"
+        "duration": "until_removed"
        }
       ],
       "on_success": [
@@ -945,15 +1101,9 @@
         "type": "disadvantage",
         "applies_to": "target",
         "on": "the next attack roll it makes",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:42"
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
       ]
-     },
-     {
-      "type": "rider",
-      "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:42"
      }
     ]
    },
@@ -969,7 +1119,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sniper.sovereign_marksmanship#falling_star_execution": {
    "text_sha256": "f1e11eabc60060dc63670acae019045fd39da183660483437c9044a860f5f05a",
@@ -1054,7 +1205,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_SNIPER_FAR_SHOT": {
    "effects": [],
@@ -1108,7 +1260,7 @@
    ],
    "options": [
     {
-     "label": "Push 5 feet",
+     "label": "Push 5 feet (Bonus Action)",
      "effects": [
       {
        "type": "save",
@@ -1136,7 +1288,7 @@
      ]
     },
     {
-     "label": "Pull 5 feet",
+     "label": "Pull 5 feet (Bonus Action)",
      "effects": [
       {
        "type": "save",
@@ -1162,6 +1314,64 @@
        "on_success": []
       }
      ]
+    },
+    {
+     "label": "Push 5 feet (Action)",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 5,
+         "distance_ft": 5,
+         "direction": "away"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -5,
+         "damage_types": [],
+         "duration": "until_end_of_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ],
+     "economy": "action"
+    },
+    {
+     "label": "Pull 5 feet (Action)",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 5,
+         "distance_ft": 5,
+         "direction": "toward"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -5,
+         "damage_types": [],
+         "duration": "until_end_of_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ],
+     "economy": "action"
     }
    ],
    "modifier": null,
@@ -1183,7 +1393,8 @@
    },
    "target": {
     "text": "a metal-armored enemy"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "METAL_BASE_SHARPEN": {
    "text_sha256": "b0f63a3b14e1c80da99b393cfeef4cdf3a54a924cd94e8c0ed0e4525854bea0a",
@@ -1226,7 +1437,8 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": false
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#armor_splitting_cut": {
    "text_sha256": "5d283a5b79155a9f4a1fffd1514f4181ab7297153eb52c717535e4e4086e83d3",
@@ -1238,7 +1450,6 @@
       "slashing",
       "piercing"
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
      "origin": "reviewed"
     },
     {
@@ -1261,67 +1472,42 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
      "origin": "reviewed",
      "on_hit_bonus": null
+    },
+    {
+     "type": "choose_effects",
+     "name": "Armor-Splitting Cut",
+     "count": 1,
+     "result": "is cut",
+     "options": [
+      {
+       "label": "Crack worn armor or shield: -2 AC until repaired",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": -2,
+         "duration": "until_removed"
+        }
+       ]
+      },
+      {
+       "label": "Natural armor or Barrier: -2 AC until the end of your next turn",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": -2,
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "effects": [],
-    "extra_cp": 1,
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "options": [
-     {
-      "label": "Crack non-artifact armor or shield: -2 AC until repaired",
-      "effects": [
-       {
-        "type": "ac_bonus",
-        "applies_to": "target",
-        "flat": -2,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "permanently crack non-artifact armor/shields (-2 AC until repaired)",
-        "duration": "special",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
-        "origin": "reviewed"
-       }
-      ]
-     },
-     {
-      "label": "Strip -2 AC from natural armor or Barriers until the end of your next turn",
-      "effects": [
-       {
-        "type": "ac_bonus",
-        "applies_to": "target",
-        "flat": -2,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "strip -2 AC from natural armor/Barriers until the end of your next turn",
-        "duration": "until_end_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:67",
-        "origin": "reviewed"
-       }
-      ]
-     }
-    ],
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Sharpen"
-    ],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
     "economy": "no_action",
     "trigger": "On hit",
@@ -1348,7 +1534,9 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.metal.conductor_s_palm_reaction_1_cp": {
    "text_sha256": "50b47b17f0a250514051f7097911ff49898b0e595501b8efc2132eab9a9d2a32",
@@ -1396,8 +1584,8 @@
       "kind": "hit",
       "ranged_only": true,
       "where": {
-       "of": [
-        "weapon"
+       "with": [
+        "metal"
        ]
       }
      },
@@ -1405,13 +1593,15 @@
       "kind": "missed",
       "melee_only": true,
       "where": {
-       "of": [
-        "weapon"
+       "with": [
+        "metal"
        ]
       }
      }
     ],
-    "modifies": null
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": {
     "kind": "self",
@@ -1433,7 +1623,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.core_metal_supremacy#dissonant_bell_break": {
    "text_sha256": "a792cb3bb7f5f0814ad46dd4e6784611eebe48a9129cf786d7b51b460a276ae7",
@@ -1635,7 +1825,8 @@
       }
      ],
      "on_success": [],
-     "applies_to": "target"
+     "applies_to": "target",
+     "disadvantage_if_state": "in_metal"
     }
    ],
    "options": null,
@@ -1668,7 +1859,8 @@
    },
    "target": {
     "text": "a Huge or smaller creature"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#magnet_step": {
    "text_sha256": "7644699317d159a356015543e7415e4ecc8e2abc33b8ae99f78e1f04b1d4de31",
@@ -1688,8 +1880,8 @@
        "distance_ft": 30,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:68",
-       "origin": "model_options"
+       "origin": "model_options",
+       "no_opportunity_attacks": true
       }
      ]
     },
@@ -1707,8 +1899,8 @@
        "distance_ft": 30,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:68",
-       "origin": "model_options"
+       "origin": "model_options",
+       "no_opportunity_attacks": true
       }
      ]
     }
@@ -1740,7 +1932,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.loadstone_tug_bonus_action_30_ft_1_cp": {
    "text_sha256": "8ef73f12c4919709876ffe9777a3e21e73239d946d8c719b416a1bf51468571a",
@@ -1750,22 +1943,27 @@
      "label": "Pull 15 feet",
      "effects": [
       {
-       "type": "save",
-       "applies_to": "target",
-       "ability": "str",
-       "max_size_cells": 2,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:48",
-       "on_fail": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "direction": "toward",
-         "distance_ft": 15,
-         "duration": "instant"
-        }
+       "type": "if_target_state",
+       "states": [
+        "bears_metal"
        ],
-       "on_success": []
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "toward",
+           "distance_ft": 15
+          }
+         ],
+         "on_success": []
+        }
+       ]
       }
      ]
     },
@@ -1773,22 +1971,60 @@
      "label": "Push 15 feet",
      "effects": [
       {
-       "type": "save",
-       "applies_to": "target",
-       "ability": "str",
-       "max_size_cells": 2,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:48",
-       "on_fail": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "direction": "away",
-         "distance_ft": 15,
-         "duration": "instant"
-        }
+       "type": "if_target_state",
+       "states": [
+        "bears_metal"
        ],
-       "on_success": []
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 15
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Wrench its weapon away",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "states": [
+        "bears_metal"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "if_failed_by",
+           "min": 5,
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "disarmed",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
       }
      ]
     }
@@ -1822,7 +2058,8 @@
    },
    "target": {
     "text": "One enemy carrying metal or wearing metal armor"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#ore_root_snare": {
    "text_sha256": "b373f93291ae4f3ab3a4ec186168e9eb01586fece07f408caeddec6ecffe4532",
@@ -2096,7 +2333,35 @@
         }
        ]
       }
-     ]
+     ],
+     "move_through": {
+      "min_ft": 5,
+      "inclusive": true,
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 6
+          },
+          "duration": "instant"
+         }
+        ],
+        "on_success": [],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     }
     }
    ],
    "options": null,
@@ -2131,7 +2396,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.ring_the_flaw_action_30_ft_0_cp": {
    "text_sha256": "8e0c6a2edb12ab84b0a60f366c5eb98f86bd95765e680b520513058b7ace52b2",

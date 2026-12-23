@@ -10,6 +10,9 @@ saved fight replays it; during the creature's own turn the movement it has left 
 
 from __future__ import annotations
 
+import json
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 from .weapon_delivery import delivery_kind, weapon_identity
 
@@ -46,6 +49,25 @@ def carrying_of(engine: Any, actor_id: str) -> dict[str, Any] | None:
     from .item_uses import carrying_view
     original = carried_identity(engine, actor_id)
     return carrying_view(original, carrying_owner(engine, actor_id)) if original is not None else None
+
+
+@lru_cache(maxsize=None)
+def _not_metal() -> frozenset[str]:
+    return frozenset(json.loads((Path(__file__).resolve().parent / "rules" / "materials.json").read_text(encoding="utf-8"))["not_metal"])
+
+
+def is_metal(item_id: Any) -> bool:
+    """Whether this weapon, armour or Shield is made of metal (rules/materials.json names the ones that are not)."""
+    return str(item_id or "").startswith(("tianxia.mortal.weapon.", "tianxia.mortal.armor.")) and item_id not in _not_metal()
+
+
+def bears_metal(engine: Any, actor: Any, *, worn_only: bool = False) -> bool:
+    """Whether it wears metal armour, carries a Shield or, unless ``worn_only``, holds a metal weapon."""
+    from .armour import wielding_a_shield
+
+    items = (carrying_of(engine, actor.entity_id) or {}).get("items") or []
+    return wielding_a_shield(engine, actor) or any(
+        is_metal(item.get("item_id")) and (item.get("worn") or not worn_only and item.get("weapon_action")) for item in items)
 
 
 def pounds(text: Any) -> float:
@@ -267,12 +289,19 @@ def holds(engine: Any, actor: Any, key: str) -> bool:
     return item is not None and item_location(engine, actor, item)[0] == actor.entity_id
 
 
+def locked_weapons(engine: Any, actor: Any) -> set[str]:
+    """Weapons a chain holds in this creature's hand (condition weapon_locked): neither dropped nor stowed."""
+    return {row.data.get("weapon") for row in actor.conditions.values() if row.condition_id.endswith("weapon_locked")}
+
+
 def can_drop(engine: Any, actor: Any, key: str) -> bool:
     """Ordinary Drop cannot doff body armour; loose and carried items can be dropped."""
     from .armour import is_worn_body_armor
 
     item = item_of(carrying_of(engine, actor.entity_id), key=key)
     if item is None:
+        return False
+    if item.get("weapon_action") in locked_weapons(engine, actor):
         return False
     bearer, location = item_location(engine, actor, item)
     return bearer == actor.entity_id and not (location == "worn" and is_worn_body_armor(item))
@@ -389,6 +418,8 @@ def grip_unavailability(engine: Any, actor: Any, action: Any) -> str | None:
             return "Free a hand before drawing this weapon."
     elif not ready:
         return "This weapon is not in your hands."
+    elif weapon in locked_weapons(engine, actor):
+        return "This weapon is chained to your hand."
     return None
 
 

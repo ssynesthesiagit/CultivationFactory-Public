@@ -2,16 +2,30 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.winter-tempered-body": {
-   "text_sha256": "f9c68d42bd11d6782ce57e39b56a1659d420c9f625a19a4b6fc12546dcbcf9eb",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "on": "self",
+     "condition": "prone",
+     "self": "inside frost lattice",
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "prone"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -23,8 +37,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "text_sha256": "f9c68d42bd11d6782ce57e39b56a1659d420c9f625a19a4b6fc12546dcbcf9eb",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -146,22 +162,33 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "duration": "one_minute",
-     "move_through": {
-      "min_ft": 5,
-      "inclusive": true,
-      "who": "hostile",
-      "effects": [
-       {
-        "type": "mark",
-        "mark": "Fracture Mark",
-        "applies_to": "target",
-        "duration": {
-         "kind": "until_removed"
+     "name": "Frost Lattice",
+     "profile": {
+      "counts_as": "frost lattice"
+     },
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Fracture Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
         }
-       }
-      ]
-     }
+       ],
+       "all_areas": true
+      }
+     ],
+     "visual": {
+      "material": "ice"
+     },
+     "duration": "one_minute"
     },
     {
      "type": "save",

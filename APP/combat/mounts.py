@@ -40,8 +40,10 @@ from __future__ import annotations
 from .paid_relocation import activation
 
 import copy
+from dataclasses import replace
 from typing import Any, Sequence
 
+from . import creature_attachment
 from .zones import notice, note
 from .speed_contributions import effective_speed
 from .gate2_runtime_models import CandidateKind
@@ -191,7 +193,7 @@ def shared_space(engine: Any, left: Any, right: Any) -> dict[str, str] | None:
     for rider, mount in ((left, right), (right, left)):
         if mount_of(engine, rider) is mount and rider_of(engine, mount) is rider:
             return {"rider_id": rider.entity_id, "mount_id": mount.entity_id}
-    return None
+    return creature_attachment.shared(engine, left, right)
 
 
 # ------------------------------------------------------------------------------------------------ binding
@@ -375,6 +377,7 @@ def _fall_save(engine: Any, rider: Any, reason: str) -> bool:
 
 # ------------------------------------------------------------------------------------------------ events
 def on_event(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    creature_attachment.committed_position(engine, event_type, kwargs)
     if event_type == "MOVEMENT_COMMITTED":
         _on_moved(engine, kwargs)
     elif event_type in ("ENTITY_DEFEATED", "SUMMON_DISMISSED"):
@@ -652,9 +655,13 @@ def _grant(engine: Any, actor: Any, delta: int, source: str, *, replacement: boo
 
 def mount_up(ctx: Any, eff: dict[str, Any]) -> None:
     engine, rider, mount = ctx.engine, ctx.actor, _target(ctx)
-    if mount is None or mount_of(engine, rider) is not None:
+    ridden = mount_of(engine, rider)
+    if mount is None or mount is ridden or (ridden is not None and not eff.get("free")) or (
+            mount.summon is not None and not mount.summon.get("mountable")):
         return
-    cost = _cost(engine, rider)
+    if ridden is not None:  # from one saddle to the next
+        unbind(engine, rider, ridden)
+    cost = 0 if eff.get("free") else _cost(engine, rider)
     # The mount's space holds the rider's: it steps into the nearest square of the mount's footprint.
     spot = _saddle_destination(engine, rider, mount)
     if spot is None:
@@ -666,7 +673,8 @@ def mount_up(ctx: Any, eff: dict[str, Any]) -> None:
         # 5.5e "During your move, you can mount a creature that is within 5 feet of you": the rider chose this
         # step, so it is willing movement -- it counts towards a terrain's "more than 10 feet through" save.
         _move(engine, rider, spot, why=ctx.source, extra={"mounting": mount.entity_id}, forced=False)
-    bind(engine, rider, mount, why=f"{rider.display_name} mounts {mount.display_name} (half of its Speed: {cost} ft).")
+    bind(engine, rider, mount, why=f"{rider.display_name} climbs onto {mount.display_name}." if eff.get("free") else
+         f"{rider.display_name} mounts {mount.display_name} (half of its Speed: {cost} ft).")
     if controlled(mount):
         # A Controlled Mount moves as its rider directs, on its own Speed (5.5e).
         remaining = max(0, int(engine._effective_speed(mount)) - _mount_movement_spent(rider, mount))
@@ -708,12 +716,16 @@ def _mount_turn(ctx: Any, bonus: bool) -> Any | None:
 
 
 def mount_do(ctx: Any, eff: dict[str, Any]) -> None:
+    from .typed_executor import run_effects
+
     engine, rider = ctx.engine, ctx.actor
     mount = _mount_turn(ctx, bool(eff.get("bonus")))
     if mount is None:
         return
     what = str(eff["do"])
-    if what == "dash":
+    if what == "attack":  # its own effects are the mount's act, on the ability's target ("your mount may Attack, to Shove")
+        run_effects(replace(ctx, actor=mount), eff["effects"])
+    elif what == "dash":
         _grant(engine, rider, int(engine._effective_speed(rider)), ctx.source)
         rider.turn_flags["dash_used"] = True
         notice(ctx, f"{mount.display_name} takes the Dash action: {rider.display_name} has that much more movement.")

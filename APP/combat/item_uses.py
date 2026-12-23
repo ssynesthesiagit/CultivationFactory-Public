@@ -365,9 +365,10 @@ def suppressed(engine, owner_id, item_key, property_id):
     """
     owner = engine.state.actors.get(owner_id)
     return owner is not None and any(
-        c.condition_id == HOLLOWED_ITEM
-        and (c.data or {}).get("item_key") == item_key
-        and (c.data or {}).get("property_id") == property_id
+        (c.condition_id == HOLLOWED_ITEM
+         and (c.data or {}).get("item_key") == item_key
+         and (c.data or {}).get("property_id") == property_id)
+        or item_key in (((c.data or {}).get("rule") or {}).get("items_suppressed") or ())
         for c in owner.conditions.values())
 
 

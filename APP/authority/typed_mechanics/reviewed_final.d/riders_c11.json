@@ -68,7 +68,17 @@
       "radiant",
       "thunder"
      ]
-    }
+    },
+    "damage_type_among": [
+     "acid",
+     "cold",
+     "fire",
+     "lightning",
+     "necrotic",
+     "psychic",
+     "radiant",
+     "thunder"
+    ]
    },
    "text_sha256": "79f05bdcfd2e1d07b70d2f4bb7d66a1abe3946f83d5a3526fd10c2226a3d158d",
    "automation_coverage": "FULL"
@@ -88,9 +98,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you apply Stable Modulation",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -109,22 +120,29 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Stable Modulation"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Modulation",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "59904cceac2336cd046e968618bed23d16dd5ea010d702bc16904bbd3542c0be",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.qiweaving.stable_modulation_1_cp"
+     ],
+     "modifier": [
+      {
+       "type": "roll_modifier",
+       "applies_to": "self",
+       "roll": "save",
+       "against": [
+        "concentration"
+       ],
+       "amount": "pb",
+       "consume": "next",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#bouncing_shot": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -587,7 +605,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "adc5374268d311cfc908bb990847cd1bcfdcc8f65e7d08bcef4d9042132dbf52",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spear.core_piercing_supremacy#formation_piercing_point": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1273,7 +1291,8 @@
      ]
     }
    ],
-   "text_sha256": "7214208550a565ed39e131ab812c0243c0b04e8768416af72918103fcd9286f1"
+   "text_sha256": "7214208550a565ed39e131ab812c0243c0b04e8768416af72918103fcd9286f1",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "THREAD_BASE_SPOOL_AND_STRAND": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1289,17 +1308,22 @@
     "text_sha256": "c10c352c6913988b08dce0c96c0e555071f8a26324b18b2a9d4f9e5c3b91a46a"
    },
    "activation": {
-    "economy": "special",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null,
+    "button": true
    },
    "header_economy": true,
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "None for mundane thread; 1 CP to create or reinforce Qi Thread for combat use."
+      "resource": "cp",
+      "amount": 1
      }
     ]
    ],
@@ -1311,18 +1335,187 @@
    "area": null,
    "target": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "minutes",
+    "amount": 1
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "qi_thread",
+     "label": "Qi Thread",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "c10c352c6913988b08dce0c96c0e555071f8a26324b18b2a9d4f9e5c3b91a46a",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "THREAD_BASE_DRAW_THE_LINE"
+     ],
+     "while": "qi_thread",
+     "set": {
+      "options": [
+       {
+        "label": "Pull (Qi Thread)",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "slashing",
+             "bludgeoning"
+            ],
+            "formula": "key_ability_modifier",
+            "duration": "instant",
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              8
+             ],
+             [
+              5,
+              10,
+              2,
+              8
+             ],
+             [
+              11,
+              16,
+              3,
+              8
+             ],
+             [
+              17,
+              20,
+              4,
+              8
+             ]
+            ],
+            "dice": {
+             "count": 1,
+             "sides": 8
+            }
+           },
+           {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Thread Line",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "toward",
+            "duration": "instant"
+           }
+          ],
+          "on_miss": [],
+          "origin": "structure"
+         }
+        ],
+        "cost": [],
+        "range": {
+         "kind": "feet",
+         "feet": 30
+        }
+       },
+       {
+        "label": "Snare (Qi Thread)",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "slashing",
+             "bludgeoning"
+            ],
+            "formula": "key_ability_modifier",
+            "duration": "instant",
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              8
+             ],
+             [
+              5,
+              10,
+              2,
+              8
+             ],
+             [
+              11,
+              16,
+              3,
+              8
+             ],
+             [
+              17,
+              20,
+              4,
+              8
+             ]
+            ],
+            "dice": {
+             "count": 1,
+             "sides": 8
+            }
+           },
+           {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Thread Line",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -5,
+            "duration": "until_start_of_next_turn"
+           }
+          ],
+          "on_miss": [],
+          "origin": "structure"
+         }
+        ],
+        "cost": [],
+        "range": {
+         "kind": "feet",
+         "feet": 30
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#qi_thread_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1375,7 +1568,7 @@
     "effects": []
    },
    "text_sha256": "a1991370085e39c5114c913f87aed72541d26c2ab6c3877a8ef3c411414b3739",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#hundred_line_weaving": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1428,7 +1621,7 @@
     "effects": []
    },
    "text_sha256": "bfba177a97593219c50e9475accff6d09def3f6815bb581985376f0259f6f822",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#loom_of_the_narrow_gate": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1482,9 +1675,87 @@
      "applies_to": "creatures_in_area",
      "duration": "minutes",
      "difficult": "hostile",
-     "obscured": null,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:84",
-     "origin": "reviewed"
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "with_reaction",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "cultivation_ranged",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 8
+             },
+             "dice_by_cl": [
+              [
+               1,
+               4,
+               1,
+               8
+              ],
+              [
+               5,
+               10,
+               2,
+               8
+              ],
+              [
+               11,
+               16,
+               3,
+               8
+              ],
+              [
+               17,
+               20,
+               4,
+               8
+              ]
+             ],
+             "formula": "key_ability_modifier",
+             "damage_types": [
+              "slashing",
+              "bludgeoning"
+             ]
+            },
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "sides": 8
+             },
+             "damage_types": [
+              "slashing"
+             ]
+            },
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Thread Line",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             },
+             "stacking": "PB"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "provenance": {
@@ -1493,7 +1764,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "1336f33c74c6b9ed26b3bc0f683aba66572cb367cf11895e6612908f6022b91e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#deadly_herdsman": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1639,7 +1910,8 @@
      "applies_to": "creatures_in_area",
      "duration": "concentration",
      "obscured": "light",
-     "owner_sees": true
+     "owner_sees": true,
+     "name": "Mist Veil"
     }
    ],
    "provenance": {
@@ -1694,130 +1966,13 @@
      "of": [
       "TAL_WAX_MOLD_WAX"
      ],
-     "set": {
-      "options": [
-       {
-        "area": {
-         "shape": "square",
-         "size_ft": 10,
-         "size_ft_by_cl": [
-          [
-           5,
-           9,
-           15
-          ],
-          [
-           10,
-           14,
-           20
-          ],
-          [
-           15,
-           99,
-           25
-          ]
-         ],
-         "source": "text",
-         "printed_recipient_seal": {
-          "inclusive": false,
-          "other_creatures": false,
-          "chosen": false,
-          "payload_scopes": {
-           "200193e1e2c66ed3f3324849b6c9b64b139ee2d3dd0cf844957a9d982f2cc46d": "hostile"
-          },
-          "cues": {
-           "enemy": true,
-           "allies": false,
-           "choice": false,
-           "in_area": false,
-           "self": false
-          }
-         }
-        },
-        "effects": [
-         {
-          "ability": "none",
-          "applies_to": "enemies_in_area",
-          "condition": "none",
-          "difficult": "hostile",
-          "distance_ft": 10,
-          "duration": "concentration",
-          "on": "",
-          "origin": "auto-wax",
-          "triggers": [
-           {
-            "effects": [
-             {
-              "type": "mark",
-              "applies_to": "target",
-              "mark": "Impressed",
-              "duration": {
-               "kind": "one_minute"
-              },
-              "origin": "reviewed"
-             }
-            ],
-            "on": [
-             "enter",
-             "start"
-            ],
-            "who": "hostile"
-           }
-          ],
-          "type": "zone"
-         }
-        ],
-        "label": "Soft Spread"
-       },
-       {
-        "label": "Set Shape",
-        "effects": [
-         {
-          "type": "zone",
-          "applies_to": "self",
-          "duration": "concentration",
-          "wall": {
-           "length_ft": 10,
-           "length_by_cl": [
-            [
-             1,
-             10
-            ],
-            [
-             5,
-             20
-            ],
-            [
-             10,
-             30
-            ],
-            [
-             15,
-             40
-            ]
-           ],
-           "thick_ft": 5,
-           "height_ft": 5,
-           "material": "wax",
-           "cover": true,
-           "move_cost": 2,
-           "object": {
-            "ac": "12+pb",
-            "hp": "10+5*cl",
-            "scope": "section",
-            "immune": [
-             "POISON",
-             "PSYCHIC"
-            ],
-            "vulnerable": [
-             "FIRE"
-            ]
-           }
-          }
-         }
-        ]
-       }
-      ]
+     "wall": {
+      "cover": true,
+      "move_cost": 2,
+      "blocks_movement": false,
+      "plus": {
+       "hp": "2*cl"
+      }
      }
     },
     {
@@ -1825,130 +1980,8 @@
       "TAL_WAX_MOLD_WAX"
      ],
      "from_cl": 5,
-     "set": {
-      "options": [
-       {
-        "area": {
-         "shape": "square",
-         "size_ft": 10,
-         "size_ft_by_cl": [
-          [
-           5,
-           9,
-           15
-          ],
-          [
-           10,
-           14,
-           20
-          ],
-          [
-           15,
-           99,
-           25
-          ]
-         ],
-         "source": "text",
-         "printed_recipient_seal": {
-          "inclusive": false,
-          "other_creatures": false,
-          "chosen": false,
-          "payload_scopes": {
-           "200193e1e2c66ed3f3324849b6c9b64b139ee2d3dd0cf844957a9d982f2cc46d": "hostile"
-          },
-          "cues": {
-           "enemy": true,
-           "allies": false,
-           "choice": false,
-           "in_area": false,
-           "self": false
-          }
-         }
-        },
-        "effects": [
-         {
-          "ability": "none",
-          "applies_to": "enemies_in_area",
-          "condition": "none",
-          "difficult": "hostile",
-          "distance_ft": 10,
-          "duration": "concentration",
-          "on": "",
-          "origin": "auto-wax",
-          "triggers": [
-           {
-            "effects": [
-             {
-              "type": "mark",
-              "applies_to": "target",
-              "mark": "Impressed",
-              "duration": {
-               "kind": "one_minute"
-              },
-              "origin": "reviewed"
-             }
-            ],
-            "on": [
-             "enter",
-             "start"
-            ],
-            "who": "hostile"
-           }
-          ],
-          "type": "zone"
-         }
-        ],
-        "label": "Soft Spread"
-       },
-       {
-        "label": "Set Shape",
-        "effects": [
-         {
-          "type": "zone",
-          "applies_to": "self",
-          "duration": "concentration",
-          "wall": {
-           "length_ft": 10,
-           "length_by_cl": [
-            [
-             1,
-             10
-            ],
-            [
-             5,
-             20
-            ],
-            [
-             10,
-             30
-            ],
-            [
-             15,
-             40
-            ]
-           ],
-           "thick_ft": 5,
-           "height_ft": 5,
-           "material": "wax",
-           "cover": "three_quarters",
-           "move_cost": 2,
-           "object": {
-            "ac": "12+pb",
-            "hp": "10+5*cl",
-            "scope": "section",
-            "immune": [
-             "POISON",
-             "PSYCHIC"
-            ],
-            "vulnerable": [
-             "FIRE"
-            ]
-           }
-          }
-         }
-        ]
-       }
-      ]
+     "wall": {
+      "cover": "three_quarters"
      }
     }
    ]
@@ -2013,7 +2046,7 @@
    "typing_status": "checked",
    "structure_source": "reviewed",
    "text_sha256": "8d95d5abb672e098986a617cdf3eac5a049d8e8eb39f66b4f07c71e443658355",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_YANG_SPENDING_A_RISING_MARK": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2052,7 +2085,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "63461d1958b3e470d354629a40eae4e0156ff26970d37adcc3698932fff6109f",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_QIWEAVING_UNWEAVE_PATTERN": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2082,7 +2115,7 @@
    },
    "area": null,
    "target": {
-    "text": "One creature, object, or Active Qi Pattern"
+    "kind": "any_creature"
    },
    "duration": {
     "kind": "instant",
@@ -2096,7 +2129,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "8919137741fbdc1eaea218c3c2dc31853f0e6c15a4000b01a94e306c9bb44579",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "A pattern on a creature",
@@ -2104,15 +2137,22 @@
       {
        "type": "end_effect",
        "applies_to": "target",
-       "harmful": true,
        "select": "any",
+       "kinds": [
+        "any"
+       ],
+       "spares_secret": true,
        "count": 1,
        "choose_instance": true,
        "check": {
-        "name": "Qiweaving Check"
+        "name": "Qiweaving Check",
+        "pattern": true,
+        "boost": {
+         "plus": 2,
+         "max_formula": "pb"
+        }
        },
-       "on_success": "end",
-       "on_failure": "none"
+       "on_success": "end"
       }
      ]
     },
@@ -2122,7 +2162,12 @@
       {
        "type": "suppress_area",
        "check": {
-        "name": "Qiweaving Check"
+        "name": "Qiweaving Check",
+        "pattern": true,
+        "boost": {
+         "plus": 2,
+         "max_formula": "pb"
+        }
        },
        "section": "all",
        "end": true

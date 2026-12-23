@@ -83,7 +83,7 @@
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "body",
     "targets": [
-     "Smoke Responses"
+     "Blind the Line"
     ],
     "scope": "named",
     "when": "use",
@@ -106,36 +106,15 @@
          "blindsight",
          "truesight"
         ],
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:73"
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
       ],
       "on_success": [],
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:73"
+      "duration": "instant"
      }
     ]
    },
-   "effects": [
-    {
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:73",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
-    },
-    {
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:73",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": "Blind the Line",

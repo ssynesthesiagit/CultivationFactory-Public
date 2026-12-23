@@ -158,13 +158,25 @@
    "effects": [
     {
      "type": "damage_modifier",
-     "applies_to": "self",
+     "applies_to": "ally",
      "dice": {
       "count": 5,
       "sides": 10
      },
      "formula": "key+cl",
      "on": "reducing damage"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true
+      }
+     ],
+     "on_miss": []
     }
    ],
    "text_sha256": "f06688712260d15b0ca45563663d8044d1b23a8b127de06e25c3e9f19dde1134",
@@ -173,12 +185,15 @@
     "requirement": null,
     "source": "printed_action_type",
     "trigger": "Catch any ranged attack, boulder, or spell projectile aimed within 15 feet of you",
-    "trigger_reading": {
-     "kind": "ally_attacked",
-     "ranged_only": true,
-     "range_ft": 15,
-     "includes_self": true
-    }
+    "trigger_reading": null,
+    "trigger_events": [
+     {
+      "kind": "ally_damaged",
+      "ranged_only": true,
+      "range_ft": 15,
+      "includes_self": true
+     }
+    ]
    },
    "cost": [
     [
@@ -204,51 +219,54 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_MONKEY_STYLE_IMPROVISED_MASTER": {
-   "effects": [],
-   "text_sha256": "0a3cc3968f9704adf97f4932dbc41627fd5be8fef903f5b697708a3941ca8cc0",
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "dice": {
-       "bonus": null,
-       "bonus_formula": null,
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_turn",
+     "with": [
+      "improvised"
+     ],
+     "while": "monkey_chain",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Tap with an improvised weapon",
        "count": 1,
-       "count_formula": null,
-       "sides": 6
-      },
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:53",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Tap Finish"
-    ],
-    "when": "hit"
-   },
+       "options": [
+        {
+         "label": "Tap Finish: 1d6 + PB more damage",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "inherit_damage_type": true,
+           "on_hit_bonus": null,
+           "dice": {
+            "count": 1,
+            "sides": 6
+           },
+           "formula": "pb"
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
+      }
+     ]
+    }
+   ],
+   "text_sha256": "0a3cc3968f9704adf97f4932dbc41627fd5be8fef903f5b697708a3941ca8cc0",
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Tap Finish",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {

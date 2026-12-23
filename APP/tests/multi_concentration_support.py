@@ -8,7 +8,7 @@ from combat.canonical import canonical_sha256
 from combat.factory_compiler import compile_character
 from combat.gate4_engine import Gate4ControllerEngine
 from tests.generic_reactions_support import FOE, foe_bundle
-from tests.test_auto_docket import DARK, ME, ROOT, _my_turn, _sheet
+from tests.test_auto_docket import DARK, ME, ROOT, _do, _my_turn, _sheet
 
 @pytest.fixture
 def capped_capacity(monkeypatch):
@@ -27,5 +27,7 @@ def _engine(cl: int, talents=(), *, capacity=None):
     engine = Gate4ControllerEngine(ROOT, match_seed="CONC", typed_bundles=(bundle, foe_bundle()),
                                    roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 10, "y": 6}}})
+    _my_turn(engine)
+    _do(engine, "Meld: Darkvision + Persistent Meld")  # sees through its own Darkness, without Concentration
     _my_turn(engine)
     return engine, engine.state.actors[ME]

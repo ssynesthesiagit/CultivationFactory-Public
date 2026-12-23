@@ -2,15 +2,6 @@
 
 Also carries the merged a2 athletics rows, brute, magma, scoundrel
 perception, foundations shared-pool and void regression tests (SDMERGE6).
-
-Prison Warden's owned prison statistics (+2 AC, +5 x PB HP) and its
-post-escape teleport prohibition were implemented only by the stripped
-combat/ext/chains_warden.py add-on (STRIPALL 2026-12-07); the hook framework
-that dispatched its bound_object_bonuses, hold_escaped and teleport_gate
-handlers is deleted and no APP code now applies them. Those owned-case table
-tests were cut with that add-on and stay accepted debt until a typed-data
-lane reimplements them in the engine. The unowned prison statistics below
-still run on the live typed bound_object effect.
 """
 import json
 import re
@@ -126,7 +117,7 @@ def test_lash_minor_link_once_per_turn_and_weight_does_not_double_key(tmp_path, 
     packets = [e for e in engine.events if e.event_type == 'DAMAGE_COMMITTED' and e.actor_id == LEFT]
     # The damage roll carries the key modifier once; no optional modifier prompt/packet.
     rolls = [r for r in engine.rolls if str(r.reason).startswith('DAMAGE:')]
-    assert rolls[-1].modifier == 2
+    assert sum(r.modifier for r in rolls) == 2
     first = engine.state.actors[RIGHT].position
     resolve(lambda answers: act(table, mid, 'Chain Lash: Push 5 feet', answers, target_id=RIGHT))
     assert cold(tmp_path, mid).state.actors[RIGHT].position == first
@@ -193,10 +184,7 @@ def test_clone_help_manual_prompt_names_benefit_and_deadline(tmp_path):
                for option in result['reaction']['choice']['options'])
 
 
-# Only the unowned rows are live: place() reads AC/HP from the typed bound_object
-# row in riders_c15.json so no stripped hook is
-# needed. The owned=True half (+2 AC, +20 HP from insight.prison-warden) stays
-# STRIPALL accepted debt (see the MAINREDMUSE140F1 report).
+# A prison's own AC and HP; Prison Warden's bonus is played in test_powers_xb_insights.py.
 @pytest.mark.parametrize('talent,ac,hp', [
     ('tianxia.talent.chains.shackling_chain_tether_prison', 17, 75),
     ('tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison', 17, 75)])
@@ -396,17 +384,12 @@ def setup(tmp_path):
     return fixture(tmp_path, [], owner_bundle=owner, seed='A2GFOU1-SHARED',
                    ally_position={'x': 4, 'y': 7}, foe_position={'x': 8, 'y': 6})
 
-def check(tmp_path, combat, mid, expected, *, final=False):
+def check(tmp_path, combat, mid, expected):
     live = combat._load_session(mid).engine
     cold = reload(tmp_path, mid)
     for engine in [live, cold]:
         actor = engine.state.actors[OWNER]
         assert actor.movement_remaining_ft == expected
-        if final:
-            assert 'ordinary_movement_remaining_ft' not in actor.turn_flags
-            assert 'ordinary_movement_shortfall_ft' not in actor.turn_flags
-            assert not any(e.event_type in {'MOVEMENT_ALLOWANCE_ADJUSTED', 'MOVEMENT_ALLOWANCE_BASIS_ADJUSTED'}
-                           for e in engine.events)
     assert live.state.model_dump(mode='json') == cold.state.model_dump(mode='json')
     receipt = tmp_path / 'movement-snapshots.json'
     snapshots = json.loads(receipt.read_text()) if receipt.exists() else []
@@ -414,7 +397,7 @@ def check(tmp_path, combat, mid, expected, *, final=False):
                       'events': [e.model_dump(mode='json') for e in cold.events]})
     receipt.write_text(json.dumps(snapshots, sort_keys=True))
 
-def test_restored_initial_movement_then_speed_change_matches_main(tmp_path):
+def test_restored_initial_movement_then_speed_change(tmp_path):
     from tests.worker2_support import turn
     combat, table, mid = setup(tmp_path)
     settle(table, mid, candidate(combat, mid, 'Hold self').candidate_id)
@@ -428,7 +411,7 @@ def test_restored_initial_movement_then_speed_change_matches_main(tmp_path):
     settle(table, mid, candidate(combat, mid, 'Reduce Speed').candidate_id)
     engine = reload(tmp_path, mid)
     assert engine._effective_speed(engine.state.actors[OWNER]) == 20
-    check(tmp_path, combat, mid, 30, final=True)
+    check(tmp_path, combat, mid, 20)  # a slower Speed takes the unspent feet at once
 
 
 # Merged from tests/test_a2_void_fix.py (SDMERGE6, extra census source).

@@ -153,6 +153,11 @@
    "rules": [
     {
      "name": "Heart-Devil Counterflow",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "op": "reroll",
      "bonus": [
       "pb"
      ],
@@ -167,21 +172,22 @@
       "success": [
        {
         "type": "damage",
-        "applies_to": "target",
+        "applies_to": "source",
+        "damage_types": [
+         "psychic",
+         "necrotic"
+        ],
         "dice": {
          "count": 3,
          "sides": 8
         },
-        "damage_types": [
-         "psychic",
-         "necrotic"
-        ]
+        "owner_chooses_type": true
        },
        {
-        "type": "condition",
-        "condition": "reaction_denied",
-        "applies_to": "target",
-        "duration": "until_start_of_target_next_turn"
+        "type": "reaction_denied",
+        "applies_to": "source",
+        "duration": "until_start_of_next_turn",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
        }
       ]
      }
@@ -202,7 +208,25 @@
      ],
      "costs": [
       {
-       "resonance": 2
+       "ancestral_resonance": 1
+      }
+     ],
+     "reaction": true,
+     "limit": "round",
+     "while": "true_ancestor"
+    },
+    {
+     "name": "Memory Before Thought",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "ancestral_resonance": 2
       }
      ],
      "reaction": true,
@@ -266,9 +290,50 @@
      "then": {
       "always": [
        {
-        "type": "temp_hp",
-        "applies_to": "self",
-        "formula": "pb"
+        "type": "choose_effects",
+        "name": "Turn the Roll",
+        "count": 1,
+        "options": [
+         {
+          "label": "Move 5 feet",
+          "effects": [
+           {
+            "type": "movement",
+            "applies_to": "self",
+            "distance_ft": 5,
+            "no_opportunity_attacks": true
+           }
+          ]
+         },
+         {
+          "label": "Temporary Hit Points",
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "self",
+            "formula": "pb"
+           }
+          ]
+         },
+         {
+          "label": "Advantage on your next saving throw",
+          "effects": [
+           {
+            "type": "advantage",
+            "applies_to": "self",
+            "on": "the next saving throw",
+            "roll_target": {
+             "kind": "save",
+             "next": true,
+             "abilities": [],
+             "against": []
+            },
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -305,6 +370,56 @@
         "type": "temp_hp",
         "applies_to": "target",
         "formula": "pb+key"
+       },
+       {
+        "type": "choose_effects",
+        "name": "Candle Against the Dark",
+        "count": 1,
+        "options": [
+         {
+          "label": "Burn Bright",
+          "effects": [
+           {
+            "type": "on_summon",
+            "summon": "soul_candle",
+            "within_ft": 300,
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "force"
+              ],
+              "formula": "2*pb"
+             }
+            ]
+           },
+           {
+            "type": "advantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "save",
+             "next": true,
+             "abilities": []
+            },
+            "on": "its next saves",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Take the Soot",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "self",
+            "flat": -10,
+            "on": "walk",
+            "expires_on": "START_OF_HOLDER_NEXT_TURN"
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -323,7 +438,61 @@
        "resonance": 2
       }
      ],
-     "reaction": true
+     "reaction": true,
+     "then": {
+      "always": [
+       {
+        "type": "choose_effects",
+        "name": "Candle Against the Dark",
+        "count": 1,
+        "options": [
+         {
+          "label": "Burn Bright",
+          "effects": [
+           {
+            "type": "on_summon",
+            "summon": "soul_candle",
+            "within_ft": 300,
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "force"
+              ],
+              "formula": "2*pb"
+             }
+            ]
+           },
+           {
+            "type": "advantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "save",
+             "next": true,
+             "abilities": []
+            },
+            "on": "its next saves",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Take the Soot",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "self",
+            "flat": -10,
+            "on": "walk",
+            "expires_on": "START_OF_HOLDER_NEXT_TURN"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   },
@@ -360,12 +529,31 @@
    "rules": [
     {
      "name": "Rehearse Success",
+     "who": "team",
      "rolls": [
       "save",
       "attack",
       "check"
      ],
-     "who": "team",
+     "range_ft": 60,
+     "see": true,
+     "costs": [
+      {
+       "resonance": 3
+      }
+     ],
+     "reaction": true,
+     "limit": "round"
+    },
+    {
+     "name": "Rehearse Failure",
+     "who": "enemy",
+     "roller": "marked Dream Thread",
+     "rolls": [
+      "save",
+      "attack",
+      "check"
+     ],
      "range_ft": 60,
      "see": true,
      "costs": [
@@ -417,7 +605,10 @@
      "against": [
       "charmed",
       "frightened",
-      "possessed"
+      "possessed",
+      "possession",
+      "unwilling_teleportation",
+      "unwilling_spatial_transport"
      ],
      "reaction": true,
      "range_ft": 30,
@@ -425,7 +616,12 @@
       {
        "cp": 3
       }
-     ]
+     ],
+     "plus": {
+      "aligned": [
+       "pb"
+      ]
+     }
     }
    ]
   },
@@ -434,6 +630,22 @@
    "rules": [
     {
      "name": "Stitch the Broken Technique",
+     "concentration": true,
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "cp": 3
+      }
+     ],
+     "reaction": true
+    },
+    {
+     "name": "Stitch the Broken Technique",
+     "who": "ally",
+     "range_ft": 30,
+     "other": "marked",
      "concentration": true,
      "bonus": [
       "pb"
@@ -464,7 +676,44 @@
       }
      ],
      "reaction": true,
-     "limit": "fight"
+     "limit": "fight",
+     "shared": true,
+     "then": {
+      "success": [
+       {
+        "type": "redirect_miss"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Laughing at Certain Death: succeed instead",
+     "rolls": [
+      "save"
+     ],
+     "abilities": [
+      "DEX",
+      "WIS"
+     ],
+     "op": "succeed",
+     "costs": [
+      {
+       "focus": 1
+      }
+     ],
+     "reaction": true,
+     "limit": "fight",
+     "shared": true,
+     "then": {
+      "success": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 20,
+        "no_opportunity_attacks": true
+       }
+      ]
+     }
     }
    ]
   },
@@ -519,7 +768,17 @@
       }
      ],
      "reaction": true,
-     "limit": "fight"
+     "limit": "fight",
+     "then": {
+      "always": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.heaven_s_notice",
+        "flat": 1
+       }
+      ]
+     }
     }
    ]
   },
@@ -544,7 +803,17 @@
       }
      ],
      "reaction": true,
-     "limit": "fight"
+     "limit": "fight",
+     "then": {
+      "always": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.heaven_s_notice",
+        "flat": 1
+       }
+      ]
+     }
     }
    ]
   },
@@ -555,6 +824,7 @@
      "name": "Unbroken Brace",
      "who": "team",
      "range_ft": 5,
+     "or_mark": "Pressure Anchor",
      "abilities": [
       "STR",
       "DEX",
@@ -563,6 +833,11 @@
      "against": [
       "forced_movement",
       "prone"
+     ],
+     "or_blast": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
      ],
      "op": "succeed",
      "costs": [
@@ -640,7 +915,39 @@
        "qi": 2
       }
      ],
-     "reaction": true
+     "reaction": true,
+     "then": {
+      "success": [
+       {
+        "type": "choose_effects",
+        "name": "Imperial Officer's Circulation",
+        "count": 1,
+        "options": [
+         {
+          "label": "Move 5 feet",
+          "effects": [
+           {
+            "type": "movement",
+            "applies_to": "self",
+            "distance_ft": 5,
+            "no_opportunity_attacks": true
+           }
+          ]
+         },
+         {
+          "label": "Stand up",
+          "effects": [
+           {
+            "type": "stand_up",
+            "applies_to": "self"
+           }
+          ]
+         }
+        ],
+        "allow_decline": true
+       }
+      ]
+     }
     }
    ]
   },
@@ -766,12 +1073,59 @@
      "name": "Unshaken Rhythm",
      "concentration": ".music.",
      "op": "succeed",
-     "limit": "fight"
+     "limit": "fight",
+     "then": {
+      "always": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "pb+key"
+       },
+       {
+        "type": "choose_effects",
+        "name": "Opening Phrase",
+        "count": 1,
+        "options": [
+         {
+          "label": "Advantage on the next attack roll",
+          "effects": [
+           {
+            "type": "advantage",
+            "applies_to": "self",
+            "on": "its next attack roll",
+            "roll_target": {
+             "kind": "attack",
+             "next": true
+            },
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "label": "Advantage on the next saving throw",
+          "effects": [
+           {
+            "type": "advantage",
+            "applies_to": "self",
+            "on": "its next saving throw",
+            "roll_target": {
+             "kind": "save",
+             "next": true
+            },
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   },
   "tianxia.subpath.qi.kiln_cultivator.feature.three_common_vessels": {
    "block": "d20_rewrite",
+   "keeps_compiling": true,
    "rules": [
     {
      "name": "Bell Jar",
@@ -785,7 +1139,12 @@
      "bonus": [
       "pb"
      ],
-     "reaction": true
+     "reaction": true,
+     "costs": [
+      {
+       "prepared vessel": 1
+      }
+     ]
     }
    ]
   }

@@ -143,11 +143,9 @@ def _lent(actor, action):
 
 
 def origins(engine, actor, action):
-    """Other places this action may start from: each "origin_choice" row offers every creature bearing the user's mark, or
-    every creature of its "summon" group (combat/summons.py) within the reach of the user's command, or every area of the
+    """Other places this action may start from: each "origin_choice" row offers every creature or place bearing the user's
+    mark, or every creature of its "summon" group or kin (combat/summons.py) within the reach of the user's command, or every area of the
     user's own that "area_source" made (its centre), which may first move "moves_ft" toward its target."""
-    from .senses import perceives
-    from .typed_executor import bears_mark
     out = []
     for row in (*(((action.parameters or {}).get('typed') or {}).get('effects') or ()), *_lent(actor, action)):
         if row.get('type') != 'origin_choice':
@@ -157,30 +155,76 @@ def origins(engine, actor, action):
 
             out.extend({**_area_origin(zone, row.get('moves_ft')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in _areas_of(engine, actor, row['area_source']) if in_leash(engine, zone, zone.center))
             continue
-        for other in engine.state.actors.values():
-            if other is actor or not other.active:
-                continue
-            if row.get('summon'):
-                mine = other.summon or {}
-                if mine.get('owner') != actor.entity_id or row['summon'] not in (mine['group'], mine.get('command_group')):
-                    continue
-                reach_ft = mine['command_range_ft']
-            elif bears_mark(other, actor.entity_id, row.get('mark')):
-                reach_ft = int(row.get('reach_ft') or 0)
-            else:
-                continue
-            # Reach is measured from the user's own body, whatever origin is active.
-            flat = not (actor.position.z or other.position.z)
-            feet = engine.grid.distance_between_cell_sets_ft(
-                engine._actor_cells(actor) if flat else engine._actor_volume(actor),
-                engine._actor_cells(other) if flat else engine._actor_volume(other))
-            if feet > reach_ft or not perceives(engine, actor, other):
-                continue
-            record = {'id': other.entity_id, 'label': other.display_name,
-                      'position': {'x': other.position.x, 'y': other.position.y, 'z': other.position.z}}
-            if record not in out:
-                out.append(record)
+        out.extend(record for record in marked_places(engine, actor, row) if record not in out)
     return out
+
+
+def marked_places(engine, actor, row):
+    """The creatures of one "origin_choice" row, or the creatures and places bearing its mark, within the user's reach."""
+    from .senses import perceives
+    from .typed_executor import bears_mark
+
+    out = []
+    for other in engine.state.actors.values():
+        if not other.active or other is actor and not (row.get('mark') and row.get('only')):
+            continue  # "only": a mark on the user itself is one of the places, not just where it stands
+        if row.get('summon'):
+            mine = other.summon or {}
+            if mine.get('owner') != actor.entity_id or row['summon'] not in (mine['group'], mine.get('command_group'), mine.get('kin')):
+                continue
+            reach_ft = mine['command_range_ft']
+        elif bears_mark(other, actor.entity_id, row.get('mark')):
+            reach_ft = int(row.get('reach_ft') or 0)
+        else:
+            continue
+        # Reach is measured from the user's own body, whatever origin is active.
+        flat = not (actor.position.z or other.position.z)
+        feet = engine.grid.distance_between_cell_sets_ft(
+            engine._actor_cells(actor) if flat else engine._actor_volume(actor),
+            engine._actor_cells(other) if flat else engine._actor_volume(other))
+        if feet > reach_ft or not perceives(engine, actor, other):
+            continue
+        record = {'id': other.entity_id, 'label': other.display_name,
+                  'position': {'x': other.position.x, 'y': other.position.y, 'z': other.position.z}}
+        if record not in out:
+            out.append(record)
+    if row.get('mark'):
+        from .zones import typed_zones
+
+        body = engine._actor_cells(actor)
+        out.extend(_area_origin(zone, None) for zone in typed_zones(engine)
+                   if zone.owner_id == actor.entity_id and zone.trigger_profile.get('mark') == row['mark']
+                   and engine.grid.distance_between_cell_sets_ft(body, {(zone.center.x, zone.center.y)}) <= int(row.get('reach_ft') or 0))
+    return out
+
+
+def use_up(engine, actor, source, mark):
+    """The active origin's mark, or the area that bears it, is spent on what started from there."""
+    from .mark_limits import spend
+    from .zones import remove
+
+    row = record_for(engine, actor)
+    if row['id'] in engine.state.zones:
+        remove(engine, engine.state.zones[row['id']], 'USED')
+    else:
+        spend(engine, actor, engine.state.actors[row['id']], mark, source)
+
+
+def gap_ft(engine, actor, other, mark=None):
+    """How far a creature is from the actor or, with ``mark``, from the nearest thing within 60 feet that bears that mark of theirs."""
+    near = engine._distance_actor_to_actor(actor, other)
+    for place in marked_places(engine, actor, {"mark": mark, "reach_ft": 60}) if mark else ():
+        spot = other.position.model_copy(update=place["position"])
+        near = min(near, engine.grid.distance_ft(spot, other.position))
+    return near
+def mark_cells(engine, actor, mark):
+    """The squares of the creatures and places that bear the user's mark."""
+    from .typed_executor import bears_mark
+    from .zones import typed_zones
+
+    return [other.position for other in engine.state.actors.values()
+            if other is not actor and other.active and bears_mark(other, actor.entity_id, mark)] + [
+        zone.center for zone in typed_zones(engine) if zone.owner_id == actor.entity_id and zone.trigger_profile.get('mark') == mark]
 
 
 def valid(engine, actor, action):

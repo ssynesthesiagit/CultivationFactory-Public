@@ -5,6 +5,7 @@
  "description": "A 240 by 170 foot ruined mountain sect, its valley stepped by two broken retaining walls. Each wall has three gaps, offset so no single straight lane crosses both -- west and east stairs are sheltered routes, while the aligned central breach is a wide-open rubble shortcut. Rubble fields and the central breach cost double movement; broken pillars and statue plinths give +2 AC cover. Both sides start in a walled courtyard at their own end of the valley, out of the far terrace's sight. No altitude or falling rules.",
  "picker_order": 11,
  "natural_haze": false,
+ "places": ["settlement"],
  "width_squares": 48,
  "height_squares": 34,
  "square_size_ft": 5,

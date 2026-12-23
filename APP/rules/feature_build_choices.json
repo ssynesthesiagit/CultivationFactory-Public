@@ -190,6 +190,8 @@
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.first_molt": {
     "source_id": "tianxia.tradition.spirit.seraphic_molter.feature.first_molt",
+    "name": "First Molt",
+    "parts_of": "tianxia.tradition.spirit.seraphic_molter.feature.first_molt",
     "options": [
       {
         "id": "glass-eye",
@@ -224,13 +226,6 @@
         "name": "Many-Shadow Sign",
         "grants": {
           "minor_sign": "Many-Shadow Sign"
-        }
-      },
-      {
-        "id": "molt-recognition",
-        "name": "Molt Recognition Sign",
-        "grants": {
-          "minor_sign": "Molt Recognition Sign"
         }
       }
     ]
@@ -1891,6 +1886,1355 @@
             "still"
           ]
         }
+      }
+    ]
+  },
+  "insight.dual-element-golden-core": {
+    "source_id": "insight.dual-element-golden-core",
+    "name": "Dual-Element Golden Core",
+    "options": [
+      {
+        "id": "air+earth",
+        "name": "Air and Earth",
+        "grants": {}
+      },
+      {
+        "id": "air+fire",
+        "name": "Air and Fire",
+        "grants": {}
+      },
+      {
+        "id": "air+ice",
+        "name": "Air and Ice",
+        "grants": {}
+      },
+      {
+        "id": "air+lightning",
+        "name": "Air and Lightning",
+        "grants": {}
+      },
+      {
+        "id": "air+magma",
+        "name": "Air and Magma",
+        "grants": {}
+      },
+      {
+        "id": "air+metal",
+        "name": "Air and Metal",
+        "grants": {}
+      },
+      {
+        "id": "air+water",
+        "name": "Air and Water",
+        "grants": {}
+      },
+      {
+        "id": "earth+fire",
+        "name": "Earth and Fire",
+        "grants": {}
+      },
+      {
+        "id": "earth+ice",
+        "name": "Earth and Ice",
+        "grants": {}
+      },
+      {
+        "id": "earth+lightning",
+        "name": "Earth and Lightning",
+        "grants": {}
+      },
+      {
+        "id": "earth+magma",
+        "name": "Earth and Magma",
+        "grants": {}
+      },
+      {
+        "id": "earth+metal",
+        "name": "Earth and Metal",
+        "grants": {}
+      },
+      {
+        "id": "earth+water",
+        "name": "Earth and Water",
+        "grants": {}
+      },
+      {
+        "id": "fire+ice",
+        "name": "Fire and Ice",
+        "grants": {}
+      },
+      {
+        "id": "fire+lightning",
+        "name": "Fire and Lightning",
+        "grants": {}
+      },
+      {
+        "id": "fire+magma",
+        "name": "Fire and Magma",
+        "grants": {}
+      },
+      {
+        "id": "fire+metal",
+        "name": "Fire and Metal",
+        "grants": {}
+      },
+      {
+        "id": "fire+water",
+        "name": "Fire and Water",
+        "grants": {}
+      },
+      {
+        "id": "ice+lightning",
+        "name": "Ice and Lightning",
+        "grants": {}
+      },
+      {
+        "id": "ice+magma",
+        "name": "Ice and Magma",
+        "grants": {}
+      },
+      {
+        "id": "ice+metal",
+        "name": "Ice and Metal",
+        "grants": {}
+      },
+      {
+        "id": "ice+water",
+        "name": "Ice and Water",
+        "grants": {}
+      },
+      {
+        "id": "lightning+magma",
+        "name": "Lightning and Magma",
+        "grants": {}
+      },
+      {
+        "id": "lightning+metal",
+        "name": "Lightning and Metal",
+        "grants": {}
+      },
+      {
+        "id": "lightning+water",
+        "name": "Lightning and Water",
+        "grants": {}
+      },
+      {
+        "id": "magma+metal",
+        "name": "Magma and Metal",
+        "grants": {}
+      },
+      {
+        "id": "magma+water",
+        "name": "Magma and Water",
+        "grants": {}
+      },
+      {
+        "id": "metal+water",
+        "name": "Metal and Water",
+        "grants": {}
+      }
+    ]
+  },
+  "insight.deep-internalization": {
+    "source_id": "insight.deep-internalization",
+    "name": "Deep Internalization",
+    "options": [
+      {
+        "id": "air",
+        "name": "Air",
+        "grants": {}
+      },
+      {
+        "id": "alchemy",
+        "name": "Alchemy",
+        "grants": {}
+      },
+      {
+        "id": "ash",
+        "name": "Ash",
+        "grants": {}
+      },
+      {
+        "id": "athletics",
+        "name": "Athletics",
+        "grants": {}
+      },
+      {
+        "id": "axes",
+        "name": "Axes",
+        "grants": {}
+      },
+      {
+        "id": "barrage",
+        "name": "Barrage",
+        "grants": {}
+      },
+      {
+        "id": "beastmastery",
+        "name": "Beastmastery",
+        "grants": {}
+      },
+      {
+        "id": "beauty",
+        "name": "Beauty",
+        "grants": {}
+      },
+      {
+        "id": "berserker",
+        "name": "Berserker",
+        "grants": {}
+      },
+      {
+        "id": "blacksmith",
+        "name": "Blacksmith",
+        "grants": {}
+      },
+      {
+        "id": "blood",
+        "name": "Blood",
+        "grants": {}
+      },
+      {
+        "id": "brute",
+        "name": "Brute",
+        "grants": {}
+      },
+      {
+        "id": "chains",
+        "name": "Chains",
+        "grants": {}
+      },
+      {
+        "id": "daemonic_cultivation",
+        "name": "Daemonic Cultivation",
+        "grants": {}
+      },
+      {
+        "id": "dark",
+        "name": "Dark",
+        "grants": {}
+      },
+      {
+        "id": "death",
+        "name": "Death",
+        "grants": {}
+      },
+      {
+        "id": "destruction",
+        "name": "Destruction",
+        "grants": {}
+      },
+      {
+        "id": "disease",
+        "name": "Disease",
+        "grants": {}
+      },
+      {
+        "id": "dreams",
+        "name": "Dreams",
+        "grants": {}
+      },
+      {
+        "id": "drunken_style",
+        "name": "Drunken Style",
+        "grants": {}
+      },
+      {
+        "id": "dual_wielding",
+        "name": "Dual Wielding",
+        "grants": {}
+      },
+      {
+        "id": "earth",
+        "name": "Earth",
+        "grants": {}
+      },
+      {
+        "id": "equipment",
+        "name": "Equipment",
+        "grants": {}
+      },
+      {
+        "id": "fate",
+        "name": "Fate",
+        "grants": {}
+      },
+      {
+        "id": "fire",
+        "name": "Fire",
+        "grants": {}
+      },
+      {
+        "id": "flowers",
+        "name": "Flowers",
+        "grants": {}
+      },
+      {
+        "id": "flowing_river",
+        "name": "Flowing River",
+        "grants": {}
+      },
+      {
+        "id": "force",
+        "name": "Force",
+        "grants": {}
+      },
+      {
+        "id": "formations",
+        "name": "Formations",
+        "grants": {}
+      },
+      {
+        "id": "glass",
+        "name": "Glass",
+        "grants": {}
+      },
+      {
+        "id": "gravity",
+        "name": "Gravity",
+        "grants": {}
+      },
+      {
+        "id": "guardian",
+        "name": "Guardian",
+        "grants": {}
+      },
+      {
+        "id": "harvesting_gathering",
+        "name": "Harvesting Gathering",
+        "grants": {}
+      },
+      {
+        "id": "hunger",
+        "name": "Hunger",
+        "grants": {}
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "grants": {}
+      },
+      {
+        "id": "illusion",
+        "name": "Illusion",
+        "grants": {}
+      },
+      {
+        "id": "imbuement",
+        "name": "Imbuement",
+        "grants": {}
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "grants": {}
+      },
+      {
+        "id": "iron_fist",
+        "name": "Iron Fist",
+        "grants": {}
+      },
+      {
+        "id": "jester",
+        "name": "Jester",
+        "grants": {}
+      },
+      {
+        "id": "karma",
+        "name": "Karma",
+        "grants": {}
+      },
+      {
+        "id": "life",
+        "name": "Life",
+        "grants": {}
+      },
+      {
+        "id": "lightning",
+        "name": "Lightning",
+        "grants": {}
+      },
+      {
+        "id": "magma",
+        "name": "Magma",
+        "grants": {}
+      },
+      {
+        "id": "metal",
+        "name": "Metal",
+        "grants": {}
+      },
+      {
+        "id": "monkey_style",
+        "name": "Monkey Style",
+        "grants": {}
+      },
+      {
+        "id": "music",
+        "name": "Music",
+        "grants": {}
+      },
+      {
+        "id": "poison",
+        "name": "Poison",
+        "grants": {}
+      },
+      {
+        "id": "pressure_points",
+        "name": "Pressure Points",
+        "grants": {}
+      },
+      {
+        "id": "protection",
+        "name": "Protection",
+        "grants": {}
+      },
+      {
+        "id": "puppetry",
+        "name": "Puppetry",
+        "grants": {}
+      },
+      {
+        "id": "qiweaving",
+        "name": "Qiweaving",
+        "grants": {}
+      },
+      {
+        "id": "radiance",
+        "name": "Radiance",
+        "grants": {}
+      },
+      {
+        "id": "retribution",
+        "name": "Retribution",
+        "grants": {}
+      },
+      {
+        "id": "sabers",
+        "name": "Sabers",
+        "grants": {}
+      },
+      {
+        "id": "sand",
+        "name": "Sand",
+        "grants": {}
+      },
+      {
+        "id": "scoundrel",
+        "name": "Scoundrel",
+        "grants": {}
+      },
+      {
+        "id": "sect_stewardship",
+        "name": "Sect Stewardship",
+        "grants": {}
+      },
+      {
+        "id": "shadow",
+        "name": "Shadow",
+        "grants": {}
+      },
+      {
+        "id": "shield",
+        "name": "Shield",
+        "grants": {}
+      },
+      {
+        "id": "smoke",
+        "name": "Smoke",
+        "grants": {}
+      },
+      {
+        "id": "sniper",
+        "name": "Sniper",
+        "grants": {}
+      },
+      {
+        "id": "sound",
+        "name": "Sound",
+        "grants": {}
+      },
+      {
+        "id": "source",
+        "name": "Source",
+        "grants": {}
+      },
+      {
+        "id": "space",
+        "name": "Space",
+        "grants": {}
+      },
+      {
+        "id": "spear",
+        "name": "Spear",
+        "grants": {}
+      },
+      {
+        "id": "spirit_companions",
+        "name": "Spirit Companions",
+        "grants": {}
+      },
+      {
+        "id": "stars",
+        "name": "Stars",
+        "grants": {}
+      },
+      {
+        "id": "sword",
+        "name": "Sword",
+        "grants": {}
+      },
+      {
+        "id": "talismans",
+        "name": "Talismans",
+        "grants": {}
+      },
+      {
+        "id": "the_hidden_eye",
+        "name": "The Hidden Eye",
+        "grants": {}
+      },
+      {
+        "id": "the_piercing_needle",
+        "name": "The Piercing Needle",
+        "grants": {}
+      },
+      {
+        "id": "thread",
+        "name": "Thread",
+        "grants": {}
+      },
+      {
+        "id": "trap",
+        "name": "Trap",
+        "grants": {}
+      },
+      {
+        "id": "unmaking",
+        "name": "Unmaking",
+        "grants": {}
+      },
+      {
+        "id": "verdant_growth",
+        "name": "Verdant Growth",
+        "grants": {}
+      },
+      {
+        "id": "void",
+        "name": "Void",
+        "grants": {}
+      },
+      {
+        "id": "warleader",
+        "name": "Warleader",
+        "grants": {}
+      },
+      {
+        "id": "water",
+        "name": "Water",
+        "grants": {}
+      },
+      {
+        "id": "wax",
+        "name": "Wax",
+        "grants": {}
+      },
+      {
+        "id": "weapons",
+        "name": "Weapons",
+        "grants": {}
+      },
+      {
+        "id": "weather",
+        "name": "Weather",
+        "grants": {}
+      },
+      {
+        "id": "wrestling",
+        "name": "Wrestling",
+        "grants": {}
+      },
+      {
+        "id": "yang",
+        "name": "Yang",
+        "grants": {}
+      },
+      {
+        "id": "yin",
+        "name": "Yin",
+        "grants": {}
+      }
+    ]
+  },
+  "insight.elemental-core-mutation": {
+    "source_id": "insight.elemental-core-mutation",
+    "name": "Elemental Core Mutation",
+    "options": [
+      {
+        "id": "resistant+air+slashing",
+        "name": "Resistant Air: Slashing",
+        "grants": {}
+      },
+      {
+        "id": "resistant+air+bludgeoning",
+        "name": "Resistant Air: Bludgeoning",
+        "grants": {}
+      },
+      {
+        "id": "violent+air",
+        "name": "Violent Air",
+        "grants": {}
+      },
+      {
+        "id": "driving+air",
+        "name": "Driving Air",
+        "grants": {}
+      },
+      {
+        "id": "resistant+earth+bludgeoning",
+        "name": "Resistant Earth: Bludgeoning",
+        "grants": {}
+      },
+      {
+        "id": "resistant+earth+force",
+        "name": "Resistant Earth: Force",
+        "grants": {}
+      },
+      {
+        "id": "violent+earth",
+        "name": "Violent Earth",
+        "grants": {}
+      },
+      {
+        "id": "driving+earth",
+        "name": "Driving Earth",
+        "grants": {}
+      },
+      {
+        "id": "resistant+fire+fire",
+        "name": "Resistant Fire: Fire",
+        "grants": {}
+      },
+      {
+        "id": "violent+fire",
+        "name": "Violent Fire",
+        "grants": {}
+      },
+      {
+        "id": "driving+fire",
+        "name": "Driving Fire",
+        "grants": {}
+      },
+      {
+        "id": "resistant+ice+cold",
+        "name": "Resistant Ice: Cold",
+        "grants": {}
+      },
+      {
+        "id": "resistant+ice+piercing",
+        "name": "Resistant Ice: Piercing",
+        "grants": {}
+      },
+      {
+        "id": "violent+ice",
+        "name": "Violent Ice",
+        "grants": {}
+      },
+      {
+        "id": "driving+ice",
+        "name": "Driving Ice",
+        "grants": {}
+      },
+      {
+        "id": "resistant+lightning+lightning",
+        "name": "Resistant Lightning: Lightning",
+        "grants": {}
+      },
+      {
+        "id": "resistant+lightning+thunder",
+        "name": "Resistant Lightning: Thunder",
+        "grants": {}
+      },
+      {
+        "id": "violent+lightning",
+        "name": "Violent Lightning",
+        "grants": {}
+      },
+      {
+        "id": "driving+lightning",
+        "name": "Driving Lightning",
+        "grants": {}
+      },
+      {
+        "id": "resistant+magma+fire",
+        "name": "Resistant Magma: Fire",
+        "grants": {}
+      },
+      {
+        "id": "resistant+magma+bludgeoning",
+        "name": "Resistant Magma: Bludgeoning",
+        "grants": {}
+      },
+      {
+        "id": "violent+magma",
+        "name": "Violent Magma",
+        "grants": {}
+      },
+      {
+        "id": "driving+magma",
+        "name": "Driving Magma",
+        "grants": {}
+      },
+      {
+        "id": "resistant+metal+slashing",
+        "name": "Resistant Metal: Slashing",
+        "grants": {}
+      },
+      {
+        "id": "resistant+metal+piercing",
+        "name": "Resistant Metal: Piercing",
+        "grants": {}
+      },
+      {
+        "id": "violent+metal",
+        "name": "Violent Metal",
+        "grants": {}
+      },
+      {
+        "id": "driving+metal",
+        "name": "Driving Metal",
+        "grants": {}
+      },
+      {
+        "id": "resistant+water+bludgeoning",
+        "name": "Resistant Water: Bludgeoning",
+        "grants": {}
+      },
+      {
+        "id": "resistant+water+cold",
+        "name": "Resistant Water: Cold",
+        "grants": {}
+      },
+      {
+        "id": "violent+water",
+        "name": "Violent Water",
+        "grants": {}
+      },
+      {
+        "id": "driving+water",
+        "name": "Driving Water",
+        "grants": {}
+      }
+    ]
+  },
+  "insight.heaven-s-scar": {
+    "source_id": "insight.heaven-s-scar",
+    "name": "Heaven's Scar",
+    "options": [
+      {
+        "id": "resistant+acid",
+        "name": "Resistant Scar: Acid",
+        "grants": {}
+      },
+      {
+        "id": "resistant+bludgeoning",
+        "name": "Resistant Scar: Bludgeoning",
+        "grants": {}
+      },
+      {
+        "id": "resistant+cold",
+        "name": "Resistant Scar: Cold",
+        "grants": {}
+      },
+      {
+        "id": "resistant+fire",
+        "name": "Resistant Scar: Fire",
+        "grants": {}
+      },
+      {
+        "id": "resistant+force",
+        "name": "Resistant Scar: Force",
+        "grants": {}
+      },
+      {
+        "id": "resistant+lightning",
+        "name": "Resistant Scar: Lightning",
+        "grants": {}
+      },
+      {
+        "id": "resistant+necrotic",
+        "name": "Resistant Scar: Necrotic",
+        "grants": {}
+      },
+      {
+        "id": "resistant+piercing",
+        "name": "Resistant Scar: Piercing",
+        "grants": {}
+      },
+      {
+        "id": "resistant+poison",
+        "name": "Resistant Scar: Poison",
+        "grants": {}
+      },
+      {
+        "id": "resistant+psychic",
+        "name": "Resistant Scar: Psychic",
+        "grants": {}
+      },
+      {
+        "id": "resistant+radiant",
+        "name": "Resistant Scar: Radiant",
+        "grants": {}
+      },
+      {
+        "id": "resistant+slashing",
+        "name": "Resistant Scar: Slashing",
+        "grants": {}
+      },
+      {
+        "id": "resistant+thunder",
+        "name": "Resistant Scar: Thunder",
+        "grants": {}
+      },
+      {
+        "id": "unbowed+charmed",
+        "name": "Unbowed Scar: Charmed",
+        "grants": {}
+      },
+      {
+        "id": "unbowed+frightened",
+        "name": "Unbowed Scar: Frightened",
+        "grants": {}
+      },
+      {
+        "id": "unbowed+stunned",
+        "name": "Unbowed Scar: Stunned",
+        "grants": {}
+      },
+      {
+        "id": "unbowed+paralyzed",
+        "name": "Unbowed Scar: Paralyzed",
+        "grants": {}
+      },
+      {
+        "id": "unbowed+restrained",
+        "name": "Unbowed Scar: Restrained",
+        "grants": {}
+      },
+      {
+        "id": "unbowed+incapacitated",
+        "name": "Unbowed Scar: Incapacitated",
+        "grants": {}
+      },
+      {
+        "id": "unbowed+prone",
+        "name": "Unbowed Scar: Prone",
+        "grants": {}
+      },
+      {
+        "id": "scar_step",
+        "name": "Scar-Step",
+        "grants": {}
+      },
+      {
+        "id": "refusing",
+        "name": "Heaven-Refusing Scar",
+        "grants": {}
+      },
+      {
+        "id": "witness",
+        "name": "Witness Scar",
+        "grants": {}
+      },
+      {
+        "id": "matching",
+        "name": "Matching Feature Scar",
+        "grants": {}
+      }
+    ]
+  },
+  "insight.ancestral-bloodline-awakening": {
+    "source_id": "insight.ancestral-bloodline-awakening",
+    "name": "Ancestral Bloodline Awakening",
+    "options": [
+      {
+        "id": "dragon+acid",
+        "name": "Dragon Gift: Acid",
+        "grants": {}
+      },
+      {
+        "id": "dragon+cold",
+        "name": "Dragon Gift: Cold",
+        "grants": {}
+      },
+      {
+        "id": "dragon+fire",
+        "name": "Dragon Gift: Fire",
+        "grants": {}
+      },
+      {
+        "id": "dragon+lightning",
+        "name": "Dragon Gift: Lightning",
+        "grants": {}
+      },
+      {
+        "id": "dragon+poison",
+        "name": "Dragon Gift: Poison",
+        "grants": {}
+      },
+      {
+        "id": "dragon+radiant",
+        "name": "Dragon Gift: Radiant",
+        "grants": {}
+      },
+      {
+        "id": "dragon+thunder",
+        "name": "Dragon Gift: Thunder",
+        "grants": {}
+      },
+      {
+        "id": "phoenix+fire",
+        "name": "Phoenix Gift: Fire",
+        "grants": {}
+      },
+      {
+        "id": "phoenix+radiant",
+        "name": "Phoenix Gift: Radiant",
+        "grants": {}
+      },
+      {
+        "id": "demon+necrotic",
+        "name": "Demon-Blood Gift: Necrotic",
+        "grants": {}
+      },
+      {
+        "id": "demon+psychic",
+        "name": "Demon-Blood Gift: Psychic",
+        "grants": {}
+      },
+      {
+        "id": "demon+poison",
+        "name": "Demon-Blood Gift: Poison",
+        "grants": {}
+      },
+      {
+        "id": "tortoise",
+        "name": "Jade Tortoise Gift",
+        "grants": {}
+      },
+      {
+        "id": "fox",
+        "name": "Fox Gift",
+        "grants": {}
+      }
+    ]
+  },
+  "tianxia.subpath.qi.kiln_cultivator.feature.three_common_vessels": {
+    "source_id": "tianxia.subpath.qi.kiln_cultivator.feature.three_common_vessels",
+    "name": "Three Common Vessels",
+    "options": [
+      {
+        "id": "smoke+cup+shard",
+        "name": "Smoke Jar / Mending Cup / Shard Jar",
+        "grants": {
+          "known": [
+            "smoke",
+            "cup",
+            "shard"
+          ]
+        }
+      },
+      {
+        "id": "smoke+cup+cooling",
+        "name": "Smoke Jar / Mending Cup / Cooling Flask",
+        "grants": {
+          "known": [
+            "smoke",
+            "cup",
+            "cooling"
+          ]
+        }
+      },
+      {
+        "id": "smoke+cup+warming",
+        "name": "Smoke Jar / Mending Cup / Warming Flask",
+        "grants": {
+          "known": [
+            "smoke",
+            "cup",
+            "warming"
+          ]
+        }
+      },
+      {
+        "id": "smoke+cup+bell",
+        "name": "Smoke Jar / Mending Cup / Bell Jar",
+        "grants": {
+          "known": [
+            "smoke",
+            "cup",
+            "bell"
+          ]
+        }
+      },
+      {
+        "id": "smoke+shard+cooling",
+        "name": "Smoke Jar / Shard Jar / Cooling Flask",
+        "grants": {
+          "known": [
+            "smoke",
+            "shard",
+            "cooling"
+          ]
+        }
+      },
+      {
+        "id": "smoke+shard+warming",
+        "name": "Smoke Jar / Shard Jar / Warming Flask",
+        "grants": {
+          "known": [
+            "smoke",
+            "shard",
+            "warming"
+          ]
+        }
+      },
+      {
+        "id": "smoke+shard+bell",
+        "name": "Smoke Jar / Shard Jar / Bell Jar",
+        "grants": {
+          "known": [
+            "smoke",
+            "shard",
+            "bell"
+          ]
+        }
+      },
+      {
+        "id": "smoke+cooling+warming",
+        "name": "Smoke Jar / Cooling Flask / Warming Flask",
+        "grants": {
+          "known": [
+            "smoke",
+            "cooling",
+            "warming"
+          ]
+        }
+      },
+      {
+        "id": "smoke+cooling+bell",
+        "name": "Smoke Jar / Cooling Flask / Bell Jar",
+        "grants": {
+          "known": [
+            "smoke",
+            "cooling",
+            "bell"
+          ]
+        }
+      },
+      {
+        "id": "smoke+warming+bell",
+        "name": "Smoke Jar / Warming Flask / Bell Jar",
+        "grants": {
+          "known": [
+            "smoke",
+            "warming",
+            "bell"
+          ]
+        }
+      },
+      {
+        "id": "cup+shard+cooling",
+        "name": "Mending Cup / Shard Jar / Cooling Flask",
+        "grants": {
+          "known": [
+            "cup",
+            "shard",
+            "cooling"
+          ]
+        }
+      },
+      {
+        "id": "cup+shard+warming",
+        "name": "Mending Cup / Shard Jar / Warming Flask",
+        "grants": {
+          "known": [
+            "cup",
+            "shard",
+            "warming"
+          ]
+        }
+      },
+      {
+        "id": "cup+shard+bell",
+        "name": "Mending Cup / Shard Jar / Bell Jar",
+        "grants": {
+          "known": [
+            "cup",
+            "shard",
+            "bell"
+          ]
+        }
+      },
+      {
+        "id": "cup+cooling+warming",
+        "name": "Mending Cup / Cooling Flask / Warming Flask",
+        "grants": {
+          "known": [
+            "cup",
+            "cooling",
+            "warming"
+          ]
+        }
+      },
+      {
+        "id": "cup+cooling+bell",
+        "name": "Mending Cup / Cooling Flask / Bell Jar",
+        "grants": {
+          "known": [
+            "cup",
+            "cooling",
+            "bell"
+          ]
+        }
+      },
+      {
+        "id": "cup+warming+bell",
+        "name": "Mending Cup / Warming Flask / Bell Jar",
+        "grants": {
+          "known": [
+            "cup",
+            "warming",
+            "bell"
+          ]
+        }
+      },
+      {
+        "id": "shard+cooling+warming",
+        "name": "Shard Jar / Cooling Flask / Warming Flask",
+        "grants": {
+          "known": [
+            "shard",
+            "cooling",
+            "warming"
+          ]
+        }
+      },
+      {
+        "id": "shard+cooling+bell",
+        "name": "Shard Jar / Cooling Flask / Bell Jar",
+        "grants": {
+          "known": [
+            "shard",
+            "cooling",
+            "bell"
+          ]
+        }
+      },
+      {
+        "id": "shard+warming+bell",
+        "name": "Shard Jar / Warming Flask / Bell Jar",
+        "grants": {
+          "known": [
+            "shard",
+            "warming",
+            "bell"
+          ]
+        }
+      },
+      {
+        "id": "cooling+warming+bell",
+        "name": "Cooling Flask / Warming Flask / Bell Jar",
+        "grants": {
+          "known": [
+            "cooling",
+            "warming",
+            "bell"
+          ]
+        }
+      }
+    ]
+  },
+  "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.first_chain_borrowed_nature": {
+    "source_id": "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.first_chain_borrowed_nature",
+    "name": "Demon Nature",
+    "options": [
+      {
+        "id": "ash",
+        "name": "Ash",
+        "grants": {
+          "demon_nature": "ash"
+        }
+      },
+      {
+        "id": "frost",
+        "name": "Frost",
+        "grants": {
+          "demon_nature": "frost"
+        }
+      },
+      {
+        "id": "storm",
+        "name": "Storm",
+        "grants": {
+          "demon_nature": "storm"
+        }
+      },
+      {
+        "id": "shadow",
+        "name": "Shadow",
+        "grants": {
+          "demon_nature": "shadow"
+        }
+      },
+      {
+        "id": "venom",
+        "name": "Venom",
+        "grants": {
+          "demon_nature": "venom"
+        }
+      },
+      {
+        "id": "stone",
+        "name": "Stone",
+        "grants": {
+          "demon_nature": "stone"
+        }
+      }
+    ]
+  },
+  "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask": {
+    "source_id": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask",
+    "name": "Yokai Mask",
+    "parts_of": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask",
+    "options": [
+      {
+        "id": "kitsune",
+        "name": "Kitsune",
+        "grants": {}
+      },
+      {
+        "id": "tengu",
+        "name": "Tengu",
+        "grants": {}
+      },
+      {
+        "id": "kappa",
+        "name": "Kappa",
+        "grants": {}
+      },
+      {
+        "id": "jorogumo",
+        "name": "Jorogumo",
+        "grants": {}
+      }
+    ]
+  },
+  "tianxia.talent.talismans.elemental_talisman_repeatable": {
+    "source_id": "tianxia.talent.talismans.elemental_talisman_repeatable",
+    "name": "Elemental Talisman",
+    "options": [
+      {
+        "id": "fire",
+        "name": "Fire",
+        "grants": {}
+      },
+      {
+        "id": "acid",
+        "name": "Acid",
+        "grants": {}
+      },
+      {
+        "id": "cold",
+        "name": "Cold",
+        "grants": {}
+      },
+      {
+        "id": "lightning",
+        "name": "Lightning",
+        "grants": {}
+      },
+      {
+        "id": "thunder",
+        "name": "Thunder",
+        "grants": {}
+      }
+    ]
+  },
+  "tianxia.talent.talismans.talisman_affinity_repeatable": {
+    "source_id": "tianxia.talent.talismans.talisman_affinity_repeatable",
+    "name": "Talisman Affinity",
+    "options": [
+      {
+        "id": "ember",
+        "name": "Ember Talisman: +1 to the attack roll",
+        "grants": {}
+      },
+      {
+        "id": "healing",
+        "name": "Healing Talisman: +PB healing",
+        "grants": {}
+      },
+      {
+        "id": "binding",
+        "name": "Binding Talisman: +1 Save DC",
+        "grants": {}
+      },
+      {
+        "id": "demon_subduing",
+        "name": "Demon-Subduing Tag: +1 Save DC",
+        "grants": {}
+      }
+    ]
+  },
+  "tianxia.talent.formations.new_pattern_layers_layering#elemental_killing_array": {
+    "source_id": "tianxia.talent.formations.new_pattern_layers_layering#elemental_killing_array",
+    "name": "Elemental Killing Array",
+    "options": [
+      {
+        "id": "fire",
+        "name": "Fire or Ash",
+        "grants": {}
+      },
+      {
+        "id": "water",
+        "name": "Water or Ice",
+        "grants": {}
+      },
+      {
+        "id": "earth",
+        "name": "Sand or Earth",
+        "grants": {}
+      },
+      {
+        "id": "lightning",
+        "name": "Lightning or Thunder",
+        "grants": {}
+      },
+      {
+        "id": "thunder",
+        "name": "Lightning or Thunder (Thunder)",
+        "grants": {}
+      },
+      {
+        "id": "radiance",
+        "name": "Radiance",
+        "grants": {}
+      },
+      {
+        "id": "shadow",
+        "name": "Shadow or Dark",
+        "grants": {}
+      },
+      {
+        "id": "poison",
+        "name": "Blood or Poison",
+        "grants": {}
+      },
+      {
+        "id": "force",
+        "name": "Force or Air",
+        "grants": {}
       }
     ]
   }

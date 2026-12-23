@@ -104,6 +104,7 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
     catalogue weapon, so grip, draw/stow and proficiency queries keep the default.
     """
     from .catalog_queries import owned_actions
+    from .condition_requirements import condition_present
     from .item_uses import is_destroyed, retirement_record
     disabled = {c.data.get("disables_action") for c in actor.conditions.values()
                 if retirement_record(c) or not include_busy or c.data.get("dropped_at") or c.data.get("held_by")
@@ -146,6 +147,9 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
         required = parameters.get("requires_held_weapon")
         if required and required not in held:
             continue
+        state = parameters.get("requires_condition")
+        if state and not condition_present(actor, state):
+            continue  # an improvised weapon nobody grabbed
         if words and not any(word in action.display_name.lower() for word in words):
             continue
         weapons[source] = action
@@ -231,6 +235,30 @@ def triggered_melee_weapon(engine, actor, *, unarmed=False):
         if natural is not None:
             return natural
     return max(own, key=lambda action: int(action.parameters.get('expected_damage') or 0), default=None)
+
+
+def own_strike(engine, actor, strike):
+    """The attack of the creature's own that a power is made with (an attack row's ``strike_with``): "weapon" its best
+    melee attack, "unarmed" its Unarmed Strike, "ranged" its best attack with a ranged or thrown weapon."""
+    if strike != "ranged":
+        return triggered_melee_weapon(engine, actor, unarmed=strike == "unarmed")
+    from .carry import weapon_allowed
+    own = [shot for key, action in available_weapons(engine, actor).items()
+           for shot in (action, engine.action_catalog.get(f"{key}#thrown"))
+           if shot is not None and shot.parameters["typed"].get("range_ft") and weapon_allowed(engine, actor, shot) is not False]
+    return max(own, key=lambda action: int(action.parameters.get("expected_damage") or 0), default=None)
+
+
+def with_own_strike(ctx, attack):
+    """The context of an attack inside a power, holding the weapon it is made with."""
+    from dataclasses import replace
+    pick = own_strike(ctx.engine, ctx.actor, attack["strike_with"])
+    if pick is None:
+        return ctx
+    own = pick.parameters["typed"]
+    typed = {**ctx.typed, "weapon": own["weapon"], "weapon_source_id": pick.source_definition_id, "reaction_range_ft": own.get("range_ft"),
+             "numbers": {**(ctx.typed.get("numbers") or {}), "attack_bonus": int(own["numbers"].get("attack_bonus") or 0)}}
+    return replace(ctx, typed=typed, action=ctx.action.model_copy(update={"reach_ft": pick.reach_ft or 5, "range_ft": pick.range_ft}))
 
 
 def is_weapon_hit(ctx, attack):

@@ -146,29 +146,45 @@ def settings(actor):
             any(data.get("fall_lands_upright") for data in held))
 
 
+def cushion(engine, actor):
+    """(feet of a fall that do not count, damage taken off it): the rules ``fall_ignored_ft`` and ``fall_damage_less``
+    (a number or a formula of whoever grants it) of its conditions and the areas it is in."""
+    from .needle import numbers_of
+    from .typed_executor import condition_rule_instances, formula_value
+
+    feet, less = 0, 0
+    for held, rule in condition_rule_instances(actor):
+        rule = {**(held.data or {}), **rule}
+        feet = max(feet, rule.get("fall_ignored_ft") or 0)
+        if rule.get("fall_damage_less"):
+            less += formula_value(rule["fall_damage_less"], numbers_of(engine, engine.state.actors[held.source_actor_id]))[0]
+    return feet, less
+
+
 def soft_fall(ctx, row):
-    """A slow, harmless fall for the falling target, and for up to ``count`` creatures in all: each further faller is the
-    user's choice and pays ``each`` (resource, amount) of its own."""
+    """A harmless fall for the falling target (``feet_per_round``: a slow one), and for up to ``count`` creatures in all: each
+    further faller is the user's choice and pays ``each`` (resource, amount) of its own, if the ability asks for it."""
     from .needle import ask, checkpoint_id
     from .typed_executor import effect_expiry
 
     engine, user = ctx.engine, ctx.actor
-    chosen, each = [ctx.target], row["each"]
+    chosen, each = [ctx.target], row.get("each")
     others = {a.entity_id: a.display_name for a in engine.state.actors.values()
               if a is not ctx.target and a.team_id == user.team_id and required(engine, a) and not settings(a)[1]
               and plan_distance(engine, a) >= 10 and engine._distance_actor_to_actor(user, a) <= row["range_ft"]}
-    most = min(len(others), ctx.formula(row["count"]) - 1, user.resources[each["resource_id"]] // each["amount"])
+    most = min(len(others), ctx.formula(row.get("count", 1)) - 1, *([user.resources[each["resource_id"]] // each["amount"]] if each else ()))
     if most > 0:
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "soft_fall", user.entity_id), user, "choice:needle.soft_fall",
                      list(others), labels=others, maximum=most, allow_decline=True, name=ctx.action.display_name,
-                     prompt=f"{ctx.action.display_name}: choose who else to catch, for {each['amount']} {each['name']} each.")
+                     prompt=f"{ctx.action.display_name}: choose who else to catch" + (f", for {each['amount']} {each['name']} each." if each else "."))
         for key in picked:
-            engine._spend_resource(user, each["resource_id"], each["amount"], ctx.source)
+            if each:
+                engine._spend_resource(user, each["resource_id"], each["amount"], ctx.source)
             chosen.append(engine.state.actors[key])
     for faller in chosen:
         engine._apply_condition(faller, "condition:typed.soft_fall", ctx.source, user.entity_id,
                                 expires_on=effect_expiry(ctx, row, faller, condition=True),
-                                data={"label": ctx.action.display_name, "fall_speed_ft": row["feet_per_round"],
+                                data={"label": ctx.action.display_name, **({"fall_speed_ft": row["feet_per_round"]} if "feet_per_round" in row else {}),
                                       "fall_damage_immune": True, "fall_lands_upright": True})
 
 
@@ -234,7 +250,10 @@ def settle(engine, cause="system:combat.effect", intent=None, *, dice=None):
             if plan_distance(engine, actor) >= 10 and not settings(actor)[1]:
                 from .typed_reactions import on_creature_event
 
+                engine._typed_trigger_damage = plan_distance(engine, actor)  # the feet of the fall, for an effect that spends them
                 on_creature_event(engine, actor, "starts_falling")
+                if not required(engine, actor):
+                    continue  # caught
             with falling_scope(engine, actor):
                 _fall(engine, actor, cause, intent, dice)
     finally:
@@ -288,11 +307,13 @@ def _fall(engine, actor, cause, intent, dice=None):
     destination = actor.position
     amount = 0
     if not immune:
-        if distance >= 10:
-            roll = engine.roller.roll(DiceSpec(count=dice[0], sides=dice[1]) if dice else DiceSpec(count=min(20, distance//10), sides=6), actor_id=actor.entity_id, reason="FALLING_DAMAGE")
+        ignored, less = cushion(engine, actor)
+        counted = distance - ignored
+        if counted >= 10:
+            roll = engine.roller.roll(DiceSpec(count=dice[0], sides=dice[1]) if dice else DiceSpec(count=min(20, counted//10), sides=6), actor_id=actor.entity_id, reason="FALLING_DAMAGE")
             engine._record_roll(roll)
             engine._append_event("DAMAGE_ROLLED", SOURCE, actor_id=actor.entity_id, target_ids=(actor.entity_id,), payload=roll.model_dump(mode="json"))
-            amount = roll.total
+            amount = max(0, roll.total - less)
     prior = (getattr(engine, "_fall_packet", None), getattr(engine, "_fall_land_prone", True), getattr(engine, "_fall_damage_taken", 0))
     engine._fall_packet, engine._fall_land_prone, engine._fall_damage_taken = Fall(actor.entity_id, distance, cause), not upright, amount
     # A fall commits its damage outside the typed executor, so it opens the same transient frames a
@@ -305,7 +326,7 @@ def _fall(engine, actor, cause, intent, dice=None):
     try:
         engine._typed_pending_damage_type = "BLUDGEONING"
         with damage_context.delivering(engine, SOURCE, hazard=damage_context.FALLING):
-            engine._commit_damage(actor, amount, "BLUDGEONING", SOURCE, actor.entity_id, intent, reaction_depth=3)
+            engine._commit_damage(actor, amount, "BLUDGEONING", SOURCE, actor.entity_id, intent, reaction_depth=0)
     finally:
         prone, taken = engine._fall_land_prone, engine._fall_damage_taken
         engine._fall_packet, engine._fall_land_prone, engine._fall_damage_taken = prior

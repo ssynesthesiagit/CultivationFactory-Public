@@ -396,7 +396,7 @@ def suppress_folded_sibling(ctx: Any, row: dict[str, Any]) -> bool | None:
     return False
 # ---------------------------------------------------------------- next-roll modifier records
 # One record for every printed "modify a later roll" rider: an amount (a number, "pb" or a dice
-# string), the roll it changes (attack, damage, save or check; a row naming "rolls" instead of
+# string), the roll it changes (attack, damage, save, check, or the holder's own save_dc; a row naming "rolls" instead of
 # "roll" holds ONE record that the next roll of any listed kind spends, for printed "its next
 # attack roll, ability check, or saving throw" dice), an optional scope (which source or
 # target it applies against, which save categories or damage types), how it is spent (the next
@@ -405,7 +405,7 @@ def suppress_folded_sibling(ctx: Any, row: dict[str, Any]) -> bool | None:
 # roll_modifiers(); the condition carries the printed deadline (effect_expiry), so a held record
 # ends when its state ends and a saved fight reloads it unchanged (plain strings, numbers, lists).
 ROLL_RECORD = "condition:typed.roll_modifier"
-ROLLS = frozenset({"attack", "damage", "save", "check", "critical"})
+ROLLS = frozenset({"attack", "damage", "save", "check", "critical", "save_dc"})
 
 
 def _names(value: Any) -> list[str]:
@@ -430,8 +430,8 @@ def _record_matches(data: dict[str, Any], source: str | None, target: str | None
     scope = data.get("scope") if isinstance(data.get("scope"), dict) else {}
     if not _name_matches(scope.get("source"), source) or not _name_matches(scope.get("target"), target):
         return False
-    if scope.get("weapon") and scope["weapon"] != weapon:
-        return False  # tied to one weapon: only a roll made with that weapon counts
+    if scope.get("weapon") and (weapon is None if scope["weapon"] is True else scope["weapon"] != weapon):
+        return False  # tied to one weapon: only a roll made with that weapon counts; true: any weapon attack
     categories = {str(item) for item in (against or ())}
     named = _names(data.get("against")) + _names(scope.get("against"))
     if named and not any(name in categories or f"category:{name}" in categories for name in named):
@@ -494,11 +494,16 @@ def _harmful(row: dict[str, Any]) -> bool:
 
 def apply(ctx: Any, row: dict[str, Any]) -> None:
     """Hold one roll-modifier record on its subject for its printed deadline."""
+    from .typed_amounts import effect_flat
     from .typed_executor import _default_subject, effect_expiry
 
     if row.get("formula"):
         row = {**row, "amount": ctx.formula(row["formula"])}
+    if row.get("flat_by_cl"):
+        row = {**row, "amount": effect_flat(row, ctx.numbers)}
     record = _record(row)
+    if row.get("vs"):  # "the next attack roll it makes against you"
+        record["scope"]["target"] = ctx.actor.entity_id
     for subject in _default_subject(ctx, row, harmful=_harmful(row)):
         expires = effect_expiry(ctx, row, subject, condition=True)
         ctx.engine._apply_condition(subject, ROLL_RECORD, ctx.source, ctx.actor.entity_id,
@@ -535,7 +540,13 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
         kinds = [str(name).lower() for name in _names(data.get("rolls"))] or [str(data.get("roll") or "").lower()]
         if roll not in kinds or not _record_matches(data, source, target, against, damage_type, weapon):
             continue
+        if data.get("facing"):  # only against a creature in this state ("hemmed"), as whoever granted this sees it
+            from .event_filters import _in_state
+            if not _in_state(engine, engine.state.actors[held.source_actor_id], engine.state.actors[target], data["facing"]):
+                continue
         once = data.get("once_per_turn")
+        if once and data.get("each"):
+            once = f"{once}:{target}"  # once per turn against each creature
         if once and creature.turn_flags.get(f"typed_once_turn:{once}"):
             continue
         amount = _amount(engine, creature, held, data.get("amount"))
@@ -560,15 +571,17 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
 
     Serves both effect types: ``held_defense`` (``amount`` in roll_modifiers'
     vocabulary) and ``damage_reduction`` (``flat`` plus ``formula`` in
-    ``ctx.formula()``'s vocabulary, form N7). Several held reductions coexist;
+    ``ctx.formula()``'s vocabulary, form N7; ``dice`` are rolled as it is granted). Several held reductions coexist;
     nothing is refreshed away, so different abilities stack. ``next``: only the
     first instance of damage, then this grant is spent. ``before_resistance``
     lands the reduction in typed_reactions' pre-Resistance bucket.
     """
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import _default_subject, _effect_dice, _roll, effect_expiry
 
     amount = (_amount(ctx.engine, ctx.actor, None, row.get("amount"))
               + int(row.get("flat") or 0) + int(ctx.formula(row.get("formula"))))
+    if row.get("dice"):
+        amount += _roll(ctx, ctx.dice(_effect_dice(ctx, row)), "DAMAGE_REDUCTION")
     types = [str(kind).upper() for kind in row.get("damage_types") or []]
     label = (f"Incoming {', '.join(kind.title() for kind in types)} damage reduced by {amount}"
              if types else f"Incoming damage reduced by {amount}")

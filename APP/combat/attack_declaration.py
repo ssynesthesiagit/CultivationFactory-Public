@@ -161,6 +161,7 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
 
 # --- A missed attack turned on another creature ---
 # "Redirect the exact same attack roll against another creature": an answer to a miss whose effects hold ``redirect_miss``.
+# ``at`` "attacker" sends it back at whoever made it.
 # ``range_ft`` is how far from its owner the new target may stand; without one, the attack must be able to reach it.
 # ``on_hit`` and ``on_miss`` add to what the attack does to it; ``foes`` is how many it tries until it hits one;
 # ``otherwise`` is what the answer does when nobody is there.
@@ -171,7 +172,10 @@ def turn_targets(engine: Any, reactor: Any, attacker: Any, spec: dict[str, Any],
     """The foes a missed attack can be turned on, the weakest first."""
     if spec.get("turned"):
         return []
-    near, reach = (reactor, effect["range_ft"]) if effect.get("range_ft") else (attacker, spec.get("range_ft") or spec.get("reach_ft"))
+    if effect.get("at") == "attacker":
+        return [attacker]
+    near, reach = (reactor, effect["range_ft"]) if effect.get("range_ft") else (
+        attacker, effect.get("from_attacker_ft") or spec.get("range_ft") or spec.get("reach_ft"))
     return sorted((foe for foe in engine.state.actors.values()
                    if foe.team_id != reactor.team_id and foe is not attacker and legal_target(engine, near, foe, reach)),
                   key=lambda foe: (foe.current_hp, foe.entity_id))
@@ -199,4 +203,4 @@ def redirect_miss(ctx: Any, effect: dict[str, Any]) -> None:
     first = (picked or ids)[0]
     spec["turned_on"] = {**effect, "foes": [first, *(foe for foe in ids if foe != first)][:effect.get("foes") or 1]}
     ctx.engine._append_event("ATTACK_RETARGETED", ctx.source, actor_id=attacker.entity_id, target_ids=(first,),
-        payload={"original_target_id": spec["resolved_target_id"], "attack_source_id": spec.get("source_definition_id"), "cover_bonus": 0})
+        payload={"original_target_id": spec.get("resolved_target_id", ctx.actor.entity_id), "attack_source_id": spec.get("source_definition_id"), "cover_bonus": 0})

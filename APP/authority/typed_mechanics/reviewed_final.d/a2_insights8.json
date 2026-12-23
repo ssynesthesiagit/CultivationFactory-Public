@@ -2,71 +2,147 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.sword-bone-insight": {
-   "text_sha256": "dc192e6003928d338440c159683f74f56a7a7671205b41b77399165fab8fb3c2",
-   "effects": [],
-   "options": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "scope": "named",
-    "targets": [
-     "Unarmed Strike"
-    ],
-    "when": "hit",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "You hit with an unarmed strike or sword-like weapon",
-    "effects": [],
-    "options": [
-     {
-      "label": "Move 5 ft",
-      "effects": [
-       {
-        "type": "movement",
-        "applies_to": "self",
-        "distance_ft": 5,
-        "free_of_opportunity_attacks": true
-       }
-      ]
-     },
-     {
-      "label": "Speed -5 ft",
-      "effects": [
-       {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": -5,
-        "duration": "until_start_of_next_turn"
-       }
-      ]
-     },
-     {
-      "label": "No Reactions",
-      "effects": [
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "condition": "reaction_denied",
-        "duration": "until_start_of_next_turn"
-       }
-      ]
-     },
-     {
-      "label": "Slashing damage",
-      "effects": [
-       {
-        "type": "extra_damage",
-        "applies_to": "target",
-        "formula": "pb",
-        "damage_types": [
-         "slashing"
-        ]
-       }
-      ]
-     }
-    ]
-   },
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "unarmed_types",
+     "damage_types": [
+      "slashing"
+     ],
+     "add": true
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "once_group": "sword_bone",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Sword-Bone Insight",
+       "count": 1,
+       "options": [
+        {
+         "label": "Move 5 ft",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Speed -5 ft",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -5,
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Slashing damage",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "slashing"
+           ]
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
+      }
+     ],
+     "of": [
+      "unarmed"
+     ],
+     "limit": "once_per_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "once_group": "sword_bone",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Sword-Bone Insight",
+       "count": 1,
+       "options": [
+        {
+         "label": "Move 5 ft",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Speed -5 ft",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -5,
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Slashing damage",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "slashing"
+           ]
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
+      }
+     ],
+     "with": [
+      "sword"
+     ],
+     "limit": "once_per_turn"
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -84,12 +160,13 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
+   "text_sha256": "dc192e6003928d338440c159683f74f56a7a7671205b41b77399165fab8fb3c2",
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "insight.wine-gourd-immortal": {
-   "text_sha256": "84d8d41996eb8a93ed08dc4d6ee8680243d63b4ecfbb98e2d86b8586bafc774c",
    "effects": [
     {
      "type": "movement",
@@ -98,7 +175,6 @@
      "no_opportunity_attacks": true
     }
    ],
-   "options": [],
    "modifier": null,
    "activation": {
     "economy": "no_action",
@@ -122,15 +198,39 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
+   "text_sha256": "84d8d41996eb8a93ed08dc4d6ee8680243d63b4ecfbb98e2d86b8586bafc774c",
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "insight.tempered-reflexes": {
-   "text_sha256": "13dde410c2501bee88a2d6ddc9fa7249908850c537ea47e1402442b4f119d34e",
-   "effects": [],
-   "options": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "your next Dexterity save",
+       "roll_target": {
+        "kind": "save",
+        "abilities": [
+         "DEX"
+        ],
+        "next": true
+       },
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.body_refining.feature.stomping_step"
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -149,35 +249,56 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
+   "text_sha256": "13dde410c2501bee88a2d6ddc9fa7249908850c537ea47e1402442b4f119d34e",
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "insight.two-moons-focus": {
-   "text_sha256": "39e3f116e1fe59425525c4c8f4dff7681225d751c652a94d27793c3845b6e0cb",
-   "effects": [],
-   "options": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.dual_wielding"
+     ],
+     "spent": "resource:core.martial_focus",
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_partial_clause"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
+   "text_sha256": "39e3f116e1fe59425525c4c8f4dff7681225d751c652a94d27793c3845b6e0cb",
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  }
 }

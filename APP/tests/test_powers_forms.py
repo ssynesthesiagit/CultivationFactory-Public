@@ -55,9 +55,9 @@ def test_a_form_makes_an_ability_quicker_once_a_turn(form, form_name, ability, n
 
 def test_a_form_makes_a_teleport_free_and_longer():
     bundle = compile_character(_sheet([T + "ash.ash_sovereign_incarnation", T + "ash.ashen_step"], cl=17), actor_id=OWNER)
-    steps = {row["display_name"]: row for row in bundle["action_catalog"] if row["display_name"].startswith("Ashen Step")}
+    steps = {row["display_name"]: row for row in bundle["action_catalog"] if row["display_name"].startswith("Ashen Step: Any space you can see")}
     assert {name: (bool(row["costs"]), row["parameters"]["typed"]["effects"][0]["distance_ft"]) for name, row in steps.items()} == {
-        "Ashen Step": (True, 30), "Ashen Step (no cost)": (False, 60)}
+        "Ashen Step: Any space you can see": (True, 30), "Ashen Step: Any space you can see (no cost)": (False, 60)}
 
 
 @pytest.mark.parametrize("form, form_name, armor, resisted", [

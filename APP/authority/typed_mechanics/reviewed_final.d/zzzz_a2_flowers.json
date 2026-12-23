@@ -82,6 +82,14 @@
            }
           },
           {
+           "type": "mark",
+           "mark": "Blossom",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           }
+          },
+          {
            "type": "condition",
            "condition": "drowsy",
            "applies_to": "target",
@@ -100,7 +108,8 @@
         }
        ]
       }
-     ]
+     ],
+     "follows_owner": true
     }
    ],
    "options": null,
@@ -144,7 +153,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances#beguiling_perfume": {
    "text_sha256": "8b62a024615aecdf07f2e908faebe10d2e94fe99b277d5fb5d9eab719381a601",
@@ -160,9 +169,10 @@
        "applies_to": "target",
        "expires_on": "START_OF_TARGET_NEXT_TURN",
        "condition_data": {
-        "flowers_beguiling": 1
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:77"
+        "rule": {
+         "attacks_have": "DISADVANTAGE"
+        }
+       }
       }
      ],
      "on_success": [
@@ -184,7 +194,6 @@
        "distance_ft": 0,
        "on": "its next attack roll",
        "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:77",
        "origin": "model_v2",
        "expires_on": "END_OF_HOLDER_NEXT_TURN"
       }

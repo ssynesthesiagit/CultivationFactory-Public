@@ -5,6 +5,7 @@
  "description": "A 250 by 170 foot cave system around a central underground lake; shallow water costs double movement. A stalagmite islet splits the lake, blocking sight and giving +2 AC cover to whoever holds it. Rock walls divide each side's chamber from the lake cavern with a north tunnel, a south tunnel and a wide central gallery -- three separate routes, not one chokepoint. Qi-crystal clusters give +2 AC cover throughout. Both sides start in their own chamber, out of sight of the far chamber's entrance. Mushrooms and pools are scenery only.",
  "picker_order": 13,
  "natural_haze": false,
+ "places": ["indoors"],
  "width_squares": 50,
  "height_squares": 34,
  "square_size_ft": 5,

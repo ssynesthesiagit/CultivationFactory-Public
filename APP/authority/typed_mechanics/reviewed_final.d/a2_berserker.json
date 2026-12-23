@@ -31,7 +31,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_BERSERKER_BERSERK": {
    "text_sha256": "f315c93eace2c05a5dd8363669a415c0d0adc0c3b77292c7c94de772e45074a1",

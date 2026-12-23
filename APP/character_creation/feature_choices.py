@@ -19,6 +19,28 @@ def contracts():
     return json.loads((Path(__file__).resolve().parents[1] / "rules/feature_build_choices.json").read_text())
 
 
+def fill(row, pick, grants=None):
+    """What an ability says once the character has chosen: "$pick" ("$PICK" in capitals) is the choice, "$pick_1", "$pick_2" the
+    parts of one made of several ("fire+water"), "$<name>" what the choice ``grants``, and anything that carries a ``pick`` (one or
+    several words) stays only when the choice has or grants one of them."""
+    parts = pick.split("+")
+    grants = {name: value for name, value in (grants or {}).items() if isinstance(value, str)}
+    made = {pick, *parts, *grants.values()}
+    text = json.dumps(row)
+    for index, part in enumerate(parts, 1):
+        text = text.replace(f"$pick_{index}", part)
+
+    for name, value in grants.items():
+        text = text.replace(f"${name}", value)
+
+    def kept(value):
+        if isinstance(value, list):
+            return [kept(item) for item in value if not isinstance(item, dict) or not item.get("pick") or made & {*item["pick"].split()}]
+        return {key: kept(item) for key, item in value.items()} if isinstance(value, dict) else value
+
+    return kept(json.loads(text.replace("$pick", pick).replace("$PICK", pick.upper())))
+
+
 def _printed_prompt(feature_id: str, name: str) -> str:
     """The feature's own pinned Bible line, for the choice heading.
 
@@ -49,13 +71,28 @@ def _printed_prompt(feature_id: str, name: str) -> str:
     return f"{name}: choose one"
 
 
-def menu(features):
-    rows = []
+def pool(feature_id):
+    """The features that pick from one printed list ("a second ...") share a pool: each of their picks must differ."""
+    contract = contracts()[feature_id]
+    return contract.get("pool") or contract.get("parts_of") or feature_id
+
+
+def _taken(built):
+    out = {}
+    for feature_id, value in (built or {}).items():
+        out.setdefault(pool(feature_id), set()).add(value["choice"])
+    return out
+
+
+def menu(features, existing=None):
+    """What each feature offers: its printed options without those its pool already recorded in ``existing``."""
+    rows, taken = [], _taken(existing)
     for row in features:
         contract = contracts().get(row["canonical_id"])
         if not contract or contract.get("automatic"):
             continue
-        entry = {"feature_id": row["canonical_id"], "name": row["display_name"], **copy.deepcopy(contract)}
+        entry = {"feature_id": row["canonical_id"], "name": row["display_name"], **copy.deepcopy(contract), "pool": pool(row["canonical_id"])}
+        entry["options"] = [option for option in entry["options"] if option["id"] not in taken.get(entry["pool"], ())]
         if not entry.get("prompt"):
             entry["prompt"] = _printed_prompt(row["canonical_id"], str(entry.get("name") or row["display_name"]))
         rows.append(entry)
@@ -80,9 +117,14 @@ def owed(sheet):
 
 
 def picked(sheet, feature_id):
-    """What the character chose for this feature, by option id; the first printed option until the choice is made."""
+    """What the character chose for this feature, by option id; until the choice is made, the first printed option its pool has free."""
     built = (sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {}
-    return (built.get(feature_id) or {}).get("choice") or contracts()[feature_id]["options"][0]["id"]
+    if feature_id in built:
+        return built[feature_id]["choice"]
+    group = [key for key in contracts() if pool(key) == pool(feature_id)]
+    taken = {built[key]["choice"] for key in group if key in built}
+    free = [option["id"] for option in contracts()[feature_id]["options"] if option["id"] not in taken]
+    return free[[key for key in group if key not in built].index(feature_id)]
 
 
 def creation_features(path_ids):
@@ -106,7 +148,7 @@ def resolve(features, selections, *, required=True, existing=None):
     """The recorded picks for these features. A new level must answer every feature (required=True). A level already
     in a character's history may have no pick (it was levelled before the choice existed): required=False records
     only the picks it has, and the compiler then reads the feature as unchosen. Unknown picks are rejected either way."""
-    offered = menu(features)
+    offered = menu(features, existing)
     keys = {r["feature_id"] for r in offered}
     if (set(selections) != keys) if required else not set(selections) <= keys:
         raise FoundryError("TABLETOP_LEVEL_NOT_LEGAL", "Choose each feature's required build option before recording these choices.", status_code=409)
@@ -118,22 +160,8 @@ def resolve(features, selections, *, required=True, existing=None):
         if option is None:
             raise FoundryError("TABLETOP_LEVEL_NOT_LEGAL", "Choose an offered option for " + row["name"] + ".", status_code=409)
         selected.append((row, option))
-    # Related features explicitly share a pool; matching option ids alone do not make them related.
-    pools = {}
-    for source_id, value in (existing or {}).items():
-        contract = contracts().get(source_id)
-        if not contract or not isinstance(value, dict):
-            continue
-        pool = contract.get("pool", source_id)
-        choice = str(value.get("choice") or "").lower()
-        if choice and any("defensive_discipline" in r["grants"] for r in contract["options"]):
-            pools.setdefault(pool, set()).add(choice)
-    for row, option in selected:
-        pool = row.get("pool", row["feature_id"])
-        if "defensive_discipline" in option["grants"]:
-            if option["id"] in pools.setdefault(pool, set()):
-                raise FoundryError("TABLETOP_LEVEL_NOT_LEGAL", "Choose a different Defensive Discipline for each choice.", status_code=409)
-            pools[pool].add(option["id"])
+    if len({(row["pool"], option["id"]) for row, option in selected}) < len(selected):
+        raise FoundryError("TABLETOP_LEVEL_NOT_LEGAL", "Choose a different option for each of these choices.", status_code=409)
     out = {}
     for row, option in selected:
         out[row["feature_id"]] = {"choice": option["id"], **copy.deepcopy(option["grants"])}

@@ -7,7 +7,7 @@ from .relations import relation, ALLY, ENEMY
 from .read_queries import pure
 
 
-def _bears(engine, target, wanted):
+def _bears(engine, actor, target, wanted):
     """Whether a creature has the condition an action asks of its target; Bloodied and shadowed are read from where it stands."""
     if wanted == 'condition:typed.bloodied':
         from .effect_eligibility import is_bloodied
@@ -15,6 +15,9 @@ def _bears(engine, target, wanted):
     if wanted == 'condition:typed.shadowed':
         from .motion import obscured
         return obscured(engine, target)
+    if wanted.startswith('condition:typed.inside '):  # inside an area of the user's own
+        from .event_filters import _in_state
+        return _in_state(engine, actor, target, wanted.removeprefix('condition:typed.'))
     return engine._has_condition(target, wanted)
 
 
@@ -65,19 +68,30 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
                        and (c.data or {}).get('allows_harming_source') is not True
                        for c in actor.conditions.values()):
         return reject('CHARMED', 'You cannot use this harmful action against the creature charming you.')
-    if harmful:
-        from .condition_requirements import condition_rules
-        reach = min((rule['target_within_ft'] for rule in condition_rules(actor) if 'target_within_ft' in rule), default=None)
-        if reach is not None and engine._distance_actor_to_actor(actor, target) > reach:
-            return reject('TARGET_RANGE', f'While held, you can affect only creatures within {reach} feet of you.')
+    from .condition_requirements import condition_rules
+    reach = min((rule['target_within_ft'] for rule in condition_rules(actor) if 'target_within_ft' in rule), default=None)
+    if reach is not None and engine._distance_actor_to_actor(actor, target) > reach:
+        return reject('TARGET_RANGE', f'While held, you can affect only creatures within {reach} feet of you.')
     needs = action.parameters.get('target_requires_condition')
-    if needs and not any(_bears(engine, target, one) for one in ([needs] if isinstance(needs, str) else needs)):
+    if needs and not any(_bears(engine, actor, target, one) for one in ([needs] if isinstance(needs, str) else needs)):
         return reject('TARGET_CONDITION', 'The target does not have the effect required by this action.')
+    area = (action.parameters.get('typed') or {}).get('target_inside')
+    if area:
+        from . import zones
+        if not any(zones._inside(engine, target, zone) for zone in zones.owned(engine, actor, area)):
+            return reject('TARGET_AREA', f'The target must be inside your {area.title()}.')
+    larger = action.parameters.get('target_larger_by')
+    if larger and engine._footprint(target).width_cells < engine._footprint(actor).width_cells + larger:
+        return reject('TARGET_CONDITION', f'The target must be at least {larger} sizes larger than you.')
     if action.parameters.get('target_mark_count'):
         from .mark_limits import count
         mark, number = action.parameters['typed']['target_requires_mark'], action.parameters['target_mark_count']
         if count(engine, actor, target, mark) < number:
             return reject('TARGET_CONDITION', f'The target must bear {number} of your {mark}s.')
+    if action.parameters.get('target_requires_state'):
+        from .event_filters import _in_state
+        if not _in_state(engine, actor, target, action.parameters['target_requires_state']):
+            return reject('TARGET_CONDITION', 'The target is not in the position or state this action requires.')
     if action.parameters.get('needs_hold'):
         from .hold_position import hold_on
         held, wanted = hold_on(engine, actor, target), action.parameters['needs_hold']

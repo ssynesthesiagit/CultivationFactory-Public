@@ -101,7 +101,14 @@
      "condition": "volcano_body",
      "condition_data": {
       "burrow_speed_ft": 40,
-      "label": "Volcano-Sovereign: Burrow 40 feet"
+      "label": "Volcano-Sovereign: Burrow 40 feet",
+      "trail": {
+       "terrain": "molten terrain",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
      }
     },
     {
@@ -188,7 +195,7 @@
    },
    "target": null,
    "text_sha256": "0cd2056fce66c2809a9c265182946b02af7518c1f8b5943b4a1a79a685c495ca",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

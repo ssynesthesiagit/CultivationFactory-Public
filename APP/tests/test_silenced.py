@@ -33,7 +33,7 @@ def test_a_silenced_fighter_is_not_offered_an_ability_that_needs_its_voice(monke
 def test_breath_seal_silences_and_presses_concentration():
     engine = _fight(_sheet([*DARK]))
     foe = engine.state.actors[H1_FOE]
-    seal = MECH["tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#breath_seal"]["effects"][0]
+    seal = MECH["tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#breath_seal"]["effects"][1]
     typed_executor.run_effects(_ctx(engine, ME, H1_FOE), seal["on_fail"])
     assert speech.silenced(foe)
     engine._start_concentration(foe, "action:held")
@@ -59,6 +59,6 @@ def test_locked_breath_forces_a_concentration_save_that_can_end_it(monkeypatch):
     class Low:
         total = 1
     monkeypatch.setattr(engine, "_roll_save", lambda *args, **kwargs: Low())
-    locked = MECH["tianxia.talent.pressure_points.foundation_points_seals_counterpoints#locked_breath_method"]["effects"][0]
+    locked = MECH["tianxia.talent.pressure_points.foundation_points_seals_counterpoints#locked_breath_method"]["effects"][1]
     typed_executor.run_effects(_ctx(engine, ME, H1_FOE), locked["on_fail"])
     assert speech.silenced(foe) and foe.concentration is None

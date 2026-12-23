@@ -192,6 +192,22 @@
      "origin": "model_v2",
      "type": "attack",
      "advantage": true
+    },
+    {
+     "type": "object_damage",
+     "attack_roll": true,
+     "dice": {
+      "count": 22,
+      "sides": 10
+     },
+     "damage_types": [
+      "piercing",
+      "force"
+     ],
+     "needs": [
+      "structure"
+     ],
+     "ignore_resistance": true
     }
    ],
    "use_limit": "text:once per week",
@@ -222,7 +238,8 @@
     "family": null,
     "kind": "ranged",
     "special_attack": false
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#dragon_felling_chop": {
    "text_sha256": "624eb15b92ea843766eacc5ef031429d757f491cc9504f1a5282281c71b9c4fb",
@@ -245,15 +262,15 @@
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
         "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
         "on_fail": [
          {
           "type": "speed",
           "applies_to": "target",
           "flat": -20,
-          "duration": "until_start_of_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
+          "duration": "until_start_of_next_turn"
          }
         ],
         "on_success": [
@@ -261,48 +278,36 @@
           "type": "speed",
           "applies_to": "target",
           "flat": -10,
-          "duration": "until_start_of_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
+          "duration": "until_start_of_next_turn"
          }
-        ],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
+        ]
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "movement_mode": "fly",
+        "duration": "until_start_of_next_turn",
+        "flat": -999
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "movement_mode": "climb",
+        "duration": "until_start_of_next_turn",
+        "flat": -999
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "movement_mode": "burrow",
+        "duration": "until_start_of_next_turn",
+        "flat": -999
        }
       ]
      }
     ]
    },
-   "effects": [
-    {
-     "type": "if_size_larger",
-     "than": 0,
-     "effects": [
-      {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -20,
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -10,
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:113"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": "Hewing Strike",
@@ -316,7 +321,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#hook_the_giant_s_knee": {
    "text_sha256": "74f03ba19264b5ca1f1e3c30161d62fc81cd1fbe37c6fb0114b85003dd9b4daf",
@@ -332,27 +337,43 @@
     ],
     "effects": [
      {
+      "type": "if_size_larger",
+      "than": 0,
       "effects": [
        {
-        "ability": "str",
+        "type": "extra_damage",
         "applies_to": "target",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing"
+        ],
+        "on_hit_bonus": null
+       },
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
         "on_fail": [
          {
+          "type": "condition",
+          "condition": "prone",
           "applies_to": "target",
-          "duration": "until_end_of_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146",
+          "duration": "instant"
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
           "halved": true,
-          "type": "speed"
+          "duration": "until_end_of_next_turn"
          }
         ],
-        "on_success": [],
-        "type": "save"
+        "on_success": []
        }
-      ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146",
-      "than": 0,
-      "type": "if_size_larger"
+      ]
      }
     ],
     "extra_cp": 2,
@@ -369,31 +390,7 @@
     ],
     "when": "hit"
    },
-   "effects": [
-    {
-     "type": "if_size_larger",
-     "than": 0,
-     "effects": [
-      {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "halved": true,
-         "duration": "until_end_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146"
-        }
-       ],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": "Hewing Strike",
@@ -407,7 +404,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.splitting_step_low_chop_movement_hew#low_chop": {
    "text_sha256": "293b39f35aee76abb0e8ed4085d43685fdf9d79a94072f62b78491c6a4f3a86c",
@@ -502,9 +499,44 @@
     "when": "hit",
     "optional": true,
     "limit": "none",
-    "group": "",
+    "group": "Hook",
     "precondition": "When Hewing Strike hits and you choose Bite",
-    "effects": []
+    "effects": [],
+    "options": [
+     {
+      "label": "Slide it 5 feet",
+      "effects": [
+       {
+        "type": "if_size_at_most",
+        "larger": 1,
+        "effects": [
+         {
+          "type": "directed_forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction_axis": "sideways",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Disadvantage on its next Opportunity Attack",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "opportunity_attack",
+         "next": true
+        },
+        "on": "its next Opportunity Attack",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ]
    },
    "effects": [],
    "activation": {
@@ -520,7 +552,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.headsman_s_mandate_execution": {
    "text_sha256": "e3a62fa2ad2b7e51beec7d007012b1ffcc55f94df48f9a510ec532d9f14e32dd",
@@ -548,6 +580,15 @@
      "count": 1,
      "on_hit": [
       {
+       "type": "ignore_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "force",
+        "psychic"
+       ]
+      },
+      {
        "ability": "none",
        "applies_to": "target",
        "condition": "none",
@@ -565,7 +606,6 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -584,14 +624,30 @@
        "repeat_save": {
         "ability": "CON",
         "timing": "END_OF_TURN"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:168"
+       }
       }
      ],
      "on_miss": [],
      "origin": "model_v2",
      "type": "attack",
      "advantage": true
+    },
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "limit": "once_per_turn",
+     "of": [
+      "tianxia.talent.axes.headsman_s_mandate_execution"
+     ],
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
     }
    ],
    "activation": {
@@ -682,24 +738,7 @@
     "targets": [],
     "when": "hit"
    },
-   "effects": [
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:118",
-     "on_fail": [
-      {
-       "type": "movement_bar",
-       "applies_to": "target",
-       "avoid": "ally",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:118"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -712,7 +751,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#sever_the_standard": {
    "text_sha256": "bb82d78a6f3259a14ea1d5c18ea5204cae1f739c72bb46f1a1c7015db65d5274",
@@ -1134,27 +1174,48 @@
    "text_sha256": "00befbf0d22d41012a041784894aecdb3542ea2fe5e2a2034c5cb4fda2673332",
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_ranged",
-     "count": 1,
-     "on_hit": [
+     "type": "extra_targets",
+     "count": 5,
+     "who": "hostile",
+     "range_ft": 120,
+     "exclude_self": true,
+     "legal_recipient": true,
+     "harmful": true,
+     "prefer": "all_hostile",
+     "effects": [
       {
-       "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:181"
-      },
-      {
-       "type": "mark",
-       "mark": "Bite",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:181"
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_miss": [],
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        },
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "slashing"
+         ],
+         "on_hit_bonus": null
+        },
+        {
+         "type": "mark",
+         "mark": "Bite",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
       }
-     ],
-     "on_miss": [],
-     "origin": "model_v2"
+     ]
     }
    ],
    "activation": {
@@ -1164,8 +1225,8 @@
     "trigger": null
    },
    "range": {
-    "feet": 120,
-    "kind": "feet"
+    "kind": "feet",
+    "feet": 120
    },
    "cost": [
     [
@@ -1185,7 +1246,8 @@
     "family": "axe",
     "kind": "thrown",
     "special_attack": false
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.axes.rending_hew_hew_bite": {
    "text_sha256": "0fcd07894e5c07fcf6fc1b151d82307fef5047339db398a0b4d94f935379d26a",
@@ -1235,7 +1297,6 @@
         8
        ]
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:87",
       "flat": 0,
       "formula": "none",
       "on_hit_bonus": null,
@@ -1243,21 +1304,24 @@
      },
      {
       "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:87",
       "mark": "Bite",
       "type": "spend_mark"
      },
      {
       "ability": "con",
       "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:87",
       "on_fail": [
        {
         "applies_to": "target",
         "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:87",
         "type": "healing_reduction",
         "amount": "none"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -15,
+        "duration": "until_start_of_next_turn"
        }
       ],
       "type": "save"
@@ -1308,7 +1372,6 @@
        8
       ]
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:87",
      "flat": 0,
      "formula": "none",
      "on_hit_bonus": null,
@@ -1316,21 +1379,24 @@
     },
     {
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:87",
      "mark": "Bite",
      "type": "spend_mark"
     },
     {
      "ability": "con",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:87",
      "on_fail": [
       {
        "applies_to": "target",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:87",
        "type": "healing_reduction",
        "amount": "none"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -15,
+       "duration": "until_start_of_next_turn"
       }
      ],
      "type": "save"
@@ -1353,35 +1419,177 @@
   },
   "tianxia.talent.axes.law_of_the_falling_tree_biting_wheel_kata_hew": {
    "text_sha256": "02e2a2c653fc89434afd632b5fef0e36d93a3cd5e557d18a27f58714ccdfc161",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Hewing Strike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "rider_step",
-      "applies_to": "self",
-      "distance_ft": 15,
-      "label": "Biting Wheel Kata",
-      "after_attack": true
-     }
-    ]
-   },
+   "modifier": null,
    "effects": [
     {
-     "type": "rider_step",
-     "applies_to": "self",
-     "distance_ft": 15,
-     "label": "Biting Wheel Kata",
-     "after_attack": true
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "TAL_AXES_HEWING_STRIKE"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "biting_wheel_second",
+     "while": "biting_wheel",
+     "effects": [
+      {
+       "type": "if_not_marked",
+       "mark": "Biting Wheel",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Biting Wheel Kata: a second effect",
+         "count": 1,
+         "options": [
+          {
+           "label": "Bite",
+           "effects": [
+            {
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             },
+             "mark": "Bite",
+             "type": "mark"
+            }
+           ]
+          },
+          {
+           "label": "Drive",
+           "effects": [
+            {
+             "applies_to": "target",
+             "direction": "away",
+             "distance_ft": 10,
+             "type": "forced_movement",
+             "max_size_larger": 1
+            }
+           ]
+          },
+          {
+           "label": "Hook",
+           "effects": [
+            {
+             "applies_to": "target",
+             "direction": "toward",
+             "distance_ft": 5,
+             "type": "forced_movement",
+             "max_size_larger": 1
+            }
+           ]
+          },
+          {
+           "label": "Hook: Prone",
+           "effects": [
+            {
+             "type": "save",
+             "ability": "str",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "condition",
+               "condition": "prone",
+               "applies_to": "target"
+              }
+             ],
+             "on_success": []
+            }
+           ]
+          },
+          {
+           "label": "Split Guard",
+           "effects": [
+            {
+             "applies_to": "target",
+             "axe": true,
+             "next": true,
+             "shield": true,
+             "type": "break_guard"
+            }
+           ]
+          },
+          {
+           "label": "Hamper",
+           "effects": [
+            {
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "flat": -10,
+             "type": "speed"
+            }
+           ]
+          }
+         ],
+         "allow_decline": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "TAL_AXES_HEWING_STRIKE"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 15,
+       "no_oa": true,
+       "label": "Biting Wheel Kata"
+      },
+      {
+       "type": "mark",
+       "mark": "Biting Wheel",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "state",
+       "name": "biting_wheel",
+       "label": "Biting Wheel: your next Hewing Strike at a new target applies two effects",
+       "applies_to": "self",
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "mark": "Bite",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 15,
+       "no_oa": true,
+       "label": "Biting Wheel Kata"
+      },
+      {
+       "type": "mark",
+       "mark": "Biting Wheel",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "state",
+       "name": "biting_wheel",
+       "label": "Biting Wheel: your next Hewing Strike at a new target applies two effects",
+       "applies_to": "self",
+       "duration": "until_end_of_next_turn"
+      }
+     ]
     }
    ],
    "activation": {
@@ -1389,7 +1597,9 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit with Hewing Strike"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -1400,7 +1610,133 @@
    "notes": [
     "Not typed in this row: Biting Wheel Kata (authority/bible/02_aspects_of_the_dao/05_axes.md:142)."
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Law of the Falling Tree",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When you drop a creature with an axe",
+      "trigger_reading": {
+       "kind": "own_kill",
+       "where": {
+        "with": [
+         "axe"
+        ]
+       }
+      },
+      "modifies": null
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "free": true,
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 20,
+       "within_ft_of_first": 15,
+       "exclude_first": true,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "bludgeoning"
+           ]
+          },
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Law of the Falling Tree",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When you knock a creature Prone",
+      "trigger_reading": {
+       "kind": "condition_gained",
+       "where": {
+        "by": "self",
+        "condition": "prone",
+        "on": "enemy"
+       }
+      },
+      "modifies": null
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "free": true,
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 20,
+       "within_ft_of_first": 15,
+       "exclude_first": true,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "bludgeoning"
+           ]
+          },
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.axes.headsman_s_calm_work_axe_eye_execution_utility": {
    "text_sha256": "891f88dec432cba12170ec113d61913bd23142987efae9cb96a64dc16047856a",
@@ -1418,29 +1754,50 @@
      "distance_ft": 0,
      "on": "checks to read structural grain, chop timber/doors/barricades",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:77",
      "origin": "model_v2"
     },
     {
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "with": [
+      "axe"
+     ],
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      },
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "exclude_first": true,
+       "range_ft": 30,
+       "effects": [
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "its next attack roll",
+         "duration": "until_start_of_your_next_turn",
+         "origin": "model_v2"
+        }
+       ]
       }
-     },
-     "type": "disadvantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "its next attack roll",
-     "duration": "until_start_of_your_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:76",
-     "origin": "model_v2"
+     ]
     }
    ],
    "activation": {
@@ -1448,10 +1805,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Dropping a creature to 0 HP or breaking a major object with an axe",
-    "trigger_reading": {
-     "kind": "own_kill"
-    }
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -1459,7 +1814,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "target": null,
    "range": null,
    "area": null,
@@ -1495,13 +1850,7 @@
   },
   "tianxia.talent.axes.forest_of_falling_standards_authority_split_cl_15_prereq_sever_the_standard": {
    "text_sha256": "fc8b021c07405b0c70c35c232f3f6a0956e46f505645d1b84b8f538750d0bd01",
-   "effects": [
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:186",
-     "origin": "review sw-athletics"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1537,16 +1886,28 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.axes.lodged_axe_pull_returning_axe_line_cast": {
    "text_sha256": "522d5f377e0cf01411adeef59050ae837cf9637a6ac284618027b993cab5d4a0",
    "range": {
     "kind": "feet",
-    "feet": 60
+    "feet": 60,
+    "feet_by_cl": [
+     [
+      1,
+      9,
+      60
+     ],
+     [
+      10,
+      20,
+      120
+     ]
+    ]
    },
    "target": {
-    "text": "a lodged axe in a Bitten target",
     "requires_mark": "Bite"
    },
    "effects": [
@@ -1563,11 +1924,9 @@
          "type": "forced_movement",
          "applies_to": "target",
          "distance_ft": 15,
-         "direction": "toward",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:103"
+         "direction": "toward"
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:103"
+       ]
       },
       {
        "type": "if_size_larger",
@@ -1575,11 +1934,9 @@
        "effects": [
         {
          "type": "pull_self",
-         "distance_ft": 15,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:103"
+         "distance_ft": 15
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:103"
+       ]
       },
       {
        "type": "damage",
@@ -1592,8 +1949,7 @@
         "slashing"
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:103"
+     ]
     }
    ],
    "activation": {
@@ -1608,7 +1964,8 @@
    },
    "notes": [
     "Not typed in this row: Returning Axe Line (authority/bible/02_aspects_of_the_dao/05_axes.md:102)."
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#root_hewing_passage": {
    "text_sha256": "65c644f3ba791bc1dfdba3f8a1d9fcfab3ae93d98b77e67d408fe47738da204b",
@@ -1658,37 +2015,33 @@
    "text_sha256": "92a0f91a75ecdea4d9942dbd3b76bdcb959aa5a04bc4e87fa566407c4b1379d8",
    "activation": {
     "economy": "reaction",
-    "trigger": "whenever knocked or dropping Prone",
+    "trigger": "attacked while Prone",
     "requirement": null,
     "source": "review sw-athletics",
     "trigger_reading": {
-     "kind": "attacked"
-    }
+     "kind": "attacked",
+     "self": "prone"
+    },
+    "modifies": null
    },
    "effects": [
     {
-     "type": "rider_step",
-     "applies_to": "self",
-     "distance_ft": 15
-    },
-    {
-     "type": "condition",
-     "applies_to": "self",
-     "condition": "prone",
-     "duration": "special"
-    },
-    {
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "roll": "triggering_attack",
+     "on": "the triggering attack roll",
      "roll_target": {
       "kind": "attack",
       "preview": {
        "kind": "attack",
        "group": "attack"
       }
-     },
-     "type": "disadvantage",
-     "applies_to": "attacker",
-     "roll": "triggering_attack",
-     "on": "the triggering attack roll"
+     }
+    },
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": 15
     }
    ],
    "cost": [],
@@ -1697,7 +2050,55 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Tumbling Recovery: roll",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You fall Prone",
+      "trigger_reading": {
+       "kind": "condition_gained",
+       "conditions": [
+        "prone"
+       ]
+      }
+     },
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 15
+      }
+     ]
+    },
+    {
+     "name": "Tumbling Recovery: out of the area",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You must make a Dexterity save while Prone",
+      "trigger_reading": {
+       "kind": "technique_targets",
+       "where": {
+        "forces_save": [
+         "DEX"
+        ],
+        "self": "prone"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll": "triggering_save",
+       "roll_target": {
+        "kind": "save"
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

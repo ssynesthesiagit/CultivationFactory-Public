@@ -2,25 +2,46 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.meridian-breath-discipline": {
-   "text_sha256": "5e847b93a9618fc8d5f184a5f364b3e0e1a498ff3a197be590254efc44cddcc7",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "of": [
+      "tianxia.path.body_refining.feature.stomping_step"
+     ],
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.stamina",
+       "flat": 1,
+       "formula": "none"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "requirement": null,
+    "modifies": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant"
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "5e847b93a9618fc8d5f184a5f364b3e0e1a498ff3a197be590254efc44cddcc7",
+   "automation_coverage": "FULL"
   },
   "insight.meridian-economy": {
    "text_sha256": "609e477baa2d8118a84951f99434b9cc0c905b83992d3c26cf719e16b9e2d175",
@@ -192,74 +213,152 @@
    ]
   },
   "insight.one-breath-discipline": {
-   "text_sha256": "b02b8db87b0b7d46d48854598a7c23e3e1fcde3ec71ef7ffc41c51da6545aebe",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "unarmed"
+     ],
+     "own_turn": true,
+     "self": "unmoved",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "formula": "key_ability_modifier",
+       "inherit_damage_type": true
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "requirement": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant"
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "b02b8db87b0b7d46d48854598a7c23e3e1fcde3ec71ef7ffc41c51da6545aebe",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.logging-breath-body": {
-   "text_sha256": "818c57e52aa930426222315f81944d2bcaeaedad796c7865286ea8eea52a278f",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "TAL_AXES_HEWING_STRIKE"
+     ],
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Bite",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "requirement": null,
+    "modifies": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant"
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "818c57e52aa930426222315f81944d2bcaeaedad796c7865286ea8eea52a278f",
+   "automation_coverage": "FULL"
   },
   "insight.mountain-forged-frame": {
-   "text_sha256": "a9c51674ffe62a46a8696847c3babc262caeee549389a07e1a7e0a310e9e6e70",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "cause": "stamina_guard",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [
+         "forced_movement",
+         "prone",
+         "grappled",
+         "restrained"
+        ]
+       },
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "requirement": null,
+    "modifies": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant"
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "a9c51674ffe62a46a8696847c3babc262caeee549389a07e1a7e0a310e9e6e70",
+   "automation_coverage": "FULL"
   },
   "insight.nightmare-feaster": {
-   "text_sha256": "7c4ee130fc4bb11fdb01096754c6f3290c58b011bf7eb64041589a45886c41de",
-   "activation": {
-    "economy": "passive",
-    "source": "reviewed_final"
-   },
    "effects": [
     {
      "type": "on_event",
@@ -280,8 +379,11 @@
      "limit": "once_per_round"
     }
    ],
-   "options": null,
    "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
    "range": null,
    "area": null,
    "cost": [],
@@ -291,8 +393,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "7c4ee130fc4bb11fdb01096754c6f3290c58b011bf7eb64041589a45886c41de",
+   "automation_coverage": "FULL"
   },
   "insight.living-siege-engine": {
    "text_sha256": "d333fa64503ac41787ab3e92a567bd1a0d645b5a0f37d12cb80cada9360730db",

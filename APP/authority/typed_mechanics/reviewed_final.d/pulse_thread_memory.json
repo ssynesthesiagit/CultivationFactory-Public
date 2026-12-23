@@ -2,25 +2,27 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.pulse-thread-memory": {
-   "text_sha256": "907dd8fc4fffaa767ef33f9e3bfae80d23a38c87cfed035be469ecc49c24c7cc",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "requirement": null,
+    "modifies": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant"
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "907dd8fc4fffaa767ef33f9e3bfae80d23a38c87cfed035be469ecc49c24c7cc",
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -4,6 +4,14 @@ import json
 from typing import Any
 
 
+def lose(engine, actor, source, source_actor_id, why):
+    """All of a creature's Temporary HP goes."""
+    before, actor.temporary_hp = actor.temporary_hp, 0
+    if before:
+        engine._append_event('TEMP_HP_GRANTED', source, actor_id=source_actor_id, target_ids=(actor.entity_id,),
+                             payload={'offered': 0, 'before': before, 'after': 0, 'removed_by': why})
+
+
 def is_temp_hp_term(effect: dict[str, Any]) -> bool:
     """One term of a Temporary HP sum: an amount from a named formula (PB, CL, the key modifier) or from dice.
     Not a row that restates the whole printed amount ("text:...") and not a bare flat one (the alternatives
@@ -141,7 +149,26 @@ def capture_timed_grant(ctx, row):
     return _capture_lifetime(ctx, row)
 
 
+def end_with_the_pool(engine, event_type, kwargs):
+    """What lasts only as long as a creature's Temporary HP (``expires_on``: TEMP_HP_GONE) ends when the last of them is gone."""
+    if event_type not in ('DAMAGE_COMMITTED', 'TEMP_HP_GRANTED'):
+        return
+    for aid in kwargs.get('target_ids') or ():
+        actor = engine.state.actors[aid]
+        if actor.temporary_hp > 0:
+            continue
+        for iid, held in list(actor.conditions.items()):
+            if held.expires_on == 'TEMP_HP_GONE':
+                engine._remove_condition_instance(actor, iid, held.source_definition_id, actor_id=aid, expected=held, expiring=True,
+                    payload={'instance_id': iid, 'condition_id': held.condition_id, 'checkpoint': 'TEMP_HP_GONE'})
+        for mid, held in list(actor.modifiers.items()):
+            if held.expires_on == 'TEMP_HP_GONE':
+                engine._remove_modifier_instance(actor, mid, held.source_definition_id, actor_id=aid, expected=held, expiring=True,
+                    payload={'modifier_id': mid, 'checkpoint': 'TEMP_HP_GONE'})
+
+
 def end_timed_grant(engine, event_type, kwargs):
+    end_with_the_pool(engine, event_type, kwargs)
     ended = kwargs.get('ended_effect') or {}
     if event_type != 'CONDITION_REMOVED' or ended.get('condition_id') != LIFETIME:
         return
@@ -150,8 +177,4 @@ def end_timed_grant(engine, event_type, kwargs):
         grant = held_grant(engine.events, aid)
         if grant is None or grant[2] != ended['data']['grant_sequence'] or actor.temporary_hp <= 0:
             continue
-        before = actor.temporary_hp
-        actor.temporary_hp = 0
-        engine._append_event('TEMP_HP_GRANTED', ended['source_definition_id'],
-            actor_id=ended['source_actor_id'], target_ids=(aid,),
-            payload={'offered': 0, 'before': before, 'after': 0, 'removed_by': 'Its original duration ended'})
+        lose(engine, actor, ended['source_definition_id'], ended['source_actor_id'], 'Its original duration ended')

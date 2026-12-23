@@ -127,7 +127,7 @@ COUNTER = [
     (CT + "haymaker", 5, 0, [HIT, 3, LOW, LOW], lambda f: "speech_damaged" in on(f.foe)),
     (CT + "terrifying_hook", 5, 0, [HIT, 3, LOW, LOW], lambda f: "frightened" in on(f.foe)),
     (CT + "liver_shot", 5, 0, [HIT, 3, LOW], lambda f: f.e._effective_speed(f.foe) == 5),
-    (SB + "launching_uppercut", 5, 1, [HIT, 3, 3, 3, LOW, LOW], lambda f: "prone" in on(f.foe) and f.foe.current_hp <= 1989),
+    (SB + "launching_uppercut", 5, 1, [HIT, 3, 3, LOW, LOW], lambda f: "prone" in on(f.foe) and f.foe.current_hp <= 1991),
     (SB + "intense_conditioning", 5, 1, [HIT, 3, LOW, LOW], lambda f: "state.conditioned_attack" in on(f.foe)),
 ]
 
@@ -158,7 +158,7 @@ def test_powerful_counter_adds_a_die_for_each_attack_given_up():
     f.e.typed_passive_rows[ME].append({"block": "extra_attack", "attacks": 3, "feature_id": "test"})
     press(f, "Counterstrike")
     first = preparation(f)["rows"]
-    assert not f.me.turn_flags.get("special_attack_rest") and attack(f, HIT, 3, 10, 10, LOW) >= 23
+    assert not f.me.turn_flags.get("special_attack_rest") and attack(f, HIT, 10, 10, LOW) >= 23
     f.me.turn_flags.clear()
     f.me.reaction_available = True
     press(f, "Counterstrike")
@@ -179,7 +179,7 @@ def test_what_the_strike_breaks_is_lost(foe_knows, save, broken):
     """A failed act costs its Action and never happens (Spell Breaker, a conditioned act, a damaged voice)."""
     foe_knows("TAL_ILLUSION_PHANTOM_STING")
     f = fight(SB + "spell_breaker")
-    attack(f, HIT, 3, save, 3, 3, 3, button="Phantom Sting")
+    attack(f, HIT, save, 3, 3, 3, button="Phantom Sting")
     assert (not rolled(f, FOE)) is broken and not f.foe.action_available
     f = fight(SB + "intense_conditioning", focus=1)
     attack(f, HIT, 3, LOW, LOW)
@@ -228,7 +228,7 @@ def test_opportunity_attacks_against_you_have_disadvantage(ids, focus, total):
 
 def test_cross_counter_strikes_first_and_spoils_the_opportunity_attack():
     f = fight(CROSS, focus=1, prepare=False)
-    move(f, ME, 1, HIT, 3, 18, 4)
+    move(f, ME, 1, HIT, 18, 4)
     assert f.foe.current_hp < 2000 and rolled(f, FOE) == [6] and f.pool("focus") == 0
 
 
@@ -280,7 +280,7 @@ def test_counter_focus_and_sucker_punch():
 
 def test_chasing_assault_strikes_again_and_doubles_the_fall():
     f = fight(SB + "launching_uppercut", CO + "chasing_assault", focus=1, cl=10)
-    assert attack(f, HIT, 1, HIT, 1, 3, 3, 3, 3, LOW, LOW) == 12 + 2 * 3
+    assert attack(f, HIT, HIT, 3, 3, 3, 3, LOW, LOW) == 12 + 2 * 3
     assert "prone" in on(f.foe)
 
 
@@ -291,7 +291,7 @@ def test_the_counter_stance_prepares_itself_with_two_talents():
     assert (armor(f), f.e._effective_speed(f.me), preparation(f)) == (3, speed + 20, None)
     use(f.e, "End turn")
     assert len(preparation(f)["rows"]) == 2
-    assert attack(f, HIT, 1, 5, 5, 5, LOW, LOW, LOW) == 3 + 15
+    assert attack(f, HIT, 5, 5, 5, LOW, LOW, LOW) == 3 + 15
 
 
 @pytest.mark.parametrize("save,stunned", [(LOW, True), (20, False)])

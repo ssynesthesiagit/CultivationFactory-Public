@@ -109,20 +109,28 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 15,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:95",
-     "origin": "model_v2"
+     "duration": "concentration",
+     "wall": {
+      "cover": "three_quarters",
+      "height_ft": 10,
+      "length_ft": 15,
+      "thick_ft": 1,
+      "material": "bone",
+      "object": {
+       "ac": 15,
+       "hp": "5*cl",
+       "scope": "wall",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      }
+     }
     }
    ],
    "options": null,
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion": {
    "text_sha256": "39687d8d7432745be6291f9c8b0e1e701c348c24b965500ff7ffba2015a37420",
@@ -392,7 +400,8 @@
          "operation": "ADD",
          "value": 2
         }
-       ]
+       ],
+       "own_summon": "death"
       },
       {
        "id": "grave_healing",
@@ -403,10 +412,40 @@
        }
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "ninth_grave",
+     "applies_to": "self",
+     "duration": "concentration",
+     "label": "Court of the Ninth Grave"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "servant",
+     "on": "enemy",
+     "actor": [
+      "inside court of the ninth grave"
+     ],
+     "while": "ninth_grave",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
     }
    ],
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#deathly_passage": {
    "text_sha256": "05e7804acfd5b9a4ba765785ccf80d44b9db36bf307bf3cec0886e61d4c42c56",
@@ -441,20 +480,14 @@
     {
      "type": "teleport",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 60,
-     "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:97",
-     "origin": "model_v2"
+     "where": "remains"
     }
    ],
    "options": null,
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.death_sovereign_incarnation_sovereign_form": {
    "text_sha256": "d21b64d4dd2b97255b5cb2d0bc3cb029c12d35b687fa9a8a1eb36e8a6bd9e98b",
@@ -582,6 +615,12 @@
         "Withering Hand"
        ],
        "once": "turn"
+      },
+      {
+       "of": [
+        "Command Death servants"
+       ],
+       "once": "turn"
       }
      ]
     },
@@ -592,51 +631,59 @@
       "poison"
      ],
      "conditions": [
-      "frightened"
+      "frightened",
+      "exhaustion"
      ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "servant",
+     "on": "enemy",
+     "by_within_ft": 60,
+     "while": "death_sovereign_incarnation",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "condition",
+     "condition": "sovereign_form",
+     "applies_to": "self",
+     "condition_data": {
+      "label": "Sovereign Form: Resistance to non-cultivated weapons",
+      "rule": {
+       "damage_resistance_rules": [
+        {
+         "kind": "resistance",
+         "damage_types": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
+         ],
+         "mundane_only": true,
+         "attacks_only": true
+        }
+       ]
+      }
+     },
      "duration": "one_minute"
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Withering Hand"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "dice": {
-       "count": 6,
-       "count_formula": null,
-       "sides": 10,
-       "bonus": null,
-       "bonus_formula": null
-      },
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [
-       "necrotic"
-      ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:130",
-      "origin": "model_v2"
-     }
-    ]
-   },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": null,
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -683,7 +730,8 @@
     "amount": null,
     "concentration": false
    },
-   "effects": []
+   "effects": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax": {
    "text_sha256": "1abd216fe081b5428595459a99a9c20aca883027f74eb9d6fa000254c6201647",
@@ -747,7 +795,8 @@
     }
    ],
    "options": null,
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#mortality_seal": {
    "text_sha256": "f0d558961db03699edc7cb931677a951f54fda87f32dae00a51ff9370c5ab49c",
@@ -828,7 +877,8 @@
     }
    ],
    "options": null,
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_DEATH_NO_RETURN_EDICT": {
    "text_sha256": "358c7d7f80e28a07bd29584a580c856c98196590a6874ac36e02f4b0616f82c2",
@@ -885,7 +935,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:138",
        "origin": "model_v2"
       },
       {
@@ -895,13 +944,13 @@
        "duration": "one_minute",
        "rule": {
         "healing_denied": true,
-        "death_prevention_denied": true
+        "death_prevention_denied": true,
+        "temp_hp_denied": true
        },
        "repeat_save": {
         "ability": "CON"
        },
-       "turn_start_effects": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:138"
+       "turn_start_effects": []
       }
      ],
      "on_success": [
@@ -913,7 +962,6 @@
        "type": "healing_reduction",
        "amount": "none",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:138",
        "duration": "until_start_of_your_next_turn"
       }
      ],
@@ -921,7 +969,8 @@
     }
    ],
    "options": null,
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#soul_funeral": {
    "text_sha256": "3d6e6526e88c34dc1114223b6ded0130dcc55b6e43e458fa0f0c2ff59c1e596e",
@@ -1202,9 +1251,11 @@
    "text_sha256": "288aadc221c0b8e7c33d768eea00ce18192ca69a861c6427bc4147c85bc501e6",
    "activation": {
     "economy": "passive",
-    "trigger": "When you release Destructive Blast as a line, ray, or Ruin-Crossing Step",
-    "requirement": "Nascent Soul Realm",
-    "source": "model_v2"
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "use_limit": null,
@@ -1216,50 +1267,71 @@
     "concentration": false
    },
    "target": null,
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 300,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:123",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
     "targets": [
-     "Destructive Blast",
-     "Ruin-Crossing Step"
+     "Ruin-Crossing Step",
+     "Heaven-Piercing Ray"
     ],
     "scope": "named",
-    "when": "use",
+    "when": "hit",
     "optional": true,
     "limit": "none",
-    "group": "Blast Shape Talent",
-    "precondition": "Requirement: Nascent Soul Realm",
-    "area_size_ft": 300,
+    "group": "augment",
+    "name": "World-Ending Line",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "shatter_barriers",
+      "lands": "before"
+     }
+    ],
+    "target_kind": "CELL",
     "area_shape": "line",
-    "effects": [],
-    "extra_cp": 3,
+    "area_size_ft": 300,
+    "area_width_ft": 15,
+    "through_walls": true,
     "range_ft_by_cl": [
      [
       1,
-      20,
+      40,
       300
      ]
     ],
-    "area_width_ft": 15
+    "extra_cp": 3,
+    "options": [
+     {
+      "label": "ray or step",
+      "effects": [],
+      "modifier": {}
+     },
+     {
+      "label": "120-foot line",
+      "effects": [],
+      "modifier": {
+       "targets": [
+        "Calamity Form"
+       ],
+       "needs": [
+        "tianxia.talent.destruction.blast_shapes#calamity_form#opt1"
+       ]
+      }
+     }
+    ]
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.disease.contaminated_wound_trigger_hit_with_weapon_or_fever_seed_1_turn_1_cp": {
    "text_sha256": "d2f8da2becb464e5bc7e104a68475e01128ae092f00a2abe898f9849c0a3bbc5",
@@ -1533,6 +1605,7 @@
    "effects": [
     {
      "type": "zone",
+     "name": "Contagion Aura",
      "follows_owner": true,
      "area": {
       "shape": "emanation",
@@ -1548,31 +1621,32 @@
        "effects": [
         {
          "type": "save",
+         "applies_to": "target",
          "ability": "con",
          "dc": "technique_save_dc",
-         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
-           "dice": {
-            "count": 4,
-            "sides": 8
-           },
            "damage_types": [
             "necrotic",
             "poison",
             "psychic"
-           ]
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 8
+           }
           },
           {
            "type": "mark",
            "mark": "Contagion Token",
-           "stacking": "PB",
            "applies_to": "target",
            "duration": {
-            "kind": "until_removed"
-           }
+            "kind": "minutes",
+            "amount": 1
+           },
+           "stacking": "PB"
           },
           {
            "type": "healing_reduction",
@@ -1588,49 +1662,35 @@
           {
            "type": "mark",
            "mark": "Contagion Token",
-           "stacking": "PB",
            "applies_to": "target",
            "duration": {
-            "kind": "until_removed"
-           }
+            "kind": "minutes",
+            "amount": 1
+           },
+           "stacking": "PB"
           }
          ]
         }
        ]
       }
-     ],
-     "origin": "reviewed"
+     ]
     },
     {
      "type": "immunity",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
      "damage_types": [
       "poison"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "origin": "model_v2"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
      "damage_types": [
       "necrotic",
       "psychic"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "origin": "model_v2"
+     "duration": "one_minute"
     },
     {
      "type": "ongoing",
@@ -1639,7 +1699,9 @@
      "duration": "one_minute",
      "rule": {
       "condition_immunities": [
-       "sickened"
+       "sickened",
+       "diseased",
+       "poisoned"
       ]
      }
     },
@@ -1651,60 +1713,23 @@
       "kind": "minutes",
       "amount": 1
      },
+     "label": "Plague-Sovereign Incarnation",
      "free_use": [
       {
        "of": [
         "Epidemic Surge"
        ],
-       "once": "turn"
+       "once": "turn",
+       "cp": 2
       }
      ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Sow the Fever Seed"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Disease",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "dice": {
-       "count": 6,
-       "count_formula": null,
-       "sides": 10,
-       "bonus": null,
-       "bonus_formula": null
-      },
-      "flat": 0,
-      "formula": "key_ability_modifier",
-      "damage_types": [
-       "necrotic",
-       "poison",
-       "psychic"
-      ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:111",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "min_cl": 15,
    "name": "Plague-Sovereign Incarnation *(Attrition Apex — Grounded Miasma)*",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1722,7 +1747,8 @@
         "mark": "Contagion Token",
         "applies_to": "target",
         "duration": {
-         "kind": "until_removed"
+         "kind": "minutes",
+         "amount": 1
         },
         "stacking": "PB"
        },
@@ -1739,7 +1765,8 @@
           "mark": "Contagion Token",
           "applies_to": "target",
           "duration": {
-           "kind": "until_removed"
+           "kind": "minutes",
+           "amount": 1
           },
           "stacking": "PB"
          }
@@ -1752,7 +1779,8 @@
         "applies_to": "target",
         "damage_types": [
          "poison"
-        ]
+        ],
+        "immunity_as_resistance": true
        }
       ]
      }
@@ -1801,8 +1829,11 @@
        "conditions": [
         "sickened",
         "poisoned",
+        "diseased",
         "disease_parasite",
-        "dao_disease"
+        "dao_disease",
+        "weakening_sickness",
+        "symptom_cascade"
        ],
        "count": "1"
       }
@@ -1814,8 +1845,8 @@
       {
        "type": "spend_mark",
        "mark": "Contagion Token",
-       "stacking": "PB",
-       "applies_to": "target"
+       "applies_to": "target",
+       "anyone": true
       }
      ]
     },
@@ -1823,18 +1854,22 @@
      "label": "Advantage vs Disease",
      "effects": [
       {
-       "roll_target": null,
        "type": "advantage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "the next Disease save before Short Rest",
-       "duration": "special",
-       "origin": "model_options"
+       "on": "the next save against disease",
+       "roll_target": {
+        "kind": "save",
+        "against": [
+         "disease",
+         "diseased"
+        ],
+        "next": true,
+        "preview": {
+         "kind": "save",
+         "group": "the next save against disease"
+        }
+       },
+       "duration": "special"
       }
      ]
     },
@@ -1862,9 +1897,10 @@
    "text_sha256": "383e02e300aff7e549267b5eca2406fe01708e0322001a67996457e0254ebd1e",
    "activation": {
     "economy": "passive",
-    "trigger": "When you Raise the Quarantine Veil in Containment Mode",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "cost": [],
    "use_limit": null,
@@ -1879,22 +1915,51 @@
    "effects": [],
    "options": null,
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
     "targets": [
      "Raise the Quarantine Veil: Containment Mode"
     ],
     "scope": "named",
     "when": "use",
     "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [],
-    "extra_cp": 2
+    "extra_cp": 2,
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Quarantine Ward",
+      "inside": [
+       {
+        "id": "quarantine_ward",
+        "who": "ally",
+        "name": "Quarantine Ward",
+        "rule": {
+         "damage_resistances": [
+          "POISON",
+          "NECROTIC"
+         ]
+        },
+        "reading": "Allies inside have Resistance to Poison and Necrotic damage."
+       },
+       {
+        "id": "quarantine_hold",
+        "who": "hostile",
+        "name": "Quarantine Ward",
+        "rule": {
+         "teleport_save": {
+          "ability": "CHA",
+          "out": true
+         }
+        },
+        "reading": "An infected enemy inside must pass a Charisma save to teleport out.",
+        "is": "marked contagion token"
+       }
+      ]
+     }
+    ]
    },
    "min_cl": 5,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "trigger": null,
+   "upgrades": []
   },
   "tianxia.talent.disease.enlarged_quarantine_veil": {
    "text_sha256": "64567fff7583865643a50f1ff7a90ccde0f977897c4f21dbec3a13b8345a656b",

@@ -115,7 +115,7 @@ def test_crack_left_on_an_object(ability, kind):
 def test_longer_range(ability, base, feet):
     for ids, expected in (([base, ability], feet), ([base], 30)):
         f = Fight(ids, qi=5)
-        action = next(a for a in f.e.action_catalog.values() if a.owner_id == ME and a.display_name == "Set Anchor")
+        action = next(a for a in f.e.action_catalog.values() if a.owner_id == ME and a.display_name.startswith("Set Anchor"))
         assert action.range_ft == expected
 
 
@@ -146,10 +146,10 @@ def test_answer_to_a_marked_foe_moving(ability, die, marked, square, speed):
 
 
 @pytest.mark.parametrize("ability,marked,sprouts", [
-    ("core_botanical_mastery#forest_remembers_the_path", True, [(8, 8)]),
+    ("core_botanical_mastery#forest_remembers_the_path", True, [(4, 6)]),
     ("core_botanical_mastery#forest_remembers_the_path", False, []),
 ])
-def test_claim_where_a_marked_foe_arrives(ability, marked, sprouts):
+def test_claim_where_a_marked_foe_leaves(ability, marked, sprouts):
     f = Fight([STRIKE, SOW, V + ability], qi=10)
     if marked:
         marked_foe(f)

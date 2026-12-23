@@ -53,7 +53,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.the_hidden_eye.hidden_focus_120_ft": {
@@ -96,28 +96,32 @@
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.reflexive_stealth_reaction",
    "text_sha256": "746ff522744b920b4b0022277491ac2bac198ca5aab8187b71e9554ba2d1a681",
-   "effects": [],
+   "effects": [
+    {
+     "type": "basic_action",
+     "action": "hide",
+     "applies_to": "self",
+     "inside": "anywhere"
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "reviewed",
-    "trigger": "You succeed on a Dexterity saving throw against an effect that targets an area.",
-    "trigger_events": [
-     {
-      "kind": "own_save_succeeded",
-      "save_abilities": [
-       "dex"
+    "trigger": "You succeed on a Dexterity save against an area",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "own_save_succeeded",
+     "save_abilities": [
+      "dex"
+     ],
+     "where": {
+      "against": [
+       "area"
       ]
      }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
     }
    },
    "cost": [],
@@ -126,7 +130,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   }
   },
   "TAL_THE_HIDDEN_EYE_ASSASSINATE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -138,10 +145,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Reducing a foe to 0 HP while hidden",
-    "trigger_reading": {
-     "kind": "own_kill"
-    }
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -149,46 +154,20 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.stealth_surge_research_stalker": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.stealth_surge_research_stalker",
    "text_sha256": "0f052ab24ead57c9e63fdaf3c12184ad2e4dc33cdb30b70d22e19f8093bbd193",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:91",
-     "flat": 0,
-     "formula": "none",
-     "on": "Wisdom (Perception) checks made to find you",
-     "origin": "model_v2",
-     "roll_target": {
-      "checks": [
-       "Perception"
-      ],
-      "inside": {
-       "exclude": true
-      },
-      "kind": "check",
-      "preview": {
-       "group": "wisdom (perception) checks made to find you",
-       "kind": "check"
-      }
-     },
-     "type": "disadvantage"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -196,13 +175,13 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight",
    "text_sha256": "0339d80aca0955b64fa56b8e1d73ef873db136052aaae938a3bc86c61b1bcb24",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -242,7 +221,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -279,7 +258,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -317,6 +296,13 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
+     },
+     "rule": {
+      "no_invisible": true,
+      "hiding_denied": [
+       "visual_concealment",
+       "sound_reliance"
+      ]
      }
     },
     {
@@ -329,13 +315,94 @@
        "dice": {
         "count": 5,
         "sides": 10
-       }
+       },
+       "on_hit_bonus": null
       }
      ],
      "by": "self",
      "watcher": "any_creature",
      "mark": "Exposed",
      "limit": "once_per_turn"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "target",
+     "condition": "invisible"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "target",
+     "condition": "hidden"
+    },
+    {
+     "type": "target_cover_ignored",
+     "applies_to": "target",
+     "duration": "one_minute"
+    },
+    {
+     "type": "target_resistance_ignored",
+     "applies_to": "target",
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder"
+     ],
+     "attacker_scope": "chooser",
+     "duration": "one_minute"
+    },
+    {
+     "type": "creature_bar",
+     "applies_to": "target",
+     "bar": {
+      "penalty": {
+       "mode": "DISADVANTAGE",
+       "vs": "source"
+      }
+     },
+     "label": "Disadvantage attacking the one who exposed it",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "watcher": "any_creature",
+     "mark": "Exposed",
+     "limit": "fight",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "stunned",
+         "duration": "until_end_of_next_turn"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "count": 1,
+         "choose_instance": true,
+         "on_success": "end"
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -365,14 +432,15 @@
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft",
    "text_sha256": "a6f10e207085da0410cb8406e9a653cae2a0a5a000ae007be87bf6de267ee287",
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you successfully take the Hide action"
+    "trigger": null,
+    "trigger_reading": null
    },
    "range": {
     "feet": 60,

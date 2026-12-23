@@ -51,12 +51,17 @@
        ],
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:63",
        "flat": 0,
        "formula": "none",
        "on": "",
        "origin": "model_v2",
        "type": "damage"
+      },
+      {
+       "type": "condition",
+       "condition": "smothered",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
       }
      ],
      "on_success": [
@@ -149,7 +154,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
        "origin": "model_v2"
       },
       {
@@ -163,7 +167,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
        "origin": "AUTO75"
       },
       {
@@ -171,7 +174,6 @@
        "applies_to": "target",
        "amount": "none",
        "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:241",
        "origin": "reviewed"
       }
      ],
@@ -187,22 +189,12 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
        "origin": "model_v2"
       },
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
-       "origin": "model_v2"
+       "duration": "until_start_of_your_next_turn"
       }
      ],
      "origin": "model_v2"
@@ -218,8 +210,43 @@
      "distance_ft": 120,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:238",
      "origin": "model_v2"
+    },
+    {
+     "type": "terrain_patch",
+     "applies_to": "self",
+     "name": "Remnant",
+     "terrain": "ash terrain",
+     "at_once": "pb",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "inside": "heaven-cremating ashstorm"
+    },
+    {
+     "type": "terrain_patch",
+     "applies_to": "self",
+     "name": "Remnant",
+     "terrain": "ash terrain",
+     "at_once": "pb",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "inside": "heaven-cremating ashstorm"
+    },
+    {
+     "type": "terrain_patch",
+     "applies_to": "self",
+     "name": "Remnant",
+     "terrain": "ash terrain",
+     "at_once": "pb",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "inside": "heaven-cremating ashstorm"
     }
    ],
    "activation": {
@@ -244,7 +271,7 @@
     "kind": "instant"
    },
    "min_cl": 15,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

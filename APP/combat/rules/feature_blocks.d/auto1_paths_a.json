@@ -7,7 +7,18 @@
       "while_state": "sword_saint_incarnation",
       "weapons": "unarmed_or_blade",
       "name": "Sword Saint Incarnation",
-      "covers": []
+      "covers": [],
+      "also": [
+        {
+          "block": "motion",
+          "rules": [
+            {
+              "kind": "oa_disadvantage",
+              "while": "condition:typed.state.sword_saint_incarnation"
+            }
+          ]
+        }
+      ]
     },
     "tianxia.subpath.body.hundred_hand_battle_mandala.feature.thousand_hand_incarnation": {
       "block": "reaction_economy",

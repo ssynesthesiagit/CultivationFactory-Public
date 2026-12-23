@@ -99,7 +99,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.equipment.proficiencies_mobility#quick_harness": {
    "text_sha256": "9a071b82bbcffd41e0f54eddcff1b17960a44431aaae7727bdc4be7b25a0c6a7",

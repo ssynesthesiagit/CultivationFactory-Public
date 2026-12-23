@@ -24,14 +24,41 @@
          "damage_types": [
           "psychic"
          ]
+        },
+        {
+         "type": "if_target_state",
+         "conditions": [
+          "charmed",
+          "frightened"
+         ],
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "psychic"
+           ]
+          }
+         ]
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "END_OF_TARGET_NEXT_TURN"
         }
        ],
        "on_success": [
         {
-         "type": "half_damage"
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10242",
        "origin": "reviewed"
       }
      ]
@@ -47,8 +74,67 @@
         "sides": 8
        },
        "formula": "key_ability_modifier",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10242",
        "origin": "reviewed"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Heartmend",
+       "count": 1,
+       "options": [
+        {
+         "label": "End Charmed",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "conditions": [
+            "charmed"
+           ],
+           "select": "any",
+           "count": 1
+          }
+         ]
+        },
+        {
+         "label": "End Frightened",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "conditions": [
+            "frightened"
+           ],
+           "select": "any",
+           "count": 1
+          }
+         ]
+        },
+        {
+         "label": "Repeat a save with Advantage",
+         "effects": [
+          {
+           "type": "repeat_save",
+           "applies_to": "target",
+           "conditions": [
+            "charmed",
+            "frightened"
+           ],
+           "count": 1,
+           "advantage": true
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "double_pb"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -88,25 +174,32 @@
   },
   "tianxia.subpath.qi.tea_sage_cultivator.feature.grandmaster_infusion": {
    "text_sha256": "4c1c69318057e2eaceac0b08b060637a929623ca2035095f2e7f2d430660348b",
-   "effects": [],
+   "effects": [
+    {
+     "type": "remove_condition",
+     "applies_to": "target",
+     "conditions": [
+      "charmed",
+      "frightened",
+      "poisoned",
+      "diseased"
+     ],
+     "count": 1
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
    "range": {
-    "kind": "special",
-    "feet": null,
-    "text": "Touch, or 30 feet through your Tea Domain Armament"
+    "kind": "feet",
+    "feet": 30
    },
-   "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "Up to your Proficiency Bonus willing creatures within 30 feet"
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -119,11 +212,157 @@
    "duration": {
     "kind": "instant"
    },
-   "target": null,
+   "target": {
+    "text": "One willing, Restrained, Unconscious or Completely Subdued creature"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Nine-Temperature Service",
+     "economy": "action",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 5
+       }
+      ]
+     ],
+     "use_limit": "text:once per scene",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {
+      "text": "Up to your Proficiency Bonus willing creatures"
+     },
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Nine-Temperature Service",
+       "count": 1,
+       "options": [
+        {
+         "label": "Restore Hit Points",
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "3*pb"
+          }
+         ]
+        },
+        {
+         "label": "End Charmed, Frightened or Poisoned",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "conditions": [
+            "charmed",
+            "frightened",
+            "poisoned"
+           ],
+           "count": 1
+          }
+         ]
+        },
+        {
+         "label": "Repeat a save with Advantage",
+         "effects": [
+          {
+           "type": "repeat_save",
+           "applies_to": "target",
+           "conditions": [
+            "charmed",
+            "frightened",
+            "poisoned",
+            "diseased"
+           ],
+           "count": "1",
+           "advantage": true
+          }
+         ]
+        },
+        {
+         "label": "Move 15 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 15,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Advantage on the next attack, check or save",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "on": "the next attack roll",
+           "roll_target": {
+            "kind": "attack",
+            "next": true
+           },
+           "duration": "until_end_of_your_next_turn",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "on": "the next saving throw",
+           "roll_target": {
+            "kind": "save",
+            "next": true,
+            "abilities": [],
+            "against": []
+           },
+           "duration": "until_end_of_your_next_turn",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "on": "the next ability check",
+           "roll_target": {
+            "kind": "check",
+            "next": true,
+            "checks": [
+             "ALL"
+            ]
+           },
+           "duration": "until_end_of_your_next_turn",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "targets": {
+      "max": "pb"
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.emotion_cultivator.feature.emotional_pulse": {
    "activation": {
@@ -169,18 +408,20 @@
        "ability": "wis",
        "dc": "technique_save_dc",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110",
        "on_fail": [],
        "on_success": [
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110"
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ]
       }
-     ]
+     ],
+     "target": {
+      "kind": "one_creature"
+     }
     },
     {
      "label": "Pulse of Sorrow",
@@ -190,26 +431,38 @@
        "ability": "wis",
        "dc": "technique_save_dc",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110",
        "on_fail": [
         {
-         "roll_target": {
-          "kind": "save"
-         },
-         "type": "attack_modifier",
+         "type": "roll_modifier",
          "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "sides": 4
-         },
-         "on": "its next attack roll or saving throw before the start of your next turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110",
-         "origin": "reviewed"
+         "rolls": [
+          "attack",
+          "save"
+         ],
+         "amount": "-1d4",
+         "consume": "next",
+         "duration": "until_start_of_your_next_turn",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
-       "on_success": []
+       "on_success": [
+        {
+         "type": "roll_modifier",
+         "applies_to": "target",
+         "rolls": [
+          "attack"
+         ],
+         "amount": "-1",
+         "consume": "next",
+         "duration": "until_start_of_your_next_turn",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
       }
-     ]
+     ],
+     "target": {
+      "kind": "one_creature"
+     }
     },
     {
      "label": "Pulse of Fear",
@@ -219,26 +472,28 @@
        "ability": "wis",
        "dc": "technique_save_dc",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110",
        "on_fail": [
         {
          "type": "condition",
          "condition": "frightened",
          "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110"
+         "duration": "until_start_of_your_next_turn",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
        "on_success": [
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110"
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ]
       }
-     ]
+     ],
+     "target": {
+      "kind": "one_creature"
+     }
     },
     {
      "label": "Hostile Joy",
@@ -248,57 +503,38 @@
        "ability": "wis",
        "dc": "technique_save_dc",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110",
        "on_fail": [
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110"
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         },
         {
-         "roll_target": {
-          "kind": "concentration",
-          "next": true,
-          "preview": {
-           "kind": "save",
-           "group": "the next constitution saving throw it makes to maintain concentration"
-          },
-          "inside": {
-           "saves": [
-            "CON"
-           ]
-          }
-         },
          "type": "disadvantage",
          "applies_to": "target",
-         "on": "the next Concentration saving throw it makes to maintain Concentration",
+         "on": "Concentration saving throws",
+         "duration": "until_start_of_next_turn",
          "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110"
+         "roll_target": {
+          "kind": "concentration",
+          "next": true
+         }
         }
        ],
        "on_success": [
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110"
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ]
       }
-     ]
-    },
-    {
-     "label": "Willing Joy",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "target",
-       "formula": "pb",
-       "flat": 0,
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110"
-      }
-     ]
+     ],
+     "target": {
+      "kind": "one_creature"
+     }
     },
     {
      "label": "Hostile Calm",
@@ -308,14 +544,13 @@
        "ability": "wis",
        "dc": "technique_save_dc",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110",
        "on_fail": [
         {
          "type": "condition",
          "condition": "no_opportunity_attacks",
          "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110"
+         "duration": "until_start_of_your_next_turn",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
        "on_success": [
@@ -323,46 +558,66 @@
          "type": "condition",
          "condition": "no_opportunity_attacks",
          "applies_to": "target",
-         "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110"
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ]
       }
-     ]
+     ],
+     "target": {
+      "kind": "one_creature"
+     }
+    },
+    {
+     "label": "Willing Joy",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      },
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ],
+     "target": {
+      "kind": "ally_or_self"
+     }
     },
     {
      "label": "Willing Calm",
      "effects": [
       {
+       "type": "advantage",
+       "applies_to": "target",
+       "on": "its next saving throw against Charmed or Frightened",
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "roll_target": {
         "kind": "save",
         "next": true,
         "against": [
          "charmed",
          "frightened"
-        ],
-        "abilities": [],
-        "preview": {
-         "kind": "save",
-         "group": "saving throws against charmed and frightened"
-        },
-        "inside": {
-         "saves": [
-          "INT",
-          "WIS",
-          "CHA"
-         ]
-        }
-       },
-       "type": "advantage",
+        ]
+       }
+      },
+      {
+       "type": "movement",
        "applies_to": "target",
-       "on": "the next saving throw against Charmed or Frightened",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10110"
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
       }
-     ]
+     ],
+     "target": {
+      "kind": "ally_or_self"
+     }
     }
-   ]
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

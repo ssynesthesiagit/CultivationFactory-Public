@@ -3,13 +3,60 @@
  "mechanics": {
   "tianxia.talent.yin.patient_moon_method_1_round": {
    "text_sha256": "c3eb37c364d5a308c41e16ff94f9d1da9606e4a41783c84042031ed69e714e4c",
-   "effects": [],
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Patient Moon Method",
+     "count": 1,
+     "options": [
+      {
+       "label": "The mark stays a round longer",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Waning Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ]
+      },
+      {
+       "label": "The mark passes to a creature within 30 feet",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 1,
+         "who": "hostile",
+         "within_ft_of_first": 30,
+         "range_from_user": false,
+         "exclude_first": true,
+         "allow_decline": true,
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Waning Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           },
+           "move_from": "first"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": null
+    "trigger": null,
+    "button": true
    },
    "cost": [],
    "duration": {
@@ -17,7 +64,17 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "use_limit": "once_per_round",
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "target": {
+    "any_side": true,
+    "requires_mark": "Waning Mark",
+    "text": "One creature that bears your Waning Mark"
+   }
   }
  }
 }

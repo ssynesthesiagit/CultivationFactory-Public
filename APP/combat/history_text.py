@@ -416,5 +416,6 @@ def reaction_words(payload, actor, targets, source):
     if isinstance(reduction, int):
         before, after = payload.get("pending_before"), payload.get("pending_after")
         reduced = before - after if isinstance(before, int) and isinstance(after, int) else reduction
-        text += f"; Damage reduced by {reduced}"
+        if reduced:
+            text += f"; Damage reduced by {reduced}"
     return text + "."

@@ -3,35 +3,40 @@
  "mechanics": {
   "tianxia.talent.jester.pratfall_exit_dancing_fool_pratfall#dancing_fool": {
    "text_sha256": "77e77be69137596fa4b56dc5ab8aab91027f3b3b6abf79b9b1e6013d0d318aac",
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Disengage"
-    ],
-    "when": "use"
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "disengage",
+     "by": "self",
+     "effects": [
+      {
+       "type": "creature_passage",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "no_oa": "none"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Disengage",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you Disengage"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "options": null,
+   "answers": null
   }
  }
 }

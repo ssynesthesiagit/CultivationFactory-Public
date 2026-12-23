@@ -3,36 +3,40 @@
  "mechanics": {
   "TAL_DARK_MELD": {
    "text_sha256": "2ff69fc3fbeb4787b3852c1269e0459cf12a5e4efc6ffad9c94de54e3807e8a2",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:33",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null
    },
    "range": {
+    "kind": "touch",
     "feet": 5,
-    "kind": "touch"
+    "feet_by_cl": [
+     [
+      1,
+      4,
+      5
+     ],
+     [
+      5,
+      20,
+      30
+     ]
+    ]
    },
    "cost": [],
    "duration": {
+    "kind": "hours",
     "amount": 1,
-    "concentration": true,
-    "kind": "hours"
+    "concentration": true
    },
    "target": {
     "text": "One creature"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.body_refining.feature.iron_voice": {
    "text_sha256": "005de6aa8de996c0ad65869e19719969955882f65987934b07855efe70462487",
@@ -88,7 +92,8 @@
    "target": {
     "text": "One creature that can hear you"
    },
-   "requires_hearing": true
+   "requires_hearing": true,
+   "automation_coverage": "FULL"
   },
   "TAL_DARK_SNAGGING_DARKNESS": {
    "text_sha256": "41a724a7e1eafb70871b31de17ab8bfa1d1a9c2043d5f21075470e340cf7eb19",
@@ -157,7 +162,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dark.darkness_augments_utility#clinging_darkness": {
    "text_sha256": "4e280506e92d8b471fd62854ebdce13eaef5dc907ebcc714b554389808f94812",
@@ -322,7 +327,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
    ]
@@ -389,21 +394,71 @@
    "text_sha256": "cf473b43389e7e61bae1ab710d0b32e350bce78b92e9c6a31361f2791b53072e",
    "effects": [
     {
-     "type": "save",
-     "save_categories": [
-      "fear_darkness"
+     "type": "zone",
+     "shape_spec": {
+      "zone": "DARK_BASE_DARKNESS",
+      "triggers": [
+       {
+        "id": "fearful_darkness",
+        "name": "Fearful Darkness",
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "cha",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "frightened",
+            "applies_to": "target",
+            "expires_on": "UNTIL_REMOVED"
+           },
+           {
+            "type": "condition",
+            "condition": "fearful_darkness",
+            "applies_to": "target",
+            "expires_on": "UNTIL_REMOVED",
+            "condition_data": {
+             "label": "Fearful Darkness: Frightened until it ends a turn outside the Darkness"
+            }
+           }
+          ],
+          "on_success": [],
+          "save_categories": [
+           "frightened"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "enemy",
+     "actor": [
+      "fearful_darkness",
+      "not inside darkness"
      ],
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "effects": [
       {
-       "type": "condition",
-       "condition": "frightened",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:57"
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "frightened"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "fearful_darkness"
       }
-     ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:57"
+     ]
     }
    ],
    "activation": {
@@ -411,7 +466,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Foes entering or starting turn inside"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -419,7 +475,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dark.darkness_augments_utility#rolling_blackout": {
    "text_sha256": "e56db891e26b68cf5a9097c1a8dc5457f2f4de770142c685ee8e15a8cd9d5cdd",
@@ -458,15 +514,20 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "inside": "darkness",
      "advantage": true,
+     "by": "team",
+     "on": "enemy",
+     "actor": [
+      "dark_slaughter",
+      "inside darkness"
+     ],
      "effects": [
       {
        "type": "extra_damage",
        "applies_to": "target",
        "formula": "none",
        "inherit_damage_type": true,
+       "on_hit_bonus": null,
        "dice": {
         "count": 1,
         "sides": 6
@@ -503,16 +564,21 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "inside": "darkness",
      "unseen": true,
      "advantage": false,
+     "by": "team",
+     "on": "enemy",
+     "actor": [
+      "dark_slaughter",
+      "inside darkness"
+     ],
      "effects": [
       {
        "type": "extra_damage",
        "applies_to": "target",
        "formula": "none",
        "inherit_damage_type": true,
+       "on_hit_bonus": null,
        "dice": {
         "count": 1,
         "sides": 6
@@ -562,7 +628,30 @@
     "kind": "instant"
    },
    "automation_coverage": "FULL",
-   "use_limit": null
+   "use_limit": null,
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DARK_MELD",
+      "tianxia.talent.dark.rapid_meld_cl_5"
+     ],
+     "options": [
+      {
+       "label": "Dark Slaughter",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "dark_slaughter",
+         "applies_to": "ally",
+         "condition_data": {
+          "label": "Dark Slaughter: more damage from inside the caster's Darkness"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "TAL_SCOUNDREL_DIRTY_TRICK": {
    "text_sha256": "f7f3f656c341e305484da9f4deac7845135fb1282dc8622b6d6fdfa74f06b653",
@@ -575,7 +664,8 @@
       "kind": "check",
       "ability": "DEX",
       "skill": "Sleight of Hand",
-      "label": "Dexterity (Sleight of Hand)"
+      "label": "Dexterity (Sleight of Hand)",
+      "opening": true
      },
      "target_check": {
       "options": [
@@ -679,7 +769,12 @@
        ]
       }
      ],
-     "on_fail": []
+     "on_fail": [],
+     "unaware_check": {
+      "kind": "dc",
+      "basis": "passive_perception",
+      "label": "Passive Perception"
+     }
     }
    ],
    "options": null,
@@ -717,7 +812,8 @@
          "kind": "check",
          "ability": "DEX",
          "skill": "Sleight of Hand",
-         "label": "Dexterity (Sleight of Hand)"
+         "label": "Dexterity (Sleight of Hand)",
+         "opening": true
         },
         "target_check": {
          "options": [
@@ -825,7 +921,12 @@
           ]
          }
         ],
-        "on_fail": []
+        "on_fail": [],
+        "unaware_check": {
+         "kind": "dc",
+         "basis": "passive_perception",
+         "label": "Passive Perception"
+        }
        }
       ]
      }
@@ -836,6 +937,10 @@
    "text_sha256": "beb161f1a4aa3ecda613cd6a0818a584e4901a55e3055512aa495b35255f5c29",
    "effects": [
     {
+     "type": "pick_object",
+     "name": "Steal"
+    },
+    {
      "type": "contest_against",
      "applies_to": "target",
      "harmful": true,
@@ -843,7 +948,9 @@
       "kind": "check",
       "ability": "DEX",
       "skill": "Sleight of Hand",
-      "label": "Dexterity (Sleight of Hand)"
+      "label": "Dexterity (Sleight of Hand)",
+      "opening": true,
+      "picked": true
      },
      "target_check": {
       "options": [
@@ -864,12 +971,16 @@
      "success_branch": true,
      "on_success": [
       {
-       "type": "condition",
-       "condition": "disarmed",
-       "applies_to": "target"
+       "type": "take_object",
+       "name": "Steal"
       }
      ],
-     "on_fail": []
+     "on_fail": [],
+     "unaware_check": {
+      "kind": "dc",
+      "basis": "passive_perception",
+      "label": "Passive Perception"
+     }
     }
    ],
    "range": {
@@ -912,6 +1023,21 @@
       "min_ft": 0,
       "once_per_turn": "twist_the_knife",
       "effects": [
+       {
+        "type": "if_state",
+        "applies_to": "self",
+        "names": [
+         "sovereign_of_ten_thousand_empty_sleeves"
+        ],
+        "effects": [
+         {
+          "type": "state",
+          "name": "knife_twisted",
+          "label": "Twist the Knife: +3d10",
+          "duration": "until_end_of_turn"
+         }
+        ]
+       },
        {
         "type": "opportunity_attack",
         "applies_to": "target",
@@ -991,13 +1117,37 @@
   "TAL_SCOUNDREL_FILTHY_DISTRACTION": {
    "text_sha256": "a002c48e76872a56ede3ed75138bf50b5485a874e7afe975781d931a46e2833b",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "check_won",
+     "by": "self",
+     "of": [
+      "TAL_SCOUNDREL_DIRTY_TRICK"
+     ],
+     "unseen": true,
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Perception"
+        ]
+       },
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you succeed on Dirty Trick against a creature that was unaware of you"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -1005,18 +1155,38 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_SCOUNDREL_CUT_AND_RUN": {
    "text_sha256": "f36860ec004136fbc875ad0a1261c04dcac04cec172f25b6e08f310c60508ec9",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "check_won",
+     "by": "self",
+     "of": [
+      "TAL_SCOUNDREL_DIRTY_TRICK",
+      "TAL_SCOUNDREL_STEAL"
+     ],
+     "self": "focused",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": "half_speed",
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "While holding Focus, succeeding on Dirty Trick or Steal"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -1024,7 +1194,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.black_vein_palm_black_vein": {
    "text_sha256": "3e510820ff35dfc52e9db5242c9ecdf5a97d40df0337eb7d2ec5ce0a405d8a01",
@@ -1168,24 +1338,25 @@
         ],
         [
          11,
-         20,
+         40,
          2,
          10
         ]
        ],
        "damage_types": [
         "force"
-       ]
+       ],
+       "on_hit_bonus": null
       }
      ]
     }
    ],
    "activation": {
     "economy": "passive",
-    "modifies": "Black Trace",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "against objects, armor, shields, Barriers, and Constructs"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -1193,7 +1364,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.ruin_needle_channel": {
    "text_sha256": "e881430f79387936db6c8dd26e8a0fdec4bc1589b0e0c35c1cfc9a8e3c677f1b",
@@ -1236,8 +1407,18 @@
          "label": "Disadvantage maintaining a stance or form",
          "effects": [
           {
-           "type": "rider",
-           "text": "Disadvantage maintaining a stance or form until your next turn."
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "Concentration saves",
+           "roll_target": {
+            "kind": "concentration",
+            "next": false,
+            "preview": {
+             "kind": "save",
+             "group": "Concentration saves"
+            }
+           },
+           "duration": "until_start_of_your_next_turn"
           }
          ]
         }
@@ -1248,10 +1429,10 @@
    ],
    "activation": {
     "economy": "passive",
-    "modifies": "Ruin Channel",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you hit with a Ruin Needle attack"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -1259,7 +1440,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.crack_the_guard_crack": {
    "text_sha256": "5a64a727a8d903b226dacb28a0ca29bbae975e0c93f5c4bf6b2423bc77a856d8",
@@ -1284,6 +1465,12 @@
         {
          "type": "crack",
          "applies_to": "target"
+        },
+        {
+         "type": "break_guard",
+         "applies_to": "target",
+         "shield": true,
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ]
       }
@@ -1292,10 +1479,10 @@
    ],
    "activation": {
     "economy": "passive",
-    "modifies": "Ruin Channel",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "on Ruin Channel hit"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -1303,7 +1490,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#dissolve_the_seam": {
    "text_sha256": "3aa9214797517bb79a6b2581289b5a65a1ba7d1154d56fdaa1869dd4630bf6ca",
@@ -1335,7 +1522,7 @@
    "target": {
     "text": "One object, door, lock, wall section, chain, shield, ward plate, armor plate, formation tile, or temporary barrier"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Ordinary (DC 13)",
@@ -1360,6 +1547,10 @@
           "flat": 1
          }
         ]
+       },
+       "overdraw": {
+        "count": 6,
+        "sides": 10
        }
       }
      ]
@@ -1387,6 +1578,10 @@
           "flat": 1
          }
         ]
+       },
+       "overdraw": {
+        "count": 6,
+        "sides": 10
        }
       }
      ]
@@ -1414,6 +1609,10 @@
           "flat": 1
          }
         ]
+       },
+       "overdraw": {
+        "count": 6,
+        "sides": 10
        }
       }
      ]
@@ -1441,6 +1640,10 @@
           "flat": 1
          }
         ]
+       },
+       "overdraw": {
+        "count": 6,
+        "sides": 10
        }
       }
      ]
@@ -1479,8 +1682,37 @@
      "formula": "pb",
      "flat": 0,
      "on": "the triggering attack",
-     "duration": "triggering_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:33"
+     "duration": "triggering_attack"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "to": "actor",
+     "answered_with": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Flowing Response"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Response",
+       "group": "Response",
+       "count": 1,
+       "result": "was turned aside",
+       "options": [],
+       "allow_decline": true,
+       "without": [
+        "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip"
+       ]
+      }
+     ]
     }
    ],
    "cost": [],
@@ -1490,8 +1722,37 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "notes": "Typed: +PB AC against the triggering melee attack (27_flowing_river.md:33). Not typed: the +2 minimum, the 5-foot shift and Response talent step after a miss, and the Yield Against Control branch (27_flowing_river.md:34)."
+   "automation_coverage": "FULL",
+   "notes": "Typed: +PB AC against the triggering melee attack (27_flowing_river.md:33). Not typed: the +2 minimum, the 5-foot shift and Response talent step after a miss, and the Yield Against Control branch (27_flowing_river.md:34).",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "rewrite": {
+      "then": {
+       "success": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 5,
+         "no_oa": true,
+         "label": "Flowing Response"
+        },
+        {
+         "type": "choose_effects",
+         "name": "Response",
+         "group": "Response",
+         "count": 1,
+         "result": "was turned aside",
+         "options": [],
+         "allow_decline": true
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.beastmastery.trainer": {
    "text_sha256": "7a76277c0ca390d52d568168339d8c88e1b5821e511186974f851fab8fc0b4e2",
@@ -1566,19 +1827,65 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": "Typed: Expertise in Performance. Not typed: the floor of 10 on humorous Influence (Words Without Offense) and the 1-minute observation for Advantage on Borrowed Expression."
   },
   "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response#river_takes_the_spear": {
    "text_sha256": "fbd847b99a80a3782041ebe79abc557e1bec505edb7b9ee338812900135da6e4",
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Flowing Response"
+    ],
+    "scope": "named",
+    "when": "success",
+    "limit": "none",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "no_opportunity_attacks",
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack",
+         "next": true
+        },
+        "expires_on": "START_OF_HOLDER_NEXT_TURN"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "condition",
+        "condition": "no_opportunity_attacks",
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ],
+    "group": "Response"
+   },
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Flowing Response",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When your Flowing Response succeeds against a melee attack made with a weapon"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -1586,7 +1893,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.empty_step_footwork": {
    "text_sha256": "d82f52f12f86ccf292bc480d2643fb9c334ebc43a3c794a2bce7e0eee461983c",
@@ -1603,24 +1910,118 @@
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Flowing Response",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When your Flowing Response succeeds"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "self",
+        "formula": "pb",
+        "flat": 0,
+        "on": "the triggering attack",
+        "duration": "triggering_attack"
+       },
+       {
+        "type": "on_event",
+        "event": "missed",
+        "on": "self",
+        "to": "actor",
+        "answered_with": [
+         "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+        ],
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "no_oa": true,
+          "label": "Flowing Response"
+         },
+         {
+          "type": "choose_effects",
+          "name": "Response",
+          "group": "Response",
+          "count": 1,
+          "result": "was turned aside",
+          "options": [],
+          "allow_decline": true,
+          "without": [
+           "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "rewrite": {
+      "then": {
+       "success": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 5,
+         "no_oa": true,
+         "label": "Empty Step"
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.flowing_river.bend_the_blade_response_redirection": {
    "text_sha256": "30dfd247843ef93c38bc7c802671ca77815a27a6e87eaec1616e83aa8057c5ed",
    "modifier": null,
    "effects": [
     {
-     "type": "redirect_miss"
+     "type": "redirect_miss",
+     "on_hit": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "no_center_under_heaven"
+       ],
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 10
+         },
+         "on_hit_bonus": null,
+         "damage_types": [
+          "force",
+          "bludgeoning"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -1661,18 +2062,20 @@
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Flowing Response",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a melee attack misses you because of Flowing Response"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: River That Carries Armies (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:116).",
     "Not typed in this row: Drown the Killing Intent (CL 17+) (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117)."
@@ -1680,14 +2083,34 @@
   },
   "TAL_FLOWING_RIVER_HAND_ON_THE_WRIST": {
    "text_sha256": "b6451db74cb8c85b268114adf818daad6a921484acfe2db8d1c9b569bc673b78",
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Flowing Response"
+    ],
+    "scope": "named",
+    "when": "success",
+    "limit": "none",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ],
+    "group": "Response"
+   },
    "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When your Flowing Response succeeds"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -1695,7 +2118,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Response"
+   ]
   },
   "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion#empty_bank_evasion": {
    "text_sha256": "c5e0bc47403127a577d0f2765e9fb4318a6f97b41ec115757acb4829a6c933f4",
@@ -1712,15 +2138,22 @@
    "effects": [
     {
      "type": "save_damage_scale",
-     "applies_to": "self",
      "ability": "dex",
      "on_success": "none",
      "on_failure": "half",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:96"
+     "then": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Empty Bank Evasion"
+      }
+     ]
     }
    ],
    "options": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "trigger": "When you make a Dexterity saving throw",
@@ -1769,7 +2202,7 @@
      "while": "reed_in_storm"
     }
    ],
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "no_action",
     "trigger": "When you take the Dodge action",
@@ -1803,8 +2236,92 @@
      "label": "Court of Returning Water",
      "applies_to": "self",
      "ends_if_incapacitated": true,
+     "duration": "one_minute"
+    },
+    {
+     "type": "condition",
+     "condition": "returning_water_twice",
+     "applies_to": "self",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:87"
+     "condition_data": {
+      "label": "Court of Returning Water: Flowing Response twice each round",
+      "rule": {
+       "twice_a_round": [
+        "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+       ]
+      }
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "limit": "once_per_round",
+     "while": "court_of_returning_water",
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "on": "ally",
+     "by": "enemy",
+     "within_ft": 30,
+     "melee": true,
+     "while": "court_of_returning_water",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "ally",
+     "by": "enemy",
+     "within_ft": 30,
+     "while": "court_of_returning_water",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "to": "actor",
+     "answered_with": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "while": "court_of_returning_water",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "bludgeoning",
+        "force"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -1826,7 +2343,42 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "rewrite": {
+      "then": {
+       "success": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "court_of_returning_water"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_types": [
+            "bludgeoning",
+            "force"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.path.qi_cultivation.feature.golden_core_form": {
    "text_sha256": "c19d07a67dfcdce0f0373456aeb78021f14e1548f9ba1bb02bf89f2c92e15f92",
@@ -1853,24 +2405,24 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "cost": [
-    [
-     {
-      "resource": "qi",
-      "amount": 1
-     }
-    ]
-   ],
+   "cost": null,
    "options": null,
    "effects": [],
    "modifier": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
+   "duration": null,
+   "automation_coverage": "FULL",
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
   },
   "tianxia.path.qi_cultivation.feature.meridian_regulation": {
    "text_sha256": "58a9f8bf8cb60937f078c1de720cffb113a6a107058189d43da1ee83e5b3fa2e",
@@ -1927,7 +2479,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.ninpo_adept.feature.shadow_step": {
    "text_sha256": "0f03facd1b2ae607143f1e2d15e4620b24e2effb8200eca71ddf1ed81c02d008",
@@ -1936,25 +2488,28 @@
      "type": "teleport",
      "applies_to": "self",
      "distance_ft": 15,
-     "where": "darkness",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7125"
+     "where": "darkness"
     },
     {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Stealth"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "dexterity (stealth) checks"
-      }
-     },
      "type": "advantage",
      "applies_to": "self",
-     "on": "the next Dexterity (Stealth) check before the end of the turn",
+     "on": "the next Stealth ability check",
+     "roll_target": {
+      "kind": "check",
+      "next": true,
+      "checks": [
+       "Stealth"
+      ]
+     },
      "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7125"
+     "expires_on": "END_OF_CURRENT_TURN"
+    },
+    {
+     "type": "state",
+     "name": "shadow_stepped",
+     "label": "Shadow Stepped",
+     "applies_to": "self",
+     "duration": "until_start_of_your_next_turn"
     }
    ],
    "activation": {
@@ -1981,16 +2536,25 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.ninpo_adept.feature.smoke_veil": {
    "text_sha256": "b6efeadc42ffa2ad864d0f8b1d094d56dbb84bc3f93140712d99c2a7ee8dec44",
    "effects": [
     {
      "type": "zone",
-     "applies_to": "area",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
      "obscured": "heavy",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7144"
+     "owner_sees": true
+    },
+    {
+     "type": "state",
+     "name": "smoke_veil",
+     "label": "Smoke Veil",
+     "applies_to": "self",
+     "duration": "concentration"
     }
    ],
    "duration": {
@@ -2021,12 +2585,183 @@
       "resource": "qi"
      }
     ]
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Move the Smoke Veil",
+     "economy": "no_action",
+     "state": "smoke_veil",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.subpath.qi.ninpo_adept.feature.smoke_veil",
+       "distance_ft": 15,
+       "choice": "smoke_veil",
+       "label": "Move your Smoke Veil"
+      }
+     ]
+    },
+    {
+     "name": "Veil Escape",
+     "economy": "no_action",
+     "state": "smoke_veil",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
    ]
   },
   "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike": {
    "text_sha256": "b7edadd32c135b78a1310698399db294d8b0ac60e9e3e5a6ceb8d7746cc99ea5",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "unseen": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         16,
+         2,
+         6
+        ],
+        [
+         17,
+         20,
+         3,
+         6
+        ]
+       ]
+      },
+      {
+       "type": "if_state",
+       "names": [
+        "shadow_clone_array"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "inherit_damage_type": true,
+         "dice": {
+          "count": 1,
+          "sides": 6
+         }
+        }
+       ]
+      },
+      {
+       "type": "choose_effects",
+       "name": "Hidden Strike",
+       "count": 1,
+       "options": [
+        {
+         "label": "Silent Withdrawal: move 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Sever Awareness: no Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Vanishing Posture: Advantage on your next Stealth check",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "on": "the next Stealth ability check",
+           "roll_target": {
+            "kind": "check",
+            "next": true,
+            "checks": [
+             "Stealth"
+            ]
+           },
+           "duration": "until_end_of_turn",
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Misleading Impact: push 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ]
+        },
+        {
+         "label": "Misleading Impact: pull 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "toward"
+          }
+         ]
+        },
+        {
+         "label": "Smoke Mark: no Invisible against you",
+         "effects": [
+          {
+           "type": "deny_invisible",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -2039,15 +2774,22 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.shinobi.feature.shadow_afterimage": {
    "text_sha256": "d9d835960629fa11392ee37d446fb24ad21a11f8fea8d06411d7864992380164",
    "effects": [
     {
      "type": "summon",
-     "group": "shadow_afterimage",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1110"
+     "group": "shadow_afterimage"
+    },
+    {
+     "type": "state",
+     "name": "shadow_afterimage_out",
+     "label": "Shadow Afterimage",
+     "applies_to": "self",
+     "duration": "one_minute"
     }
    ],
    "activation": {
@@ -2073,7 +2815,33 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Shadow Exchange",
+     "state": "shadow_afterimage_out",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "stamina",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "swap_places",
+       "summon": "shadow_afterimage",
+       "within_ft": 60
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.disease.court_of_the_crawling_fever_disease_domain": {
    "text_sha256": "6b65fe640d0df863ce928aa38e00f2fc15024ab6bed61dc71c99a574d538b901",
@@ -2218,7 +2986,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.court_of_measured_openings_martial_domain": {
    "text_sha256": "fb92bfaf5ac153c9417250c9274a1998f20580696ff5735f0d61f73cf67b5463",
@@ -2233,7 +3002,15 @@
       "kind": "minutes",
       "amount": 1
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:100"
+     "rule": {
+      "rolls": [
+       {
+        "roll": "attack",
+        "mode": "ADVANTAGE",
+        "once_per_turn": "court_of_measured_openings"
+       }
+      ]
+     }
     }
    ],
    "activation": {
@@ -2286,7 +3063,31 @@
      "type": "zone",
      "shape_spec": {
       "zone": "DARK_BASE_DARKNESS",
-      "triggers": []
+      "triggers": [],
+      "inside": [
+       {
+        "id": "shadow_slick",
+        "name": "Shadow Slick",
+        "who": "any",
+        "rule": {
+         "check_against": {
+          "abilities": [
+           "STR",
+           "DEX"
+          ],
+          "skills": [
+           "Athletics",
+           "Acrobatics"
+          ],
+          "against": [
+           "grappled"
+          ],
+          "mode": "ADVANTAGE"
+         }
+        },
+        "reading": "Advantage on checks to escape a Grapple."
+       }
+      ]
      }
     }
    ],
@@ -2303,7 +3104,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "DARK_BASE_DARKNESS": {
    "text_sha256": "9b5b87529c769fddc86ac31661d7ca654f117e91a18c31fd76335d4a7acd80d1",
@@ -2337,7 +3138,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.qi_cultivation.feature.domain_armament_link": {
    "text_sha256": "666fedb0e63fbd64f494562037913f638d6e9564dec6830b652989d80b42e9df",

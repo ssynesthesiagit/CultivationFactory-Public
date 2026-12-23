@@ -63,6 +63,24 @@
        "type": "deny_teleport",
        "applies_to": "target",
        "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "unmoored",
+       "duration": "until_end_of_your_next_turn",
+       "condition_data": {
+        "label": "No movement techniques",
+        "rule": {
+         "bars_techniques": [
+          "movement",
+          "teleport",
+          "swap_places",
+          "general_flight",
+          "reaction_move"
+         ]
+        }
+       }
       }
      ],
      "on_success": [
@@ -73,7 +91,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.space.void_between_worlds#vanish_between_worlds": {
    "text_sha256": "f2047dd85f360a1e9755448c5ebed6a32b211b51bc79180b6670650f070cad0e",
@@ -82,9 +100,13 @@
     "trigger": "Targeted by any attack, area, Domain, or Secret Inheritance",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
+    "trigger_events": null,
+    "trigger_reading": [
      {
       "kind": "attacked"
+     },
+     {
+      "kind": "technique_targets"
      }
     ]
    },
@@ -116,12 +138,19 @@
      "applies_to": "self"
     },
     {
-     "type": "teleport",
+     "type": "spatial_absence",
      "applies_to": "self",
-     "distance_ft": 120
+     "duration": "until_start_of_your_next_turn",
+     "on_return": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 120
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.space.sovereign_dimensional_arts#spatial_maze": {
    "text_sha256": "821ae2d1a5912ee6b77b61a48bcfeed82c1ab5caad7abbea6d442fce9f48305a",
@@ -159,10 +188,30 @@
    "effects": [
     {
      "type": "zone",
-     "difficult": "hostile"
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "difficult": "hostile",
+     "move_through": {
+      "min_ft": 10,
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "loop_back",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.field_arts#gravitic_pull_gravitic_push": {
    "text_sha256": "9dfa4f6e0b2498e204666d365124cf8936f7d774f57a757068d7b006bf194b7f",
@@ -199,39 +248,120 @@
      "type": "choose_effects",
      "name": "Gravitic Pull & Gravitic Push",
      "count": 1,
+     "harmful": true,
      "options": [
       {
        "label": "Pull",
        "effects": [
         {
-         "type": "save",
-         "ability": "str",
-         "dc": "technique_save_dc",
-         "on_fail": [
+         "type": "if_size_at_most",
+         "max_size": "Large",
+         "max_cl": 4,
+         "effects": [
           {
-           "type": "forced_movement",
+           "type": "save",
            "applies_to": "target",
-           "flat": 15,
-           "distance_ft": 15,
-           "direction": "toward",
-           "max_cl": 9
-          },
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "flat": 20,
-           "distance_ft": 20,
-           "direction": "toward",
-           "min_cl": 10
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 15,
+             "direction": "toward",
+             "max_cl": 9
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "direction": "toward",
+             "min_cl": 10
+            }
+           ],
+           "on_success": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "toward"
+            }
+           ]
           }
-         ],
-         "on_success": [
+         ]
+        },
+        {
+         "type": "if_size_at_most",
+         "max_size": "Huge",
+         "min_cl": 5,
+         "max_cl": 10,
+         "effects": [
           {
-           "type": "forced_movement",
+           "type": "save",
            "applies_to": "target",
-           "flat": 5,
-           "distance_ft": 5,
-           "direction": "toward"
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 15,
+             "direction": "toward",
+             "max_cl": 9
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "direction": "toward",
+             "min_cl": 10
+            }
+           ],
+           "on_success": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "toward"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "if_size_at_most",
+         "max_size": "Gargantuan",
+         "min_cl": 11,
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 15,
+             "direction": "toward",
+             "max_cl": 9
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "direction": "toward",
+             "min_cl": 10
+            }
+           ],
+           "on_success": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "toward"
+            }
+           ]
           }
          ]
         }
@@ -241,44 +371,123 @@
        "label": "Push",
        "effects": [
         {
-         "type": "save",
-         "ability": "str",
-         "dc": "technique_save_dc",
-         "on_fail": [
+         "type": "if_size_at_most",
+         "max_size": "Large",
+         "max_cl": 4,
+         "effects": [
           {
-           "type": "forced_movement",
+           "type": "save",
            "applies_to": "target",
-           "flat": 15,
-           "distance_ft": 15,
-           "direction": "away",
-           "max_cl": 9
-          },
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "flat": 20,
-           "distance_ft": 20,
-           "direction": "away",
-           "min_cl": 10
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 15,
+             "direction": "away",
+             "max_cl": 9
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "direction": "away",
+             "min_cl": 10
+            }
+           ],
+           "on_success": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ]
           }
-         ],
-         "on_success": [
+         ]
+        },
+        {
+         "type": "if_size_at_most",
+         "max_size": "Huge",
+         "min_cl": 5,
+         "max_cl": 10,
+         "effects": [
           {
-           "type": "forced_movement",
+           "type": "save",
            "applies_to": "target",
-           "flat": 5,
-           "distance_ft": 5,
-           "direction": "away"
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 15,
+             "direction": "away",
+             "max_cl": 9
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "direction": "away",
+             "min_cl": 10
+            }
+           ],
+           "on_success": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "if_size_at_most",
+         "max_size": "Gargantuan",
+         "min_cl": 11,
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 15,
+             "direction": "away",
+             "max_cl": 9
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "direction": "away",
+             "min_cl": 10
+            }
+           ],
+           "on_success": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ]
           }
          ]
         }
        ]
       }
-     ],
-     "harmful": true
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.magma.core_volcanic_cataclysms#mantle_breach": {
    "text_sha256": "c1b46b7efa9054cdefc2582638871f2a1c273bbff3b0ad0903604edd171f2e0a",
@@ -438,9 +647,18 @@
       "sides": 10
      },
      "formula": "key_ability_modifier"
+    },
+    {
+     "type": "terrain_patch",
+     "applies_to": "self",
+     "terrain": "obsidian terrain",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wax.the_last_candle_refuses_to_forget_the_departed_domain_preservation_miracle": {
    "text_sha256": "e52d14bdbf2cf7bbef52faef0b912dc8806696f67b53c767fa36b6c8b84cc0ba",
@@ -552,6 +770,25 @@
          }
         }
        ]
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "any",
+       "count": "all",
+       "conditions": [],
+       "kinds": [
+        "transformation"
+       ]
+      },
+      {
+       "type": "deny_effects",
+       "effect_types": [
+        "transformation"
+       ],
+       "applies_to": "target",
+       "evidence": "Cannot change shape",
+       "duration": "one_minute"
       }
      ],
      "on_success": [
@@ -576,7 +813,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.retribution.sovereign_counter_timing#sovereign_counter_stance": {
    "text_sha256": "7660a9f99fbbc12154b74ee73e43b472ac7963a0d047760bb6d9a4a9a7d172f5",
@@ -763,9 +1000,35 @@
        }
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "court_of_weapons",
+     "label": "Court of Ten Thousand Weapons",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_turn",
+     "while": "court_of_weapons",
+     "of": [
+      "weapon"
+     ],
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Court of Ten Thousand Weapons",
+       "kinds": [
+        "minor"
+       ]
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#phantom_erasure": {
    "text_sha256": "0ba9ea1a8a25da13d5341a70079c141318e44e8a964cf1936f32b513aba6f407",
@@ -810,9 +1073,44 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "condition",
+     "condition": "phantom_erasure",
+     "condition_data": {
+      "rule": {
+       "undetectable": true
+      }
+     },
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "state",
+     "name": "Phantom Erasure",
+     "label": "Phantom Erasure",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "while": "Phantom Erasure",
+     "effects": [
+      {
+       "type": "basic_action",
+       "action": "hide",
+       "applies_to": "self",
+       "inside": "anywhere"
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_barrier": {
    "text_sha256": "d3ba078d796a74e80869cd58f72e45df8a5338fb559068c7602b6e7ba81b9169",
@@ -850,21 +1148,35 @@
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:65",
    "effects": [
     {
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "applies_to": "target",
-     "deferred": true,
-     "on_fail": [
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "name": "Spatial Barrier",
+     "wall": {
+      "see_through": true,
+      "hinders_attacks": true,
+      "height_ft": 10,
+      "length_ft": 20,
+      "thick_ft": 5,
+      "material": "glass"
+     },
+     "inside": [
       {
-       "type": "stop_movement",
-       "applies_to": "target"
+       "id": "spatial_barrier",
+       "who": "any",
+       "name": "Spatial Barrier",
+       "reading": "Crossing takes a Charisma save.",
+       "rule": {
+        "save_to_cross": {
+         "ability": "cha",
+         "way": "in"
+        }
+       }
       }
-     ],
-     "on_success": []
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

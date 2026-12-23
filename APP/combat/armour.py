@@ -71,12 +71,12 @@ def is_worn_body_armor(item: dict[str, Any]) -> bool:
                 and item.get("category") != "shield")
 
 
-def wears_body_armor(engine: Any, actor: Any) -> bool:
-    """Whether this fighter is wearing body armour now, not merely carrying it."""
+def wears_body_armor(engine: Any, actor: Any, categories: tuple[str, ...] = ("light", "medium", "heavy", None)) -> bool:
+    """Whether this fighter is wearing body armour (of these categories) now, not merely carrying it."""
     from . import carry
 
     worn = (actor.entity_id, "worn")
-    return any(is_worn_body_armor(item) and carry.item_location(engine, actor, item) == worn
+    return any(is_worn_body_armor(item) and item.get("category") in categories and carry.item_location(engine, actor, item) == worn
                for item in ((carry.carrying_of(engine, actor.entity_id) or {}).get("items") or ()))
 
 
@@ -307,7 +307,9 @@ def wielding_a_shield(engine: Any, actor: Any) -> bool:
     """Whether actor counts as wielding a Shield for a talent that references one."""
     if actor is None or not actor.active:
         return False
-    if shield_in_hand(engine, actor):
+    from .source_compilation import _traits
+
+    if shield_in_hand(engine, actor) or any(_traits(engine, actor, "weapon_as_shield")):
         return True
     if not orbiting(engine, actor):
         return False

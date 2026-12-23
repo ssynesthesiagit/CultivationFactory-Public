@@ -155,7 +155,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.moon_mirror_still_water_v0_2B.moon_mirror_soul_vessel": {
    "text_sha256": "cda440d1ca198222e67706472d9e9d60e9631e903fe8bb703f7ef57aecf46225",
@@ -179,7 +180,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.moon_mirror_still_water_v0_2B.still_water_reflection": {
    "text_sha256": "281d20d1ce611d6a3b3cef53a4ef030b2e49b79dcbf5727684385b4ed2cf6d99",
@@ -245,7 +247,8 @@
       "psychic",
       "cold",
       "force"
-     ]
+     ],
+     "on_hit_bonus": null
     },
     {
      "type": "disadvantage",
@@ -257,7 +260,8 @@
       "checks": [
        "stealth",
        "deception"
-      ]
+      ],
+      "next": true
      }
     }
    ],

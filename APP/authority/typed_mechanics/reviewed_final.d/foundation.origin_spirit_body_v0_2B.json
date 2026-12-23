@@ -31,7 +31,7 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -39,10 +39,37 @@
      ],
      "effects": [
       {
-       "type": "movement",
-       "applies_to": "ally",
-       "distance_ft": 5,
-       "no_opportunity_attacks": true
+       "type": "choose_effects",
+       "name": "Shared Circuit Memory",
+       "count": 1,
+       "options": [
+        {
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "ally",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Advantage on its next saving throw",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "ally",
+           "roll_target": {
+            "kind": "save",
+            "next": true
+           },
+           "duration": "until_start_of_your_next_turn",
+           "on": "its next saving throw"
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -54,10 +81,37 @@
       "then": {
        "success": [
         {
-         "type": "movement",
-         "applies_to": "target",
-         "distance_ft": 5,
-         "no_opportunity_attacks": true
+         "type": "choose_effects",
+         "name": "Shared Circuit Memory",
+         "count": 1,
+         "options": [
+          {
+           "label": "Move 5 feet",
+           "effects": [
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "no_opportunity_attacks": true
+            }
+           ]
+          },
+          {
+           "label": "Advantage on its next saving throw",
+           "effects": [
+            {
+             "type": "advantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "save",
+              "next": true
+             },
+             "duration": "until_start_of_your_next_turn",
+             "on": "its next saving throw"
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -87,7 +141,8 @@
    },
    "target": {
     "text": "Self resource"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.origin_spirit_body_v0_2B.returning_source_guard": {
    "text_sha256": "e366b308504251d479777b96acfbec18da9c46eee63d2352ebdc8b2fa0b4b770",
@@ -142,7 +197,7 @@
    "target": {
     "text": "Self or one ally within 30 feet"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.origin_spirit_body_v0_2B.perfected_origin_spirit_returning_field": {
    "text_sha256": "1dc32847d67d4c0f405e4fdb3ce32680b5366f6f4b92e1e8f8ce7bdfebdb5527",
@@ -295,7 +350,7 @@
      "origin": "reviewed"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -341,10 +396,26 @@
   },
   "foundation.origin_spirit_body_v0_2B.origin_spirit_vessel": {
    "text_sha256": "a3fc86b305e76099716f6b70fe409d52d93ec4f3a5821b4baf53b6b9daf1b8f7",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "support",
+     "by": "self",
+     "on": "other",
+     "scoped": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "add_support",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
     "trigger": "Always active while the Foundation is available."
@@ -354,7 +425,7 @@
     "kind": "self"
    },
    "cost": [],
-   "use_limit": "once_per_round",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -362,7 +433,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.origin_spirit_body_v0_2B.gentle_source_pulse": {
    "text_sha256": "446e5962d4d85c65d768f6299166b518bfae624ff5a2e53ca36b6aed4299afb2",

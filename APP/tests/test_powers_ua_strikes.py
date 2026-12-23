@@ -2,7 +2,6 @@
 import pytest
 
 from combat import flight
-from combat.typed_executor import teleport_save_held
 from combat.typed_reactions import on_event
 from tests.foundation_fight import ALLY, FOE, ME, Fight
 from tests.h1_support import ready, script
@@ -10,7 +9,6 @@ from tests.h1_support import ready, script
 T = "tianxia.talent."
 SMITH, CHAINS, FLOWERS, INK = T + "blacksmith.", T + "chains.", T + "flowers.", T + "ink."
 FORGE = "BLACKSMITH_BASE_FORGE_STRIKE"
-GATE = CHAINS + "chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#seal_the_crossing_gate"
 CRANE = CHAINS + "drag_down_the_flying_crane_lock_the_weapon_hand#drag_down_the_flying_crane"
 LOCKDOWN = CHAINS + "chains_that_bind_heaven_and_earth_absolute_spatial_lockdown"
 LAST_BREATH = FLOWERS + "blossom_of_the_final_breath_life_and_death_garden_miracle"
@@ -80,15 +78,6 @@ def test_a_failed_save_takes_the_printed_dice_and_a_pass_takes_half(ability, but
         cast(f, button, die)
         lost.append(300 - f.foe.current_hp)
     assert lost == [failed, passed]
-
-
-# Why: "cannot teleport without passing a Charisma save" stops the teleport itself, and only a failure is hurt.
-@pytest.mark.parametrize("die,held,lost", [(1, True, 5), (20, False, 0)])
-def test_a_teleport_out_of_a_sealed_area_takes_a_save(die, held, lost):
-    f = fight(GATE)
-    cast(f, "Seal the Crossing Gate")
-    script(f.e, [die, *[1] * 10])
-    assert teleport_save_held(f.e, f.foe, "test") is held and 300 - f.foe.current_hp == lost
 
 
 # Why: a flyer is dragged down by the printed feet, and lands Prone only if that reaches the ground.

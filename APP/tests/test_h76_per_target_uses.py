@@ -269,6 +269,7 @@ NOT_FIGHT_SHAPED = {
 # Per-creature limits this lane deliberately does **not** execute, so they must not grow a widened counter:
 # a 99-wide counter that nothing records would be unlimited, a worse bug than the one being fixed.
 REACTION_OR_PASSIVE = {
+    "tianxia.talent.brute.soul_sunder_manhandle": "a mark on the creature is its limit",
     "tianxia.talent.fate.borrowed_lifespan_talisman_sever_the_red_thread_golden_road_of_fortune": "a Reaction",
     "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": "a Reaction",
     "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come": "a passive talent",

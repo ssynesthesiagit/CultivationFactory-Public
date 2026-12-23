@@ -121,7 +121,7 @@ def test_cutting_wind_penalizes_only_the_next_concentration_save(tmp_path, cl, d
         bundles[2]['actor_template']['saving_throws']['CON'] = 100
         seal(bundles[2])
         for action in bundles[0]['action_catalog']:
-            if action['display_name'].startswith('Wind Lash:'):
+            if action['display_name'].startswith('Wind Lash:') and '(at ' not in action['display_name']:
                 action['parameters']['typed']['numbers']['attack_bonus'] = 100
                 action['parameters']['typed']['effects'][0]['on_hit'][0]['damage_types'] = [damage_type]
         seal(bundles[0])

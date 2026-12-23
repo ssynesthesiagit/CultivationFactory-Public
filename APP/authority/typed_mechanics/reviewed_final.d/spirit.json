@@ -451,7 +451,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.spirit_awakening.feature.soul_gaze": {
    "text_sha256": "06ca058a4ec8a7937894ed6701015f68125029157365a4ac502b3946f31bd945",
@@ -468,9 +469,8 @@
    },
    "effects": [
     {
-     "type": "rider",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:76"
+     "type": "read_creature",
+     "applies_to": "target"
     }
    ],
    "activation": {
@@ -769,7 +769,7 @@
     "text": "One Tiny nonliving object"
    },
    "preparation_time": "10 minutes",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "economy": "action",
@@ -1353,25 +1353,28 @@
   },
   "tianxia.path.qi_cultivation.feature.qi_sensing": {
    "text_sha256": "e7e5183aedf2ff2900b47790043109cbe5de2e6d49fdfc87eacc33ff8e2104e0",
-   "range": {
-    "kind": "feet",
-    "feet": 30
-   },
-   "automation_coverage": "RIDERS_ONLY",
+   "range": null,
+   "automation_coverage": "FULL",
    "effects": [],
    "activation": {
-    "economy": "action",
+    "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": null
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   }
+   "cost": null,
+   "duration": null,
+   "options": null,
+   "modifier": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
   },
   "tianxia.path.spirit_awakening.feature.spirit_awakening_subpath": {
    "text_sha256": "e4982c0b00e46a657e422138f5f38b14eeed057759a947d54a1b21e62194cca7",
@@ -1729,7 +1732,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -37,7 +37,7 @@ def test_glass_grains_respect_printed_construction_level(tmp_path):
     combat,table,mid=fixture(tmp_path,[EDGE],cl=4,owner_dc=100,bundle_transform=prepare)
     settle(table,mid,candidate(combat,mid,'Prepare Sand Terrain').candidate_id)
     settle(table,mid,candidate(combat,mid,'Prepare Burial',target=FOE).candidate_id)
-    prompts=settle(table,mid,candidate(combat,mid,"Scouring Hand: Reduce the target's Speed by 5 feet",target=FOE).candidate_id,
+    prompts=settle(table,mid,candidate(combat,mid,"Scouring Hand: Attack roll: reduce the target's Speed by 5 feet",target=FOE).candidate_id,
                    {'choice:needle.glass_edge_cling':'cling'})
     e=reload(tmp_path,mid)
     assert any(x.event_type=='DAMAGE_COMMITTED' and FOE in x.target_ids and x.payload['hp_damage']>0 for x in e.events)

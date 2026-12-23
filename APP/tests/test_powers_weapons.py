@@ -118,3 +118,43 @@ def test_unarmed_flurry_follows_an_unarmed_strike_as_a_bonus_action():
     assert not flurry()
     use(f.e, "Unarmed Strike (Iron Fist)", FOE)
     assert flurry()
+
+
+def carrying(*weapons):
+    return {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon." + w, "name": w, "quantity": 1} for w in weapons]}}
+
+
+def test_the_opportunity_attack_is_made_with_the_weapon_in_hand():
+    """A stowed weapon is never what an Opportunity Attack strikes with, and an astral body makes none at all."""
+    from combat import carry, typed_reactions
+
+    f = Fight([], kit=carrying("gong_jian", "bi_shou"))
+    assert not any("bi_shou" in key for key in carry.weapon_grips(f.e, f.me))
+    _row, action, _reach = typed_reactions.opportunity_profile(f.e, f.me)
+    assert "bi_shou" not in action.parameters["typed"]["opportunity_of"]
+    assert typed_reactions.opportunity_permitted_against(f.e, f.me, f.foe)
+    f.e._apply_condition(f.me, "condition:typed.state.astral_projection", "test:projection", ME, expires_on="UNTIL_REMOVED", data={})
+    assert not typed_reactions.opportunity_permitted_against(f.e, f.me, f.foe)
+
+
+def test_an_attack_with_a_stowed_weapon_says_why_it_waits():
+    from combat.tabletop_service import TabletopService
+
+    f = Fight([], kit=carrying("gong_jian", "bi_shou"))
+    stab = next(a for a in f.e.action_catalog.values() if a.owner_id == ME and a.source_definition_id.endswith("weapon.bi_shou"))
+    assert "before attacking" in TabletopService._source_refusal(f.e, f.me, stab)
+
+
+def test_the_options_of_one_ability_count_once_for_a_broad_modifier():
+    """Spear Thrust is four rows ("choose one"): a modifier of every Spear technique still reaches the plain weapon attack."""
+    spear = "tianxia.talent.spear."
+    f = Fight([spear + "charges_nets_spear_light#army_breaking_thrust", spear + "pinning_strike_1_turn_on_spear_hit_1_resource_or_focus"],
+              kit=carrying("qiang"), primary="Stamina")
+    carried = {a.display_name.split(" + ")[0] for a in f.e.action_catalog.values() if a.owner_id == ME and "Army-Breaking Thrust" in a.display_name}
+    assert len({name for name in carried if name.startswith("Spear Thrust")}) == 4, carried
+
+
+def test_a_melee_or_ranged_attack_is_a_melee_attack_beside_its_target():
+    f = Fight(["TAL_LIGHTNING_LIGHTNING_LASH"])
+    press(f, "Lightning Lash", (15, 4, 4, 4, 4, 4))
+    assert [e.payload["mode"] for e in f.e.events if e.event_type == "ATTACK_ROLLED"] == ["NORMAL"]

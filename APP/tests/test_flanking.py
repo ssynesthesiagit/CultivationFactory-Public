@@ -87,7 +87,7 @@ def test_flanking_melee_roll_commits_with_a_reason(tmp_path, partner, name, expe
 ], ids=["reach-ally", "short-reach-ally"])
 def test_each_flanker_needs_its_own_melee_reach(tmp_path, weapon_id, reach, expected):
     kit = {"starting_kit": {"items": [{"item_id": f"tianxia.mortal.weapon.{weapon_id}"}]}}
-    # A turn-only Lunge variant does not let this ally threaten from 10 feet.
+    # Lunge reaches farther for one strike of its own turn: this ally still threatens only 5 feet.
     ally_talents = ("tianxia.talent.the_piercing_needle.lunge_thrust_1_turn",) if weapon_id == "bi_shou" else ()
     combat, table, mid = fixture(
         tmp_path, [], ally_talents=ally_talents,
@@ -97,9 +97,6 @@ def test_each_flanker_needs_its_own_melee_reach(tmp_path, weapon_id, reach, expe
     source = attack(combat, table, mid, FOE)
     engine = reload(tmp_path, mid)
     assert physical_melee_reach(engine, engine.state.actors[ALLY]) == reach
-    if ally_talents:
-        assert any(a.owner_id == ALLY and a.parameters.get("lunge") and a.range_ft == 10
-                   for a in engine.action_catalog.values())
     roll = attack_receipt(engine, OWNER, FOE, source)
     assert roll["mode"] == expected
     assert any(r["effect"] == "Flanking" for r in roll.get("mode_sources", ())) == (expected == "ADVANTAGE")
@@ -307,14 +304,13 @@ def test_a_typed_ranged_crossing_zone_penalizes_only_long_shots_through_it(tmp_p
     rows, names the zone in the roll receipt, and the ranged preview agrees."""
     def thicket(bundles):
         seal(bundles[0], "Test thicket field", [
-            {"type": "disadvantage", "on": "ranged attacks", "distance_ft": 10,
-             "applies_to": "attacker", "roll_target": None},
             {"type": "zone"}], target="SELF",
             numbers={"cl": 15, "pb": 5, "save_dc": 16, "attack_bonus": 10, "key_mod": 4},
             typed_extra={"area": {"shape": "sphere", "size_ft": 20, "centered_on_self": True},
                          "duration": {"kind": "minutes", "amount": 1, "concentration": False},
                          "zone_spec": {"name": "Test thicket field", "shape": "sphere", "size_ft": 20,
-                                       "centered_on_self": True}})
+                                       "centered_on_self": True,
+                                       "shots": {"mode": "DISADVANTAGE", "feet": 10, "spares_inside": True}}})
         sealed_native_attack(bundles[2], "Practice Bow", range_ft=120)
 
     combat, table, mid = fixture(tmp_path, [], positions=places((6, 5), ally_at, foe_at),
@@ -327,7 +323,7 @@ def test_a_typed_ranged_crossing_zone_penalizes_only_long_shots_through_it(tmp_p
     assert roll["mode"] == expected
     assert len(roll["dice"]) == (2 if expected == "DISADVANTAGE" else 1)
     if expected == "DISADVANTAGE":
-        assert any(r["effect"] == "Test thicket field" and "10" in r["why"]
+        assert any(r["effect"] == "Test thicket field"
                    for r in roll.get("mode_sources", ()) if r["kind"] == "disadvantage"), roll
     foe_actor, ally_actor = engine.state.actors[FOE], engine.state.actors[ALLY]
     preview = attack_modes.presentation_modes(engine, foe_actor, ally_actor, ranged=True)

@@ -383,6 +383,8 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
         **({"description": str(document["description"]).strip()[:1000]} if document.get("description") else {}),
         **({"picker_order": _whole(document["picker_order"], 1000, 2, 999)} if "picker_order" in document else {}),
         "natural_haze": document.get("natural_haze") is True,
+        # What kind of place it is, for rules that ask: "indoors" (or underground), "settlement" (town, market or ruin).
+        **({"places": list(document["places"])} if document.get("places") else {}),
         "width_squares": width,
         "height_squares": height,
         "square_size_ft": 5,
@@ -1153,6 +1155,7 @@ def to_battlefield(document: dict[str, Any]) -> dict[str, Any]:
         "display_name": document["display_name"],
         **{key: document[key] for key in ("description", "picker_order") if key in document},
         "natural_haze": bool(document.get("natural_haze")),
+        **({"places": document["places"]} if document.get("places") else {}),
         **({"travel_regions": document['travel_regions']} if document.get('travel_regions') else {}),
         **({"route_regions": document['route_regions']} if document.get('route_regions') else {}),
         "stable_id": MAP_PREFIX + document["map_id"],
@@ -1789,7 +1792,7 @@ def damage_text(typed: dict[str, Any], cl: int) -> str:
     the executor rolls, which is why the fold is read from the same compiled attack.
     """
     from factory_authoring.typed_mechanics import dice_for_cl
-    from .display_values import display_formula_value, log_display_formula_once
+    from .display_values import display_formula_value, log_display_formula_once, type_choice
 
     weapon = typed.get("weapon") or {}
     texts = []
@@ -1853,10 +1856,10 @@ def damage_text(typed: dict[str, Any], cl: int) -> str:
                             label = f"{count}d{dice['sides']}{_signed(bonus) if bonus else ''}"
                         if any(field != "count_formula" for field in unresolved):
                             label += " + a bonus decided when it hits"
-                        texts.append(f"{label} {' '.join(str(t).lower() for t in effect.get('damage_types') or [])}".strip())
+                        texts.append(f"{label} {type_choice(effect.get('damage_types'))}".strip())
                     elif effect.get("flat"):
                         texts.append(f"{int(effect['flat']) + (take_first_hit() if on_attack_hit else 0)} "
-                                     f"{' '.join(str(t).lower() for t in effect.get('damage_types') or [])}".strip())
+                                     f"{type_choice(effect.get('damage_types'))}".strip())
             for key in ("on_hit", "on_fail"):
                 walk(effect.get(key) or [], on_attack_hit=on_attack_hit or (effect is attack and key == "on_hit"))
 
@@ -3027,7 +3030,8 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         {"key": "insights", "title": "Insights", "entries": [entry(row, "Insight", combat=False) for row in sections.get("insights") or []]},
         {"key": "manuals", "title": "Manuals & Recorded Arts", "entries": [entry(row, "Manual", combat=False) for row in sections.get("manuals") or []]},
         {"key": "origin", "title": "Background & Origin",
-         "entries": [entry(row, row.get("subsection") or "Origin", combat=False) for row in sections.get("background_origin") or []] + [entry(row, "Equipment", combat=False) for row in of("Item")]},
+         "entries": [entry(row, row.get("subsection") or "Origin", combat=row.get("record_id") in automated)
+                     for row in sections.get("background_origin") or []] + [entry(row, "Equipment", combat=False) for row in of("Item")]},
     ]
     references = [entry(row, "Equipment reference", combat=False)
                   for row in sections.get("equipment_reference") or []]

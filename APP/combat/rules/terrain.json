@@ -101,7 +101,97 @@
     ]
    }
   },
+  "lava lake": {
+   "aspect": "Magma",
+   "kind_of": "molten terrain",
+   "difficult": "all",
+   "color": "#d9481c",
+   "material": "lava",
+   "enter_start": {
+    "who": "hostile",
+    "ability": "CON",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 6
+      },
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   "also": [
+    {
+     "on": [
+      "end"
+     ],
+     "who": "hostile",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "states": [
+        "on_foot"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "STR",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "restrained",
+           "applies_to": "target",
+           "duration": "until_removed"
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "restrained"
+           ],
+           "kind": "save",
+           "abilities": [
+            "STR"
+           ],
+           "name": "Lava Lake"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "obsidian terrain": {
+   "also": [
+    {
+     "on": [
+      "forced"
+     ],
+     "who": "hostile",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "slashing"
+       ]
+      }
+     ]
+    }
+   ],
    "aspect": "Magma",
    "difficult": "hostile",
    "color": "#2b2530",
@@ -114,18 +204,21 @@
    "material": "sand"
   },
   "shallow sand terrain": {
+   "kind_of": "sand terrain",
    "aspect": "Sand",
    "difficult": "hostile",
    "color": "#d8b56a",
    "material": "sand"
   },
   "deep sand terrain": {
+   "kind_of": "sand terrain",
    "aspect": "Sand",
    "difficult": "hostile",
    "color": "#d8b56a",
    "material": "sand"
   },
   "storming sand terrain": {
+   "kind_of": "sand terrain",
    "aspect": "Sand",
    "difficult": "hostile",
    "color": "#d8b56a",
@@ -175,7 +268,15 @@
    "color": "#b8b0a0",
    "material": "smoke"
   },
+  "dense smoke veil": {
+   "aspect": "Smoke",
+   "kind_of": "smoke veil",
+   "obscured": "heavy",
+   "color": "#6f6a66",
+   "material": "smoke"
+  },
   "dense wax smoke": {
+   "kind_of": "wax smoke",
    "aspect": "Wax",
    "obscured": "heavy",
    "color": "#8a8478",

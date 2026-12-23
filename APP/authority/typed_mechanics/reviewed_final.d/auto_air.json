@@ -4,12 +4,66 @@
  "mechanics": {
   "tianxia.talent.air.feather_fall_breath_sky_step": {
    "text_sha256": "d048c3f68da43e17145ebf024277a7dd26957a8eeffc56ce84447cc6066d2ecc",
-   "effects": [],
+   "effects": [
+    {
+     "type": "rider_targets",
+     "count": "pb",
+     "range_ft": 60,
+     "requires_visibility": false,
+     "automatic_side": "allies_and_self",
+     "stance": "helpful",
+     "prompt": "Feather-Fall Breath: whose falls do you cushion?",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "timed_trait",
+       "applies_to": "target",
+       "condition_data": {
+        "label": "Falls count 60 feet shorter",
+        "rule": {
+         "fall_ignored_ft": 60
+        }
+       },
+       "stance": "helpful",
+       "expires_on": "END_OF_CURRENT_TURN"
+      },
+      {
+       "type": "condition",
+       "condition": "timed_trait",
+       "applies_to": "target",
+       "condition_data": {
+        "label": "Falls count 120 feet shorter",
+        "rule": {
+         "fall_ignored_ft": 120
+        }
+       },
+       "stance": "helpful",
+       "expires_on": "END_OF_CURRENT_TURN",
+       "min_cl": 5
+      },
+      {
+       "type": "condition",
+       "condition": "timed_trait",
+       "applies_to": "target",
+       "condition_data": {
+        "label": "No falling damage; lands standing",
+        "rule": {
+         "fall_damage_immune": true,
+         "fall_lands_upright": true
+        }
+       },
+       "stance": "helpful",
+       "expires_on": "END_OF_CURRENT_TURN",
+       "min_cl": 10
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You or up to PB creatures within 60 ft fall",
+    "trigger": "You or a creature within 60 feet falls",
     "trigger_events": [],
     "trigger_qualifiers": {
      "includes_self": true,
@@ -19,6 +73,10 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
+    },
+    "trigger_reading": {
+     "kind": "starts_falling",
+     "includes_self": true
     }
    },
    "cost": [],
@@ -27,7 +85,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   }
   }
  }
 }

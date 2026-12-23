@@ -106,7 +106,9 @@ def test_a_talent_that_adds_a_choice_to_a_base_button():
     stopped = set()
     for seed in range(3):
         f = Fight(ARRAY, cl=10, seed=f"M{seed}")
-        use(f.e, next(c.display_name for c in offers(f, "Shifting Gates") if (c.destination.x, c.destination.y) == (4, 6)))
+        use(f.e, next(c.display_name for c in offers(f, "Set Array") if (c.destination.x, c.destination.y) == (4, 6)))
+        again(f)
+        use(f.e, "Shifting Gates")
         cells = {(p.x, p.y) for p in next(iter(typed_zones(f.e))).affected_cells}
         east = max(x for x, y in cells if y == 6)
         out, into = Position(x=east + 1, y=6), Position(x=east, y=6)
@@ -120,7 +122,7 @@ def test_a_teleport_that_names_where_it_may_land():
     for centre, inside in (((4, 6), True), ((12, 6), False)):
         f = Fight(ARRAY, cl=10)
         assert not offers(f, "Formation Step")
-        use(f.e, next(c.display_name for c in offers(f, "Shifting Gates") if (c.destination.x, c.destination.y) == centre))
+        use(f.e, next(c.display_name for c in offers(f, "Set Array") if (c.destination.x, c.destination.y) == centre))
         again(f)
         cells = {(p.x, p.y) for p in next(iter(typed_zones(f.e))).affected_cells}
         landings = {(c.destination.x, c.destination.y) for c in offers(f, "Formation Step")}
@@ -136,10 +138,10 @@ def test_something_planted_is_flared_by_its_bearer_only():
     """Banked Ember: the flare appears only on the creature holding the ember and arms its next hit."""
     f = Fight([T + "fire.banked_ember"], cl=10)
     assert not offers(f, "Flare")
-    use(f.e, "Banked Ember: Plant Ember", ALLY)
+    use(f.e, "Banked Ember: Plant in a creature or its weapon", ALLY)
     again(f)
     assert {c.target_ids for c in offers(f, "Flare")} == {(ALLY,)}
-    use(f.e, "Banked Ember: Flare: Add Fire Damage", ALLY)
+    use(f.e, "Banked Ember: Flare: Fire damage on the bearer's next attack", ALLY)
     assert any(m.target_field == "typed_on_hit" for m in f.e.state.actors[ALLY].modifiers.values())
 
 

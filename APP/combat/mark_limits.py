@@ -31,8 +31,8 @@ def reserve_mark_slot(engine, condition_ids, capacity, source):
 # resolves "pb"/"key_mod" against the character's own numbers.
 
 def _resolve(value: Any, numbers: dict[str, Any]) -> int:
-    if isinstance(value, str):
-        return int(numbers.get(value, 0) or 0)
+    if isinstance(value, str):  # "pb", or a sum: "pb+key_mod"
+        return sum(int(numbers.get(part, 0) or 0) for part in value.split("+"))
     try:
         return int(value)
     except (TypeError, ValueError):
@@ -42,10 +42,20 @@ def _resolve(value: Any, numbers: dict[str, Any]) -> int:
 def _compile_block(block: str, spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any]) -> list[dict[str, Any]] | None:
     if block != "mark_caps":
         return None
-    caps = {str(name).lower(): _resolve(value, numbers) for name, value in (spec.get("caps") or {}).items()}
-    if not caps:
+    caps, more = ({str(name).lower(): _resolve(value, numbers) for name, value in (spec.get(key) or {}).items()} for key in ("caps", "more"))
+    if not caps and not more:
         return None
-    return [{**row, "caps": caps, **({"keeps_compiling": True} if spec.get("keeps_compiling") else {})}]
+    return [{**row, "caps": caps, "more": more, "while": spec.get("while"), "within_ft": spec.get("within_ft"), **({"keeps_compiling": True} if spec.get("keeps_compiling") else {})}]
+
+
+def raised(engine: Any, owner: Any, subject: Any, name: str) -> int:
+    """How much the owner's other abilities add to the limit on this mark on this creature (with ``within_ft``, only that near)."""
+    from .typed_executor import active
+    from .typed_reactions import _rows
+
+    return sum((row.get("more") or {}).get(name.lower(), 0) for row in _rows(engine, owner.entity_id, "mark_caps")
+               if (not row.get("while") or active(engine, owner, row["while"]))
+               and (not row.get("within_ft") or engine._distance_actor_to_actor(owner, subject) <= row["within_ft"]))
 
 
 # --- Folded from combat.ext.mark_choices (ENGINEIN2D).
@@ -67,7 +77,7 @@ def choose_replacement(ctx, effect, subject, expires, data):
     family = next((members for key, members in (rules().get('mark_families') or {}).items()
                    if not key.startswith('_') and name.lower() in members), [name.lower()])
     family_ids = {mark_condition_id(member.title(), ctx.actor.entity_id) for member in family}
-    cap = mark_capacity(ctx, name)
+    cap = mark_capacity(ctx, name, subject)
     existing = [(holder, held) for holder in ctx.engine.state.actors.values()
                 for held in holder.conditions.values() if held.condition_id in family_ids]
     same = [(holder, held) for holder, held in existing if holder.entity_id == subject.entity_id]
@@ -116,7 +126,9 @@ def _stacking(effect: dict[str, Any]) -> Any:
 def _cap(ctx: Any, stacking: Any) -> int | None:
     """Resolve a declared cap: a number, "PB" (the row's proficiency number), or what a form makes of that."""
     pb = int((getattr(ctx, "numbers", None) or {}).get("pb") or getattr(ctx.actor, "proficiency_bonus", 0) or 0)
-    return {"PB": pb, "double_pb": 2 * pb, "pb+2": pb + 2}.get(stacking) or int(stacking)
+    if str(stacking).startswith("pb+"):
+        return pb + int(stacking[3:])
+    return {"PB": pb, "double_pb": 2 * pb}.get(stacking) or int(stacking)
 
 
 def _key(name: str, subject: Any) -> str:
@@ -169,6 +181,19 @@ def spend(engine: Any, owner: Any, subject: Any, name: str, source: str, number:
     return True
 
 
+def lift(ctx: Any, row: dict[str, Any], subjects: list[Any]) -> None:
+    """Take a named mark off whoever placed it: "count" of them (one when it names none), or "all"."""
+    name = str(row["mark"])
+    for subject in subjects:
+        left = None if row.get("all") else int(row.get("count") or 1)
+        for owner in list(ctx.engine.state.actors.values()) if subject is not None else ():
+            held = count(ctx.engine, owner, subject, name)
+            taken = held if left is None else min(left, held)
+            if taken:
+                _set(ctx.engine, owner, subject, name, held - taken, ctx.source)
+                left = None if left is None else left - taken
+
+
 def _declared(stacking: Any) -> tuple[Any, str | None]:
     """A declared cap and the shared pool it counts toward. ``{"cap": ..., "shared": name}`` puts every mark of this
     owner that declares the same name in one pool (42_karma.md:21, "Maintain up to PB combined Imprints"); a plain
@@ -191,7 +216,9 @@ def placed(ctx: Any, effect: dict[str, Any], subject: Any, expires: str, data: d
         return None
     name = str(effect.get("mark") or "")
     cap_value, shared = _declared(stacking)
-    cap = _cap(ctx, cap_value)
+    cap = _cap(ctx, cap_value) + raised(ctx.engine, ctx.actor, subject, name)
+    if isinstance(stacking, dict) and stacking.get("most"):  # one, and more with the talents that say so, up to this many
+        cap = min(cap, int(stacking["most"]))
     # "count": "max" places every mark the maximum allows at once.
     number = cap if effect.get("count") == "max" else count(ctx.engine, ctx.actor, subject, name) + 1
     if cap:
@@ -236,7 +263,15 @@ def _bearers(engine: Any, owner: Any, row: dict[str, Any]) -> list[tuple[Any, in
     return [(who, number) for who, number in held if number]
 
 
+def _free(engine: Any, owner: Any, row: dict[str, Any]) -> bool:
+    """"free_once": a state that pays for one use in place of marks, and ends with it."""
+    from .event_filters import _holds_state
+    return bool(row.get("free_once")) and _holds_state(engine, owner, row["free_once"])
+
+
 def payable(engine: Any, owner: Any, row: dict[str, Any]) -> bool:
+    if _free(engine, owner, row):
+        return True
     if row.get("applies_to") == "self":  # the user's own marks ("on a workpiece")
         return count(engine, owner, owner, str(row["mark"])) >= int(row.get("count") or 1)
     return sum(number for _, number in _bearers(engine, owner, row)) + owner.resources.get(row.get("or_resource"), 0) >= int(row.get("count") or 1)
@@ -244,6 +279,10 @@ def payable(engine: Any, owner: Any, row: dict[str, Any]) -> bool:
 
 def pay_from_anywhere(ctx: Any, row: dict[str, Any]) -> list[Any]:
     """Take the marks wherever they are, the target's first, the pool that stands in for them last. Returns who lost one."""
+    if _free(ctx.engine, ctx.actor, row):
+        from .typed_executor import PREFIX, remove_conditions, slug
+        remove_conditions(ctx.engine, ctx.actor, None, ctx.actor.entity_id, PREFIX + slug(row["free_once"]))
+        return []
     left, payers = int(row.get("count") or 1), []
     for who, number in sorted(_bearers(ctx.engine, ctx.actor, row), key=lambda pair: pair[0] is not ctx.target):
         if left and spend(ctx.engine, ctx.actor, who, str(row["mark"]), ctx.source, taken := min(left, number)):
@@ -257,7 +296,7 @@ def pay_from_anywhere(ctx: Any, row: dict[str, Any]) -> list[Any]:
 def needs_enough(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     """An action whose own effect spends a mark is aimed only at a creature that holds it; of several marks one will do."""
     effects = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or []
-    rows = [r for r in _walk(effects) if r.get("type") == "spend_mark"]
+    rows = [r for r in _walk(effects) if r.get("type") == "spend_mark" and not r.get("anyone")]
     paid_here = [r for r in rows if r.get("within_ft") or r.get("applies_to") == "self"]
     if any(not payable(engine, actor, r) for r in paid_here):
         return False

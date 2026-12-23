@@ -16,29 +16,39 @@
     "text_sha256": "d49521c1daf4a3c1cce0728ed2b7a3eaecd07147e25d20e48193aa65e4768be8"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "You hit a creature with a melee weapon attack or Unarmed Strike while Body Lightening or Body Heavying is active.",
+    "economy": "no_action",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_trigger"
+    "source": "printed_trigger",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "weapon": true,
+      "melee": true,
+      "self": "body_heavying"
+     }
+    },
+    "trigger_qualifiers": {
+     "requires_resource": null,
+     "once": "turn"
+    }
    },
    "header_economy": false,
    "cost": [
     [
      {
       "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
+      "amount": 1
      }
     ],
     [
      {
       "resource": "stamina",
-      "amount": 1,
-      "amount_formula": null
+      "amount": 1
      }
     ]
    ],
-   "use_limit": "once_per_turn",
+   "use_limit": null,
    "range": null,
    "area": null,
    "target": null,
@@ -47,118 +57,146 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       9,
+       2,
+       6
+      ],
+      [
+       10,
+       14,
+       3,
+       6
+      ],
+      [
+       15,
+       40,
+       4,
+       6
+      ]
+     ],
+     "damage_types": [
+      "force"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "rider_menu",
+       "id": "gravity_heavying",
+       "count": 1,
+       "label": "Push 5 feet, pull 5 feet or knock Prone",
+       "options": [
+        {
+         "id": "push",
+         "label": "Push it 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ]
+        },
+        {
+         "id": "pull",
+         "label": "Pull it 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "toward"
+          }
+         ]
+        },
+        {
+         "id": "prone",
+         "label": "Knock it Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "condition": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
    "granted_with": [
     "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
     "TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT"
    ],
-   "options": [
+   "options": null,
+   "text_sha256": "d49521c1daf4a3c1cce0728ed2b7a3eaecd07147e25d20e48193aa65e4768be8",
+   "modifier": null,
+   "automation_coverage": "FULL",
+   "free": true,
+   "once": "turn",
+   "once_group": "weighted_strike",
+   "answers": [
     {
-     "label": "Heavying Blow",
-     "effects": [
-      {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "sides": 6
-       },
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         6
-        ],
-        [
-         5,
-         9,
-         2,
-         6
-        ],
-        [
-         10,
-         14,
-         3,
-         6
-        ],
-        [
-         15,
-         20,
-         4,
-         6
-        ]
-       ],
-       "damage_types": [
-        "force"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:34"
-      },
-      {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:34",
-       "on_fail": [
-        {
-         "type": "rider_menu",
-         "id": "gravity_heavying",
-         "count": 1,
-         "label": "Push 5 feet, pull 5 feet or knock Prone",
-         "options": [
-          {
-           "id": "push",
-           "label": "Push it 5 feet",
-           "effects": [
-            {
-             "type": "forced_movement",
-             "applies_to": "target",
-             "distance_ft": 5,
-             "direction": "away"
-            }
-           ]
-          },
-          {
-           "id": "pull",
-           "label": "Pull it 5 feet",
-           "effects": [
-            {
-             "type": "forced_movement",
-             "applies_to": "target",
-             "distance_ft": 5,
-             "direction": "toward"
-            }
-           ]
-          },
-          {
-           "id": "prone",
-           "label": "Knock it Prone",
-           "effects": [
-            {
-             "type": "condition",
-             "condition": "prone",
-             "applies_to": "target"
-            }
-           ]
-          }
-         ]
-        }
-       ],
-       "on_success": [
-        {
-         "type": "condition",
-         "condition": "reaction_denied",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:34"
-        }
-       ]
+     "activation": {
+      "economy": "no_action",
+      "trigger_reading": {
+       "kind": "own_hit",
+       "where": {
+        "weapon": true,
+        "melee": true,
+        "self": "body_lightening"
+       }
       }
-     ]
-    },
-    {
-     "label": "Lightening Blow",
+     },
+     "free": true,
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ],
+      [
+       {
+        "resource": "stamina",
+        "amount": 1
+       }
+      ]
+     ],
+     "once": "turn",
+     "once_group": "weighted_strike",
      "effects": [
       {
        "type": "extra_damage",
@@ -188,7 +226,7 @@
         ],
         [
          15,
-         20,
+         40,
          4,
          6
         ]
@@ -196,13 +234,12 @@
        "damage_types": [
         "force"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:34"
+       "on_hit_bonus": null
       },
       {
        "type": "rider_step",
        "distance_ft": 10,
-       "label": "Lightening Blow",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:34"
+       "label": "Lightening Blow"
       },
       {
        "roll_target": {
@@ -212,15 +249,11 @@
        "type": "disadvantage",
        "applies_to": "target",
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "on": "the next Opportunity Attack it makes",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:34"
+       "on": "the next Opportunity Attack it makes"
       }
      ]
     }
-   ],
-   "text_sha256": "d49521c1daf4a3c1cce0728ed2b7a3eaecd07147e25d20e48193aa65e4768be8",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.gravity.weight_arts#heavy_weapon_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -239,7 +272,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -252,56 +286,284 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "dice": "d8",
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:53",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
-    }
-   ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Weighted Strike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "with two-handed weapons or grounded Unarmed Strikes",
-    "effects": [
-     {
-      "type": "damage_modifier",
-      "applies_to": "self",
-      "dice": "d8",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:53",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "effects": [],
+   "modifier": null,
    "text_sha256": "39dda5210c334f509e58d607d18f4fef3e6943b956ebb2cc1a0f263e7245ef43",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "GRAVITY_BASE_WEIGHTED_STRIKE"
+     ],
+     "set": {
+      "activation": {
+       "economy": "no_action",
+       "trigger": null,
+       "trigger_reading": [
+        {
+         "kind": "own_hit",
+         "where": {
+          "weapon": true,
+          "melee": true,
+          "self": "body_heavying",
+          "with": [
+           "two-handed"
+          ]
+         }
+        },
+        {
+         "kind": "own_hit",
+         "where": {
+          "weapon": true,
+          "melee": true,
+          "self": "body_heavying",
+          "of": [
+           "unarmed"
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "damage_types": [
+         "force"
+        ],
+        "on_hit_bonus": null
+       },
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "rider_menu",
+          "id": "gravity_heavying",
+          "count": 1,
+          "label": "Push 5 feet, pull 5 feet or knock Prone",
+          "options": [
+           {
+            "id": "push",
+            "label": "Push it 5 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 5,
+              "direction": "away"
+             }
+            ]
+           },
+           {
+            "id": "pull",
+            "label": "Pull it 5 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 5,
+              "direction": "toward"
+             }
+            ]
+           },
+           {
+            "id": "prone",
+            "label": "Knock it Prone",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "activation": {
+        "economy": "no_action",
+        "trigger": null,
+        "trigger_reading": [
+         {
+          "kind": "own_hit",
+          "where": {
+           "weapon": true,
+           "melee": true,
+           "self": "body_heavying",
+           "without": [
+            "two-handed",
+            "unarmed"
+           ]
+          }
+         }
+        ]
+       },
+       "free": true,
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource": "stamina",
+          "amount": 1
+         }
+        ]
+       ],
+       "once": "turn",
+       "once_group": "weighted_strike",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           6
+          ],
+          [
+           5,
+           9,
+           2,
+           6
+          ],
+          [
+           10,
+           14,
+           3,
+           6
+          ],
+          [
+           15,
+           40,
+           4,
+           6
+          ]
+         ],
+         "damage_types": [
+          "force"
+         ],
+         "on_hit_bonus": null
+        },
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "rider_menu",
+           "id": "gravity_heavying",
+           "count": 1,
+           "label": "Push 5 feet, pull 5 feet or knock Prone",
+           "options": [
+            {
+             "id": "push",
+             "label": "Push it 5 feet",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "distance_ft": 5,
+               "direction": "away"
+              }
+             ]
+            },
+            {
+             "id": "pull",
+             "label": "Pull it 5 feet",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "distance_ft": 5,
+               "direction": "toward"
+              }
+             ]
+            },
+            {
+             "id": "prone",
+             "label": "Knock it Prone",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "prone",
+               "applies_to": "target"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.gravity.weight_arts_counters#anchor_breaking_palm": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -318,9 +580,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you hit a creature with Heavying Blow",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -335,57 +598,30 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:80",
-     "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:80",
-     "origin": "parser"
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "of": [
+      "GRAVITY_BASE_WEIGHTED_STRIKE"
+     ],
+     "while": "body_heavying",
+     "effects": [
+      {
+       "type": "state",
+       "name": "unmoored",
+       "label": "Anchor broken: nothing keeps it from being moved",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "rule": {
+        "unmoored": true
+       }
+      }
+     ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Heavying Blow"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "str",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:80",
-      "origin": "model_v2",
-      "on_fail": [],
-      "on_success": []
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "6a809a1de09aa4b622c686b28d117af23cbfe5c93b6eb43733e9865f89adbdbb",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#ten_thousand_weight_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -400,10 +636,13 @@
     "text_sha256": "6b89581372d359a9fc767713f7a4a43165816b015d0bf4fd314e4072ed7025d9"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "At the start of your turn",
+    "economy": "no_action",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_turn_start"
+    }
    },
    "header_economy": false,
    "cost": [
@@ -431,10 +670,64 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "ten_thousand_weight",
+     "label": "Ten-Thousand-Weight Body",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn",
+     "anchored": true
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "self",
+     "melee": true,
+     "while": "ten_thousand_weight",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "formula": "pb",
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "weapon": true,
+     "melee": true,
+     "while": "ten_thousand_weight",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "text_sha256": "6b89581372d359a9fc767713f7a4a43165816b015d0bf4fd314e4072ed7025d9",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.gravity.weight_arts#light_body_flurry": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -450,10 +743,19 @@
     "text_sha256": "facd8060f6beb503c1ecc1a68b960eed8372603a6650eaae0412e37422e7a46b"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "weapon": true,
+      "melee": true,
+      "self": "body_lightening",
+      "walked_ft": 10
+     }
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -466,23 +768,67 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Weighted Strike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "Body Lightening is active and you move at least 10 feet on your turn",
-    "effects": []
-   },
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       9,
+       2,
+       6
+      ],
+      [
+       10,
+       14,
+       3,
+       6
+      ],
+      [
+       15,
+       40,
+       4,
+       6
+      ]
+     ],
+     "damage_types": [
+      "force"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "rider_step",
+     "distance_ft": 10,
+     "label": "Lightening Blow"
+    },
+    {
+     "roll_target": {
+      "kind": "opportunity_attack",
+      "next": true
+     },
+     "type": "disadvantage",
+     "applies_to": "target",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN",
+     "on": "the next Opportunity Attack it makes"
+    }
+   ],
+   "modifier": null,
    "text_sha256": "facd8060f6beb503c1ecc1a68b960eed8372603a6650eaae0412e37422e7a46b",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "free": true,
+   "once": "turn",
+   "once_group": "weighted_strike"
   },
   "tianxia.talent.gravity.weight_arts_counters#light_body_rush": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -501,7 +847,8 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "requires_state": "body_lightening"
    },
    "header_economy": false,
    "cost": [
@@ -528,7 +875,7 @@
    "effects": [],
    "modifier": null,
    "text_sha256": "1ce420891cbb879a2b054eed61ca4a752b876f4eb8079c062cfe5e9af6459f36",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Dash",
@@ -549,6 +896,82 @@
        "distance_ft": 0,
        "mode": "move",
        "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "trigger_reading": {
+       "kind": "own_hit",
+       "where": {
+        "weapon": true,
+        "melee": true,
+        "self": "body_lightening",
+        "walked_ft": 20
+       }
+      }
+     },
+     "free": true,
+     "cost": [],
+     "once": "turn",
+     "once_group": "weighted_strike",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         2,
+         6
+        ],
+        [
+         10,
+         14,
+         3,
+         6
+        ],
+        [
+         15,
+         40,
+         4,
+         6
+        ]
+       ],
+       "damage_types": [
+        "force"
+       ],
+       "on_hit_bonus": null
+      },
+      {
+       "type": "rider_step",
+       "distance_ft": 10,
+       "label": "Lightening Blow"
+      },
+      {
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "next": true
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "on": "the next Opportunity Attack it makes"
       }
      ]
     }
@@ -610,63 +1033,63 @@
      "on_hit": [
       {
        "type": "extra_damage",
+       "applies_to": "target",
        "dice": {
         "count": 1,
         "sides": 6
        },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         2,
+         6
+        ],
+        [
+         10,
+         14,
+         3,
+         6
+        ],
+        [
+         15,
+         40,
+         4,
+         6
+        ]
+       ],
        "damage_types": [
         "force"
        ],
-       "min_cl": 1,
-       "max_cl": 4
-      },
-      {
-       "type": "extra_damage",
-       "dice": {
-        "count": 2,
-        "sides": 6
-       },
-       "damage_types": [
-        "force"
-       ],
-       "min_cl": 5,
-       "max_cl": 9
-      },
-      {
-       "type": "extra_damage",
-       "dice": {
-        "count": 3,
-        "sides": 6
-       },
-       "damage_types": [
-        "force"
-       ],
-       "min_cl": 10,
-       "max_cl": 14
-      },
-      {
-       "type": "extra_damage",
-       "dice": {
-        "count": 4,
-        "sides": 6
-       },
-       "damage_types": [
-        "force"
-       ],
-       "min_cl": 15,
-       "max_cl": 20
+       "on_hit_bonus": null
       },
       {
        "type": "rider_step",
        "distance_ft": 10,
-       "no_oa_from_target": true
+       "label": "Lightening Blow"
+      },
+      {
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "next": true
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "on": "the next Opportunity Attack it makes"
       }
      ],
      "on_miss": []
     }
    ],
    "text_sha256": "bd59472a497cc0773b13ad63dad30f257beec4fcdf642d2f5d17c774a581a493",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": false
   },
   "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#orbit_breaking_guard": {
@@ -683,9 +1106,16 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "When Orbiting Guard is active and a creature misses you with a melee attack",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "missed",
+     "where": {
+      "melee": true,
+      "self": "orbiting_guard"
+     }
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -701,107 +1131,108 @@
    "effects": [],
    "options": [
     {
-     "label": "Move Attacker",
+     "label": "Slide it 10 feet around you",
      "effects": [
       {
        "type": "forced_movement",
        "applies_to": "attacker",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
        "distance_ft": 10,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:103",
-       "origin": "model_options"
+       "direction": "perpendicular"
       }
      ]
     },
     {
-     "label": "Move Yourself",
+     "label": "Shift 10 feet",
      "effects": [
       {
-       "type": "movement",
+       "type": "rider_step",
        "applies_to": "self",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
        "distance_ft": 10,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:103",
-       "origin": "model_options"
+       "label": "Orbit-Breaking Guard",
+       "no_oa": true
       }
      ]
     },
     {
-     "label": "Trip Attacker",
+     "label": "Knock it Prone",
      "effects": [
       {
        "type": "save",
        "applies_to": "attacker",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
        "ability": "dex",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:103",
+       "dc": "technique_save_dc",
        "on_fail": [
         {
          "type": "condition",
          "applies_to": "attacker",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "prone",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:103"
+         "condition": "prone"
+        },
+        {
+         "type": "if_state",
+         "names": [
+          "gravitic_armor"
+         ],
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "attacker",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_types": [
+            "force"
+           ]
+          }
+         ]
         }
-       ],
-       "origin": "model_options"
+       ]
       }
      ]
     }
    ],
    "text_sha256": "21a875fa9d8e2daed9aea4988ae04846aa4426f2ddf21709346873b3906fe523",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.weight_arts#anchor_stance": {
    "text_sha256": "c917676ecc80d0adf8fd1ab944a4644514a24015055ff9051479f5a2ae3396cc",
    "effects": [
     {
      "type": "on_event",
-     "event": "technique_free",
+     "event": "technique_used",
      "by": "self",
      "of": [
       "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
      ],
-     "self": "body_heavying",
      "effects": [
       {
-       "type": "condition",
-       "condition": "anchor_stance",
-       "applies_to": "self",
-       "duration": "until_start_of_next_turn",
-       "condition_data": {
-        "passive_traits": [
-         {
-          "kind": "forced_movement_reduction",
-          "distance_ft": 10
-         }
-        ],
-        "label": "Anchor Stance"
-       }
+       "type": "after_technique",
+       "effects": [
+        {
+         "type": "if_state",
+         "names": [
+          "body_heavying"
+         ],
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "anchor_stance",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn",
+           "condition_data": {
+            "label": "Anchor Stance",
+            "passive_traits": [
+             {
+              "kind": "forced_movement_reduction",
+              "distance_ft": 10
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -812,11 +1243,7 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": null,
-    "trigger_events": [
-     {
-      "kind": "forced_moved"
-     }
-    ],
+    "trigger_events": null,
     "trigger_qualifiers": {
      "includes_self": false,
      "min_move_ft": 0,
@@ -834,8 +1261,72 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "use_limit": null
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger_reading": {
+       "kind": "push_stopped",
+       "where": {
+        "self": "anchor_stance"
+       }
+      }
+     },
+     "cost": [],
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.gravity.weight_arts#anchor_stance"
+     ],
+     "from_cl": 5,
+     "set": {
+      "while_active": [
+       {
+        "state": "body_heavying",
+        "name": "Share Anchor Stance",
+        "economy": "no_action",
+        "cost": [],
+        "range": {
+         "kind": "touch",
+         "feet": 5
+        },
+        "target": {
+         "kind": "ally",
+         "count": 1
+        },
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "anchor_stance",
+          "applies_to": "ally",
+          "duration": "until_start_of_next_turn",
+          "condition_data": {
+           "label": "Anchor Stance",
+           "passive_traits": [
+            {
+             "kind": "forced_movement_reduction",
+             "distance_ft": 10
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.gravity.weight_arts_counters#mountain_crushing_step": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -850,14 +1341,36 @@
     "text_sha256": "a2b14115c306487d742d1976c4c1f83f6b3979e44c52e0559b582406a4d23141"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "When Body Heavying is active",
+    "economy": "no_action",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "free": true,
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "melee": true,
+      "self": "body_heavying",
+      "walked_ft": 10
+     }
+    }
    },
    "header_economy": false,
-   "cost": [],
-   "use_limit": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
    "range": null,
    "area": null,
    "target": null,
@@ -868,159 +1381,141 @@
    },
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
+     "type": "save",
+     "applies_to": "target",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
       {
-       "type": "save",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "str",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:79",
-       "origin": "model_v2",
-       "on_fail": [
+       "type": "rider_menu",
+       "id": "gravity_mountain_crushing_step",
+       "count": 1,
+       "label": "Mountain-Crushing Step: fall Prone or be pushed 10 feet?",
+       "options": [
         {
-         "type": "rider_menu",
-         "id": "gravity_mountain_crushing_step",
-         "count": 1,
-         "label": "Mountain-Crushing Step: fall Prone or be pushed 10 feet?",
-         "options": [
+         "id": "prone",
+         "label": "It falls Prone",
+         "effects": [
           {
-           "id": "prone",
-           "label": "It falls Prone",
-           "effects": [
-            {
-             "type": "condition",
-             "condition": "prone",
-             "applies_to": "target",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:79"
-            }
-           ]
-          },
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "id": "push",
+         "label": "It is pushed 10 feet",
+         "effects": [
           {
-           "id": "push",
-           "label": "It is pushed 10 feet",
-           "effects": [
-            {
-             "type": "forced_movement",
-             "applies_to": "target",
-             "distance_ft": 10,
-             "direction": "away",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:79"
-            }
-           ]
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 10,
+           "direction": "away"
           }
          ]
         }
-       ],
-       "on_success": []
+       ]
       }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "of": [
+      "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
      ],
-     "on_miss": [],
-     "origin": "model_v2"
+     "effects": [
+      {
+       "type": "after_technique",
+       "effects": [
+        {
+         "type": "if_state",
+         "names": [
+          "body_heavying"
+         ],
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "mountain_crushing_step",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn",
+           "condition_data": {
+            "label": "Mountain-Crushing Step: rough ground does not slow you",
+            "rule": {
+             "ignore_difficult": true
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "after moving at least 10 feet",
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "str",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:79",
-      "origin": "model_v2",
-      "on_fail": [
-       {
-        "type": "rider_menu",
-        "id": "gravity_mountain_crushing_step",
-        "count": 1,
-        "label": "Mountain-Crushing Step: fall Prone or be pushed 10 feet?",
-        "options": [
-         {
-          "id": "prone",
-          "label": "It falls Prone",
-          "effects": [
-           {
-            "type": "condition",
-            "condition": "prone",
-            "applies_to": "target",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:79"
-           }
-          ]
-         },
-         {
-          "id": "push",
-          "label": "It is pushed 10 feet",
-          "effects": [
-           {
-            "type": "forced_movement",
-            "applies_to": "target",
-            "distance_ft": 10,
-            "direction": "away",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:79"
-           }
-          ]
-         }
-        ]
-       }
-      ],
-      "on_success": []
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "a2b14115c306487d742d1976c4c1f83f6b3979e44c52e0559b582406a4d23141",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true,
+   "once": "turn"
   },
   "tianxia.talent.gravity.weight_arts#feather_body": {
    "text_sha256": "f698ca6f8bf5f8e82583782cdfc21aa4c5cea15fe6ccbb4634bb2dfe67c2c390",
-   "effects": [],
-   "modifier": {
-    "effects": [
-     {
-      "type": "speed",
-      "applies_to": "self",
-      "flat": 5,
-      "duration": "until_start_of_next_turn",
-      "on": "Body Lightening improves from +10 to +15 ft"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Body Lightening"
-    ],
-    "when": "use"
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "of": [
+      "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
+     ],
+     "effects": [
+      {
+       "type": "after_technique",
+       "effects": [
+        {
+         "type": "if_state",
+         "names": [
+          "body_lightening"
+         ],
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "self",
+           "flat": 5,
+           "duration": "until_start_of_next_turn"
+          },
+          {
+           "type": "condition",
+           "condition": "feather_body",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn",
+           "condition_data": {
+            "label": "Feather Body",
+            "rule": {
+             "fall_ignored_ft": 30
+            },
+            "passive_traits": [
+             {
+              "kind": "standing_cost",
+              "cost_ft": 5
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Body Lightening",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
@@ -1031,7 +1526,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.weight_arts_counters#shared_weight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1048,9 +1543,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Weight Shift",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -1064,39 +1560,315 @@
     "concentration": false
    },
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Weight Shift"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": [],
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 1,
-       "amount_formula": null
-      }
+   "modifier": null,
+   "text_sha256": "bd5c84891036648b26c7d622e665f48755bd2339c675eec0eae87ae72f00e65b",
+   "automation_coverage": "FULL",
+   "trigger": null,
+   "upgrades": [
+    {
+     "of": [
+      "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
      ],
-     [
+     "options": [
       {
-       "resource": "stamina",
-       "amount": 1,
-       "amount_formula": null
+       "label": "Body Lightening, shared",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource": "stamina",
+          "amount": 1
+         }
+        ]
+       ],
+       "range": {
+        "kind": "self",
+        "feet": 0
+       },
+       "effects": [
+        {
+         "type": "singleton_benefit",
+         "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
+         "duration": "until_start_of_next_turn",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "self",
+           "flat": 10,
+           "duration": "until_start_of_next_turn"
+          },
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+           "duration": "until_start_of_next_turn",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "Acrobatics"
+            ],
+            "preview": {
+             "kind": "check",
+             "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
+            },
+            "inside": {
+             "exclude": true
+            }
+           }
+          },
+          {
+           "type": "state",
+           "name": "body_lightening",
+           "label": "Body Lightening",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn",
+           "ends_if_incapacitated": true,
+           "rule": {
+            "jump_ft": "5+pb",
+            "fall_damage_less": "5*pb"
+           }
+          }
+         ]
+        },
+        {
+         "type": "extra_targets",
+         "count": 1,
+         "count_by_cl": [
+          [
+           1,
+           10,
+           1
+          ],
+          [
+           11,
+           40,
+           2
+          ]
+         ],
+         "who": "ally",
+         "range_ft": 5,
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": 10,
+           "duration": "until_start_of_next_turn"
+          },
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+           "duration": "until_start_of_next_turn",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "Acrobatics"
+            ],
+            "preview": {
+             "kind": "check",
+             "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
+            },
+            "inside": {
+             "exclude": true
+            }
+           }
+          },
+          {
+           "type": "state",
+           "name": "body_lightening",
+           "label": "Body Lightening",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "ends_if_incapacitated": true,
+           "rule": {
+            "jump_ft": "5+pb",
+            "fall_damage_less": "5*pb"
+           }
+          }
+         ],
+         "exclude_self": true
+        }
+       ]
+      },
+      {
+       "label": "Body Heavying, shared",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource": "stamina",
+          "amount": 1
+         }
+        ]
+       ],
+       "range": {
+        "kind": "self",
+        "feet": 0
+       },
+       "effects": [
+        {
+         "type": "singleton_benefit",
+         "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
+         "duration": "until_start_of_next_turn",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "self",
+           "flat": -5,
+           "duration": "until_start_of_next_turn"
+          },
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "on": "Strength checks/saves vs forced movement and Prone",
+           "duration": "until_start_of_next_turn",
+           "roll_target": {
+            "kind": "save",
+            "abilities": [
+             "STR"
+            ],
+            "against": [
+             "forced_movement",
+             "prone"
+            ],
+            "inside": {
+             "saves": [
+              "STR"
+             ]
+            }
+           }
+          },
+          {
+           "type": "state",
+           "name": "body_heavying",
+           "label": "Body Heavying",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn",
+           "ends_if_incapacitated": true,
+           "passive_traits": [
+            {
+             "kind": "effective_size",
+             "steps": 1,
+             "roles": [
+              "resist"
+             ],
+             "purposes": [
+              "shove",
+              "grapple",
+              "forced",
+              "prone"
+             ]
+            },
+            {
+             "kind": "effective_size",
+             "steps": 1,
+             "roles": [
+              "act"
+             ],
+             "purposes": [
+              "carrying"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "extra_targets",
+         "count": 1,
+         "count_by_cl": [
+          [
+           1,
+           10,
+           1
+          ],
+          [
+           11,
+           40,
+           2
+          ]
+         ],
+         "who": "ally",
+         "range_ft": 5,
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -5,
+           "duration": "until_start_of_next_turn"
+          },
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "on": "Strength checks/saves vs forced movement and Prone",
+           "duration": "until_start_of_next_turn",
+           "roll_target": {
+            "kind": "save",
+            "abilities": [
+             "STR"
+            ],
+            "against": [
+             "forced_movement",
+             "prone"
+            ],
+            "inside": {
+             "saves": [
+              "STR"
+             ]
+            }
+           }
+          },
+          {
+           "type": "state",
+           "name": "body_heavying",
+           "label": "Body Heavying",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "ends_if_incapacitated": true,
+           "passive_traits": [
+            {
+             "kind": "effective_size",
+             "steps": 1,
+             "roles": [
+              "resist"
+             ],
+             "purposes": [
+              "shove",
+              "grapple",
+              "forced",
+              "prone"
+             ]
+            },
+            {
+             "kind": "effective_size",
+             "steps": 1,
+             "roles": [
+              "act"
+             ],
+             "purposes": [
+              "carrying"
+             ]
+            }
+           ]
+          }
+         ],
+         "exclude_self": true
+        }
+       ]
       }
      ]
-    ]
-   },
-   "text_sha256": "bd5c84891036648b26c7d622e665f48755bd2339c675eec0eae87ae72f00e65b",
-   "automation_coverage": "RIDERS_ONLY"
+    }
+   ]
   },
   "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#weight_of_the_mountain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1387,99 +2159,120 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "if_size_at_most",
+     "max_size": "Large",
+     "max_cl": 4,
+     "effects": [
       {
-       "type": "forced_movement",
+       "type": "save",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 15,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:61",
-       "origin": "model_v2"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:61",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2",
-     "max_size_cells": 2,
-     "max_cl": 4
-    },
-    {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 15,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:61",
-       "origin": "model_v2",
-       "distance_ft_by_cl": [
-        [
-         5,
-         9,
-         15
-        ],
-        [
-         10,
-         20,
-         20
-        ]
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "away",
+         "max_cl": 9
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 20,
+         "direction": "away",
+         "min_cl": 10
+        }
+       ],
+       "on_success": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away"
+        }
        ]
       }
-     ],
-     "on_success": [
+     ]
+    },
+    {
+     "type": "if_size_at_most",
+     "max_size": "Huge",
+     "min_cl": 5,
+     "max_cl": 10,
+     "effects": [
       {
-       "type": "forced_movement",
+       "type": "save",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:61",
-       "origin": "model_v2"
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "away",
+         "max_cl": 9
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 20,
+         "direction": "away",
+         "min_cl": 10
+        }
+       ],
+       "on_success": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away"
+        }
+       ]
       }
-     ],
-     "origin": "model_v2",
-     "max_size_cells": 3,
-     "min_cl": 5
+     ]
+    },
+    {
+     "type": "if_size_at_most",
+     "max_size": "Gargantuan",
+     "min_cl": 11,
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "away",
+         "max_cl": 9
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 20,
+         "direction": "away",
+         "min_cl": 10
+        }
+       ],
+       "on_success": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away"
+        }
+       ]
+      }
+     ]
     }
    ],
-   "text_sha256": "9dfa4f6e0b2498e204666d365124cf8936f7d774f57a757068d7b006bf194b7f"
+   "text_sha256": "9dfa4f6e0b2498e204666d365124cf8936f7d774f57a757068d7b006bf194b7f",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.field_arts#gravitic_pull": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1524,99 +2317,120 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "if_size_at_most",
+     "max_size": "Large",
+     "max_cl": 4,
+     "effects": [
       {
-       "type": "forced_movement",
+       "type": "save",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 15,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:61",
-       "origin": "model_v2"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:61",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2",
-     "max_size_cells": 2,
-     "max_cl": 4
-    },
-    {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 15,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:61",
-       "origin": "model_v2",
-       "distance_ft_by_cl": [
-        [
-         5,
-         9,
-         15
-        ],
-        [
-         10,
-         20,
-         20
-        ]
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "toward",
+         "max_cl": 9
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 20,
+         "direction": "toward",
+         "min_cl": 10
+        }
+       ],
+       "on_success": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "toward"
+        }
        ]
       }
-     ],
-     "on_success": [
+     ]
+    },
+    {
+     "type": "if_size_at_most",
+     "max_size": "Huge",
+     "min_cl": 5,
+     "max_cl": 10,
+     "effects": [
       {
-       "type": "forced_movement",
+       "type": "save",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:61",
-       "origin": "model_v2"
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "toward",
+         "max_cl": 9
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 20,
+         "direction": "toward",
+         "min_cl": 10
+        }
+       ],
+       "on_success": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "toward"
+        }
+       ]
       }
-     ],
-     "origin": "model_v2",
-     "max_size_cells": 3,
-     "min_cl": 5
+     ]
+    },
+    {
+     "type": "if_size_at_most",
+     "max_size": "Gargantuan",
+     "min_cl": 11,
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "toward",
+         "max_cl": 9
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 20,
+         "direction": "toward",
+         "min_cl": 10
+        }
+       ],
+       "on_success": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "toward"
+        }
+       ]
+      }
+     ]
     }
    ],
-   "text_sha256": "9dfa4f6e0b2498e204666d365124cf8936f7d774f57a757068d7b006bf194b7f"
+   "text_sha256": "9dfa4f6e0b2498e204666d365124cf8936f7d774f57a757068d7b006bf194b7f",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.sovereign_celestial_arts#heaven_falling_star": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1696,7 +2510,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:116",
        "origin": "model_v2"
       },
       {
@@ -1710,7 +2523,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:116",
        "origin": "model_v2"
       }
      ],
@@ -1726,7 +2538,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:116",
        "origin": "model_v2"
       }
      ],
@@ -1736,7 +2547,7 @@
      "type": "zone",
      "center": "impact",
      "until_cleared": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:116"
+     "difficult": "all"
     }
    ],
    "text_sha256": "312e41bdf5d445003981fc49d0e05ec2db5eaca689093acbfc65f174145b98d8",
@@ -1795,7 +2606,6 @@
      "distance_ft": 20,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:52",
      "origin": "model_v2",
      "no_opportunity_attacks": true,
      "ignore_difficult_terrain": true
@@ -1804,14 +2614,13 @@
      "type": "condition",
      "condition": "starpath_step",
      "applies_to": "self",
-     "expires_on": "END_OF_CURRENT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:52"
+     "expires_on": "END_OF_CURRENT_TURN"
     },
     {
      "type": "if_state",
-     "names": [
-      "stars_domain",
-      "world_beneath_the_constellations"
+     "names": [],
+     "states": [
+      "aligned"
      ],
      "effects": [
       {
@@ -1819,14 +2628,13 @@
        "applies_to": "self",
        "distance_ft": 10,
        "no_opportunity_attacks": true,
-       "ignore_difficult_terrain": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:52"
+       "ignore_difficult_terrain": true
       }
      ]
     }
    ],
    "text_sha256": "a2ca965399841834fc5f4bfc1cf65fc1cdd88403590e376cdb91f43371edc8b3",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.star_needle_aim_bonus_action_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1868,16 +2676,17 @@
    },
    "effects": [
     {
-     "type": "state",
-     "name": "star_needle_aim",
-     "label": "Star-Needle Aim",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:57"
+     "type": "roll_modifier",
+     "applies_to": "self",
+     "roll": "attack",
+     "amount": 2,
+     "consume": "next",
+     "duration": "until_end_of_turn"
     }
    ],
    "modifier": null,
    "text_sha256": "f34c56817bd199aee2317fba883ffc098c69fff7fec365dc6fbf92f418a26c95",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.pressure_points.eye_watering_point": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1893,12 +2702,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "You apply a Pressure Point through Touch the Point",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -1910,56 +2721,36 @@
    },
    "effects": [
     {
+     "type": "disadvantage",
+     "applies_to": "target",
      "roll_target": {
       "kind": "check",
       "checks": [
        "Perception"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "wisdom (perception) checks"
-      }
+      ]
      },
-     "type": "disadvantage",
+     "on": "Wisdom (Perception) checks",
+     "duration": "until_start_of_your_next_turn"
+    },
+    {
+     "type": "condition",
+     "condition": "watering_eyes",
+     "condition_label": "Watering eyes: Disadvantage on ranged attacks",
      "applies_to": "target",
-     "on": "Wisdom (Perception) checks until the start of your next turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:52"
+     "expires_on": "START_OF_SOURCE_NEXT_TURN",
+     "condition_data": {
+      "rule": {
+       "ranged_attacks_have": "DISADVANTAGE"
+      }
+     }
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Touch the Point"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Point",
-    "precondition": "",
-    "_choice": true,
-    "effects": [
-     {
-      "roll_target": {
-       "kind": "check",
-       "checks": [
-        "Perception"
-       ],
-       "preview": {
-        "kind": "check",
-        "group": "wisdom (perception) checks"
-       }
-      },
-      "type": "disadvantage",
-      "applies_to": "target",
-      "on": "Wisdom (Perception) checks until the start of your next turn",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "a5e1e0f6810e30716c89bbacc71b9cf8081e4d25601c772c42754db3b5d02f93",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Point"
+   ]
   },
   "tianxia.talent.pressure_points.stance_breaking_point": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1975,12 +2766,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "You apply a Pressure Point through Touch the Point",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -1996,7 +2789,6 @@
      "ability": "str_or_dex",
      "dc": "technique_save_dc",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:50",
      "on_fail": [
       {
        "type": "rider_menu",
@@ -2059,101 +2851,17 @@
        "type": "speed",
        "applies_to": "target",
        "flat": -10,
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:50"
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Touch the Point"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Point",
-    "precondition": "",
-    "_choice": true,
-    "effects": [
-     {
-      "type": "save",
-      "ability": "str_or_dex",
-      "dc": "technique_save_dc",
-      "applies_to": "target",
-      "on_fail": [
-       {
-        "type": "rider_menu",
-        "id": "pp_stance_breaking",
-        "count": 1,
-        "label": "Stance-Breaking Point: choose one",
-        "options": [
-         {
-          "id": "prone",
-          "label": "It falls Prone",
-          "effects": [
-           {
-            "type": "condition",
-            "condition": "prone",
-            "applies_to": "target"
-           }
-          ]
-         },
-         {
-          "id": "push",
-          "label": "Push it 5 feet",
-          "effects": [
-           {
-            "type": "forced_movement",
-            "applies_to": "target",
-            "distance_ft": 5,
-            "direction": "away"
-           }
-          ]
-         },
-         {
-          "id": "reactions",
-          "label": "It cannot take Reactions until the start of your next turn",
-          "effects": [
-           {
-            "type": "condition",
-            "condition": "reaction_denied",
-            "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN"
-           }
-          ]
-         },
-         {
-          "id": "stop",
-          "label": "Its Speed becomes 0 until the start of your next turn",
-          "effects": [
-           {
-            "type": "speed",
-            "applies_to": "target",
-            "becomes": 0,
-            "expires_on": "START_OF_SOURCE_NEXT_TURN"
-           }
-          ]
-         }
-        ]
-       }
-      ],
-      "on_success": [
-       {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": -10,
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
-       }
-      ]
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "1d55b78fdef6814f683be176436a66877e9b622764b0a1e4b1f06ad240075829",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Point"
+   ]
   },
   "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#stolen_pulse_step": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2169,12 +2877,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "You apply a Pressure Point through Touch the Point",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -2186,36 +2896,36 @@
    },
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 10,
-     "no_opportunity_attacks": true
+     "type": "if_marked",
+     "mark": "Point",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": "half_speed",
+       "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "type": "if_not_marked",
+     "mark": "Point",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Touch the Point"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Point",
-    "precondition": "",
-    "_choice": true,
-    "effects": [
-     {
-      "type": "rider_step",
-      "applies_to": "self",
-      "distance_ft": 10,
-      "no_oa_from_target": true
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "edd3f526585ca8ba707ceec51656d16ac85431924a840e8d27285bd67f5dfda5",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Point"
+   ]
   },
   "tianxia.talent.pressure_points.weak_pulse_point": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2231,12 +2941,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "You apply a Pressure Point through Touch the Point",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -2253,36 +2965,15 @@
      "includes_temp_hp": true,
      "applies_to": "target",
      "duration": "until_start_of_your_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:53",
      "formula": "pb+key"
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Touch the Point"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Point",
-    "precondition": "",
-    "_choice": true,
-    "effects": [
-     {
-      "type": "healing_reduction",
-      "next": true,
-      "includes_temp_hp": true,
-      "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
-      "formula": "pb+key"
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "ac1e171f15e13356c94222648be185ad65c960ad04b259202917a31c8ee94cf2",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Point"
+   ]
   },
   "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#falling_gate_seal": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2298,12 +2989,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "You close a Seal through Touch the Point",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -2315,6 +3008,11 @@
    },
    "effects": [
     {
+     "type": "spend_mark",
+     "mark": "Point",
+     "applies_to": "target"
+    },
+    {
      "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
@@ -2323,8 +3021,7 @@
       {
        "type": "condition",
        "condition": "prone",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:58"
+       "applies_to": "target"
       },
       {
        "type": "cannot_stand",
@@ -2336,62 +3033,20 @@
       {
        "type": "condition",
        "condition": "prone",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:58"
+       "applies_to": "target"
       }
+     ],
+     "save_categories": [
+      "seal"
      ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Touch the Point"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Seal",
-    "precondition": "",
-    "_choice": true,
-    "effects": [
-     {
-      "type": "spend_mark",
-      "mark": "Point",
-      "applies_to": "target"
-     },
-     {
-      "type": "save",
-      "ability": "dex",
-      "dc": "technique_save_dc",
-      "applies_to": "target",
-      "on_fail": [
-       {
-        "type": "condition",
-        "condition": "prone",
-        "applies_to": "target"
-       },
-       {
-        "type": "cannot_stand",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "label": "Falling Gate Seal: cannot stand until the attacker’s next turn"
-       }
-      ],
-      "on_success": [
-       {
-        "type": "condition",
-        "condition": "prone",
-        "applies_to": "target"
-       }
-      ]
-     }
-    ],
-    "target_requires_mark": "Point",
-    "replaces_effect_slot": "point"
-   },
+   "modifier": null,
    "text_sha256": "08165cd4284337b257b7a5407d54cab19c0425a3e6ce02be409e5b920af23861",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Seal"
+   ]
   },
   "tianxia.talent.pressure_points.sovereign_meridian_techniques#shut_the_heaven_gate": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2407,12 +3062,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "You close a Seal through Touch the Point",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -2424,6 +3081,11 @@
    },
    "effects": [
     {
+     "type": "spend_mark",
+     "mark": "Point",
+     "applies_to": "target"
+    },
+    {
      "type": "save",
      "ability": "con",
      "applies_to": "target",
@@ -2432,8 +3094,7 @@
        "type": "condition",
        "condition": "stunned",
        "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:120"
+       "duration": "until_start_of_your_next_turn"
       },
       {
        "type": "extra_damage",
@@ -2445,7 +3106,7 @@
        "damage_types": [
         "force"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:120"
+       "on_hit_bonus": null
       }
      ],
      "on_success": [
@@ -2453,70 +3114,21 @@
        "type": "condition",
        "condition": "pp_dazed",
        "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:120"
+       "duration": "until_start_of_your_next_turn"
       }
-     ]
+     ],
+     "save_categories": [
+      "seal"
+     ],
+     "dc": "technique_save_dc"
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Touch the Point"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Seal",
-    "precondition": "",
-    "_choice": true,
-    "effects": [
-     {
-      "type": "spend_mark",
-      "mark": "Point",
-      "applies_to": "target"
-     },
-     {
-      "type": "save",
-      "ability": "con",
-      "applies_to": "target",
-      "on_fail": [
-       {
-        "type": "condition",
-        "condition": "stunned",
-        "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
-       },
-       {
-        "type": "extra_damage",
-        "applies_to": "target",
-        "dice": {
-         "count": 4,
-         "sides": 10
-        },
-        "damage_types": [
-         "force"
-        ],
-        "on_hit_bonus": null
-       }
-      ],
-      "on_success": [
-       {
-        "type": "condition",
-        "condition": "pp_dazed",
-        "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
-     }
-    ],
-    "target_requires_mark": "Point",
-    "replaces_effect_slot": "point"
-   },
+   "modifier": null,
    "text_sha256": "4365bcfc0cd382e30db2e6e5e4678af6dcf8607c2fc0ca8b9adb913d0beed6d0",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Seal"
+   ]
   },
   "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#joint_seal": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2532,12 +3144,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "You close a Seal through Touch the Point",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -2550,9 +3164,15 @@
    },
    "effects": [
     {
+     "type": "spend_mark",
+     "mark": "Point",
+     "applies_to": "target"
+    },
+    {
      "type": "save",
      "ability": "str",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
        "type": "rider_menu",
@@ -2583,54 +3203,40 @@
            "duration": "until_end_of_next_turn"
           }
          ]
+        },
+        {
+         "id": "wing",
+         "label": "A wing: it cannot fly",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "bound_wing",
+           "condition_label": "Bound wing: cannot fly",
+           "applies_to": "target",
+           "expires_on": "END_OF_HOLDER_NEXT_TURN",
+           "condition_data": {
+            "rule": {
+             "flight_disabled": true
+            }
+           }
+          }
+         ]
         }
        ]
       }
      ],
      "on_success": [],
-     "origin": "model_v2"
+     "save_categories": [
+      "seal"
+     ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Touch the Point"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Seal",
-    "precondition": "",
-    "_choice": true,
-    "effects": [
-     {
-      "type": "spend_mark",
-      "mark": "Point",
-      "applies_to": "target"
-     },
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "str",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "origin": "model_v2",
-      "on_fail": [],
-      "on_success": []
-     }
-    ],
-    "target_requires_mark": "Point",
-    "replaces_effect_slot": "point"
-   },
+   "modifier": null,
    "text_sha256": "2e3e21319e3ea63f0cfc8e18e6fc985cd00d53db455e763d73b7ec12aef30964",
-   "automation_coverage": null
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Seal"
+   ]
   },
   "tianxia.talent.pressure_points.counterpoints_diagnostics#intercepting_tap": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2648,7 +3254,12 @@
     "economy": "reaction",
     "trigger": "A creature within your reach hits you with a melee attack",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "damaged",
+     "melee_only": true
+    }
    },
    "header_economy": true,
    "cost": [
@@ -2671,12 +3282,73 @@
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "unarmed",
+     "attack_kind": "melee",
      "count": 1,
-     "on_hit": [],
-     "on_miss": [],
-     "origin": "model_v2",
-     "strike_with": "unarmed"
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         16,
+         1,
+         10
+        ],
+        [
+         17,
+         20,
+         1,
+         12
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "piercing",
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Point",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "stacking": {
+        "cap": 1,
+        "most": 3
+       }
+      },
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "formula": "pb+key"
+      }
+     ],
+     "on_miss": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "flat": 2
+      }
+     ]
     }
    ],
    "text_sha256": "8c47d7f085119ddf0faa1b923b4c11e99a93d3dd01cca7c22f0d52e4517baaa5",
@@ -2721,11 +3393,62 @@
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "weapon",
-     "strike_with": "weapon",
+     "attack_kind": "melee",
      "count": 1,
-     "on_hit": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:63"
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         16,
+         1,
+         10
+        ],
+        [
+         17,
+         20,
+         1,
+         12
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "piercing",
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Point",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "stacking": {
+        "cap": 1,
+        "most": 3
+       }
+      }
+     ],
+     "on_miss": []
     }
    ],
    "text_sha256": "e6f4e03ca9b1370275f5b30dd4d12111869147edd20171c348d64b7d0736f91c",
@@ -3201,7 +3924,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -3214,10 +3940,26 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "on": "self",
+     "by": "enemy",
+     "actor": "held",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
+     ]
+    }
+   ],
    "text_sha256": "a635511e540c432d9e92d3876aef119f246fba3df010736e8ec11e09cbb2f999",
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.impale_opening_strike_tackle#opening_strike": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3303,7 +4045,7 @@
    },
    "effects": [],
    "text_sha256": "aaafda8fe127b4bf0123f1b5bb4fa2a83fe46aa93c1fa3424570fd8fe1ea74ad",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#choke_hold": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3443,20 +4185,6 @@
    },
    "effects": [
     {
-     "roll_target": null,
-     "type": "disadvantage",
-     "applies_to": "attacker",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "ranged attacks",
-     "duration": "concentration",
-     "origin": "model_v2"
-    },
-    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "duration": "concentration",
@@ -3481,7 +4209,12 @@
        },
        "reading": "The area is lightly obscured to enemies: Disadvantage on Perception checks."
       }
-     ]
+     ],
+     "shots": {
+      "mode": "DISADVANTAGE",
+      "feet": 5,
+      "spares_inside": true
+     }
     }
    ],
    "text_sha256": "f2a8e45afc2c8d1d2a72079b924812e1d61bd3bd49d07c6e2c99555d0ff18cda",
@@ -3536,22 +4269,101 @@
    "effects": [
     {
      "type": "zone",
-     "applies_to": "self",
-     "difficult": false,
-     "obscured": false,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:81"
+     "applies_to": "creatures_in_area",
+     "name": "Grove Domain",
+     "difficult": "hostile",
+     "profile": {
+      "counts_as": "living medium"
+     },
+     "visual": {
+      "material": "vines"
+     }
     },
     {
      "type": "state",
      "name": "grove_domain",
      "applies_to": "self",
      "duration": "one_minute",
-     "label": "Grove Domain (1 minute): every ground square within 30 feet is a Living Medium and difficult terrain for enemies; one free Living Claim at the start of each of your turns; two Verdant Responses per turn; enemies starting their turn touching your Claims gain 1 Growth Mark and take 2d8 Piercing or Bludgeoning damage.",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:81"
+     "label": "Grove Domain (1 minute): every ground square within 30 feet is a Living Medium and difficult terrain for enemies; one free Living Claim at the start of each of your turns; two Verdant Responses per turn; enemies starting their turn touching your Claims gain 1 Growth Mark and take 2d8 Piercing or Bludgeoning damage."
+    },
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "enemy",
+     "while": "grove_domain",
+     "subject": [
+      "inside grove domain",
+      "near sow living claim"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Growth Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "stacking": "PB"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "piercing",
+        "bludgeoning"
+       ]
+      }
+     ]
     }
    ],
    "text_sha256": "b647bcd1e33ccb03babf960d2647697b7d9df41973cf962ace34bd4ea125656f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Grove Domain's free Living Claim",
+     "state": "grove_domain",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 5,
+      "placed": true
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "duration": "one_minute",
+       "origin": "reviewed",
+       "name": "Living Claim",
+       "at_once": "pb",
+       "profile": {
+        "counts_as": [
+         "living claim",
+         "sow living claim",
+         "living medium"
+        ]
+       },
+       "visual": {
+        "material": "vines"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.guardian.punishing_challenge_1_turn_per_foe": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3666,9 +4478,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "A Challenged foe trying to willingly move or teleport farther away from you",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -3683,17 +4498,33 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "reviewed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:75"
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "watcher": "any_creature",
+     "by": "enemy",
+     "mark": "Challenged",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "farther",
+         "expires_on": "END_OF_CURRENT_TURN"
+        }
+       ],
+       "on_success": []
+      }
+     ]
     }
    ],
    "text_sha256": "62faf658ed5bfe416b8f7edd193570a6187375a63ebd35e8bea2a3bffbb3823b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "min_cl": 7
   },
   "tianxia.talent.guardian.swift_guardian_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3742,7 +4573,77 @@
     "effects": []
    },
    "text_sha256": "744aa52e8f345656724a4ea6be6ea3561b7cd3352d3946c0e3a199f5fa1e48d0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "GUARDIAN_BASE_CHALLENGE_PRACTICE"
+     ],
+     "from_cl": 10,
+     "options": [
+      {
+       "label": "One creature",
+       "effects": []
+      },
+      {
+       "label": "Every foe within 30 feet",
+       "cost": [
+        [
+         {
+          "resource": "martial_focus",
+          "amount": 1
+         }
+        ]
+       ],
+       "range": {
+        "kind": "feet",
+        "feet": 30
+       },
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "exclude_first": true,
+         "range_ft": 30,
+         "count": "pb",
+         "prefer": "all_hostile",
+         "effects": [
+          {
+           "type": "save",
+           "unless_kind": {
+            "kinds": [
+             "mindless"
+            ]
+           },
+           "ability": "cha",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_success": [],
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Challenged",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             },
+             "bar": {
+              "penalty": {
+               "mode": "DISADVANTAGE",
+               "vs": "others"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "TAL_BERSERKER_MARAUDER": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3865,46 +4766,54 @@
    },
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:116",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Athletics"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "next strength (athletics) check"
+     "type": "on_event",
+     "event": "damaged",
+     "by": "enemy",
+     "on": "self",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "next": true,
+        "kind": "check",
+        "checks": [
+         "Athletics"
+        ]
+       },
+       "on": "your next Athletics check",
+       "duration": "until_start_of_next_turn"
       }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "str",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "next Strength (Athletics) check",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:116",
-     "origin": "model_v2"
+     ]
     }
    ],
    "text_sha256": "515eeed833dad647d3234fd281600a3ba9225c3995d9d666fa306efce8f14a2d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "name": "Unyielding Advance: step 5 feet toward it",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An enemy enters your reach",
+      "trigger_reading": {
+       "kind": "enters_range",
+       "range_ft": 5,
+       "self_only": true,
+       "at_step": true
+      }
+     },
+     "free": true,
+     "cost": [],
+     "effects": [
+      {
+       "type": "reaction_move",
+       "applies_to": "self",
+       "direction": "toward",
+       "distance_ft": 5
+      }
+     ]
+    }
+   ]
   },
   "TAL_BERSERKER_MERIDIAN_RENDING_BLOW": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3921,19 +4830,15 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "Score a critical hit in melee (or expend Focus + 4 CP on a Batter hit against a Battered foe)",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
-   "cost": [
-    [
-     {
-      "resource": "martial_focus",
-      "amount": 1
-     }
-    ]
-   ],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -3945,16 +4850,200 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "critical": true,
+     "melee": true,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "choose_effects",
+         "name": "Meridian-Rending Blow",
+         "count": 1,
+         "options": [
+          {
+           "label": "Arm: Disadvantage on attacks",
+           "effects": [
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "attack"
+             },
+             "duration": "until_removed"
+            }
+           ]
+          },
+          {
+           "label": "Leg: Speed halved",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "halved": true,
+             "duration": "until_removed"
+            }
+           ]
+          },
+          {
+           "label": "Wing: cannot fly",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "meridian_rent_wing",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "condition_data": {
+              "label": "Wing disabled: cannot fly",
+              "rule": {
+               "flight_disabled": true
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Jaw or throat: cannot speak",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "meridian_rent_jaw",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "condition_data": {
+              "label": "Jaw disabled: cannot bite or speak",
+              "rule": {
+               "silenced": true
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "text_sha256": "3fbd63f8980b5930b5305846c29e3bf271dc200ecd5d5d9289e3564a7bbe4d64"
+   "automation_coverage": "FULL",
+   "text_sha256": "3fbd63f8980b5930b5305846c29e3bf271dc200ecd5d5d9289e3564a7bbe4d64",
+   "answers": [
+    {
+     "name": "Meridian-Rending Blow",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When Batter hits a Battered creature",
+      "trigger_reading": {
+       "kind": "own_hit",
+       "where": {
+        "of": [
+         "TAL_BERSERKER_BATTER"
+        ]
+       },
+       "requires_mark": "Battered"
+      },
+      "modifies": null
+     },
+     "cost": [
+      [
+       {
+        "resource": "martial_focus",
+        "amount": 1
+       },
+       {
+        "resource": "cp",
+        "amount": 4
+       }
+      ]
+     ],
+     "free": true,
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "choose_effects",
+         "name": "Meridian-Rending Blow",
+         "count": 1,
+         "options": [
+          {
+           "label": "Arm: Disadvantage on attacks",
+           "effects": [
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "attack"
+             },
+             "duration": "until_removed"
+            }
+           ]
+          },
+          {
+           "label": "Leg: Speed halved",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "halved": true,
+             "duration": "until_removed"
+            }
+           ]
+          },
+          {
+           "label": "Wing: cannot fly",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "meridian_rent_wing",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "condition_data": {
+              "label": "Wing disabled: cannot fly",
+              "rule": {
+               "flight_disabled": true
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Jaw or throat: cannot speak",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "meridian_rent_jaw",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "condition_data": {
+              "label": "Jaw disabled: cannot bite or speak",
+              "rule": {
+               "silenced": true
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.berserker.savage_focus_sanguine_invigoration#sanguine_invigoration": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4047,26 +5136,11 @@
      "distance_ft": 0,
      "on": "death saving throws",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:53",
-     "origin": "model_v2"
-    },
-    {
-     "type": "healing",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:53",
      "origin": "model_v2"
     }
    ],
    "text_sha256": "4cab7d4e60ae411bd64a4498312e24a10846700a3fe917423ca7d0812827421e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.berserker.extended_exertion_executioner_beat_down#executioner": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4099,19 +5173,7 @@
     "concentration": false
    },
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "miss",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "While Adrenaline is active",
-    "martial_focus": true,
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "24cc7177cdcc98cc18bae51a321e9c9c51ae8df1425e921706540386aec44a78",
    "automation_coverage": "FULL"
   },
@@ -4129,11 +5191,11 @@
     "text_sha256": "6c171b81d9747ae1e1fce260a3f9a51fdd8e527fe3f0fbd913897ac3c85b9cb5"
    },
    "activation": {
-    "economy": "bonus_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "button": true,
+    "button": false,
     "trigger_reading": null,
     "modifies": null
    },
@@ -4150,10 +5212,30 @@
    },
    "effects": [
     {
-     "type": "if_state",
-     "names": [
-      "savage_ready"
+     "type": "on_event",
+     "event": "own_kill",
+     "effects": [
+      {
+       "type": "state",
+       "name": "savage_ready",
+       "label": "Savage: regain Martial Focus as a Bonus Action",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
      ],
+     "by": "self"
+    }
+   ],
+   "text_sha256": "6c171b81d9747ae1e1fce260a3f9a51fdd8e527fe3f0fbd913897ac3c85b9cb5",
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Savage: regain Martial Focus",
+     "state": "savage_ready",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "self"
+     },
      "effects": [
       {
        "type": "martial_focus_regain",
@@ -4161,9 +5243,7 @@
       }
      ]
     }
-   ],
-   "text_sha256": "6c171b81d9747ae1e1fce260a3f9a51fdd8e527fe3f0fbd913897ac3c85b9cb5",
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.berserker.great_destroyer_ruin": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

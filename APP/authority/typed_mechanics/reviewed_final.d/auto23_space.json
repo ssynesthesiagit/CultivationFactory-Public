@@ -6,21 +6,25 @@
    "text_sha256": "dd4ca1d21b9a59e64ce3b48f26c85b592e5cb1a218cfb1f69e1f91db35ba13f5",
    "effects": [
     {
-     "type": "teleport",
+     "type": "reaction_teleport",
      "applies_to": "self",
-     "distance_ft": 15,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:67",
-     "origin": "reviewed"
+     "distance_ft": 15
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
+    "trigger_events": null,
+    "trigger_reading": [
      {
       "kind": "hit"
+     },
+     {
+      "kind": "technique_targets",
+      "where": {
+       "area": true
+      }
      }
     ]
    },
@@ -38,7 +42,54 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger_reading": [
+       {
+        "kind": "hit",
+        "where": {
+         "self": "safe_return_mark"
+        }
+       },
+       {
+        "kind": "technique_targets",
+        "where": {
+         "area": true,
+         "self": "safe_return_mark"
+        }
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "reaction_teleport",
+       "applies_to": "self",
+       "distance_ft": 120,
+       "where": "safe return mark",
+       "name": "Blink Guard to the Safe Return Mark"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.safe_return_mark"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_displacement": {
    "text_sha256": "e15899fca994188de9a75e4cd776751556fef171e313c043dff443034e6742dc",
@@ -51,7 +102,6 @@
       {
        "type": "teleport",
        "applies_to": "target",
-       "choose_subject_destination": true,
        "destination_must_be_safe": true,
        "unsafe_on_failure_margin": 5,
        "unsafe_destination_requires_gm": true,
@@ -65,7 +115,6 @@
       {
        "type": "movement",
        "applies_to": "target",
-       "choose_subject_destination": true,
        "distance_ft": 5,
        "no_opportunity_attacks": true,
        "duration": "instant",
@@ -392,28 +441,14 @@
   },
   "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#folded_weapon_line": {
    "text_sha256": "4497825911d48829f07f63f9e18ef29ba4c458060c4c621b06a8cf49314df50c",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Folded Reach"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": []
-   },
+   "modifier": null,
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Folded Reach",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Folded Reach with a melee weapon attack or Unarmed Strike"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -421,7 +456,159 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.space.folded_reach_bonus_action_1_cp"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "path_passive",
+        "kind": "reach_bonus",
+        "feet_by_cl": [
+         [
+          1,
+          9,
+          10
+         ],
+         [
+          10,
+          14,
+          15
+         ],
+         [
+          15,
+          40,
+          20
+         ]
+        ],
+        "attacks": "melee",
+        "state": "Folded Reach"
+       },
+       {
+        "type": "on_event",
+        "event": "own_hit",
+        "by": "self",
+        "melee": true,
+        "while": "folded_reach",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.folded_reach"
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "missed",
+        "by": "self",
+        "melee": true,
+        "while": "folded_reach",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.folded_reach"
+         }
+        ]
+       },
+       {
+        "type": "path_passive",
+        "kind": "reach_bonus",
+        "feet_by_cl": [
+         [
+          1,
+          9,
+          20
+         ],
+         [
+          10,
+          14,
+          25
+         ],
+         [
+          15,
+          40,
+          30
+         ]
+        ],
+        "attacks": "melee",
+        "state": "Folded Weapon Line"
+       },
+       {
+        "type": "on_event",
+        "event": "own_hit",
+        "by": "self",
+        "melee": true,
+        "while": "folded_weapon_line",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.folded_weapon_line"
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "missed",
+        "by": "self",
+        "melee": true,
+        "while": "folded_weapon_line",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.folded_weapon_line"
+         }
+        ]
+       }
+      ],
+      "options": [
+       {
+        "label": "Folded Reach",
+        "effects": [
+         {
+          "type": "state",
+          "applies_to": "self",
+          "duration": "end_of_turn",
+          "name": "folded_reach",
+          "label": "Folded Reach"
+         }
+        ]
+       },
+       {
+        "label": "Folded Weapon Line",
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 2
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "state",
+          "applies_to": "self",
+          "duration": "end_of_turn",
+          "name": "folded_weapon_line",
+          "label": "Folded Weapon Line"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.space.step_behind_the_sleeve": {
    "text_sha256": "75e45f938bc7fb9f0976921ff43dce2db7101992c995e89146a73f184394eb3a",
@@ -549,7 +736,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.space.core_dimensional_arts#phase_step": {
    "text_sha256": "e207b49c474407c22e02ef51c7fda0fb7bfc47dc7d18e6ee6e7e56ab3e24f7b0",
@@ -558,9 +746,7 @@
      "type": "creature_passage",
      "applies_to": "self",
      "no_oa": "all",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:90",
-     "origin": "reviewed"
+     "duration": "until_end_of_turn"
     },
     {
      "type": "resistance",
@@ -570,9 +756,16 @@
       "piercing",
       "slashing"
      ],
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:90",
-     "origin": "reviewed"
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "grappled",
+      "restrained"
+     ],
+     "duration": "until_end_of_turn"
     }
    ],
    "activation": {

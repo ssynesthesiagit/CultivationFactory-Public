@@ -4,10 +4,6 @@
       "block": "unmaking",
       "kind": "bitter_release"
     },
-    "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#black_vein_step": {
-      "block": "unmaking",
-      "kind": "black_vein_step"
-    },
     "tianxia.talent.unmaking.wound_that_refuses_execution": {
       "block": "unmaking",
       "kind": "wound_that_refuses"
@@ -17,8 +13,17 @@
       "kind": "last_inch_control"
     },
     "tianxia.talent.unmaking.sovereign_ruin_arts#black_star_vessel": {
-      "block": "unmaking",
-      "kind": "black_star_vessel"
+      "block": "defense",
+      "defenses": [
+        {
+          "kind": "ignore_resistance",
+          "damage_types": [
+            "FORCE",
+            "NECROTIC"
+          ],
+          "requires_condition": "condition:typed.state.black_star"
+        }
+      ]
     }
   }
 }

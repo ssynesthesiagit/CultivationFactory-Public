@@ -5,67 +5,110 @@
    "text_sha256": "89311c1771b653a420ca3b7f3846b51087582fad25a4b2e35c599f3dd9ffa0f0",
    "effects": [],
    "cost": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Ink Lash",
-     "Thousand Brushstrokes"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 0,
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Ink Lash",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Originate Ink Lash (and Thousand Brushstrokes) from any visible Ink Mark within 60 feet"
+    "trigger": null
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "INK_BASE_INK_LASH"
+     ],
+     "effects": [
+      {
+       "type": "origin_choice",
+       "mark": "Ink Mark",
+       "reach_ft": 60
+      }
+     ]
+    },
+    {
+     "of": [
+      "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#thousand_brushstrokes"
+     ],
+     "options": [
+      {
+       "label": "From you",
+       "effects": []
+      },
+      {
+       "label": "From an Ink Mark: 20-foot cone",
+       "area": {
+        "shape": "cone",
+        "size_ft": 20
+       },
+       "effects": [
+        {
+         "type": "origin_choice",
+         "mark": "Ink Mark",
+         "reach_ft": 60,
+         "only": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.formations.flow_line_strike_pulse": {
    "text_sha256": "cbcf804b67bea1d37c4c1b961f36abc0b7e13b4c851b3f77f9e8664847623a75",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Killing Line Pattern"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [],
-    "between_nodes_bonus": "pb"
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "FORMATIONS_BASE_KILLING_LINE"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "force",
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "thunder",
+        "poison",
+        "necrotic",
+        "radiant",
+        "psychic",
+        "slashing",
+        "piercing",
+        "bludgeoning"
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Killing Line Pattern",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you Pulse a Killing Line"
+    "trigger": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

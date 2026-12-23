@@ -104,14 +104,90 @@
   },
   "tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal": {
    "text_sha256": "19202742b3f8a362134bb5f2e4facd695d3203490179f52e642c65f2945ee529",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "limit": "once_per_turn",
+     "once_group": "cascading_barrage",
+     "with": [
+      "ammunition",
+      "thrown"
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "exclude_first": true,
+       "range_ft": 60,
+       "allow_decline": true,
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "weapon_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "weapon_damage": true
+          }
+         ],
+         "on_miss": [],
+         "strike_with": "ranged"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "critical": true,
+     "limit": "once_per_turn",
+     "once_group": "cascading_barrage",
+     "with": [
+      "ammunition",
+      "thrown"
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "exclude_first": true,
+       "range_ft": 60,
+       "allow_decline": true,
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "weapon_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "weapon_damage": true
+          }
+         ],
+         "on_miss": [],
+         "strike_with": "ranged"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When one Barrage attack reduces a creature to 0 HP or scores a critical hit"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -119,7 +195,38 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.barrage.intercepting_shot_guard"
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 60,
+       "allow_decline": true,
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "weapon_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "weapon_damage": true
+          }
+         ],
+         "on_miss": [],
+         "strike_with": "ranged"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.barrage.court_of_falling_stars_martial_domain": {
    "text_sha256": "0bfe4c775d6ad98c05e4b3a23b2832940193c7ff8e8223c8af52ffb6b9a0f3bd",
@@ -128,8 +235,50 @@
      "type": "state",
      "name": "court_of_falling_stars",
      "label": "Court of Falling Stars",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:105"
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": false,
+     "weapon": true,
+     "while": "court_of_falling_stars",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "damage_types": [
+        "force",
+        "piercing"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "hits": {
+      "least": 2,
+      "anyone": true
+     },
+     "limit": "once_per_turn",
+     "while": "court_of_falling_stars",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
     }
    ],
    "activation": {
@@ -151,7 +300,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots": {
    "text_sha256": "32b535c73636ec6514b5c12e7fa94064f09c4f5972822cfcbe7802bee28f9353",
@@ -177,27 +327,57 @@
   },
   "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot": {
    "text_sha256": "0c05e9821af0400695f0a8bc03cf37f72d99001ff1cb6944cd0e9174dd9ffff3",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed_final",
-    "targets": [
-     "Barrage"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "effects": [
+    {
+     "type": "state",
+     "name": "distracting_shot",
+     "label": "Distracting Shot",
+     "applies_to": "self",
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "attack",
+      "next": true
+     },
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_turn",
+     "with": [
+      "ammunition",
+      "thrown"
+     ],
+     "while": "distracting_shot",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 4,
+        "weapon": true
+       },
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "modifies": "Barrage",
+    "economy": "bonus_action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -205,7 +385,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  }
 }

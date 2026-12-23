@@ -3,13 +3,49 @@
  "mechanics": {
   "tianxia.talent.daemonic_cultivation.second_furnace_demon_heart_seed": {
    "text_sha256": "7609954f63117a8221f8d2cb3c55a2001dcccbebd3923948fa51dc76cee4757f",
-   "effects": [],
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.corruption",
+     "flat": 1
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.devoured_essence",
+     "flat": 1
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": "At the start of your turn with 0 CP or 0 Stamina",
+    "trigger_events": null,
+    "trigger_reading": [
+     {
+      "kind": "own_turn_start",
+      "where": {
+       "while": "demon_seed",
+       "pool_below": {
+        "resource_id": "resource:core.qi",
+        "than": 1
+       }
+      }
+     },
+     {
+      "kind": "own_turn_start",
+      "where": {
+       "while": "demon_seed",
+       "pool_below": {
+        "resource_id": "resource:core.stamina",
+        "than": 1
+       }
+      }
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -17,7 +53,39 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DAEMONIC_CULTIVATION_DEMON_SEED"
+     ],
+     "effects": [
+      {
+       "type": "resource_capacity",
+       "resource_id": "resource:named.devoured_essence",
+       "bonus": "pb",
+       "duration": "one_minute"
+      },
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "spent": "resource:named.devoured_essence",
+       "limit": "once_per_turn",
+       "while": "demon_seed",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "free": true,
+   "use_limit": "once_per_turn"
   }
  }
 }

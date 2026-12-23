@@ -24,7 +24,6 @@
      "on": "",
      "duration": "concentration",
      "follows_owner": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88",
      "origin": "model_v2",
      "triggers": [
       {
@@ -48,14 +47,12 @@
             "count": 3,
             "sides": 8
            },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88",
            "origin": "reviewed"
           },
           {
            "type": "condition",
            "applies_to": "target",
            "condition": "prone",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88",
            "origin": "reviewed"
           }
          ],
@@ -66,7 +63,6 @@
           }
          ],
          "applies_to": "enemies_in_area",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88",
          "origin": "reviewed"
         }
        ]
@@ -82,8 +78,7 @@
         "flight_disabled": true,
         "flight_disabled_unless_hover": true
        },
-       "reading": "Hostile creatures cannot fly unless they can Hover.",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:88"
+       "reading": "Hostile creatures cannot fly unless they can Hover."
       },
       {
        "id": "lightened_step",
@@ -97,8 +92,34 @@
          "value": 10
         }
        ],
-       "reading": "Allies inside have +10 ft Speed.",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:89"
+       "reading": "Allies inside have +10 ft Speed."
+      },
+      {
+       "id": "heavy_limbs",
+       "who": "hostile",
+       "name": "Sovereign Weight",
+       "rule": {
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "abilities": [
+          "STR",
+          "DEX"
+         ],
+         "against": [],
+         "of_source": true,
+         "aspect": "tianxia.aspect.gravity"
+        }
+       },
+       "reading": "Disadvantage on Strength and Dexterity saves against the Gravity of the aura's maker."
+      },
+      {
+       "id": "weightless_allies",
+       "who": "ally",
+       "name": "Sovereign Weight",
+       "rule": {
+        "fall_damage_immune": true
+       },
+       "reading": "Allies inside take no falling damage."
       }
      ],
      "difficult": "hostile"
@@ -136,7 +157,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas": {
    "text_sha256": "bfcdfd1ad33bcefec00ae650d8347d80389d0ce773970d5d8768b5f76c7d7a63",
@@ -214,10 +235,7 @@
       "Cover the ground in difficult terrain for enemies that cuts them",
       "Summon two Living Illustrations",
       "Put your Ink Mark on every foe inside"
-     ],
-     "gm": {
-      "Raise up to three Scripture Walls": "The Game Master raises up to three Scripture Walls inside the area, with the Scripture Wall statistics."
-     }
+     ]
     },
     {
      "type": "rider_targets",
@@ -287,6 +305,14 @@
        "within_ft": 20
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "canvas_walls",
+     "applies_to": "self",
+     "duration": "concentration",
+     "menu": "world_as_canvas",
+     "option": "Raise up to three Scripture Walls"
     }
    ],
    "activation": {
@@ -309,11 +335,54 @@
     ]
    ],
    "use_limit": "once_per_long_rest",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Raise a Scripture Wall (World as Canvas)",
+     "state": "canvas_walls",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "use_limit": "text:three times per long rest",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "one_minute",
+       "at_once": 3,
+       "wall": {
+        "length_ft": 20,
+        "thick_ft": 5,
+        "height_ft": 10,
+        "blocks_movement": true,
+        "material": "glyphs",
+        "object": {
+         "ac": "14+pb",
+         "hp": "10*pb",
+         "scope": "wall",
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.calamity_banner_cultivator.feature.procession_of_ten_thousand_demons": {
    "text_sha256": "c00b03960ac97c3997105b4fe42f716b0a149833513875ab0777a62c110314af",
    "effects": [
+    {
+     "type": "state",
+     "name": "procession",
+     "applies_to": "self",
+     "duration": "concentration",
+     "label": "Procession of Ten Thousand Demons"
+    },
     {
      "type": "zone",
      "triggers": [
@@ -326,83 +395,57 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "A hostile creature that enters for the first time during a turn or starts its turn there makes a Wisdom saving throw.",
-         "applies_to": "enemies_in_area",
          "ability": "wis",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "damage",
-           "applies_to": "enemies_in_area",
-           "dice": {
-            "count": 6,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
+           "applies_to": "target",
            "damage_types": [
             "psychic",
             "necrotic"
            ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
-           "origin": "model"
+           "dice": {
+            "count": 6,
+            "sides": 8
+           }
+          },
+          {
+           "type": "mark",
+           "mark": "Demon-Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
           },
           {
            "type": "condition",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
            "condition": "frightened",
-           "distance_ft": 0,
-           "on": "",
+           "applies_to": "target",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
-           "origin": "model_v2",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
-           "origin": "model_v2",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": [
           {
-           "type": "half_damage",
+           "type": "half_damage"
+          },
+          {
+           "type": "mark",
+           "mark": "Demon-Mark",
            "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
-           "origin": "model_v2"
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
           }
-         ],
-         "origin": "model_v2"
+         ]
         }
        ]
       }
@@ -412,28 +455,85 @@
        "id": "procession",
        "who": "ally",
        "name": "Procession of Ten Thousand Demons",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened"
+         ]
+        }
+       },
        "modifiers": [
         {
          "field": "armor_class_vs_ranged",
+         "operation": "ADD",
          "value": 2
         }
        ]
+      },
+      {
+       "id": "procession_wall",
+       "who": "hostile",
+       "name": "Procession: teleporting takes a Charisma save",
+       "rule": {
+        "teleport_save": {
+         "ability": "CHA"
+        }
+       }
+      }
+     ],
+     "difficult": "hostile",
+     "name": "Procession of Ten Thousand Demons"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "procession",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.dread",
+       "flat": 1
       }
      ]
     },
     {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
-     "origin": "model_v2"
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "on": "enemy",
+     "mark": "Demon-Mark",
+     "subject": "inside procession of ten thousand demons",
+     "limit": "once_per_round",
+     "while": "procession",
+     "once_group": "b3.5",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "in_my_zone": true,
+       "choose": true,
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "key_ability_modifier",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         }
+        },
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -444,41 +544,46 @@
     "trigger": null
    },
    "area": {
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:25045",
-    "printed_recipient_seal": {
-     "chosen": false,
-     "cues": {
-      "allies": true,
-      "choice": false,
-      "enemy": true,
-      "in_area": false,
-      "self": false
-     },
-     "inclusive": false,
-     "other_creatures": false,
-     "payload_scopes": {
-      "93b4b9233fa2b5db90e592098bcfa6834cf7701ae24daf9aeb67503b39dab906": "hostile"
-     }
-    },
     "shape": "cylinder",
-    "size_ft": 40,
-    "source": "text"
+    "size_ft": 40
    },
    "cost": [
     [
      {
-      "amount": 8,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "qi",
+      "amount": 8
      }
     ]
    ],
-   "use_limit": "text:once per scene",
+   "use_limit": "once_per_scene",
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": true,
-    "kind": "minutes"
-   }
+    "concentration": true
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.calamity_banner_cultivator.feature.edict_of_the_calamity_court"
+     ],
+     "while": "procession",
+     "set": {
+      "cost": [
+       [
+        {
+         "resource": "dread",
+         "amount": 1
+        }
+       ]
+      ]
+     }
+    }
+   ]
   }
  }
 }

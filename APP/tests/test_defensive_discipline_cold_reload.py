@@ -113,3 +113,17 @@ def test_iron_fist_damage_types_match_the_printed_line_and_skip_a_resisted_type(
     chosen = choose_damage_type(ctx, [kind.upper() for kind in printed], [foe])
     assert chosen != resisted
     assert chosen in [kind.upper() for kind in printed]
+
+
+def test_a_second_pick_from_the_same_printed_list_is_a_different_one():
+    """"Choose a second Core Tempering Expression": the first one is neither offered nor taken again, picked or not."""
+    from character_creation.feature_choices import menu, picked
+
+    first = "tianxia.path.body_refining.feature.core_tempering_expression"
+    second = "tianxia.path.body_refining.feature.second_core_tempering_expression"
+    row = {"canonical_id": second, "display_name": "Second Core Tempering Expression"}
+    built = resolve([{"canonical_id": first, "display_name": "Core Tempering Expression"}], {first: "blood_furnace"})
+    assert "blood_furnace" not in [option["id"] for option in menu([row], built)[0]["options"]]
+    with pytest.raises(Exception, match="Choose an offered option"):
+        resolve([row], {second: "blood_furnace"}, existing=built)
+    assert picked({}, first) != picked({}, second)

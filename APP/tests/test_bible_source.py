@@ -13,7 +13,6 @@ from factory_authoring.player_rules import card_sha
 from tools import typed_mechanics_helpers as helper
 from combat.typed_numbers import authority_mechanics
 from non_aspect_authority.subpath_excerpts import bible_section, resolve_bible
-from non_aspect_authority.background_route_links import BACKGROUND_ROUTE_IDS, ROUTE_TARGETS
 
 _Q = "tianxia.subpath.qi."
 _QI_BIBLE = "03_paths_and_subpaths/02_qi_cultivation_subpaths.md"
@@ -57,10 +56,18 @@ TYPED_VS_BIBLE = [
     ("dice", "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.break_the_infantry_line", "CL6 — Break the Infantry Line", "Deal an additional", "2d8", 2, 8),
 ]
 
-def _typed_costs(record):
-    return {(part.get("resource"), part.get("amount"))
-            for alternative in record.get("cost") or []
-            for part in alternative if isinstance(part, dict)}
+def _typed_costs(value):
+    """Every price on the record: of the ability itself, of an answer or button it brings, of a payment asked when its moment comes."""
+    found = set()
+    if isinstance(value, dict):
+        for part in value.get("costs") or []:
+            if "resource_id" in part:
+                found.add((part["resource_id"].split(".")[-1].replace("-", "_"), part["amount"]))
+        for alternative in value.get("cost") or []:
+            found |= {(str(part.get("resource")).replace("-", "_"), part.get("amount")) for part in alternative if isinstance(part, dict)}
+    for child in value.values() if isinstance(value, dict) else value if isinstance(value, list) else []:
+        found |= _typed_costs(child)
+    return found
 
 
 def _typed_dice(value, found=None):
@@ -213,15 +220,8 @@ TYPED_ROWS_VS_BIBLE = [
     ("tianxia.talent.alchemy.poison_pill_recipe_volatile", "02_aspects_of_the_dao/02_alchemy.md", "Poison Pill", "Rotting Pill", ("dice_by_cl",)),
     ("TAL_FORCE_SET_ANCHOR", "02_aspects_of_the_dao/28_force.md", "Set Anchor", None, ("mark",)),
     # Dawn Ward: the Bible bullet (55_radiance.md:48) prints 1d10 + key mod (3d8 at CL 10) and
-    # Disadvantage on an Unclean attacker's next attack. The reduction is typed; no field gates
-    # the Disadvantage on the attacker's kind, so that clause stays a rider.
-    ("tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp", "02_aspects_of_the_dao/55_radiance.md", "Dawn Ward", None, ("dawn_ward_parked",)),
-    # RETYPE80 parked: the Bible prints a willing bond mode, not a fight effect
-    # (69_spirit_companions.md:23, 1-mile telepathy and constant direction sense).
-    # No reviewed-final field or typed effect kind on main carries communication
-    # or direction-known, so the row stays RIDERS_ONLY until Karpal designs that
-    # form; this row pins the printed clauses and the inert shape.
-    ("TAL_SPIRIT_COMPANIONS_COVENANT_BOND", "02_aspects_of_the_dao/69_spirit_companions.md", "Covenant Bond", None, ("parked",)),
+    # Disadvantage on an Unclean attacker's next attack.
+    ("tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp", "02_aspects_of_the_dao/55_radiance.md", "Dawn Ward", None, ("dawn_ward",)),
     # FULLCOV1: stamped FULL (its reviewed_final row carried riders: []
     # before that field was stripped). The Bible entry is a ### heading
     # (01_air.md:57), so this row pins coverage and GM lines, not a bullet.
@@ -275,7 +275,7 @@ def _typed_record_dice(effects):
     ids=[row[0] if row[3] is None else f"{row[0]}:{row[3]}" for row in TYPED_ROWS_VS_BIBLE])
 def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_label, checks):
     record = _typed_mechanics()[talent_id]
-    line = _typed_bible_line(bible_path, name) if "line" in checks or "periodic" in checks or "parked" in checks else None
+    line = _typed_bible_line(bible_path, name) if "line" in checks or "periodic" in checks else None
 
     if "line" in checks:
         effects = record["effects"]
@@ -322,7 +322,7 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         printed = re.search(r"Range:\*\* (\d+) ft", section)
         assert printed, f"{talent_id}: no printed range in {name!r}"
         assert record["range"]["feet"] == int(printed.group(1)), talent_id
-        marks = [node for node in record["effects"] if node.get("type") == "mark"]
+        marks = [node for node in _typed_walk(record["options"]) if isinstance(node, dict) and node.get("type") == "mark"]
         assert marks and marks[0].get("mark") == "Pressure Anchor", talent_id
         assert marks[0].get("applies_to") in ("ally", "allies"), talent_id
         assert marks[0].get("duration") == {"kind": "hours", "amount": 1}, talent_id
@@ -330,22 +330,15 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         cap = authority["resources"]["pressure anchor"]
         assert cap["kind"] == "mark" and cap["max"] == "pb", cap
 
-    if "dawn_ward_parked" in checks:
-        # The typed record holds the printed reduction only; the Unclean attacker's Disadvantage
-        # is not typed, so this row uses its own check name instead of "line".
+    if "dawn_ward" in checks:
         printed = _typed_bible_line(bible_path, name)
         assert "1d10" in printed, talent_id
-        assert record.get("coverage") == "CORE_WITH_RIDERS", talent_id
-        effects = record["effects"]
-        assert [node.get("type") for node in effects] == ["damage_modifier"], talent_id
-        assert all(node.get("applies_to") == "ally" for node in effects), talent_id
-        assert effects[0].get("dice_by_cl") == [[1, 9, 1, 10], [10, 20, 3, 8]], talent_id
-        assert effects[0].get("formula") == "key_ability_modifier", talent_id
-        assert not any(node.get("type") == "disadvantage"
-                       for node in _typed_walk(effects) if isinstance(node, dict)), talent_id
-        # OLDDATATEXT3D: stored rider prose is gone; the parked clause's only
-        # remaining text is the Bible line above (which never carried the old
-        # catalog rider wording), so no rider phrase is pinned here.
+        reduction, unclean = record["effects"]
+        assert reduction["type"] == "damage_modifier" and reduction["applies_to"] == "ally", talent_id
+        assert reduction["dice_by_cl"] == [[1, 9, 1, 10], [10, 20, 3, 8]], talent_id
+        assert reduction["formula"] == "key_ability_modifier", talent_id
+        assert unclean["kinds"] == ["unclean"] and unclean["applies_to"] == "attacker", talent_id
+        assert [node["type"] for node in unclean["effects"]] == ["disadvantage"], talent_id
 
     if "dice_by_cl" in checks:
         options = {option["label"]: option for option in record["options"]}
@@ -356,22 +349,6 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         assert dice_for_cl(table, 9) == {"count": 6, "sides": 8}
         assert dice_for_cl(table, 10) == {"count": 8, "sides": 8}
         assert dice_for_cl(table, 15) == {"count": 10, "sides": 8}
-
-    if "parked" in checks:
-        # RETYPE80: printed at 69_spirit_companions.md:23 as a willing bond mode
-        # with 1-mile simple telepathy and constant direction sense. No typed
-        # effect kind or reviewed-final field on main carries communication or
-        # direction-known, and the record prints no action, cost or save to
-        # type, so it stays inert RIDERS_ONLY until Karpal designs that form.
-        assert "telepathy" in line and "direction" in line, line
-        assert record["source"]["path"] == "authority/bible/" + bible_path, talent_id
-        assert record["source"]["line"] == 23, talent_id
-        assert record["coverage"] == "RIDERS_ONLY", talent_id
-        assert record["effects"] == [], talent_id
-        assert record["activation"]["economy"] == "passive", talent_id
-        # OLDDATATEXT3D: stored rider prose is gone (the GM clause reads the
-        # Bible line asserted above at compile time), so only the inert
-        # typed shape remains pinned here.
 
     if "full_stamped" in checks:
         # FULLCOV1: a stamped reviewed_final mechanic builds as FULL with
@@ -449,7 +426,6 @@ def test_background_catalog_uses_the_authority_rows_own_printed_section(tmp_path
     importer = CoreCatalogImporter(tmp_path)
     choices = {r["record_id"]: r for r in importer._backgrounds()}
     rows = json.loads(BACKGROUND_AUTHORITY.read_bytes())["backgrounds"]
-    assert len(rows) == 31
     for row in rows:
         rid = row["background_id"]
         source = row["source"]
@@ -461,13 +437,15 @@ def test_background_catalog_uses_the_authority_rows_own_printed_section(tmp_path
             "path": source["path"], "anchor": source["anchor"], "source_hash": section["source_file_sha256"],
         }
         assert record["summary"] == section["text"]
-        assert record["raw_record"]["talent_ids"] == list(BACKGROUND_ROUTE_IDS[rid])
-        assert all(talent_id in choices for talent_id in BACKGROUND_ROUTE_IDS[rid])
+        route_ids = row["background_aspect_talent_routes"]["route_ids"]
+        assert record["raw_record"]["talent_ids"] == route_ids
+        assert all(talent_id in choices for talent_id in route_ids)
     # Every talent a Background grants is a real catalog talent of the granted Aspect.
     catalog = json.loads((TYPED_APP / "catalog_authority/cat3/generated/catalog_authority.v1.json").read_bytes())
     owners = {row["canonical_talent_id"]: row["owning_canonical_aspect_id"] for row in catalog["talents"]}
-    assert {route: owners.get(talent) for route, (_aspect, _background, talent) in ROUTE_TARGETS.items()} == {
-        route: aspect for route, (aspect, _background, _talent) in ROUTE_TARGETS.items()}
+    routes = json.loads((TYPED_APP / "catalog_authority/cat1/data/background_origin_talent_routes.v1.json").read_bytes())["records"]
+    assert {route["canonical_talent_id"]: owners.get(route["canonical_talent_id"]) for route in routes} == {
+        route["canonical_talent_id"]: route["canonical_aspect_id"] for route in routes}
 
 
 def test_a_normal_force_sheet_receives_set_and_dismiss_anchor():

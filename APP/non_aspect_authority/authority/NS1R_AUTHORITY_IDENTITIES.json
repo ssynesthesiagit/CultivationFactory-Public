@@ -1,7 +1,7 @@
 {
   "audit_rows_runtime_consumed": false,
   "counts": {
-    "backgrounds": 31,
+    "backgrounds": 43,
     "exact_overrides": 22,
     "methods": 102,
     "orthodox_foundations": 30,
@@ -11,8 +11,8 @@
   },
   "files": {
     "Background_Core_Authority_v1.json": {
-      "sha256": "7dd1b44570e95b6cc8ed41f1558efc6d35952923f991411aeae7ea7ac9c9e72b",
-      "size": 34879
+      "sha256": "b205454321b4defcfa6a925c4c3c3a0f5a69f8b7485bf779c314da638832a9d6",
+      "size": 56482
     },
     "Exact_Named_Method_Foundation_Overrides_v0_6.json": {
       "sha256": "c4c631bc29aba414b5a60d098edfee995b121667f8e8cc486168664c4491de7b",

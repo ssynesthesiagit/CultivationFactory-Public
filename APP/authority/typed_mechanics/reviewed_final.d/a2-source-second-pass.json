@@ -5,23 +5,12 @@
    "text_sha256": "ec70181dcea5b47a9357b806d47543ed29a0c1e7d07e362b957c9d57ace014b9",
    "effects": [
     {
-     "type": "contest_against",
-     "applies_to": "target",
-     "harmful": true,
-     "actor_check": {
-      "kind": "check",
-      "ability": "STR",
-      "skill": "Athletics",
-      "label": "Strength (Athletics)"
-     },
-     "target_check": {
-      "kind": "dc",
-      "basis": "save_dc",
-      "label": "your Source Save DC"
-     },
-     "on_success": [],
-     "on_fail": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:71"
+     "type": "seal_object",
+     "force": [
+      "strength"
+     ],
+     "dc": "save_dc",
+     "strength_skill": "Athletics"
     }
    ],
    "modifier": null,

@@ -249,20 +249,13 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you successfully end or counter an Active Qi Pattern with Unweave Pattern",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Unweave Pattern"
+    "modifies": null
    },
    "header_economy": false,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "+1 CP"
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "range": null,
    "area": null,
@@ -274,43 +267,56 @@
    },
    "effects": [
     {
-     "type": "damage",
-     "applies_to": "target",
-     "dice": {
-      "count": 1,
-      "sides": 10
-     },
-     "dice_by_cl": [
-      [
-       1,
-       4,
-       1,
-       10
-      ],
-      [
-       5,
-       10,
-       2,
-       10
-      ],
-      [
-       11,
-       16,
-       3,
-       10
-      ],
-      [
-       17,
-       20,
-       4,
-       10
-      ]
+     "type": "on_event",
+     "event": "pattern_unwoven",
+     "by": "self",
+     "costs": [
+      {
+       "resource_id": "cp",
+       "amount": 1
+      }
      ],
-     "formula": "key_ability_modifier",
-     "damage_types": [
-      "force"
-     ],
-     "duration": "instant"
+     "limit": "once_per_turn",
+     "unless": "sovereign_qiweaver",
+     "effects": [
+      {
+       "type": "damage",
+       "dice": {
+        "count": 1,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ],
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         10
+        ],
+        [
+         5,
+         10,
+         2,
+         10
+        ],
+        [
+         11,
+         16,
+         3,
+         10
+        ],
+        [
+         17,
+         20,
+         4,
+         10
+        ]
+       ],
+       "formula": "key_ability_modifier"
+      }
+     ]
     }
    ],
    "provenance": {
@@ -318,61 +324,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Unweave Pattern"
-    ],
-    "scope": "named",
-    "when": "success",
-    "optional": false,
-    "limit": "once_per_turn",
-    "group": "Unweaving",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "dice": {
-       "count": 1,
-       "sides": 10
-      },
-      "dice_by_cl": [
-       [
-        1,
-        4,
-        1,
-        10
-       ],
-       [
-        5,
-        10,
-        2,
-        10
-       ],
-       [
-        11,
-        16,
-        3,
-        10
-       ],
-       [
-        17,
-        20,
-        4,
-        10
-       ]
-      ],
-      "formula": "key_ability_modifier",
-      "damage_types": [
-       "force"
-      ],
-      "duration": "instant"
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "5934463f7170350c279b98ad891638929656aeb1f66d707a7735eec14cc371bf",
    "automation_coverage": "FULL"
   },
@@ -391,20 +343,13 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you successfully counter a technique with Unweave Pattern",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Unweave Pattern"
+    "modifies": null
    },
    "header_economy": false,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "+1 CP"
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "range": null,
    "area": null,
@@ -416,44 +361,33 @@
    },
    "effects": [
     {
-     "type": "save",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "int",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
-     "origin": "model_v2",
-     "on_fail": [
+     "type": "on_event",
+     "event": "technique_countered",
+     "by": "self",
+     "costs": [
       {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "attack rolls made as part of magical or cultivation techniques",
-       "duration": "until_end_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
-       "origin": "model_v2",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       "resource_id": "cp",
+       "amount": 1
       }
      ],
-     "on_success": [],
-     "dc": "technique_save_dc"
+     "effects": [
+      {
+       "type": "save",
+       "ability": "int",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "ongoing",
+         "condition": "dazed_weaving",
+         "rule": {
+          "attacks_have": "DISADVANTAGE",
+          "saves_against_it": "ADVANTAGE"
+         },
+         "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        }
+       ]
+      }
+     ]
     }
    ],
    "provenance": {
@@ -461,64 +395,9 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Unweave Pattern"
-    ],
-    "scope": "named",
-    "when": "success",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "int",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
-      "origin": "model_v2",
-      "on_fail": [
-       {
-        "roll_target": {
-         "kind": "attack",
-         "preview": {
-          "kind": "attack",
-          "group": "attack"
-         }
-        },
-        "type": "disadvantage",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "attack rolls made as part of magical or cultivation techniques",
-        "duration": "until_end_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:44",
-        "origin": "model_v2",
-        "expires_on": "END_OF_HOLDER_NEXT_TURN"
-       }
-      ],
-      "on_success": [],
-      "dc": "technique_save_dc"
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "c9a631b325d82259df4193674c1d3cb9b8e493adb201c2a770699b51d6d2333f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.qiweaving.false_completion_1_cp_on_successful_counter": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -535,10 +414,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you successfully counter a technique with Unweave Pattern",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Unweave Pattern"
+    "modifies": null
    },
    "header_economy": false,
    "cost": [
@@ -558,56 +437,15 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "save",
-     "ability": "int",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:45",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Unweave Pattern"
-    ],
-    "scope": "named",
-    "when": "success",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "int",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:45",
-      "origin": "model_v2",
-      "on_fail": [],
-      "on_success": []
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "ff930b41f347578c1372f5177243d8a10a025c4b4beb8972a1c524991ae839a2",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.qiweaving.sovereign_weave_arts#world_circuit_severance": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -640,8 +478,7 @@
    ],
    "use_limit": "once_per_long_rest",
    "range": {
-    "kind": "feet",
-    "feet": 120
+    "kind": "self"
    },
    "area": null,
    "target": null,
@@ -652,25 +489,17 @@
    },
    "effects": [
     {
-     "type": "rider_targets",
+     "type": "unweave_patterns",
+     "radius_ft": 120,
+     "creatures": true,
+     "hostile": true,
      "count": "pb",
-     "range_ft": 120,
-     "hostile_only": true,
-     "applies_to": "target",
-     "effects": [
-      {
-       "type": "end_effect",
-       "applies_to": "target",
-       "select": "beneficial",
-       "choose_instance": true,
-       "check": {
-        "name": "Qiweaving Check",
-        "advantage": true
-       },
-       "on_success": "end",
-       "on_failure": "suppress"
-      }
-     ]
+     "check": {
+      "name": "Qiweaving Check",
+      "pattern": true,
+      "advantage": true
+     },
+     "on_failure": "suppress"
     }
    ],
    "provenance": {
@@ -679,7 +508,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "f46c9f8b374d550ad60b5296df618c571471555a0e8e12b9f0096077cd728eb6",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

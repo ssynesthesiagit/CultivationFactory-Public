@@ -94,7 +94,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.sword_bones_v0_2B.perfected_bone_deep_severance": {
    "text_sha256": "90b068f75f8764699befeec95295ba53ed97735fa5bab3a07e3066687995dfff",

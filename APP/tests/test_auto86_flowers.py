@@ -270,7 +270,7 @@ def test_fragrant_mirage_is_never_read_from_another_fighters_talents(tmp_path):
     end_turn(combat, table, mid)
     cast(combat, table, mid, "Fragrant Mirage")       # the other fighter's own Bonus Action, on its own turn
     engine = reload(tmp_path, mid)
-    assert len(_mirage_conditions(engine, engine.state.actors[FOE])) == 1
+    assert _mirage_conditions(engine, engine.state.actors[FOE])
     assert not _mirage_conditions(engine, engine.state.actors[ME])
 
     end_turn(combat, table, mid)

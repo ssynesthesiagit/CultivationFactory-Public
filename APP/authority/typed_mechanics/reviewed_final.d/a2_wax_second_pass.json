@@ -78,16 +78,43 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": "A creature within 10 ft of your Wax damages it, touches a Witness Seal, or attempts to remove a Wax Seal",
-    "trigger_events": [],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
-    }
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "trigger_reading": [
+     {
+      "kind": "structure_damaged",
+      "range_ft": 1000,
+      "where": {
+       "on": "self",
+       "of": [
+        "TAL_WAX_MOLD_WAX",
+        "tianxia.talent.wax.waxen_city_of_one_breath_sovereign_mold"
+       ],
+       "actor": "near 10 soft wax|near 10 set wax"
+      }
+     },
+     {
+      "kind": "ally_hit",
+      "range_ft": 1000,
+      "includes_self": true,
+      "melee_reach": true,
+      "requires_mark": "Witness Seal",
+      "mark_on": "subject"
+     },
+     {
+      "kind": "creature_acts",
+      "economies": [
+       "ACTION"
+      ],
+      "range_ft": 1000,
+      "requires_mark": "Wax Seal",
+      "where": {
+       "of": [
+        "system:combat.escape_option.self"
+       ]
+      }
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -95,7 +122,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wax.quiet_seal_waxen_trail_seal_talents": {
    "text_sha256": "1be6f965e24526a3795dc43bdf454e3d02dd772fd33188c889ad9d61ed67e424",
@@ -112,7 +139,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Quiet Seal (authority/bible/02_aspects_of_the_dao/80_wax.md:105)."
    ]

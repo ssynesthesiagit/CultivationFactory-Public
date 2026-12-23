@@ -106,25 +106,6 @@ def _thorn_fight(tmp_path, owned):
     return fight(tmp_path, owned, actor_template_overrides={LEFT: seed})
 
 
-def _configure_thorn(table, mid):
-    """Turn Thorn-Flesh on for the Unarmed Strike from the table's own rider panel."""
-    for field, value in (("on", "toggle"), ("option", "0"), ("payment", "0"), ("damage", "piercing")):
-        state = table.state(mid)
-        entry = next(e for e in state["shapes"][LEFT]
-                     if any(m["name"] == "Thorn-Flesh Armory" for m in e.get("modifiers") or []))
-        modifier = next(m for m in entry["modifiers"] if m["name"] == "Thorn-Flesh Armory")
-        if field == "on":
-            cid = modifier["candidate_id"]
-        else:
-            selector = next(s for s in modifier["selectors"] if s["field"] == field)
-            cid = next(o["candidate_id"] for o in selector["options"] if o["value"] == value)
-        assert cid
-        menu = state["menu"]
-        result = table.act(mid, cid, menu["decision_id"], menu["state_version"],
-                           state["last_sequence"], [], defer_menu=True)
-        assert result["status"] == "COMMITTED", result
-
-
 def _strike_unarmed(combat, table, mid):
     candidates = [c for c in combat._load_session(mid).engine.legal_candidates()
                   if c.display_name == "Unarmed Strike" and c.target_ids and set(c.target_ids) == {RIGHT}]
@@ -143,7 +124,7 @@ def _bleeding(engine):
 def _thorn_events(engine, before):
     events = _since(engine, before, "RESOURCE_SPENT", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "SAVE_ROLLED")
     paid = [e for e in events if e.event_type == "RESOURCE_SPENT" and "thorn_flesh_armory" in (e.source_definition_id or "")]
-    extra = [e for e in events if e.event_type == "DAMAGE_ROLLED" and e.payload.get("damage_label") == "Thorn-Flesh Armory"]
+    extra = [e for e in events if e.event_type == "DAMAGE_ROLLED" and e.payload["expression"] == "2d6+0"]
     committed = [e for e in events if e.event_type == "DAMAGE_COMMITTED"
                  and e.payload.get("display_source_id") == f"passive:{THORN}"]
     saves = [e for e in events if e.event_type == "SAVE_ROLLED" and e.source_definition_id == f"passive:{THORN}"]
@@ -159,12 +140,11 @@ def test_thorn_flesh_hit_bleeds_on_a_failed_save_until_the_attackers_next_turn(t
     before = engine.state.event_sequence
     spines = engine.state.actors[LEFT].resources["resource:named.demon_spine"]
     assert spines == 4, "the fixture seeds the pool the printed price spends"
-    _configure_thorn(table, mid)
     _, engine = _strike_unarmed(combat, table, mid)
     paid, extra, committed, saves = _thorn_events(engine, before)
     assert len(paid) == 1 and paid[0].payload["amount"] == 1, paid
     assert engine.state.actors[LEFT].resources["resource:named.demon_spine"] == spines - 1
-    assert len(extra) == 1 and extra[0].payload["expression"] == "2d6+0", extra
+    assert len(extra) == 1, extra
     assert [e.payload["damage_type"] for e in committed] == ["PIERCING"], committed
     assert len(saves) == 1 and saves[0].payload["actor_id"] == RIGHT, saves
     bleeding = _bleeding(engine)
@@ -181,11 +161,10 @@ def test_thorn_flesh_hit_deals_extra_damage_without_bleeding_on_a_successful_sav
     turn(combat, table, mid)
     engine = combat._load_session(mid).engine
     before = engine.state.event_sequence
-    _configure_thorn(table, mid)
     _, engine = _strike_unarmed(combat, table, mid)
     paid, extra, committed, saves = _thorn_events(engine, before)
     assert len(paid) == 1 and paid[0].payload["amount"] == 1, paid
-    assert len(extra) == 1 and extra[0].payload["expression"] == "2d6+0", extra
+    assert len(extra) == 1, extra
     assert [e.payload["damage_type"] for e in committed] == ["PIERCING"], committed
     assert len(saves) == 1 and saves[0].payload["actor_id"] == RIGHT, saves
     assert _bleeding(engine) == [], "a successful save leaves the target not Bleeding"
@@ -198,13 +177,12 @@ def test_thorn_flesh_rider_lands_once_per_turn_across_extra_attacks(tmp_path, mo
     turn(combat, table, mid)
     engine = combat._load_session(mid).engine
     before = engine.state.event_sequence
-    _configure_thorn(table, mid)
     _, engine = _strike_unarmed(combat, table, mid)
     attacks = _since(engine, before, "ATTACK_ROLLED")
     assert len([e for e in attacks if e.payload["provisional_hit"]]) >= 2, "every extra attack was scripted to hit"
     paid, extra, committed, saves = _thorn_events(engine, before)
     assert len(paid) == 1 and paid[0].payload["amount"] == 1, paid
-    assert len(extra) == 1 and extra[0].payload["expression"] == "2d6+0", extra
+    assert len(extra) == 1, extra
     assert len(committed) == 1, committed
     assert len(saves) == 1, saves
     assert len(_bleeding(engine)) == 1

@@ -5,20 +5,14 @@
    "text_sha256": "c03f5a359ac78285a92a327ff173f6479386bc40ab6308bfd687de2b7eb08747",
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "modifier": null,
-   "effects": [
-    {
-     "type": "terrain",
-     "applies_to": "self_and_chosen",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:60"
-    },
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:60"
-    }
-   ],
+   "effects": [],
    "cost": [],
    "duration": {
     "amount": null,

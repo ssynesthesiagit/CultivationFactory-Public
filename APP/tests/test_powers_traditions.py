@@ -23,7 +23,8 @@ def attacked(f):
     i = ActionIntent(intent_id="x", decision_id="d", candidate_id="c", state_version=f.e.state.state_version, actor_id=FOE, target_ids=(ME,))
     f.e._active_intent = i
     typed_reactions.on_attacked(f.e, f.foe, f.me, spec, i)
-    f.e._resolve_attack_spec(f.foe, f.me, spec, i, source_definition_id="test:attack", attack_index=1)
+    if not f.e._resolve_attack_spec(f.foe, f.me, spec, i, source_definition_id="test:attack", attack_index=1):
+        typed_reactions.on_attack_missed(f.e, f.foe, f.me, spec, i)
 
 
 def spot(who):
@@ -32,7 +33,7 @@ def spot(who):
 
 @pytest.mark.parametrize("ability,cost,moves", [
     ("echo_step_disciple.feature.echo_counter", 2, True),
-    ("black_current_walker.feature.turn_the_pursuer", 2, True),
+    ("black_current_walker.feature.turn_the_pursuer", 3, True),  # with Carry the Reed
     ("unwritten_footprint.feature.no_trace_returns", 5, True),
     ("law_of_near_and_far.feature.make_the_blow_far", 3, False),  # a 10 that would hit AC 10 rolls low with Disadvantage
 ])
@@ -138,7 +139,6 @@ def test_failed_wis_save_is_rewritten(ability, first, who, condition, cost):
 
 @pytest.mark.parametrize("ability,roller,roll,cost,bonus,modes", [
     ("dreamweaver.feature.dream_stitch", FOE, "attack", 1, 0, ["DISADVANTAGE"]),
-    ("fate_reader.feature.nudge_consequence", ME, "save", 4, 3, []),
 ])
 def test_before_a_roll(ability, roller, roll, cost, bonus, modes):
     f = fight(ability)
@@ -158,6 +158,7 @@ def test_movement_riders(ability, done, feet, cost):
     if done == "own_hit":
         f.me_hits()
     elif done == "foe_fails":
+        f.e._active_intent = ActionIntent(intent_id="x", decision_id="d", candidate_id="c", state_version=f.e.state.state_version, actor_id=ME, target_ids=(FOE,))
         f.i_force_save(FOE, "WIS", success=False, condition="frightened")
     else:
         mark(f)

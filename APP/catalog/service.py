@@ -1057,16 +1057,11 @@ class CoreCatalogImporter:
             end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
             name = match.group(2).strip()
             section = text[match.start():end].strip()
-            # The benefit is the printed prose after the Proficiency line;
-            # a printed Benefit label, when present, is part of that prose.
-            body = re.sub(r"(?m)^\*\*Proficiency:\*\*.*$", "", section)
-            body = "\n".join(body.splitlines()[1:])
-            benefit = " ".join(re.sub(r"\*\*Benefit\.\*\*\s*", "", body).split())
             record_id = f"tianxia.origin_insight.{_rule_slug(name)}"
             raw = {
                 "number": int(match.group(1)),
                 "name": name,
-                "benefit": benefit,
+                "benefit": " ".join(section.partition("\n")[2].split()),
                 "full_rules_text": section,
             }
             yield _normalize_record(
@@ -1084,7 +1079,6 @@ class CoreCatalogImporter:
             )
 
     def _backgrounds(self) -> Iterable[dict[str, Any]]:
-        from non_aspect_authority.background_route_links import BACKGROUND_ROUTE_IDS, ROUTE_TARGETS
         from bible_sections import anchored_section
 
         routes = {r["background_route_record_id"]: r for r in _json(BACKGROUND_ROUTES)["records"]}
@@ -1097,12 +1091,12 @@ class CoreCatalogImporter:
             text = section["text"]
             source = dict(source_path=src["path"], source_hash=src["source_file_sha256"],
                           source_anchor=src["anchor"], pack_id=BACKGROUND_PACK_ID, pack_version=BACKGROUND_PACK_VERSION)
-            talent_ids = list(BACKGROUND_ROUTE_IDS[rid])
-            aspect_ids = list(dict.fromkeys(ROUTE_TARGETS[t][1] for t in talent_ids))
+            talent_ids = row["background_aspect_talent_routes"]["route_ids"]
+            aspect_ids = list(dict.fromkeys(routes[t]["background_aspect_choice_id"] for t in talent_ids))
             origins = ["tianxia.origin_insight." + _rule_slug(label) for label in row["origin_insight"]["suggested_options"]]
             for tid in talent_ids:
                 route = routes[tid]
-                sid = ROUTE_TARGETS[tid][1]
+                sid = route["background_aspect_choice_id"]
                 aspect_name = route["canonical_aspect_name"]
                 for choice_id, kind, display, deps in (
                     (sid, "background_aspect", aspect_name, []),

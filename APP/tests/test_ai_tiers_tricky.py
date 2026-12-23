@@ -288,6 +288,10 @@ def test_flight_hop_with_no_range_gain_does_not_beat_ending_the_turn(tmp_path):
     end = next(c for c in context.legal_candidates if c.kind == "END_TURN")
     end_score = plan.score(end, controller._score_candidate(context, end, end.option_ids))
     assert scored.total <= end_score.total, "ending the turn is at least as good as a no-progress hop"
+    # Behind cover already, a hop to another covered square gains nothing either: a flier circled its cover seven times a turn.
+    covered = shuffle.model_copy(update={"metadata": {**shuffle.metadata, "cover_from_nearest_hostile": True}})
+    sheltered = TurnPlan(context.model_copy(update={"tactics": {**context.tactics, "current_cover": 2}}))
+    assert sheltered.score(covered, controller._score_candidate(context, covered, covered.option_ids)).total <= 0
     extended = context.model_copy(update={"legal_candidates": (*context.legal_candidates, shuffle)})
     choice = controller.choose_primary_action(extended)
     assert choice.intent.candidate_id != shuffle.candidate_id, "a no-progress hop must not be chosen"

@@ -24,6 +24,28 @@ def reveal(ctx, row):
               "reading": "You know the direction of that attack, not the attacker's hidden location."})
 
 
+def read_creature(ctx, row):
+    """What an ability that inspects a creature tells its user, as one line in the fight log."""
+    from .condition_names import condition_label
+    from .unmaking import cultivation_level
+
+    engine, own = ctx.engine, cultivation_level(ctx.engine, ctx.actor)
+    for creature in ctx.targets:
+        cl = cultivation_level(engine, creature)
+        named = lambda values: ", ".join(sorted({str(value).title() for value in values or ()})) or "none"
+        held = lambda kind: [m.value for m in creature.modifiers.values() if m.target_field.startswith(kind)]
+        saves = ", ".join(f"{ability} {bonus:+d}" for ability, bonus in creature.saving_throws.items())
+        facts = [f"{creature.current_hp} of {creature.maximum_hp} HP", f"Armor Class {creature.armor_class}",
+                 f"creature type {named(creature.creature_types)}",
+                 f"Cultivation Level {'equal to' if cl == own else 'higher than' if cl > own else 'lower than'} yours",
+                 f"Resistances {named([*creature.damage_resistances, *held('damage_resistance')])}", f"Immunities {named(held('damage_immunity'))}",
+                 f"Vulnerabilities {named(held('damage_vulnerability'))}",
+                 f"saves {saves}",
+                 "under " + (", ".join(sorted({condition_label(c.condition_id) for c in creature.conditions.values()})) or "no effect")]
+        engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(creature.entity_id,),
+                             payload={"log": f"{creature.display_name}: " + "; ".join(facts) + "."})
+
+
 def record_private(engine, observer, source, feature, kind, key, public, *, identity=None):
     """Journal an owner-only learned record, optionally with private identity.
 

@@ -84,7 +84,7 @@ def test_button_protects_or_boosts():
             (MANTLE, [MANTLE], "Sky Mantle: Wind", ALLY, lambda f, a, was: f.e._effective_speed(a) == was + 20),  # CL 10: Core
             (TEMPER, [TEMPER], "Temper Glass Surface", None, lambda f, a, was: "tempered_glass_body" in states(a)),
             (W + "core_stormlord_arts#twin_season_conjunction", [MANTLE, W + "core_stormlord_arts#twin_season_conjunction"],
-             "Sky Mantle: Wind + Twin-Season Conjunction: Second Sign: Thunder", ALLY,
+             "Sky Mantle: Wind and Thunder", ALLY,
              lambda f, a, was: f.e._effective_speed(a) == was + 20 and len(a.conditions) >= 1),
     ]:
         f = Fight(ids, cl=10, qi=10)
@@ -139,13 +139,13 @@ def test_scent_bonus_matches_the_sign():
 
 
 def test_lash_of_wind_augments():
-    for ability, part, kind, condition in [(VACUUM, "Vacuum", "slashing", None), (CUT, "Sky-Cleaving", None, "prone")]:
+    for ability, part, kind, hurled in [(VACUUM, "Vacuum", "slashing", False), (CUT, "Sky-Cleaving", None, True)]:
         f = Fight(["AIR_BASE_WIND_LASH", ability], cl=10, qi=10)
-        n = len(f.e.events)
+        n, at = len(f.e.events), f.foe.position.x
         press(f, "Wind Lash", FOE, (15, 4) + (2,) * 12, part=part)
         hits = [e.payload for e in f.e.events[n:] if e.event_type == "DAMAGE_COMMITTED"]
         assert hits and (not kind or kind.upper() in {h["damage_type"] for h in hits}), ability
-        assert not condition or condition in states(f.foe), ability
+        assert not hurled or f.foe.position.x > at, ability
 
 
 def test_shatter_bloom_needs_my_ice():

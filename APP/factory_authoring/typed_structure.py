@@ -811,10 +811,10 @@ def modifier_cost_alternatives(text: str, modifier: dict[str, Any] | None) -> li
 def modifier_adds_something(modifier: dict[str, Any] | None) -> bool:
     if not modifier:
         return False
-    return bool(modifier.get("effects") or modifier.get("damage_type") or modifier.get("add_range_ft") or modifier.get("range_ft")
+    return bool(modifier.get("effects") or modifier.get("damage_type") or modifier.get("damage_type_among") or modifier.get("add_range_ft") or modifier.get("range_ft")
                 or modifier.get("range_ft_by_cl")
                 or modifier.get("area_size_ft") or modifier.get("add_area_ft") or modifier.get("damage_die_steps")
-                or modifier.get("extra_attacks") or modifier.get("economy"))
+                or modifier.get("extra_attacks") or modifier.get("economy") or modifier.get("row_set"))
 
 
 # ------------------------------------------------------------------ choose-one menu detection (owner 2026-09-26)

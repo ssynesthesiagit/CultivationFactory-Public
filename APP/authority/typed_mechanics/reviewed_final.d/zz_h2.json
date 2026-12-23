@@ -309,17 +309,142 @@
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "source": "printed",
+    "trigger": null,
+    "modifies": null,
+    "needs": "mounted"
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "special",
     "text": "Until ended"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "modifier": null,
+   "options": [
+    {
+     "label": "North",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "north",
+       "width_ft": 5,
+       "cover": 99,
+       "duration": "until_removed"
+      },
+      {
+       "type": "state",
+       "name": "meat_shield",
+       "label": "Meat Shield"
+      }
+     ]
+    },
+    {
+     "label": "South",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "south",
+       "width_ft": 5,
+       "cover": 99,
+       "duration": "until_removed"
+      },
+      {
+       "type": "state",
+       "name": "meat_shield",
+       "label": "Meat Shield"
+      }
+     ]
+    },
+    {
+     "label": "West",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "west",
+       "width_ft": 5,
+       "cover": 99,
+       "duration": "until_removed"
+      },
+      {
+       "type": "state",
+       "name": "meat_shield",
+       "label": "Meat Shield"
+      }
+     ]
+    },
+    {
+     "label": "East",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "east",
+       "width_ft": 5,
+       "cover": 99,
+       "duration": "until_removed"
+      },
+      {
+       "type": "state",
+       "name": "meat_shield",
+       "label": "Meat Shield"
+      }
+     ]
+    }
+   ],
+   "target": {
+    "kind": "self"
+   },
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You are attacked while riding",
+      "requirement": null,
+      "source": "printed",
+      "modifies": null,
+      "trigger_reading": {
+       "kind": "attacked",
+       "where": {
+        "self": "mounted"
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "martial_focus",
+        "amount": 1
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "width_ft": 5,
+       "cover": 99,
+       "duration": "until_removed"
+      },
+      {
+       "type": "state",
+       "name": "meat_shield",
+       "label": "Meat Shield"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.retribution.intercepting_strike_guard": {
    "text_sha256": "8b1612708a2c07ebab853865c98abca5b58c03d41b687c780ddcb160deac97c7",
@@ -491,7 +616,6 @@
     {
      "type": "negate_attack",
      "contest": "attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:52",
      "origin": "reviewed"
     }
    ],
@@ -529,16 +653,50 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.scoundrel.reliances_reversals#misdirected_attack": {
    "text_sha256": "dfe57669de08e0659b4139170694f22a5d9c2799a93e8e04b1fdfcf73b37bb65",
    "effects": [
     {
-     "contest": "check",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:76",
-     "origin": "reviewed",
-     "type": "negate_attack"
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "check",
+      "ability": "DEX",
+      "skill": "Sleight of Hand",
+      "label": "Scoundrel Check",
+      "opening": true
+     },
+     "target_check": {
+      "options": [
+       {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Acrobatics",
+        "label": "Dexterity (Acrobatics)"
+       }
+      ]
+     },
+     "on_success": [
+      {
+       "type": "set_outcome",
+       "outcome": "failure",
+       "applies_to": "target"
+      },
+      {
+       "type": "redirect_miss"
+      }
+     ],
+     "on_fail": []
     }
    ],
    "activation": {
@@ -560,6 +718,14 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
+    },
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "attacked",
+     "self_only": true,
+     "where": {
+      "opportunity": true
+     }
     }
    },
    "cost": [],
@@ -744,7 +910,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

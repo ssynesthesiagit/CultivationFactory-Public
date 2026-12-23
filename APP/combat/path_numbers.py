@@ -128,15 +128,16 @@ def compile_passives(info: dict[str, Any]) -> None:
 
 
 def drain_reduction(engine, actor, resource_id, drained):
-    """How much of a hostile drain of this resource the creature keeps, once a round."""
+    """How much of a hostile drain of this resource the creature keeps: each ability once a round, all of them together."""
     from .effect_eligibility import once_gate
 
+    kept = 0
     for row in _rows(engine, actor, "drain_reduction"):
         key = f"once_per_round:drain.{row['feature_id']}"
         if row["resource_id"] == resource_id and not once_gate(engine, actor, key, "round"):
             once_gate(engine, actor, key, "round", spend=True)
-            return min(drained, row["times_pb"] * row["pb"])
-    return 0
+            kept += row["times_pb"] * row["pb"]
+    return min(drained, kept)
 
 
 def paid_hit(ctx, target, kind):
@@ -167,7 +168,7 @@ def paid_hit(ctx, target, kind):
         ctx.engine._remove_condition(ctx.actor, flag, row["feature_id"])
         ctx.engine._apply_condition(ctx.actor, flag, row["feature_id"], ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
                                     data={"stamp": stamp, "label": f"{row['name']}: used this turn"})
-        sub = ctx.on_hit_context(target, action=ctx.action, typed={**ctx.typed, 'numbers': {**ctx.numbers, 'cl': row['cl'], 'pb': row['pb']}}, damage_cache={})
+        sub = ctx.on_hit_context(target, action=ctx.action, typed={**ctx.typed, 'numbers': {**ctx.numbers, 'cl': row['cl'], 'pb': row['pb']}}, damage_cache={}, effect_source=f"passive:{row['feature_id']}")
         typed_executor.run_effects(sub, [*(row.get("effects") or []),
             *next(option["effects"] for option in options if option["label"] == chosen[0])])
 

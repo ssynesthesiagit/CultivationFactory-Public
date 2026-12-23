@@ -74,9 +74,16 @@
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "You, a Beast Ally, or a Bonded Companion would drop to 0 HP, fail a save against control/banishment, or be forcibly separated",
+    "source": "printed",
+    "trigger": "You or a Beast Ally would drop to 0 HP",
     "trigger_events": [
+     {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 120,
+      "where": {
+       "on": "beast_ally"
+      }
+     },
      {
       "kind": "drop_to_zero"
      }
@@ -89,7 +96,8 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "modifies": null
    },
    "header_economy": true,
    "cost": [
@@ -115,10 +123,81 @@
    "effects": [
     {
      "type": "hold_at_1hp",
+     "applies_to": "ally",
+     "keep": "5*cl"
+    },
+    {
+     "type": "on_summon",
+     "summon": "beast_ally",
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "distance_ft": 120,
+       "no_opportunity_attacks": true,
+       "beside_user": true
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "first_pact",
+     "label": "The First Pact Beneath Heaven",
      "applies_to": "self",
-     "keep": "5*cl",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:155",
-     "origin": "reviewed"
+     "expires_on": "END_OF_HOLDER_NEXT_TURN"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "on_hit_bonus": null
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "limit": "once_per_scene",
+     "once_group": "first_pact_self",
+     "while": "first_pact"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "on_hit_bonus": null
+      }
+     ],
+     "by": "beast_ally",
+     "on": "enemy",
+     "limit": "once_per_scene",
+     "once_group": "first_pact_beast_ally",
+     "while": "first_pact"
+    },
+    {
+     "type": "granted_weapon_attack"
+    },
+    {
+     "type": "granted_weapon_attack",
+     "summon": "beast_ally"
     }
    ],
    "provenance": {
@@ -126,7 +205,8 @@
    },
    "typing_status": "checked",
    "structure_source": "reviewed",
-   "text_sha256": "050ca3ec0d778cf5d7e939ca2e62ddd21124d73c48600f9a00687c0855bc98e9"
+   "text_sha256": "050ca3ec0d778cf5d7e939ca2e62ddd21124d73c48600f9a00687c0855bc98e9",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

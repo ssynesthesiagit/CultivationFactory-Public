@@ -15,13 +15,6 @@
     "TAL_CHAINS_CHAIN_LASH_BASE"
    ],
    "max_size_larger": 1
-  },
-  "tianxia.talent.air.storm_without_direction_storm": {
-   "block": "forced_movement_bonus",
-   "ft": 10,
-   "area": true,
-   "who": "hostile",
-   "option": "No Fixed Direction"
   }
  }
 }

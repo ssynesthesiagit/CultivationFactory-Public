@@ -16,7 +16,7 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "when you/ally within 5 ft of Sand Terrain is attacked",
+    "trigger": "When you or an ally within 5 feet of your Sand Terrain is attacked",
     "requirement": null,
     "source": "printed_action_type",
     "trigger_reading": [
@@ -24,17 +24,13 @@
       "kind": "ally_attacked",
       "includes_self": true,
       "where": {
-       "subject": "near gather sand"
-      }
-     },
-     {
-      "kind": "ally_attacked",
-      "includes_self": true,
-      "where": {
-       "subject": "near quicksand gate"
+       "subject": "near sand terrain"
       }
      }
-    ]
+    ],
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null
    },
    "header_economy": true,
    "cost": [],
@@ -61,7 +57,44 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "f31290963bd6f423a58f32ae11cb4b6a66688614e77068d25477fe920aeb0f6c",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.sand.dune_bank_reaction_when_you_ally_within_5_ft_of_sand_terrain_is_attacked_0_cp"
+     ],
+     "from_cl": 11,
+     "answers": [
+      {
+       "name": "Dune Bank: Three-Quarters Cover",
+       "activation": {
+        "economy": "reaction",
+        "trigger": "When you or an ally within 5 feet of your Sand Terrain is attacked",
+        "trigger_events": null,
+        "trigger_qualifiers": null,
+        "modifies": null,
+        "trigger_reading": [
+         {
+          "kind": "ally_attacked",
+          "includes_self": true,
+          "where": {
+           "subject": "near deep sand terrain|near storming sand terrain"
+          }
+         }
+        ]
+       },
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": 5,
+         "duration": "triggering_attack"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sand.core_dune_glass_arts#glass_mirage_reflection": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -124,7 +157,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "e9430b7527274426575a5959c3b83d81ac2d8c5ce27375ca688a7b36a34a426c"
+   "text_sha256": "e9430b7527274426575a5959c3b83d81ac2d8c5ce27375ca688a7b36a34a426c",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_SAND_ABRADING_WARD": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -141,9 +175,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "Whenever a hostile creature starts its turn in Sand Terrain you control",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -158,20 +195,22 @@
    },
    "effects": [
     {
-     "type": "damage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "slashing"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:53",
-     "origin": "model_v2"
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "enemy",
+     "watcher": "any_creature",
+     "subject": "inside sand terrain",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "slashing"
+       ]
+      }
+     ]
     }
    ],
    "provenance": {
@@ -180,7 +219,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "327bfec0052fcd85f9c1e16bf166df7d06f736105ab49daf986e574869c2578d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#sand_mirror_mirage": {
    "min_cl": 5,
@@ -272,7 +311,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -285,30 +327,14 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "roll_target": null,
-     "type": "disadvantage",
-     "applies_to": "attacker",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Opportunity Attacks on your Sand Terrain",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:52",
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "75597c4af0cc8ec95268ea7535a02a36ea6ce4a2ad48beab873553a5e9c2d775",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#sand_burrow_step": {
    "min_cl": 5,
@@ -406,11 +432,7 @@
     "kind": "feet",
     "feet": 60
    },
-   "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "30 ft long × 10 ft high"
-   },
+   "area": null,
    "target": null,
    "duration": {
     "kind": "minutes",
@@ -421,16 +443,20 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:70",
-     "origin": "model_v2"
+     "duration": "concentration",
+     "terrain": [
+      "deep sand terrain"
+     ],
+     "wall": {
+      "cover": "three_quarters",
+      "see_through": true,
+      "blocks_movement": false,
+      "height_ft": 10,
+      "length_ft": 30,
+      "thick_ft": 5,
+      "material": "sand",
+      "difficult": "hostile"
+     }
     }
    ],
    "provenance": {
@@ -438,7 +464,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "9ec79370acea81e5cf19711b42e6b15b266e239bafeaecf179d93aab01277f47"
+   "text_sha256": "9ec79370acea81e5cf19711b42e6b15b266e239bafeaecf179d93aab01277f47",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#glass_edge_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -455,9 +482,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "when you deal Scouring damage to a creature that is Buried",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -470,7 +500,49 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "of": [
+      "SAND_BASE_SCOURING_HAND"
+     ],
+     "subject": "buried",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Razor Glass",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "enemy",
+     "mark": "Razor Glass",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb+key",
+       "damage_types": [
+        "piercing"
+       ]
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Razor Glass",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -478,7 +550,17 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a9b9d526772f9f6c42d2e34adf5e11e496187e2c22e870d3475ce19983064cf9",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "SAND_BASE_SCOURING_HAND"
+     ],
+     "damage_types": [
+      "piercing"
+     ]
+    }
+   ]
   },
   "tianxia.talent.sand.sovereign_desert_cataclysms#erode_the_path_of_return": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -882,9 +964,10 @@
        "rule": {
         "check_mode": {
          "Perception": "DISADVANTAGE"
-        }
+        },
+        "voice_save": "CON"
        },
-       "reading": "Sound is muffled past 10 feet, Bright Light is Dim Light, and Perception checks have Disadvantage."
+       "reading": "Sound is muffled past 10 feet, Bright Light is Dim Light, Perception checks have Disadvantage, and a spoken technique needs a Constitution save or fails."
       }
      ]
     }
@@ -895,7 +978,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "eecf5097e329e473f484bb952be3d5807a5fb31bf9cf4c80f546c800a6fce611",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.void.still_talisman_action_touch_10_min_2_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -931,12 +1014,7 @@
     "kind": "touch",
     "feet": 5
    },
-   "area": {
-    "shape": "square",
-    "size_ft": 5,
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:57",
-    "source": "text"
-   },
+   "area": null,
    "target": null,
    "duration": {
     "kind": "minutes",
@@ -950,15 +1028,127 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "66508b73afebe02f6e4b1c5c8fd9c81b0a90962f961e145bcb2d483aa6d261da",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "A doorway or object",
+     "area": {
+      "shape": "square",
+      "size_ft": 5
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "ability",
+       "name": "Still Talisman",
+       "inside": [
+        {
+         "id": "still",
+         "who": "hostile",
+         "name": "Still Talisman",
+         "rule": {
+          "teleport_check": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "An ally",
+     "target": {
+      "kind": "ally",
+      "count": 1
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "ability",
+       "name": "Still Talisman",
+       "inside": [
+        {
+         "id": "still",
+         "who": "hostile",
+         "name": "Still Talisman",
+         "rule": {
+          "teleport_check": true
+         }
+        }
+       ],
+       "area": {
+        "shape": "cube",
+        "size_ft": 5
+       },
+       "anchor_id": "target"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.void.core_void_nullification#no_purchase_body": {
    "text_sha256": "76e0cfbf343e788f358b78b735365284f1c02114ba19cb8d908d7e35ffdd232e",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "on": "self",
+     "by": "enemy",
+     "melee": true,
+     "while": "no_purchase",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "count": 1,
+       "result": "attacked in melee",
+       "applies_to": "target",
+       "options": [
+        {
+         "label": "Empty Vitality",
+         "effects": [
+          {
+           "type": "deny_temp_hp",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Unsettle Invisibility",
+         "effects": [
+          {
+           "type": "deny_invisible",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Cost Lock",
+         "effects": [
+          {
+           "type": "state",
+           "label": "Cost Lock",
+           "name": "cost lock",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "no_cost_reduction": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Void Shell",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
@@ -969,7 +1159,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -985,6 +1175,16 @@
        },
        "on": "Opportunity Attacks against you",
        "duration": "concentration"
+      },
+      {
+       "type": "state",
+       "name": "no_purchase",
+       "label": "No-Purchase Body",
+       "applies_to": "self",
+       "duration": "concentration",
+       "rule": {
+        "forced_movement_ft": -10
+       }
       }
      ]
     }
@@ -1061,7 +1261,13 @@
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger": null,
+    "trigger_events": null,
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 120
+    }
    },
    "header_economy": true,
    "cost": [
@@ -1094,28 +1300,39 @@
    },
    "effects": [
     {
-     "type": "contest_against",
-     "actor_check": {
-      "kind": "cultivation",
-      "label": "Cultivation Check"
-     },
-     "target_check": {
-      "kind": "cultivation",
-      "label": "Cultivation Check"
-     },
-     "on_success": [],
-     "on_fail": [
+     "type": "counter_technique",
+     "against": "caster",
+     "on_success": [
       {
        "type": "condition",
        "condition": "hollowed",
        "applies_to": "target",
-       "duration": {
-        "kind": "until_end_of_your_next_turn"
-       }
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 10
+       },
+       "damage_types": [
+        "force",
+        "psychic"
+       ]
       }
      ],
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:117"
+     "on_fail": [
+      {
+       "type": "pending_technique_result",
+       "less": {
+        "count": 4,
+        "sides": 10
+       },
+       "save_mode": "ADVANTAGE",
+       "own_save": true
+      }
+     ]
     }
    ],
    "provenance": {
@@ -1124,7 +1341,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "4337fec6a4c97330718d9b91be8e6753664187cdfdab944e5b39f33f6c6216bf",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullification_seal": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1216,13 +1433,20 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "Reaction within 60 ft, a newly activated temporary buff",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type",
     "trigger_reading": {
      "kind": "technique_used",
-     "range_ft": 60
-    }
+     "range_ft": 60,
+     "where": {
+      "carries": [
+       "buff",
+       "invisible"
+      ]
+     }
+    },
+    "trigger_events": null
    },
    "header_economy": true,
    "cost": [
@@ -1253,11 +1477,31 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_fail": [
+      {
+       "type": "pending_technique_result",
+       "cancel": true
+      }
+     ],
+     "on_success": [
+      {
+       "type": "pending_technique_result",
+       "after": [
+        {
+         "type": "end_effect",
+         "of_technique": true,
+         "harmful": true,
+         "count": "all",
+         "select": "any",
+         "on_success": "suppress",
+         "success_rounds": 1
+        }
+       ]
+      }
+     ]
     }
    ],
    "provenance": {
@@ -1266,7 +1510,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "80c13c46875f1c41546b0bd3fe2f78740a0de2a8544d1789a3dd101505a74ef9",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.void.sovereign_erasure_arts#cause_emptying_reversal": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1283,19 +1527,22 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "Reaction within 90 ft, a temporary buff, teleport, or cost-reduction",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type",
     "trigger_reading": {
      "kind": "technique_used",
-     "range_ft": 90
-    },
-    "trigger_events": [
-     {
-      "kind": "technique_used",
-      "range_ft": 90
+     "range_ft": 90,
+     "where": {
+      "carries": [
+       "buff",
+       "invisible",
+       "teleport",
+       "swap_places"
+      ]
      }
-    ]
+    },
+    "trigger_events": null
    },
    "header_economy": true,
    "cost": [
@@ -1334,7 +1581,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "762be0127dc556273020ad53c676a1dc7b0cfae67aa34bb78d6f73a4da0361fe",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.void.court_of_the_empty_horizon_domain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1580,10 +1827,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you create Court of the Empty Horizon",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Court of the Empty Horizon"
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -1602,56 +1849,400 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Court of the Empty Horizon"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 4,
-    "effects": [
-     {
-      "type": "zone",
-      "applies_to": "creatures_in_area",
-      "duration": "concentration",
-      "inside": [
+   "modifier": null,
+   "text_sha256": "ce261575369a69dd838a456b81b0c7377c6187290d1e2188a149325d42108239",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.void.court_of_the_empty_horizon_domain"
+     ],
+     "set": {
+      "effects": [],
+      "options": [
        {
-        "id": "world_no_cp",
-        "who": "hostile",
-        "name": "World of Nothing",
-        "rule": {
-         "no_cp_regain": true
-        }
-       }
-      ],
-      "triggers": [
-       {
-        "on": [
-         "start"
-        ],
-        "who": "ally",
+        "label": "Court of the Empty Horizon",
         "effects": [
          {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "formula": "pb",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:107"
+          "type": "ac_bonus",
+          "applies_to": "self",
+          "flat": 2,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "concentration"
+         },
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "force",
+           "necrotic",
+           "psychic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "concentration"
+         },
+         {
+          "type": "state",
+          "name": "court_of_the_empty_horizon",
+          "applies_to": "self",
+          "duration": "concentration",
+          "free_use": [
+           {
+            "of": [
+             "Empty Step"
+            ],
+            "once": "turn",
+            "costless": true,
+            "keep_economy": true
+           }
+          ],
+          "label": "Court of the Empty Horizon: one Empty Step each turn costs nothing"
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "duration": "concentration",
+          "difficult": "hostile",
+          "triggers": [
+           {
+            "on": [
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "save",
+              "applies_to": "enemies_in_area",
+              "ability": "con",
+              "dc": "technique_save_dc",
+              "on_fail": [
+               {
+                "type": "choose_effects",
+                "name": "Court of the Empty Horizon",
+                "count": 1,
+                "result": "failed its Constitution saving throw",
+                "options": [
+                 {
+                  "label": "2d8 Force, Necrotic, or Psychic damage",
+                  "effects": [
+                   {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                     "count": 2,
+                     "sides": 8
+                    },
+                    "damage_types": [
+                     "force",
+                     "necrotic",
+                     "psychic"
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "label": "No Reactions until the start of its next turn",
+                  "effects": [
+                   {
+                    "type": "reaction_denied",
+                    "applies_to": "target",
+                    "expires_on": "START_OF_TARGET_NEXT_TURN"
+                   }
+                  ]
+                 },
+                 {
+                  "label": "No HP recovery until the start of its next turn",
+                  "effects": [
+                   {
+                    "type": "healing_reduction",
+                    "amount": "none",
+                    "applies_to": "target",
+                    "expires_on": "START_OF_TARGET_NEXT_TURN"
+                   }
+                  ]
+                 },
+                 {
+                  "label": "Hollowed until the start of your next turn",
+                  "effects": [
+                   {
+                    "type": "condition",
+                    "condition": "hollowed",
+                    "applies_to": "target",
+                    "duration": "until_start_of_your_next_turn"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ],
+              "on_success": []
+             }
+            ]
+           }
+          ],
+          "inside": [
+           {
+            "id": "court_of_the_empty_horizon_no_temp_hp",
+            "name": "Court of the Empty Horizon",
+            "who": "hostile",
+            "rule": {
+             "temp_hp_denied": true,
+             "no_cost_reduction": true
+            },
+            "reading": "Enemies inside cannot gain Temporary Hit Points or reduce technique costs."
+           },
+           {
+            "id": "empty_horizon_allies",
+            "who": "ally",
+            "name": "Court of the Empty Horizon: allies",
+            "rule": {
+             "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+               "teleportation",
+               "banishment",
+               "forced_transformation",
+               "possession"
+              ],
+              "abilities": []
+             },
+             "damage_resistance_rules": [
+              {
+               "kind": "reduction",
+               "amount": "pb",
+               "except_damage_types": [],
+               "supernatural_area": true
+              }
+             ]
+            },
+            "reading": "Allies inside have Advantage on saves against teleportation, banishment, forced polymorph and possession, and take less damage from supernatural areas, by its maker's Proficiency Bonus.",
+            "exclude_owner": true
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "World of Nothing",
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 11
+          }
+         ],
+         [
+          {
+           "resource": "stamina",
+           "amount": 11
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "ac_bonus",
+          "applies_to": "self",
+          "flat": 2,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "concentration"
+         },
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "force",
+           "necrotic",
+           "psychic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "concentration"
+         },
+         {
+          "type": "state",
+          "name": "court_of_the_empty_horizon",
+          "applies_to": "self",
+          "duration": "concentration",
+          "free_use": [
+           {
+            "of": [
+             "Empty Step"
+            ],
+            "once": "turn",
+            "costless": true,
+            "keep_economy": true
+           }
+          ],
+          "label": "Court of the Empty Horizon: one Empty Step each turn costs nothing"
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "duration": "concentration",
+          "difficult": "hostile",
+          "triggers": [
+           {
+            "on": [
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "save",
+              "applies_to": "enemies_in_area",
+              "ability": "con",
+              "dc": "technique_save_dc",
+              "on_fail": [
+               {
+                "type": "choose_effects",
+                "name": "Court of the Empty Horizon",
+                "count": 1,
+                "result": "failed its Constitution saving throw",
+                "options": [
+                 {
+                  "label": "4d8 Force, Necrotic, or Psychic damage",
+                  "effects": [
+                   {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                     "count": 4,
+                     "sides": 8
+                    },
+                    "damage_types": [
+                     "force",
+                     "necrotic",
+                     "psychic"
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "label": "No Reactions until the start of its next turn",
+                  "effects": [
+                   {
+                    "type": "reaction_denied",
+                    "applies_to": "target",
+                    "expires_on": "START_OF_TARGET_NEXT_TURN"
+                   }
+                  ]
+                 },
+                 {
+                  "label": "No HP recovery until the start of its next turn",
+                  "effects": [
+                   {
+                    "type": "healing_reduction",
+                    "amount": "none",
+                    "applies_to": "target",
+                    "expires_on": "START_OF_TARGET_NEXT_TURN"
+                   }
+                  ]
+                 },
+                 {
+                  "label": "Hollowed until the start of your next turn",
+                  "effects": [
+                   {
+                    "type": "condition",
+                    "condition": "hollowed",
+                    "applies_to": "target",
+                    "duration": "until_start_of_your_next_turn"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ],
+              "on_success": []
+             }
+            ]
+           },
+           {
+            "on": [
+             "start"
+            ],
+            "who": "ally",
+            "effects": [
+             {
+              "type": "temp_hp",
+              "applies_to": "target",
+              "formula": "pb"
+             }
+            ]
+           }
+          ],
+          "inside": [
+           {
+            "id": "court_of_the_empty_horizon_no_temp_hp",
+            "name": "Court of the Empty Horizon",
+            "who": "hostile",
+            "rule": {
+             "temp_hp_denied": true,
+             "no_cost_reduction": true
+            },
+            "reading": "Enemies inside cannot gain Temporary Hit Points or reduce technique costs."
+           },
+           {
+            "id": "empty_horizon_allies",
+            "who": "ally",
+            "name": "Court of the Empty Horizon: allies",
+            "rule": {
+             "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+               "teleportation",
+               "banishment",
+               "forced_transformation",
+               "possession"
+              ],
+              "abilities": []
+             },
+             "damage_resistance_rules": [
+              {
+               "kind": "reduction",
+               "amount": "pb",
+               "except_damage_types": [],
+               "supernatural_area": true
+              }
+             ]
+            },
+            "reading": "Allies inside have Advantage on saves against teleportation, banishment, forced polymorph and possession, and take less damage from supernatural areas, by its maker's Proficiency Bonus.",
+            "exclude_owner": true
+           },
+           {
+            "id": "world_no_cp",
+            "who": "hostile",
+            "rule": {
+             "no_cp_regain": true
+            },
+            "reading": "Enemies inside cannot regain CP or Stamina from temporary effects."
+           }
+          ]
          }
         ]
        }
-      ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:107"
+      ]
      }
-    ]
-   },
-   "text_sha256": "ce261575369a69dd838a456b81b0c7377c6187290d1e2188a149325d42108239",
-   "automation_coverage": "CORE_WITH_RIDERS"
+    }
+   ]
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#consume_spellwork": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1670,12 +2261,15 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
-     {
-      "kind": "technique_targets",
-      "range_ft": 60
+    "trigger_events": null,
+    "trigger": null,
+    "trigger_reading": {
+     "kind": "technique_targets",
+     "range_ft": 60,
+     "where": {
+      "alone": true
      }
-    ]
+    }
    },
    "header_economy": true,
    "cost": [
@@ -1705,7 +2299,19 @@
    },
    "effects": [
     {
-     "type": "counter_technique"
+     "type": "counter_technique",
+     "against": "cost",
+     "on_success": [
+      {
+       "type": "gain_resource",
+       "resource_id": "cp",
+       "applies_to": "self",
+       "dice": {
+        "count": 1,
+        "sides": 4
+       }
+      }
+     ]
     }
    ],
    "provenance": {
@@ -1715,7 +2321,7 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "04fab847fe599d191f096c9d7470adc886fa8436fdc82757c1aaa48974f92ad5",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.combat_strokes_mobility#binding_script": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1931,6 +2537,15 @@
        "type": "deny_invisible",
        "applies_to": "target",
        "duration": "one_minute"
+      },
+      {
+       "type": "ongoing",
+       "condition": "ink_stained",
+       "condition_label": "Soul-Stained",
+       "duration": "one_minute",
+       "rule": {
+        "no_hide_near_source_ft": 60
+       }
       }
      ]
     }
@@ -1941,7 +2556,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "c79272fa4141083a9a17afa94c41dc28eba24c636530fd35d8de4a1fd5d80867",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.marks_corrections#revealing_script": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1997,7 +2612,6 @@
      "unwilling_save": {
       "ability": "dex",
       "dc": "technique_save_dc",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:39",
       "on_success": []
      },
      "effects": [
@@ -2008,8 +2622,16 @@
        "duration": {
         "kind": "hours",
         "amount": 1
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:39"
+       }
+      },
+      {
+       "type": "exposed",
+       "applies_to": "target",
+       "benefits": "invisible",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
       }
      ]
     }
@@ -2019,7 +2641,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "c96c054b81f392274b7811e4f1af0db6a3776fb8e717ce335081e445b422886e"
+   "text_sha256": "c96c054b81f392274b7811e4f1af0db6a3776fb8e717ce335081e445b422886e",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.true_name_calligraphy": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2211,7 +2834,8 @@
     {
      "type": "teleport",
      "applies_to": "self",
-     "distance_ft": 30
+     "distance_ft": 30,
+     "where": "marked:Ink Mark"
     }
    ],
    "provenance": {
@@ -2221,7 +2845,7 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "2b1459686eac16e7aa841c03135a2ff1296af0a4bc896853671bedbe6b44ce6e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_DARK_HUNGRY_DARKNESS": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2238,9 +2862,11 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "Foes entering or starting turn inside",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -2255,31 +2881,6 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "cl",
-       "damage_types": [
-        "necrotic"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:58",
-       "origin": "model_v2"
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2"
-    },
-    {
      "type": "zone",
      "shape_spec": {
       "zone": "DARK_BASE_DARKNESS",
@@ -2291,39 +2892,58 @@
          "enter",
          "start"
         ],
+        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "con",
           "dc": "technique_save_dc",
+          "applies_to": "target",
           "on_fail": [
            {
             "type": "damage",
             "applies_to": "target",
-            "flat": 0,
-            "formula": "cl",
             "damage_types": [
              "necrotic"
             ],
-            "ability": "none",
-            "condition": "none",
-            "distance_ft": 0,
-            "on": "",
-            "duration": "instant",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:58",
-            "origin": "model_v2"
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              8
+             ],
+             [
+              5,
+              9,
+              2,
+              8
+             ],
+             [
+              10,
+              14,
+              3,
+              8
+             ],
+             [
+              15,
+              20,
+              4,
+              8
+             ]
+            ],
+            "at_least": "cl",
+            "duration": "instant"
            }
           ],
-          "on_success": [],
-          "origin": "model_v2"
+          "on_success": []
          }
         ],
         "per_round": true,
         "damage_once": true
        }
       ]
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:58"
+     }
     }
    ],
    "provenance": {
@@ -2332,7 +2952,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "572e731b5b031bbb0fc90b630ebcca3a86e7ce634d1e13b8a8ecec09c7f0fe33",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_DARK_DARKVISION": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2351,7 +2971,9 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -2371,7 +2993,49 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "b81c392d0724137936cfab28b87fad15fc423488d3f0a5f9fd780942da50f779",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DARK_MELD",
+      "tianxia.talent.dark.rapid_meld_cl_5"
+     ],
+     "options": [
+      {
+       "label": "Darkvision",
+       "effects": [
+        {
+         "type": "gain_sense",
+         "sense": "darkvision",
+         "range_ft": 60,
+         "or_add_ft": 30,
+         "applies_to": "ally"
+        }
+       ]
+      },
+      {
+       "label": "Darkvision, 120 feet (2 CP)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "gain_sense",
+         "sense": "darkvision",
+         "range_ft": 120,
+         "or_add_ft": 60,
+         "applies_to": "ally"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.dark.pure_darkness_pitch_black": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2438,7 +3102,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "3fc21861ff4a0fc8b014550f16d7b0148bf048c6baefadbbc3b4068cb274778e",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -2476,7 +3140,8 @@
     "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Darkness"
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -2491,28 +3156,51 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "poisoned",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:56",
-       "origin": "model"
-      }
-     ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:56",
-     "origin": "parser"
+     "type": "zone",
+     "shape_spec": {
+      "zone": "DARK_BASE_DARKNESS",
+      "triggers": [
+       {
+        "id": "black_lung",
+        "name": "Black Lung",
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "poisoned",
+            "applies_to": "target",
+            "expires_on": "UNTIL_REMOVED",
+            "condition_data": {
+             "lasts_inside": "darkness"
+            }
+           },
+           {
+            "type": "condition",
+            "condition": "black_lung",
+            "applies_to": "target",
+            "expires_on": "UNTIL_REMOVED",
+            "condition_data": {
+             "lasts_inside": "darkness",
+             "label": "Black Lung: a Constitution save to use an ability that needs its voice"
+            }
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
     }
    ],
    "provenance": {
@@ -2520,53 +3208,42 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Darkness"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Darkness",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "creatures_in_area",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "con",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:56",
-      "origin": "model_v2",
-      "on_fail": [
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "poisoned",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "special",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:56",
-        "origin": "model_v2"
+   "modifier": null,
+   "text_sha256": "8fda8f11281def576ec802c2f18fa3ed5f7be3fa48972d31ffebace687f23884",
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Black Lung",
+     "free": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When a creature poisoned by Black Lung speaks an incantation",
+      "trigger_reading": {
+       "kind": "technique_used",
+       "where": {
+        "by": "enemy",
+        "actor": "black_lung",
+        "voice": true
        }
-      ],
-      "on_success": []
-     }
-    ]
-   },
-   "text_sha256": "8fda8f11281def576ec802c2f18fa3ed5f7be3fa48972d31ffebace687f23884"
+      }
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "fail_act",
+         "of": "technique"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.dark.darkness_augments_utility#greater_darkness": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2696,7 +3373,7 @@
     "effects": []
    },
    "text_sha256": "8492becb0593ddf3777d025c28c3f3619b97fd7518b172e4a9858d8caee34efc",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dark.darkness_augments_utility#wall_of_darkness": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2776,72 +3453,87 @@
    "use_limit": null,
    "range": null,
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "creature",
+    "relation": "enemy",
+    "requires_condition": "inside darkness"
+   },
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "choose_effects",
-     "name": "Tenebrous Legerdemain",
-     "result": "choose how to pull a held weapon away",
-     "options": [
-      {
-       "label": "Ranged Cultivation Attack",
-       "effects": [
-        {
-         "type": "attack",
-         "attack_kind": "cultivation_ranged",
-         "count": 1,
-         "on_hit": [],
-         "on_miss": []
-        }
-       ]
-      },
-      {
-       "label": "Dexterity (Sleight of Hand) contest",
-       "effects": [
-        {
-         "type": "contest_against",
-         "actor_check": {
-          "kind": "check",
-          "ability": "DEX",
-          "skill": "Sleight of Hand",
-          "label": "Dexterity (Sleight of Hand)"
-         },
-         "target_check": {
-          "options": [
-           {
-            "kind": "check",
-            "ability": "STR",
-            "skill": "Athletics",
-            "label": "Strength (Athletics)"
-           },
-           {
-            "kind": "check",
-            "ability": "DEX",
-            "skill": "Acrobatics",
-            "label": "Dexterity (Acrobatics)"
-           }
-          ]
-         },
-         "on_success": [],
-         "on_fail": []
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "52851f4aa67c89ea3f789612145d7e4918c5a6e4dda34eb084c34d30d87c505c",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Ranged Cultivation Attack",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "condition",
+         "condition": "disarmed",
+         "applies_to": "target",
+         "lands_inside": "darkness"
+        }
+       ],
+       "on_miss": [],
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "label": "Dexterity (Sleight of Hand) contest",
+     "effects": [
+      {
+       "type": "contest_against",
+       "actor_check": {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Sleight of Hand",
+        "label": "Dexterity (Sleight of Hand)"
+       },
+       "target_check": {
+        "options": [
+         {
+          "kind": "check",
+          "ability": "STR",
+          "skill": "Athletics",
+          "label": "Strength (Athletics)"
+         },
+         {
+          "kind": "check",
+          "ability": "DEX",
+          "skill": "Acrobatics",
+          "label": "Dexterity (Acrobatics)"
+         }
+        ]
+       },
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "disarmed",
+         "applies_to": "target",
+         "lands_inside": "darkness"
+        }
+       ],
+       "on_fail": [],
+       "applies_to": "target",
+       "harmful": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.brute.sovereign_weight_incarnation_sovereign_form": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2942,6 +3634,66 @@
      "steps": 0,
      "functional_steps": 2,
      "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "collided",
+     "by": "self",
+     "of": [
+      "shove"
+     ],
+     "while": "sovereign_weight_incarnation",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "both",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "damage_types": [
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "damage",
+       "applies_to": "both",
+       "dice": {
+        "count": 1,
+        "count_formula": "squares_left",
+        "sides": 6
+       },
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "max_cl": 9
+      },
+      {
+       "type": "damage",
+       "applies_to": "both",
+       "dice": {
+        "count": 1,
+        "count_formula": "squares_left",
+        "sides": 8
+       },
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "min_cl": 10
+      },
+      {
+       "type": "damage",
+       "applies_to": "both",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "bludgeoning",
+        "force"
+       ]
+      }
+     ]
     }
    ],
    "provenance": {
@@ -3026,8 +3778,8 @@
           "flat": 0,
           "formula": "key_ability_modifier",
           "damage_types": [
-           "bludgeoning",
-           "force"
+           "force",
+           "bludgeoning"
           ],
           "ability": "none",
           "condition": "none",
@@ -3188,9 +3940,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When Hammer creates an Impact Collision",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -3203,115 +3958,87 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "collided",
+     "by": "self",
+     "of": [
+      "shove"
+     ],
+     "self": "focused",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Crushing Collision",
+       "count": 1,
+       "options": [
+        {
+         "label": "The shoved creature is Dazed (Constitution save)",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "brute_dazed",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "The struck creature falls Prone (Strength save)",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "collided_creature",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "+PB damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "both",
+           "flat": 0,
+           "formula": "pb",
+           "damage_types": [
+            "bludgeoning"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Hammer"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Collision",
-    "precondition": "",
-    "effects": [],
-    "options": [
-     {
-      "label": "Shoved foe saves (Constitution) or is Dazed",
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "con",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:86",
-        "on_fail": [
-         {
-          "type": "condition",
-          "condition": "brute_dazed",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:86"
-         }
-        ],
-        "on_success": [],
-        "origin": "model_options"
-       }
-      ]
-     },
-     {
-      "label": "Collided foe saves (Strength) or falls Prone",
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "str",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:86",
-        "on_fail": [
-         {
-          "type": "condition",
-          "applies_to": "target",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "prone",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "instant",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:86"
-         }
-        ],
-        "origin": "model_options"
-       }
-      ]
-     },
-     {
-      "label": "Add +PB damage",
-      "effects": [
-       {
-        "type": "extra_damage",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "pb",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:86",
-        "origin": "model_options"
-       }
-      ]
-     },
-     {
-      "label": "Shatter an unsecured object",
-      "effects": []
-     }
-    ]
-   },
-   "text_sha256": "9609c71fb91d6aea0be31b36b20bde058e2bff377c88e9e033b8d5bae27c2349"
+   "modifier": null,
+   "text_sha256": "9609c71fb91d6aea0be31b36b20bde058e2bff377c88e9e033b8d5bae27c2349",
+   "automation_coverage": "FULL"
   },
   "TAL_BRUTE_DOMINOES": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3328,9 +4055,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a shove pushes a creature into another creature",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -3345,48 +4075,51 @@
    },
    "effects": [
     {
-     "type": "contest_against",
-     "applies_to": "target",
-     "harmful": true,
-     "actor_check": {
-      "kind": "check",
-      "ability": "STR",
-      "skill": "Athletics",
-      "label": "Strength (Athletics)"
-     },
-     "target_check": {
-      "options": [
-       {
+     "type": "on_event",
+     "event": "collided",
+     "by": "self",
+     "of": [
+      "shove"
+     ],
+     "about": "struck",
+     "limit": "none",
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
         "kind": "check",
         "ability": "STR",
         "skill": "Athletics",
         "label": "Strength (Athletics)"
        },
-       {
-        "kind": "check",
-        "ability": "DEX",
-        "skill": "Acrobatics",
-        "label": "Dexterity (Acrobatics)"
-       }
-      ]
-     },
-     "on_success": [
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "prone",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:52",
-       "origin": "model_v2"
+       "target_check": {
+        "options": [
+         {
+          "kind": "check",
+          "ability": "STR",
+          "skill": "Athletics",
+          "label": "Strength (Athletics)"
+         },
+         {
+          "kind": "check",
+          "ability": "DEX",
+          "skill": "Acrobatics",
+          "label": "Dexterity (Acrobatics)"
+         }
+        ]
+       },
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ],
+       "on_fail": []
       }
-     ],
-     "on_fail": []
+     ]
     }
    ],
    "provenance": {
@@ -3395,7 +4128,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "12061f8e29e841562302785dbd7e82ee8a232898f9a9c2c82335bdc9b86429d0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#battlefield_bowling": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3411,10 +4144,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When Dominoes triggers",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Dominoes"
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -3423,71 +4158,13 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "contest_against",
-     "applies_to": "target",
-     "harmful": true,
-     "actor_check": {
-      "kind": "check",
-      "ability": "STR",
-      "skill": "Athletics",
-      "label": "Strength (Athletics)"
-     },
-     "target_check": {
-      "options": [
-       {
-        "kind": "check",
-        "ability": "STR",
-        "skill": "Athletics",
-        "label": "Strength (Athletics)"
-       },
-       {
-        "kind": "check",
-        "ability": "DEX",
-        "skill": "Acrobatics",
-        "label": "Dexterity (Acrobatics)"
-       }
-      ]
-     },
-     "on_success": [
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "prone",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:88",
-       "origin": "model"
-      }
-     ],
-     "on_fail": []
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Dominoes"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Collision",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "c47bf33068b948cab131d315817ca21a2c1aa70185dd82351140e37ce16cfcd3",
    "automation_coverage": "CORE_WITH_RIDERS"
   },
@@ -3505,9 +4182,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "After damaging a creature with a melee attack",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -3520,14 +4200,50 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "effects": [
+      {
+       "type": "state",
+       "name": "follow_through",
+       "label": "Follow-Through: Brutal Shove as a Bonus Action",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "725c36b5de293e14231126a8868a8e4bf558a06ee7c35b86633120a886dcc605",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Shove"
+   ],
+   "while_active": [
+    {
+     "name": "Brutal Shove",
+     "state": "follow_through",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "reach",
+      "feet": 5
+     },
+     "effects": [
+      {
+       "type": "same_effects",
+       "of": "BRUTE_BASE_BRUTAL_SHOVE"
+      }
+     ]
+    }
+   ]
   },
   "TAL_BRUTE_DIZZY_SPIN": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3558,38 +4274,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "attack rolls and ability checks",
-       "duration": "target_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:43",
-       "origin": "model_v2"
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
@@ -3598,35 +4283,45 @@
     ],
     "scope": "named",
     "when": "success",
-    "optional": true,
     "limit": "none",
-    "group": "Manhandle",
     "precondition": "",
     "effects": [
      {
       "type": "save",
       "ability": "con",
+      "dc": "technique_save_dc",
       "applies_to": "target",
       "on_fail": [
        {
-        "roll_target": {
-         "kind": "attack",
-         "preview": {
-          "kind": "attack",
-          "group": "attack"
-         }
-        },
         "type": "disadvantage",
         "applies_to": "target",
-        "on": "attack rolls and ability checks",
-        "duration": "target_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:43"
+        "roll_target": {
+         "kind": "attack"
+        },
+        "duration": "target_next_turn"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "STR",
+          "DEX",
+          "CON",
+          "INT",
+          "WIS",
+          "CHA"
+         ]
+        },
+        "duration": "target_next_turn"
        }
       ],
-      "on_success": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:43"
+      "on_success": []
      }
-    ]
+    ],
+    "group": "Manhandle",
+    "optional": true
    },
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -3634,7 +4329,10 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "a035b72df55f0704749c5ae45e0d5722b0e6e92529369c8f421d299782aa03fd",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Manhandle"
+   ]
   },
   "TAL_BRUTE_MOUNTAIN_MOVING_PALM": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4138,7 +4836,7 @@
     "text_sha256": "6b669f4fd27a71b9ccc378949f580a30ef9e908edf0813ffa4dddd91099cf280"
    },
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
@@ -4164,7 +4862,36 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "6b669f4fd27a71b9ccc378949f580a30ef9e908edf0813ffa4dddd91099cf280",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "name": "Persistent",
+    "targets": [
+     "Aegis"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Augment",
+    "precondition": "",
+    "extra_cp": 2,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Persistent Aegis",
+      "applies_to": "ally",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ],
+    "duration": {
+     "concentration": false
+    }
+   }
   },
   "tianxia.talent.protection.energy_resistance_aegis_or_ward": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4623,12 +5350,21 @@
     "economy": "reaction",
     "trigger": "Protected ally takes attack damage",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "ally_hit",
+     "requires_mark": "Persistent Aegis",
+     "mark_on": "subject",
+     "range_ft": 300
+    }
    },
    "header_economy": false,
    "cost": [],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 300
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -4641,6 +5377,7 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
+     "applies_to": "attacker",
      "on_fail": [
       {
        "type": "damage",
@@ -4648,6 +5385,10 @@
        "damage_types": [
         "psychic"
        ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
        "dice_by_cl": [
         [
          1,
@@ -4669,15 +5410,11 @@
         ],
         [
          17,
-         20,
+         40,
          8,
          8
         ]
        ],
-       "dice": {
-        "count": 2,
-        "sides": 8
-       },
        "formula": "key_ability_modifier"
       }
      ],
@@ -4686,8 +5423,13 @@
        "type": "half_damage",
        "applies_to": "attacker"
       }
-     ],
-     "applies_to": "attacker"
+     ]
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Persistent Aegis",
+     "applies_to": "ally",
+     "whole": true
     }
    ],
    "provenance": {
@@ -4696,7 +5438,69 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "7da677c8ac664782defd57375825ffb8ab569335d1a264e733c866e67796d0fa",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_AEGIS"
+     ],
+     "options": [
+      {
+       "label": "Punishment",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Punishing Aegis",
+         "applies_to": "ally",
+         "duration": {
+          "kind": "concentration"
+         }
+        }
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "hit",
+       "by": "enemy",
+       "on": "team",
+       "subject": "marked punishing aegis",
+       "to": "actor",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic"
+         ],
+         "dice_by_cl": [
+          [
+           5,
+           10,
+           1,
+           6
+          ],
+          [
+           11,
+           16,
+           2,
+           6
+          ],
+          [
+           17,
+           40,
+           3,
+           6
+          ]
+         ],
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.protection.luck_succor": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4713,14 +5517,17 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "A protected creature makes a saving throw",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
    "header_economy": false,
    "cost": [],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 300
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -4735,7 +5542,16 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "20fae991e99e1ebff553b071a90cfe667a6818b54a5be35fd453930bc1c5b37a",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.protection.luck_succor"
+     ],
+     "from_cl": 10,
+     "plus": "pb"
+    }
+   ]
   },
   "tianxia.talent.protection.absolute_adaptation_anti_magic_sanctuary#sanctuary_without_borders": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4970,7 +5786,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "47e6b2da7572e68268650e67a0e843f5caa9b2b4f5fbf6aebce4e9f5300b3bfa",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": null,
    "options": [],
    "upgrades": [
@@ -5032,7 +5848,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "cd0db0fefd27987cf91f07b82e0a3c00039d8ed4f94be7c0fd4928bf382f0d77",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": null,
    "options": [],
    "upgrades": [
@@ -5157,9 +5973,48 @@
      "name": "empty_road_was_never_empty",
      "applies_to": "self",
      "duration": "one_minute",
-     "label": "The Empty Road Was Never Empty: when an enemy triggers a trap in the court, chain-snap 1 more trap and make 1 free Opportunist attack (once a round)",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:108",
-     "origin": "reviewed"
+     "label": "The Empty Road Was Never Empty"
+    },
+    {
+     "type": "set_traps",
+     "count": "pb",
+     "within_ft": 60,
+     "layered": true,
+     "beyond_limit": true,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "damage_types": [
+        "piercing",
+        "force"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "trap_triggered",
+     "by": "self",
+     "while": "empty_road_was_never_empty",
+     "within_ft": 60,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "spring_trap"
+      },
+      {
+       "type": "attack",
+       "attack_kind": "weapon",
+       "count": 1,
+       "on_hit": [],
+       "on_miss": []
+      }
+     ]
     }
    ],
    "provenance": {
@@ -5168,7 +6023,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "aef69fdcc6843a028e98e75335f5844879fc8bf05cbef56b5d7225acddc7fd23",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.sovereign_mechanism_warfare#the_route_was_chosen_already": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5185,9 +6040,11 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When Initiative is rolled",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -5200,14 +6057,28 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "any",
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "set_traps",
+       "count": "pb",
+       "within_ft": 60
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "491d3ebc88d89561b8eb3b9a30e4157d2163778cb8835eff22d8dee45e5aece5",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.sovereign_mechanism_warfare#hundred_mechanism_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5224,9 +6095,11 @@
    },
    "activation": {
     "economy": "action",
-    "trigger": "When you expend Martial Focus to set one trap as an Action",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [
@@ -5238,7 +6111,9 @@
     ]
    ],
    "use_limit": "once_per_short_rest",
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -5246,14 +6121,20 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "set_traps",
+     "count": 3,
+     "within_ft": 5
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "07c3065b332183a3c91577cd8604660f5037c768244110b5f498f4cd62025a21",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_launcher": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5269,15 +6150,19 @@
     "text_sha256": "e91f52c0b1afb488e36c21d96a84444ee6b4450ed8d03bc1324fdcb248179d41"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "When you set a combat trap as an Action",
+    "economy": "bonus_action",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -5285,7 +6170,24 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "trap_launcher",
+     "applies_to": "self",
+     "duration": "until_end_of_current_turn",
+     "label": "Trap Launcher: your traps fly as far as your ranged weapon shoots",
+     "range_for": {
+      "TRAP_BASE_DART_MECHANISM": "ranged_weapon",
+      "TRAP_BASE_TRIPWIRE": "ranged_weapon",
+      "tianxia.talent.trap.net_dart_or_snare": "ranged_weapon",
+      "tianxia.talent.trap.noose_snare": "ranged_weapon",
+      "tianxia.talent.trap.flash_trap_snare": "ranged_weapon",
+      "tianxia.talent.trap.terrain_trap_snare": "ranged_weapon",
+      "tianxia.talent.trap.alarm_trap_snare": "ranged_weapon"
+     }
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5293,7 +6195,7 @@
    "structure_source": "model_v2",
    "text_sha256": "e91f52c0b1afb488e36c21d96a84444ee6b4450ed8d03bc1324fdcb248179d41",
    "prerequisite": "CL 5+",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.combat_rigging_launchers_chained_triggers": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5310,19 +6212,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you take the Disengage Action",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
-   "cost": [
-    [
-     {
-      "resource": "martial_focus",
-      "amount": 1
-     }
-    ]
-   ],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -5339,7 +6236,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "ef1b7b318d294dcf7791c1c0e7e4123f940828ab1acdcedcfea505d5ddb634fb",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.core_rigging_arts#pursuit_lattice": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5356,10 +6253,11 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Stop, Drop, and Control",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Stop, Drop, and Control"
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -5378,22 +6276,39 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Stop, Drop, and Control"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "19d6334e3974f71167078ac9774b8852e4bf32a2426b1b5a8fe83aaaacbdfe1d",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#stop_drop_and_control"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "drop_a_trap",
+       "declares_only": true,
+       "applies_to": "self",
+       "free_use": [
+        {
+         "of": [
+          "Dart Mechanism",
+          "Tripwire",
+          "Net",
+          "Noose",
+          "Flash Trap",
+          "Terrain Trap",
+          "Alarm Trap"
+         ],
+         "once": "turn",
+         "costless": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.trap.sovereign_mechanism_warfare#trap_within_the_trap": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5410,10 +6325,11 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When False Trigger produces its warning sound",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "False Trigger"
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -5426,43 +6342,26 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "trap_clicked",
+     "by": "self",
+     "effects": [
+      {
+       "type": "copy_trap"
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "False Trigger"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "zone",
-      "applies_to": "creatures_in_area",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 5,
-      "on": "",
-      "duration": "one_minute",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:101",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "e344ddcf3bda622a17ebdda1bfb06b8f44e827dc6c62e37240aab21efd92fad7",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.opportunist_reaction": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5479,9 +6378,16 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature you can perceive triggers one of your traps within your weapon’s legal range",
+    "trigger": "A creature sets off one of your traps",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "trap_triggered",
+     "where": {
+      "by": "self"
+     }
+    }
    },
    "header_economy": true,
    "cost": [],
@@ -5497,11 +6403,10 @@
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "cultivation_melee",
+     "attack_kind": "weapon",
      "count": 1,
      "on_hit": [],
-     "on_miss": [],
-     "origin": "model_v2"
+     "on_miss": []
     }
    ],
    "provenance": {
@@ -5510,7 +6415,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "28db299de7e5be7032e0319e6c755159282c58f73b8fe8732830cebbe8ee0f07",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "modifier": null
   },
   "tianxia.talent.trap.core_rigging_arts#prepared_escape_route": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5527,9 +6433,14 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "Whenever any trap triggers within 30 feet",
+    "trigger": "A trap goes off within 30 feet",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "trap_triggered",
+     "range_ft": 30
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -5544,12 +6455,10 @@
    },
    "effects": [
     {
-     "type": "reaction_move",
-     "distance_ft": "half_speed",
-     "direction": "away",
+     "type": "movement",
      "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:91",
-     "origin": "reviewed"
+     "distance_ft": "half_speed",
+     "no_opportunity_attacks": true
     }
    ],
    "provenance": {
@@ -5558,7 +6467,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "e34722fe46d9fb226b976782cf07f00d059d914e7c42260d88f8c96f12fe628b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "modifier": null
   },
   "tianxia.talent.trap.remote_trigger_trigger_reaction_within_30_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5575,9 +6485,14 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "when any foe approaches within 30 feet",
+    "trigger": "An enemy comes within 30 feet",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "enters_range",
+     "range_ft": 30
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -5592,22 +6507,7 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:55",
-     "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:55",
-     "origin": "parser"
+     "type": "spring_trap"
     }
    ],
    "provenance": {
@@ -5615,36 +6515,49 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_save",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "roll_target": null,
-      "type": "disadvantage",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "dex",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "saving throw",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:55",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "acb3abebb532679d31afa7045c54dfc8d4d7ca1fa3b65e887f5c56b74c730e35",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Remote Trigger: spoil its save",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy within 30 feet makes a Dexterity save against your trap",
+      "trigger_reading": {
+       "kind": "creature_d20",
+       "rolls": [
+        "save"
+       ],
+       "save_abilities": [
+        "dex"
+       ],
+       "range_ft": 30,
+       "where": {
+        "of": [
+         "TRAP_BASE_DART_MECHANISM",
+         "TRAP_BASE_TRIPWIRE",
+         "tianxia.talent.trap.net_dart_or_snare",
+         "tianxia.talent.trap.noose_snare",
+         "tianxia.talent.trap.flash_trap_snare",
+         "tianxia.talent.trap.terrain_trap_snare",
+         "tianxia.talent.trap.alarm_trap_snare"
+        ]
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save"
+       },
+       "on": "the save"
+      }
+     ]
+    }
+   ]
   },
   "PROTECTION_BASE_BARRIER_WARD": {
    "text_sha256": "ea260b105679fdfa0bdcecce179612306aee3b06c6cbdcd760ccd006001cdb5a",
@@ -5748,6 +6661,48 @@
      "type": "gain_sense",
      "sense": "truesight",
      "range_ft": 60
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "area": {
+      "shape": "emanation",
+      "size_ft": 30,
+      "centered_on_self": true
+     },
+     "name": "Darkness",
+     "talents": [
+      "Pure Darkness"
+     ],
+     "obscured": "heavy",
+     "visual": {
+      "darkness": true,
+      "material": "darkness",
+      "obscured": "heavy"
+     },
+     "follows_owner": true,
+     "team_sees": true,
+     "inside": [
+      {
+       "id": "darkness:pure",
+       "name": "Pure Darkness",
+       "who": "any",
+       "rule": {},
+       "muffles": true,
+       "reading": "Wisdom (Perception) checks relying on hearing have Disadvantage."
+      },
+      {
+       "id": "night_sovereign",
+       "name": "Night-Sovereign",
+       "who": "ally",
+       "rule": {
+        "unharmed_by": [
+         "darkness"
+        ]
+       },
+       "reading": "The caster's Darkness neither harms nor hinders it."
+      }
+     ]
     }
    ],
    "options": null,
@@ -5776,7 +6731,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5807,7 +6762,12 @@
       ]
      }
     }
-   ]
+   ],
+   "zone_pair": {
+    "zone": "DARK_BASE_DARKNESS",
+    "any": true,
+    "while": "night_sovereign_incarnation"
+   }
   }
  }
 }

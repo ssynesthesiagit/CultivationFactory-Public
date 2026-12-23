@@ -23,7 +23,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.glass_heart_meridian_v0_2A.perfected_glass_heart_refraction": {
    "text_sha256": "6047359b5297363c24cfa7e88034b1723ecbee5c0bcd70970dfb36e577b52799",
@@ -34,16 +35,14 @@
      "name": "perfected_glass_heart_refraction",
      "label": "Perfected Glass Heart Refraction",
      "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2742"
+     "duration": "one_minute"
     },
     {
      "type": "gain_resource",
      "applies_to": "self",
      "flat": 1,
      "formula": "none",
-     "resource_id": "resource:foundation.glass_reflection",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2742"
+     "resource_id": "resource:foundation.glass_reflection"
     },
     {
      "roll_target": {
@@ -62,8 +61,38 @@
      "type": "advantage",
      "applies_to": "self",
      "on": "Saving throws against being Charmed or Frightened and against illusions",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2742"
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "spent": "resource:foundation.glass_reflection",
+     "limit": "once_per_round",
+     "while": "perfected_glass_heart_refraction",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "range_ft": 30,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "radiant"
+         ]
+        },
+        {
+         "type": "deny_invisible",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
     }
    ],
    "duration": {
@@ -92,7 +121,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

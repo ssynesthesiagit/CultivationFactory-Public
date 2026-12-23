@@ -13,7 +13,7 @@ and its use limits, and the ordinary reduction composes with it.
 
 
 def effective(engine, actor, source_id, listed_costs, reduced_costs=None):
-    from .cost_reductions import apply
+    from .cost_reductions import apply, next_cut
 
     listed = tuple(listed_costs)
     proposed = listed if reduced_costs is None else tuple(reduced_costs)
@@ -24,7 +24,12 @@ def effective(engine, actor, source_id, listed_costs, reduced_costs=None):
     # here so every native and plug-in quote (availability and payment alike) agrees,
     # including a proposal the caller has already discounted itself.
     # No engine discount, surcharge or floor provider remains (STRIPALL).
-    return apply(actor, proposed)
+    quoted = apply(actor, proposed)
+    cut = next_cut(engine, actor, source_id)
+    if cut is None:
+        return quoted
+    from .typed_executor import CP_POOLS
+    return tuple((rid, max(min(amount, cut[1]["minimum"]), amount - cut[1]["amount"]) if rid in CP_POOLS else amount) for rid, amount in quoted)
 
 
 def permitted_refund(engine, actor, source_id, listed_costs, resource, refund, *, refund_source=None):

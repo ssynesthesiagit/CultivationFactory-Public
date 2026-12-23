@@ -2,16 +2,14 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.dao-guard-veteran": {
-   "text_sha256": "7d96ee3a030956c30cf41be3ea6d6b42aa109d23eecbaea2b1e851eb7be8bca5",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -23,20 +21,100 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "7d96ee3a030956c30cf41be3ea6d6b42aa109d23eecbaea2b1e851eb7be8bca5",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.sabers.guard_cutting_parry_parry_reaction_when_hit_in_melee_0_cp"
+     ],
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "flat": 2
+      }
+     ]
+    }
+   ]
   },
   "insight.dragon-pearl-heart": {
-   "text_sha256": "976494852274387c6b09765d587808e36d19011b75f8e1599751b1dca60f64a7",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "types": [
+      "lightning",
+      "thunder"
+     ],
+     "of": [
+      "tianxia.subpath.body.ryujin.feature.dragon_s_breath",
+      "tianxia.subpath.body.ryujin.feature.dragon_s_roar",
+      "tianxia.subpath.body.ryujin.feature.storm_step",
+      "tianxia.subpath.body.ryujin.feature.ryujin_ascendant_form"
+     ],
+     "limit": "once_per_scene",
+     "optional": true,
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Dragon-Pearl Release",
+       "count": 1,
+       "allow_decline": true,
+       "result": "",
+       "options": [
+        {
+         "label": "Regain 2 Stamina",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.stamina",
+           "flat": 2
+          }
+         ]
+        },
+        {
+         "label": "Fly 30 feet until the end of the turn",
+         "effects": [
+          {
+           "type": "general_flight",
+           "applies_to": "self",
+           "speed_ft": 30,
+           "duration": {
+            "kind": "rounds",
+            "amount": 1
+           },
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Push it 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -48,28 +126,13 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "976494852274387c6b09765d587808e36d19011b75f8e1599751b1dca60f64a7",
+   "automation_coverage": "FULL"
   },
   "insight.cut-the-snare": {
-   "effects": [
-    {
-     "type": "end_effect",
-     "applies_to": "self",
-     "conditions": [
-      "grappled",
-      "restrained"
-     ],
-     "select": "any",
-     "count": 1,
-     "choose_instance": true,
-     "check": {
-      "name": "Cultivation Check"
-     },
-     "on_success": "end",
-     "use_kept_on_failure": true
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -91,10 +154,76 @@
    },
    "target": null,
    "after": null,
-   "options": null,
+   "options": [
+    {
+     "label": "Cultivation Check",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "grappled",
+        "restrained"
+       ],
+       "select": "any",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Cultivation Check"
+       },
+       "on_success": "end",
+       "use_kept_on_failure": true
+      }
+     ]
+    },
+    {
+     "label": "Strength Check",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "grappled",
+        "restrained"
+       ],
+       "select": "any",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Strength Check",
+        "ability": "STR"
+       },
+       "on_success": "end",
+       "use_kept_on_failure": true
+      }
+     ]
+    },
+    {
+     "label": "Dexterity Check",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "grappled",
+        "restrained"
+       ],
+       "select": "any",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Dexterity Check",
+        "ability": "DEX"
+       },
+       "on_success": "end",
+       "use_kept_on_failure": true
+      }
+     ]
+    }
+   ],
    "min_cp_cost": null,
    "text_sha256": "3e0129d07246a990e85cd2ac81a26ff19878c7d31a7ec0081b9368b8faef68ba",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.dual-mandate-adept": {
    "text_sha256": "294c42a0602ef7783450450660a296c1341cc9ffb65fa9f7cc77bee3ab36fa2c",

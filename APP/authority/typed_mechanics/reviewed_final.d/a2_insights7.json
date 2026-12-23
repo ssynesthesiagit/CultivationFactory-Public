@@ -2,57 +2,73 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.shield-breaking-eye": {
-   "text_sha256": "fd982e435459c003313cbdba5dc1b50c353f384f106e71afa9d5116a8eab1d44",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "fd982e435459c003313cbdba5dc1b50c353f384f106e71afa9d5116a8eab1d44",
+   "automation_coverage": "FULL"
   },
   "insight.red-execution-discipline": {
-   "text_sha256": "53e8f25f4631c7b211c2428a968247e76600855d9631c9f76d69f7c5e73417a6",
-   "activation": {
-    "economy": "no_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed_final",
-    "trigger_reading": [
-     {
-      "kind": "any_drop_to_zero",
-      "where": {
-       "on": "enemy"
-      },
-      "requires_mark": "Execution Mark"
-     }
-    ]
-   },
    "effects": [
     {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "resource_id": "resource:core.martial_focus",
-     "flat": 1
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "on": "enemy",
+     "mark": "Execution Mark",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "on": "enemy",
+     "mark": "Execution Mark",
+     "condition": "invisible",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed",
+    "trigger_reading": null,
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_events": null
+   },
    "range": null,
    "area": null,
    "cost": [],
@@ -64,9 +80,11 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
+   "text_sha256": "53e8f25f4631c7b211c2428a968247e76600855d9631c9f76d69f7c5e73417a6",
    "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true
+   "free": null
   },
   "insight.resonance-breaker": {
    "text_sha256": "1f40c4a2eebd36a89660e825c167c2360ad564db1c1587dc8b71eb05435c7181",
@@ -94,41 +112,56 @@
    "automation_coverage": "RIDERS_ONLY"
   },
   "insight.qi-devourer": {
-   "text_sha256": "82b3fba215febd0272cd1abafad5948569e9b28071b84af096a2335c3eb0ceb4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "by": "self",
+     "on": "enemy",
+     "within_ft": 60,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "82b3fba215febd0272cd1abafad5948569e9b28071b84af096a2335c3eb0ceb4",
+   "automation_coverage": "FULL"
   },
   "insight.red-sash-pursuer": {
-   "text_sha256": "5e0905502c858fcca2ab8a1fe38b7b5b17d705efaa990b26c3a030754a2dea6e",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -140,8 +173,25 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "5e0905502c858fcca2ab8a1fe38b7b5b17d705efaa990b26c3a030754a2dea6e",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": false
+      }
+     ]
+    }
+   ]
   },
   "insight.road-and-wall-adept": {
    "text_sha256": "e94cbe9b0e953980cb26018342723712ca934f5252f1d2a771a284ead0ee6e56",
@@ -169,29 +219,29 @@
    "automation_coverage": "RIDERS_ONLY"
   },
   "insight.silent-foundation": {
-   "text_sha256": "01dae51e663374585c9ac356c15b6a22227a725c79714a76d62348fc7392cf29",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "01dae51e663374585c9ac356c15b6a22227a725c79714a76d62348fc7392cf29",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.shieldhook-adept": {
    "text_sha256": "c7025a01073a4514a3a29bcd376e1ca9e8ee360bed89ef8f890d6ca8fcfaf253",
@@ -244,16 +294,14 @@
    "automation_coverage": "RIDERS_ONLY"
   },
   "insight.refined-golden-bell": {
-   "text_sha256": "84ba3772fa804b4262b1aaa6fe1ada4dd401adf29de37b0406556679e4c177a3",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -265,108 +313,310 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "84ba3772fa804b4262b1aaa6fe1ada4dd401adf29de37b0406556679e4c177a3",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.path.body_refining.feature.core_tempering_expression#golden_bell"
+     ],
+     "options": [
+      {
+       "label": "Temporary Hit Points",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "2*pb"
+        }
+       ]
+      },
+      {
+       "label": "Advantage against forced movement and Prone",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "check",
+          "checks": [],
+          "against": [
+           "forced_movement",
+           "prone"
+          ]
+         },
+         "on": "checks against forced movement and being knocked Prone",
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Resistance to Force",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "force"
+         ],
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Reduce the first damage each round",
+       "effects": [
+        {
+         "type": "damage_reduction",
+         "applies_to": "self",
+         "formula": "pb",
+         "once_per_round": true,
+         "duration": "one_minute"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "insight.reservoir-core-refinement": {
-   "text_sha256": "080fd68bcf5553ffb3fb90f22d0055b5bf5c7ad768a5f84d7d9014f91bf8e81d",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "080fd68bcf5553ffb3fb90f22d0055b5bf5c7ad768a5f84d7d9014f91bf8e81d",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.path.qi_cultivation.feature.golden_core_form#reservoir"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "reservoir_spent",
+       "label": "Reservoir used once",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_end_of_scene"
+       }
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "state": "reservoir_spent",
+     "name": "Golden Core Reservoir (second use)",
+     "economy": "bonus_action",
+     "use_limit": "once_per_scene",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "formula": "pb+key"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "formula": "pb",
+       "min_cl": 17
+      },
+      {
+       "type": "exhaustion",
+       "applies_to": "self",
+       "amount": 1
+      }
+     ]
+    }
+   ]
   },
   "insight.restorative-circulation": {
-   "text_sha256": "8319e4ea1443edf790783d90f1ea7dd5d8b713e59452df2315f98953ae3ae4d1",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "healed",
+     "by": "self",
+     "own_turn": true,
+     "on": "team",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "states": [
+        "unwounded"
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "wounded"
+       ],
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "8319e4ea1443edf790783d90f1ea7dd5d8b713e59452df2315f98953ae3ae4d1",
+   "automation_coverage": "FULL"
   },
   "insight.shared-breath-method": {
-   "text_sha256": "a71049fc935e6e4fb454c08b4e68378923a4c0e8d676fb146bc36ebc9710973d",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "a71049fc935e6e4fb454c08b4e68378923a4c0e8d676fb146bc36ebc9710973d",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.qiweaving.feed_current_action_or_bonus_action"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "ally",
+       "formula": "pb"
+      }
+     ]
+    }
+   ]
   },
   "insight.returning-tide-body": {
-   "text_sha256": "5e72807afca140f55e5746ad4842df9256cc8275ccf9f59287b8864c36894f95",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "of": [
+      "tianxia.subpath.body.jujutsu.feature.throw"
+     ],
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.stamina",
+       "flat": 1
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "check",
+        "next": true,
+        "checks": [
+         "Athletics"
+        ]
+       },
+       "on": "your next Grapple",
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "5e72807afca140f55e5746ad4842df9256cc8275ccf9f59287b8864c36894f95",
+   "automation_coverage": "FULL"
   },
   "insight.qi-tempered-concentration": {
    "text_sha256": "f56798ade8ab8516149c7f4308c190ce746608aa19528ab4f4301ce63a8b42e4",

@@ -11,13 +11,12 @@ from .swimming import surcharge as swimming_surcharge
 
 def surcharge(engine, actor, mode="walk"):
     from .mounts import mounted_crawling_cost
+    from .typed_executor import condition_rules
 
-    value = mounted_crawling_cost(engine, actor, mode)
-    if value is None:
-        return 0
+    value = mounted_crawling_cost(engine, actor, mode) or 0
     if type(value) is not int or value < 0:
         raise ValueError("Movement step surcharges require nonnegative integer feet")
-    return value
+    return value + max((rule.get("step_extra_ft", 0) for rule in condition_rules(actor)), default=0)
 
 
 def elevation_surcharge(engine, actor, previous, destination, mode):
@@ -126,6 +125,13 @@ def choose_direction(ctx, subject, distance_ft):
     sideways = request[5] == "sideways"  # to either side of the line from the user to the creature
     directions = ({name: v for name, v in DIRECTIONS.items() if v in ((-away[1], away[0]), (away[1], -away[0]))}
                   if sideways else DIRECTIONS)
+    if isinstance(request[5], dict):  # {"from_mark": name}: away from the user or from anyone bearing that mark of theirs
+        from .typed_executor import bears_mark
+
+        guarded = [actor, *(other for other in engine.state.actors.values()
+                            if other is not subject and bears_mark(other, actor.entity_id, request[5]["from_mark"]))]
+        lines = [((here.x > one.position.x) - (here.x < one.position.x), (here.y > one.position.y) - (here.y < one.position.y)) for one in guarded]
+        directions = {name: v for name, v in DIRECTIONS.items() if v in lines}
     options = []
     for name, (dx, dy) in directions.items():
         x, y = here.x + dx, here.y + dy

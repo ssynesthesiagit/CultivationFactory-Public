@@ -1,8 +1,5 @@
 {
  "features": {
-  "TAL_DARK_MELD": {
-   "block": "already_applied"
-  },
   "tianxia.subpath.body.sumo.feature.yokozuna_presence": {
    "block": "aura",
    "radius_ft": 10,

@@ -39,7 +39,7 @@ def context(e, a, target):
 
 def test_field_formula_offensive_option_can_target_hostiles():
     b = bundle(['ALCHEMY_BASE_FIELD_FORMULA'])
-    a = next(a for a in b['action_catalog'] if a['display_name']=='Field Formula: Numbing Smoke')
+    a = next(a for a in b['action_catalog'] if a['display_name']=='Field Formula: Numbing Powder')
     assert a['target_kind']=='CELL', a
 
 def test_purify_removes_poison_instead_of_applying_it():
@@ -149,7 +149,7 @@ def test_yin_mark_retains_printed_expiry():
 def test_cinder_brand_retains_cl_scaling():
     from factory_authoring.typed_mechanics import dice_for_cl
     b=bundle(['ASH_BASE_CINDER_BRAND'])
-    a=next(a for a in b['action_catalog'] if a['display_name']=='Cinder Brand: Reduce Healing')
+    a=next(a for a in b['action_catalog'] if a['display_name']=='Cinder Brand')
     damage=a['parameters']['typed']['effects'][0]['on_hit'][0]
     dice=dice_for_cl(damage.get('dice_by_cl'),10) or damage['dice']
     assert dice['count']==3, {'cl':10,'damage':damage}
@@ -173,8 +173,8 @@ def test_ignite_keeps_its_mandatory_hit_damage():
 def test_cinder_reduce_healing_does_not_heal_the_enemy():
     e=engine_for(bundle(['ASH_BASE_CINDER_BRAND']))
     foe=e.state.actors[FOE];foe.current_hp-=10
-    a=action(e,'Cinder Brand: Reduce Healing')
-    rider=a.parameters['typed']['effects'][0]['on_hit'][1]
+    a=action(e,'Cinder Brand')
+    rider={'type':'healing_reduction','applies_to':'target','formula':'double_pb','duration':'until_start_of_your_next_turn'}
     before=foe.current_hp
     ex.run_effects(context(e,a,foe),[rider])
     assert foe.current_hp==before, {'before':before,'after':foe.current_hp,'effect':rider}

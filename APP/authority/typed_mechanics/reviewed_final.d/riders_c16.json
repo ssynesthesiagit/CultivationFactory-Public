@@ -127,10 +127,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When applying one Manhandle talent",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Manhandle"
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -144,12 +146,34 @@
     "concentration": false
    },
    "effects": [],
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Brutal Shove"
+    ],
+    "scope": "named",
+    "when": "success",
+    "limit": "none",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Manhandle",
+      "group": "Manhandle",
+      "count": 2,
+      "allow_decline": true,
+      "options": []
+     }
+    ],
+    "optional": true,
+    "martial_focus": true
+   },
    "options": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "ae4f50a7ef6c7ac10e25c1c002500e831011769583ae83bd214d3933735d0eca",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_BRUTE_GREATER_BRUTE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -262,7 +286,10 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "468b8b4d3dff808918a9db87ea863b447959fa03834fb5d289d494db963544b0",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Manhandle"
+   ]
   },
   "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#mighty_hurl": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -316,35 +343,33 @@
        ],
        "scope": "named",
        "when": "success",
-       "optional": true,
        "limit": "none",
-       "group": "Manhandle",
        "precondition": "",
-       "martial_focus": true,
        "effects": [
         {
-         "type": "forced_movement",
+         "type": "directed_forced_movement",
          "applies_to": "target",
          "distance_ft": 20,
-         "direction": "away",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:87"
+         "optional_distance_ft": true
         },
         {
          "type": "save",
          "ability": "dex",
+         "dc": "technique_save_dc",
          "applies_to": "target",
-         "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:87",
          "on_fail": [
           {
            "type": "condition",
            "condition": "prone",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:87"
+           "applies_to": "target"
           }
-         ]
+         ],
+         "on_success": []
         }
-       ]
+       ],
+       "group": "Manhandle",
+       "optional": true,
+       "martial_focus": true
       }
      }
     }
@@ -367,7 +392,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -386,7 +414,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "521bbaf3f5124194b74fee8d8b7fd1e801e6a5f1b7298c8a9adcdc25dd2b5b42",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.brute.throw_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -428,40 +456,41 @@
     ],
     "scope": "named",
     "when": "success",
-    "optional": true,
     "limit": "none",
-    "group": "Manhandle",
     "precondition": "",
-    "martial_focus": true,
     "effects": [
      {
-      "type": "forced_movement",
+      "type": "directed_forced_movement",
       "applies_to": "target",
       "distance_ft": 10,
-      "direction": "away",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:48"
+      "optional_distance_ft": true
      },
      {
       "type": "save",
       "ability": "dex",
+      "dc": "technique_save_dc",
       "applies_to": "target",
-      "on_success": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:48",
       "on_fail": [
        {
         "type": "condition",
         "condition": "prone",
-        "applies_to": "target",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:48"
+        "applies_to": "target"
        }
-      ]
+      ],
+      "on_success": []
      }
-    ]
+    ],
+    "group": "Manhandle",
+    "optional": true,
+    "martial_focus": true
    },
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "db368cdc1afa8925997d7b56e6839d65ec83d1d6f60d67e542d6b0e55fc1cedc",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Manhandle"
+   ]
   },
   "TAL_GUARDIAN_BODYGUARD": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -680,9 +709,10 @@
          "against": [
           "frightened"
          ]
-        }
+        },
+        "forced_movement_ft": -10
        },
-       "reading": "Allies inside have +1 AC and Advantage on saves against Frightened."
+       "reading": "Allies inside have +1 AC and Advantage on saves against Frightened, and are pushed and pulled 10 feet less."
       }
      ]
     },
@@ -691,14 +721,15 @@
      "applies_to": "self",
      "name": "court_of_the_unbroken_gate",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:89"
+     "rule": {
+      "forced_movement_ft": -20
+     }
     },
     {
      "type": "advantage",
      "applies_to": "self",
      "on": "saves against being Grappled, knocked Prone or Restrained",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:89",
      "roll_target": {
       "kind": "save",
       "against": [
@@ -714,7 +745,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "952d4f2f2bcb7531c48e5ef16858f3d0632d3e11d39d7fa4e3c4339973907df8",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -772,7 +803,8 @@
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "55534cbeeec666077c5f1fc98ebc594d5c7a6512426702826e57522ca0c72091"
+   "text_sha256": "55534cbeeec666077c5f1fc98ebc594d5c7a6512426702826e57522ca0c72091",
+   "automation_coverage": "FULL"
   },
   "TAL_GUARDIAN_DURABLE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -898,10 +930,19 @@
     "text_sha256": "0d3c069f8b16c7f3b603e0e4e4b8053efa3d02053459a11b713181fd63290568"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "You hit one creature with a melee weapon attack, unarmed strike, or natural weapon attack while your Held Harm Pool contains damage",
+    "economy": "no_action",
+    "trigger": "You hit with a melee attack while your Held Harm Pool holds damage",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "melee_only": true,
+     "where": {
+      "self": "deferred_damage"
+     }
+    },
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [
@@ -921,13 +962,40 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "held_harm",
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ]
+    },
+    {
+     "type": "clear_held_harm",
+     "applies_to": "self"
+    }
+   ],
    "modifier": null,
    "options": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "0d3c069f8b16c7f3b603e0e4e4b8053efa3d02053459a11b713181fd63290568",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.guardian.singularity_patrol_cl_7": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1128,7 +1196,7 @@
    },
    "activation": {
     "economy": "bonus_action",
-    "trigger": "Creating a Living Claim on yourself/armor/shield",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -1154,12 +1222,62 @@
      "type": "zone",
      "applies_to": "target",
      "distance_ft": 5,
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "origin": "reviewed",
+     "name": "Living Claim",
+     "at_once": "pb",
+     "profile": {
+      "counts_as": [
+       "living claim",
+       "sow living claim",
+       "living medium"
+      ]
+     },
+     "visual": {
+      "material": "vines"
+     },
+     "follows_owner": true
     },
     {
      "type": "temp_hp",
      "applies_to": "self",
      "formula": "pb"
+    },
+    {
+     "type": "state",
+     "name": "bark_back",
+     "label": "Bark-Back Guard: the first melee attacker takes thorns",
+     "duration": "one_minute",
+     "applies_to": "self"
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "on": "self",
+     "by": "enemy",
+     "melee": true,
+     "while": "bark_back",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "piercing"
+       ]
+      },
+      {
+       "type": "state",
+       "name": "bark_back_spent",
+       "label": "Bark-Back Guard: its thorns are spent",
+       "duration": "turn",
+       "applies_to": "self",
+       "ends": [
+        "bark_back"
+       ]
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -1167,7 +1285,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "0f18a6fab3b9832ed8383b8fa763e93ddb2a9febce9317d61938e337690221cd",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1219,7 +1337,6 @@
      "type": "zone",
      "applies_to": "enemies_in_area",
      "difficult": "hostile",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:69",
      "triggers": [
       {
        "on": [
@@ -1235,15 +1352,45 @@
          "duration": {
           "kind": "until_end_of_your_next_turn"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:69"
+         "stacking": "PB"
         }
        ]
+      },
+      {
+       "on": [
+        "enter",
+        "traverse",
+        "leave"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "damage_types": [
+          "piercing"
+         ]
+        }
+       ],
+       "id": "overgrowth_thorns",
+       "name": "Cultivated Overgrowth: thorns",
+       "is": "dashed"
       }
-     ]
+     ],
+     "name": "Cultivated Overgrowth",
+     "profile": {
+      "counts_as": "living medium"
+     },
+     "visual": {
+      "material": "vines"
+     }
     },
     {
-     "type": "select_zone_terrain_enemies",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:69"
+     "type": "select_zone_terrain_enemies"
     }
    ],
    "options": null,
@@ -1251,7 +1398,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "8007bbf6a555f775f76a58f7a0d49c8406eb3f329f668367e79d5a3bd832da2d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_VERDANT_GROWTH_FEED_THE_ROOT": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1289,7 +1436,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "6da112dfc549021a510eed29b8648a8e3e25154549c721c6bf7e9c62c8184eca",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.core_botanical_mastery#forest_remembers_the_path": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1306,10 +1453,11 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a creature with one of your Growth Marks teleports, flies, jumps, or moves through a space within 60 feet",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger_reading": null
+    "trigger_reading": null,
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -1322,48 +1470,148 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "on_event",
-     "event": "moved",
-     "by": "enemy",
-     "subject": "marked",
-     "within_ft": 60,
-     "limit": "once_per_turn",
-     "once_group": "verdant_response",
-     "effects": [
-      {
-       "type": "spend_mark",
-       "mark": "Growth Mark",
-       "applies_to": "target"
-      },
-      {
-       "type": "zone",
-       "applies_to": "target",
-       "distance_ft": 5,
-       "duration": "one_minute",
-       "zone_spec": {
-        "name": "Living Claim",
-        "shape": "cube",
-        "size_ft": 5,
-        "placed": true,
-        "color": "#7fb3d5",
-        "duration": {
-         "kind": "minutes",
-         "amount": 1,
-         "concentration": false
-        }
-       }
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "e013f93f073dab9b802bac905cc2af67410ca92df4f1b43c92013053dcd94d4b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Forest Remembers the Path: where it was",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A marked creature leaves its space",
+      "trigger_reading": {
+       "kind": "leaves_space",
+       "range_ft": 60,
+       "requires_mark": "Growth Mark"
+      }
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "verdant_response",
+       "name": "Verdant Response",
+       "per": "turn",
+       "second_while": [
+        "grove_domain",
+        "branching_answer"
+       ],
+       "different_while": "branching_answer"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Growth Mark",
+       "count": 1,
+       "within_ft": 60,
+       "or_resource": "resource:named.root_feed",
+       "free_once": "branching_answer"
+      },
+      {
+       "type": "zone",
+       "applies_to": "target",
+       "zone_spec": {
+        "name": "Living Claim",
+        "shape": "cube",
+        "size_ft": 5,
+        "center": "impact",
+        "placed": true,
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "profile": {
+         "counts_as": [
+          "living claim",
+          "sow living claim",
+          "living medium"
+         ]
+        },
+        "at_once": "pb",
+        "visual": {
+         "material": "vines"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Forest Remembers the Path: where it arrives",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A marked creature moves, flies or teleports",
+      "trigger_reading": [
+       {
+        "kind": "moved",
+        "range_ft": 60,
+        "requires_mark": "Growth Mark"
+       },
+       {
+        "kind": "teleported",
+        "range_ft": 60,
+        "requires_mark": "Growth Mark"
+       }
+      ]
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "verdant_response",
+       "name": "Verdant Response",
+       "per": "turn",
+       "second_while": [
+        "grove_domain",
+        "branching_answer"
+       ],
+       "different_while": "branching_answer"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Growth Mark",
+       "count": 1,
+       "within_ft": 60,
+       "or_resource": "resource:named.root_feed",
+       "free_once": "branching_answer"
+      },
+      {
+       "type": "zone",
+       "applies_to": "target",
+       "zone_spec": {
+        "name": "Living Claim",
+        "shape": "cube",
+        "size_ft": 5,
+        "center": "impact",
+        "placed": true,
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "profile": {
+         "counts_as": [
+          "living claim",
+          "sow living claim",
+          "living medium"
+         ]
+        },
+        "at_once": "pb",
+        "visual": {
+         "material": "vines"
+        }
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#hungry_root_drinks_the_spill": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1406,10 +1654,46 @@
      "subject": "near sow living claim",
      "effects": [
       {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "flat": 1,
-       "resource_id": "resource:named.root_feed"
+       "type": "choose_effects",
+       "name": "Hungry Root Drinks the Spill",
+       "count": 1,
+       "options": [
+        {
+         "label": "1 Root Feed on the Living Claim",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 1,
+           "resource_id": "resource:named.root_feed"
+          }
+         ]
+        },
+        {
+         "label": "1 Growth Mark on the creature (Constitution save)",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "harmful": true,
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Growth Mark",
+             "applies_to": "target",
+             "stacking": "PB",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -1436,10 +1720,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Shelter on an ally",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Shelter"
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -1458,7 +1742,34 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "9f13e78225efb13779cc0694d03eba9e1c4bb9679691b534598969aa8637fb3c",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_VERDANT_GROWTH_FEED_THE_ROOT#shelter"
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "on": "its next Constitution save against Poisoned, disease or Exhaustion",
+       "duration": "until_start_of_your_next_turn",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "CON"
+        ],
+        "against": [
+         "poisoned",
+         "disease",
+         "exhaustion"
+        ]
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.verdant_growth.reed_screen_canopy": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1475,10 +1786,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Shelter to make a space Lightly Obscured",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Shelter"
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -1496,7 +1809,59 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "6ed0a12cfd86dbff8fc14397548ec9495638575c424d64ffbcba17b2030f8c7a"
+   "text_sha256": "6ed0a12cfd86dbff8fc14397548ec9495638575c424d64ffbcba17b2030f8c7a",
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Shelter: Reed Screen",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "target": {
+      "kind": "ally"
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "verdant_response",
+       "name": "Verdant Response",
+       "per": "turn",
+       "second_while": "grove_domain"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Growth Mark",
+       "count": 1,
+       "within_ft": 60,
+       "or_resource": "resource:named.root_feed"
+      },
+      {
+       "type": "zone",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "duration": "minutes",
+       "zone_spec": {
+        "name": "Shelter brush",
+        "shape": "cube",
+        "size_ft": 5,
+        "placed": true,
+        "obscured": "light",
+        "color": "#7fb3d5",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.verdant_growth.seed_pouch_method_graft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1534,7 +1899,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "4f163496a2605540b854d176172a446d54c3833dee7a457195625caa0dc4fba2",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#shelter_grove_posture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1587,25 +1952,70 @@
         "group": "verdant_response",
         "name": "Verdant Response",
         "per": "turn",
-        "second_while": "grove_domain"
+        "second_while": [
+         "grove_domain",
+         "branching_answer"
+        ],
+        "different_while": "branching_answer"
        },
        {
         "type": "spend_mark",
         "mark": "Growth Mark",
         "count": 1,
         "within_ft": 60,
-        "or_resource": "resource:named.root_feed"
+        "or_resource": "resource:named.root_feed",
+        "free_once": "branching_answer"
        },
        {
-        "type": "ac_bonus",
-        "applies_to": "target",
-        "flat": 2,
-        "duration": "until_start_of_your_next_turn"
-       },
-       {
-        "type": "temp_hp",
-        "applies_to": "target",
-        "formula": "pb"
+        "type": "choose_effects",
+        "name": "Shelter",
+        "count": 2,
+        "options": [
+         {
+          "label": "Half Cover",
+          "effects": [
+           {
+            "type": "ac_bonus",
+            "applies_to": "target",
+            "flat": 2,
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "label": "Temporary Hit Points",
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "formula": "pb"
+           }
+          ]
+         },
+         {
+          "label": "Lightly Obscured",
+          "effects": [
+           {
+            "type": "zone",
+            "applies_to": "target",
+            "zone_spec": {
+             "name": "Shelter",
+             "shape": "cube",
+             "size_ft": 5,
+             "center": "impact",
+             "placed": true,
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             },
+             "obscured": "light",
+             "visual": {
+              "material": "vines"
+             }
+            }
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -1655,15 +2065,27 @@
      "applies_to": "target",
      "distance_ft": 5,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:36",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "name": "Living Claim",
+     "at_once": "pb",
+     "profile": {
+      "counts_as": [
+       "living claim",
+       "sow living claim",
+       "living medium"
+      ]
+     },
+     "visual": {
+      "material": "vines"
+     }
     }
    ],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "08cba0519dfc536773dbde47fe9863ea7dc0f5b03d7e25598da7a825a82eee30"
+   "text_sha256": "08cba0519dfc536773dbde47fe9863ea7dc0f5b03d7e25598da7a825a82eee30",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.staff_becomes_branch_graft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1680,9 +2102,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "Once per turn when you hit with a weapon made mostly of wood",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -1695,12 +2120,37 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "with": [
+      "staff",
+      "spear",
+      "bow"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Growth Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "stacking": "PB"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "7335f617713e8064139aa6290d2a9e850693eddb136f601a6c503253333305cb"
+   "text_sha256": "7335f617713e8064139aa6290d2a9e850693eddb136f601a6c503253333305cb",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.thorned_warning_thorn": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1739,7 +2189,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "74a0af08749df86505b01246294c18308fbfef8f6207b538b77278e9b6f119f4",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.verdant_growth.core_botanical_mastery#thorn_crown_reversal": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1755,8 +2205,8 @@
     "text_sha256": "b8a58ee25b10808208adb9201226c9c558179f4bbf12560e785f18a9ef675b78"
    },
    "activation": {
-    "economy": "reaction",
-    "trigger": "Reaction within 60 ft",
+    "economy": "passive",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type",
     "trigger_reading": {
@@ -1769,10 +2219,7 @@
    "header_economy": false,
    "cost": [],
    "use_limit": null,
-   "range": {
-    "kind": "feet",
-    "feet": 60
-   },
+   "range": null,
    "area": null,
    "target": null,
    "duration": {
@@ -1780,33 +2227,126 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "spend_mark",
-     "mark": "Growth Mark",
-     "applies_to": "attacker"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "ally",
-     "formula": "pb"
-    },
-    {
-     "type": "damage",
-     "applies_to": "attacker",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "piercing"
-     ]
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "b8a58ee25b10808208adb9201226c9c558179f4bbf12560e785f18a9ef675b78",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Thorn Crown Reversal (3 Marks)",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An ally within 60 feet is damaged by a creature bearing your Growth Marks",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "range_ft": 60,
+       "requires_mark": "Growth Mark"
+      }
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Growth Mark",
+       "count": 3,
+       "applies_to": "attacker"
+      },
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "formula": "3*pb"
+      },
+      {
+       "type": "damage",
+       "applies_to": "attacker",
+       "formula": "3*pb",
+       "damage_types": [
+        "piercing"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Thorn Crown Reversal (2 Marks)",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An ally within 60 feet is damaged by a creature bearing your Growth Marks",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "range_ft": 60,
+       "requires_mark": "Growth Mark"
+      }
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Growth Mark",
+       "count": 2,
+       "applies_to": "attacker"
+      },
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "formula": "double_pb"
+      },
+      {
+       "type": "damage",
+       "applies_to": "attacker",
+       "formula": "double_pb",
+       "damage_types": [
+        "piercing"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Thorn Crown Reversal (1 Mark)",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An ally within 60 feet is damaged by a creature bearing your Growth Marks",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "range_ft": 60,
+       "requires_mark": "Growth Mark"
+      }
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Growth Mark",
+       "count": 1,
+       "applies_to": "attacker"
+      },
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "formula": "pb"
+      },
+      {
+       "type": "damage",
+       "applies_to": "attacker",
+       "formula": "pb",
+       "damage_types": [
+        "piercing"
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#willow_bend_defense": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1823,13 +2363,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "cut forced movement by 10 feet while touching plants/soil",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
     "trigger_reading": {
      "kind": "forced_moved",
      "self_only": true
-    }
+    },
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -1848,7 +2389,57 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "dc0544750b2439caa63cc7db09c23e5786b462f4cb72e1581c80f50c2fe7badf",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+      "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round",
+      "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth",
+      "tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain"
+     ],
+     "zone": {
+      "inside": [
+       {
+        "id": "willow_bend",
+        "who": "self",
+        "name": "Willow-Bend Defense",
+        "rule": {
+         "forced_movement_ft": -10
+        },
+        "reading": "Pushes and pulls move you 10 feet less."
+       }
+      ]
+     }
+    }
+   ],
+   "answers": [
+    {
+     "name": "Willow-Bend Defense",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "You are pushed or pulled while touching living plants",
+      "trigger_reading": {
+       "kind": "forced_moved",
+       "self_only": true,
+       "where": {
+        "subject": "near living medium"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Growth Mark",
+       "applies_to": "attacker",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "stacking": "PB"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.brute.alternative_maneuvers": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1887,81 +2478,255 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "ae8402e0267d3a2a32a7c413ecf9cb0d9e0b2fc90947898e5b12504298a3250c",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "BRUTE_BASE_OVERRUN"
      ],
      "set": {
-      "effects": [
+      "options": [
        {
-        "type": "contest_against",
-        "applies_to": "target",
-        "harmful": true,
-        "actor_check": {
-         "kind": "check",
-         "ability": "STR",
-         "skill": "Athletics",
-         "label": "Strength (Athletics)"
-        },
-        "target_check": {
-         "kind": "check",
-         "ability": "STR",
-         "skill": "Athletics",
-         "label": "Strength (Athletics)"
-        },
-        "on_fail": [],
-        "on_success": [
+        "label": "Overrun",
+        "economy": "action",
+        "effects": [
          {
-          "type": "mark",
-          "mark": "Overrun",
-          "applies_to": "target",
-          "duration": {
-           "kind": "until_end_of_turn"
-          }
+          "type": "size_gate",
+          "larger_by": 0,
+          "if_larger": [
+           {
+            "type": "disadvantage",
+            "applies_to": "self",
+            "roll_target": {
+             "kind": "check",
+             "next": true,
+             "checks": [
+              "Athletics"
+             ]
+            },
+            "expires_on": "END_OF_CURRENT_TURN"
+           }
+          ],
+          "otherwise": []
          },
          {
-          "type": "creature_passage",
-          "applies_to": "self",
-          "requires_mark": "Overrun",
-          "no_oa": "none",
-          "duration": "until_end_of_turn"
+          "type": "size_gate",
+          "larger_by": -1,
+          "if_larger": [],
+          "otherwise": [
+           {
+            "type": "advantage",
+            "applies_to": "self",
+            "roll_target": {
+             "kind": "check",
+             "next": true,
+             "checks": [
+              "Athletics"
+             ]
+            },
+            "expires_on": "END_OF_CURRENT_TURN"
+           }
+          ]
          },
          {
-          "type": "damage",
+          "type": "contest_against",
           "applies_to": "target",
-          "formula": "key_ability_modifier",
-          "damage_types": [
-           "bludgeoning"
+          "harmful": true,
+          "actor_check": {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          "target_check": {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          "on_success": [
+           {
+            "type": "mark",
+            "mark": "Overrun",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_turn"
+            }
+           },
+           {
+            "type": "creature_passage",
+            "applies_to": "self",
+            "duration": "until_end_of_turn",
+            "no_oa": "none",
+            "requires_mark": "Overrun"
+           },
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "bludgeoning"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              6
+             ],
+             [
+              5,
+              9,
+              2,
+              6
+             ],
+             [
+              10,
+              14,
+              3,
+              6
+             ],
+             [
+              15,
+              20,
+              4,
+              6
+             ]
+            ],
+            "duration": "instant"
+           },
+           {
+            "type": "choose_effects",
+            "name": "Manhandle",
+            "group": "Manhandle",
+            "count": 1,
+            "allow_decline": true,
+            "options": []
+           }
           ],
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            6
-           ],
-           [
-            5,
-            9,
-            2,
-            6
-           ],
-           [
-            10,
-            14,
-            3,
-            6
-           ],
-           [
-            15,
-            20,
-            4,
-            6
-           ]
+          "on_fail": []
+         }
+        ]
+       },
+       {
+        "label": "Overrun (Bonus Action)",
+        "economy": "bonus_action",
+        "effects": [
+         {
+          "type": "size_gate",
+          "larger_by": 0,
+          "if_larger": [
+           {
+            "type": "disadvantage",
+            "applies_to": "self",
+            "roll_target": {
+             "kind": "check",
+             "next": true,
+             "checks": [
+              "Athletics"
+             ]
+            },
+            "expires_on": "END_OF_CURRENT_TURN"
+           }
           ],
-          "duration": "instant"
+          "otherwise": []
+         },
+         {
+          "type": "size_gate",
+          "larger_by": -1,
+          "if_larger": [],
+          "otherwise": [
+           {
+            "type": "advantage",
+            "applies_to": "self",
+            "roll_target": {
+             "kind": "check",
+             "next": true,
+             "checks": [
+              "Athletics"
+             ]
+            },
+            "expires_on": "END_OF_CURRENT_TURN"
+           }
+          ]
+         },
+         {
+          "type": "contest_against",
+          "applies_to": "target",
+          "harmful": true,
+          "actor_check": {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          "target_check": {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          "on_success": [
+           {
+            "type": "mark",
+            "mark": "Overrun",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_turn"
+            }
+           },
+           {
+            "type": "creature_passage",
+            "applies_to": "self",
+            "duration": "until_end_of_turn",
+            "no_oa": "none",
+            "requires_mark": "Overrun"
+           },
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "bludgeoning"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              6
+             ],
+             [
+              5,
+              9,
+              2,
+              6
+             ],
+             [
+              10,
+              14,
+              3,
+              6
+             ],
+             [
+              15,
+              20,
+              4,
+              6
+             ]
+            ],
+            "duration": "instant"
+           },
+           {
+            "type": "choose_effects",
+            "name": "Manhandle",
+            "group": "Manhandle",
+            "count": 1,
+            "allow_decline": true,
+            "options": []
+           }
+          ],
+          "on_fail": []
          }
         ]
        }
@@ -2209,10 +2974,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use a Verdant Response",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Verdant Response"
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -2225,13 +2990,31 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "mark": "Growth Mark",
+     "limit": "once_per_round",
+     "unless": "branching_answer",
+     "effects": [
+      {
+       "type": "state",
+       "name": "branching_answer",
+       "label": "Branching Answer: a second Verdant Response this turn, for no Growth Mark",
+       "duration": "turn",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "options": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "f288cde82c96e888ba303365ecd77ea429da7ee833059e8ede1009633acae967",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#rooted_lineage_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2248,9 +3031,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a marked enemy starts its turn in contact with one of your Living Claims",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -2263,50 +3047,42 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "enemy",
+     "subject": [
+      "marked",
+      "near sow living claim"
+     ],
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -5,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "14777bc6946cd5c1d969b9ff2dd3c36aefc86bcce73792461fc12ae1f5681548",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
-      "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM"
+      "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+      "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round",
+      "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth",
+      "tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain"
      ],
-     "set": {
-      "effects": [
-       {
-        "type": "zone",
-        "applies_to": "target",
-        "distance_ft": 5,
-        "duration": "one_minute",
-        "triggers": [
-         {
-          "on": [
-           "start"
-          ],
-          "who": "hostile",
-          "effects": [
-           {
-            "type": "if_target_state",
-            "marks": [
-             "Growth Mark"
-            ],
-            "effects": [
-             {
-              "type": "speed",
-              "applies_to": "target",
-              "flat": -5,
-              "duration": "until_start_of_next_turn"
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       }
+     "zone": {
+      "holds_marks": [
+       "Growth Mark"
       ]
      }
     }

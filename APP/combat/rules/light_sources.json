@@ -3,6 +3,15 @@
   "note": "The printed ability lights, read by combat/light_sources.py. 'follows' is where the printed text puts the light. 'state' is present only when the light rides a lasting condition or modifier on a creature (the condition id it is filed as, or 'modifier'); the creature holding that state sheds it, for exactly as long as that state lasts. A row without 'state' is carried by its own producer: a zone's visual.light, a summon's own light, or a condition that producer writes itself, so it must not be emitted twice. 'magical' is recorded for the darkness interaction and changes no arithmetic.",
   "sources": [
     {
+      "mechanic": "RADIANCE_BASE_GLOW",
+      "name": "Glow",
+      "bright_ft": 20,
+      "dim_ft": 40,
+      "follows": "target",
+      "magical": true,
+      "state": "condition:typed.glow"
+    },
+    {
       "mechanic": "tianxia.talent.radiance.heavenly_radiance",
       "name": "Heavenly Radiance",
       "bright_ft": 30,
@@ -109,6 +118,22 @@
       "bright_ft": 0,
       "dim_ft": 5,
       "follows": "target",
+      "magical": true
+    },
+    {
+      "mechanic": "tianxia.subpath.qi.hearthfire_cultivator.feature.kindled_hearth",
+      "name": "Kindled Hearth",
+      "bright_ft": 15,
+      "dim_ft": 15,
+      "follows": "zone",
+      "magical": true
+    },
+    {
+      "mechanic": "tianxia.subpath.qi.lantern_keeper.feature.light_the_way",
+      "name": "Guiding Lantern",
+      "bright_ft": 10,
+      "dim_ft": 10,
+      "follows": "zone",
       "magical": true
     }
   ]

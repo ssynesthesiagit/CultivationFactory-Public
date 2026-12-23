@@ -26,12 +26,10 @@
    "effects": [
     {
      "type": "state",
-     "applies_to": "self",
      "name": "court_one_hundred_forms",
-     "duration": "one_minute",
-     "label": "Court: your Unarmed Strikes reach 5 feet farther for up to 1 minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:102",
-     "origin": "riders_c17"
+     "label": "Court of One Hundred Forms",
+     "applies_to": "self",
+     "duration": "one_minute"
     },
     {
      "type": "path_passive",
@@ -39,49 +37,64 @@
      "feet": 5,
      "attacks": "unarmed",
      "state": "court_one_hundred_forms",
-     "label": "Court of One Hundred Forms",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:102",
-     "origin": "riders_c17"
+     "label": "Court of One Hundred Forms"
     },
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:102",
-     "origin": "model_v2"
-    },
-    {
-     "type": "extra_damage",
-     "applies_to": "self",
-     "dice": {
-      "count": 1,
-      "sides": 10
-     },
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "force"
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "unarmed"
      ],
-     "deferred": true,
-     "duration": "one_minute",
-     "on": "unarmed strike",
-     "on_hit_bonus": {
-      "attach_to_attack": true,
-      "bound": false,
-      "clause": " with an unarmed strike",
-      "limit": null,
-      "named": false,
-      "trigger": "hit"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:106",
-     "origin": "reviewed"
+     "while": "court_one_hundred_forms",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "subject": "marked Opened",
+     "limit": "once_per_round",
+     "while": "court_one_hundred_forms",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "enemy",
+     "watcher": "any_creature",
+     "within_ft": 10,
+     "while": "court_one_hundred_forms",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Opened",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -111,7 +124,8 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": false
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.alchemy.refinement_foundations_refinement#bitter_dregs": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -128,9 +142,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Field Formula",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -150,34 +165,35 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
     "targets": [
      "Field Formula",
-     "Binding Dregs",
-     "Choking Smoke Pellet",
-     "Furnace Vent",
-     "Meridian-Sealing Pill",
-     "Numbing Powder",
-     "Poison Pill"
+     "Numbing Powder"
     ],
     "scope": "named",
-    "when": "use",
+    "when": "failed_save",
     "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [],
     "replace_cost": [
      {
       "from": "Reagent Stock",
       "to": "Bitter Dreg",
       "amount": 1
      }
+    ],
+    "source": "printed",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "acid",
+       "poison"
+      ]
+     }
     ]
    },
    "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#formula_intensification": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

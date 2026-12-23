@@ -180,10 +180,28 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "distance_ft": 120,
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:68",
-     "origin": "reviewed"
+     "name": "Close Gate",
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "any",
+       "roster": "any",
+       "name": "through the opening",
+       "effects": [
+        {
+         "type": "through_portal",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "open_far_end",
+     "range_ft": 120
     }
    ],
    "activation": {
@@ -209,6 +227,11 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
+   },
+   "automation_coverage": "FULL",
+   "area": {
+    "shape": "cube",
+    "size_ft": 5
    }
   },
   "TAL_QIWEAVING_QI_BOND": {
@@ -259,7 +282,7 @@
     "any_side": true,
     "text": "One creature, object, or Active Qi Pattern"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_QIWEAVING_TURBULENT_FIELD": {
    "text_sha256": "0c139f643972c025342e53e619d4be9ad4dfb23ebea45171af6926534d46877c",
@@ -366,33 +389,20 @@
     "amount": null,
     "concentration": false
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": null,
    "activation": {
-    "economy": "reaction",
-    "trigger": "A willing ally connected to one of your Thread Lines misses with a melee attack or fails a Strength or Dexterity ability check.",
+    "economy": "passive",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "text_sha256": "16adfe945193289c26fe30c1909be525f8aef54f5c922c288af5d343c3e5f5ef",
-   "effects": [
-    {
-     "type": "roll_modifier",
-     "applies_to": "ally",
-     "amount": "pb",
-     "consume": "next",
-     "on": "the melee attack roll or Strength/Dexterity check",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:67"
-    }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "effects": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#reeling_silk_body": {
    "effects": [],
@@ -460,7 +470,8 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "min_cl": null
+   "min_cl": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#stitch_the_falling_body": {
    "duration": {
@@ -485,10 +496,11 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "a falling/shoved/Prone ally within Thread range",
+    "trigger": "An ally within Thread range falls, is shoved or is knocked Prone",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
+    "trigger_events": null,
+    "trigger_reading": [
      {
       "kind": "ally_forced_moved",
       "range_ft": 30
@@ -499,24 +511,41 @@
        "prone"
       ],
       "range_ft": 30
+     },
+     {
+      "kind": "ally_damaged",
+      "range_ft": 30,
+      "where": {
+       "of": [
+        "system:combat.falling"
+       ]
+      }
      }
     ]
    },
    "text_sha256": "611b9cd3384e1d06d1d76037ec5a8b79c5f0711f071a006beaa81681fefea05b",
    "effects": [
     {
-     "type": "prevent_condition",
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "5*cl"
+    },
+    {
+     "type": "prevent_condition"
+    },
+    {
+     "type": "remove_condition",
      "applies_to": "target",
      "condition": "prone"
     },
     {
-     "type": "forced_movement",
+     "type": "movement",
      "applies_to": "target",
-     "direction": "toward",
-     "distance_ft": 10
+     "distance_ft": 10,
+     "no_opportunity_attacks": true
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_snare": {
    "text_sha256": "a6b3d433b729b85a4c5ef01b701a38457e4142f2d17ba78cabbdd0e97f17736b",
@@ -535,20 +564,16 @@
          "applies_to": "target",
          "ability": "con",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
          "on_fail": [
           {
-           "type": "disadvantage",
-           "roll_target": {
-            "kind": "attack",
-            "preview": {
-             "kind": "attack",
-             "group": "attack"
-            }
-           },
-           "on": "attack rolls",
+           "type": "ongoing",
+           "condition": "arm_line",
+           "condition_label": "Arm Line",
            "applies_to": "target",
-           "duration": "until_end_of_your_next_turn"
+           "duration": "until_end_of_your_next_turn",
+           "rule": {
+            "attacks_have": "DISADVANTAGE"
+           }
           }
          ],
          "on_success": []
@@ -571,13 +596,11 @@
          "applies_to": "target",
          "ability": "con",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
          "on_fail": [
           {
            "type": "speed",
            "applies_to": "target",
            "provenance": "meridian_constriction",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
            "duration": "until_end_of_your_next_turn",
            "becomes": 0
           }
@@ -602,7 +625,6 @@
          "applies_to": "target",
          "ability": "con",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
          "on_fail": [
           {
            "type": "condition",
@@ -649,7 +671,6 @@
          "applies_to": "target",
          "ability": "con",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:63",
          "on_fail": [
           {
            "type": "reaction_denied",
@@ -697,13 +718,20 @@
   },
   "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_step": {
    "text_sha256": "3c8c580245d220b36c6df2ab3eeb0eadd9182ff43dfead25f83a012d1cac27e0",
-   "effects": [],
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 120,
+     "where": "array"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You and keyed allies inside"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -711,7 +739,12 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "target": {
+    "kind": "self",
+    "from_inside": "array",
+    "lent": true
+   }
   },
   "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#formation_maze": {
    "text_sha256": "7d400646d6b267a9304329c706ca88b11aa95a16a50e2d71fa975dcda06accc7",
@@ -749,7 +782,12 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": "When a hostile creature enters one of your arrays or starts its turn inside it",
-    "trigger_events": [],
+    "trigger_events": [
+     {
+      "kind": "moved",
+      "crosses": "set array"
+     }
+    ],
     "trigger_qualifiers": {
      "includes_self": false,
      "min_move_ft": 0,
@@ -764,31 +802,21 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beastmastery.double_team_reaction": {
    "text_sha256": "6419a0cd6332b08c08fd127632e7acaa3182f7129c63ddaa093dfd7bdfbf1035",
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:55"
-      }
-     ],
-     "on_miss": [],
-     "origin": "reviewed"
+     "type": "granted_weapon_attack"
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null,
+    "source": "printed",
+    "trigger": "A Beast Ally succeeds on a Grapple or Shove",
     "trigger_events": [
      {
       "kind": "ally_grapple_succeeded"
@@ -802,43 +830,224 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
+    },
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "ally_grapple_succeeded",
+     "where": {
+      "by": "beast_ally"
+     }
     }
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "modifier": null,
+   "options": null,
+   "target": null
   },
   "tianxia.talent.beastmastery.bronco_buster_rider_coercive": {
    "text_sha256": "c5feb25011ff2e13876af7ce1f98b9ea3933eafda77747f7e3597dc82b45dca2",
    "effects": [
     {
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "reviewed"
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "size_gate",
+       "larger_by": 0,
+       "if_larger": [
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "only_kind": {
+          "kinds": [
+           "beast"
+          ]
+         },
+         "on_success": [],
+         "on_fail": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "broken_in",
+           "duration": "until_removed",
+           "condition_data": {
+            "bar": {
+             "joins_side": true
+            },
+            "label": "Broken in: a willing mount until it makes its save"
+           },
+           "repeat_save": {
+            "ability": "CHA",
+            "when": "start"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "grapple"
+     ]
     }
    ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you Grapple a larger Beast or climb onto a larger Beast"
+    "source": "printed",
+    "trigger": null
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "modifier": null,
+   "options": null,
+   "target": null,
+   "upgrades": [
+    {
+     "of": [
+      "BEASTMASTERY_BASE_CLIMB_ONTO_A_BIGGER_CREATURE"
+     ],
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "mount",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "only_kind": {
+          "kinds": [
+           "beast"
+          ]
+         },
+         "on_success": [],
+         "on_fail": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "broken_in",
+           "duration": "until_removed",
+           "condition_data": {
+            "bar": {
+             "joins_side": true
+            },
+            "label": "Broken in: a willing mount until it makes its save"
+           },
+           "repeat_save": {
+            "ability": "CHA",
+            "when": "start"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.destruction.calamity_sovereign_incarnation_sovereign_form": {
-   "modifier": null,
+   "modifier": {
+    "standing": true,
+    "targets": [
+     "Destructive Blast",
+     "Heaven-Piercing Ray",
+     "Leaping Ruin",
+     "Calamity Pearl",
+     "Calamity Form",
+     "Ruin-Crossing Step",
+     "Ruin-Binding Tether",
+     "Wandering Calamity",
+     "Calamity Curtain",
+     "Release the Mantle",
+     "Ram with the Calamity"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": false,
+    "limit": "none",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null,
+      "while_state": "calamity_sovereign_incarnation",
+      "first_hit_only": false
+     },
+     {
+      "type": "target_cover_ignored",
+      "applies_to": "target",
+      "duration": "this_attack",
+      "lands": "before",
+      "while_state": "calamity_sovereign_incarnation"
+     },
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "force",
+       "bludgeoning",
+       "slashing",
+       "thunder",
+       "necrotic"
+      ],
+      "lands": "before",
+      "while_state": "calamity_sovereign_incarnation"
+     },
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "construct"
+      ],
+      "lands": "before_damage",
+      "while_state": "calamity_sovereign_incarnation",
+      "effects": [
+       {
+        "type": "vulnerability",
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "bludgeoning",
+         "slashing",
+         "thunder",
+         "necrotic"
+        ],
+        "next_only": true
+       }
+      ]
+     }
+    ]
+   },
    "options": null,
    "target": null,
    "duration": {
@@ -892,60 +1101,37 @@
      "type": "state",
      "name": "calamity_sovereign_incarnation",
      "label": "Calamity-Sovereign Incarnation"
-    }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "upgrades": [
+    },
     {
-     "of": [
-      "TAL_DESTRUCTION_DESTRUCTIVE_BLAST"
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "augments": [
+      [
+       "DESTRUCTION_BASE_DEEPEN_THE_CALAMITY",
+       "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray",
+       "tianxia.talent.destruction.blast_shapes#calamity_form",
+       "tianxia.talent.destruction.blast_shapes#leaping_ruin",
+       "tianxia.talent.destruction.blast_shapes#ruin_crossing_step",
+       "tianxia.talent.destruction.heaven_cracking_release_world_ending_line#world_ending_line",
+       "tianxia.talent.destruction.heaven_cracking_release_world_ending_line#heaven_cracking_release"
+      ]
      ],
      "while": "calamity_sovereign_incarnation",
-     "set": {
-      "effects": [
-       {
-        "type": "attack",
-        "attack_kind": "cultivation",
-        "count": 1,
-        "object_target": "any",
-        "on_hit": [
-         {
-          "type": "damage",
-          "dice_by_cl": [
-           [
-            15,
-            20,
-            6,
-            8
-           ]
-          ],
-          "formula": "key_ability_modifier",
-          "damage_types": [
-           "force"
-          ]
-         }
-        ],
-        "on_miss": [],
-        "object_on_hit_effects": [
-         "object_mark"
-        ]
-       },
-       {
-        "type": "target_cover_ignored",
-        "applies_to": "target",
-        "duration": "this_attack"
-       },
-       {
-        "type": "ignore_resistance",
-        "applies_to": "target",
-        "damage_types": [
-         "force"
-        ]
-       }
-      ]
-     }
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "cp",
+       "formula": "trigger_damage",
+       "most": 2
+      }
+     ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL",
+   "upgrades": null
   },
   "INK_BASE_PRESS_MARK": {
    "text_sha256": "ec655fe9e5266b1626fc4f6786be9118d6e736fc01c847864329003b19529b96",
@@ -953,35 +1139,7 @@
     "kind": "any_creature",
     "text": "One creature (a willing creature accepts; an unwilling creature makes a Dexterity save)."
    },
-   "effects": [
-    {
-     "type": "choose_willing",
-     "harmful": true,
-     "applies_to": "target",
-     "target_only": true,
-     "range_ft": 5,
-     "consent_text": "You receive a simple Ink Mark for 1 hour; it anchors and originates your Ink talents.",
-     "unwilling_save": {
-      "ability": "dex",
-      "dc": "technique_save_dc",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:39",
-      "on_success": []
-     },
-     "effects": [
-      {
-       "type": "mark",
-       "mark": "Ink Mark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "hours",
-        "amount": 1
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:39"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:39"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -997,29 +1155,76 @@
     "amount": 1,
     "concentration": false,
     "kind": "hours"
-   }
+   },
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Creature",
+     "effects": [
+      {
+       "type": "choose_willing",
+       "harmful": true,
+       "applies_to": "target",
+       "target_only": true,
+       "range_ft": 5,
+       "consent_text": "You receive a simple Ink Mark for 1 hour; it anchors and originates your Ink talents.",
+       "unwilling_save": {
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_success": []
+       },
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Ink Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "hours",
+          "amount": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Surface or object",
+     "target": {
+      "text": "One surface or object"
+     },
+     "area": {
+      "shape": "square",
+      "size_ft": 5
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "mark": "Ink Mark",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.ink.marks_corrections#vermilion_correction": {
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger": null,
+    "trigger_reading": null
    },
    "range": {
     "kind": "feet",
     "feet": 30
    },
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": "once_per_round",
+   "cost": null,
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -1030,17 +1235,10 @@
    "min_cp_cost": null,
    "weapon_delivery": null,
    "text_sha256": "1d188d1594d1750c59a592131b9b0070fc8eb756cf31073924941a2f8d6297b1",
-   "effects": [
-    {
-     "type": "state",
-     "name": "ink_correction",
-     "deferred": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:57"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "options": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.marks_corrections#concealing_script": {
    "text_sha256": "3a39cede7c2844268bd97787a18d96139958d3385bf6f3952a8e42c1f95db6e7",
@@ -1072,7 +1270,7 @@
    "target": {
     "text": "an object, door, page, or 5-ft wall section"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict": {
    "text_sha256": "e8ad52a4c0cef63f82d06ee9e80d2e0e0fccc243ba885ceee5933be4e816f3a2",
@@ -1099,8 +1297,7 @@
      ],
      "default": [
       "Speak commands"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
+     ]
     },
     {
      "type": "save",
@@ -1116,8 +1313,7 @@
        "repeat_save": {
         "ability": "CHA",
         "when": "end"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
+       }
       },
       {
        "type": "deny_teleport",
@@ -1125,8 +1321,7 @@
        "expires_on": "CONCENTRATION_END",
        "parent_condition": "ink_edict",
        "menu": "ink_edict",
-       "option": "Teleport",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
+       "option": "Teleport"
       },
       {
        "type": "deny_invisible",
@@ -1134,13 +1329,23 @@
        "expires_on": "CONCENTRATION_END",
        "parent_condition": "ink_edict",
        "menu": "ink_edict",
-       "option": "Turn Invisible",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
+       "option": "Turn Invisible"
+      },
+      {
+       "type": "deny_effects",
+       "effect_types": [
+        "transformation"
+       ],
+       "applies_to": "target",
+       "evidence": "Cannot change shape",
+       "duration": "concentration",
+       "parent_condition": "ink_edict",
+       "menu": "ink_edict",
+       "option": "Shapeshift"
       }
      ],
      "on_success": [],
-     "origin": "reviewed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:94"
+     "origin": "reviewed"
     }
    ],
    "activation": {
@@ -1245,7 +1450,14 @@
     "feet": 30,
     "kind": "feet"
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "prepared_talisman",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,

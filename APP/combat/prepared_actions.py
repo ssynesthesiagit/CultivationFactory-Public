@@ -29,10 +29,13 @@ def additional_sources(engine, actor):
     from .action_text import _offered as offer_escape
     from .typed_executor import affected_actions
     from .terrain_patches import offer_repair
+    from . import blessings
+    from .zones import lent_actions
     seen = set(actor.action_ids)
     out = []
     for source_ids in (offer_clear_action(engine, actor), offer_doors(engine, actor), offer_escape(engine, actor),
-                       offer_regain(engine, actor), affected_actions(engine, actor), offer_repair(engine, actor)):
+                       offer_regain(engine, actor), affected_actions(engine, actor), offer_repair(engine, actor),
+                       blessings.offered(engine, actor), lent_actions(engine, actor)):
         for source_id in source_ids or ():
             if source_id not in seen:
                 seen.add(source_id)
@@ -140,4 +143,4 @@ def regain(ctx, row):
     before = actor.resources.get(FOCUS, 0)
     engine._gain_resource(actor, FOCUS, 1, ctx.source)
     if actor.resources.get(FOCUS, 0) > before:
-        note(engine, ctx.source, actor, f'{actor.display_name} regains 1 Martial Focus with an Action.')
+        note(engine, ctx.source, actor, f'{actor.display_name} regains 1 Martial Focus.')

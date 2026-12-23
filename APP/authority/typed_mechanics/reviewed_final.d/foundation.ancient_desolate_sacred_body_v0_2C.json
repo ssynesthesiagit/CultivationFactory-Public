@@ -2,41 +2,36 @@
  "mechanics": {
   "foundation.ancient_desolate_sacred_body_v0_2C.refined_golden_blood_root": {
    "text_sha256": "2a403576131f3336703fedfcf093f742c740118efc56b74878ad84d991172346",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "of": [
+      "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard"
+     ],
+     "types": [
+      "necrotic",
+      "poison"
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "next": true
+       },
+       "duration": "until_start_of_your_next_turn",
+       "on": "its next saving throw"
+      }
+     ]
+    }
+   ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Saint-Body Frame",
-     "Golden Sea Guard"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "This rider applies when this Foundation is Refined",
-    "effects": [
-     {
-      "roll_target": null,
-      "type": "advantage",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "next eligible saving throw against that same source",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:90",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": "This rider applies when this Foundation is Refined.",
     "requirement": null,
     "source": "printed_action_type"
@@ -57,7 +52,8 @@
     "text": "Self"
    },
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
   },
   "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard": {
    "text_sha256": "18756e511f987b89e414c5e7bfa4d0f03d2b47fecb2b0827cfcc252ea8504d8c",
@@ -150,7 +146,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_rebuke": {
    "text_sha256": "b3b2059c1bd3b9b3ed096659710ac0c997530f008bf60a1605c1dfc03210379e",
@@ -308,11 +305,40 @@
          "type": "extra_damage",
          "applies_to": "target",
          "formula": "pb",
-         "inherit_damage_type": true
+         "inherit_damage_type": true,
+         "on_hit_bonus": null
         }
        ]
       }
      ]
+    },
+    {
+     "type": "ends_if_incapacitated",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "check_against",
+     "applies_to": "self",
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained",
+      "poisoned",
+      "exhaustion",
+      "paralyzed",
+      "stunned",
+      "incapacitated",
+      "possessed",
+      "cursed"
+     ],
+     "mode": "ADVANTAGE",
+     "duration": "one_minute"
     }
    ],
    "activation": {

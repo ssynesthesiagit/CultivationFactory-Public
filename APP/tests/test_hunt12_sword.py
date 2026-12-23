@@ -25,7 +25,10 @@ def test_activation_and_first_hit_survive_table_reload(tmp_path, monkeypatch, au
     assert not any(e.event_type == "DAMAGE_COMMITTED" and ME in e.target_ids for e in engine.events)
     hit_dice(monkeypatch)
     chosen = candidate(combat, mid, lambda c: ".natural.iron_fist" in c.source_definition_id and "#" not in c.source_definition_id and tuple(c.target_ids) == (FOE,))
-    assert send(combat, table, mid, chosen, auto=auto)["status"] == "COMMITTED"
+    result = send(combat, table, mid, chosen, auto=auto)
+    if not auto:  # Centered Breath's step, not under test
+        result = send(combat, table, mid, chosen, [{**result["reaction"]["context"], "selection": "DECLINE"}])
+    assert result["status"] == "COMMITTED"
     engine = reload(tmp_path, mid)
     bonus = [e for e in engine.events if e.event_type == "DAMAGE_ROLLED" and e.payload.get("expression") == "3d8+0"]
     assert len(bonus) == 1 and bonus[0].target_ids == (FOE,)

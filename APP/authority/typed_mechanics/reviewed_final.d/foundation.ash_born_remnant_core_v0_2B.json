@@ -24,7 +24,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "effects": [
     {
      "type": "state",
@@ -79,13 +79,15 @@
        "type": "extra_damage",
        "applies_to": "target",
        "formula": "pb",
-       "inherit_damage_type": true
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
       }
-     ]
+     ],
+     "once_group": "true_ash"
     },
     {
      "type": "on_event",
-     "event": "temp_hp_gained",
+     "event": "support",
      "while": "True Ash Remnant Sovereignty",
      "by": "self",
      "on": "team",
@@ -94,11 +96,13 @@
      "limit": "once_per_turn",
      "effects": [
       {
-       "type": "temp_hp",
-       "applies_to": "target",
+       "type": "add_support",
+       "applies_to": "self",
        "formula": "pb"
       }
-     ]
+     ],
+     "once_group": "true_ash",
+     "support": "temp_hp"
     }
    ],
    "area": {
@@ -114,7 +118,17 @@
     "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When you spend Remnant Cinder on Last Cinder Guard for yourself and the guarded damage would still reduce you to 0 HP, you may spend 1 CP to drop to 1 HP instead. This is not a second Reaction and cannot be used if you were already at 0 HP before the damage."
+    "trigger": "You would be reduced to 0 Hit Points after using Last Cinder Guard",
+    "trigger_reading": [
+     {
+      "kind": "drop_to_zero",
+      "where": {
+       "answered_with": [
+        "foundation.ash_born_remnant_core_v0_2B.last_cinder_guard"
+       ]
+      }
+     }
+    ]
    },
    "cost": [
     [
@@ -125,10 +139,18 @@
      }
     ]
    ],
-   "use_limit": "text:once per combat or major scene",
+   "use_limit": "once_per_scene",
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL",
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "self",
+     "keep": 1
+    }
+   ]
   },
   "foundation.ash_born_remnant_core_v0_2B.last_cinder_guard": {
    "text_sha256": "4fa8232bcb5b7522d92a59074d76667be053d7ae93fd385b02664201ae4d1868",
@@ -209,7 +231,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.ash_born_remnant_core_v0_2B.survivor_cinder_breath": {
    "text_sha256": "138ff0b7604d57b8542ca16581793c024ed92bb7e56d8bb33c4cce3f7712e040",

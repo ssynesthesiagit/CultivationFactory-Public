@@ -27,29 +27,49 @@
    "automation_coverage": "FULL"
   },
   "insight.conduit-hand-correction": {
-   "text_sha256": "190412c5e958e4f9d85f89745db7ab2b8696b836c4ae68002e260ad4785cfe63",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "weapon": true,
+     "margin": 2,
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "concentration",
+        "next": true
+       },
+       "on": "your next Concentration save",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
    "modifier": null,
-   "options": [],
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "range": {
-    "kind": "self"
-   },
+   "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant"
-   },
+   "duration": null,
    "target": null,
    "after": null,
-   "min_cp_cost": 0,
-   "automation_coverage": "RIDERS_ONLY"
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "190412c5e958e4f9d85f89745db7ab2b8696b836c4ae68002e260ad4785cfe63",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.weapons.long_weapon_measure": {
    "text_sha256": "8c741e3ae58735cb0320b10ce6e8853ac3401dd341f8acac592d134cb02563d1",

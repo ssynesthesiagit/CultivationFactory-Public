@@ -13,11 +13,11 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from factory_authoring.insight_sources import catalog_insight_sources
+from factory_authoring.insight_sources import ORIGIN_KIND, ORIGIN_PREFIX, catalog_insight_sources
 from factory_authoring.rider_coverage import coverage as _coverage
 from factory_authoring.roll_targets import ROLL_TARGET_TYPES
 from combat.roll_mode_semantics import require_roll_target
-from non_aspect_authority.subpath_excerpts import BIBLE_ROOT, bible_file_sha, bible_index, resolve_bible
+from non_aspect_authority.subpath_excerpts import BIBLE_ROOT, bible_file_sha, bible_index, bible_section_at_line, bible_sections, resolve_bible
 
 APP = Path(__file__).resolve().parents[1]
 
@@ -166,6 +166,12 @@ def _gather_sources() -> list[dict]:
         rows.append({"id": row["candidate_record_id"], "name": row["display_name"], "kind": "base_ability", "text": text,
                      "aspect_id": row.get("mapped_canonical_aspect_id"), "source": _source(row.get("source_matrix_provenance") or {}, text)})
     rows.extend(catalog_insight_sources(catalog))
+    for heading, section in bible_sections("01_cultivators_handbook/14_origin_insights.md", level=3).items():
+        name = re.sub(r"^\d+\.\s+", "", heading)
+        rows.append({"id": ORIGIN_PREFIX + re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_"), "name": name, "kind": ORIGIN_KIND,
+                     "text": section.text, "aspect_id": None, "insight_selectable": True, "bible": True,
+                     "source": {"path": "authority/bible/" + section.rel_path, "line": section.line_start, "end_line": section.line_end,
+                                "file_sha256": section.file_sha256, "text_sha256": section.section_sha256}})
     # Base abilities the catalog read from the wrong heading or left out (docket 2026-09-28: Dreamscape, the Flower Aspect's
     # Fragrance): their printed text from the compendium, with its path, line and hash.
     fixes = json.loads(BASE_ABILITY_SOURCES.read_text(encoding="utf-8")).get("abilities") or {} if BASE_ABILITY_SOURCES.is_file() else {}
