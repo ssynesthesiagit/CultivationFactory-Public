@@ -8,13 +8,9 @@ from __future__ import annotations
 from functools import lru_cache
 import random
 import re
-import time
 
-from character_creation.quick_build import TERMINAL
-from character_creation.starting_proficiency_authority import _resolve_origin_options
 from combat import table_advance, table_foundation, table_levelup
 from combat.gate5_service import FACTORY_ACTOR_PREFIX
-from factory_authoring.starting_kits import PATH_OPTIONS
 from non_aspect_authority import foundation_mechanics
 from path_keys import sheet_key
 from . import arts, dao, fight, mortal, standing
@@ -72,38 +68,35 @@ class Bodies:
 
     def offer(self, background: str, ways: list[str]) -> dict:
         """What there is to choose when somebody of this background wakes: an art of their home, with its Aspect, and the first arts of
-        each Aspect, with those homes that leave it enough arts to grow on: two at the waking, and one for every level.
-        The builder wants two first arts of the Aspect itself, so the Way of Imbuement, which has one, is not on offer."""
-        choices = next(slot for slot in self.state.character_builder._shared_options()["categories"] if slot["slot_id"] == "background_choice")["choices"]
-        homes = next(one for one in choices if one["choice_id"] == "tianxia.background." + mortal.slug(background))["ns1r_exact_route_authority"]["route_options"]
+        each Aspect, with those homes that leave it enough arts to grow on: two at the waking, and one for every level."""
+        homes = self.state.creation.rules().menus.routes("tianxia.background." + mortal.slug(background))
         new = lambda aspects, *arts: {"cl": 1, "pb": 2, "paths": [], "path_id": None, "aspects": set(aspects), "talents": set(arts), "forged": []}
         rows = {row["canonical_talent_id"]: row for row in self.table._catalog_talents()}
         homes = [{"id": one["background_talent_choice_id"], "name": one["background_talent_display_name"], "way": self.table._aspect_names()[one["canonical_aspect_id"]], "aspect": one["canonical_aspect_id"], "art": one["canonical_talent_id"],
-                  "of": one["background_aspect_choice_id"], "arts": self._open(new([one["canonical_aspect_id"]]))} for one in homes
+                  "arts": self._open(new([one["canonical_aspect_id"]]))} for one in homes
                  if table_advance.talent_status(rows[one["canonical_talent_id"]], new([one["canonical_aspect_id"]]))["legal"]]  # one of them needs a higher level
         first = {way: self._open(new([dao.aspects()[way]["record"]])) for way in ways}
-        return {"homes": homes, "ways": {way: {"arts": mine, "homes": [home["id"] for home in homes if len(mine) > 1 and self._spare(new([dao.aspects()[way]["record"], home["aspect"]], home["art"])) >= 2]}
+        return {"homes": homes, "ways": {way: {"arts": mine, "homes": [home["id"] for home in homes if self._spare(new([dao.aspects()[way]["record"], home["aspect"]], home["art"])) >= 2]}
                                          for way, mine in first.items()}}
 
-    def build(self, one: dict) -> str:
-        """Make the character of somebody who has awakened, out of everything the player chose. It takes about half a minute."""
-        data, vow, background = one["data"], one["data"]["vow"], "tianxia.background." + mortal.slug(one["data"]["background"])
-        path, key, origin = "tianxia.path." + mortal.slug(data["path"]), mortal.key(data), "tianxia.origin_insight." + mortal.slug(data["insight"]["name"])
-        raised = mortal.raised_by(data)
-        answers = {f"path_key_ability:{path}": [key], "method_choice": [vow["method"]], "background_ability": [raised], "creation_training:1:1": [], "manual_collection": [], "ordinary_talent:1": [vow["arts"][1]], "starting_kit_option": [vow["kit"]],
-                   f"origin_skill:{origin}": [_born_with(data)],
-                   **{f"starting_kit_choice:{choice}": [f"{choice}={pick}"] for choice, pick in vow["picks"].items()}}
-        form = {"working_name": one["name"], "concept": data["aspect"], "ability_scores": {**data["abilities"], raised: data["abilities"][raised] - 2},
-                "selections": {"path_choice": [path], "background_choice": [background], "origin_insight_choice": [origin], "background_aspect_choice": [vow["home"][0]], "background_talent_choice": [vow["home"][1]]},
-                "aspect_priority_ids": [dao.aspects()[data["aspect"]]["record"]], "talent_priority_ids": [vow["arts"][0]], "autogen_answers": answers}
-        builds = self.state.quick_builds
-        batch = builds.submit(items=[{"seed": f"story-{one['id']}", "form": form}], target_cl=1, power_band="heroic")["batch_id"]
-        while (made := next(row for row in builds.list() if row["batch_id"] == batch)["items"][0])["status"] not in TERMINAL:
-            time.sleep(1)
-        if made["status"] != "finished":
-            raise ValueError(made["message"])
-        self._settle(made["project_id"])
-        return made["project_id"]
+    def build(self, one: dict, home: str, method: str, learned: list[str], kit: str, picks: dict) -> str:
+        """Make the character of somebody who awakens, out of everything the player chose. The dice take what the Story has no question for."""
+        data, path, insight = one["data"], "tianxia.path." + mortal.slug(one["data"]["path"]), "tianxia.origin_insight." + mortal.slug(one["data"]["insight"]["name"])
+        raised, first, second = mortal.raised_by(data), *learned
+        return self._make(one["name"], data["aspect"], 1, {
+            "path": [path], f"key:{path}": [mortal.key(data)], "method": [method], "aspect": [dao.aspects()[data["aspect"]]["record"]], "aspect_talent": [first], "talent:1": [second],
+            "background": ["tianxia.background." + mortal.slug(data["background"])], "background_talent": [home], "background_ability": [f"{raised}:2"], "origin": [insight], "origin_skill": self._born_with(insight, data),
+            "scores": [f"{key}:{score - 2 * (key == raised)}" for key, score in data["abilities"].items()], "kit": [kit], **{f"kit:{choice}": [str(pick)] for choice, pick in picks.items()}})
+
+    def _make(self, name: str, concept: str, level: int, choices: dict[str, list[str]]) -> str:
+        """A finished character of the game's own. In the Story nobody starts with more arts than their levels give, or with treasures."""
+        none = [*(f"training:{number}" for number in range(1, level + 1)), "forged", "treasure_weapon", "treasure_armor", "wondrous", "consumables"]
+        return self.state.creation.make({"name": name, "idea": concept, "level": level, "power": "heroic", "choices": {**dict.fromkeys(none, []), **choices}})
+
+    def _born_with(self, insight: str, data: dict) -> list[str]:
+        """What their Origin Insight trained them in, which is the last thing a birth writes down. Where the Bible leaves it open
+        ("one Service Trade") the birth has made it into something of its own, and the sheet keeps the Bible's word for it."""
+        return [name for name in self.state.creation.rules().menus.origin_skills(insight) if name.casefold() == data["trained"][-1].casefold()]
 
     def _settle(self, project: str) -> None:
         """What a path leaves open is settled by the ability it rests on."""
@@ -177,7 +170,7 @@ class Bodies:
     def foe(self, person: dict, level: int) -> dict:
         """Somebody the player fights has a character of their own, and it grows up to the level they are to be fought at."""
         own, pick = person["data"], mortal.chance.choice
-        one = {**person, "data": {**own, "aspect": own["dao"]}} if "project" in own else self._newcomer(person)
+        one = {**person, "data": {**own, "aspect": own["dao"]}} if "project" in own else self._newcomer(person, min(level, 4))
         one["body"] = self.of(one)
         while one["body"]["level"] < level:
             ahead, key = self.ahead(one), one["body"]["key"]
@@ -186,23 +179,16 @@ class Bodies:
         self.state.character_library_archives.archive(one["data"]["project"])  # nobody plays them, so they are not on the list
         return {key: one["data"][key] for key in ("project", "path")}
 
-    def _newcomer(self, person: dict) -> dict:
-        """Made like a player's character, with chance choosing."""
+    def _newcomer(self, person: dict, level: int) -> dict:
+        """Their Dao and their past are given, and the dice choose the rest."""
         own, pick = person["data"], mortal.chance.choice
         name, past = own["dao"], own["background"] if own["background"] != "Spirit" else None
-        while not (first := self.offer((life := mortal.draw(person["region"], past))["background"], [name]))["ways"][name]["homes"]:
+        while not (homes := self.offer((born := past or pick(mortal.backgrounds())["name"]), [name])["ways"][name]["homes"]):
             name, past = name if past else pick(list(dao.aspects())), None  # too few arts for their Aspect: another past, then another Aspect
-        taught, mine = pick(first["ways"][name]["homes"]), first["ways"][name]["arts"]
-        home = next(each for each in first["homes"] if each["id"] == taught)
-        art = pick([each for each in mine if each != home["art"]])
-        more = pick([each for each in {*mine, *home["arts"]} if each not in (art, home["art"])])
-        path = max(dao.aspects()[name]["paths"], key=lambda path: life["abilities"][mortal.key({**life, "path": path})])
-        option = pick(PATH_OPTIONS)
-        *_, picks = mortal.kit(life["background"], path, option, life["equipment"], [home["art"], art, more], [dao.aspects()[name]["record"], home["aspect"]])
-        one = {"id": f"foe-{person['id']}", "name": person["name"], "data": {**life, "path": path, "aspect": name, "vow": {
-            "home": [home["of"], taught], "method": pick(dao.suited(name, path))["id"], "arts": [art, more], "kit": option, "picks": picks}}}
-        one["data"]["project"] = self.build(one)
-        return one
+        path = pick(dao.aspects()[name]["paths"])
+        project = self._make(person["name"], name, level, {"path": ["tianxia.path." + mortal.slug(path)], "method": [pick(dao.suited(name, path))["id"]], "aspect": [dao.aspects()[name]["record"]],
+                                                           "background": ["tianxia.background." + mortal.slug(born)], "background_talent": [pick(homes)]})
+        return {**person, "data": {**own, "path": path, "aspect": name, "project": project}}
 
     def actor(self, one: dict) -> str:
         return FACTORY_ACTOR_PREFIX + one["data"]["project"]
@@ -232,9 +218,3 @@ class Bodies:
         return {"won": won and won == mine["team_id"], "rounds": end["rounds"], "hp": mine["final_hp"]["current"], "left": mine["resources_remaining"].get("resource:core." + one["body"]["pool"].lower(), 0),
                 "story": fight.story(self.table.events(match, 0)["events"])}
 
-
-def _born_with(data: dict) -> str:
-    """What their Origin Insight trained them in, as the builder names it. It is the last thing a birth writes down;
-    what the Bible leaves open ("one Service Trade") the birth has made into something of its own."""
-    names, kinds, _ = _resolve_origin_options(mortal.insights()[data["insight"]["name"]]["training"])
-    return next((name for name in names if name.casefold() == data["trained"][-1].casefold()), next((name for name in names if kinds[name] in ("trade", "language")), names[0]))

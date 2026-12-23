@@ -54,6 +54,13 @@ def ahead(row: dict, system: str, page: str) -> None:
         send("/completion", {"prompt": whole[:whole.index(page) + len(page)], "n_predict": 0})
 
 
+def embed(texts: list[str], patience: float) -> list[list[float]]:
+    """What each text means, as a list of numbers of length one."""
+    request = Request("http://127.0.0.1:8188/v1/embeddings", json.dumps({"input": texts}).encode(), {"Content-Type": "application/json"})
+    with urlopen(request, timeout=patience) as answer:
+        return [row["embedding"] for row in json.load(answer)["data"]]
+
+
 def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, limit: int = 500, heat: float = 0.8, shape: str = "") -> str:
     """The model's answer to ``talk`` (what was asked, its answer, what is asked now). ``on_text`` gets the answer so far
     as it arrives, and stops it by returning True. ``shape`` is a grammar that a local model cannot write outside of."""

@@ -101,6 +101,7 @@ ONE = """\none ::= [A-Z] text+ ([.!?] | speech) | speech (" " [a-z] text+ ([.!?]
 ARRIVED = """root ::= one " " one (" " one)? "\\n\\n" one " " one " " one (" " one)? "\\n\\n" one " " one (" " one)?""" + ONE
 HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " skill " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " ("none" | [1-4] "d" ("4" | "6" | "8"))\nskill ::= ' + " | ".join(f'"{name}"' for name in (*mortal.SKILLS, "Cultivation", "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"))
+CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
 PRESENT = """You read a passage of a story that is told to "you" and answer one question about somebody who is named in it: are they with you when it ends, YES or NO?
 
@@ -268,8 +269,7 @@ class Scene:
         data, has = one["data"], one["body"]
         scores = " ".join(f"{key} {mortal.signed(mortal.mod(score))}" for key, score in has["scores"].items())
         belongs = f"woken without a sect ({data['way']}), an untaxed root with no papers for it" if "way" in data else f"{data.get('merit', 0)} merit in the sect's ledger"
-        standing = (f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}; {belongs}" if has["level"] else
-                    f"awakened only now to the {data['aspect']}, on the path of {data['path']}; {belongs}. Their qi has not settled yet, and no art of it answers them" if "aspect" in data else "a mortal without qi")
+        standing = (f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}; {belongs}" if has["level"] else "a mortal without qi")
         lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, {standing}. "
                  f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
                  f"From {data['home']}. {data['reason']}",
@@ -445,7 +445,7 @@ class Scene:
 
     def _who(self, name: str) -> dict | None:
         """A character in the party by their name or a part of it, or "you". Whoever shares only a family name with them is somebody else."""
-        words = set(plain(name).split())
+        words = set(CALLED.sub("", plain(name)).split())
         if words & {"you", "player", "character", "me"}:
             return self.actor
         return next((one for one in self.players if words and (words <= (own := set(plain(one["name"]).split())) or own <= words)), None)

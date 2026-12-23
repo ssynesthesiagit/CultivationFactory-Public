@@ -205,7 +205,7 @@ def key(data: dict) -> str:
 
 
 def body(data: dict) -> dict:
-    """What a mortal is, and whoever has only just awakened: no art answers them until their qi has settled."""
+    """What somebody without qi is."""
     return {"level": 0, "pb": 0, "hp": max(1, 6 + mod(data["abilities"]["CON"])), "die": 6, "pool": "", "most": 0, "key": "", "scores": data["abilities"], "skills": {}, "arts": [], "open": []}
 
 

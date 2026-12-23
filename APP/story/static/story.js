@@ -438,10 +438,9 @@ function composer() {
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
   const climb = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
-  climb.hidden = you.state === "dead" || !errand && !you.vow && !storm?.part && (you.trial !== "climbing" || !event);
+  climb.hidden = you.state === "dead" || !errand && !storm?.part && (you.trial !== "climbing" || !event);
   climb.replaceChildren(...errand ? [el("strong", {}, `${STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${errand.mate}.`]
     : storm ? [el("strong", {}, `Heaven's storm, the ${["", "first", "second", "last"][storm.part]} of three. `), "What it holds against you is true. Own it, and you roll twice and keep the better one. Turn from it, and you keep the worse.", storm.failed ? " One answer has not held. If another fails, the gate shuts." : ""]
-    : you.vow ? [el("strong", {}, "Your qi is settling. "), "In a minute or two your arts answer you. The story goes on until then."]
     : [el("strong", {}, `The trial, ${event} of 6. `), "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent down.` : ""]);
   instead.replaceChildren(...(inside || []));
 }
