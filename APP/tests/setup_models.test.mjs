@@ -147,7 +147,6 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
       currentViewer: viewer.currentViewer, reconcileViewerIdentity: viewer.reconcileViewerIdentity,
       renderTokens: viewer.renderTokens, resumeServerPrompt: viewer.resumeServerPrompt,
       render: state => {app.state = state; viewer.reconcileViewerIdentity();}});
-    vm.runInContext(functionSource('setSeatStatus'), ctx);
     vm.runInContext(functionSource('loadSeats'), ctx);
     for (const declaration of ['async function loadMatch(', 'async function readTableState(', 'async function refresh(',
       'function tokenIdsKey(', 'function rememberedTokenIds(',

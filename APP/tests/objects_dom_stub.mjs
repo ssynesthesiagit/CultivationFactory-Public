@@ -95,6 +95,9 @@ export class Element {
     return node;
   }
   append(...nodes) { nodes.forEach(n => this.appendChild(n)); }
+  checkVisibility() { return false; }  // nothing is laid out here
+  get firstElementChild() { return this.children[0]; }
+  get lastElementChild() { return this.children.at(-1); }
   prepend(...nodes) { const children = this.children; this.children = []; this.append(...nodes, ...children); }
   replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
   after(...nodes) { const {parentNode} = this, next = parentNode.children[parentNode.children.indexOf(this) + 1]; nodes.forEach(node => parentNode.insertBefore(node, next)); }

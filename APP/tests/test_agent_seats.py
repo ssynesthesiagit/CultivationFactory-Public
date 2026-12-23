@@ -291,7 +291,18 @@ def test_seat_endpoints_use_existing_session_authorization(tmp_path, monkeypatch
         assert client.post(url + "/playback", json={"paused": False}, headers=headers).json()["paused"] is False
         assert app.state.agent_seats.drive(mid, max_steps=1) == 1
         decisions = client.get(url + "/seat-decisions").json()["decisions"]
-        assert decisions[0]["provider_id"] == "fake"
+        assert [(row["actor_id"], row["model"], bool(row["text"])) for row in decisions] == [(FOE, "offline", True)]
+        from combat.gate4_controller import LocalDeterministicController
+        app.state.combat.controller = LocalDeterministicController()  # the real one, not the fixture's fixed answer
+        # The built-in AI's own decision comes with the names, scores and reasons of what it weighed; its best one was chosen.
+        assert client.post(url + "/seat", json={"actor_id": PLAYER, "control": "AI"}, headers=headers).status_code == 200
+        assert app.state.agent_seats.drive(mid, max_steps=1) == 1
+        own = client.get(url + "/seat-decisions", params={"actor": PLAYER, "since": decisions[0]["state_version"] + 1}).json()["decisions"]
+        assert len(own) == 1 and own[0]["why"] and own[0]["round"] == decisions[0]["round"]
+        assert [option["chosen"] for option in own[0]["options"]] == [True] + [False] * (len(own[0]["options"]) - 1)
+        assert own[0]["options"][0]["score"] == max(option["score"] for option in own[0]["options"])
+        assert all(option["name"] and not option["name"].startswith("candidate") for option in own[0]["options"])
+        assert client.get(url + "/seat-decisions", params={"actor": FOE}).json()["decisions"] == decisions
         assert client.post(url + "/seat", json={**body, "provider_id": "missing"}, headers=headers).status_code == 422
         assert client.post(url + "/seat", json={**body, "style": "choices"}, headers=headers).status_code == 200
         assert client.get(url + "/seat-status").json()["seats"][FOE] == {"control": "MODEL", "provider_id": "fake", "style": "choices"}

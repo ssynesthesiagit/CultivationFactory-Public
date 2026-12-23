@@ -24,16 +24,16 @@
   <nav id="ttMenu" class="tt-menu" popover aria-label="Table menu">
     <header>
       <h2 id="ttMatchName">No fight open</h2>
-      <p id="ttViewerStatus" role="status">Viewing as: Choose your fighters</p>
+      <p id="ttViewerStatus" role="status">Viewing as: Nobody yet</p>
     </header>
     <section>
       <h3>What you see</h3>
-      <button id="ttViewerChange" type="button" class="tt-tool" popovertarget="ttMenu" popovertargetaction="hide" disabled>My fighters</button>
+      <button id="ttViewerChange" type="button" class="tt-tool" popovertarget="ttMenu" popovertargetaction="hide" disabled>Choose fighters</button>
       <label class="tt-select-label" title="Fog of war: how much of the map you can see. Hover the Fog box for what each choice shows.">Fog
         <select id="ttFog" disabled>
-          <option value="own" title="You see only through the fighters chosen in My fighters and their summoned creatures while you play them manually. Squares you have already looked at stay dimly visible as memory; what only an ally can see stays hidden. While all of your fighters are down, you look through your allies' eyes.">My character's view</option>
+          <option value="own" title="You see only through the fighters you chose and their summoned creatures. Squares you have already looked at stay dimly visible as memory; what only an ally can see stays hidden. While all of your fighters are down, you look through your allies' eyes.">My character's view</option>
           <option value="team" title="You see everything your whole side can see: your fighter's sight and your allies' sight combined, so the map opens up wherever an ally is looking.">Allies' view (shared)</option>
-          <option value="selected" title="You see only through tokens you choose. Pick a fighter in the turn order or on the map, or Shift-click to add more. This does not change My fighters or which roofs open for you.">Chosen tokens</option>
+          <option value="selected" title="You see only through tokens you choose. Pick a fighter in the turn order or on the map, or Shift-click to add more. This does not change the fighters you chose or which roofs open for you.">Chosen tokens</option>
           <option value="off" title="No fog of war: you see the whole map, including what foes are doing out of sight. Use this to run the fight as the Game Master.">Off (Game Master view)</option>
         </select>
       </label>
@@ -70,14 +70,14 @@
       <div id="ttViewport"></div>
       <div id="ttViewerGate" class="tt-viewer-gate" role="status">
         <p id="ttViewerGateText">Open a fight to choose your view.</p>
-        <button id="ttViewerGateChoose" type="button" class="tt-tool tt-primary">My fighters</button>
-        <button id="ttViewerRetry" type="button" class="tt-tool" hidden>Check controls again</button>
+        <button id="ttViewerGateChoose" type="button" class="tt-tool tt-primary">Choose fighters</button>
       </div>
       <div id="ttHint" class="tt-hint" role="status" hidden></div>
       <div id="ttToasts" class="tt-toasts" aria-live="assertive"></div>
       <div id="ttCorner" class="tt-corner">
         <section id="ttInspector" class="tt-look" aria-label="The creature you picked" hidden></section>
       </div>
+      <button id="ttThinkingOpen" type="button" class="btn tt-phone" data-opens="log" aria-expanded="false">Thinking</button>
       <div class="tt-map-tools">
       <div id="ttMoving" role="group" aria-label="Moving and items"></div>
       <div class="tt-zoom" role="group" aria-label="Map size">
@@ -96,13 +96,17 @@
         <section id="ttInformation" class="tt-information" aria-live="polite" hidden></section>
         <section id="ttActionBar" class="tt-turn" aria-label="Your turn"></section>
       </div>
-      <section class="tt-story" aria-label="Story of the fight">
+      <section class="tt-story" data-page="story" aria-label="Story of the fight">
         <div class="tt-story-head">
-          <h2>Story</h2>
+          <div class="filters">
+            <button class="filter" type="button" data-page="story" aria-pressed="true">Story</button>
+            <button class="filter" id="ttThinkingTab" type="button" data-page="thinking" aria-pressed="false">Thinking</button>
+          </div>
           <label class="tt-check"><input id="ttFeedDetail" type="checkbox"> All details</label>
           <button id="ttStoryOpen" type="button" class="tt-tool" data-opens="log" aria-expanded="false"><span>More</span><span>Less</span></button>
         </div>
         <ol id="ttFeed" class="tt-feed"></ol>
+        <ol id="ttThinking" class="tt-thinking" aria-label="What the computer's fighters thought, newest first"></ol>
         <button id="ttFeedJump" class="tt-feed-jump" type="button" hidden title="Back to the newest entries">New entries</button>
       </section>
     </aside>
@@ -133,16 +137,16 @@
 
   <dialog id="ttViewerPicker" class="tt-dialog tt-viewer-picker" aria-labelledby="ttViewerPickerTitle">
     <form method="dialog" class="tt-dialog-close"><button class="tt-tool" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></form>
-    <h2 id="ttViewerPickerTitle" tabindex="-1" autofocus>Which fighters are yours?</h2>
-    <p>Choose your fighters to see through their eyes. When one of your creatures enters a building, its roof opens on this screen.</p>
+    <h2 id="ttViewerPickerTitle" tabindex="-1" autofocus>Who do you play or watch?</h2>
+    <p>You see the map through the eyes of the fighters you choose. The computer can play them while you watch.</p>
     <fieldset>
-      <legend>Your fighters</legend>
+      <legend>Fighters</legend>
       <div id="ttViewerChoices" class="tt-tiles"></div>
     </fieldset>
     <p id="ttViewerPickerNote" class="tt-muted"></p>
-    <p class="tt-muted">This changes only what you see. Who takes a fighter's turns is chosen on the fighter's own card.</p>
+    <p class="tt-muted">Who plays a fighter is chosen on its own card.</p>
     <div class="tt-answers">
-      <button id="ttViewerApply" type="button" class="tt-tool tt-primary">Use these fighters</button>
+      <button id="ttViewerApply" type="button" class="tt-tool tt-primary">See through their eyes</button>
       <button id="ttViewerGM" type="button" class="tt-tool">Open Game Master view</button>
     </div>
     <p class="tt-sub">Game Master view shows the whole map and every creature.</p>
@@ -155,12 +159,6 @@
     <div id="ttSeatProviders" class="tt-tiles"></div>
     <div id="ttSeatStyle" class="tt-tiles"></div>
     <div class="tt-answers"><button class="tt-tool tt-primary" type="button" data-seat-apply>Let this model play</button></div>
-  </dialog>
-
-  <dialog id="ttSeatLog" class="tt-dialog tt-seat" aria-labelledby="ttSeatLogTitle">
-    <form method="dialog" class="tt-dialog-close"><button class="tt-tool" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></form>
-    <h2 id="ttSeatLogTitle" tabindex="-1" autofocus>What the model decided</h2>
-    <div id="ttSeatLogBody"></div>
   </dialog>
 
   <dialog id="ttReaction" class="tt-dialog tt-reaction" aria-labelledby="ttReactionTitle">

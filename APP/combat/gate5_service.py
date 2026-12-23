@@ -2371,12 +2371,13 @@ class CombatService:
                 candidates = self._legal_candidates(session, knowledge_only=True)
             context = self.ai_decision_context(session, progress_guard=True)
             choice = self.controller.choose_primary_action(context)
+        from .ai_thinking import named_options
         from .gate4_engine import recovery_provenance
         selected = next(c for c in candidates if c.candidate_id == choice.intent.candidate_id)
         recovery = recovery_provenance(session.engine, selected)
-        if recovery is not None:
-            choice = choice.model_copy(update={"record": choice.record.model_copy(
-                update={"diagnostics": (*choice.record.diagnostics, recovery)})})
+        record = choice.record
+        facts = (named_options(session.engine.state, candidates, record.scored_alternatives), *((recovery,) if recovery else ()))
+        choice = choice.model_copy(update={"record": record.model_copy(update={"diagnostics": (*record.diagnostics, *facts)})})
         return choice, candidates, recovery
 
     @staticmethod

@@ -40,16 +40,13 @@ async function pendingMapChoice({allowDecline = true} = {}) {
       map_pick: {cells: [cell], instruction: 'Choose where to land.', cancel_label: 'Stay here'}}};
   const pending = {method: 'act', request: {candidate_id: 'attack'}, reactions: [], reaction: prompt};
   const events = {events: [], dice: [], last_sequence: state.last_sequence};
-  let seatsFail = false, currentState = state;
+  let currentState = state;
   const calls = [];
   const response = result => new Response(JSON.stringify(result), {status: 200});
   globalThis.fetch = async (path, options = {}) => {
     calls.push({path, body: options.body ? JSON.parse(options.body) : null});
     if (path.endsWith('/act')) return response({status: 'COMMITTED', state, events});
-    if (path.endsWith('/seat-status')) {
-      if (seatsFail) throw Error('controls read unavailable');
-      return response({seats: {}});
-    }
+    if (path.endsWith('/seat-status')) return response({seats: {}});
     if (path === '/api/session') return response({token: 'test'});
     if (path === '/api/tabletop/conditions') return response({conditions: {}});
     if (path === '/api/tabletop/providers') return response({providers: []});
@@ -82,62 +79,9 @@ async function pendingMapChoice({allowDecline = true} = {}) {
     assert.equal(app.pendingChoice, choice);
     assert.equal(settled, false);
   };
-  const failControls = async () => {
-    seatsFail = true;
-    await poll();
-    assert.equal(app.seatStatus, null);
-    assert.equal(dom.body.classList.contains('is-viewer-pending'), true);
-    assert.equal(Boolean(dom.querySelector('#ttReaction').open), false);
-    assert.equal(Boolean(dom.querySelector('#ttViewerPicker').open), false, 'Escape is outside any dialog');
-    assertPending();
-  };
-  const recover = async (retainChoice = true) => {
-    seatsFail = false;
-    await dom.querySelector('#ttViewerRetry').click();
-    await until(() => !dom.body.classList.contains('is-viewer-pending'), 'controls recovery uncovers the map');
-    if (retainChoice) assertPending();
-  };
   return {dom, app, board, cell, prompt, pick, waiting, choice, cancel, continuation, writes,
-    clickSquare, escape, assertPending, failControls, recover, poll,
+    clickSquare, escape, assertPending, poll,
     completeRemotely: () => { currentState = state; }};
-}
-
-test('covered optional map choice ignores shipped Escape; recovery and explicit square answer submit once', async () => {
-  const h = await pendingMapChoice();
-  await h.failControls();
-  await h.escape();
-  await tick(); // allow the real promise continuation to submit if wrongly settled
-  h.assertPending();
-  await h.recover();
-  await h.clickSquare();
-  assert.equal(await h.continuation, true);
-  assert.deepEqual(h.writes().map(call => call.body.reactions),
-    [[{...h.prompt.context, selection: 'USE', option_ids: ['destination']}]]);
-  assert.equal(h.app.mapPick, null);
-  assert.equal(h.app.pendingChoice, null);
-  await h.escape();
-  assert.equal(h.writes().length, 1);
-});
-
-for (const input of ['square', 'hint Cancel']) {
-test(`covered ${input} cannot settle; visible Cancel still declines once`, async () => {
-  const h = await pendingMapChoice();
-  await h.failControls();
-  if (input === 'square') await h.clickSquare();
-  else if (input === 'token') {
-    // Force delivery despite the cover: test the production answer guard
-    // independently of CSS hit testing, through the real token listener.
-    await h.board.tokenNode('b').dispatch('click', {
-      clientX: h.board.view.x + (h.cell.x + 0.5) * CELL * h.board.view.zoom,
-      clientY: h.board.view.y + (h.cell.y + 0.5) * CELL * h.board.view.zoom});
-  } else await h.cancel.click();
-  await tick();
-  h.assertPending();
-  await h.recover();
-  await h.cancel.click();
-  assert.equal(await h.continuation, true);
-  assert.deepEqual(h.writes().map(call => call.body.reactions), [[{...h.prompt.context, selection: 'DECLINE'}]]);
-});
 }
 
 test('visible optional map choice retains shipped Escape decline behavior', async () => {
@@ -158,9 +102,8 @@ test('required map choice cannot decline even when visible', async () => {
   assert.equal(h.writes()[0].body.reactions[0].selection, 'USE');
 });
 
-test('remote completion still cleans a covered map choice without submitting or resurrecting it', async () => {
+test('remote completion cleans a map choice without submitting it', async () => {
   const h = await pendingMapChoice();
-  await h.failControls();
   h.completeRemotely();
   await h.poll();
   assert.equal(await h.continuation, true);
@@ -168,9 +111,6 @@ test('remote completion still cleans a covered map choice without submitting or 
   assert.equal(h.app.pendingChoice, null);
   assert.equal(h.app.waitingReaction, null);
   assert.deepEqual(h.writes(), []);
-  await h.recover(false);
-  assert.equal(h.app.mapPick, null);
-  assert.equal(h.app.waitingReaction, null);
   await h.escape();
   await h.cancel.click();
   assert.deepEqual(h.writes(), []);

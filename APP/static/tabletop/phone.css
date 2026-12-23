@@ -36,6 +36,11 @@ body:not([data-drawer="you"]) :is(#ttFighterState, .tt-plate-tools, .tt-plate .n
 .tt-table :is(.tt-story, .tt-corner, .tt-aim, .tt-dock-body) { position: absolute; z-index: 5; inset: auto 0 0; max-height: 72%; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2) var(--pad) var(--space-3);
   border: 0; border-top: 1px solid var(--cf-line-strong); border-radius: 14px 14px 0 0; background: var(--cf-panel); box-shadow: 0 -8px 24px color-mix(in srgb, var(--cf-shadow) 40%, transparent); animation: tt-rise-in 160ms ease-out; }
 .tt-table .tt-story { inset: 0 0 auto; z-index: 7; height: 72%; overflow: hidden; border-radius: 0 0 14px 14px; animation-name: tt-drop-in; }
+/* The thinking page stands on the bar, under the upper half of the map, so that a fight can be followed with it open. */
+.tt-side:has(> .tt-story[data-page="thinking"]) { position: relative; }
+.tt-table .tt-story[data-page="thinking"] { inset: auto 0 100%; height: 36dvh; max-height: none; border-radius: 14px 14px 0 0; animation-name: tt-rise-in; }
+#ttThinkingOpen { position: absolute; z-index: 4; top: var(--space-2); right: var(--pad); background: var(--cf-panel); }
+body[data-drawer="log"] #ttThinkingOpen, .tt-hint.is-waiting:not([hidden]) ~ #ttThinkingOpen { display: none; }
 .tt-table .tt-corner:not(:has(> #ttItems)):is(body:not([data-drawer="look"]) *) { display: none; }
 .tt-corner > .tt-look { width: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; }
 @keyframes tt-rise-in { from { transform: translateY(24px); opacity: 0; } }
@@ -54,6 +59,7 @@ body:not([data-drawer="you"]) :is(#ttFighterState, .tt-plate-tools, .tt-plate .n
 .tt-side-body { position: relative; z-index: 6; flex: none; padding: 0 var(--pad) var(--space-2); overflow: visible; border-width: 2px 0 0; }
 #ttFighterState { max-height: 34dvh; overflow-y: auto; }
 .tt-ab-who { display: flex; min-height: 44px; padding: 0; gap: var(--space-2); align-items: center; }
+.tt-ab-who > strong { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tt-ab-auto { flex-wrap: nowrap; }
 .tt-ab-auto > .tt-tool { flex: 1; }
 .tt-ab-auto > :is([data-step], label), .tt-moving > .btn:first-child, .tt-flight-now, body:not([data-drawer="list"], :has(#ttItems)) .tt-dock-items { display: none; }
@@ -142,6 +148,7 @@ body:not([data-drawer="you"]) :is(#ttFighterState, .tt-plate-tools, .tt-plate .n
   .tt-side { grid-area: 1 / 2; width: 330px; }
   #ttSaid { border-width: 8px 0; }
   .tt-side-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; }
+  .tt-table .tt-story[data-page="thinking"] { inset: 0 0 60px; height: auto; border-radius: 0; }
   .tt-table .tt-dock-body { inset: 0 0 60px; max-height: none; }
   .tt-table .tt-aim { grid-area: 1 / 2; width: 330px; align-self: stretch; z-index: 8; max-height: none; border-radius: 0; }
 }

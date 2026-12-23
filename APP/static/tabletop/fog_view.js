@@ -7,7 +7,7 @@
 // This module only answers one question -- whose perception is the table showing -- so the
 // drawn fog (tabletop.js visibility / fogGeometry), the hidden tokens (viewerIds) and the Fog
 // picker cannot drift apart.  Which creatures the player owns is the page's call (tabletop.js
-// isOwnedActor: this tab's explicitly bound, eligible fighters and summons), and `fogViewers` turns that ownership
+// isOwnedActor: this tab's chosen fighters and their summons), and `fogViewers` turns that ownership
 // plus a chosen view into the tokens to look through.  Shared by those callers and by
 // tests/fog_view.test.mjs.
 
@@ -15,7 +15,7 @@ export const FOG_VIEWS = [
   {
     value: "own",
     label: "My character's view",
-    help: "You see only through the fighters chosen in My fighters and their summoned creatures while you play them manually. "
+    help: "You see only through the fighters you chose and their summoned creatures. "
       + "Squares you have already looked at stay dimly visible as memory; what only an ally can see stays hidden. "
       + "While all of your fighters are down, you look through your allies' eyes.",
   },
@@ -29,7 +29,7 @@ export const FOG_VIEWS = [
     value: "selected",
     label: "Chosen tokens",
     help: "You see only through tokens you choose. Pick a fighter in the turn order or on the map, "
-      + "or Shift-click to add more. This does not change My fighters or which roofs open for you.",
+      + "or Shift-click to add more. This does not change the fighters you chose or which roofs open for you.",
   },
   {
     value: "off",

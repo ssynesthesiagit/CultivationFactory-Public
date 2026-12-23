@@ -57,7 +57,7 @@ test('actual renderTokens sends visible fallen tokens and fogged items to the bo
     tokenSensePresentation, combineLightPayloads, fogAudience: () => viewers,
     heightFeet, flightText, TEAM_HEX: ['white'], teamIndex: () => 0, isManualActor: () => true,
     currentViewer, isOwnedActor: actor => currentViewer().isOwned(actor), isGMView: () => false,
-    roofAudience: () => viewers, reconcileViewerIdentity: () => false, resumeViewerDialogs() {},
+    roofAudience: () => viewers, reconcileViewerIdentity: () => false,
     fogAudience: () => viewers, perceivedObjects, rememberFog: () => null,
     document: {body: {classList: {toggle() {}}}},
     shownCondition: () => true, conditionText: () => '', conditionTone: () => '', OBJECT_FACE: {}, tableObjectTokens};

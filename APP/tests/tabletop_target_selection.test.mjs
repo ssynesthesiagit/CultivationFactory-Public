@@ -313,7 +313,7 @@ test("the dice tray renders cancellation reasons on its Normal roll label", () =
       crit: false, fumble: false, mode: "NORMAL", sources: [CANOPY_SOURCE,
         {kind: "advantage", effect: "Rallying Standard", owner: "Left", why: "the banner offsets the canopy penalty"}]},
     chip, dice: [{x1: 100, y1: 100, size: 20}], doc: {createElement: () => { const node = {style: {}, append() {}}; children.push(node); return node; }},
-    rollModeWord, rollModeHover, theme: {glow: "", edge: ""}, W: 400, clamp: value => value,
+    rollModeWord, rollModeHover, theme: {glow: "", edge: ""}, area: () => [400, 400], clamp: value => value,
   };
   runInNewContext(diceSource.slice(start, end), context);
   context.showChip();

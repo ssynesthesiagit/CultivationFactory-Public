@@ -85,7 +85,6 @@ function harness(actors = {}) {
     slice('function askChoice(prompt)', 'async function askReaction(prompt'),
     slice('async function withReactions(', '// A reload has no withReactions closure'),
     slice('document.addEventListener("keydown"', '// Keep a watching table in step'),
-    slice('function resumeViewerDialogs()', 'function resetViewerPresentation()'),
     'return {askChoice, onCellClick, answerMapPick, cancelMapPick, renderHighlights, pendingChoiceText, withReactions};',
   ].join('\n');
   const api = new Function(...Object.keys(bindings), code)(...Object.values(bindings));
