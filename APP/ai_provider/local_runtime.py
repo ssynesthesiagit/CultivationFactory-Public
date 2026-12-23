@@ -28,7 +28,7 @@ from app.core import FoundryError, utcnow
 
 DEFAULT_LOCAL_MODEL = "Qwen3-4B-GGUF"
 DEFAULT_RECIPE = "llamacpp"
-KNOWN_LOCAL_PORTS: tuple[int, ...] = (1234, 13305, 8080, *range(11434, 11451))
+KNOWN_LOCAL_PORTS: tuple[int, ...] = (1234, 8187, 13305, 8080, *range(11434, 11451))  # 8187: the Story game master
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
 LOCAL_HTTP_TIMEOUT_SECONDS = 120
 SETUP_DOWNLOAD_TIMEOUT_SECONDS = 1800
