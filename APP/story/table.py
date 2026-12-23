@@ -79,6 +79,11 @@ class Table:
                       f"brings them, then let this be going on around them: {stir})", kind="open")
         return {"party": party_id, "player": who}
 
+    def delete(self, player_id: int) -> None:
+        """The player is done with this character, who is gone from the world. What they did in it stays."""
+        with self.world.turn, self.world.saving():
+            self.world.change(player_id, state="gone")
+
     # A turn
 
     def play(self, party_id: int, player_id: int, text: str, kind: str = "you") -> None:
@@ -439,7 +444,7 @@ class Table:
     def lives(self) -> list[dict]:
         """Every character in this world, the latest played first."""
         world, out = self.world, []
-        for row in world.things("kind='player' ORDER BY id DESC"):
+        for row in world.things("kind='player' AND state!='gone' ORDER BY id DESC"):
             place = world.thing(row["place"])
             last = world.one("SELECT text FROM line WHERE party=? AND kind='gm' ORDER BY id DESC LIMIT 1", row["data"]["party"])
             out.append({"id": row["id"], "party": row["data"]["party"], "name": row["name"], "hanzi": row["data"]["hanzi"], "about": row["about"],
