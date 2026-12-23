@@ -68,7 +68,6 @@
   "foundation.origin_spirit_body_v0_2B.generate_spirit_source_dew": {
    "text_sha256": "465accde47143b3566247b1c6969655fccd49a41aa44f386cb6a1bb81ad1d644",
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "no_action",
     "requirement": null,
@@ -111,7 +110,6 @@
      "on": "the next Concentration save"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "reaction",
     "requirement": null,

@@ -446,7 +446,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223",
      "origin": "model_v2"
     },
     {
@@ -454,7 +453,6 @@
      "damage_types": [
       "necrotic"
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223",
      "origin": "parser"
     },
     {
@@ -468,7 +466,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223",
      "conditions": [
       "smothered"
      ]
@@ -493,8 +490,26 @@
        ]
       },
       "label": "Fly 60 feet and Hover; Resistance to all damage except Force and Radiant"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223"
+     }
+    },
+    {
+     "type": "state",
+     "name": "ash_sovereign_incarnation",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "free_use": [
+      {
+       "of": [
+        "Ashen Step"
+       ],
+       "once": "turn",
+       "keep_economy": true,
+       "costless": true
+      }
+     ],
+     "range_for": {
+      "tianxia.talent.ash.ashen_step": 60
+     }
     }
    ],
    "modifier": {
@@ -569,7 +584,54 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "min_cl": 15
+   "min_cl": 15,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "ASH_BASE_CINDER_BRAND"
+     ],
+     "while": "ash_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "on_hit": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "smothered",
+        "duration": "until_start_of_next_turn",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       },
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "hostile",
+        "exclude_first": true,
+        "within_ft_of_first": 10,
+        "prefer": "all_hostile",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 10
+          },
+          "damage_types": [
+           "fire",
+           "necrotic",
+           "psychic"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.ash.rolling_ashfall_ashfall_augment": {
    "text_sha256": "c41d4d3ed267e45a34687dd4a09b34f6949f500c9218df0c7262815e105ba02e",

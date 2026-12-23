@@ -363,7 +363,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1277,7 +1276,6 @@
      "on_success": []
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1521,7 +1519,6 @@
      "type": "advantage"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

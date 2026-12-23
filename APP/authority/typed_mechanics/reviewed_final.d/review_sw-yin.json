@@ -12,16 +12,14 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:96"
+     }
     },
     {
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 3,
      "formula": "none",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:96"
+     "duration": "one_minute"
     },
     {
      "type": "immunity",
@@ -30,8 +28,7 @@
       "cold",
       "necrotic"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:96"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -40,8 +37,7 @@
       "fire",
       "radiant"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:96"
+     "duration": "one_minute"
     },
     {
      "type": "state",
@@ -55,8 +51,7 @@
        ],
        "once": "turn"
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:97"
+     ]
     }
    ],
    "options": null,
@@ -81,7 +76,32 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "YIN_BASE_WITHDRAWING_THREAD#withdrawing_thread"
+     ],
+     "while": "sovereign_yin_incarnation",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "effects": [
+       {
+        "type": "ignore_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "cold",
+         "necrotic",
+         "psychic"
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.yin.yin_domain_court_of_waning_return_domain": {
    "text_sha256": "cf2923ad9ef62efbcd4a08a7dad402951ab4ea70ba86dcad6eadd42250a57a45",

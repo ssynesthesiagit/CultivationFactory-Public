@@ -39,7 +39,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -105,7 +104,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -159,7 +157,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -243,7 +240,6 @@
      "on_miss": []
     }
    ],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -289,7 +285,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -343,7 +338,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -467,7 +461,6 @@
      "mark": "Harmonic Weakness"
     }
    ],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -528,7 +521,6 @@
     "text": "Until the end of your current turn."
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -581,7 +573,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -784,7 +775,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1267,7 +1257,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1307,7 +1296,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1361,7 +1349,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1441,7 +1428,6 @@
      "origin": "reviewed"
     }
    ],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1488,7 +1474,6 @@
      "origin": "reviewed"
     }
    ],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1540,7 +1525,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1599,7 +1583,6 @@
      "owner_sees": true
     }
    ],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1639,7 +1622,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1716,7 +1698,6 @@
      "keep": 1
     }
    ],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1756,7 +1737,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1801,7 +1781,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

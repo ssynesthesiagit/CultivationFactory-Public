@@ -32,7 +32,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -91,7 +90,6 @@
      "origin": "parser"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -163,7 +161,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -252,7 +249,6 @@
      "duration": "instant"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -396,7 +392,6 @@
      "dc": "technique_save_dc"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -509,7 +504,6 @@
      "origin": "parser"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -608,7 +602,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

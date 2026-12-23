@@ -1049,8 +1049,7 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:107"
+     }
     },
     {
      "type": "ac_bonus",
@@ -1063,7 +1062,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:106",
      "origin": "model_v2"
     },
     {
@@ -1082,7 +1080,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:106",
      "origin": "model_v2"
     },
     {
@@ -1090,7 +1087,6 @@
      "applies_to": "creatures_in_area",
      "duration": "one_minute",
      "follows_owner": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:106",
      "triggers": [
       {
        "on": [
@@ -1129,8 +1125,7 @@
      "type": "state",
      "name": "star_sovereign_incarnation",
      "label": "Star-Sovereign Incarnation",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:106"
+     "duration": "one_minute"
     }
    ],
    "options": null,
@@ -1163,7 +1158,26 @@
    },
    "target": null,
    "text_sha256": "73fb6accae0ab372b57aacb675c3ae1c3784a7a5768f3ebc586520d7cf3e1484",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "STARS_BASE_STARBOLT"
+     ],
+     "while": "star_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "damage_types": [
+       "radiant",
+       "force",
+       "cold"
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.stars.starlight_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp": {
    "effects": [

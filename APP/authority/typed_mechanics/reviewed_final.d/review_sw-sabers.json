@@ -1880,15 +1880,13 @@
      "type": "speed",
      "applies_to": "self",
      "flat": 20,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:103"
+     "duration": "one_minute"
     },
     {
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:103"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -1899,14 +1897,12 @@
       "slashing",
       "fire"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:103"
+     "duration": "one_minute"
     },
     {
      "type": "zone",
      "follows_owner": true,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:105",
      "triggers": [
       {
        "on": [
@@ -1951,8 +1947,7 @@
             }
            },
            "condition": "buried",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:105"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": []
@@ -1960,6 +1955,15 @@
        ]
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "sand_sovereign_form",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -1996,7 +2000,34 @@
    "target": null,
    "text_sha256": "ea7eb83a8697f261351f39f5d22d4b4c5ba67baf17fd9c5d04db2774e1970e21",
    "name": "Sand-Sovereign Incarnation *(Desert Architect Apex — Dune Burrower)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "SAND_BASE_SCOURING_HAND"
+     ],
+     "while": "sand_sovereign_form",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "targets": 2,
+      "on_hit": [
+       {
+        "type": "ac_bonus",
+        "amount": -1,
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    }
+   ]
   },
   "TAL_SAND_THE_MOUNTAIN_REMEMBERS_IT_IS_DUST": {
    "effects": [

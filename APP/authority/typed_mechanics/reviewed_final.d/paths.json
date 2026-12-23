@@ -303,7 +303,6 @@
    "effects": [],
    "text_sha256": "3ad91eedec392371259d542950da55a6f942bce2ce1930f6cf155843b77edb15",
    "modifier": null,
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -352,7 +351,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1502,7 +1500,7 @@
      "on": "self",
      "by": "enemy",
      "margin": 2,
-      "answered_with": [
+     "answered_with": [
       "tianxia.subpath.qi.mirror_cultivator.feature.qi_mirror"
      ],
      "effects": [

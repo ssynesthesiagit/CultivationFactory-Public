@@ -32,7 +32,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -64,6 +63,77 @@
             "save_to_cross": {
              "ability": "wis",
              "way": "closer"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "PROTECTION_BASE_AEGIS"
+     ],
+     "options": [
+      {
+       "label": "Impedance",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "area": {
+          "shape": "cube",
+          "size_ft": 15
+         },
+         "anchor_id": "target",
+         "inside": [
+          {
+           "id": "impedance",
+           "who": "hostile",
+           "name": "Impedance",
+           "rule": {
+            "save_to_cross": {
+             "ability": "wis",
+             "way": "in"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Impedance, 10 ft",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "area": {
+          "shape": "cube",
+          "size_ft": 25
+         },
+         "anchor_id": "target",
+         "inside": [
+          {
+           "id": "impedance",
+           "who": "hostile",
+           "name": "Impedance",
+           "rule": {
+            "save_to_cross": {
+             "ability": "wis",
+             "way": "in"
             }
            }
           }
@@ -106,7 +176,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -260,7 +329,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

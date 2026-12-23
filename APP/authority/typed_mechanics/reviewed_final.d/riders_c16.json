@@ -1887,7 +1887,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "ae8402e0267d3a2a32a7c413ecf9cb0d9e0b2fc90947898e5b12504298a3250c",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [

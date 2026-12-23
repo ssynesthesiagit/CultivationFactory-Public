@@ -32,7 +32,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -116,7 +115,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1575,7 +1573,6 @@
     "text": "One creature that can perceive you"
    },
    "text_sha256": "cfe277b544251f19b19c7078744da80adea0e351cd89e359da01bfab70dffef0",
-   "coverage": "FULL",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.captive_audience": {
@@ -2576,7 +2573,6 @@
    "use_limit": null,
    "target": null,
    "text_sha256": "19459823bfd5bfa499ee688bbcdd58b053b1e15868170721d080eb8758099eac",
-   "coverage": "CORE_WITH_RIDERS",
    "min_cl": 5,
    "automation_coverage": "CORE_WITH_RIDERS",
    "free": true

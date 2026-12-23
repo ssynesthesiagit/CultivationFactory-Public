@@ -54,7 +54,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -133,7 +132,6 @@
      ]
     }
    ],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -173,7 +171,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -212,7 +209,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -253,7 +249,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -295,7 +290,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -350,7 +344,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -391,7 +384,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -447,7 +439,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -501,7 +492,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -556,7 +546,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -609,7 +598,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -663,7 +651,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -717,7 +704,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -771,7 +757,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -811,7 +796,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -863,7 +847,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -902,7 +885,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -942,7 +924,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -983,7 +964,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1038,7 +1018,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1077,7 +1056,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1117,7 +1095,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1169,7 +1146,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1222,7 +1198,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1276,7 +1251,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

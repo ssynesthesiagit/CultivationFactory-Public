@@ -8,8 +8,7 @@
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 4,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:106"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -20,8 +19,7 @@
       "slashing",
       "force"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:106"
+     "duration": "one_minute"
     },
     {
      "type": "immunity",
@@ -29,14 +27,12 @@
      "conditions": [
       "prone"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:106"
+     "duration": "one_minute"
     },
     {
      "type": "state",
      "name": "sovereign_shield_soul_incarnation",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:103"
+     "duration": "one_minute"
     }
    ],
    "modifier": null,
@@ -61,7 +57,26 @@
     "kind": "minutes"
    },
    "automation_coverage": "CORE_WITH_RIDERS",
-   "name": "Sovereign Shield-Soul Bastion *(Absolute Defense Apex — Grounded)*"
+   "name": "Sovereign Shield-Soul Bastion *(Absolute Defense Apex — Grounded)*",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shield.projected_shield_face_returning_shield_disc#returning_shield_disc"
+     ],
+     "while": "sovereign_shield_soul_incarnation",
+     "strike": {
+      "dice": [
+       4,
+       10
+      ],
+      "damage_types": [
+       "force"
+      ],
+      "targets": 3,
+      "within_ft": 30
+     }
+    }
+   ]
   },
   "tianxia.talent.shield.sovereign_bastion_techniques#shield_soul_never_falls": {
    "text_sha256": "36f990f91c5ac95fa4e494b96633b6ee1bc0cd5a95f0b69e79030eb01482f876",
@@ -267,8 +282,7 @@
       }
      ]
     }
-   ],
-   "coverage": "FULL"
+   ]
   },
   "tianxia.talent.shield.core_shield_mastery#seal_the_breach": {
    "text_sha256": "a4c6b1c7c224fa3d0ebf0762c9aca08db9ddc5dd448c530b85bcf54e8f9a0980",
@@ -315,12 +329,11 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "range": {
     "kind": "feet",
     "feet": 5
-   },
-   "coverage": "CORE_WITH_RIDERS"
+   }
   },
   "LIFE_BASE_BORROWED_BREATH": {
    "text_sha256": "feba25803aa81d9b66f9b8b5ba693acd99987d8b2c9281554dd87d232e60fe64",

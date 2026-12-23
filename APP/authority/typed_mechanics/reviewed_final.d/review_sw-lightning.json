@@ -3983,7 +3983,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:112",
      "origin": "model_v2"
     },
     {
@@ -3999,7 +3998,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:112",
      "origin": "model_v2"
     },
     {
@@ -4010,15 +4008,13 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:115"
+     }
     },
     {
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:115"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -4028,14 +4024,12 @@
       "piercing",
       "slashing"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:115"
+     "duration": "one_minute"
     },
     {
      "type": "state",
      "name": "lightning_sovereign_incarnation",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:112",
      "origin": "riders-lane1"
     }
    ],
@@ -4069,7 +4063,21 @@
    },
    "target": null,
    "text_sha256": "9c5ce9a0940b052fa9c8e44378278459aeec50c916d128d23cc592317a84c041",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_LIGHTNING_LIGHTNING_LASH"
+     ],
+     "while": "lightning_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ]
+     }
+    }
+   ]
   }
  }
 }

@@ -32,7 +32,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -97,7 +96,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -153,7 +151,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -227,7 +224,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -283,7 +279,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -347,7 +342,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -416,7 +410,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -455,7 +448,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -516,7 +508,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -654,7 +645,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -794,7 +784,6 @@
      ]
     }
    ],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -914,7 +903,6 @@
      "on_success": []
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -969,7 +957,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1048,7 +1035,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1145,7 +1131,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:117"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1222,7 +1207,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1289,7 +1273,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1358,7 +1341,6 @@
      "type": "counter_technique"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1583,7 +1565,6 @@
      ]
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1624,7 +1605,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1736,7 +1716,6 @@
      "type": "counter_technique"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1829,7 +1808,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1916,7 +1894,6 @@
      "origin": "parser"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1979,7 +1956,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2059,7 +2035,6 @@
      ]
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2170,7 +2145,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2220,73 +2194,21 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 30
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "options": [
-    {
-     "label": "Space to Mark",
-     "effects": [
-      {
-       "type": "teleport",
-       "applies_to": "self",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 30,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:50",
-       "origin": "model_options"
-      }
-     ]
-    },
-    {
-     "label": "Mark to Mark",
-     "effects": [
-      {
-       "type": "teleport",
-       "applies_to": "self",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 30,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:50",
-       "origin": "model_options"
-      }
-     ]
-    },
-    {
-     "label": "Shadow to Mark",
-     "effects": [
-      {
-       "type": "teleport",
-       "applies_to": "self",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 30,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:50",
-       "origin": "model_options"
-      }
-     ]
-    }
-   ],
-   "text_sha256": "2b1459686eac16e7aa841c03135a2ff1296af0a4bc896853671bedbe6b44ce6e"
+   "options": null,
+   "text_sha256": "2b1459686eac16e7aa841c03135a2ff1296af0a4bc896853671bedbe6b44ce6e",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_DARK_HUNGRY_DARKNESS": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2391,7 +2313,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:58"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2431,7 +2352,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2499,7 +2419,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2583,7 +2502,6 @@
      "origin": "parser"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2683,7 +2601,6 @@
      "origin": "model"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2745,7 +2662,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2800,7 +2716,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2907,7 +2822,6 @@
      ]
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3022,7 +2936,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:116"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3188,7 +3101,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3374,7 +3286,6 @@
      "on_fail": []
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3475,7 +3386,6 @@
     "effects": []
    },
    "text_sha256": "c47bf33068b948cab131d315817ca21a2c1aa70185dd82351140e37ce16cfcd3",
-   "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_BRUTE_FOLLOW_THROUGH": {
@@ -3508,7 +3418,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3616,7 +3525,6 @@
      }
     ]
    },
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3759,7 +3667,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3957,7 +3864,6 @@
      }
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4014,7 +3920,6 @@
     "concentration": true
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4113,7 +4018,6 @@
     "concentration": true
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4155,7 +4059,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4196,7 +4099,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4465,7 +4367,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4598,7 +4499,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4691,7 +4591,6 @@
      "applies_to": "attacker"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4731,7 +4630,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4844,7 +4742,6 @@
      ]
     }
    ],
-   "coverage": "FULL",
    "min_cl": 12,
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -4918,14 +4815,13 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "47e6b2da7572e68268650e67a0e843f5caa9b2b4f5fbf6aebce4e9f5300b3bfa",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "modifier": null,
    "options": [],
    "upgrades": [
@@ -4981,14 +4877,13 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "cd0db0fefd27987cf91f07b82e0a3c00039d8ed4f94be7c0fd4928bf382f0d77",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "modifier": null,
    "options": [],
    "upgrades": [
@@ -5064,7 +4959,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5119,7 +5013,6 @@
      "origin": "reviewed"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5159,7 +5052,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5206,7 +5098,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5246,7 +5137,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5294,7 +5184,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5334,7 +5223,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5388,7 +5276,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5466,7 +5353,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5515,7 +5401,6 @@
      "origin": "reviewed"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5574,7 +5459,6 @@
      "origin": "parser"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5630,7 +5514,6 @@
    "automation_coverage": "FULL",
    "modifier": null,
    "options": [],
-   "coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5678,8 +5561,7 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:139"
+     }
     },
     {
      "type": "immunity",
@@ -5691,8 +5573,25 @@
      "conditions": [
       "blinded"
      ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "night_sovereign_incarnation",
+     "applies_to": "self",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:139"
+     "free_use": [
+      {
+       "of": [
+        "Step Through Darkness: half Speed"
+       ],
+       "once": "turn",
+       "costless": true
+      }
+     ],
+     "range_for": {
+      "tianxia.talent.dark.step_through_darkness_bonus_action": 60
+     }
     }
    ],
    "options": null,
@@ -5721,7 +5620,29 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "DARK_BASE_SHADOW_BOLT"
+     ],
+     "while": "night_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "on_hit": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "blinded",
+        "duration": "one_round"
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

@@ -130,7 +130,7 @@
    "range_ft": 30,
    "concentration": true
   },
-  "tianxia.talent.ink.ten_thousand_illustrated_soldiers": {
+  "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#ten_thousand_illustrated_soldiers": {
    "creature": "painted_formation",
    "arrives": "start",
    "count": 2,
@@ -145,6 +145,33 @@
    "command_range_ft": 120,
    "requires": [
     "tianxia.talent.spirit_companions.covenant_spirit"
+   ]
+  },
+  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#second_major_bond": {
+   "creature": "bonded_spirit",
+   "group": "second_bonded_spirit",
+   "name": "Second Bonded Spirit",
+   "arrives": "start",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 120,
+   "requires": [
+    "tianxia.talent.spirit_companions.covenant_spirit",
+    "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations"
+   ]
+  },
+  "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#ninefold_spirit_court": {
+   "creature": "bonded_spirit",
+   "group": "third_bonded_spirit",
+   "name": "Third Bonded Spirit",
+   "arrives": "start",
+   "count": 1,
+   "command": "bonus_action",
+   "command_range_ft": 120,
+   "requires": [
+    "tianxia.talent.spirit_companions.covenant_spirit",
+    "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations",
+    "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#second_major_bond"
    ]
   },
   "tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation": {
@@ -377,6 +404,37 @@
    "command_range_ft": 60,
    "concentration": true,
    "range_ft": 60
+  },
+  "PUPPETRY_BASE_RAISE_THE_VESSEL": {
+   "creature": "puppet_vessel",
+   "choose_visible_space": true,
+   "arrives": "action",
+   "command": "bonus_action",
+   "command_range_ft": 60,
+   "range_ft": 30,
+   "limit": [
+    {
+     "count": 1
+    },
+    {
+     "ability": "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#multi_vessel_control",
+     "count": 2
+    },
+    {
+     "ability": "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#two_body_control",
+     "count": 2
+    },
+    {
+     "ability": "tianxia.talent.puppetry.puppet_theater_domain",
+     "count": 3,
+     "while": "puppet_theater"
+    },
+    {
+     "ability": "tianxia.talent.puppetry.thousand_puppet_incarnation_sovereign_form",
+     "count": 5,
+     "while": "thousand_puppets"
+    }
+   ]
   }
  },
  "control_limits": {
@@ -410,7 +468,7 @@
    ],
    "evidence": "Your Shadow Lurk upgrades to `2 × CL` HP and can make 1 weapon/unarmed attack on your Bonus Action (using your attack mod, dealing `1d8 + key mod` Necrotic/Slashing)."
   },
-  "tianxia.talent.death.bone_general": {
+  "tianxia.talent.death.grave_formation_bone_general_corpse_command": {
    "creature": "corpse_servant",
    "ac": 2,
    "extra_damage": {
@@ -431,7 +489,7 @@
    },
    "evidence": "Your *Corpse Servant* can take the Guard action to use its Reaction reducing damage to an adjacent ally by `3d8 + PB` (`2d10` CL 11)."
   },
-  "tianxia.talent.spirit_companions.spirit_body": {
+  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#spirit_body": {
    "creature": "bonded_spirit",
    "hp": "2*cl",
    "evidence": "Upgrade a Major Spirit's manifestation with **`+2 × CL` HP**"
@@ -457,6 +515,23 @@
    "creature": "grave_formation",
    "hp": "cl",
    "evidence": "*Grave Formations* gain `+10 ft` Speed, `+CL` HP"
+  },
+  "tianxia.talent.puppetry.long_silk_thread_thread_projected": {
+   "creature": "puppet_vessel",
+   "command_range_ft": [
+    [
+     1,
+     30
+    ],
+    [
+     5,
+     60
+    ],
+    [
+     11,
+     120
+    ]
+   ]
   }
  },
  "creatures": {
@@ -1737,6 +1812,93 @@
     "PSYCHIC"
    ],
    "attacks": []
+  },
+  "puppet_vessel": {
+   "name": "Puppet Vessel",
+   "ac": [
+    [
+     1,
+     13
+    ],
+    [
+     5,
+     14
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     17,
+     16
+    ]
+   ],
+   "hp": [
+    [
+     1,
+     "10+2*cl"
+    ],
+    [
+     5,
+     "15+3*cl"
+    ],
+    [
+     11,
+     "20+4*cl"
+    ],
+    [
+     17,
+     "25+5*cl"
+    ]
+   ],
+   "speed": [
+    [
+     1,
+     25
+    ],
+    [
+     5,
+     30
+    ],
+    [
+     17,
+     35
+    ]
+   ],
+   "size": "medium",
+   "moves_only": true,
+   "worth": [
+    [
+     1,
+     "4+key"
+    ],
+    [
+     5,
+     "9+key"
+    ],
+    [
+     10,
+     "13+key"
+    ],
+    [
+     15,
+     "18+key"
+    ]
+   ],
+   "immune_damage": [
+    "POISON",
+    "PSYCHIC"
+   ],
+   "immune_conditions": [
+    "charmed",
+    "frightened",
+    "exhaustion"
+   ],
+   "saves_from_owner": [
+    "STR",
+    "DEX"
+   ],
+   "creature_type": "Construct"
   }
  },
  "companion_dice_by_cl": {

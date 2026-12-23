@@ -11,6 +11,8 @@
       "source_prefix": "TAL_IRON_FIST_",
       "attack_kind": "unarmed",
       "abilities": ["STR", "DEX", "CON"]
-    }
+    },
+    {"owner": "insight.internal-weapon-scripture", "attack_kind": "weapon", "key_of": "tianxia.path.body_refining"},
+    {"owner": "insight.spear-body-adept", "attack_kind": "weapon", "weapon_group": "spear", "key_of": "tianxia.path.body_refining"}
   ]
 }

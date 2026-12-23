@@ -965,7 +965,7 @@
    "modifier": null,
    "effects": [],
    "activation": {
-    "economy": "action",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
@@ -990,7 +990,8 @@
    },
    "target": {
     "text": "One suitable puppet vessel"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.ironwood_practice_body_vessel": {
    "text_sha256": "d81dc53e8be1a0884f9e8f552bc95ab5d8192caa4b487a68b23d285823fd3b99",
@@ -1077,6 +1078,11 @@
      "formula": "key_ability_modifier",
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:77"
+    },
+    {
+     "type": "summon_takes",
+     "summon": "puppet_vessel",
+     "within_ft": 30
     }
    ],
    "cost": [
@@ -1091,13 +1097,29 @@
    "options": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When you take damage from an attack or effect while your active puppet vessel is within 30 feet",
+    "trigger": "When you take damage while your active puppet vessel is within 30 feet",
     "requirement": null,
-    "source": "model_v2",
+    "source": "printed_action_type",
     "trigger_reading": {
      "kind": "damaged",
-     "range_ft": 30
-    }
+     "where": {
+      "near_summon": {
+       "summon": "puppet_vessel",
+       "within_ft": 30
+      }
+     }
+    },
+    "trigger_events": [
+     {
+      "kind": "damaged",
+      "where": {
+       "near_summon": {
+        "summon": "puppet_vessel",
+        "within_ft": 30
+       }
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,

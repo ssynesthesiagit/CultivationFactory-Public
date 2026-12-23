@@ -3611,8 +3611,7 @@
    },
    "target": {
     "requires_mark": "Shadow Mark"
-   },
-   "coverage": "CORE_WITH_RIDERS"
+   }
   },
   "tianxia.talent.shadow.core_shadow_arts#shadowless_reversal": {
    "text_sha256": "367078c6ae339d6e2714d12592ba7ef8c2b689b1b169919e3847d8276e9bae69",
@@ -3977,7 +3976,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:98",
      "origin": "model_v2"
     },
     {
@@ -3997,7 +3995,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:98",
      "origin": "model_v2"
     },
     {
@@ -4020,8 +4017,16 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "Dexterity (Stealth) checks",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:98"
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "shadow_sovereign_form",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -4050,7 +4055,23 @@
     "concentration": false
    },
    "target": null,
-   "name": "Shadow-Sovereign Incarnation *(Phantom Subterfuge Apex — Shadow-Step)*"
+   "name": "Shadow-Sovereign Incarnation *(Phantom Subterfuge Apex — Shadow-Step)*",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shadow.shadow_fang"
+     ],
+     "while": "shadow_sovereign_form",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "targets": 2
+     }
+    }
+   ]
   },
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#step_behind_the_body": {
    "text_sha256": "b4f6997714f2e1328d71359eb6dba71e46d93268e48998c59f3ac0b7776aff59",
@@ -6007,8 +6028,7 @@
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:105"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -6020,8 +6040,7 @@
       "piercing",
       "slashing"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102"
+     "duration": "one_minute"
     },
     {
      "type": "immunity",
@@ -6030,7 +6049,6 @@
       "radiant"
      ],
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102",
      "conditions": [
       "blinded",
       "frightened"
@@ -6044,14 +6062,12 @@
       "fly_speed_ft": 60,
       "flight_hover": 1,
       "label": "Heavenly Radiance: fly 60 feet and hover for 1 minute"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:102"
+     }
     },
     {
      "type": "zone",
      "follows_owner": true,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:107",
      "triggers": [
       {
        "on": [
@@ -6089,8 +6105,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "blinded",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:107"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": [
@@ -6101,14 +6116,22 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:107"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ]
         }
        ]
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "radiance_sovereign_form",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -6142,7 +6165,30 @@
    },
    "target": null,
    "min_cl": 15,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "RADIANCE_BASE_STRIKE"
+     ],
+     "while": "radiance_sovereign_form",
+     "strike": {
+      "dice": [
+       8,
+       10
+      ],
+      "effects": [
+       {
+        "type": "ignore_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "radiant"
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_aegis_of_the_heart": {
    "text_sha256": "53a61690baebdeebbd803da72fd80527afb584c74295b0ffcc15fb7ffb64b41d",
@@ -6255,8 +6301,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "coverage": "CORE_WITH_RIDERS"
+   "target": null
   },
   "tianxia.talent.shadow.grasping_silhouette_imprint_1_cp_on_shadow_mark": {
    "text_sha256": "af8e73171111a2d85fb9d408569b88b12a492241ba5f4a1111b3410c03778c3b",
@@ -6705,7 +6750,6 @@
     "concentration": false
    },
    "target": null,
-   "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "RIDERS_ONLY"
   }
  }

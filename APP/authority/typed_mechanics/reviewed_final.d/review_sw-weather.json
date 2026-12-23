@@ -1292,15 +1292,13 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:104"
+     }
     },
     {
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:104"
+     "duration": "one_minute"
     },
     {
      "type": "immunity",
@@ -1309,8 +1307,7 @@
       "fire",
       "radiant"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:104"
+     "duration": "one_minute"
     },
     {
      "type": "state",
@@ -1324,8 +1321,7 @@
        "once": "turn"
       }
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:105"
+     "duration": "one_minute"
     }
    ],
    "options": null,
@@ -1354,7 +1350,32 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "YANG_BASE_RISING_THREAD#rising_thread"
+     ],
+     "while": "sovereign_yang_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "effects": [
+       {
+        "type": "ignore_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "fire",
+         "radiant",
+         "force"
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

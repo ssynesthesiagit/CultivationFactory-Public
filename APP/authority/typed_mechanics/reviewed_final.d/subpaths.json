@@ -120,7 +120,6 @@
     ],
     "when": "hit"
    },
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -223,7 +222,6 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3643"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -351,7 +349,6 @@
      "difficult": "hostile"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4333,7 +4330,6 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:591"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

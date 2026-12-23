@@ -124,7 +124,6 @@
      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:626"
     }
    ],
-   "coverage": "FULL",
    "modifier": null,
    "use_limit": null,
    "duration": {
@@ -137,7 +136,6 @@
   "foundation.moon_mirror_still_water_v0_2B.generate_mirror_stillness": {
    "text_sha256": "e9590a494cc7faccfb805e64dd7ff0828642a41a314848a595bd1dc63132b894",
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "no_action",
     "requirement": null,
@@ -162,7 +160,6 @@
   "foundation.moon_mirror_still_water_v0_2B.moon_mirror_soul_vessel": {
    "text_sha256": "cda440d1ca198222e67706472d9e9d60e9631e903fe8bb703f7ef57aecf46225",
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "no_action",
     "requirement": null,

@@ -401,8 +401,7 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:130"
+     }
     },
     {
      "type": "immunity",
@@ -417,7 +416,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:130",
      "origin": "model_v2"
     },
     {
@@ -433,7 +431,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:130",
      "origin": "model_v2"
     },
     {
@@ -465,7 +462,6 @@
            "type": "healing_reduction",
            "amount": "none",
            "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:130",
            "duration": "until_start_of_your_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
@@ -493,8 +489,7 @@
        ],
        "once": "turn"
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:130"
+     ]
     }
    ],
    "options": null,
@@ -535,7 +530,34 @@
       "origin": "model_v2"
      }
     ]
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DEATH_WITHERING_HAND"
+     ],
+     "while": "death_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "damage_types": [
+       "necrotic",
+       "cold"
+      ],
+      "on_hit": [
+       {
+        "type": "healing_reduction",
+        "amount": "none",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    }
+   ]
   },
   "TAL_DEATH_GRAVE_SENSE": {
    "text_sha256": "2a6cb7c42edf39636c4237f28e13d7f1b92772448a3cc84dc5c6f15191b11cd7",
@@ -1451,8 +1473,7 @@
        ]
       }
      ],
-     "origin": "reviewed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:111"
+     "origin": "reviewed"
     },
     {
      "type": "immunity",
@@ -1467,7 +1488,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:111",
      "origin": "model_v2"
     },
     {
@@ -1484,7 +1504,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:111",
      "origin": "model_v2"
     },
     {
@@ -1496,6 +1515,15 @@
       "condition_immunities": [
        "sickened"
       ]
+     }
+    },
+    {
+     "type": "state",
+     "name": "plague",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
      }
     }
    ],
@@ -1541,7 +1569,42 @@
     ]
    },
    "min_cl": 15,
-   "name": "Plague-Sovereign Incarnation *(Attrition Apex — Grounded Miasma)*"
+   "name": "Plague-Sovereign Incarnation *(Attrition Apex — Grounded Miasma)*",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "DISEASE_BASE_SOW_THE_FEVER_SEED"
+     ],
+     "while": "plague",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "Contagion Token",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "stacking": "PB"
+       }
+      ],
+      "effects": [
+       {
+        "type": "ignore_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "poison"
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.disease.purging_breath_action_touch_1_cp": {
    "text_sha256": "1d1cd993227cde1137ca2fc00cfd911faed4bd6307ef2a7070da5808b787dbed",

@@ -842,9 +842,10 @@ class Gate2Engine:
                 occupied.update(self._actor_volume(other))
         return occupied
 
-    def _summons_of(self, actor: ActorState, group: str) -> list[ActorState]:
-        from . import summons
-        return summons.owned_by(self, actor.entity_id, group)
+    def _summons_called(self, actor: ActorState, group: str) -> bool:
+        """Whether every creature the next call would bring is already out."""
+        from .summons import called
+        return any(row.active and row.summon["status"] == "present" for row in called(self, actor, group))
 
     def _summons_commandable(self, actor: ActorState, action: ActionDefinition) -> bool:
         from . import summons
@@ -1891,10 +1892,10 @@ class Gate2Engine:
 
         A candidate's identity is hashed inside its origin's scope, so anything that re-derives an identity walks here.
         """
-        from .action_geometry import activate, origins
+        from .action_geometry import activate, choices
         with activate(self, actor, action.source_definition_id, None):
-            choices = [None, *origins(self, actor, action)]
-        for origin in choices:
+            starts = choices(self, actor, action)
+        for origin in starts:
             with activate(self, actor, action.source_definition_id, origin):
                 yield origin
 
@@ -1965,8 +1966,7 @@ class Gate2Engine:
             return deny(source, 'GRAPPLE', 'You must be grappling a creature before dragging it.')
         if action.parameters.get("summon_command") and not self._summons_commandable(actor, action):
             return deny(source, 'SUMMON_COMMAND', 'No active summon of this group is within command range and still able to receive this command.')
-        if action.parameters.get("summon_group") and any(
-                row.active and row.summon["status"] == "present" for row in self._summons_of(actor, action.parameters["summon_group"])):
+        if action.parameters.get("summon_group") and self._summons_called(actor, action.parameters["summon_group"]):
             return deny(source, 'SUMMON_PRESENT', 'A summon of this group is already present.')
         band = action.parameters.get("hp_band")  # e.g. a Painted Formation's weaker assault below half its Hit Points
         if band and (actor.current_hp * 2 > actor.maximum_hp) != (band == "above_half"):

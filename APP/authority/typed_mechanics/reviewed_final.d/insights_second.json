@@ -52,29 +52,48 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.cut-the-snare": {
-   "text_sha256": "3e0129d07246a990e85cd2ac81a26ff19878c7d31a7ec0081b9368b8faef68ba",
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "self",
+     "conditions": [
+      "grappled",
+      "restrained"
+     ],
+     "select": "any",
+     "count": 1,
+     "choose_instance": true,
+     "check": {
+      "name": "Cultivation Check"
+     },
+     "on_success": "end"
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger": null,
+    "requirement": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
-   "range": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_scene",
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "target": {
-    "text": "Self"
-   },
+   "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "3e0129d07246a990e85cd2ac81a26ff19878c7d31a7ec0081b9368b8faef68ba",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.dual-mandate-adept": {
    "text_sha256": "294c42a0602ef7783450450660a296c1341cc9ffb65fa9f7cc77bee3ab36fa2c",

@@ -4,9 +4,57 @@
   "tianxia.talent.puppetry.core_stagecraft_substitutions#puppet_drinks_the_blow": {
    "text_sha256": "c57f8488ec79170a8e34b1aefd5331a52db848567aa3406c15920d64fd23cfac",
    "activation": {
-    "economy": "reaction"
+    "economy": "reaction",
+    "trigger": "When a creature within 5 feet of your vessel takes damage",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "damaged",
+      "where": {
+       "near_summon": {
+        "summon": "puppet_vessel",
+        "within_ft": 5
+       }
+      }
+     },
+     {
+      "kind": "ally_damaged",
+      "any_subject": true,
+      "range_ft": 500,
+      "where": {
+       "near_summon": {
+        "summon": "puppet_vessel",
+        "within_ft": 5
+       }
+      }
+     }
+    ]
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "spend_mark",
+     "mark": "Tension Mark",
+     "within_ft": 500
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "target",
+     "dice": {
+      "count": 3,
+      "sides": 8
+     },
+     "flat": 0,
+     "formula": "key_ability_modifier",
+     "duration": "instant"
+    },
+    {
+     "type": "summon_takes",
+     "summon": "puppet_vessel",
+     "half": true,
+     "within_ft": 5
+    }
+   ],
    "options": [],
    "modifier": null,
    "range": null,
@@ -19,7 +67,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "insight.severed-thread-recovery": {
    "text_sha256": "44effca7154d8e97ff21783c6fd7914b7d22b4c4a3856f419fecf93520401cb1",

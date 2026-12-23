@@ -343,13 +343,11 @@
       ]
      },
      "origin": "reviewed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101",
      "turn_start_effects": [
       {
        "type": "healing",
        "applies_to": "self",
-       "formula": "double_pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
+       "formula": "double_pb"
       }
      ]
     },
@@ -357,8 +355,7 @@
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 3,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -370,16 +367,14 @@
       "cold",
       "lightning"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
+     "duration": "one_minute"
     },
     {
      "type": "state",
      "name": "verdant_incarnation",
      "applies_to": "self",
      "duration": "one_minute",
-     "label": "Verdant Incarnation (1 minute): a free Living Claim on your body at the start of each turn; you count as a Living Medium.",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:101"
+     "label": "Verdant Incarnation (1 minute): a free Living Claim on your body at the start of each turn; you count as a Living Medium."
     }
    ],
    "modifier": null,
@@ -404,7 +399,41 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_VERDANT_GROWTH_SEED_THORN_STRIKE"
+     ],
+     "while": "verdant_incarnation",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "piercing",
+       "bludgeoning"
+      ],
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "Growth Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        },
+        "stacking": "PB"
+       },
+       {
+        "type": "healing",
+        "applies_to": "self",
+        "formula": "pb"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.verdant_growth.sovereign_grove_arts#spring_after_calamity": {
    "text_sha256": "039cf279d9d040c70cf52aba86d6d28f697329c93b131293be76b63c657cfc83",

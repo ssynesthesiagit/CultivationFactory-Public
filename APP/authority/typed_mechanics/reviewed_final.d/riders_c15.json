@@ -416,7 +416,6 @@
      "origin": "model"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -457,7 +456,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -533,7 +531,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:107"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -576,7 +573,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -616,7 +612,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -684,7 +679,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:49"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -738,7 +732,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -826,7 +819,6 @@
     "text_sha256": "bb4d0f2c618e94353df7bb765641d5b7f59230466ad937be8f8a0f4c5f9441f7"
    },
    "split_of": "TAL_YIN_SPENDING_A_WANING_MARK",
-   "coverage": "CORE_WITH_RIDERS",
    "typing_status": "checked",
    "structure_source": "reviewed",
    "free": true,

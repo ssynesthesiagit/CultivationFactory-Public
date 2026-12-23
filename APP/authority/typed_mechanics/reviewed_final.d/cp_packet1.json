@@ -1210,6 +1210,15 @@
       "necrotic"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "venom",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "activation": {
@@ -1237,7 +1246,52 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "POISON_BASE_DELIVER_THE_DOSE"
+     ],
+     "while": "venom",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "Dose Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "stacking": "PB"
+       },
+       {
+        "type": "mark",
+        "mark": "Toxin Burden",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "stacking": "PB"
+       }
+      ],
+      "effects": [
+       {
+        "type": "ignore_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "poison",
+         "acid"
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

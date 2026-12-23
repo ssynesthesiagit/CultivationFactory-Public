@@ -486,8 +486,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
-   "coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.gravity.field_arts#falling_line": {
    "text_sha256": "dee96f791c405def5161291c3b84e98f1ccd835bf9dfe4ef22a113de52c98d41",

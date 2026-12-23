@@ -193,7 +193,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:134",
      "origin": "model_v2"
     },
     {
@@ -212,7 +211,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:134",
      "origin": "model_v2"
     },
     {
@@ -246,7 +244,6 @@
            "type": "condition",
            "condition": "bound",
            "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:134",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
@@ -264,8 +261,7 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:134"
+     }
     },
     {
      "type": "immunity",
@@ -276,8 +272,7 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:134"
+     }
     }
    ],
    "options": null,
@@ -315,7 +310,33 @@
     "text": "Self"
    },
    "automation_coverage": "CORE_WITH_RIDERS",
-   "name": "Chain-Warden Incarnation *(Chain-Sovereign Incarnation — Grounded Anchor Apex)*"
+   "name": "Chain-Warden Incarnation *(Chain-Sovereign Incarnation — Grounded Anchor Apex)*",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_CHAINS_CHAIN_LASH_BASE"
+     ],
+     "while": "chain_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "damage_types": [
+       "bludgeoning",
+       "slashing",
+       "force"
+      ],
+      "targets": 2
+     },
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 60
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.chains.chain_prison_chain_web_prison#chain_web": {
    "text_sha256": "55935982dc0ffaf37fd4d49e684907c03614fbfa1ba3db2d04f57cebb837a9f3",

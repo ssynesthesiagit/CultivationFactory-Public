@@ -2,7 +2,6 @@
  "schema": "TianxiaFoundry.TypedMechanicsReviewedFinal.v1",
  "mechanics": {
   "tianxia.talent.retribution.counter_focus_focus": {
-   "coverage": "CORE_WITH_RIDERS",
    "text_sha256": "eec82fbdb7a42d9814bae32105255f2a4314762a31c098fa13e1d277aa640a60",
    "effects": [
     {

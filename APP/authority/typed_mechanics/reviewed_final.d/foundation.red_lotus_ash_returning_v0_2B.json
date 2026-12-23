@@ -91,7 +91,6 @@
      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:265"
     }
    ],
-   "coverage": "FULL",
    "modifier": null,
    "use_limit": null,
    "duration": {
@@ -119,7 +118,6 @@
      "origin": "model_v2"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "no_action",
     "requirement": null,
@@ -146,7 +144,6 @@
    "effects": [],
    "modifier": null,
    "options": [],
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "no_action",
     "requirement": null,
@@ -245,7 +242,6 @@
      "origin": "reviewed"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "automation_coverage": "FULL"
   },
   "foundation.red_lotus_ash_returning_v0_2B.perfected_ninefold_red_lotus_ash_garden": {

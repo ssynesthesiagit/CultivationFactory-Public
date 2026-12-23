@@ -414,6 +414,46 @@
      ],
      "on_miss": [],
      "origin": "model_v2"
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
     }
    ],
    "options": null,
@@ -425,9 +465,8 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "special",
-    "feet": null,
-    "text": "Your control range"
+    "kind": "feet",
+    "feet": 5
    },
    "area": null,
    "cost": [],
@@ -686,6 +725,46 @@
       }
      ],
      "origin": "model_v2"
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
+    },
+    {
+     "type": "origin_choice",
+     "summon": "puppet_vessel",
+     "only": true
     }
    ],
    "options": null,
@@ -696,7 +775,10 @@
     "requirement": null,
     "source": "model_v2"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -706,7 +788,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "d547c9125f257950b5363909dba77c0a6bf53b92f8e4b5b903b4e9fb83381501"
+   "text_sha256": "d547c9125f257950b5363909dba77c0a6bf53b92f8e4b5b903b4e9fb83381501",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#iron_coffin_puppet_shell": {
    "effects": [
@@ -888,6 +971,15 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:92",
      "origin": "model_v2",
      "follows_owner": true
+    },
+    {
+     "type": "state",
+     "name": "puppet_theater",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -999,7 +1091,17 @@
    "text_sha256": "b87725377ed3b935fbb4de7ea762f425e82a0771936dc72321539ebdb5af59ac"
   },
   "tianxia.talent.puppetry.thousand_puppet_incarnation_sovereign_form": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "thousand_puppets",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1027,7 +1129,56 @@
    },
    "target": null,
    "text_sha256": "072806f959e923a59a7e6caa103a35a8492f5c36685417a5cd664da0bc2a9671",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Thousand-Puppet Strikes",
+     "state": "thousand_puppets",
+     "economy": "action",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 2,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "sides": 10
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Tension Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        }
+       ],
+       "on_miss": []
+      },
+      {
+       "type": "origin_choice",
+       "summon": "puppet_vessel",
+       "only": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.puppetry.sovereign_marionette_arts#soul_thread_warning": {
    "effects": [],

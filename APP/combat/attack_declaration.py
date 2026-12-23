@@ -115,25 +115,29 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
     """"Move up to 10 feet into an open space adjacent to the ally and become the attack's target instead" (Interpose).
 
     ``move_ft`` is how far the reactor may step for it; without one it takes the attack where it stands. It is offered
-    only from a space where the attack can still reach it. A computer fighter takes the blow for a weaker ally only."""
-    from . import typed_reactions as reactions
+    only from a space where the attack can still reach it. A computer fighter takes the blow for a weaker ally only.
+    With ``summon`` the target's own nearest creature of that group within ``within_ft`` changes places with it instead."""
+    from . import summons, typed_reactions as reactions
     from .typed_executor import commit_reaction_walk, reaction_walks
 
     spec, range_ft = context["attack_spec"], context.get("range_ft")
     declared = {**spec, "range_ft": range_ft, "source_definition_id": context.get("source_id")}
     for bystander, row in reactions.ally_attacked_rows(engine, ally, attacker, declared, takes_the_attack=True):
         step = next(effect for effect in row["effects"] if effect.get("type") == "redirect_attack")
+        taker = summons.nearest(engine, bystander, step["summon"], ally, step.get("within_ft")) if step.get("summon") else bystander
+        if taker is None:
+            continue
         stood = bystander.position
         walks = reaction_walks(engine, bystander, int(step.get("move_ft") or 0))
-        path = None
-        for square in walks:
+        path = [stood] if step.get("summon") else None
+        for square in walks if path is None else ():
             bystander.position = square
             if (legal_target(engine, attacker, bystander, range_ft)
                     and (not step.get("move_ft") or engine._distance_actor_to_actor(bystander, ally) <= 5)):
                 path = walks[square]
                 break
         bystander.position = stood
-        if path is None or (not reactions._asking(engine, bystander, row) and bystander.current_hp <= ally.current_hp):
+        if path is None or (taker is bystander and not reactions._asking(engine, bystander, row) and bystander.current_hp <= ally.current_hp):
             continue
         if not reactions._consent(engine, row, bystander, "ATTACK_DECLARED", trigger={
                 "actor_id": attacker.entity_id, "target_id": ally.entity_id, "source_id": context.get("source_id")}):
@@ -145,12 +149,13 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
             if not reactions._spend_generic(engine, bystander, row):
                 continue
             reactions.spend_reaction(engine, bystander, row)
-            commit_reaction_walk(engine, bystander, row["feature_id"], path)
+            if taker is bystander:
+                commit_reaction_walk(engine, bystander, row["feature_id"], path)
             reactions._run_generic_effects(engine, bystander, attacker, row, [e for e in row["effects"] if e is not step],
-                                           intent, protects=ally, recipient=bystander, attack_spec=spec)
+                                           intent, protects=ally, recipient=taker, attack_spec=spec)
             engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=bystander.entity_id, target_ids=(attacker.entity_id,),
                                  payload={"checkpoint": "ATTACK_DECLARED", "protects": ally.entity_id})
-            return {"source_id": row["feature_id"], "target_id": bystander.entity_id}
+            return {"source_id": row["feature_id"], "target_id": taker.entity_id}
     return None
 
 

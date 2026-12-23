@@ -1508,7 +1508,6 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:117",
      "flat": 3,
      "formula": "none",
      "on": "",
@@ -1527,7 +1526,6 @@
      ],
      "distance_ft": 0,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:117",
      "flat": 0,
      "formula": "none",
      "on": "",
@@ -1541,7 +1539,6 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:117",
      "flat": 0,
      "formula": "none",
      "on": "vs forced movement and Prone",
@@ -1559,6 +1556,15 @@
       }
      },
      "type": "advantage"
+    },
+    {
+     "type": "state",
+     "name": "world_bracing_incarnation",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -1618,7 +1624,25 @@
    },
    "target": null,
    "text_sha256": "daba754b1cb48cc866321496a15bd5b44a5bf4787887c8d33ba5665c93dbb73b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FORCE_IMPACT"
+     ],
+     "while": "world_bracing_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#break_the_proud_weapon": {
    "effects": [
@@ -1978,7 +2002,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:116",
      "origin": "model_v2"
     },
     {
@@ -1988,8 +2011,16 @@
       "slashing"
      ],
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:116",
      "origin": "model_v2"
+    },
+    {
+     "type": "state",
+     "name": "incarnation_of_the_transparent_fault",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "options": null,
@@ -2033,7 +2064,32 @@
    "target": null,
    "text_sha256": "78bf4a027fc1dd04db56f7379ac37a9567c2868d776391e1d4c99f64e00987bb",
    "automation_coverage": "CORE_WITH_RIDERS",
-   "name": "Incarnation of the Transparent Fault *(Mirror Architect Apex — Grounded)*"
+   "name": "Incarnation of the Transparent Fault *(Mirror Architect Apex — Grounded)*",
+   "upgrades": [
+    {
+     "of": [
+      "GLASS_BASE_GLASS_SHARD"
+     ],
+     "while": "incarnation_of_the_transparent_fault",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "effects": [
+       {
+        "type": "target_cover_ignored",
+        "applies_to": "target",
+        "duration": "this_attack"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.glass.lens_of_the_honest_crack_bonus_action_60_ft": {
    "effects": [

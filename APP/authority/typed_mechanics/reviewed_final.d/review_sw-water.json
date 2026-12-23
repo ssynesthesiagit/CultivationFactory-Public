@@ -1438,19 +1438,25 @@
      "distance_ft": 0,
      "on": "all disguise, seal-analysis, and identity checks",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:224",
      "origin": "model_v2"
     },
     {
      "type": "state",
      "name": "thousand_faced_wax_sovereign",
+     "applies_to": "self",
      "duration": {
       "kind": "minutes",
       "amount": 10
      },
-     "label": "Thousand-Faced Wax Sovereign: one wax false-face breaks when a creature hits you",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:224",
-     "origin": "auto-wax"
+     "free_use": [
+      {
+       "of": [
+        "Press Seal"
+       ],
+       "once": "turn",
+       "costless": true
+      }
+     ]
     }
    ],
    "activation": {

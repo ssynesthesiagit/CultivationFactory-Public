@@ -184,7 +184,7 @@ def test_servants_are_immune_to_fear_and_the_lantern_is_not_armour():
 
 
 def test_a_formation_below_half_keeps_its_printed_assault():
-    engine = _engine(["tianxia.talent.ink.ten_thousand_illustrated_soldiers"], painted_formation=1)
+    engine = _engine(["tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#ten_thousand_illustrated_soldiers"], painted_formation=1)
     formation = summons.owned_by(engine, OWNER)[0]
     strike = next(a for a in engine.action_catalog.values() if a.owner_id == formation.entity_id and a.source_definition_id.endswith(".attack0"))
     assert strike.parameters["typed"]["weapon"]["damage"] == {"count": 4, "sides": 10, "modifier": 2}  # 4d10 + key modifier

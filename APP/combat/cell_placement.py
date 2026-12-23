@@ -16,11 +16,8 @@ def profile(engine, actor, action):
     group = action.parameters.get('summon_group')
     creature = None
     if group:
-        from .summons import owned_by
-        creatures = list(owned_by(engine, actor.entity_id, group))
-        if len(creatures) != 1:
-            raise ValueError('one chosen cell requires exactly one summoned creature')
-        creature = creatures[0]
+        from .summons import called
+        [creature] = called(engine, actor, group)
         footprint = engine._footprint(creature)
     else:
         width, height = rule.get('width_cells', 1), rule.get('height_cells', 1)

@@ -35,4 +35,4 @@ picture at all.
 
 The pictures for `dream_beast`, `firebird_avatar`, `flying_sword`, `formation_flying_sword`, `lava_beast`, `magma_wyrm`,
 `minor_vessel`, `paper_clone`, `raised_pane`, `shadow_twin`, `sword_soul`, `water_clone` and `wax_attendant` were generated the
-same way on 2026-12-22.
+same way on 2026-12-22, and the one for `puppet_vessel` on 2026-12-23.

@@ -78,7 +78,6 @@
    },
    "area": null,
    "cost": [],
-   "coverage": "CORE_WITH_RIDERS",
    "duration": {
     "amount": null,
     "concentration": false,

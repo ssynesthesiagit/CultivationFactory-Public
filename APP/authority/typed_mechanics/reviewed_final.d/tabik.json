@@ -14,7 +14,6 @@
      "origin": "parser"
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -196,7 +195,6 @@
     ]
    },
    "effects": [],
-   "coverage": "FULL",
    "cost": [],
    "duration": {
     "amount": null,

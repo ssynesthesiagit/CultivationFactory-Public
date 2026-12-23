@@ -32,7 +32,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -86,7 +85,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -190,7 +188,6 @@
      "on_fail": []
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -249,7 +246,6 @@
      ]
     }
    ],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -290,7 +286,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -334,7 +329,6 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -898,7 +892,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:132",
      "origin": "model_v2"
     },
     {
@@ -912,6 +905,22 @@
      "type": "ends_if_incapacitated",
      "applies_to": "self",
      "origin": "riders_lane2"
+    },
+    {
+     "type": "state",
+     "name": "sovereign_iron_body",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "free_use": [
+      {
+       "of": [
+        "One-Inch Heavenquake"
+       ],
+       "once": "turn",
+       "economy": "bonus_action",
+       "costless": true
+      }
+     ]
     }
    ],
    "activation": {

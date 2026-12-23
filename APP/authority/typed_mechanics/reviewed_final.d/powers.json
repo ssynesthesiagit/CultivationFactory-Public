@@ -3620,15 +3620,6 @@
    "text_sha256": "44870556dd6907d01f169f172721b561bb89c1c9a27ee88fc989019211bab152",
    "effects": [
     {
-     "type": "state",
-     "name": "sleeve_court",
-     "duration": "one_minute",
-     "range_for": {
-      "TAL_SCOUNDREL_DIRTY_TRICK": 30,
-      "TAL_SCOUNDREL_STEAL": 30
-     }
-    },
-    {
      "type": "advantage",
      "applies_to": "self",
      "roll_target": {
@@ -3684,6 +3675,27 @@
        ]
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "sleeve_court",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "free_use": [
+      {
+       "of": [
+        "Dirty Trick",
+        "Steal"
+       ],
+       "once": "turn",
+       "economy": "bonus_action",
+       "costless": true
+      }
+     ],
+     "range_for": {
+      "TAL_SCOUNDREL_DIRTY_TRICK": 30,
+      "TAL_SCOUNDREL_STEAL": 30
+     }
     }
    ],
    "activation": {
@@ -4621,10 +4633,9 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "modifier": null,
    "options": [],
-   "coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -6824,8 +6835,7 @@
    "target": {
     "text": "One creature no more than one size larger than you"
    },
-   "automation_coverage": "FULL",
-   "coverage": "FULL"
+   "automation_coverage": "FULL"
   },
   "BRUTE_BASE_SHOVE_ASIDE": {
    "text_sha256": "ffdf5ee7483b559ceeefc3e980475f1ae3af5749083e0dc7944ce0835c67bad6",
@@ -6931,8 +6941,7 @@
    "target": {
     "text": "One creature no more than one size larger than you"
    },
-   "automation_coverage": "FULL",
-   "coverage": "FULL"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.protection.continuous_barrier_barrier": {
    "text_sha256": "c49d42fccfd6e71521cb8139b3bb43983aad04603b0af3fe808dcb5200188b3f",
@@ -6957,7 +6966,6 @@
    "automation_coverage": "FULL",
    "modifier": null,
    "options": [],
-   "coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7017,7 +7025,6 @@
    "automation_coverage": "FULL",
    "modifier": null,
    "options": [],
-   "coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7118,7 +7125,6 @@
    },
    "target": null,
    "automation_coverage": "FULL",
-   "coverage": "FULL",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
@@ -7139,6 +7145,4050 @@
      "concentration": false
     }
    }
+  },
+  "tianxia.talent.puppetry.puppet_screen_substitute_reaction": {
+   "text_sha256": "de7362e3a28a96303e5709704cf02e48a76e64e26ebf6fdc220df116c5c4beff",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "duration": "instant"
+    },
+    {
+     "type": "on_summon",
+     "summon": "puppet_vessel",
+     "only_if_miss": true,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": []
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When a creature within 5 feet of your vessel is targeted by a ranged attack",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "hit",
+      "where": {
+       "near_summon": {
+        "summon": "puppet_vessel",
+        "within_ft": 5
+       },
+       "melee": false
+      }
+     },
+     {
+      "kind": "ally_hit",
+      "any_subject": true,
+      "range_ft": 500,
+      "where": {
+       "near_summon": {
+        "summon": "puppet_vessel",
+        "within_ft": 5
+       },
+       "melee": false
+      }
+     }
+    ]
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.puppetry.core_stagecraft_substitutions#marionette_substitution_body": {
+   "text_sha256": "29f849baffc054e35686d946edc487485ad131f2b1ea29994a04b75f327d5303",
+   "effects": [
+    {
+     "type": "redirect_attack",
+     "summon": "puppet_vessel",
+     "within_ft": 60
+    },
+    {
+     "type": "swap_places",
+     "summon": "puppet_vessel",
+     "within_ft": 60
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "When you are targeted by an attack while your active vessel is within 60 feet",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "attacked",
+      "where": {
+       "near_summon": {
+        "summon": "puppet_vessel",
+        "within_ft": 60
+       }
+      }
+     }
+    ]
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.dark.step_through_darkness_bonus_action": {
+   "text_sha256": "f94ae710562d0cfe9c1e368b4bde504596ef2e058e2ca9718ae9df342eea24ac",
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "half Speed",
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": "half_speed",
+       "where": "darkness"
+      }
+     ]
+    },
+    {
+     "label": "full Speed",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": "speed",
+       "where": "darkness"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.beauty.sovereign_of_unbearable_grace_court_presence_apex_grounded": {
+   "text_sha256": "6c9329eb240d2ee49e5d5f3a9175c1ce9d0eb4b73ebdafaecbc89f97963911d7",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "amount": 3,
+     "evidence": "+3 AC",
+     "origin": "parser"
+    },
+    {
+     "type": "resistance",
+     "damage_types": [
+      "psychic"
+     ],
+     "evidence": "Resistance to Psychic damage",
+     "origin": "parser"
+    },
+    {
+     "type": "disadvantage",
+     "on": "their next attack against anyone other than you",
+     "evidence": "Disadvantage on their next attack against anyone other than you",
+     "origin": "parser",
+     "roll_target": null
+    },
+    {
+     "type": "state",
+     "name": "beauty_sovereign_form",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 10,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "BEAUTY_BASE_CATCH_THE_EYE"
+     ],
+     "while": "beauty_sovereign_form",
+     "strike": {
+      "dice": [
+       5,
+       10
+      ],
+      "damage_types": [
+       "psychic"
+      ],
+      "targets": 2
+     }
+    }
+   ]
+  },
+  "BLACKSMITH_BASE_FORGE_STRIKE": {
+   "text_sha256": "cd67b6b3908c455eb9673797d22450fd2b548b054d3d0f88ea4d163c6228b587",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "fire",
+        "bludgeoning"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 10
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         10
+        ],
+        [
+         5,
+         9,
+         2,
+         10
+        ],
+        [
+         10,
+         14,
+         3,
+         10
+        ],
+        [
+         15,
+         19,
+         4,
+         10
+        ],
+        [
+         20,
+         20,
+         5,
+         10
+        ]
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Forge Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "special",
+    "feet": null,
+    "text": "Melee reach *(or 30 ft if you hold Projected Blacksmithing)*"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#spirit_body": {
+   "text_sha256": "d9692f94d18aab0a303830d78f0d51eafaf332a53f54e65f27592006a65b6f85",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#second_major_bond": {
+   "text_sha256": "18aa1829c52d471babba8609d5205aff1bdd02a4036fb71756063e5f6d15db32",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#deep_hosting": {
+   "text_sha256": "67ac61d81428617b8c1ec09cd62a24101fe21631304c6ffd17ef7d70b74a80cb",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "Deep Hosting",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "damage_types": [
+        "force",
+        "psychic"
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "button": true
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_scene",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "House the Spirit: +2 AC",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 2,
+       "expires_on": "END_OF_SCENE"
+      }
+     ]
+    },
+    {
+     "label": "House the Spirit: +2d6",
+     "effects": [
+      {
+       "type": "state",
+       "name": "Deep Hosting",
+       "label": "Deep Hosting",
+       "applies_to": "self",
+       "expires_on": "END_OF_SCENE"
+      }
+     ]
+    }
+   ]
+  },
+  "BEASTMASTERY_BASE_OVERRUN": {
+   "text_sha256": "988fb3ec7f5dd8e5580df5bba202f180f04237090b2606a7b5ecd74c60cfc3c0",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "touch"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Overrun",
+     "economy": "action",
+     "effects": [
+      {
+       "type": "size_gate",
+       "larger_by": 0,
+       "if_larger": [
+        {
+         "type": "disadvantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "check",
+          "next": true,
+          "checks": [
+           "Athletics"
+          ]
+         },
+         "expires_on": "END_OF_CURRENT_TURN"
+        }
+       ],
+       "otherwise": []
+      },
+      {
+       "type": "size_gate",
+       "larger_by": -1,
+       "if_larger": [],
+       "otherwise": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "check",
+          "next": true,
+          "checks": [
+           "Athletics"
+          ]
+         },
+         "expires_on": "END_OF_CURRENT_TURN"
+        }
+       ]
+      },
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       "target_check": {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       "on_success": [
+        {
+         "type": "mark",
+         "mark": "Overrun",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
+        },
+        {
+         "type": "creature_passage",
+         "applies_to": "self",
+         "duration": "until_end_of_turn",
+         "no_oa": "none",
+         "requires_mark": "Overrun"
+        }
+       ],
+       "on_fail": []
+      }
+     ]
+    },
+    {
+     "label": "Overrun (Bonus Action)",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "size_gate",
+       "larger_by": 0,
+       "if_larger": [
+        {
+         "type": "disadvantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "check",
+          "next": true,
+          "checks": [
+           "Athletics"
+          ]
+         },
+         "expires_on": "END_OF_CURRENT_TURN"
+        }
+       ],
+       "otherwise": []
+      },
+      {
+       "type": "size_gate",
+       "larger_by": -1,
+       "if_larger": [],
+       "otherwise": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "check",
+          "next": true,
+          "checks": [
+           "Athletics"
+          ]
+         },
+         "expires_on": "END_OF_CURRENT_TURN"
+        }
+       ]
+      },
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       "target_check": {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       "on_success": [
+        {
+         "type": "mark",
+         "mark": "Overrun",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
+        },
+        {
+         "type": "creature_passage",
+         "applies_to": "self",
+         "duration": "until_end_of_turn",
+         "no_oa": "none",
+         "requires_mark": "Overrun"
+        }
+       ],
+       "on_fail": []
+      }
+     ]
+    }
+   ]
+  },
+  "FORMATIONS_BASE_KILLING_LINE": {
+   "text_sha256": "9505769fb837e834bf9797ec14ed5a548f1275ca0e9920f5df76a2ed98394c97",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "FORMATIONS_BASE_SET_ARRAY"
+     ],
+     "options": [
+      {
+       "label": "Killing Line",
+       "effects": [
+        {
+         "type": "zone",
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "flat": 0,
+             "formula": "pb",
+             "damage_types": [
+              "force"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "FORMATIONS_BASE_NOURISHING_CYCLE": {
+   "text_sha256": "3a64c891117534f51ab2600941b2ff8f89a7bdf12e2a5de2b07721705c56c6bc",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "FORMATIONS_BASE_SET_ARRAY"
+     ],
+     "options": [
+      {
+       "label": "Nourishing Cycle",
+       "effects": [
+        {
+         "type": "zone",
+         "triggers": [
+          {
+           "on": [
+            "start"
+           ],
+           "who": "ally",
+           "effects": [
+            {
+             "type": "if_target_state",
+             "bloodied": true,
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "flat": 0,
+               "formula": "pb"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "FORMATIONS_BASE_LOCKING_GATE": {
+   "text_sha256": "f614b82c3eb955aeb97c48fef6452b17b26b74789e0b0d0796dbf4f2886c3e38",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "FORMATIONS_BASE_SET_ARRAY"
+     ],
+     "options": [
+      {
+       "label": "Locking Gate",
+       "effects": [
+        {
+         "type": "zone",
+         "difficult": "hostile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "FORMATIONS_BASE_COMBAT_ARRAY": {
+   "text_sha256": "9799ff23f927d5ef46066f3d2a56276c7a5dbf7b98d7f4d5c6a66be6d281a68a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": false
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.talent.ink.combat_strokes_mobility#hooked_character": {
+   "text_sha256": "f17772c70739934c88a9fa9f5fcb8f0755852a9f22007cc9f52e8139bce529f0",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "of": [
+       "INK_BASE_INK_LASH"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true,
+   "options": [
+    {
+     "label": "Pull 15 feet toward you",
+     "effects": [
+      {
+       "type": "if_size_at_most",
+       "max_size": "Medium",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "toward"
+        }
+       ]
+      },
+      {
+       "type": "if_size_larger",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "STR",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 15,
+           "direction": "toward"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Slide 5 feet sideways",
+     "effects": [
+      {
+       "type": "if_size_at_most",
+       "max_size": "Medium",
+       "effects": [
+        {
+         "type": "directed_forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction_axis": "sideways"
+        }
+       ]
+      },
+      {
+       "type": "if_size_larger",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "STR",
+         "on_fail": [
+          {
+           "type": "directed_forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction_axis": "sideways"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#shield_talisman": {
+   "text_sha256": "f803e6187ac441f72276e4a11b17708349a68f17587dfb2c4e59622a154e2f54",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "triggering_attack",
+     "flat_by_cl": [
+      [
+       1,
+       10,
+       3
+      ],
+      [
+       11,
+       40,
+       4
+      ]
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "Reaction when hit",
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "hit"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "insight.gravitic-soul": {
+   "text_sha256": "49562b97253c290d702773097b43475aebed703584f2a66f76432714f8b79580",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "of": [
+      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#weight_of_the_mountain",
+      "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#black_star_grip",
+      "tianxia.talent.gravity.heaven_s_weight"
+     ],
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "concentration"
+       },
+       "on": "Concentration saving throws",
+       "expires_on": "START_OF_HOLDER_NEXT_TURN"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.epidemic-master": {
+   "text_sha256": "6b6bf83584aa551b91c8e19081cb1bf0a6d805eea432a00cc03757b68839a1f5",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "mark": "Contagion Token",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -5,
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.red-seal-authority": {
+   "text_sha256": "62863acfd9ebf28ce7a6341e84d18555f27daf4c2f51b2fbe7ab115de2be8b76",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "of": [
+      "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict",
+      "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#heaven_sealing_writ"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb+key_ability_modifier",
+       "damage_types": [
+        "psychic"
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.name-sealing-demon-chain": {
+   "text_sha256": "e08e820d5dde3cce38d313fa00de7bb49fd253a0f9e7374e28d125cd301933c6",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "of": [
+      "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#demon_mark"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Name Chain",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "mark": "Name Chain",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "psychic"
+       ]
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Name Chain",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.blackglass-executioner": {
+   "text_sha256": "9870662f46686c1690920802ff75949e946b02adde5cbe6992e130f8f9b30ee2",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "types": [
+      "slashing"
+     ],
+     "of": [
+      "TAL_MAGMA_SHAPE_THE_CRUST",
+      "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp",
+      "tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river",
+      "tianxia.talent.magma.volcanic_control_siege_arts#obsidian_cage"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "options": [
+        {
+         "label": "+PB Slashing damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "slashing"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Speed -10 ft",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Black-glass residue: cannot benefit from Invisible",
+         "effects": [
+          {
+           "type": "deny_invisible",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.counter-script-reflex": {
+   "text_sha256": "ad184045c864e87b70c5f1991fc68917d470caf612abb40d66a49e7e2e39f5e7",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1,
+       "formula": "none",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.furnace-soul-awakening": {
+   "text_sha256": "86f74f4f2c937cfcef50c95c90f76e6da682d3a7a718ebb8f402b22d8cbadde9",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.magma"
+     ],
+     "limit": "once_per_round",
+     "kinds": [
+      "spirit",
+      "ghost"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "options": [
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Heat shimmer: cannot benefit from Invisible",
+         "effects": [
+          {
+           "type": "deny_invisible",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.corpse-tempered-body": {
+   "text_sha256": "b392d0639bae30f28c6a15a9720308cc231a24bed91f074c3b247793ab36f987",
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "necrotic"
+     ],
+     "duration": "one_minute"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "types": [
+       "necrotic"
+      ]
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_scene",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "free": true
+  },
+  "insight.grounded-rod-body": {
+   "text_sha256": "0d0968075c100ffd76c870dbfc6fcfd84464c232d9f1a63424525851df8da547",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "cl",
+     "on": "triggering damage"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "types": [
+       "lightning"
+      ]
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_scene",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "free": true
+  },
+  "insight.merciful-reaper": {
+   "text_sha256": "2975ee1aaa18ea5307c0e3eed38b6e20fad6a813c5680bd612269221f4a6e512",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "ally",
+     "formula": "pb"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "any_drop_to_zero",
+     "range_ft": 30,
+     "where": {
+      "on": "enemy"
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "subject_relation": "any"
+  },
+  "insight.anchor-between-heaven-and-earth": {
+   "text_sha256": "46a4b71aa97f395fb176b6459f5fa7f53e3a85bf28f5f887fd76391fb25f941e",
+   "effects": [
+    {
+     "type": "forced_movement",
+     "applies_to": "self",
+     "flat": -999
+    },
+    {
+     "type": "prevent_condition",
+     "condition": "prone"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "becomes": 0,
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "incoming_attack"
+     },
+     "on": "attack rolls against you",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": [
+     {
+      "kind": "forced_moved"
+     },
+     {
+      "kind": "condition_gained",
+      "where": {
+       "against": [
+        "prone"
+       ]
+      }
+     }
+    ]
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.void-ward-adept": {
+   "text_sha256": "e063dedb568f94c9f89a8d7dca39355fc8833fb8f90e0bd356362d2c3a20ec3a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.void.void_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp_stamina"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "only_if_zero": true,
+       "options": [
+        {
+         "label": "Void Needle: cannot gain Temporary HP",
+         "effects": [
+          {
+           "type": "deny_temp_hp",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Void Needle: cannot turn Invisible",
+         "effects": [
+          {
+           "type": "deny_invisible",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "insight.counter-chant-specialist": {
+   "text_sha256": "7052964d89e5284eaa3d8473cbce09731a0b556cab8a7a9361a59804a86c5e3c",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.sound.counter_chant_reaction_within_60_ft_when_foe_casts_verbal_spell_or_uses_voice_chant_2_cp"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 90
+      },
+      "activation": {
+       "economy": "reaction",
+       "trigger_events": [
+        {
+         "kind": "technique_used",
+         "range_ft": 90,
+         "requires_hearing_technique": true
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "insight.battlefield-physician": {
+   "text_sha256": "fccbbb7211f5fed9058270247e81765efd96fdaa1669db728966fc078c7a3ac1",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "upgrades": [
+    {
+     "of": [
+      "LIFE_BASE_READ_THE_PULSE"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10
+      }
+     ]
+    }
+   ]
+  },
+  "insight.lightning-god-disciple": {
+   "text_sha256": "db1b6088fd6eb4c356d5b813d39f2f4ed97eaa3cb6a34dc76f534b5c7c4c034e",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "unarmed",
+      "weapon"
+     ],
+     "melee": true,
+     "while": "lgd_shock",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "damage_types": [
+        "lightning"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "TAL_LIGHTNING_LIGHTNING_LASH"
+     ],
+     "while": "lgd_shock",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "damage_types": [
+        "lightning"
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body"
+     ],
+     "options": [
+      {
+       "label": "Speed: +5 ft",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "self",
+         "flat": 5,
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Reflex: reroll one failed Dexterity save",
+       "effects": [
+        {
+         "type": "state",
+         "name": "lgd_reflex",
+         "duration": "one_minute",
+         "ends_if_incapacitated": true
+        }
+       ]
+      },
+      {
+       "label": "Shock: first bonus damage each turn +1d8",
+       "effects": [
+        {
+         "type": "state",
+         "name": "lgd_shock",
+         "duration": "one_minute",
+         "ends_if_incapacitated": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "insight.armored-meridian-circulation": {
+   "text_sha256": "d1c9368e0c74bbd0805e2bbc4f6f6374ebdda09fc23a8c7fba6dc3d3941cd837",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.sword-tribulation-survivor": {
+   "text_sha256": "a5bf0676cc6eade722b70797b78ee1c401f8f81321f88a22bf641d3972a3f9e7",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.legacy-dao-anchor": {
+   "text_sha256": "1560aa92d056aedc8de077ae6f5e9cdff8422c98bc432c5d72b95ed2d5ab586e",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.void-touched-core": {
+   "text_sha256": "b86cb4373182a770536483f2e57aa2e18eec7d659d118fa8ede6affd481b92aa",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.formation-collapse-survivor": {
+   "text_sha256": "782c25abefdfd659d69a188546f34c046f721ad513218fcba8c0ff76966125c4",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.thunderstep": {
+   "text_sha256": "84e240f4d14098bc96dcb656f204af43b8ffe335c9ee03f0fdfc67d94aba97cf",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.blood-meridian-refinement": {
+   "text_sha256": "fc9f7dc8b74b191789572fb8c766c2a0f041f82fbad3d6f3311c3190b4b2ad24",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.blood"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Blood Meridian",
+       "options": [
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.hollow-meridian-circulation": {
+   "text_sha256": "697c3d9b391fe76f513a9920af8e13a37fcf56761d0f4587c562a95a22086b7c",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.void"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Hollow Meridian",
+       "options": [
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Move 10 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 10,
+           "no_opportunity_attacks": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.brute-body-adept": {
+   "text_sha256": "65ba5aa27d527189a7de1cb40f65aaea93dce0225110aafa6c137bc1b67584c4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.brute"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.heaven-s-conduit": {
+   "text_sha256": "9ed2917c5014addff8a03d3e4db73a11275b2e9b61f2db63a4a2a771e4bbd5e4",
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:core.qi",
+     "flat": 10
+    },
+    {
+     "type": "exhaustion",
+     "amount": 1,
+     "applies_to": "self"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_scene",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.legacy-reservoir-seal": {
+   "text_sha256": "f8b340278e34ad8b0e81d49359cfa74f83fc94f40cae6f02788fcbb5be629f57",
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:core.qi",
+     "formula": "2*pb"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_scene",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.legacy-heavenly-footwork": {
+   "text_sha256": "e59cb1faaaf8ba565124f46bf6e372a033617aae0c6534b62182a82fb7e1706e",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "ignore_difficult",
+     "applies_to": "self",
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "disadvantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "opportunity_attack",
+      "vs": true
+     },
+     "expires_on": "END_OF_CURRENT_TURN"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null,
+    "button": true
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.legacy-karmic-debt": {
+   "text_sha256": "a8f72b2569c1bdffc3d372603474e30be991b48d66ac3534b8b238b7a35184bc",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.elemental-counterflow": {
+   "text_sha256": "c691b698d9447ed971234fb3b80c07b11e7d4057dc2022c8f6e294172beaac5a",
+   "effects": [
+    {
+     "type": "half_damage",
+     "applies_to": "self"
+    },
+    {
+     "type": "choose_effects",
+     "name": "Counterflow",
+     "options": [
+      {
+       "label": "Temporary Hit Points",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "2*pb"
+        }
+       ]
+      },
+      {
+       "label": "Move 10 feet",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "self",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You take Acid, Cold, Fire, Lightning, or Thunder damage.",
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "types": [
+       "acid",
+       "cold",
+       "fire",
+       "lightning",
+       "thunder"
+      ]
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.missing-step-technique": {
+   "text_sha256": "3c0f5f0edbfedb6ab427f106732106df40bf5a890ed2e0a5aa65ec8cc5fca502",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 15
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You are targeted by an attack roll.",
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "attacked"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 3
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.sword-line-meridian": {
+   "text_sha256": "0a06424a255a294facb8a0a97b471f47951bee4b16ab54ffd2f37937bc35eddc",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "walked_ft": 10,
+     "of": [
+      "unarmed",
+      "tianxia.mortal.weapon.jian",
+      "tianxia.mortal.weapon.duan_jian",
+      "tianxia.mortal.weapon.xi_jian",
+      "tianxia.mortal.weapon.dao",
+      "tianxia.mortal.weapon.duan_dao",
+      "tianxia.mortal.weapon.liu_ye_dao",
+      "tianxia.mortal.weapon.hu_die_dao",
+      "tianxia.mortal.weapon.zhan_ma_dao"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.poisoned-meridian-scripture": {
+   "text_sha256": "f0d0142426d1603a19aacb34a15edce604cde4efde46aa08298d4648bf3492e5",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Infect a meridian",
+     "options": [
+      {
+       "label": "Speed -10 ft",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "No HP or Temporary HP",
+       "effects": [
+        {
+         "type": "healing_reduction",
+         "applies_to": "target",
+         "amount": "none",
+         "includes_temp_hp": true,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "Disadvantage on next CON save",
+       "effects": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "abilities": [
+           "CON"
+          ]
+         },
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "creature_save_failed",
+     "where": {
+      "aspects": [
+       "tianxia.aspect.poison"
+      ]
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "free": true
+  },
+  "insight.blood-furnace-heart": {
+   "text_sha256": "d6c48dc7e48dda166a003ecd9ab9e43ff612c6b4766b2fd33433ab8a38885950",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.path.body_refining.feature.blood_pump"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Blood-Furnace Heart",
+       "options": [
+        {
+         "label": "Move 10 ft",
+         "effects": [
+          {
+           "applies_to": "self",
+           "type": "movement",
+           "distance_ft": 10,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "End Frightened",
+         "effects": [
+          {
+           "applies_to": "self",
+           "type": "remove_condition",
+           "condition": "frightened"
+          }
+         ]
+        },
+        {
+         "label": "End Grappled or Restrained",
+         "effects": [
+          {
+           "applies_to": "self",
+           "type": "remove_condition",
+           "condition": "grappled"
+          },
+          {
+           "applies_to": "self",
+           "type": "remove_condition",
+           "condition": "restrained"
+          }
+         ]
+        },
+        {
+         "label": "Regain Stamina",
+         "effects": [
+          {
+           "applies_to": "self",
+           "type": "gain_resource",
+           "resource_id": "resource:core.stamina",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary HP",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "2*pb"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "insight.legacy-pressure-intensification": {
+   "text_sha256": "810f2efd26f8122833aa29fe4de6ad564dc5461fe6bde4f8c3e55c3c0aa8384e",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Domain Pressure"
+    ],
+    "scope": "named",
+    "when": "on_fail",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "if_failed_by",
+      "min": 5,
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "stunned",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ],
+    "cost": [],
+    "extra_cp": 3
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.path.spirit_awakening.feature.domain_pressure"
+     ],
+     "set": {
+      "area": {
+       "shape": "cone",
+       "size_ft": 30,
+       "size_ft_by_cl": [
+        [
+         5,
+         14,
+         30
+        ],
+        [
+         15,
+         20,
+         60
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "insight.empty-meridian-refinement": {
+   "text_sha256": "92e3ee2c174b949add954a08f08d7c026059e7282eb5e82be87876033ef0d87e",
+   "effects": [
+    {
+     "applies_to": "self",
+     "type": "half_damage"
+    },
+    {
+     "applies_to": "self",
+     "type": "movement",
+     "distance_ft": 10,
+     "no_opportunity_attacks": true
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "attack",
+      "next": true
+     },
+     "duration": "until_end_of_your_next_turn"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_scene",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.formation-smasher-palm": {
+   "text_sha256": "e771f93a95910f8b443d9ba5285e6d2b8ab0625f304ecd2a62bf5a6fdf74d43c",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.breathless-heart-method": {
+   "text_sha256": "3b5e704c063bff07bcbd302d9f16121c3c16e8e4b670d221746f8e48371c856e",
+   "effects": [
+    {
+     "applies_to": "self",
+     "type": "gain_resource",
+     "resource_id": "resource:core.stamina",
+     "flat": 2
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "initiative",
+     "where": {
+      "self": "hidden"
+     }
+    }
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "min_cp_cost": null,
+   "free": true
+  },
+  "insight.talisman-savant": {
+   "text_sha256": "8bd02e38eeb4ee55da3b9fa18a5ac4c21866ed9115fbf504d68ef93960dd9a2f",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed_final",
+    "targets": [
+     "Binding Talisman",
+     "Ghost-Warding Talisman",
+     "Ember Talisman",
+     "Message Talisman",
+     "Purifying Talisman",
+     "Revealing Talisman",
+     "Warding Talisman",
+     "Demon-Subduing Tag",
+     "Talisman Bomb",
+     "Talisman Spirit",
+     "Talisman Wall"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "",
+    "effects": [],
+    "cost": [],
+    "economy": "bonus_action",
+    "extra_cp": 1
+   },
+   "after": null,
+   "min_cp_cost": null
+  },
+  "insight.elemental-mastery": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "types": [
+      "$pick"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "dc63a77d45ade3c23cce02f655928262ea8f86370e29e6e0ec0f093ef5bf22a4",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.elemental-fusion-body": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "types": [
+      "$pick"
+     ],
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Elemental Fusion Body",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain 1 Qi",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 1,
+           "resource_id": "resource:core.qi"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "4c559e62c24f8e59d538621c56b34f287f71da5f531a5060b0f0ad4ab2fc66c0",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "pick_of": "insight.elemental-mastery"
+  },
+  "insight.refined-natural-weapon": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "unarmed"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Refined Natural Weapon",
+       "count": 1,
+       "options": [
+        {
+         "label": "More damage",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "$pick"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Push 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ]
+        },
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_target_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "01fea7455ca3a6e100ed464419b20359405ec9ea84ce3cbd19b443e3b76fcc8b",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.internal-weapon-scripture": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "aecf8b8a963886ac2b6361a5695b4e2d3458e5c79d1d73d745138efc4a5bb4b5",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.spear-body-adept": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "5bf310d755feb34571529e1f61a1857e8d5f4aa928251c8756e4de4eee2632b5",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.impossible-recovery": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "answered_with": [
+      "TAL_DRUNKEN_STYLE_SWAYING_GUARD"
+     ],
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "prone"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "7018cfb8251be191dcfd0619409c444b3184e5294490de9f61f743fe5713b4e8",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.storm-partner": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "aspects": [
+      "tianxia.aspect.lightning"
+     ],
+     "inside": "gather weather",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "Conductive",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "be30a3afe1252dc3deffc4eb53addd3173f711090d31654ac3a061be298d2c0b",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.legacy-sword-spirit-companion": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "2026de86250a4bfd9bb2a75e471fd7a33e33322b1b7cc726a0ee056dd82e98d1",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.dune-sovereign-s-mercy": {
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "self",
+     "keep": 1
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You would be reduced to 0 Hit Points while touching Sand Terrain you control",
+    "requirement": null,
+    "source": "reviewed_final",
+    "trigger_reading": [
+     {
+      "kind": "drop_to_zero",
+      "where": {
+       "inside": "gather sand"
+      }
+     }
+    ]
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_scene",
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "12967adce042eb01a9b6e00ff1df3aa13dfb1094200a74652ed9727869fdae69",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.demon-slaying-demon": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "kinds": [
+      "fiend",
+      "demon",
+      "demonic beast",
+      "possessed",
+      "inner demon manifestation"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "formula": "pb",
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "kinds": [
+      "fiend",
+      "demon",
+      "demonic beast",
+      "possessed",
+      "inner demon manifestation"
+     ],
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.devoured_essence",
+       "flat": 2
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "a3f403ffb229566efdb6bf3a570471637bf881a7fb707bfa67865a6647143457",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "insight.threaded-weapon-adept": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "f4548c595315c356bfc4c86a70c1a22086799366a9673be9cb9ec9bea936a6e6",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "THREAD_BASE_THREADED_STRIKE"
+     ],
+     "set": {
+      "modifier": {
+       "effects": [],
+       "group": "",
+       "optional": true,
+       "options": [
+        {
+         "effects": [
+          {
+           "applies_to": "self",
+           "distance_ft": 5,
+           "duration": "instant",
+           "type": "movement"
+          },
+          {
+           "applies_to": "target",
+           "duration": "until_end_of_turn",
+           "type": "ignore_oa_from_target"
+          }
+         ],
+         "label": "Follow the Sleeve"
+        },
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           },
+           "mark": "Tightened Wrist",
+           "type": "mark"
+          }
+         ],
+         "label": "Tighten the Wrist"
+        },
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           },
+           "mark": "Draw the Guard",
+           "type": "mark"
+          }
+         ],
+         "label": "Draw the Guard"
+        },
+        {
+         "label": "Follow the Sleeve and Draw the Guard",
+         "effects": [
+          {
+           "applies_to": "self",
+           "distance_ft": 5,
+           "duration": "instant",
+           "type": "movement"
+          },
+          {
+           "applies_to": "target",
+           "duration": "until_end_of_turn",
+           "type": "ignore_oa_from_target"
+          },
+          {
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           },
+           "mark": "Draw the Guard",
+           "type": "mark"
+          }
+         ]
+        }
+       ],
+       "precondition": "",
+       "schema": "TianxiaFoundry.TypedModifier.v1",
+       "scope": "any_attack",
+       "source": "model_v2",
+       "targets": [
+        "melee weapon attack",
+        "Unarmed Strike"
+       ],
+       "when": "hit"
+      }
+     }
+    }
+   ]
+  },
+  "insight.dawn-ward-adept": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "e9f479c0cefe4bcf98bb79908d3c1955125c31071a5d74f9aee7e56f61dab881",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp"
+     ],
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "insight.dawn-physician": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "22949e683d3b7e814b6e5d26b982057476bd0719a74d24fc9cddb91543697203",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.radiance.gentle_dawn_purification_action_30_ft_1_cp"
+     ],
+     "set": {
+      "options": [
+       {
+        "label": "End Frightened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "frightened",
+          "origin": "reviewed"
+         },
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "pb"
+         }
+        ]
+       },
+       {
+        "label": "Temp HP and Repeat Save",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice": {
+           "count": 1,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": "key_ability_modifier"
+          },
+          "origin": "reviewed"
+         },
+         {
+          "type": "repeat_save",
+          "applies_to": "target",
+          "conditions": [
+           "charmed",
+           "poisoned"
+          ],
+          "count": "1",
+          "origin": "reviewed"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#purifying_radiance"
+     ],
+     "set": {
+      "options": [
+       {
+        "label": "Cleanse an ally",
+        "effects": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "conditions": [
+           "poisoned",
+           "blinded",
+           "frightened"
+          ],
+          "select": "any",
+          "count": 1,
+          "choose_instance": true,
+          "check": {
+           "name": "Cultivation Check"
+          },
+          "on_success": "end"
+         },
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "pb"
+         }
+        ]
+       },
+       {
+        "label": "Purifying ray",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 4,
+             "sides": 8
+            },
+            "dice_by_cl": [
+             [
+              1,
+              10,
+              4,
+              8
+             ],
+             [
+              11,
+              16,
+              6,
+              8
+             ],
+             [
+              17,
+              20,
+              8,
+              8
+             ]
+            ],
+            "formula": "none",
+            "damage_types": [
+             "radiant"
+            ]
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "on": "its attack rolls",
+            "roll_target": {
+             "kind": "attack",
+             "preview": {
+              "group": "attack",
+              "kind": "attack"
+             }
+            }
+           }
+          ],
+          "on_miss": []
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "insight.heartstring-physician": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "61883158ca5c79e17e0d32ba57c4914755b0eba1a6a90433610e83f8547ff3da",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#healing_hymn"
+     ],
+     "effects": [
+      {
+       "type": "if_not_marked",
+       "mark": "Heartstring",
+       "applies_to": "allies_in_area",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        },
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Heartstring",
+         "duration": {
+          "kind": "until_removed"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "insight.star-sundering-preparation": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "13c0a87162578eba9dc319f19ff54578b51e862d7774091267f829431f5eff5b",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.unmaking.fifth_sixth_ruin_forms#sixth_ruin_form_star_sundering_cut"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "Each creature in the line makes a Dexterity saving throw.",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 26,
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ]
+         },
+         {
+          "type": "healing_reduction",
+          "amount": "none",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn"
+         },
+         {
+          "type": "condition",
+          "condition": "no_cp_regain",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn"
+         },
+         {
+          "type": "if_creature_kind",
+          "kinds": [
+           "summoned constructs",
+           "puppet bodies",
+           "temporary clones",
+           "projected vessels",
+           "non-true bodies"
+          ],
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 8,
+             "sides": 10
+            },
+            "damage_types": [
+             "force"
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 26,
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ]
+         }
+        ],
+        "origin": "reviewed"
+       },
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.black_vein_strain",
+        "flat": 2,
+        "origin": "reviewed"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "insight.emergency-commander": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "warleader_standard",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "menu",
+       "id": "warleader_standard",
+       "name": "Set the Standard",
+       "label": "Choose one Standard you know",
+       "count": 1,
+       "options": [
+        "Press the Opening",
+        "Courier's Dash",
+        "Shieldbrothers",
+        "Ironclad Line",
+        "Coordinated Reflexes",
+        "Fortifying Phalanx",
+        "Militant Will"
+       ],
+       "default": [
+        "Press the Opening"
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "4105593b88fa2609c7a0031bae2d6c3266a9fc8e244c95917532b7cc21359394",
+   "automation_coverage": "FULL"
+  },
+  "insight.battlefield-scribe": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_free",
+     "by": "self",
+     "of": [
+      "WARLEADER_BASE_SET_THE_STANDARD"
+     ],
+     "effects": [
+      {
+       "type": "if_not_marked",
+       "mark": "Battlefield Note",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "flat": 1,
+         "resource_id": "resource:named.momentum_mark"
+        },
+        {
+         "type": "mark",
+         "mark": "Battlefield Note",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "117acd8005084ba0d7a8774db8a2ae69e2e4ac3154e75cf8914586437db39a42",
+   "automation_coverage": "FULL"
+  },
+  "insight.no-rout-commander": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "bbc7610690330894136aaf180b14c479646d81ca9a56d8fce6204821a76fd944",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

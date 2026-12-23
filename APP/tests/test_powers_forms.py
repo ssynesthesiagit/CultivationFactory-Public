@@ -1,89 +1,59 @@
-"""Powers that hold while a form or aura is up: one test per shape, one row per ability, real buttons and real hits."""
+"""What a Sovereign Form or Domain changes only while it runs: a basic strike's damage, and abilities it makes free or quicker."""
 import pytest
 
-from tests.foundation_fight import Fight, FOE, ME
-from tests.h1_support import ready, script, use
+from combat.gate2_engine import Gate2Engine
+from tests.foundation_fight import script
+from tests.generic_reactions_support import foe_bundle
+from tests.test_powers_puppets import _buttons, _use
+from tests.test_summons import FOE, OWNER, ROOT, _sheet, _turn_of, compile_character
 
 T = "tianxia.talent."
-SEED = "TAL_DAEMONIC_CULTIVATION_DEMON_SEED"
-DEMON = T + "daemonic_cultivation."
-ESSENCE = "resource:named.devoured_essence"
+DREAM = T + "dreams.dream_sovereign_incarnation_sovereign_form"
 
 
-def press(f, name):
-    f.e.state.current_actor_id = ME
-    ready(f.e)
-    script(f.e, [1] * 14)
-    use(f.e, name, None)
+def _fight(*talents):
+    engine = Gate2Engine(ROOT, match_seed="FORMS", typed_bundles=(compile_character(_sheet(list(talents), cl=17), actor_id=OWNER), foe_bundle()),
+                         roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                                       "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
+    enemy = engine.state.actors[FOE]
+    enemy.maximum_hp = enemy.current_hp = 400
+    _turn_of(engine, OWNER)
+    return engine, engine.state.actors[OWNER], enemy
 
 
-def button(f, start):
-    f.e.state.current_actor_id = ME
-    ready(f.e)
-    return next(c.display_name for c in f.e.legal_candidates() if c.display_name.startswith(start))
+@pytest.mark.parametrize("form, form_name, strike, name, dice", [
+    (DREAM, "Dream-Sovereign", "TAL_DREAM_DREAM_NEEDLE", "Dream Needle", 6),
+    ("TAL_AIR_SKY_SOVEREIGN_INCARNATION", "Sky-Sovereign", "AIR_BASE_WIND_LASH", "Wind Lash", 6),  # a strike with a choice of extras
+    (T + "shadow.shadow_sovereign_incarnation_phantom_subterfuge_apex", "Shadow-Sovereign", T + "shadow.shadow_fang", "Shadow Fang", 5),  # two targets
+])
+def test_a_form_makes_the_basic_strike_stronger_while_it_runs(form, form_name, strike, name, dice):
+    for running, count in ((False, 4), (True, dice)):
+        engine, _owner, enemy = _fight(form, strike)
+        if running:
+            _use(engine, form_name)
+        script(engine, [19, *[5] * 30])
+        _use(engine, name)
+        assert enemy.maximum_hp - enemy.current_hp == 5 * count + 2
 
 
-def bone_regeneration(f):
-    from combat import typed_reactions
-
-    f.me.current_hp = 40
-    typed_reactions.on_turn_start(f.e, f.me)
-    return f.me.current_hp - 40, f.me.resources[ESSENCE]
-
-
-def devil_qi(f):
-    press(f, button(f, f"Hunger-Refining Breath at {f.foe.position.x},{f.foe.position.y}"))
-    return f.me.resources[ESSENCE]
-
-
-def heaven_spiting(f):
-    f.me.current_hp = 5
-    f.foe_hits(50)
-    return f.me.current_hp, f.me.resources.get("resource:named.corruption", 0)
+@pytest.mark.parametrize("form, form_name, ability, name, kind", [
+    (T + "scoundrel.court_of_ten_thousand_empty_sleeves_domain", "Court of Ten Thousand Empty", "TAL_SCOUNDREL_DIRTY_TRICK", "Dirty Trick", "bonus action"),
+    ("TAL_AIR_SKY_SOVEREIGN_INCARNATION", "Sky-Sovereign", "AIR_BASE_WIND_LASH", "Wind Lash", "free"),
+])
+def test_a_form_makes_an_ability_quicker_once_a_turn(form, form_name, ability, name, kind):
+    engine, _owner, _enemy = _fight(form, ability)
+    quick = lambda: [row for row in _buttons(engine, name) if row.display_name.endswith(f"({kind})")]
+    assert not quick()
+    _use(engine, form_name)
+    if kind == "bonus action":
+        _turn_of(engine, OWNER)  # the form took this turn's Bonus Action
+    row = quick()[0]
+    _use(engine, row.display_name)
+    assert not quick() and [other for other in _buttons(engine, name)]  # the Action is still there
 
 
-# ids, essence held, what happens, result before Demon Seed, result after it (Devour Essence itself gives 1 for the failed save)
-DEMON_RIDERS = [
-    ([DEMON + "devour_the_scripture_fragment_demon_bone_regeneration"], 3, bone_regeneration, (0, 3), "healed"),
-    (["insight.devil-qi-circulation", DEMON + "hunger_refining_breath_hunger"], 0, devil_qi, 1, 2),
-    ([DEMON + "heaven_spiting_recovery_hunger"], 3, heaven_spiting, (0, 0), (1, 1)),
-]
-
-
-@pytest.mark.parametrize("ids,essence,moment,unseeded,seeded", DEMON_RIDERS)
-def test_demon_seed_riders(ids, essence, moment, unseeded, seeded):
-    def fight(seed):
-        f = Fight([*ids, SEED], qi=15, devoured_essence=essence, cl=15)
-        if seed:
-            press(f, "Demon Seed")
-        return f
-
-    assert moment(fight(False)) == unseeded
-    got = moment(fight(True))
-    if seeded == "healed":
-        assert got[0] > 0 and got[1] == essence - 1
-    else:
-        assert got == seeded
-
-
-@pytest.mark.parametrize("option,condition", [("Halt", "condition:typed.reaction_denied"), ("Kneel", "condition:typed.prone")])
-def test_commanding_voice_options(option, condition):
-    f = Fight(["tianxia.subpath.qi.kiai_master.feature.commanding_voice"], qi=9, cl=15)
-    press(f, "Commanding Voice: " + option)
-    assert any(c.condition_id == condition for c in f.foe.conditions.values())
-
-
-AURAS = [
-    (T + "death.court_of_the_ninth_grave_death_domain", "Court of the Ninth Grave", "undead", "armor_class"),
-    (T + "beastmastery.ten_thousand_beast_procession_tamer_sovereign_form", "Ten-Thousand-Beast Procession", "beast", "speed"),
-]
-
-
-@pytest.mark.parametrize("ability,name,kind,bonus", AURAS)
-def test_aura_bonus_only_for_its_creature_kind(ability, name, kind, bonus):
-    for types in ((), (kind,)):
-        f = Fight([ability], qi=9, cp=9, martial_focus=1, cl=15)
-        f.ally.creature_types = types
-        press(f, name)
-        fields = {m.target_field for m in f.ally.modifiers.values()}
-        assert any(bonus in field for field in fields) == bool(types)
+def test_a_form_makes_a_teleport_free_and_longer():
+    bundle = compile_character(_sheet([T + "ash.ash_sovereign_incarnation", T + "ash.ashen_step"], cl=17), actor_id=OWNER)
+    steps = {row["display_name"]: row for row in bundle["action_catalog"] if row["display_name"].startswith("Ashen Step")}
+    assert {name: (bool(row["costs"]), row["parameters"]["typed"]["effects"][0]["distance_ft"]) for name, row in steps.items()} == {
+        "Ashen Step": (True, 30), "Ashen Step (no cost)": (False, 60)}

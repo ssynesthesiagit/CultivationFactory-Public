@@ -3929,7 +3929,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:112",
    "origin": "reviewed"
   },
