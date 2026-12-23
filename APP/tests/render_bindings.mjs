@@ -28,6 +28,7 @@ export const renderBindings = Object.freeze({
   scheduleSeatPoll: noop,
   requestDeferredMenu: noop,
   phone: Object.freeze({on: false, update: noop}),  // a computer
+  showThinking: noop,
   playsHere: () => true,
   playedBy: () => 'you',
   showNewest: noop,

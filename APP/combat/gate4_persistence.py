@@ -26,23 +26,6 @@ from .gate4_policy import PolicyLibrary
 from .saved_fight_format import UnsupportedSavedFight
 
 
-def _verify_manual_record(stored, intent) -> None:
-    """A stored player (manual) choice must agree with its own mechanical intent.
-
-    The local AI cannot re-derive a player's choice, so recovery checks that the
-    stored record names the same actor, decision, state, candidate and options as
-    the PREPARE intent about to be completed.
-    """
-    if (
-        stored.actor_id != intent.actor_id
-        or stored.decision_id != intent.decision_id
-        or stored.state_version != intent.state_version
-        or stored.selected_candidate_id != intent.candidate_id
-        or tuple(stored.selected_option_ids) != tuple(intent.option_ids)
-    ):
-        raise ValueError("CONTROLLER_RECORD_MISMATCH")
-
-
 CONTROLLER_JOURNAL_SCHEMA = "TianxiaGate4ControllerJournal.v1"
 
 
@@ -73,39 +56,6 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
         if not isinstance(row, dict):
             raise UnsupportedSavedFight(f"{path.name} line {line_number} is not an object.")
         rows.append(row)
-    return rows
-
-
-CONTROLLER_RECORD_TYPES = frozenset({"CONTROLLER_PREPARE", "CONTROLLER_COMMIT", "CONTROLLER_ABORT"})
-
-
-def _read_controller_journal(path: Path) -> list[dict[str, Any]]:
-    """Read the controller journal, rejecting any record this version cannot use.
-
-    The mechanical journal and this controller journal are separate; a save
-    cannot be repaired for one while a malformed record remains in the other.
-    Every record must carry a known record type, its transaction identity, and a
-    payload shape its consumers can read -- an optional primary decision record
-    that validates and an optional settings policy object -- so that recovery and
-    the settings audit never fail after a mechanical write.
-    """
-    rows = _read_jsonl(path)
-    for index, row in enumerate(rows, start=1):
-        if row.get("record_type") not in CONTROLLER_RECORD_TYPES:
-            raise UnsupportedSavedFight(f"{path.name} record {index} has an unsupported record type.")
-        if not isinstance(row.get("transaction_id"), str) or not row["transaction_id"]:
-            raise UnsupportedSavedFight(f"{path.name} record {index} is missing its transaction identity.")
-        decision = row.get("primary_decision_record")
-        if decision is not None:
-            try:
-                DecisionRecord.model_validate(decision)
-            except Exception as exc:
-                raise UnsupportedSavedFight(
-                    f"{path.name} record {index} has an unreadable primary decision record: {exc}"
-                ) from exc
-        policy = row.get("settings_policy")
-        if policy and not isinstance(policy, dict):
-            raise UnsupportedSavedFight(f"{path.name} record {index} has an unreadable settings policy.")
     return rows
 
 
@@ -337,19 +287,11 @@ class Gate4Persistence(Gate3Persistence):
     engine_type = Gate4ControllerEngine
 
     def __init__(self, source_root: Path, userdata_root: Path, *,
-                 policy_library=None, engine_inputs=None, recover_choice=None):
-        """Optional application execution inputs for exact crash recovery.
-
-        engine_inputs(engine) refreshes read-only controls on reconstruction.
-        recover_choice(engine, verified_prior_records) reproduces the SAME
-        automatic policy/context as live execution. Defaults preserve standalone
-        Gate4; neither callback may load/recover the fight or write persistence.
-        Intent AND complete decision-record equality remain mandatory.
-        """
+                 policy_library=None, engine_inputs=None):
+        """``engine_inputs(engine)`` refreshes read-only controls on reconstruction; it may not load a fight or write."""
         super().__init__(source_root, userdata_root)
         self.policy_library = policy_library or PolicyLibrary(source_root)
         self.engine_inputs = engine_inputs
-        self.recover_choice = recover_choice
         self.local_controller = LocalDeterministicController()
         # Set only for the duration of Gate4Persistence.load_match: that load
         # constructs the engine right after the lock/genesis check, and the
@@ -434,49 +376,6 @@ class Gate4Persistence(Gate3Persistence):
             ),
             None,
         )
-        if controller_prepare and controller_prepare.get("primary_decision_record"):
-            prior_records = records[:-1]
-            state = self._state_before_incomplete_prepare(genesis, prior_records)
-            commits = self._commit_records(prior_records)
-            events = list(genesis.initial_events)
-            rolls = list(genesis.initial_rolls)
-            commanded = genesis.commanded_cui_this_turn
-            for record in commits:
-                events.extend(record["events"])
-                rolls.extend(record["rolls"])
-                if record["events"]:
-                    control = record["events"][-1].get("payload", {}).get("gate3_runtime_control_after")
-                    if control is not None:
-                        commanded = bool(control["commanded_cui_this_turn"])
-            stored = DecisionRecord.model_validate(controller_prepare["primary_decision_record"])
-            if stored.controller_id == ManualControllerAdapter.controller_id:
-                # A player's choice cannot be re-derived: the local AI would choose
-                # differently. Check the stored record against its own mechanical intent.
-                _verify_manual_record(stored, prepare.intent)
-            else:
-                probe = self._engine_from_loaded(
-                    state, events, rolls, commanded_cui_this_turn=commanded
-                )
-                # External evaluation is an input, not a reproducible wall-clock
-                # operation. Replay the accepted PREPARE inputs while rebuilding
-                # every score and the full record; equality below stays strict.
-                from .decision_inputs import replay
-                with replay(stored.decision_inputs):
-                    if self.recover_choice is not None:
-                        choice = self.recover_choice(probe, prior_records)
-                    else:
-                        policy, _ = self.policy_library.for_actor(prepare.intent.actor_id)
-                        from .gate4_context import build_decision_context
-                        # Journals written before the flag existed came from the AI menu.
-                        context = build_decision_context(
-                            probe, policy, for_ai=bool(controller_prepare.get("for_ai", True)))
-                        choice = self.local_controller.choose_primary_action(context)
-                if (
-                    choice.intent.model_dump(mode="json") != prepare.intent.model_dump(mode="json")
-                    or choice.record.model_dump(mode="json", by_alias=True)
-                    != stored.model_dump(mode="json", by_alias=True)
-                ):
-                    raise ValueError("CONTROLLER_DECISION_NONDETERMINISTIC")
         self._recovery_reaction_records = []
         self._recovery_provider_enabled = True
         try:
@@ -550,7 +449,7 @@ class Gate4Persistence(Gate3Persistence):
         records, trailing = store.read_journal()
         if self._journal_needs_recovery(records, trailing):
             return True
-        rows = _read_controller_journal(store.match_dir / "ControllerJournal.ndjson")
+        rows = _read_jsonl(store.match_dir / "ControllerJournal.ndjson")
         if not any(self._open_settings_audits(rows)):
             return False
         return any(self._closable_settings_audits(rows, records))
@@ -575,13 +474,10 @@ class Gate4Persistence(Gate3Persistence):
     def load_match(self, match_id: str, *, recover: bool = True, rebuild_manifest: bool = True) -> Gate4PersistentSession:
         """Load saved data under the current typed controller interfaces.
 
-        Gate 3 validates saved data and journal integrity. Source-file and policy
-        edits require no approval; incomplete AI decisions still must reproduce
-        their recorded intent and explanation before recovery can commit them.
+        A step the program was stopped in the middle of is finished with the choice that was written down for it.
         """
-        # Reject malformed controller records before mechanical recovery writes.
         controller_path = Gate3MatchStore(self.userdata_root, match_id).match_dir / "ControllerJournal.ndjson"
-        controller_rows = _read_controller_journal(controller_path)
+        controller_rows = _read_jsonl(controller_path)
 
         def journal_stamp() -> tuple[int, int] | None:
             try:

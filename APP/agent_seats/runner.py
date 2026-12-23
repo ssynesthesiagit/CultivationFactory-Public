@@ -50,6 +50,11 @@ def failure_detail(exc, stage, provider):
     return {"stage": stage, "exception": type(exc).__name__, "message": message}
 
 
+def _moment(session):
+    """When in the fight a decision was asked for, so that the table can put it among the others."""
+    return {"state_version": session.engine.state.state_version, "round": session.engine.state.round_number}
+
+
 def _offered_menu(profile, prompt, legal, kind):
     """The menu a non-choice prompt offered, keyed as the prompt showed it.
 
@@ -612,7 +617,7 @@ class SeatRunner:
         return clean(value)
 
     def _decide(self, mid, actor_id, seat, view, legal, builtin, reason, kind, ranked_keys=(), scores=None,
-                dao_policy_top2=None, continuation=None, decision_id=None, slot_ranked=False):
+                dao_policy_top2=None, continuation=None, decision_id=None, slot_ranked=False, moment=None):
         provider = {"id": seat["provider_id"], "model": "unavailable"}
         name = next((a["display_name"] for a in view["actors"] if a["entity_id"] == actor_id), "The fighter")
         with self._guard:
@@ -895,7 +900,7 @@ class SeatRunner:
             fallback = "timeout" if isinstance(exc, TimeoutError) else "provider or invalid reply"
             fallback_error = failure_detail(exc, stage, provider)
             answer = {"plan": [builtin]} if kind == "TURN" else dict(builtin)
-        row = {"actor_id": actor_id, "kind": kind, "provider_id": seat["provider_id"], "decision_id": decision_id,
+        row = {"actor_id": actor_id, "kind": kind, "provider_id": seat["provider_id"], "decision_id": decision_id, **(moment or {}),
                "model": provider.get("model", provider["id"]), "latency_ms": int((time.monotonic() - started) * 1000),
                "tokens": {k: v for k, v in (usage if isinstance(usage, dict) else {}).items() if k in {"prompt_tokens", "completion_tokens", "total_tokens"} and isinstance(v, int)},
                "chosen": answer.get("plan", answer), "built_in_pick": builtin, "fallback": fallback,
@@ -1096,7 +1101,7 @@ class SeatRunner:
             if len(ranking) == 2:
                 break
         decide = ((mid, actor_id, rows[owner], view, legal, builtin, reason, "REACTION"),
-                  {"dao_policy_top2": ranking, "decision_id": context.decision_id})
+                  {"dao_policy_top2": ranking, "decision_id": context.decision_id, "moment": _moment(session)})
 
         def commit(answer):
             row = {**prompt["context"], "selection": answer["selection"],
@@ -1279,7 +1284,8 @@ class SeatRunner:
                 plan = [builtin]
             else:
                 decide = ((mid, actor_id, rows[owner], view, legal, builtin, reason, "TURN", ranked_keys, scores),
-                          {"continuation": continuation, "decision_id": menu["decision_id"], "slot_ranked": True})
+                          {"continuation": continuation, "decision_id": menu["decision_id"], "slot_ranked": True,
+                           "moment": _moment(session)})
 
         def commit(answer):
             nonlocal plan, automatic, follow_up, previous_actions

@@ -21,7 +21,7 @@ function dialogStub() {
   const listeners = {}, buttons = ['USE', 'DECLINE'].map(answer => ({dataset: {answer}, hidden: false, onclick: null}));
   const options = [{dataset: {option: 'cone'}, onclick: null}];
   const cancelButton = {hidden: true, onclick: null};
-  return {buttons, options, cancelButton, listeners, close() {}, addEventListener(event, fn) { listeners[event] = fn; },
+  return {buttons, options, cancelButton, listeners, close() {}, showModal() {}, addEventListener(event, fn) { listeners[event] = fn; },
     removeEventListener(event) { delete listeners[event]; },
     querySelector: selector => selector === '[data-cancel-ability]' ? cancelButton : null,
     querySelectorAll: selector => (selector === '[data-answer]' ? buttons : selector === '[data-option]' ? options : [])};
@@ -40,7 +40,7 @@ function harness() {
   const context = {app, sent, rendered, reads, console, decisionChanged,
     crypto: {randomUUID: () => 'draft-request'}, chooseLocalOption: () => false,
     $: id => { if (id === '#ttReaction') return dialog; if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id); },
-    decisionText: () => '', paragraph: () => '', rulesText: () => '', howMany: () => '', playsHere: () => true, spaceGrid: () => '', resumeViewerDialogs() {},
+    decisionText: () => '', paragraph: () => '', rulesText: () => '', howMany: () => '', playsHere: () => true, spaceGrid: () => '',
     document: {addEventListener(event, fn) { listeners[event] = fn; },
       body: {classList: {add: (...names) => names.forEach(name => classes.add(name)),
         remove: (...names) => names.forEach(name => classes.delete(name))}}},
@@ -655,7 +655,6 @@ test('cancelling a required choice sends neither USE nor DECLINE', async () => {
 
 test('fresh page and deferred plain menu do not select an ability', () => {
   const h = harness();
-  h.app.viewerDeferredPrompt = true;
   h.context.resumeServerPrompt({menu: {actions: [{label: 'Breath'}]}});
   h.context.resumeServerPrompt({menu_pending: {state_version: 16}});
   assert.equal(h.sent.length, 0);
@@ -697,14 +696,12 @@ test('Esc on an optional rider abandons the ability, and a required choice has n
 test('Esc on a saved prompt never hides it from the next poll', async () => {
   const h = harness(), prompt = {request: {candidate_id: 'breath'}, reaction: {context: {choice: 'area'}}};
   h.context.resumePendingAction = async pending => { h.sent.push(['resume', pending]); };
-  h.app.viewerDeferredPrompt = true;
   h.app.state = {pending_action: prompt};
   h.context.resumeServerPrompt({pending_action: prompt});
   await tick();
   assert.equal(h.sent.filter(row => Array.isArray(row)).length, 1);
   h.app.waitingReaction = {prompt: prompt.reaction, matchId: 'm', reserved: true};
   h.escape();
-  h.app.viewerDeferredPrompt = true;
   h.context.resumeServerPrompt({pending_action: prompt});
   await tick();
   assert.equal(h.sent.filter(row => Array.isArray(row)).length, 2, 'the saved decision is offered again');

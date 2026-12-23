@@ -542,15 +542,6 @@ class LocalDeterministicController:
         return self._primary_choice(decision_context, score_candidate_ids=candidate_ids)
 
     def _primary_choice(self, decision_context: DecisionContext, *, score_candidate_ids=None) -> ControllerChoice:
-        # General replay seam: recompute the complete choice using captured
-        # external inputs, never saved scores. Ordinary tiers have no inputs.
-        from .decision_inputs import capture
-        with capture(decision_context) as inputs:
-            choice = self._scored_primary_choice(decision_context, score_candidate_ids=score_candidate_ids)
-        return choice.model_copy(update={"record": choice.record.model_copy(
-            update={"decision_inputs": tuple(inputs)})})
-
-    def _scored_primary_choice(self, decision_context: DecisionContext, *, score_candidate_ids=None) -> ControllerChoice:
         """Optional presentation projection scores only requested native IDs.
 
         The complete context still supplies damage availability, collateral

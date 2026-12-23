@@ -37,15 +37,8 @@ import {readFileSync} from 'node:fs';
 import {FOG_VIEWS, fogOn, fogView, fogViewers} from '../static/tabletop/fog_view.js';
 import {fogPointVisible} from '../static/tabletop/fog_polygon.js';
 import {lineOfSight, opacityGrid} from '../static/tabletop/vision.js';
-import {createTableHarness, tableState, memoryStorage, functionSource} from './viewer_identity_harness.mjs';
+import {createTableHarness, tableState, memoryStorage} from './viewer_identity_harness.mjs';
 import {createViewerStore, resolveViewerIdentity} from '../static/tabletop/viewer-identity.js';
-
-// The production ownership function resolves only the explicitly named fighters.
-const ownsAFighter = (roster, ids = [ME]) => {
-  const view = resolveViewerIdentity({version:1,role:'player',actor_ids:ids},roster,{seats:{}});
-  return new Function('presentation','isOwnedActor',functionSource('playsAFighterHere')+';return playsAFighterHere();')(
-    ()=>({actors:roster}),actor=>view.isOwned(actor));
-};
 
 // A 12x5 yard. Your fighter stands at (1, 1); your ally stands at (10, 3); a foe waits at
 // (10, 1), across the wall from you and in the open for your ally. A filled wall runs down
@@ -147,14 +140,6 @@ test('a foe the Game Master drives by hand is not one of your viewers', () => {
   const allies = table('team', {roster: GM_FOE, perception: buildPerception(GM_FOE)});
   assert.deepEqual([...allies.viewerIds()].sort(), [ME, ALLY].sort());
   assert.equal(lit(allies.visibility(), ALLY_ONLY_SQUARE), 1);
-  // The fight-opens-on-a-default check reads the same ownership rule, so a Game Master running the
-  // enemy's fighters by hand is not treated as a player who has to see the fog of war.
-  assert.equal(ownsAFighter(GM_FOE), true, 'you own a fighter on your side');
-  assert.equal(ownsAFighter(GM_FOE.filter(row => row.team_index !== 0)), false,
-    "driving only the enemy's fighters is not playing your own character");
-  assert.equal(ownsAFighter(ACTORS), true);
-  assert.equal(ownsAFighter(ACTORS.map(row => ({...row, controller: 'API_AUTO'}))), false,
-    'an all-AI fight you only watch');
 });
 
 test("the allies' view shows what the ally can see, and the Game Master's view shows everything", () => {
@@ -195,9 +180,6 @@ test("while your fighter is down you look through your allies' eyes, not through
   assert.deepEqual(fogViewers('own', GM_FOE, {owned: ctx.ownedOf(GM_FOE), team: 0}).map(row => row.entity_id), [ME],
     "the Game Master's hand-driven foe is never one of your viewers, standing or not");
   assert.deepEqual(fogViewers('own', [], {owned: [], team: 0}), [], 'a fight you only watch has no fog view');
-  const theirs = ACTORS.map(actor => ({...actor, controller: 'API_AUTO'}));
-  assert.deepEqual(fogViewers('own', theirs, {owned: ctx.ownedOf(theirs), team: 0}), [],
-    'nothing eligible of yours supplies no viewers; production keeps the map covered');
   assert.deepEqual(fogViewers('own', ACTORS, {owned: ctx.ownedOf(ACTORS), team: 0}).map(row => row.entity_id), [ME]);
   assert.match(FOG_VIEWS[0].help, /down[\s\S]*allies' eyes/i, 'the player is told about the fallback');
   // The fallback side is read off your own fighters, so it follows ownership rather than assuming
@@ -230,12 +212,12 @@ test('fog labels and help stay in the newcomer picker, and the preference belong
   assert.deepEqual(fogViewers('view-from-another-version',ACTORS,{owned:[ACTORS[0]]}),[]);
 });
 
-test('a fresh or all-AI player view stays covered until an explicit Game Master choice', () => {
+test('a fresh view stays covered; an all-AI fight is seen through the chosen fighter', () => {
   const unbound=table('own',{boundIds:null});
   assert.ok(unbound.visibility().every(value=>value === 0));
   assert.equal(unbound.isGMView(),false);
   const ai=table('own',{roster:ACTORS.map(row=>({...row,controller:'API_AUTO'}))});
-  assert.ok(ai.visibility().every(value=>value === 0));
+  assert.deepEqual([...ai.viewerIds()],[ME]);
   ai.selectGMView(); assert.equal(ai.visibility(),null);
 });
 
@@ -276,7 +258,6 @@ test('a real mixed-control fight shows only your own fighter',
     assert.equal(ctx.unseenByViewers(foe), true, 'the foe token is off your map');
     assert.equal(ctx.unseenByViewers(ally), false, 'your own ally stays a known teammate');
     assert.equal(ctx.unseenByViewers(mine), false, 'your own fighter is never hidden from you');
-    assert.equal(ownsAFighter(roster,[mine.entity_id]), true, 'and the real fight opens on the fog of war for you');
 
     const allies = table('team', {roster, perception: fixture.fog_perception, width, height, boundIds:[mine.entity_id]});
     const shared = [...allies.viewerIds()];

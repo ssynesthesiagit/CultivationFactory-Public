@@ -185,11 +185,11 @@ function assertClosed(h) {
 test("opening an old-format fight clears previous controls, stops autoplay, and keeps the save", async () => {
   const calls = transport();
   const h = tableHarness();
-  for (const id of ["#ttSeat", "#ttSeatLog", "#ttSummary"]) h.context.$(id).showModal();
+  for (const id of ["#ttSeat", "#ttSummary"]) h.context.$(id).showModal();
   const pending = h.context.loadMatch("old-format-fight");
   await tick();
   assertClosed(h);
-  for (const id of ["#ttSeat", "#ttSeatLog", "#ttSummary"]) assert.equal(h.context.$(id).open, false);
+  for (const id of ["#ttSeat", "#ttSummary"]) assert.equal(h.context.$(id).open, false);
   assert.equal(h.clearedTimers[0], 42);
   assert.deepEqual(JSON.parse(JSON.stringify(h.messages)), [{type: "fight-closed", actor_id: "actor:old", match_id: "old-fight"}]);
   assert.equal(h.context.retries, 0, "an unsupported format is not a transient save-in-progress");

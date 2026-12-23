@@ -34,7 +34,7 @@ test('token hover condition projection uses a neutral label when display text is
   // player bindings and covered frames have their own production wiring tests.
   const currentViewer = () => resolveViewerIdentity({version:1,role:'gm',actor_ids:[]},[],{seats:{}});
   const ctx = vm.createContext({app, heightFeet, flightText, tokenSensePresentation, fogAudience:()=>[], currentViewer, isGMView:()=>true, isOwnedActor:()=>false,
-    reconcileViewerIdentity:()=>false, resumeViewerDialogs() {}, roofAudience:()=>[], $:()=>null,
+    reconcileViewerIdentity:()=>false, roofAudience:()=>[], $:()=>null,
     document:{body:{classList:{toggle() {}}}},
     board: {map: {width: 10}, setTokens: rows => {rendered = rows;}, setFog() {}, setLight() {}, setRoofView() {}},
     presentation: () => ({actors: [actor], current_actor_id: 'foe'}), tokenLabels: () => new Map(), visibility: () => null,

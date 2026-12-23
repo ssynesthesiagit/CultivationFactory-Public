@@ -32,10 +32,8 @@ const opening = desktop.indexOf('async function loadSeats(');
 const loadSource = desktop.slice(opening, desktop.indexOf('\n}', opening) + 2);
 const app = {matchId: 'm', userPaused: true, state: null};
 let seatStatus = {paused: false, running: false, status: 'IDLE'};
-const setterStart = desktop.indexOf('function setSeatStatus(');
-const setterSource = desktop.slice(setterStart, desktop.indexOf('\n}', setterStart) + 2);
 const loadSeats = Function('app', 'api', 'enc',
-  'let seatReadSequence=0;' + setterSource + loadSource + ';return loadSeats;')(
+  'let seatReadSequence=0;' + loadSource + ';return loadSeats;')(
     app, async () => seatStatus, encodeURIComponent);
 await loadSeats();
 assert.equal(app.userPaused, true, 'an idle poll cannot retry an uncertain start');

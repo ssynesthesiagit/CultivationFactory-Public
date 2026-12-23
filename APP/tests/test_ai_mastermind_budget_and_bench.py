@@ -111,7 +111,7 @@ def test_expired_preview_refinement_keeps_all_roots_and_exact_aims(tmp_path, mon
     assert exact(engine, roots[0], aim) is not None
 
 
-def test_same_position_under_forced_load_gives_identical_record(tmp_path, monkeypatch):
+def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_path, monkeypatch):
     from combat.gate3_storage import Gate3InjectedCrash
     from combat.gate5_service import CombatService
     from tests.ai_tiers_native_support import ROOT
@@ -136,12 +136,8 @@ def test_same_position_under_forced_load_gives_identical_record(tmp_path, monkey
 
     with mode(-10000):
         choice = combat._local_choice(session)[0]
-        assert [row.name for row in choice.record.decision_inputs] == [
-            "mastermind.proposals", "mastermind.verification"]
-        verified = any(p.component == "mastermind_lookahead"
-                       for s in choice.record.scored_alternatives for p in s.components)
-        assert verified
-        assert bool(choice.record.decision_inputs[-1].value) == verified
+        assert any(p.component == "mastermind_lookahead"
+                   for s in choice.record.scored_alternatives for p in s.components)
         assert len(choice.record.scored_alternatives) >= len(choice.record.legal_alternatives)
         # Same native save and exact prepared choice, without the interruption.
         shutil.copytree(data, tmp_path / "normal")
@@ -159,8 +155,7 @@ def test_same_position_under_forced_load_gives_identical_record(tmp_path, monkey
     assert prepared["record_type"] == "CONTROLLER_PREPARE"
     assert prepared["primary_decision_record"] == choice.record.model_dump(mode="json", by_alias=True)
     with mode(10000):
-        # Prove these conditions would produce a different live record, so a
-        # candidate-only comparison or an ineffective clock patch cannot pass.
+        # The fighter would weigh the same moment differently now.
         probe = combat._local_choice(session)[0]
         assert probe.record != choice.record
         verify_count = len(verifications)
@@ -173,5 +168,5 @@ def test_same_position_under_forced_load_gives_identical_record(tmp_path, monkey
         assert recovered_rows[-1]["record_type"] == "CONTROLLER_COMMIT"
         assert recovered_rows[-1]["recovered_from_incomplete_prepare"] is True
         assert fresh._load_session(mid).mechanical.replay() == normal.mechanical.replay()
-        # Current verification must not be consulted when replaying prepared inputs.
+        # It does not think again.
         assert len(verifications) == verify_count

@@ -7904,7 +7904,7 @@ function gmBuildCharacterLibraryCardActions(card, character) {
       try {
         await api(`/api/character-library/${encodeURIComponent(character.project_id)}/undo-delete`, {method: "POST"});
         await loadProjects();
-      } catch (error) { window.alert(error.message || "Delete could not be undone."); }
+      } catch (error) { window.alert(parseAPIError(error).message || "Delete could not be undone."); }
     }, false));
     return;
   }
@@ -7920,7 +7920,7 @@ function gmBuildCharacterLibraryCardActions(card, character) {
         clearNode(document.getElementById("ownerCharacterSheet"));
       }
       await loadProjects();
-    } catch (error) { window.alert(error.message || "The character could not be deleted."); }
+    } catch (error) { window.alert(parseAPIError(error).message || "The character could not be deleted."); }
   }, false));
 }
 

@@ -137,17 +137,45 @@ body.tt-table { background: var(--cf-lacquer) top / 100% 17rem no-repeat, var(--
 .tt-story { position: relative; display: flex; flex: none; flex-direction: column; height: 60%; min-height: 0; padding: var(--space-2) var(--space-3) 0; border-top: 1px solid var(--cf-line-strong); background: var(--cf-panel); }
 body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt-story {
   flex-direction: row-reverse; gap: var(--space-3); align-items: center; height: 3.5rem; padding-block: 0;
-  & :is(.tt-story-head > :not(#ttStoryOpen), li:not(.is-newest), .tt-feed-lines, .tt-feed-jump) { display: none; }
-  & .tt-feed { padding: 0 !important; overflow: hidden; }
+  & :is(.tt-story-head > :not(#ttStoryOpen), li:not(.is-newest), .tt-feed-lines, .tt-feed-jump, .tt-thinking) { display: none; }
+  & .tt-feed { display: grid; padding: 0 !important; overflow: hidden; }
   & li { display: -webkit-box; overflow: hidden; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 }
 #ttStoryOpen[aria-expanded="true"] > :first-child, #ttStoryOpen[aria-expanded="false"] > :last-child { display: none; }
 .tt-side:not(:has(.tt-dock)) .tt-side-body { flex-grow: 0; }
 .tt-side:not(:has(.tt-dock)) .tt-story { flex: 1 1 0; }
 .tt-side:not(:has(.tt-dock)) #ttStoryOpen { display: none; }
+/* Its thinking page keeps one height while the turns run, and the buttons above it stay in reach. */
+.tt-side:not(:has(.tt-dock)) .tt-story[data-page="thinking"] { flex: 0 0 52%; }
+.tt-side:not(:has(.tt-dock)):has(> .tt-story[data-page="thinking"]) .tt-side-body { flex-grow: 1; }
+.tt-side:not(:has(.tt-dock)):has(> .tt-story[data-page="thinking"]) #ttActionBar { position: sticky; bottom: calc(-1 * var(--space-3)); padding-bottom: var(--space-2); background: var(--cf-bg); }
 .tt-story-head { display: flex; gap: var(--space-3); align-items: center; padding-bottom: var(--space-1); }
 .tt-story-head .tt-tool { min-height: 28px; font-size: var(--text-xs); }
-.tt-story-head h2 { flex: 1; margin: 0; font-size: var(--text-md); }
+.tt-story-head > .filters { flex: 1; }
+.tt-story-head .filter { min-height: 30px; }
+.tt-story[data-page="story"] > .tt-thinking, .tt-story[data-page="thinking"] :is(.tt-feed, .tt-feed-jump, .tt-check) { display: none; }
+
+/* ---------- the other page of the story: what the computer's fighters thought */
+.tt-thinking, .tt-thinking ol, .tt-thinking ul { margin: 0; padding: 0; list-style: none; }
+.tt-thinking { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: var(--space-3); }
+.tt-thinking small { color: var(--cf-muted); font-size: var(--text-xs); }
+.tt-thinking p { margin: var(--space-1) 0; }
+.tt-thinking:empty::before { content: "What the computer weighs appears here as its turns play."; color: var(--cf-muted); }
+.tt-thoughts > h3 { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; margin: 0; padding: var(--space-1) 0; background: var(--cf-panel); font-size: var(--text-sm); }
+.tt-thought { padding: var(--space-2) 0; border-top: 1px solid var(--cf-line); }
+.tt-thinking summary { display: block; cursor: pointer; border-radius: var(--cf-radius); }
+.tt-thinking summary:hover { background: var(--cf-tile); }
+.tt-option { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); }
+.tt-option b { font-variant-numeric: tabular-nums; font-weight: 400; color: var(--cf-muted); }
+.tt-option .meter { grid-column: 1 / -1; height: 3px; color: color-mix(in srgb, var(--cf-muted) 55%, transparent); }
+.tt-thought > details > summary > .tt-option { font-weight: 700; }
+.tt-thought > details > summary .meter { height: 4px; margin-bottom: 2px; color: var(--cf-accent); }
+.tt-thought > details > summary b { font-weight: 700; color: inherit; }
+.tt-why { color: var(--cf-muted); font-size: var(--text-sm); }
+.tt-thought h4 { margin: var(--space-3) 0 var(--space-1); color: var(--cf-muted); font-size: var(--text-xs); font-weight: 600; }
+.tt-thought details details { margin-bottom: var(--space-2); font-size: var(--text-sm); }
+.tt-reasons { color: var(--cf-muted); font-size: var(--text-xs); }
+.tt-reasons li { display: flex; gap: var(--space-3); justify-content: space-between; font-variant-numeric: tabular-nums; }
 
 .tt-menu { inset: 64px var(--space-3) auto auto; width: min(21rem, 90vw); max-height: calc(100vh - 80px); margin: 0; padding: var(--space-4); overflow-y: auto; border: 0; border-radius: var(--cf-radius-lg); background: var(--cf-panel); color: var(--cf-text); box-shadow: 0 12px 32px color-mix(in srgb, var(--cf-shadow) 55%, transparent); }
 .tt-menu:popover-open { display: grid; gap: var(--space-4); animation: tt-open .16s ease-out; }
@@ -171,14 +199,13 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 .is-viewer-pending #ttReaction,
 .is-viewer-pending #ttSummary,
 .is-viewer-pending #ttSeat,
-.is-viewer-pending #ttSeatLog,
 .is-viewer-pending .tt-hovercard,
 .is-viewer-pending #ttInitiative { visibility: hidden; }
 .tt-viewer-gate { display: none; }
 .is-viewer-pending .tt-viewer-gate { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center;
   align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-5); background: var(--cf-bg); text-align: center; }
 .tt-viewer-gate p { flex-basis: 100%; max-width: 42rem; }
-#ttRoofs[hidden], #ttViewerRetry[hidden] { display: none; }
+#ttRoofs[hidden] { display: none; }
 
 /* ---------- board */
 .tt-viewport { overflow: hidden; touch-action: none; cursor: default; user-select: none; }
@@ -637,7 +664,6 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
 
 /* ---------- who plays: you or a model (seats.js), and which fighters are yours */
 .tt-seat, .tt-viewer-picker { width: min(40rem, 94vw); }
-.tt-seat-log .tt-tile { display: grid; }
 .tt-link { padding: 0; border: 0; background: none; color: var(--cf-accent-text); font: inherit; text-decoration: underline; cursor: pointer; }
 /* Concentration stays on the fighter sheet, using the theme's quiet accent. */
 .tt-concentration-line { color: var(--accent); cursor: help; }

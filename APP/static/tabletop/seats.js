@@ -64,32 +64,6 @@ export function pickerHtml(providers, currentId) {
   return rows || `<p class="tt-muted">No models are set up yet. Add one in APP/agent_seats/providers.json (see its README), then reopen this.</p>`;
 }
 
-function clock(seconds) {
-  if (!seconds) return "";
-  const d = new Date(seconds * 1000);
-  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
-}
-
-// The model's recent decisions, newest first, in plain words: what it chose, what the built-in AI would have done,
-// how long it took, and whether it fell back to the built-in AI.
-export function decisionsHtml(rows, nameOf = id => id) {
-  const shown = (rows || []).filter(row => row.kind !== "STEP").slice().reverse();
-  if (!shown.length) return `<p class="tt-muted">No model decisions yet in this fight.</p>`;
-  return `<ol class="tt-tiles tt-seat-log">${shown.map(row => {
-    const builtIn = row.built_in_menu?.action;
-    const chose = (row.chosen_menu || []).map(option => option.action).filter(Boolean);
-    const differs = builtIn && chose.length && chose[0] !== builtIn;
-    const meta = [row.model, row.latency_ms != null ? `${(row.latency_ms / 1000).toFixed(1)} s` : "",
-      row.tokens?.total_tokens ? `${row.tokens.total_tokens} tokens` : ""].filter(Boolean).map(esc).join(" · ");
-    return `<li class="tt-tile ${row.fallback || row.kind === "ERROR" ? "is-fallback" : ""}">
-      <span class="tt-sub">${esc(clock(row.recorded_at))}${row.actor_id ? ` · ${esc(nameOf(row.actor_id))}` : ""}</span>
-      <span>${esc(row.text || row.error || "")}</span>
-      ${differs ? `<span class="tt-sub">The built-in AI would have chosen: ${esc(builtIn)}</span>` : ""}
-      ${meta ? `<span class="tt-sub">${meta}</span>` : ""}
-    </li>`;
-  }).join("")}</ol>`;
-}
-
 // Play style: how much of the turn the controller prepares for the model. A provider's own prompt profile sets the
 // suggested style ("choices" for small models); a seat may override it. Null means "use the model's suggestion".
 export function suggestedStyle(provider) {

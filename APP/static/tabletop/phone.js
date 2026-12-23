@@ -14,6 +14,9 @@ const same = (a, b) => a && b && a.x === b.x && a.y === b.y;
 export function createPhone(table) {
   const {app, board, actors, actorById, isOwned, liveOf} = table;
   const screen = matchMedia($("#ttPhoneCss").media), stage = $(".tt-stage"), aimPanel = $("#ttAim");
+  const story = $(".tt-story"); // its thinking page stays open while the computer's turns run, unless it stands beside the map
+  const following = () => document.body.dataset.drawer === "log" && story.dataset.page === "thinking" && story.getBoundingClientRect().left < stage.offsetWidth;
+  const floor = () => following() ? story.getBoundingClientRect().top : innerHeight; // the dice land on the map above it
   const inView = () => actors().filter(actor => actor.position && board.tokenNode(actor.entity_id)?.matches(":not(.is-hidden)"));
   const mine = () => actorById(app.menu?.actor_id) || actors().find(actor => isOwned(actor));
 
@@ -122,7 +125,7 @@ export function createPhone(table) {
 
   // ---------------------------------------------------------------- the camera
   // `covered`: how much of the bottom of the map a panel hides.
-  function frame(focus = framed(), covered = 0) {
+  function frame(focus = framed(), covered = following() ? story.offsetHeight : 0) {
     const {width, height} = board.viewport.getBoundingClientRect(), free = height - covered;
     const spots = focus.map(actor => ({x: actor.position.x, y: actor.position.y, size: actor.footprint?.width_cells || 1}));
     if (!spots.length) return board.fit();
@@ -274,7 +277,7 @@ export function createPhone(table) {
   function update() {
     if (!screen.matches) return;
     const now = [table.actingId(), Boolean(app.menu), ...framed().slice(0, 1).map(actor => `${actor.position.x},${actor.position.y}`)].join();
-    if (turn !== now) { turn = now; returning = false; open(); frame(); }
+    if (turn !== now) { turn = now; returning = false; if (app.menu || story.dataset.page !== "thinking") open(); frame(); }
     else if (returning && app.menu) setTimeout(() => { if (returning) { returning = false; frame(); } }, 1400);
     else if (document.body.dataset.drawer === "aim" && !app.busy) void aim(aimed);
     markEdges();
@@ -282,5 +285,5 @@ export function createPhone(table) {
 
   const quick = view => { if (screen.matches && app.menu) view.showQuick(recent(), 6); };
 
-  return {quick, get on() { return screen.matches; }, get target() { return aimed; }, update, frame, aim, say, pressed, asksFirst, markEdges};
+  return {quick, floor, get on() { return screen.matches; }, get target() { return aimed; }, update, frame, aim, say, pressed, asksFirst, markEdges};
 }

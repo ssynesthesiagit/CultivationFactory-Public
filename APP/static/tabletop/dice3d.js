@@ -340,7 +340,7 @@ const CSS = `.dice3d-canvas{position:fixed;left:0;top:0;width:100%;height:100%;p
 .dice3d-chip{position:fixed;z-index:2147483001;pointer-events:none;transform:translate(-50%,-100%) translateY(8px);opacity:0;
 transition:opacity .22s ease,transform .22s ease;font:500 var(--text-sm,15px)/1.35 var(--font,sans-serif);color:var(--cf-text,#f5efe2);
 background:var(--cf-panel,#110d14);border:1px solid var(--dice3d-accent,#c9a45a);border-radius:10px;padding:6px 16px;
-width:max-content;max-width:calc(100vw - 24px);text-align:center;text-wrap:balance;box-shadow:0 6px 22px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
+width:max-content;text-align:center;text-wrap:balance;box-shadow:0 6px 22px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
 .dice3d-chip.show{opacity:1;transform:translate(-50%,-100%)}
 .dice3d-chip .d3-label{opacity:.75}.dice3d-chip .d3-numbers{display:inline-block;margin-left:.45em}
 .dice3d-chip .d3-drop{opacity:.45;text-decoration:line-through;margin-left:.35em}
@@ -360,6 +360,7 @@ export function createDiceTray(options = {}) {
   const win = doc.defaultView || globalThis;
   const container = options.container || doc.body;
   const duration = clamp(Number(options.durationMs) || 1300, 200, 6000);
+  const area = options.area || (() => [win.innerWidth, win.innerHeight]); // the part of the window the dice land in
   let theme = resolveTheme(options.theme);
   let canvas = null, ctx = null, chip = null, W = 0, H = 0, dpr = 1;
   let dice = [], summary = null, pending = null, raf = 0, startTime = 0, fade = 1;
@@ -403,20 +404,20 @@ export function createDiceTray(options = {}) {
   }
 
   function layout(specs) {
-    const n = specs.length, rnd = (a, b) => a + Math.random() * (b - a);
-    let size = clamp(Math.min(W, H) * 0.075, 26, 72) * (n > 6 ? Math.max(0.55, Math.sqrt(6 / n)) : 1);
+    const [w, h] = area(), n = specs.length, rnd = (a, b) => a + Math.random() * (b - a);
+    let size = clamp(Math.min(w, h) * 0.075, 26, 72) * (n > 6 ? Math.max(0.55, Math.sqrt(6 / n)) : 1);
     let gap, cols, rows;
     for (let pass = 0; pass < 3; pass++) {
       gap = size * 2.35;
-      cols = Math.max(1, Math.min(n, Math.floor(Math.min(W * 0.72, 980) / gap)));
+      cols = Math.max(1, Math.min(n, Math.floor(Math.min(w * 0.72, 980) / gap)));
       rows = Math.ceil(n / cols);
-      if (rows * gap <= H * 0.4) break;
-      size *= (H * 0.4) / (rows * gap);
+      if (rows * gap <= h * 0.4) break;
+      size *= (h * 0.4) / (rows * gap);
     }
-    const top = clamp(H * 0.7 - ((rows - 1) * gap) / 2, H * 0.45, H - size * 1.8 - (rows - 1) * gap);
+    const top = clamp(h * 0.7 - ((rows - 1) * gap) / 2, h * 0.45, h - size * 1.8 - (rows - 1) * gap);
     const rest = specs.map((_, i) => {
       const row = Math.floor(i / cols), inRow = Math.min(cols, n - row * cols), col = i - row * cols;
-      return [W / 2 + (col - (inRow - 1) / 2) * gap + rnd(-0.2, 0.2) * size, top + row * gap + rnd(-0.2, 0.2) * size];
+      return [w / 2 + (col - (inRow - 1) / 2) * gap + rnd(-0.2, 0.2) * size, top + row * gap + rnd(-0.2, 0.2) * size];
     });
     // One shared throw vector keeps the handful in formation, so dice spread instead of piling up in flight.
     const xs = rest.map((p) => p[0]), edge = size * 2.5, side = Math.floor(Math.random() * 3);
@@ -566,8 +567,10 @@ export function createDiceTray(options = {}) {
     chip.dataset.kind = s.kind || 'plain';
     chip.style.setProperty('--dice3d-accent', theme.glow || theme.edge);
     const xs = dice.map((d) => d.x1), top = Math.min(...dice.map((d) => d.y1 - d.size * 1.35));
+    const [w] = area();
+    chip.style.maxWidth = `${w - 24}px`;
     const half = chip.offsetWidth / 2 + 12;
-    chip.style.left = `${clamp((Math.min(...xs) + Math.max(...xs)) / 2, half, W - half)}px`;
+    chip.style.left = `${clamp((Math.min(...xs) + Math.max(...xs)) / 2, half, w - half)}px`;
     chip.style.top = `${Math.max(52, top)}px`;
     void chip.offsetWidth; // restart the fade-in transition
     chip.classList.add('show');

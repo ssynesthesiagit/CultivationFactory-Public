@@ -143,12 +143,9 @@ class Situation:
         options = [(p["id"], p["name"] + ". " + p["description"]) for p in eligible]
         # Dao fit always decides before embedding similarity. Bucketing admits
         # similar Dao priorities, never promotes an incompatible proposal.
-        from .decision_inputs import resolve
         text = self.text()
         tiers = {p["id"]: self.dao_fit(p) // 10 for p in eligible}
-        order = resolve("mastermind.proposals", {"text": text, "options": options, "tiers": tiers},
-            lambda: embedding_rank.rank_options(text, options, client=client,
-                                                tactical_provider=lambda _: tiers))
+        order = embedding_rank.rank_options(text, options, client=client, tactical_provider=lambda _: tiers)
         by_id = {p["id"]: p for p in eligible}
         return [by_id[pid] for pid in order[:3]]
 

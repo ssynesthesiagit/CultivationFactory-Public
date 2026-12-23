@@ -47,7 +47,7 @@ function harness() {
     tokenGeometry: () => ({width: 1, height: 1, scale: 1, offsetX: 0, offsetY: 0}),
     unseenByViewers: () => false, teamIndex: () => 0, isManualActor: () => app.manual !== false,
     currentViewer:()=>gmView, isGMView:()=>true, isOwnedActor:()=>false,
-    reconcileViewerIdentity:()=>false, resumeViewerDialogs:noop, roofAudience:()=>[],
+    reconcileViewerIdentity:()=>false, roofAudience:()=>[],
     shownCondition: () => false, tokenImage: () => null, actorLight: () => null, tableObjectTokens: () => [], fogGeometry: () => ({}), rememberFog: () => null, tokenSensePresentation: () => ({}), fogAudience: () => [],
     mapFromState: () => map, wallSightCells: () => [], opacityGrid: () => null,
     menuReadFor: () => ({}), appendFeed: noop, gmNotice: noop, toast: noop,
@@ -74,8 +74,7 @@ function harness() {
       client.renderTokens(); return 'pass';
     },
   };
-  const code = [slice('function setSeatStatus(', 'async function loadSeats('),
-    slice('function modelTurnNow()', '// While the server advances'),
+  const code = [slice('function modelTurnNow()', '// While the server advances'),
     slice('function reconcileOptionDraft(', 'function render(state'),
     slice('function render(state', '// The creatures whose perception'),
     slice('function renderTokens()', '// A creature\'s token art'),
