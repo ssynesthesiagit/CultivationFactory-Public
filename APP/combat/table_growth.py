@@ -73,6 +73,17 @@ def insight_choice(record_id: str, sheet: dict[str, Any], choice: str) -> dict[s
             "reasons": [] if legal else [rule["prompt"] + " Available: " + ", ".join(v.title() for v in sorted(active))]}
 
 
+_INSIGHT_RULES: dict[str, dict[str, Any]] = {}
+
+
+def insight_rule(record: dict[str, Any]) -> dict[str, Any]:
+    """The compiled acquisition rule of a catalogue Insight, compiled once per process."""
+    key = record["canonical_insight_id"]
+    if key not in _INSIGHT_RULES:
+        _INSIGHT_RULES[key] = compile_insight_stage2_authority(record, key)
+    return _INSIGHT_RULES[key]
+
+
 def insight_status(record: dict[str, Any], sheet: dict[str, Any], *, choice: str = "") -> dict[str, Any]:
     """CAT3 minimum, typed prerequisites, repeat maximum and explicit GM boundary.
 
@@ -82,7 +93,7 @@ def insight_status(record: dict[str, Any], sheet: dict[str, Any], *, choice: str
     """
     have = ta.known(sheet)
     raw = record.get("raw_source_record") or {}
-    rule = compile_insight_stage2_authority(record, record["canonical_insight_id"])
+    rule = insight_rule(record)
     picked = insight_choice(record["canonical_insight_id"], sheet, choice)
     reasons, manual = list(picked["reasons"]), []
     if not record.get("selectable"):

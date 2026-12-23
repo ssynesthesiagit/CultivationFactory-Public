@@ -1136,6 +1136,7 @@ def construct_starting_kit(
     treasure_armor: Mapping[str, Any] | None = None,
     treasure_purchases: Mapping[str, Any] | None = None,
     weapon_requirements: Sequence[Mapping[str, Any]] = (),
+    wielded: str | None = None,
     resolution_version: int = 2,
 ) -> dict[str, Any]:
     """Resolve the controller's kit decision into one typed, deterministic kit.
@@ -1145,6 +1146,8 @@ def construct_starting_kit(
     ``treasure_armor`` ({chassis_id, material_id, enhancement_ids, target_cl})
     its treasure armour (Chapter 3); ``treasure_purchases`` ({wondrous_ids,
     consumable_ids, target_cl}) Wondrous Treasures and consumables (Chapters 4-5).
+    ``wielded`` is the weapon in hand when a fight begins: an item of the kit,
+    "treasure_weapon", or "unarmed".
     """
     from factory_authoring.starting_kits import resolve_starting_kit
 
@@ -1164,6 +1167,8 @@ def construct_starting_kit(
         inputs["purchases"] = list(purchases)
     if weapon_requirements:
         inputs["weapon_requirements"] = deepcopy(list(weapon_requirements))
+    if wielded:
+        inputs["wielded"] = wielded
     if treasure_weapon:
         from factory_authoring.treasure_weapons import AUTHORITY_SHA256 as TREASURE_AUTHORITY_SHA256
 
@@ -1382,6 +1387,7 @@ def validate_starting_kit_record(record: Mapping[str, Any]) -> dict[str, Any]:
             treasure_armor=kit.get("treasure_armor"),
             treasure_purchases=kit.get("treasure_purchases"),
             weapon_requirements=kit.get("weapon_requirements") or (),
+            wielded=kit.get("wielded"),
             resolution_version=kit.get("resolution_version", 1),
         )
     except (FoundryError, KeyError, TypeError) as exc:

@@ -643,3 +643,5 @@ APP/tests/test_powers_yh.py	Arrays with modes, named steps, talismans and layere
 APP/tests/test_powers_yb.py	Hiding, traps, theft, climbing on a bigger foe, Initiative answers: shared rules, one test each	APP/combat/stealth.py; APP/combat/traps.py; APP/combat/theft.py; reviewed_final.d
 APP/tests/test_powers_yf.py	Darkness, death, sleep, illusion and star powers: hiding in the dark, sleep that ends on damage, halved techniques	APP/authority/bible/02_aspects_of_the_dao/15_dark.md
 APP/tests/test_powers_yd.py	Ground, made walls, metal and wax things, Smoke and Glass answers act as printed, one test per shared rule	APP/combat/terrain_patches.py; APP/combat/zones.py; APP/combat/carry.py; APP/combat/technique_interception.py
+APP/tests/create_draft.test.mjs	The new character page: an art takes the lowest place it fits, AI and dice leave what the player keeps, dropped picks free their place	APP/static/create/draft.js
+APP/tests/test_creation_mind.py	Whatever the local AI writes inside the shape it is given becomes a whole, legal draft	APP/creation/mind.py; APP/creation/walk.py

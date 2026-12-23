@@ -20,10 +20,9 @@
     <h1>Tianxia</h1>
   </div>
   <nav class="product-nav" aria-label="Product areas">
-    <button data-screen="builder" data-builder-mode="quick" class="active">Create a Character</button>
-    <button data-screen="quickbuild">Quick Build</button>
+    <a class="product-nav-link" href="/create">Create a Character</a>
     <button data-screen="items">Items</button>
-    <button data-screen="projects">Character Sheets</button>
+    <button data-screen="projects" class="active">Character Sheets</button>
     <button data-screen="combat">Combat</button>
     <button data-screen="catalog">Browse Rules</button>
     <button data-screen="settings">Settings</button>
@@ -44,7 +43,7 @@
   </div>
 </header>
 <main>
-  <section id="screen-builder" class="screen active">
+  <section id="screen-builder" class="screen">
     <div id="ownerWorkspace" class="owner-builder-shell" tabindex="-1">
     <header class="page-heading">
       <div>
@@ -960,36 +959,6 @@
     </section>
   </section>
 
-  <section id="screen-quickbuild" class="screen quick-build-screen" aria-labelledby="quickBuildHeading">
-    <div class="page-heading"><div><h2 id="quickBuildHeading">Quick Build</h2>
-    <p>Build several characters at once, one per row. A <strong>seed</strong> makes every choice without AI, and the same seed always gives the same character. <strong>Local AI</strong> lets the model choose. They appear in Character Sheets when done.</p></div></div>
-    <form id="quickBuildForm" class="friendly-form">
-      <div class="friendly-grid">
-        <label>How many <input id="quickBuildCount" type="number" min="1" max="12" value="6" required></label>
-        <label>Level <input id="quickBuildLevel" type="number" min="1" max="20" value="5" required></label>
-        <label>Power style
-          <select id="quickBuildPower">
-            <option value="heroic">Heroic player character</option>
-            <option value="rival/boss">Powerful rival or boss</option>
-            <option value="supporting" selected>Supporting character</option>
-          </select>
-        </label>
-      </div>
-      <label class="quick-build-finalize"><input id="quickBuildFinalize" type="checkbox" checked> Finalize and install each character (about 10 minutes each, one at a time)</label>
-      <table class="quick-build-rows">
-        <thead><tr><th>#</th><th>Seed</th><th>Built by</th></tr></thead>
-        <tbody id="quickBuildRows"></tbody>
-      </table>
-      <div class="button-row">
-        <button id="quickBuildRollAll" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-dice"/></svg> Roll all seeds</button>
-        <button id="quickBuildSubmit" class="primary-action" type="submit">Build all</button>
-      </div>
-      <p id="quickBuildStatus" class="screen-state" role="status" aria-live="polite"></p>
-    </form>
-    <h3>Recent quick builds</h3>
-    <div id="quickBuildBatches" class="quick-build-batches" aria-live="polite"></div>
-  </section>
-
   <section id="screen-items" class="screen items-screen" aria-labelledby="itemsHeading">
     <div class="page-heading"><div><h2 id="itemsHeading">Items</h2>
     <p>Make a weapon, armour or other treasure and give it to a character. It shows on their sheet and in combat, and you can remove it at any time.</p></div></div>
@@ -1101,10 +1070,9 @@
     </details>
   </section>
 
-  <section id="screen-projects" class="screen" aria-labelledby="charactersHeading">
+  <section id="screen-projects" class="screen active" aria-labelledby="charactersHeading">
     <div class="page-heading"><div><h2 id="charactersHeading">Character Sheets</h2><p>Open a saved character or continue one that is still in progress.</p></div><button id="refreshCharacters" type="button">Refresh</button></div>
     <p id="characterLibraryResumeStatus" class="friendly-status error" role="status"></p>
-    <section id="activeBuildRecovery" class="active-build-recovery" hidden aria-live="polite"></section>
     <div class="character-library-layout">
       <aside class="character-library" aria-label="Saved characters">
     <div class="character-search" role="search"><label for="characterSearchInput">Search characters</label><div class="character-search-controls"><input id="characterSearchInput" type="search" autocomplete="off" aria-describedby="characterSearchCount"><button id="clearCharacterSearch" type="button" aria-label="Clear character search" hidden>×</button></div><p id="characterSearchCount" class="field-help" role="status" aria-live="polite">0 of 0 characters</p></div>

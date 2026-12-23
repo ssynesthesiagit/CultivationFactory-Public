@@ -2686,7 +2686,7 @@ class CharacterSheetService:
     def _index_recorded_art_rows(self, project_id: str) -> list[dict[str, Any]]:
         """Index the Recorded Arts a project's lineage Manuals grant.
 
-        A lineage Manual's Recorded Arts live in the frozen project's lock set
+        A lineage Manual's Recorded Arts live among the project's own records
         as a bundle contract, not in the ledger.  The rows are returned to the
         caller rather than stored on the service instance: the instance is
         process-wide, so per-request state on it was overwritten by a
@@ -2707,7 +2707,7 @@ class CharacterSheetService:
         try:
             with self.db.connection() as conn:
                 art_rows = conn.execute(
-                    "SELECT record_json FROM project_locked_records WHERE project_id=? ORDER BY record_id",
+                    "SELECT record_json FROM project_own_records WHERE project_id=? ORDER BY record_id",
                     (project_id,),
                 ).fetchall()
         except Exception:

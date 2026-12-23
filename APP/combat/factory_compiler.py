@@ -2653,8 +2653,7 @@ def compile_character(owner_sheet: dict[str, Any], *, typed_authority: dict[str,
     _, authority_sha256 = _read_compilation_authority(TYPED_AUTHORITY)
     key = hashlib.sha256(json.dumps([authority_sha256, owner_sheet, choices], default=vars).encode()).digest()
     if key not in _COMPILED:
-        bundle = copy.deepcopy(_compile_character(owner_sheet, **choices))
-        _COMPILED[key] = pickle.dumps(bundle, pickle.HIGHEST_PROTOCOL)
+        _COMPILED[key] = pickle.dumps(_compile_character(owner_sheet, **choices), pickle.HIGHEST_PROTOCOL)
         while len(_COMPILED) > 64:
             _COMPILED.popitem(last=False)
     _COMPILED.move_to_end(key)

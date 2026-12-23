@@ -275,7 +275,8 @@ def test_nonrepeatable_and_story_prerequisites_fail_closed():
     assert growth.insight_status(record, original)["legal"]
     original["aspects_and_talents"]["cultivation_insight_record_ids"] = [record["canonical_insight_id"]]
     assert not growth.insight_status(record, original)["legal"]
-    record["prerequisites"] = [{"kind": "narrative_condition", "value": "a willing bonded companion"}]
+    record = {**record, "canonical_insight_id": "insight.synthetic-story",
+              "prerequisites": [{"kind": "narrative_condition", "value": "a willing bonded companion"}]}
     status = growth.insight_status(record, sheet())
     assert not status["legal"] and status["gm"]
     assert "GM confirmation" in status["reasons"][0]

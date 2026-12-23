@@ -2819,6 +2819,35 @@ def _project_starting_proficiency_skills(
 _BRIDGE_ROOT_DIR = Path(__file__).resolve().parents[1]
 
 
+def starting_kit_row(kit: dict[str, Any]) -> dict[str, Any]:
+    """A resolved starting kit as the sheet carries it."""
+    resolved = kit.get("resolved") or {}
+    return {
+        "kit_id": kit.get("kit_id"),
+        **({"resolution_version": kit["resolution_version"]} if "resolution_version" in kit else {}),
+        "background_id": kit.get("background_id"),
+        "path_id": kit.get("path_id"),
+        "path_option": kit.get("path_option"),
+        "picks": deepcopy(kit.get("picks") or {}),
+        **({"purchases": list(kit["purchases"])} if kit.get("purchases") else {}),
+        **({"weapon_requirements": deepcopy(kit["weapon_requirements"])} if kit.get("weapon_requirements") else {}),
+        **({"wielded": kit["wielded"]} if kit.get("wielded") else {}),
+        **({"warnings": list(resolved["warnings"])} if resolved.get("warnings") else {}),
+        "seed": kit.get("seed"),
+        "items": deepcopy(resolved.get("items") or []),
+        "trinkets": deepcopy(resolved.get("trinkets") or []),
+        "coin_cc": resolved.get("coin_cc"),
+        "printed_coin_rolls": deepcopy(resolved.get("printed_coin_rolls") or []),
+        "choices": deepcopy(resolved.get("choices") or []),
+        **({"treasure_weapon": deepcopy(kit["treasure_weapon"])} if kit.get("treasure_weapon") else {}),
+        **({"resolved_treasure_weapon": deepcopy(resolved["treasure_weapon"])} if resolved.get("treasure_weapon") else {}),
+        **({"treasure_armor": deepcopy(kit["treasure_armor"])} if kit.get("treasure_armor") else {}),
+        **({"resolved_treasure_armor": deepcopy(resolved["treasure_armor"])} if resolved.get("treasure_armor") else {}),
+        **({"treasure_purchases": deepcopy(kit["treasure_purchases"])} if kit.get("treasure_purchases") else {}),
+        **({"resolved_treasure_purchases": deepcopy(resolved["treasure_purchases"])} if resolved.get("treasure_purchases") else {}),
+    }
+
+
 def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events: list[dict[str, Any]], locked_records: dict[str, dict[str, Any]], choice_snapshot: dict[str, Any] | None, state_type: Any, factory_root: Path | None = None) -> Any:
     contract_path = root_dir / "projector" / "contracts" / "C2AR1_Stage2_v3_Projection_Contract.json"
     profile_path = root_dir / "projector" / "contracts" / "C2AR1_Stage_Aware_Validation_Profile.json"
@@ -3075,10 +3104,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         if generic_project
         else None
     )
-    path_event = next(
-        (event for event in path_events if event["subject"]["record_id"] == "tianxia.path.qi_cultivation"),
-        path_events[0] if path_events else None,
-    )
+    path_event = path_events[0] if path_events else None
     # Path subpaths are an authenticated milestone choice, not a required
     # CL1/CL2 placeholder.  Generic initial-creation projections may therefore
     # have no Subpath event before the first possible selection milestone (CL3).
@@ -3435,14 +3461,14 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     )
 
     def primary_resource_id(resources: dict[str, Any]) -> str:
-        if "tianxia.resource.qi" in resources:
-            return "tianxia.resource.qi"
+        """The pool of the first Path."""
         if not resources:
             raise FoundryError(
                 "PROJECTION_RESOURCE_AUTHORITY_MISSING",
                 "The final level calculation contains no authenticated primary resource.",
             )
-        return sorted(resources)[0]
+        own = locked_records[path_event["subject"]["record_id"]]["compatibility"]["factory"]["stage2_authority"]["resources"]
+        return own[0]["resource_id"]
 
     def resource_display_name(resource_id: str) -> str:
         return {
@@ -3641,30 +3667,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         constructed = ((record.get("compatibility") or {}).get("factory") or {}).get("constructed_art")
         kit = constructed.get("kit") if isinstance(constructed, dict) and constructed.get("kind") == "starting_kit" else None
         if isinstance(kit, dict):
-            resolved = kit.get("resolved") or {}
-            equipment_row["starting_kit"] = {
-                "kit_id": kit.get("kit_id"),
-                **({"resolution_version": kit["resolution_version"]} if "resolution_version" in kit else {}),
-                "background_id": kit.get("background_id"),
-                "path_id": kit.get("path_id"),
-                "path_option": kit.get("path_option"),
-                "picks": deepcopy(kit.get("picks") or {}),
-                **({"purchases": list(kit["purchases"])} if kit.get("purchases") else {}),
-                **({"weapon_requirements": deepcopy(kit["weapon_requirements"])} if kit.get("weapon_requirements") else {}),
-                **({"warnings": list(resolved["warnings"])} if resolved.get("warnings") else {}),
-                "seed": kit.get("seed"),
-                "items": deepcopy(resolved.get("items") or []),
-                "trinkets": deepcopy(resolved.get("trinkets") or []),
-                "coin_cc": resolved.get("coin_cc"),
-                "printed_coin_rolls": deepcopy(resolved.get("printed_coin_rolls") or []),
-                "choices": deepcopy(resolved.get("choices") or []),
-                **({"treasure_weapon": deepcopy(kit["treasure_weapon"])} if kit.get("treasure_weapon") else {}),
-                **({"resolved_treasure_weapon": deepcopy(resolved["treasure_weapon"])} if resolved.get("treasure_weapon") else {}),
-                **({"treasure_armor": deepcopy(kit["treasure_armor"])} if kit.get("treasure_armor") else {}),
-                **({"resolved_treasure_armor": deepcopy(resolved["treasure_armor"])} if resolved.get("treasure_armor") else {}),
-                **({"treasure_purchases": deepcopy(kit["treasure_purchases"])} if kit.get("treasure_purchases") else {}),
-                **({"resolved_treasure_purchases": deepcopy(resolved["treasure_purchases"])} if resolved.get("treasure_purchases") else {}),
-            }
+            equipment_row["starting_kit"] = starting_kit_row(kit)
         equipment_rows.append(equipment_row)
     if equipment_events:
         typed_none.pop("equipment", None)

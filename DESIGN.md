@@ -52,6 +52,8 @@ Where it goes, and nowhere else:
   meets them, and the shell strip on the creature whose turn it is.
 - The portrait and the selected character card: a thin shell frame.
 - The style cards in Settings: each look's own picture.
+- The name plate of a character in the making, its draft and the page that ends it: the look's picture as empty grooves, laid with
+  shell from the ground up. It says one thing only: how much of the character is made.
 
 Text never sits on a drawing. A new look needs its own `--cf-scene`, `--cf-rule` and shell gradients, and no new CSS.
 
@@ -127,6 +129,18 @@ One set of rules for every place that shows a character's abilities. `entries.js
 - **The panel on the table and the pop-out** are the same sheet.
 - **Outside a fight** the Character Sheets page and the builder show the same page (`/tabletop/sheet`) in a frame. What a
   character is made of stands on it; only the Game Master notes, saving and exports are beside it.
+
+## Making a character
+
+One page (`/create`), three columns: the lacquer with the chapters, the open chapter, the character so far.
+
+- **Every chapter is open at any time.** The shell strip marks where you are, a filled dot what is finished.
+- **An option is one row:** name, what it is for, one line of what it means in play. The ring takes it; the rest of the row opens the
+  rules card in place, with what would change on the sheet. Resting on a row tries it on: the changed numbers light up on the sheet.
+- **Long lists** are grouped, searchable and filtered by purpose. What is not open yet hides behind one switch, with the reason.
+- **Kept:** what a player takes by hand belongs to them. The AI and the dice choose everything else, and Undo takes any change back.
+- **The AI** writes into the same page: chapters fill in one after the other, each with one sentence why.
+- **On a phone** the chapters are a strip on top, one is open at a time, and the character so far is pulled up from the bar below.
 
 ## The fight table
 

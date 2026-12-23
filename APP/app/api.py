@@ -135,7 +135,6 @@ from app.models import (
     CombatCreateMatchRequest,
     CombatFactoryLineupRequest,
     CombatFactoryMatchRequest,
-    QuickBuildRequest,
     OwnerItemSpecRequest,
     OwnerItemChoicesRequest,
     CustomItemsImportRequest,
@@ -2680,17 +2679,7 @@ def create_app(
     app.state.factory_authoring = factory_authoring
     app.state.ai_provider = ai_provider
     app.state.character_creation = character_creation
-    # Quick Build: batches of seeded or Local AI characters (owner 2026-09-24).
-    from character_creation.quick_build import QuickBuildQueue
-
-    quick_builds = QuickBuildQueue(
-        settings.data_dir / "quick_builds",
-        create_project=character_builder.create_project,
-        lock_choices=character_builder.commit_normal_first_cycle_catalog_choices,
-        start_run=character_creation.start,
-        finalize_run=character_creation.finalize,
-    )
-    app.state.quick_builds = quick_builds
+    app.state.production_release = production_release
     app.state.stage2 = stage2
     app.state.combat = combat
     app.state.combatant_library = combatant_library
@@ -4237,14 +4226,12 @@ def create_app(
     def items_equip(project_id: str, item_uid: str) -> dict[str, Any]:
         return {"project_id": project_id, "items": owner_item_store.equip(project_id, item_uid)}
 
-    @app.get("/api/quick-builds")
-    def quick_builds_list() -> dict[str, Any]:
-        return {"batches": quick_builds.list()}
+    from creation.quick import QuickBuilds
+    from creation.routes import Creation, routes as creation_routes
 
-    @app.post("/api/quick-builds")
-    def quick_builds_submit(body: QuickBuildRequest) -> dict[str, Any]:
-        return quick_builds.submit(items=[row.model_dump() for row in body.items], target_cl=body.target_cl,
-                                   power_band=body.power_band, finalize=body.finalize)
+    app.state.creation = Creation(app.state)
+    app.state.quick_builds = quick_builds = QuickBuilds(app.state.creation, settings.data_dir / "quick_builds")
+    app.include_router(creation_routes(app.state.creation))
 
     @app.get("/api/character-builder/gear-catalog")
     def character_builder_gear_catalog() -> dict[str, Any]:
@@ -5468,7 +5455,7 @@ def create_app(
     def _warm_list_caches() -> None:
         # Fill the per-project list caches once at startup so the first visit to the
         # builder or Character Sheets after a restart is not a multi-minute wait.
-        for warm in (character_library, characters_list):
+        for warm in (app.state.creation.warm, character_library, characters_list):
             try:
                 warm()
             except Exception:  # noqa: BLE001 - a warm-up only; the request path reports real errors

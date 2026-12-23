@@ -55,10 +55,18 @@ def own_snapshot(engine, actor, candidates=()):
     # private catalog after construction to avoid compiler collision semantics.
     ids = set(actor.action_ids) | set(actor.reaction_ids)
     ids.update(c.source_definition_id for c in candidates if c.actor_id == actor.entity_id)
-    return {"actor": actor.model_dump(mode="json"),
+    # A creature that waits to be called stands on no map, so the prediction has neither it nor the action that calls it.
+    def possible(aid):
+        action = engine.action_catalog.get(aid)
+        group = action and action.parameters.get("summon_group")
+        return action and not (group and any(not c.active for c in summons.called(engine, actor, group)))
+
+    ids = {aid for aid in ids if possible(aid)}
+    own = actor.model_dump(mode="json")
+    own["action_ids"] = [aid for aid in own["action_ids"] if aid in ids or aid not in engine.action_catalog]
+    return {"actor": own,
             "template": engine.actor_templates[actor.entity_id].model_dump(mode="json"),
-            "actions": [engine.action_catalog[aid].model_dump(mode="json")
-                        for aid in sorted(ids) if aid in engine.action_catalog],
+            "actions": [engine.action_catalog[aid].model_dump(mode="json") for aid in sorted(ids)],
             "passives": copy.deepcopy(engine.typed_passive_rows.get(actor.entity_id, [])),
             "reactions": copy.deepcopy(engine.typed_reaction_rows.get(actor.entity_id, [])),
             "summons": {a.entity_id: copy.deepcopy(a.summon) for a in summons.owned_by(engine, actor.entity_id)},

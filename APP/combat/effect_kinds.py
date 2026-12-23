@@ -1140,7 +1140,7 @@ def damage_cut(ctx: Any, eff: dict[str, Any]) -> None:
     comes off the damage being answered. One that stands on its own is read before the answer runs (typed_reactions)."""
     from .typed_reactions import _generic_amount
 
-    ctx.engine._damage_cut = getattr(ctx.engine, "_damage_cut", 0) + _generic_amount(ctx.engine, ctx.actor, ctx.typed, eff)
+    ctx.engine._damage_cut = getattr(ctx.engine, "_damage_cut", 0) + _generic_amount(ctx.engine, ctx.actor, {**ctx.typed, "feature_id": ctx.action.source_definition_id}, eff)
 
 
 EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {

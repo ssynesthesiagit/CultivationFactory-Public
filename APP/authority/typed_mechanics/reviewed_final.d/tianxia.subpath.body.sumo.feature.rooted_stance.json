@@ -16,17 +16,18 @@
       "against": [
        "forced_movement",
        "grappled",
-       "prone"
+       "prone",
+       "unwilling_spatial_transport"
       ],
       "abilities": [],
       "preview": {
        "kind": "save",
-       "group": "saving throws against grapples, shoves, forced movement, and being knocked prone"
+       "group": "saving throws against grapples, shoves, forced movement, being knocked prone, and unwilling teleportation"
       }
      },
      "type": "advantage",
      "applies_to": "self",
-     "on": "saving throws against Grapples, Shoves, forced movement, and being knocked Prone",
+     "on": "saving throws against Grapples, Shoves, forced movement, being knocked Prone, and unwilling teleportation",
      "duration": "special"
     },
     {
@@ -37,8 +38,7 @@
      "duration": "one_minute",
      "ends_if_unconscious": true,
      "rule": {
-      "escape_checks": "ADVANTAGE",
-      "teleport_save": "ADVANTAGE"
+      "escape_checks": "ADVANTAGE"
      },
      "passive_traits": [
       {

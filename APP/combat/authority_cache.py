@@ -1,7 +1,7 @@
 """Read-only, once-per-process setup for repeated character compilation.
 
 The private containers remain dict/list instances for existing readers. They
-reject normal mutation methods; deepcopy returns ordinary independent mutable
+reject normal mutation methods; deepcopy and pickle return ordinary independent mutable
 containers when a compiler needs to edit a selected record or effect tree.
 They are a defensive internal convention, not a security boundary.
 """
@@ -32,6 +32,9 @@ class _FrozenDict(dict):
         result.update((copy.deepcopy(key, memo), copy.deepcopy(value, memo)) for key, value in self.items())
         return result
 
+    def __reduce_ex__(self, _protocol: int) -> tuple:
+        return dict, (), None, None, iter(self.items())
+
 
 class _FrozenList(list):
     __setitem__ = __delitem__ = append = clear = extend = insert = pop = remove = reverse = sort = __iadd__ = __imul__ = _read_only
@@ -44,6 +47,9 @@ class _FrozenList(list):
         memo[id(self)] = result
         result.extend(copy.deepcopy(value, memo) for value in self)
         return result
+
+    def __reduce_ex__(self, _protocol: int) -> tuple:
+        return list, (), None, iter(self)
 
 
 def _freeze(value: Any) -> Any:
