@@ -202,6 +202,17 @@ class World:
         self.db.execute("DELETE FROM vector WHERE ref=?", (ref,))
         self.db.execute("INSERT INTO words(text,ref) VALUES(?,?)", (text, ref))
 
+    def shelve(self, pages: dict[str, str]) -> None:
+        """Make the world book's pages findable beside the world's own records, as they read today."""
+        kept = {row["ref"]: row["text"] for row in self.rows("SELECT ref,text FROM words WHERE ref GLOB 'p:*'")}
+        with self.saving():
+            for ref in kept.keys() - pages.keys():
+                self.db.execute("DELETE FROM words WHERE ref=?", (ref,))
+                self.db.execute("DELETE FROM vector WHERE ref=?", (ref,))
+            for ref, text in pages.items():
+                if kept.get(ref) != text:
+                    self._index(ref, text)
+
     def unread(self, limit: int = 32) -> list[dict]:
         """Records that have no meaning vector yet."""
         return self.rows("SELECT ref,text FROM words WHERE ref NOT IN (SELECT ref FROM vector) LIMIT ?", limit)
@@ -211,17 +222,18 @@ class World:
             self.db.executemany("INSERT OR REPLACE INTO vector VALUES(?,?)",
                                 [(ref, array.array("f", v).tobytes()) for ref, v in zip(refs, vectors)])
 
-    def recall(self, text: str, meaning: list[float] | None, limit: int = 24) -> list[str]:
-        """Refs of the records closest to ``text``, by shared words and by meaning, best first."""
+    def recall(self, text: str, meaning: list[float] | None, books: tuple[str, ...] = (), limit: int = 24) -> list[str]:
+        """Refs of the records, or of the pages in these books, closest to ``text`` by shared words and by meaning, best first."""
         score: dict[str, float] = {}
-        words = [word for word in re.findall(r"[^\W\d_]{4,}", text.lower())]
+        shelf = " OR ".join(f"ref GLOB 'p:{book}:*'" for book in books) or "ref NOT GLOB 'p:*'"
+        words = re.findall(r"[^\W\d_]{3,}", text.lower())
         if words:
             query = " OR ".join(f'"{word}"' for word in dict.fromkeys(words))
-            for place, row in enumerate(self.rows("SELECT ref FROM words WHERE words MATCH ? ORDER BY rank LIMIT 40", query)):
-                score[row["ref"]] = 1 / (10 + place)
+            for place, row in enumerate(self.rows(f"SELECT ref FROM words WHERE words MATCH ? AND ({shelf}) ORDER BY rank LIMIT 40", query)):
+                score[row["ref"]] = 1 / (30 + 3 * place)  # shared words count a third as much as a shared meaning
         if meaning:
             near = []
-            for row in self.rows("SELECT ref,v FROM vector"):
+            for row in self.rows(f"SELECT ref,v FROM vector WHERE {shelf}"):
                 near.append((sum(a * b for a, b in zip(meaning, array.array("f", row["v"]))), row["ref"]))
             for place, (_, ref) in enumerate(sorted(near, reverse=True)[:40]):
                 score[ref] = score.get(ref, 0) + 1 / (10 + place)

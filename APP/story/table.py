@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import threading
 
-from . import gm, models, mortal
+from . import book, gm, models, mortal
 from .world import DAY, GONE, HOUR, World, clock_label
 
 
@@ -15,6 +15,15 @@ class Table:
         self.folder = folder
         self.live: dict[int, dict] = {}  # party -> what the browser should show of the turn being played
         self.changed = threading.Condition()
+        self.world.shelve(book.pages())
+        self._decide()
+        threading.Thread(target=self._read, daemon=True).start()
+
+    def _decide(self) -> None:
+        """Settle what is true in this world alone: one answer to each mystery in the world book, drawn once and kept."""
+        truths = self.world.setting("truths") or {}
+        with self.world.saving():
+            self.world.set("truths", {page: " ".join(map(mortal.chance.choice, blocks)) for page, blocks in book.mysteries().items()} | truths)
 
     # Which model runs the game
 
@@ -180,8 +189,8 @@ class Table:
             roll = mortal.check(one["data"], skill, difficulty, edge)
             roll["left"], roll["stake"] = "", stake
             roll["text"] = f"{roll['skill']} {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: {stake}"
-            if not roll["passed"] and "d" in harm:
-                roll["left"], told = scene.wound(one, harm)
+            if not roll["passed"] and (dice := mortal.dice(harm)):
+                roll["left"], told = scene.wound(one, dice)
                 roll["text"] += ". " + told
             rolls.append(roll)
             self._show(party_id, rolls=list(rolls), text="")
@@ -242,18 +251,27 @@ class Table:
         from character_creation.concept_index import EmbeddingClient
         return EmbeddingClient("http://127.0.0.1:11448", timeout=10).embed(texts)
 
-    def _meaning(self, text: str, scene: gm.Scene) -> list[float] | None:
-        last = next((line["text"] for line in reversed(scene.lines) if line["kind"] == "gm"), "")
+    def _read(self) -> None:
+        """Give new records and pages their meaning."""
         try:
-            return self._embed([f"{text}\n{last}"])[0]
+            while rows := self.world.unread():
+                self.world.keep_vectors([row["ref"] for row in rows], self._embed([f"title: none | text: {row['text']}" for row in rows]))
+        except OSError:
+            pass  # the next turn tries again
+
+    def _meaning(self, text: str, scene: gm.Scene) -> list[float] | None:
+        """What the player's words are about, leaning a little on the last passage."""
+        last = next((line["text"] for line in reversed(scene.lines) if line["kind"] == "gm"), text)
+        try:
+            words, passage = self._embed([f"task: search result | query: {one}" for one in (text, last)])
         except OSError:
             return None  # shared words alone still find most of it
+        return [0.8 * a + 0.2 * b for a, b in zip(words, passage)]
 
     def _tidy(self, scene: gm.Scene, model: dict) -> None:
         """Give new records their meaning, and fold old lines into a summary."""
+        self._read()
         try:
-            while rows := self.world.unread():
-                self.world.keep_vectors([row["ref"] for row in rows], self._embed([row["text"] for row in rows]))
             if len(scene.lines) > gm.ENOUGH:
                 old = scene.lines[:-gm.KEEP]
                 text = models.ask(model, gm.RECAP, ["\n\n".join(scene.said(line) for line in old if line["kind"] not in ("ask", "aside", "note"))], limit=220, heat=0.3)

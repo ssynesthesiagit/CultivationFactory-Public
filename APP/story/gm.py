@@ -8,10 +8,12 @@ from __future__ import annotations
 
 import re
 
-from . import mortal
+from . import book, mortal
 from .world import DAY, HOUR, World, clock_label, plain
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
+
+THE WORLD is ancient, corrupt and mostly dark. Power takes, officials are bought, a kindness costs whoever shows it, and what is done stays done. Never rescue the character, soften a blow or hand out luck. People lie, want things and act on them without waiting for the player. It can be funny, in the dry way of people who have to live there. Nothing exists that an ancient empire could not make by hand or by qi.
 
 HOW TO WRITE
 - 30 to 80 words in one or two short paragraphs, second person, present tense. The player wants to act, so be brief and stop at a point where they can. Leave most of what is in the room unsaid; they will ask.
@@ -60,6 +62,7 @@ RECAP = """Write down what a game master must remember from these lines, in at m
 KEYS = "TIME GO PERSON NAME LEAVES ITEM GONE FACT SECRET FEELS PROMISE DONE COIN HEAL REST EVENT HEARD CHECK".split()
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join(KEYS)})\s*\|(.*)$")
 KEEP, ENOUGH = 12, 24  # lines kept word for word; summarise once this many are waiting
+PAGES = 6  # pages of the world book handed over each turn
 
 
 def split(text: str, *, partly: bool = False) -> tuple[str, list[list[str]]]:
@@ -191,6 +194,7 @@ class Scene:
 
         people = self.people()
         people.sort(key=lambda one: not any(word in spoken for word in plain(one["name"]).split()))
+        talked = [one["name"] for one in people if any(word in spoken for word in plain(one["name"]).split())]
         lying = self.world.things("kind='item' AND holder=? AND state='' ORDER BY id DESC LIMIT 12", place["id"])
         shown = {one["id"] for one in people} | {place["id"], *self.ids}
         out.append("HERE\n" + ("\n".join(self.person(one, number < 5) for number, one in enumerate(people[:12])) or "- nobody known by name")
@@ -213,14 +217,15 @@ class Scene:
         if news := world.news(self.actor):
             out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits, and record HEARD with its number.\n"
                        + "\n".join(f"- {row['id']}: {row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
+        out.append("FROM THE WORLD BOOK: what is true in this land. The records above outrank it. Use what the moment calls for, in your own words. "
+                   "Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows.\n" + "\n".join(f"- {page}" for page in self._pages(action, meaning, talked)))
         out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self._strangers()))
         return "\n\n".join(out)
 
     def _older(self, action: str, meaning, shown: set[int]) -> list[str]:
         """Records brought back because they resemble what is going on now."""
-        world, last = self.world, next((line["text"] for line in reversed(self.lines) if line["kind"] == "gm"), "")
-        found = []
-        for ref in world.recall(f"{action} {last}", meaning):
+        world, found = self.world, []
+        for ref in world.recall(action, meaning):
             kind, number = ref[0], int(ref[1:])
             if kind == "t":
                 row = world.thing(number)
@@ -248,6 +253,14 @@ class Scene:
             if len(found) == 5:
                 break
         return found
+
+    def _pages(self, action: str, meaning, talked: list[str]) -> list[str]:
+        """The pages about this place and the people in play, then those closest to what the player is doing."""
+        books, pages = book.books(self.party["region"]), book.pages()
+        truths = self.world.setting("truths")
+        named = [book.ref(books[-1], name) for name in (self.place["name"], *talked[:2])]
+        found = [ref for ref in dict.fromkeys([*named, *self.world.recall(action, meaning, books)]) if ref in pages][:PAGES]
+        return [pages[ref] + (f"{'' if 'Secret:' in pages[ref] else ' Secret:'} {truths[ref]}" if ref in truths else "") for ref in found]
 
     def _strangers(self) -> list[str]:
         taken = [row["name"] for row in self.world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
@@ -437,9 +450,9 @@ class Scene:
         self.world.happened(f"{one['name']} died at {self.place['name']}: {what}.", place=self.place["id"], region=self.party["region"],
                             reach="town", about=[*self.ids, *(person["id"] for person in self.people())])
 
-    def on_heal(self, marks, who, dice="", how="", *_) -> None:
+    def on_heal(self, marks, who, much="", how="", *_) -> None:
         one = self._who(who)
-        if one and "d" in dice and one["state"] != "dead":
+        if one and (dice := mortal.dice(much)) and one["state"] != "dead":
             amount, _ = mortal.roll(dice)
             mortal.heal(one["data"], amount)
             marks.append({"type": "heal", "text": f"{one['name']} recovers {amount}: {one['data']['hp']} of {one['data']['max_hp']} HP"})
