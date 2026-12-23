@@ -60,6 +60,10 @@ class Dice:
     def _key(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         return 4.0 ** numbers(walk.wanted.get("scores", [])).get(option["id"], 0)
 
+    def _method(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        """A Narrow Channel takes a low level's whole Resonance."""
+        return 0.0 if option["line"].startswith("Narrow Channel") and walk.level < 5 and "spirit" in str(walk.have["paths"]) else 1.0
+
     def _aspect(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """The Aspects the Subpaths print beside those the character has, the main one above all."""
         primary = set(path_access.access()[option["id"]]["primary"]) & set(walk.have["paths"])
@@ -99,7 +103,7 @@ class Dice:
     def _kit(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         if option.get("line") and ":" in name:
             return 1.5 ** (self.hand(walk, option["line"]) - 10)
-        return 6.0 if option["id"] == "option_a" else 1.0
+        return float(option["id"] != "option_b")
 
     def _treasure_weapon(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         return 1.5 ** (self.hand(walk, option["line"]) - 10)
@@ -124,6 +128,8 @@ class Dice:
 
     def graded(self, walk: Any, option: dict[str, Any]) -> float:
         """The finer treasures more often, and those made for the character's Aspects."""
+        if "price" in option:
+            return 1.5 ** (self.hand(walk, option["line"]) - 10) if option["group"] == "Weapons" else 0.02
         made_for = set(walk.menus.treasures[option["id"]].get("aspect_influences") or ()) & {path_access.access()[key]["name"] for key in walk.have["aspects"]}
         return 3.0 ** ("Mortal", "Spiritual", "Saint", "Sovereign", "Imperial").index(option["group"]) * (10.0 if made_for else 1.0)
 

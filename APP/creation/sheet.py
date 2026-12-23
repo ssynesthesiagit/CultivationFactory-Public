@@ -83,6 +83,7 @@ def starting_kit(draft: dict[str, Any], seed: str) -> dict[str, Any]:
     shopping = {"wondrous_ids": choices.get("wondrous", []), "consumable_ids": choices.get("consumables", [])}
     return construct_starting_kit(
         background_id=choices["background"][0], path_id=highest_path(choices["path"], {"1": choices["path"][0]}), path_option=choices["kit"][0], seed=seed,
+        purchases=choices.get("bought"),
         picks={slot[4:]: int(picks[0]) for slot, picks in choices.items() if slot.startswith("kit:") and picks},
         treasure_weapon=treasure("treasure_weapon", "enchantments"), treasure_armor=treasure("treasure_armor", "enhancements"),
         treasure_purchases={**bought, **shopping} if any(shopping.values()) else None, wielded=held[0] if held else None,

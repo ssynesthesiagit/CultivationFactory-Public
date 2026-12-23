@@ -117,9 +117,9 @@ def select_loadout(actions: list[Any], carrying: dict, actor_id: str, preference
             held.append(companions[0].source_definition_id)
         elif remaining and focuses:
             held_items.append(focuses[0]["key"])
-        names = [a.display_name.removesuffix(" attack") for a in weapons if a.source_definition_id in held]
+        names = [a.display_name.removesuffix(" attack").removesuffix(" (copy 2)") for a in weapons if a.source_definition_id in held]
         names += [item["name"] for item in items if item["key"] in held_items]
-        note = "Starts wielding " + " and ".join(names) + ". Other weapons are carried; draw them before attacking."
+        note = "Starts wielding " + (f"two {names[0]}" if names[1:] == names[:1] else " and ".join(names)) + ". Other weapons are carried; draw them before attacking."
     elif weapons and not bare:
         note = "Starts with hands free: none of the carried weapons can be used with the available hands. Weapons remain carried."
     else:

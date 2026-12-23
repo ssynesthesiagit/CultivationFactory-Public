@@ -665,6 +665,11 @@ def owner_named_gear(concept: Any, title: Any = None) -> dict[str, Any]:
     }
 
 
+def mundane_goods() -> list[dict[str, Any]]:
+    """Everything the printed price lists sell."""
+    return list(_authorities().catalog.values())
+
+
 def gear_catalog() -> list[dict[str, Any]]:
     """Weapons, armour and shields an owner may name as preferred gear."""
 
