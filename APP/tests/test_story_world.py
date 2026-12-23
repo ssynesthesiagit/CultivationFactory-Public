@@ -1,7 +1,7 @@
 """The Story: what the game master records stays in the world, and the dice decide who lives."""
 import pytest
 
-from story import gm, models, mortal, table
+from story import book, gm, models, mortal, table
 
 
 @pytest.fixture
@@ -18,7 +18,11 @@ def play(tmp_path, monkeypatch):
             on_text(answer)
         return answer
 
+    def no_embedding(self, texts):
+        raise OSError
+
     monkeypatch.setattr(models, "ask", ask)
+    monkeypatch.setattr(table.Table, "_embed", no_embedding)
 
     class Play:
         game = table.Table(tmp_path)
@@ -70,7 +74,7 @@ def test_what_is_recorded_is_still_there_after_a_restart(play, tmp_path):
 def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
     who = play.born()
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 1 if high == 20 else high)
-    call = "CHECK | Athletics | 13 | the jump | plain | 2d6"
+    call = "CHECK | Athletics | 13 | the jump | plain | 2d6, the drop"
     seen = play.act(who, call.replace("2d6", "9d6"), OSError())  # the game master falls silent after a killing roll
     assert seen["you"]["state"] != "dead" and seen["you"]["hp"] == seen["you"]["max_hp"]
     seen = play.act(who, call, f"{call}\n\nYou fall.", "TIME | 1 minute")
@@ -102,3 +106,14 @@ def test_the_night_and_the_bell_are_kept_by_the_game(play):
     assert seen["gate"]
     seen = play.act(who, "The bell.", "TIME | 1 minute", kind="climb")
     assert seen["you"]["trial"] == "at the gate" and seen["clock"] == "Day 2, early morning"
+
+
+def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(play, tmp_path):
+    who, page = play.born(), "p:empire:The Emperor and the Dragon Throne"
+    truth = play.game.world.setting("truths")[page]
+    assert all(sum(answer in truth for answer in block) == 1 for block in book.mysteries()[page])
+    again = table.Table(tmp_path)
+    assert again.world.setting("truths")[page] == truth
+    prompt = gm.Scene(again.world, who["party"], who["player"]).records("Is the Emperor on the Dragon Throne still alive?", None)
+    assert f"Secret: {truth}" in prompt and not [one for block in book.mysteries()[page] for one in block if one in prompt.replace(truth, "")]
+    assert truth not in str(again.view(who["party"], who["player"]))

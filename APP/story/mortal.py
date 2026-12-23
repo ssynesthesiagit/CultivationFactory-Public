@@ -135,9 +135,14 @@ def _gear(listed: list[str], trades: list[str]) -> list[str]:
     return out
 
 
+def dice(words: str) -> str:
+    """The dice named in what the game master wrote, if any: "1d6, a knife" -> "1d6"."""
+    return (re.search(r"\d*d\d+(?:\s*[+-]\s*\d+)?", words) or [""])[0]
+
+
 def roll(dice: str) -> tuple[int, str]:
     """``2d6+1`` -> its total and how it fell."""
-    count, sides, extra = re.match(r"\s*(\d*)d(\d+)\s*([+-]\s*\d+)?", dice).groups()
+    count, sides, extra = re.match(r"(\d*)d(\d+)\s*([+-]\s*\d+)?", dice).groups()
     fell = [chance.randint(1, int(sides)) for _ in range(int(count or 1))]
     extra = int((extra or "0").replace(" ", ""))
     return max(0, sum(fell) + extra), " + ".join(map(str, fell)) + (f" {extra:+d}" if extra else "")
