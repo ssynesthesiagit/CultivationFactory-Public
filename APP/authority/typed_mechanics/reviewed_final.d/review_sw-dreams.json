@@ -964,43 +964,74 @@
    "text_sha256": "1ca7b435bf46b3f62c0e3e7de71a11043e8bf4094ece37ce5cb724f30b08af2b",
    "effects": [
     {
-     "attack_kind": "cultivation_melee",
+     "type": "reaction_move",
+     "applies_to": "self",
+     "direction": "toward",
+     "distance_ft": "speed",
+     "no_opportunity_attacks": true
+    },
+    {
+     "type": "attack",
+     "attack_kind": "weapon",
      "count": 1,
      "on_hit": [
       {
-       "ability": "none",
+       "type": "extra_damage",
        "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
        "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 4,
-        "count_formula": null,
-        "sides": 10
+        "count": 1,
+        "sides": 4
        },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:134",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_hit_bonus": null,
-       "origin": "model_v2",
-       "type": "extra_damage"
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         4
+        ],
+        [
+         5,
+         9,
+         1,
+         6
+        ],
+        [
+         10,
+         14,
+         1,
+         8
+        ],
+        [
+         15,
+         20,
+         1,
+         10
+        ]
+       ]
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       }
       },
       {
        "type": "condition",
        "applies_to": "target",
-       "condition": "prone",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:134",
-       "origin": "reviewed"
+       "condition": "prone"
+      },
+      {
+       "type": "mark",
+       "mark": "Off-Rhythm",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
       }
      ],
-     "on_miss": [],
-     "origin": "model_v2",
-     "type": "attack"
+     "on_miss": []
     }
    ],
    "options": null,
@@ -1009,7 +1040,24 @@
     "economy": "reaction",
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Broken-Rhythm Strike"
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "missed",
+      "range_ft": 60,
+      "requires_mark": "Off-Rhythm"
+     },
+     {
+      "kind": "ally_missed",
+      "range_ft": 60,
+      "requires_mark": "Off-Rhythm"
+     },
+     {
+      "kind": "creature_save_failed",
+      "range_ft": 60,
+      "requires_mark": "Off-Rhythm"
+     }
+    ]
    },
    "range": {
     "kind": "feet",

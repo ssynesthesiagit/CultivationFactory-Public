@@ -2807,11 +2807,26 @@
   },
   "tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#dongfang_shuo_s_court_hermit_step": {
    "text_sha256": "51975f823a18f118fca4abad8c1989e1ceca13ba6f0431d35ef2b2a9bb3cb421",
-   "effects": [],
+   "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": "speed",
+     "no_opportunity_attacks": true
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": [
+     {
+      "kind": "missed"
+     },
+     {
+      "kind": "own_save_succeeded"
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -2830,7 +2845,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.reductio_ad_absurdum_painted_wall_no_shade_punchlines#reductio_ad_absurdum": {
    "text_sha256": "baaf35fd12380dec0989ce9a28c3e408f263e08a274f8f7d8d83aeb8c0340e66",

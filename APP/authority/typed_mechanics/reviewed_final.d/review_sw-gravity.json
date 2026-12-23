@@ -1068,7 +1068,7 @@
    "target": {
     "text": "One creature that can perceive your challenge"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.guardian.adamant_guardian_incarnation_sovereign_form": {
    "activation": {

@@ -3781,7 +3781,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": null,
+    "trigger": "An enemy that enters your Dreamscape or starts its turn inside",
     "requirement": null,
     "source": "model_v2"
    },
@@ -3847,7 +3847,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "7b71404e043d0069ad2c156e29da48464dd801710546fea2084f2551e27766bd",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dreams.lucid_veil_shared_dream_memory_garden": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

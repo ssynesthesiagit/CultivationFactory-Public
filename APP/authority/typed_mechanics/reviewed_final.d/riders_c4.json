@@ -3940,7 +3940,7 @@
    },
    "area": null,
    "target": {
-    "text": "One willing creature"
+    "text": "one willing creature"
    },
    "duration": {
     "kind": "hours",
@@ -3949,13 +3949,12 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:28",
-     "origin": "parser"
+     "type": "mark",
+     "mark": "Aegis",
+     "applies_to": "ally",
+     "duration": {
+      "kind": "concentration"
+     }
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -3965,7 +3964,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "f696c021eb6dba5f5d89a6040fcf55cf021afe7102d3c2311e233fe30135e4c6",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "PROTECTION_BASE_ARMORED_AEGIS": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4178,7 +4177,102 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "8bd72461cbdcd30ce4507031b0e67065bf467b8d366fd4de5bca5a7a0fcb3ab4",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Aegis"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "_choice": true,
+    "effects": [],
+    "options": [
+     {
+      "label": "Acid",
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "ally",
+        "damage_types": [
+         "acid"
+        ],
+        "duration": "concentration"
+       }
+      ]
+     },
+     {
+      "label": "Cold",
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "ally",
+        "damage_types": [
+         "cold"
+        ],
+        "duration": "concentration"
+       }
+      ]
+     },
+     {
+      "label": "Fire",
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "ally",
+        "damage_types": [
+         "fire"
+        ],
+        "duration": "concentration"
+       }
+      ]
+     },
+     {
+      "label": "Lightning",
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "ally",
+        "damage_types": [
+         "lightning"
+        ],
+        "duration": "concentration"
+       }
+      ]
+     },
+     {
+      "label": "Radiant",
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "ally",
+        "damage_types": [
+         "radiant"
+        ],
+        "duration": "concentration"
+       }
+      ]
+     },
+     {
+      "label": "Thunder",
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "ally",
+        "damage_types": [
+         "thunder"
+        ],
+        "duration": "concentration"
+       }
+      ]
+     }
+    ]
+   }
   },
   "tianxia.talent.protection.protected_health_aegis_or_ward": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4616,7 +4710,50 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "cd0db0fefd27987cf91f07b82e0a3c00039d8ed4f94be7c0fd4928bf382f0d77",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Aegis"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": false,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "_choice": true,
+    "effects": [
+     {
+      "roll_target": {
+       "kind": "save",
+       "next": false,
+       "against": [
+        "restrained",
+        "forced_movement",
+        "grappled"
+       ],
+       "abilities": [],
+       "preview": {
+        "kind": "save",
+        "group": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds"
+       }
+      },
+      "type": "advantage",
+      "applies_to": "ally",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds",
+      "duration": "concentration",
+      "origin": "model_v2"
+     }
+    ]
+   }
   },
   "tianxia.talent.protection.counter_magic_exclusion_wards#community": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

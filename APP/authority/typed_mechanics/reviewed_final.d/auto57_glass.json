@@ -86,7 +86,31 @@
   },
   "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#ten_angle_refraction": {
    "text_sha256": "b89180fe7ccf88aaea07a44d298c05b39e3bfad0816e12e841e934a711f9fcc7",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "mark": "Faultline Mark",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "ally",
+       "exclude_self": true,
+       "range_ft": 30,
+       "sight": false,
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "ally",
+         "distance_ft": 5,
+         "choose_subject_destination": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -100,7 +124,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.glass.projected_panes_mobility_study#projected_panes": {
    "text_sha256": "b745f8dc4c28dc26760cd787e68ed2ad729774b3284579f582838b9fb771ba87",

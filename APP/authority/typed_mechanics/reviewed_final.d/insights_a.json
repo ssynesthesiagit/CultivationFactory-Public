@@ -190,7 +190,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.frozen-golden-core": {
    "text_sha256": "8cee31dc5ec38d5a7c5e3a1a6a878350e8eab7794cfbbd6817a1b9dbad9d02e4",

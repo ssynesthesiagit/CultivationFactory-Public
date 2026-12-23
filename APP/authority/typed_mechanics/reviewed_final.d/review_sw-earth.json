@@ -773,7 +773,11 @@
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "hit",
+     "ranged_only": true
+    }
    },
    "range": null,
    "area": null,

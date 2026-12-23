@@ -56,18 +56,28 @@
   "insight.legacy-hidden-reserves": {
    "text_sha256": "9fedf254622fc4307bbe03fe05739dda7a210684a2690fccf36037ca90de0536",
    "activation": {
-    "economy": "passive",
-    "trigger": null,
+    "economy": "no_action",
+    "trigger": "When you are reduced to half your maximum Hit Points or fewer",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "bloodied"
+    }
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "formula": "2*pb",
+     "evidence": "regain CP"
+    }
+   ],
    "options": [],
    "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_long_rest",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -77,17 +87,47 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "insight.legacy-immortals-sinews": {
    "text_sha256": "97ac140c6871f80440fb23d77d89c408c294277cd1fa54db9fea217ece6662f9",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "save",
+      "abilities": [
+       "STR"
+      ],
+      "against": []
+     },
+     "on": "Strength saving throws",
+     "expires_on": "END_OF_SCENE"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "STR"
+      ]
+     },
+     "on": "Strength checks",
+     "expires_on": "END_OF_SCENE"
+    }
+   ],
    "options": [],
    "modifier": null,
    "range": null,
@@ -103,7 +143,8 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "insight.legacy-mountain-crushing-fist": {
    "text_sha256": "1bd523fbbb71cd987cebfa42a366f383071094ae84c7b95d7f8a996a33ef917b",
@@ -111,11 +152,60 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": null
    },
    "effects": [],
    "options": [],
-   "modifier": null,
+   "modifier": {
+    "cost": [
+     [
+      {
+       "resource": "stamina",
+       "amount": 2
+      }
+     ]
+    ],
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "scope": "named",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "when": "hit",
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "",
+    "precondition": "You hit with an unarmed strike",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "away",
+        "distance_ft": 10
+       }
+      ]
+     }
+    ]
+   },
    "range": null,
    "area": null,
    "cost": [],
@@ -129,7 +219,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "insight.legacy-will-manifestation": {
    "text_sha256": "28a17aef10844b48fd8b2ea20d38d9365cc0dbfec4c824ef0b416991b7dd902f",

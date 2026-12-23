@@ -1394,18 +1394,46 @@
    "text_sha256": "afc9fbac5f7a81808e8058bc5231670bb94e8dc5bd5ceed038e1ae46b80aa789"
   },
   "tianxia.talent.poison.numbing_dose_1_cp_when_target_fails_save_vs_deliver_the_dose": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "speed",
+     "flat": -10,
+     "applies_to": "target",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    },
+    {
+     "type": "reaction_denied",
+     "applies_to": "target",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
+    "economy": "no_action",
+    "trigger": "A creature fails the save against your Deliver the Dose",
     "requirement": null,
-    "source": "reviewed_plugin_activation"
+    "source": "reviewed_plugin_activation",
+    "trigger_reading": {
+     "kind": "creature_save_failed",
+     "where": {
+      "by": "self",
+      "of": [
+       "POISON_BASE_DELIVER_THE_DOSE"
+      ]
+     }
+    }
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -1414,21 +1442,86 @@
    },
    "target": null,
    "text_sha256": "217815537770a3a6346fe21d24c62538dca40d20f396177e923deff0377a7259",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#paralytic_dose": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "held_fast",
+     "applies_to": "target",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    },
+    {
+     "type": "condition",
+     "condition": "bound_balance",
+     "applies_to": "target",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    },
+    {
+     "type": "reaction_denied",
+     "applies_to": "target",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [],
+      "abilities": [
+       "DEX"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "dexterity saving throws"
+      },
+      "inside": {
+       "saves": [
+        "DEX"
+       ]
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "Dexterity saving throws",
+     "duration": "until_start_of_your_next_turn",
+     "origin": "model_v2"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
+    "economy": "no_action",
+    "trigger": "A creature fails the save against your Deliver the Dose",
     "requirement": null,
-    "source": "reviewed_plugin_activation"
+    "source": "reviewed_plugin_activation",
+    "trigger_reading": {
+     "kind": "creature_save_failed",
+     "where": {
+      "by": "self",
+      "of": [
+       "POISON_BASE_DELIVER_THE_DOSE"
+      ]
+     }
+    }
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -1437,7 +1530,8 @@
    },
    "target": null,
    "text_sha256": "29e71db92f8e9085f01fec2f5b288d55e1b138ca201895a422727f705d1de84d",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#miasma_form": {
    "effects": [

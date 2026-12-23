@@ -3,14 +3,48 @@
  "mechanics": {
   "TAL_YANG_OVERBRIGHT_TRAIL": {
    "text_sha256": "a3a484ce38fa97a43b22f70012d124615bef9d9fada01f24fea5e36aec057c19",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "cause": "TAL_YANG_OVERKINDLED_RESPONSES#overexpose",
+     "effects": [
+      {
+       "type": "exposed",
+       "applies_to": "target",
+       "benefits": "hidden",
+       "against": "anyone",
+       "range_ft": 60,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "cause": "TAL_YANG_OVERKINDLED_RESPONSES#overcommit_step",
+     "effects": [
+      {
+       "type": "exposed",
+       "applies_to": "target",
+       "benefits": "hidden",
+       "against": "anyone",
+       "range_ft": 60,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "options": [],
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You spend an Overkindled Mark with Overexpose or Overcommit Step"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -18,7 +52,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "use_limit": null
   },
   "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#seal_breaking_warmth": {
    "text_sha256": "9c9df0a7d70aa3d85089cfaa1e5ad478df26dde67efc1e45ffd289e482002ead",

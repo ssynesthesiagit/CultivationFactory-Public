@@ -6,9 +6,30 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.gravity"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,
@@ -23,7 +44,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.mountain-stance": {
    "text_sha256": "b8f7d6e431533dcad20a08840b75e0cbeda4b4dd9b953183d0fd6b87a9d298c6",
@@ -31,9 +52,63 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_free",
+     "by": "self",
+     "of": [
+      "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
+     ],
+     "self": "body_heavying",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "mountain_stance",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "condition_data": {
+        "passive_traits": [
+         {
+          "kind": "forced_movement_reduction",
+          "distance_ft": 5
+         },
+         {
+          "kind": "effective_size",
+          "steps": 1,
+          "roles": [
+           "act",
+           "resist"
+          ],
+          "purposes": [
+           "shove",
+           "grapple",
+           "wrestling"
+          ]
+         }
+        ],
+        "label": "Mountain Stance"
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "against": [
+         "forced_movement",
+         "prone"
+        ],
+        "abilities": []
+       },
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": null,
@@ -48,7 +123,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  },
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1"

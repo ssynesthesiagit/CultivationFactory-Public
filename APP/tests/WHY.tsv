@@ -607,3 +607,9 @@ APP/tests/test_powers_moves.py	powers that move someone move them the printed fe
 APP/tests/test_powers_traditions.py	Spirit Tradition features fire at their printed price in a real fight	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
 APP/tests/test_powers_upgrades.py	abilities that change another ability change it by the printed amount	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
 APP/tests/test_powers_weapons.py	weapon, stance and save passives give the printed numbers in a real fight	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_analyze.py	Analyze marks a foe on a good check and the powers that ask for an Analyzed foe work on that foe and no other	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_answers.py	powers that answer an act or shape an area fire at their printed moment and only then	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_blasts_growth.py	Destruction, Force and Verdant Growth powers ride on a hit or an act by the printed amount	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_insights.py	insight and body-art powers fire on their printed condition with the printed number	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_points_masks.py	pressure point, jester, protection and athletics powers change a fight by the printed amount	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d
+APP/tests/test_powers_stances.py	stance, needle and shadow powers do what the Bible prints in a real fight	APP/combat/typed_reactions.py; event_filters.py; reviewed_final.d; feature_blocks.d

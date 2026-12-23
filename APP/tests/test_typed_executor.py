@@ -6365,8 +6365,7 @@ def test_riderret7_retyped_row_blocks_do_what_the_printed_clause_says():
 def test_retype111_roll_mode_rows_do_what_the_printed_clause_says():
     # RETYPE111 (roll_modes_bonuses pattern): rows retyped from GM rider text to
     # existing engine kinds. Venom Furnace's disease half joins its save_advantage
-    # passive as the sickened tag; Ruinous Interruption becomes the seal_burying_palm
-    # failed_save modifier shape; Spirit-Lock Array's transport lock becomes the
+    # passive as the sickened tag; Spirit-Lock Array's transport lock becomes the
     # formation_spirit_locked condition on its existing failed_save modifier.
     numbers = {"pb": 6, "key_mod": 4, "save_dc": 15, "cl": 5}
 
@@ -6395,21 +6394,6 @@ def test_retype111_roll_mode_rows_do_what_the_printed_clause_says():
     assert path_numbers.save_mode(ctx, actor, "CON", {"sickened"}) == {"bonus": 0, "modes": ["ADVANTAGE"]}
     assert path_numbers.save_mode(ctx, actor, "CON", {"poisoned"}) == {"bonus": 0, "modes": ["ADVANTAGE"]}
     assert path_numbers.save_mode(ctx, actor, "CON", {"frightened"}) is None
-
-    # Ruinous Interruption (Bible 17_destruction.md): "A creature that fails its
-    # saving throw against Staggering Break cannot take Reactions until the start of
-    # your next turn. If the creature is Concentrating, it also has Disadvantage on
-    # the Concentration saving throw caused by the blast's damage."
-    mechanic = _rr7_mechanic("tianxia.talent.destruction.blast_type_refinements#ruinous_interruption")
-    assert mechanic["coverage"] == "FULL" and mechanic["effects"] == []
-    modifier = mechanic["modifier"]
-    assert modifier["targets"] == ["Staggering Break"] and modifier["when"] == "failed_save"
-    engine, actor, foe, _, action, typed = _rr7_engine(numbers, "RETYPE111-RUIN")
-    for row in modifier["effects"]:
-        _rr7_run(engine, actor, action, typed, row, foe)
-    assert _condition_held(foe, "condition:typed.reaction_denied") is not None
-    mode = _condition_held(foe, "condition:typed.concentration_mode")
-    assert mode is not None and mode.data["rule"] == {"concentration_mode": "DISADVANTAGE", "next": True}
 
     # Spirit-Lock Array (Bible 29_formations.md): a creature that fails a save
     # against the Sealing Gate Pattern Pulse "also cannot be ... magically

@@ -898,26 +898,40 @@
   "tianxia.talent.warleader.core_shouts_morale_miracles#legion_unending": {
    "text_sha256": "bfaddbb29b04bd15d3e4cb0ac3b332514237a249578eb00329ceaf2492e24194",
    "activation": {
-    "economy": "reaction",
-    "trigger": null,
+    "economy": "no_action",
+    "trigger": "A Commanded ally drops to 0 Hit Points",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "ally_drop_to_zero",
+     "where": {
+      "within_ft": 30
+     }
+    }
    },
    "effects": [
     {
-     "type": "state",
-     "name": "warleader_standard",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:90"
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "2*cl"
     }
    ],
    "modifier": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
   },
   "tianxia.talent.warleader.sovereign_command_immortal_legions#general_s_soul_standard": {
    "text_sha256": "bf178e5f6509d779bc1beb98dd234a1193982ce09bef8acca628aa1e3106d68c",

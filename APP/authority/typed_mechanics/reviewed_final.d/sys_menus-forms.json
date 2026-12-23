@@ -1505,7 +1505,64 @@
   },
   "JESTER_BASE_SET_THE_SCENE": {
    "text_sha256": "9e947d6bcb52b339d6e284239471f67245de5e3f682e600f1970920145ff009a",
-   "options": null,
+   "options": [
+    {
+     "label": "Come Closer",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Foil: Come Closer",
+       "applies_to": "target",
+       "harmful": true,
+       "duration": {
+        "kind": "until_start_of_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Strike the Fool",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Foil: Strike the Fool",
+       "applies_to": "target",
+       "harmful": true,
+       "duration": {
+        "kind": "until_start_of_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ignore the Fool",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Foil: Ignore the Fool",
+       "applies_to": "target",
+       "harmful": true,
+       "duration": {
+        "kind": "until_start_of_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Show Your Hand",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Foil: Show Your Hand",
+       "applies_to": "target",
+       "harmful": true,
+       "duration": {
+        "kind": "until_start_of_next_turn"
+       }
+      }
+     ]
+    }
+   ],
    "effects": [],
    "activation": {
     "economy": "bonus_action",
@@ -1526,7 +1583,7 @@
    "target": {
     "text": "one visible/audible creature"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#excellent_idea": {
    "text_sha256": "03c9619a038bcd257c65a8c698e5b0a279a1161129d4be10b00be19dce302b76",
@@ -1534,7 +1591,11 @@
     "economy": "reaction",
     "trigger": "Compatible Proposition: Show Your Hand",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "technique_used",
+     "requires_mark": "Foil: Show Your Hand"
+    }
    },
    "effects": [
     {
@@ -1549,7 +1610,6 @@
        "condition": "flustered",
        "applies_to": "target",
        "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:49",
        "origin": "sys_menus_forms"
       },
       {
@@ -1560,8 +1620,7 @@
         "attack",
         "check"
        ],
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:22"
+       "duration": "until_start_of_your_next_turn"
       },
       {
        "roll_target": {
@@ -1576,7 +1635,6 @@
        "applies_to": "target",
        "on": "its next Concentration saving throw",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:49",
        "origin": "sys_menus_forms"
       }
      ],
@@ -1585,18 +1643,15 @@
        "type": "reaction_denied",
        "applies_to": "target",
        "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:49",
        "origin": "sys_menus_forms"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:49",
      "origin": "sys_menus_forms"
     },
     {
      "type": "spend_mark",
      "mark": "Foil: Show Your Hand",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:49",
      "origin": "sys_menus_forms"
     }
    ],
@@ -1656,7 +1711,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#honored_guest": {
    "text_sha256": "55473d1482a0f39ec861af55ec51c85c5a33deca50b040861e9e2264d2e6616f",
@@ -1664,7 +1719,15 @@
     "economy": "reaction",
     "trigger": "Compatible Proposition: Come Closer",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "enters_range",
+     "requires_mark": "Foil: Come Closer",
+     "toward": true,
+     "min_move_ft": 5,
+     "range_ft": 600,
+     "self_only": true
+    }
    },
    "effects": [
     {
@@ -1672,8 +1735,7 @@
      "applies_to": "self",
      "distance_ft": 10,
      "duration": "instant",
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:47"
+     "no_opportunity_attacks": true
     },
     {
      "type": "save",
@@ -1686,19 +1748,29 @@
        "type": "condition",
        "condition": "prone",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:47",
        "origin": "sys_menus_forms"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "bludgeoning",
+        "psychic"
+       ]
       }
      ],
      "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:47",
      "origin": "sys_menus_forms"
     },
     {
      "type": "spend_mark",
      "mark": "Foil: Come Closer",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:47",
      "origin": "sys_menus_forms"
     }
    ],
@@ -1768,7 +1840,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#applaud_the_master": {
    "text_sha256": "67315b8be9a89a82652d5fa7326f727053ccbea25f827a66ad5492d85f7c2875",
@@ -1776,14 +1848,34 @@
     "economy": "reaction",
     "trigger": "Compatible Proposition: Ignore the Fool",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "requires_mark": "Foil: Ignore the Fool"
+    }
    },
    "effects": [
+    {
+     "type": "ac_bonus",
+     "applies_to": "ally",
+     "flat_by_cl": [
+      [
+       1,
+       9,
+       2
+      ],
+      [
+       10,
+       30,
+       3
+      ]
+     ],
+     "duration": "triggering_attack"
+    },
     {
      "type": "spend_mark",
      "mark": "Foil: Ignore the Fool",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:48",
      "origin": "sys_menus_forms"
     }
    ],
@@ -1842,7 +1934,11 @@
     "economy": "reaction",
     "trigger": "Compatible Proposition: Ignore the Fool",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "requires_mark": "Foil: Ignore the Fool"
+    }
    },
    "effects": [
     {
@@ -1850,7 +1946,6 @@
      "applies_to": "ally",
      "flat": 3,
      "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:94",
      "origin": "sys_menus_forms"
     },
     {
@@ -1875,7 +1970,6 @@
      "applies_to": "ally",
      "on": "Dexterity saving throws",
      "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:94",
      "origin": "sys_menus_forms"
     },
     {
@@ -1884,14 +1978,12 @@
      "flat": 0,
      "formula": "double_pb",
      "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:94",
      "origin": "sys_menus_forms"
     },
     {
      "type": "spend_mark",
      "mark": "Foil: Ignore the Fool",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:94",
      "origin": "sys_menus_forms"
     }
    ],

@@ -13,7 +13,7 @@ Who uses it:
   * combat/ext/contests.py -- ``select_check``, so a defender picking between several printed
     DC alternatives ranks them, and combat/ext/contests.py's own prompt names the one used.
 
-Three bases, all read from the defender's own sealed numbers (``combat/ext/needle.numbers_of``
+Four bases, all read from the defender's own sealed numbers (``combat/ext/needle.numbers_of``
 -- the compiled numbers that survive a table commit and reload):
   ``save_dc``      the creature's own Save DC: the Save DC its sheet records, else
                    8 + Proficiency Bonus + Key Ability modifier.
@@ -22,6 +22,7 @@ Three bases, all read from the defender's own sealed numbers (``combat/ext/needl
   ``Aspect``      the same 8 + Proficiency Bonus + Key Ability modifier, because a named
                    Aspect's talent casts from the Key Ability too; it can differ from
                    ``save_dc`` only where a sheet records a Save DC of its own.
+  ``ten_plus_pb``  10 + Proficiency Bonus: how hard the creature is to read (Analyze).
 
 A creature with no compiled numbers falls back to Proficiency Bonus + 2, the same default
 combat/ext/needle.py uses. This is a pure query: it reads no state, writes none, and rolls
@@ -35,7 +36,7 @@ from typing import Any
 from .sheet_fields import published_total
 
 # The printed names a typed row may use for a target check. Unknown names read as "own Save DC".
-BASES = ("save_dc", "cultivation", "aspect")
+BASES = ("save_dc", "cultivation", "aspect", "ten_plus_pb")
 DEFAULT = "save_dc"
 
 
@@ -54,6 +55,8 @@ def save_dc(engine: Any, actor: Any, basis: str = DEFAULT, *, aspect_id: str | N
     # stays accepted, and every basis uses the historical formula.
     sealed = numbers(engine, actor)
     pb = published_total(sealed.get("pb") if sealed.get("pb") is not None else getattr(actor, "proficiency_bonus", None), default=2)
+    if str(basis) == "ten_plus_pb":
+        return 10 + pb
     formula = 8 + pb + key_modifier(engine, actor, numbers=sealed)
     if str(basis) in ("cultivation", "aspect"):
         return formula

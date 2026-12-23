@@ -331,6 +331,7 @@ def compile_removal(block, spec, row, numbers):
 
 
 def owned_removals(engine, attacker, target, ranged, attack=None):
+    from .typed_executor import bears_mark
     tokens = []
     for owner, defensive in ((attacker, False), (target, True)):
         for row in getattr(engine, 'typed_passive_rows', {}).get(owner.entity_id, ()):
@@ -342,8 +343,8 @@ def owned_removals(engine, attacker, target, ranged, attack=None):
                 continue
             if row.get('range_ft') is not None and engine._distance_actor_to_actor(attacker, target) > row['range_ft']:
                 continue
-            if row.get('analyzed_by_owner'):
-                continue  # needs the owner's Analyzed mark; Analyze is not automated, so the row never applies
+            if row.get('mark') and not bears_mark(attacker if defensive else target, owner.entity_id, row['mark']):
+                continue
             tokens.extend(row.get('remove') or ())
     return tokens or None
 

@@ -33,7 +33,7 @@
      "Touch the Point"
     ],
     "scope": "named",
-    "when": "use",
+    "when": "hit",
     "optional": false,
     "limit": "none",
     "group": "",
@@ -65,11 +65,11 @@
       "condition": "none",
       "distance_ft": 0,
       "duration": "until_start_of_your_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:48",
       "origin": "model_v2",
       "on": "its next Constitution save"
      }
-    ]
+    ],
+    "_choice": true
    },
    "activation": {
     "economy": "passive",
@@ -86,7 +86,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "0683cec59979ceebde82dfcb1f95ab29f31f3b63a10cf1d66566363295069cad"
+   "text_sha256": "0683cec59979ceebde82dfcb1f95ab29f31f3b63a10cf1d66566363295069cad",
+   "automation_coverage": null
   },
   "tianxia.talent.pressure_points.counterpoints_diagnostics#patient_hand": {
    "effects": [
@@ -158,7 +159,7 @@
      "Touch the Point"
     ],
     "scope": "named",
-    "when": "use",
+    "when": "hit",
     "optional": false,
     "limit": "none",
     "group": "",
@@ -186,7 +187,6 @@
         "distance_ft": 0,
         "on": "next weapon/unarmed attack",
         "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41",
         "origin": "model_options"
        }
       ]
@@ -205,15 +205,13 @@
         "distance_ft": 0,
         "on": "",
         "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41",
         "origin": "model_options"
        },
        {
         "type": "condition",
         "condition": "no_opportunity_attacks",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41"
+        "duration": "until_start_of_your_next_turn"
        }
       ]
      },
@@ -229,8 +227,7 @@
         ],
         "amount": "-1d4",
         "consume": "next",
-        "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41"
+        "duration": "until_start_of_your_next_turn"
        }
       ]
      },
@@ -253,8 +250,7 @@
          }
         },
         "on": "the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object",
-        "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41"
+        "duration": "until_start_of_your_next_turn"
        }
       ]
      },
@@ -277,8 +273,7 @@
          }
         },
         "on": "the next Dexterity save or Dexterity [Acrobatics] check",
-        "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:41"
+        "duration": "until_start_of_your_next_turn"
        }
       ]
      }
@@ -301,7 +296,7 @@
    },
    "target": null,
    "text_sha256": "56932f51651106be20532f1f1c0d2ec0e6292c6c4c36273cb7832d33ac83e552",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": null
   }
  }
 }
