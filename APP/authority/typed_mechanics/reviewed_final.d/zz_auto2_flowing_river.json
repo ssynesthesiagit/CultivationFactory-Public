@@ -3,15 +3,10 @@
  "mechanics": {
   "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion#ten_thousand_edges_find_no_center": {
    "text_sha256": "a318beaf3746d51433ad0b8dc501d352e26f107b16d01e9d3872ca5c3c022bce",
-   "effects": [
-    {
-     "type": "river_second_pass",
-     "kind": "ten_thousand"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "options": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "RIDERS_ONLY",
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -27,15 +22,10 @@
   },
   "TAL_FLOWING_RIVER_CURRENT_BETWEEN_STEPS": {
    "text_sha256": "861f35837bbf921c547e4997999c9ed2a3182c10a7f70420920eb3c229d78c3d",
-   "effects": [
-    {
-     "type": "river_second_pass",
-     "kind": "between_steps"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "options": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "activation": {
     "economy": "passive",
     "trigger": null,

@@ -36,14 +36,7 @@
   },
   "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#talisman_recall": {
    "text_sha256": "4406de7758f768afe214649e5f5c6857739aae56ffb414f11e63f3eab40ed3f7",
-   "effects": [
-    {
-     "type": "talisman_recall",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:77",
-     "origin": "auto10"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,

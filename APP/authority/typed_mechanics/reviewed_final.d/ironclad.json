@@ -356,14 +356,10 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "iron_wrist",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:55"
-     }
-    ]
+    "effects": []
    },
-   "text_sha256": "f0f02748dafa8accee44be653050eaa0821fbbb11aad6d3f20d4f70ad52f8351"
+   "text_sha256": "f0f02748dafa8accee44be653050eaa0821fbbb11aad6d3f20d4f70ad52f8351",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.iron_forearm_guard_reaction_0_cp": {
    "text_sha256": "0c9f9498d684b13980a2b636a903cee2f0bbd7bdd097602ab0dfc865c9be1ced",
@@ -438,12 +434,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "iron_empty_palm",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92"
-    }
-   ],
+   "effects": [],
    "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -461,15 +452,10 @@
     "group": "",
     "precondition": "",
     "martial_focus": false,
-    "effects": [
-     {
-      "type": "iron_empty_palm",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:92"
-     }
-    ]
+    "effects": []
    },
    "text_sha256": "7bb0da2f8fe42df001b1c04c18cb682504ed8dd998d91d589f6437e40fd662e5",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.iron_fist.fists_ring_like_bells_action_15_ft_cone_expend_focus": {
    "text_sha256": "c05512d756a6c09cc378811e86b0d719f6b970b8046a9030959eec26e4b1a20b",
@@ -1022,12 +1008,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "iron_flurry",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:86"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1053,7 +1034,8 @@
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:86"
      }
     ]
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_IRON_FIST_FLOWING_COMBINATION": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1180,26 +1162,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "iron_fist_rider",
-     "kind": "rhythm",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:61",
-     "menu": {
-      "id": "riders_iron_rhythm",
-      "name": "Hammer-and-Anvil Rhythm",
-      "count": 1,
-      "options": [
-       "Reapply Open the Gate",
-       "Extend Opening",
-       "Regain Martial Focus"
-      ],
-      "default": [
-       "Regain Martial Focus"
-      ]
-     }
-    }
-   ],
+   "effects": [],
    "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1221,7 +1184,7 @@
     "effects": []
    },
    "text_sha256": "7d0ab6ef4691b5b75c5aee43e72fa978463088f55452d40a98e3a8569517ecc6",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_IRON_FIST_CRANE_STEP_COMBINATION": {
    "text_sha256": "ac000d23a23e6ece08de0044c64dff5f8ad6b9a02f1f09e822fca080c82e1079",

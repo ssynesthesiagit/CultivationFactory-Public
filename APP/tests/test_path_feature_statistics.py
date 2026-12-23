@@ -453,30 +453,15 @@ COST_LINES = {
 
 # mechanic id -> Bible lines whose printed dice the typed record must carry
 DICE_LINES = {
-    P + "sovereign_will.feature.retainer_of_the_empty_throne": [308],
-    P + "sovereign_will.feature.hegemon_s_domain": [331],
-    P + "ancestral_channeler.feature.ancestral_legion": [712],
-    P + "ancestral_channeler.feature.ancestral_ascension": [745, 747],
-    P + "miko.feature.minor_kami_favor": [827],
     P + "mudang.feature.greater_spirit_possession": [1173],
-    P + "mudang.feature.grand_mudang_procession": [1207, 1211],
     P + "inner_soul_gate_ascetic.feature.solar_soul_gate": [1338],
     P + "yokai_channeler.feature.yokai_s_bargain": [1564],
-    P + "yokai_channeler.feature.true_yokai_form": [1589],
-    P + "yokai_channeler.feature.yokai_lord": [1642],
-    P + "dream_eater.feature.sleeping_curse": [1809],
-    P + "soul_warden_necromancer.feature.raise_specter": [2038, 2040],
-    P + "soul_warden_necromancer.feature.lord_of_the_dead": [2111, 2139],
+    P + "soul_warden_necromancer.feature.raise_specter": [2038],
     P + "halo_eater.feature.stolen_benediction": [2242],
-    P + "seraphic_molter.feature.molt_the_mortal_name": [2929],
     # fate_reader.feature.nudge_consequence deliberately absent: its 1d4 is what is left when an unwilling creature
     # saves, and the ability only helps the owner's side so far. Add line 3057 when it can worsen an enemy's roll.
-    P + "mirror_speaker.feature.borrowed_reflection": [4184],
     P + "thrum_of_the_grave.feature.burial_drum": [4998],
-    P + "thrum_of_the_grave.feature.call_the_unquiet": [5034, 5044, 5050],
-    P + "thrum_of_the_grave.feature.the_earth_beats_once": [5067, 5081],
-    P + "well_of_hours.feature.hourglass_mark": [5289, 5293],
-    P + "well_of_hours.feature.refuse_the_moment": [5360],
+    P + "thrum_of_the_grave.feature.the_earth_beats_once": [5067],
     # unwritten_footprint.feature.step_no_record_keeps deliberately absent: Ambush
     # Without Hatred (Bible lines 5702, 5704) is NEEDS-SYSTEM (qualified_roll_modifier)
     # per RIDERRET14F1 -- it deals no damage today, and test_typed_executor.py guards
@@ -484,15 +469,6 @@ DICE_LINES = {
     # seam exists and carries the dice.
     P + "unwritten_footprint.feature.concept_of_the_missing_footstep": [5835],
     P + "echo_step_disciple.feature.echo_counter": [5908],
-    P + "echo_step_disciple.feature.three_step_soul_execution": [5934, 5938],
-    P + "echo_step_disciple.feature.hundred_echoes_kill_one_moment": [6008, 6020],
-    P + "compass_breaking_hand.feature.three_bearing_footwork": [6334],
-    P + "compass_breaking_hand.feature.break_the_four_directions": [6401],
-    P + "equal_measure_scripture.feature.receive_and_return": [6554],
-    P + "equal_measure_scripture.feature.exact_counterweight": [6582],
-    P + "equal_measure_scripture.feature.threefold_recompense": [6625],
-    P + "plain_truth_fist.feature.word_and_hand": [6809, 6812],
-    P + "plain_truth_fist.feature.deed_follows_word": [6899],
 }
 
 

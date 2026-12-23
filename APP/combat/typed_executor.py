@@ -1807,7 +1807,7 @@ def _after_own_blow_in_chain(ctx: Context, subject: ActorState, *, was_active: b
         _on_hit_bonuses(ctx, subject, {}, "", damage_only=True)
     if hit:
         typed_reactions.on_own_event(ctx.engine, ctx.actor, subject, "own_hit", ranged=ranged,
-                                    source_id=ctx.source, action_name=ctx.action.display_name)
+                                    source_id=ctx.source, action_name=ctx.action.display_name, critical=ctx.critical_hit)
     if fresh_zero and subject.entity_id not in ctx.defeat_notification_scope["own_kill"]:
         ctx.defeat_notification_scope["own_kill"].add(subject.entity_id)
         typed_reactions.on_own_event(ctx.engine, ctx.actor, subject, "own_kill", source_id=ctx.source,
@@ -4194,21 +4194,8 @@ def teleport_subject(ctx: Context, actor: ActorState, destination: Any, *, movem
         zones.on_moved(engine, actor, start, destination, forced=True)
 
 
-EXPLOIT_PICK = CONDITION_PREFIX + "exploit_pick"
-
-
 def ranged_attack_now(ctx: Context) -> bool:
     return ctx.typed.get("range_ft") is not None and int(ctx.typed.get("range_ft") or 0) > 5
-
-
-def block_pick_exploit(ctx: Context, effect: dict[str, Any]) -> None:
-    for iid, condition in list(ctx.actor.conditions.items()):
-        if condition.condition_id == EXPLOIT_PICK:
-            del ctx.actor.conditions[iid]
-            ctx.engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(ctx.actor.entity_id,),
-                                     payload={"condition_id": condition.condition_id, "instance_id": iid})
-    ctx.engine._apply_condition(ctx.actor, EXPLOIT_PICK, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
-                                data={"exploit": effect.get("exploit"), "label": f"Exploit: {effect.get('name') or ''}"})
 
 
 OPEN_THE_GATE = CONDITION_PREFIX + "open_the_gate"
@@ -6021,7 +6008,6 @@ BLOCKS: dict[str, Callable[[Context, dict[str, Any]], None]] = {
     "deny_invisible": block_deny_invisible,
     "deny_reactions_against": block_deny_reactions_against,
     "toggle_overdraw": block_toggle_overdraw,
-    "pick_exploit": block_pick_exploit,
     "hide": block_hide,
     "search": block_search,
     "pickup_item": block_pickup_item,

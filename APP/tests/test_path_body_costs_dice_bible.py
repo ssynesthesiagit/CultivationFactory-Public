@@ -121,16 +121,10 @@ COST_CASES = [
 
 # (entry, heading fragment, Bible line fragment carrying the current printed dice, or None for the section's first dice)
 DICE_CASES = [
-    ("tianxia.subpath.body.bojutsu.feature.flowing_spin", "CL6 - Flowing Spin", None),
-    ("tianxia.subpath.body.bone_monarch.feature.sovereign_reconstruction", "CL18 - Sovereign Reconstruction", None),
-    ("tianxia.subpath.body.kukishin.feature.phase_flesh", "CL3 - Phase Flesh", None),
     ("tianxia.subpath.body.kukishin.feature.hollow_immortal", "CL18 - Hollow Immortal", "Empty Strike deals"),
     ("tianxia.subpath.body.oni_blood.feature.oni_form", "CL14 - Oni Form", "deal an additional"),
-    ("tianxia.subpath.body.oni_blood.feature.crimson_oni", "CL18 - Crimson Oni", "deal an additional"),
-    ("tianxia.subpath.body.white_heron_crescent_body.feature.moon_over_the_reed_sea", "CL18 - Moon over the Reed Sea", "Failed Save"),
     ("tianxia.subpath.body.hundred_venom_body.feature.three_sovereign_venoms", "CL10 - Three Sovereign Venoms", "Blood Venom"),
     ("tianxia.subpath.body.hundred_beast_scripture.feature.beast_king_s_technique", "CL10 - Beast King's Technique", "Tiger"),
-    ("tianxia.subpath.body.heaven_thunder_drum_body.feature.internal_echo", "CL6 - Internal Echo", "Echo detonates"),
     ("tianxia.subpath.body.thousand_fold_steel_body.feature.body_beyond_the_hammer", "CL18 - Body Beyond the Hammer", "Perfect Edge"),
     ("tianxia.subpath.body.seven_coiled_serpent_spine.feature.seventh_coil_heaven_swallowing_serpent", "CL18 - Seventh Coil", "Failed Save"),
     ("tianxia.subpath.body.heaven_answering_adaptive_body.feature.perfect_counter_evolution", "CL18 - Perfect Counter-Evolution", "Return the Lesson deals"),

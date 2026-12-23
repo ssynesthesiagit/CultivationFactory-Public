@@ -40,17 +40,6 @@
    "structure_source": "model_v2",
    "options": [
     {
-     "label": "Remove Pill Impurities",
-     "effects": [
-      {
-       "type": "pill_impurities",
-       "operation": "remove",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:147"
-      }
-     ]
-    },
-    {
      "label": "Advantage vs Affliction",
      "effects": [
       {
@@ -92,7 +81,8 @@
     }
    ],
    "text_sha256": "89cec56789c0e57ec337a8a593a14c4159bbe286b47ea35dc4714ebf9d544ae7",
-   "mode": "FULL"
+   "mode": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#smoke_of_returning_breath": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

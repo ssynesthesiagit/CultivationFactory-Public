@@ -365,10 +365,6 @@
    "text_sha256": "5520965e44fb7106e4a750819a9e1d2534062ccdf60ed5d197e22b165d33366d",
    "effects": [
     {
-     "type": "seed_or_drowsy",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:51"
-    },
-    {
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
@@ -494,7 +490,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.dreams.dream_beast": {
    "text_sha256": "658d8a2a756cf0b863ca8cc378d6d25550f70e4a211e551e4d33a029bd74f40b",

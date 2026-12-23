@@ -459,13 +459,7 @@
   "tianxia.talent.destruction.blast_type_refinements#break_the_guard": {
    "text_sha256": "ab864881817863279e74bd2446a04cdb79519c3ac2f7e1f64f0f60e4bdd0cce4",
    "modifier": null,
-   "effects": [
-    {
-     "type": "destruction_break_guard_option",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:76"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": "Fracturing Break or Scouring Break",
@@ -479,7 +473,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray": {
    "text_sha256": "f01f42148302b43eaa0afc7b879fb6dc734ffad0c0e16e43faa7b9414b7849d2",

@@ -49,38 +49,6 @@ def describe(engine, actor, spec, source_id=None):
                     'opportunity_of': opportunity})
 
 
-def ranged_attacks(engine, actor):
-    """Known possessed ranged attacks, independent of current turn economy.
-
-    Disabled/dropped weapons are excluded. Mixed typed actions supply one
-    descriptor per attack effect; no candidate generation or defense recursion.
-    """
-    disabled = {c.data.get('disables_action') for c in actor.conditions.values()}
-    held = {c.data.get('disables_action') for a in engine.state.actors.values()
-            for c in a.conditions.values() if c.data.get('held_by') == actor.entity_id}
-    for source in actor.action_ids:
-        action = engine.action_catalog.get(source)
-        if action is None or action.range_ft is None or source.split('#', 1)[0] in disabled:
-            continue
-        required = action.parameters.get('requires_held_weapon')
-        if required and required not in held:
-            continue
-        typed = action.parameters.get('typed') or {}
-        # Catalogue range is also used for melee reach. Delivery follows the
-        # actual typed packet; retain catalogue long range for threat distance.
-        if action.resolution_kind == 'TYPED' and typed.get('range_ft') is None:
-            continue
-        effects = [e for e in typed.get('effects') or () if e.get('type') == 'attack']
-        if action.resolution_kind != 'TYPED':
-            effects = [None] if action.resolution_kind == 'ATTACK' else []
-        for effect in effects:
-            yield describe(engine, actor, {'parameters': action.parameters,
-                'range_ft': action.range_ft, 'reach_ft': action.reach_ft,
-                'checkpoint_context': {'effect': effect}}, source)
-
-
-
-
 _CURRENT = ContextVar("resolved_typed_attack", default=None)
 
 

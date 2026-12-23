@@ -1288,13 +1288,7 @@
   },
   "TALISMANS_BASE_EMERGENCY_STROKE": {
    "text_sha256": "506c1c0a22d5b0242a495684d9760e98b8ff992e4b1f8fcf65cebaf9a5db6ff7",
-   "effects": [
-    {
-     "type": "talisman_stroke",
-     "variant": "base",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:37"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1323,12 +1317,7 @@
   },
   "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#battle_stroke_scripture": {
    "text_sha256": "700b8ba5972ca823d144ea4fb08aa55b0c63da9b1e3810e8797c10d8e3898ec7",
-   "effects": [
-    {
-     "type": "talisman_battle_stroke",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:75"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -1792,12 +1781,6 @@
          ],
          "duration": "instant",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:119"
-        },
-        {
-         "type": "talisman_dao_seal",
-         "mode": "path",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:114"
         }
        ],
        "on_success": [
@@ -2824,15 +2807,7 @@
   },
   "tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#dongfang_shuo_s_court_hermit_step": {
    "text_sha256": "51975f823a18f118fca4abad8c1989e1ceca13ba6f0431d35ef2b2a9bb3cb421",
-   "effects": [
-    {
-     "type": "jester_passage_move",
-     "distance_ft": "speed",
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:96",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -2855,17 +2830,11 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.jester.reductio_ad_absurdum_painted_wall_no_shade_punchlines#reductio_ad_absurdum": {
    "text_sha256": "baaf35fd12380dec0989ce9a28c3e408f263e08a274f8f7d8d83aeb8c0340e66",
    "effects": [
-    {
-     "type": "jester_ultimatum",
-     "damage": true,
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:89"
-    },
     {
      "type": "spend_mark",
      "mark": "Foil: Show Your Hand",
@@ -2894,20 +2863,7 @@
   },
   "tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#mocking_heaven_s_decree": {
    "text_sha256": "20e281615ccd125446b3e3a7587f3cc42dec4f0db65018979c37d1aa702a04ac",
-   "effects": [
-    {
-     "type": "jester_ultimatum",
-     "flustered_row": {
-      "type": "condition",
-      "condition": "flustered",
-      "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:112"
-     },
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:112"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -2933,7 +2889,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.jester.punchlines_prop_counters#thrown_slipper_rebuke": {
    "text_sha256": "340c9f2248a52e23a812774181a5d9f1dd983cf244513207acbe4cf84e642e5c",
@@ -3091,12 +3047,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:68"
     },
     {
-     "type": "jester_dodge",
-     "menu": "borrowed_gesture",
-     "option": "Take the Dodge action",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:68"
-    },
-    {
      "type": "movement",
      "distance_ft": 10,
      "no_opportunity_attacks": true,
@@ -3133,15 +3083,12 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#honest_consequence": {
    "text_sha256": "c6c1ac3afafa63642c3794c65bd67baca0b733505c41796989a2b63bdbc97ec0",
    "effects": [
-    {
-     "type": "jester_borrowed_action",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:97"
-    },
     {
      "type": "spend_mark",
      "mark": "Foil: Ignore the Fool",
@@ -3534,12 +3481,7 @@
     "limit": "none",
     "group": "Forbidden",
     "precondition": "you remove a condition, disease, or poison with Purify the Pulse",
-    "effects": [
-     {
-      "type": "life_contagion",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:84"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -3575,12 +3517,7 @@
     "limit": "none",
     "group": "Sympathetic",
     "precondition": "you use Purify the Pulse",
-    "effects": [
-     {
-      "type": "life_take_affliction",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:62"
-     }
-    ],
+    "effects": [],
     "extra_cp": -1
    },
    "activation": {
@@ -3600,7 +3537,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.life.purification_mastery_resuscitation#mind_cooling_pulse": {
    "text_sha256": "bc462145108c12eaa9fdb47e7f59bc16e2f5e441e7dbcde88a48cd4876697a80",
@@ -3722,13 +3659,7 @@
     "group": "",
     "precondition": "",
     "extra_cp": 1,
-    "effects": [
-     {
-      "type": "life_purify_extra",
-      "what": "exhaustion",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:80"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -3746,7 +3677,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.life.physician_s_step": {
    "text_sha256": "95d207a9c98dfa747bb8bf88641bb0a903888021cf809b026cdd272508ab5648",
@@ -3791,12 +3723,7 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "life_physician_step",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:61"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -3820,34 +3747,7 @@
   "tianxia.talent.life.fount_of_life": {
    "text_sha256": "9cf3e0c9438cd2e251ae69c651c96bd1c0f854325b398237ef2423e066cea7e3",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Mend the Pulse"
-    ],
-    "scope": "named",
-    "when": "replace_healing",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "life_fount_store",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:58"
-     }
-    ],
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 0,
-       "amount_formula": null
-      }
-     ]
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": "When you use Mend the Pulse",
@@ -3865,7 +3765,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#hundred_medicine_core": {
    "text_sha256": "3b1c8c897b1181230c2a62fc2e51fbc0a66faf313a82e98b695a6aa4ed31e954",
@@ -3906,36 +3806,7 @@
   "tianxia.talent.life.latent_healing": {
    "text_sha256": "7fe31a0e65251a82af6e582d460c810fdb216625700a56288929606666c2db63",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Mend the Pulse",
-     "Borrowed Breath"
-    ],
-    "scope": "named",
-    "when": "replace_healing",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "life_latent",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:57"
-     }
-    ],
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 0,
-       "amount_formula": null
-      }
-     ]
-    ],
-    "replaces_effect_slot": "life_delayed_vitality"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": "When you use Mend the Pulse or Borrowed Breath",
@@ -3954,39 +3825,12 @@
    },
    "target": null,
    "coverage": "FULL",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.life.revitalizing_thread_conc_1_min": {
    "text_sha256": "f3e76434192b8e2b0a15efb7b721c68d112c8b6ce437bf0768e92efa8b77a553",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Mend the Pulse"
-    ],
-    "scope": "named",
-    "when": "replace_healing",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "life_thread",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:59"
-     }
-    ],
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 0,
-       "amount_formula": null
-      }
-     ]
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": "When you use Mend the Pulse",
@@ -4004,7 +3848,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#pulse_array_treatment": {
    "text_sha256": "5b2ff7eabf87dbf4295ed107033056e9fe462a6a7153c5c0c0572acc8bd01ae5",
@@ -4038,14 +3882,7 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "life_more_targets",
-      "kind": "array",
-      "name": "Pulse Array Treatment",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:75"
-     }
-    ],
+    "effects": [],
     "extra_cp": 2
    },
    "activation": {
@@ -4065,7 +3902,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.life.shared_infirmary_hand_1_cp": {
    "text_sha256": "e9c08d951128dceb6f0ea055c8e3e44187378525a34f288c9d6afac57819fcbf",
@@ -4085,14 +3922,7 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "life_more_targets",
-      "kind": "touch",
-      "name": "Shared Infirmary Hand",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:55"
-     }
-    ],
+    "effects": [],
     "extra_cp": 1
    },
    "activation": {
@@ -4111,7 +3941,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.life.adrenaline_surge_1_cp_on_ally_life_ability": {
    "text_sha256": "b594df44fb8c0e5a3bb84c731481b7e4b5176e33270f0d5322778ad75260487d",
@@ -4136,12 +3966,7 @@
     "group": "Response",
     "precondition": "you use a Life aspect ability on an ally other than yourself",
     "extra_cp": 1,
-    "effects": [
-     {
-      "type": "life_adrenaline",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:56"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -4158,7 +3983,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#life_preserving_diagnosis": {
    "text_sha256": "9fa1f3687e06de631a4f1913e65e74436048f052360d07a8dbf35a5bd1026644",
@@ -4301,10 +4127,6 @@
        "duration": "concentration",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:98",
        "origin": "model_v2"
-      },
-      {
-       "type": "figment_premise",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:98"
       }
      ],
      "on_success": [],
@@ -6755,13 +6577,7 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "fate_violence",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:91"
-      }
-     ],
+     "on_fail": [],
      "on_success": [],
      "origin": "model_v2"
     }
@@ -6795,7 +6611,7 @@
    "target": {
     "text": "One creature"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "ICE_BASE_CRYSTALLIZE_PATH": {
    "text_sha256": "f3710c8dcb92437363aa4a6d1401abca9c98d9744ec58138b66920fe5873c2ec",
@@ -7765,14 +7581,7 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "karma_mark",
-       "what": "writ",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:91"
-      }
-     ],
+     "on_fail": [],
      "on_success": []
     }
    ],
@@ -7807,13 +7616,7 @@
   },
   "GLASS_BASE_TEMPER_GLASS_SURFACE": {
    "text_sha256": "21689837789dc3169fff621d2d89784bba2923ed11f36c11116d14d988d69ba4",
-   "effects": [
-    {
-     "type": "glass_temper",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:29"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -7833,7 +7636,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_GLASS_CAREFUL_FEET_ON_BROKEN_LIGHT": {
    "text_sha256": "e842ffbd658adfe86854ddd6c928fe01370d1ab980b135c1b043aa9aa4ff5427",

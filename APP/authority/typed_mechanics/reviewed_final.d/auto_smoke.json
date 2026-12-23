@@ -98,30 +98,7 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "smoke_second_veil",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:50",
-      "size_ft": 5,
-      "size_ft_by_cl": [
-       [
-        1,
-        4,
-        5
-       ],
-       [
-        5,
-        10,
-        10
-       ],
-       [
-        11,
-        20,
-        15
-       ]
-      ]
-     }
-    ]
+    "effects": []
    },
    "effects": [],
    "cost": [],
@@ -130,7 +107,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.smoke.smother_the_breath_smoke_response_reaction_when_traced_foe_speaks_casts_verbal_spell_or_uses_breath_weapon": {
    "text_sha256": "e639a3e2bc1410ad2d1f7a7d36212e3fdc316c9f959691fa62214a9ff0c9daf3",
@@ -290,10 +267,6 @@
      "mark": "Smoke Trace",
      "applies_to": "target",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:56"
-    },
-    {
-     "type": "smoke_witness_reveal",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:56"
     }
    ],
    "activation": {
@@ -318,7 +291,8 @@
     "amount": null,
     "concentration": false,
     "kind": "until_start_of_next_turn"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

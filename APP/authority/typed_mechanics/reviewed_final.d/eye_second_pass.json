@@ -11,14 +11,9 @@
     "requirement": null
    },
    "compiled_by_plugin": true,
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "lurker"
-    }
-   ],
+   "effects": [],
    "cost": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "duration": {
     "amount": null,
     "concentration": false,
@@ -34,14 +29,9 @@
     "trigger": null,
     "requirement": null
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "wind_reader"
-    }
-   ],
+   "effects": [],
    "cost": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "RIDERS_ONLY",
    "duration": {
     "amount": null,
     "concentration": false,

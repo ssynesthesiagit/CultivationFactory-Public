@@ -376,23 +376,7 @@
      }
     ]
    ],
-   "effects": [
-    {
-     "type": "last_chance_grapple",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:58",
-     "origin": "auto_lane1",
-     "harmful": true
-    }
-   ],
+   "effects": [],
    "modifier": {
     "effects": [],
     "group": "",
@@ -419,7 +403,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

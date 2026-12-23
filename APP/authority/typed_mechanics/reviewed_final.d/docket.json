@@ -324,21 +324,37 @@
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#skewer": {
    "text_sha256": "991fd754f341d3e8a1dc8b15c026a75f3f750fea9d63de66edca38445ababff9",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "choose_effects",
+     "riders": "Exploit",
+     "name": "Skewer",
+     "count": 2,
+     "result": "was hit by Fatal Thrust"
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you apply an Exploit to an attack"
+    "trigger": "When you apply an Exploit to an attack",
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.scoundrel.double_dip_expend_focus": {
    "text_sha256": "1fa79f51e65d3054f4fe219eeb64e15e87ba3d9d237e655ace74dceb0fa815c3",

@@ -422,15 +422,7 @@
            "label": "No Reactions"
           },
           {
-           "effects": [
-            {
-             "amount": -2,
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
-             "expires_on": "START_OF_SOURCE_NEXT_TURN",
-             "family": "heaven_breaking_knuckle",
-             "type": "path_ac"
-            }
-           ],
+           "effects": [],
            "label": "Reduce AC"
           }
          ],
@@ -460,7 +452,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "edf15dcbb4b23d2c33bb032d09df3267d537089d7f88e697c6d86f6295c8fc46",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.adamant_thunderbolt_body.feature.thunder_runs_through_bone": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -587,18 +579,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "bojutsu",
-     "kind": "one",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631"
-    },
-    {
-     "type": "bojutsu",
-     "kind": "deflect",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -705,7 +686,8 @@
      ],
      "label": "Move 5 Feet"
     }
-   ]
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.bojutsu.feature.flowing_spin": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -745,17 +727,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "bojutsu",
-     "dice": {
-      "count": 1,
-      "sides": 6
-     },
-     "kind": "flow",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:605"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -765,7 +737,7 @@
    "structure_source": "model_v2",
    "text_sha256": "5d77504364079f04498312ffeb826ebdf36198188be98ec4222c8f6010e8d998",
    "modifier": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

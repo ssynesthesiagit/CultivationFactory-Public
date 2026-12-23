@@ -31,12 +31,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "iron_open_hand",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:68"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -57,7 +52,8 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "65cc5a63a429989766034368ae4669f66672dd76e77f57deb8ae4a514b0f22f4"
+   "text_sha256": "65cc5a63a429989766034368ae4669f66672dd76e77f57deb8ae4a514b0f22f4",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#elbow_in_the_door": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -108,15 +104,11 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "iron_elbow_space",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:51"
-     }
-    ],
+    "effects": [],
     "options": []
    },
-   "text_sha256": "7747a9ade26b460be5e4c3a75109d7805486895c97af143fb0673b894cdfd93e"
+   "text_sha256": "7747a9ade26b460be5e4c3a75109d7805486895c97af143fb0673b894cdfd93e",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.iron_fist.eight_gate_diagnosis_meridian_prereq_medicine_of_the_closed_gate_action_30_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -154,14 +146,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "iron_diagnosis",
-     "range_ft": 30,
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:126"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -169,7 +154,8 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "be3b1ee7df278dfa62ef9eb87f49b7809bac550d24117a52df3fe86c01e323d0"
+   "text_sha256": "be3b1ee7df278dfa62ef9eb87f49b7809bac550d24117a52df3fe86c01e323d0",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.iron_fist.tiger_crane_alternation_sequence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -201,13 +187,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "iron_fist_rider",
-     "kind": "alternation",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:121"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -216,7 +196,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "3eb3f70c5236f332b63eab5810e69ce6a293a0bb41adcafee053839eea169e3a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#world_tempering_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -248,13 +228,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "iron_fist_rider",
-     "kind": "world_body",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:141"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -262,7 +236,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "9f3307b03a92b73994a5656c8f91ada7b72e82903664a8c2cba2df39468c27ef",
-   "prerequisite": "Bell-Tower Body, CL 15+"
+   "prerequisite": "Bell-Tower Body, CL 15+",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#heaven_seizing_clinch": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -297,13 +272,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "iron_fist_rider",
-     "kind": "heaven_clinch",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:143"
-    }
-   ],
+   "effects": [],
    "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -374,7 +343,7 @@
     "when": "hit"
    },
    "text_sha256": "b963a4dfc08e57f7dd7a6ac942d966d454032ed5756c27fce3e454ce784740e4",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.iron_fist.axe_kick_descent_form": {
    "text_sha256": "cb7b9a54bc40d2f4054603542d60be30ff7dbfa32d23af6b3710bd1bb157d44b",
@@ -835,25 +804,6 @@
    "text_sha256": "ca2e9337343ead061a3c7c21b820d17a6ca9a678e7ef81fa1b1737322770d418",
    "effects": [
     {
-     "type": "iron_fist_rider",
-     "kind": "sovereign_counterstrike",
-     "bodily_martial_effect": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:132",
-     "origin": "riders_lane2"
-    },
-    {
-     "type": "iron_fist_rider",
-     "kind": "sovereign_forms",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:132",
-     "origin": "riders_lane2"
-    },
-    {
-     "type": "iron_fist_rider",
-     "kind": "sovereign_insight",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:132",
-     "origin": "riders_lane2"
-    },
-    {
      "type": "resistance",
      "applies_to": "self",
      "flat": 0,
@@ -905,7 +855,8 @@
     "amount": 1,
     "concentration": false
    },
-   "name": "Sovereign Iron-Body Zenith *(Sovereign Iron-Body Incarnation — Grounded Martial Mastery)*"
+   "name": "Sovereign Iron-Body Zenith *(Sovereign Iron-Body Incarnation — Grounded Martial Mastery)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_YANG_KINDLED_RESPONSES#complete_breath": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
@@ -1129,13 +1080,6 @@
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
    "effects": [
     {
-     "type": "overstrain_watch",
-     "applies_to": "target",
-     "duration": "until_end_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "reviewed"
-    },
-    {
      "type": "spend_mark",
      "mark": "Overkindled Mark",
      "applies_to": "target",
@@ -1159,7 +1103,8 @@
     "amount": null,
     "concentration": false
    },
-   "free": true
+   "free": true,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_YANG_KINDLED_RESPONSES#complete_force": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",

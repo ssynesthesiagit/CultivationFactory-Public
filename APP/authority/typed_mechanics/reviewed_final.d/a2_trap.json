@@ -10,13 +10,7 @@
     "source": "reviewed_final"
    },
    "modifier": null,
-   "effects": [
-    {
-     "type": "trap_capability",
-     "kind": "aerial",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:67"
-    }
-   ],
+   "effects": [],
    "options": null,
    "cost": [],
    "duration": {
@@ -24,7 +18,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.trap.core_rigging_arts#falling_sky_mechanism": {
    "text_sha256": "0657271c07fa89f43fd85d61ae7eaeecfabc75c8d185d8b1f9a82562ec8cd559",
@@ -35,13 +29,7 @@
     "source": "reviewed_final"
    },
    "modifier": null,
-   "effects": [
-    {
-     "type": "trap_capability",
-     "kind": "falling_sky",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:90"
-    }
-   ],
+   "effects": [],
    "options": null,
    "cost": [],
    "duration": {
@@ -49,7 +37,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.trap.sovereign_mechanism_warfare#heaven_net_battlefield": {
    "text_sha256": "d72b47e079738b2a21862312c0f930dd564fb1be8e18b6e4afc04d8caf771400",
@@ -60,13 +48,7 @@
     "source": "reviewed_final"
    },
    "modifier": null,
-   "effects": [
-    {
-     "type": "trap_capability",
-     "kind": "heaven_net",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:100"
-    }
-   ],
+   "effects": [],
    "options": null,
    "cost": [],
    "duration": {
@@ -74,7 +56,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

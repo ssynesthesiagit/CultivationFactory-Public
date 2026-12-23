@@ -106,14 +106,6 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "rider_black_sun_spend",
-       "applies_to": "target",
-       "count": 4,
-       "sides": 8,
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:124"
-      },
-      {
        "type": "condition",
        "condition": "no_cp_regain",
        "applies_to": "target",
@@ -121,15 +113,7 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:124"
       }
      ],
-     "on_success": [
-      {
-       "type": "rider_black_sun_spend",
-       "applies_to": "target",
-       "formula": "pb",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:124"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -167,7 +151,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "dc57eed86972662069de4482faf7bb6bd6246ee229d397757073057ee757df6d"
+   "text_sha256": "dc57eed86972662069de4482faf7bb6bd6246ee229d397757073057ee757df6d",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.metal.sovereign_metal_techniques#bell_of_shattered_weapons": {
    "text_sha256": "9c793ba1a7386276c7bb8569f39433a1d2b554cb7192b6266c183060b2e6c687",

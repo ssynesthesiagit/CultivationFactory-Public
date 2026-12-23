@@ -418,6 +418,437 @@
    },
    "target": null,
    "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "THE_PIERCING_NEEDLE_BASE_FATAL_THRUST": {
+   "text_sha256": "c6f6a6969a24823e1f10cc228efd0e15155a5879a6acbc728fd48907499f168e",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "with": [
+      "piercing",
+      "finesse",
+      "light"
+     ],
+     "limit": "once_per_turn",
+     "advantage": true,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "piercing"
+       ],
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         2,
+         6
+        ],
+        [
+         10,
+         14,
+         3,
+         6
+        ],
+        [
+         15,
+         20,
+         4,
+         6
+        ]
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      },
+      {
+       "type": "choose_effects",
+       "riders": "Exploit",
+       "name": "Exploit",
+       "result": "was hit by Fatal Thrust",
+       "allow_decline": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "with": [
+      "piercing",
+      "finesse",
+      "light"
+     ],
+     "limit": "once_per_turn",
+     "mark": "Feinted",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "piercing"
+       ],
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         2,
+         6
+        ],
+        [
+         10,
+         14,
+         3,
+         6
+        ],
+        [
+         15,
+         20,
+         4,
+         6
+        ]
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      },
+      {
+       "type": "choose_effects",
+       "riders": "Exploit",
+       "name": "Exploit",
+       "result": "was hit by Fatal Thrust",
+       "allow_decline": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": "Once per turn when you hit a creature with a Needle weapon while you have Advantage (or after Feinting it) | Cost: 0 CP",
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "THE_PIERCING_NEEDLE_BASE_GRACEFUL_FOOTWORK": {
+   "text_sha256": "d15368abd2413622c41b971f633305deaa4d8c87a3340ba0eafcb3bcae1c9f90",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "mark": "Feinted",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.swift_disengage": {
+   "text_sha256": "2355636114c993ceaa6406e72504a39a69ee295e042f1e3f6a7a9730954b5209",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "with": [
+      "piercing",
+      "finesse",
+      "light"
+     ],
+     "limit": "once_per_turn",
+     "advantage": true,
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "no_opportunity_attacks",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "with": [
+      "piercing",
+      "finesse",
+      "light"
+     ],
+     "limit": "once_per_turn",
+     "mark": "Feinted",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "no_opportunity_attacks",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#hamstring": {
+   "text_sha256": "1d14973f866fe4407f01a0e8c674ed6052984f693cf9276366c501a6f1cb31fe",
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "halved": true,
+     "expires_on": "END_OF_HOLDER_NEXT_TURN"
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "no_dash",
+       "applies_to": "target",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN",
+       "condition_data": {
+        "rule": {
+         "no_dash": true
+        },
+        "label": "Cannot take the Dash action"
+       }
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#lung_pierce": {
+   "text_sha256": "eeebf869c99f5e690e47abb5d5762595443856f42be84ad2255dc201b8963e58",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "silenced",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "Constitution saving throws to maintain Concentration",
+       "roll_target": {
+        "kind": "concentration",
+        "next": false,
+        "preview": {
+         "kind": "save",
+         "group": "constitution saving throws to maintain concentration"
+        },
+        "inside": {
+         "saves": [
+          "CON"
+         ]
+        }
+       },
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "tags": [
+    "Exploit"
+   ]
+  },
+  "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#empty_hand_open_meridian": {
+   "text_sha256": "1e392f264ba7344273bb7c060691159c2e583ce34835831879b0483ca09e70ac",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "healing_reduction",
+       "applies_to": "target",
+       "amount": "none",
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "condition",
+       "condition": "no_cp_regain",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "trigger_reading": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "tags": [
+    "Exploit"
+   ]
   }
  }
 }

@@ -9,19 +9,7 @@
     "requirement": null,
     "source": "reviewed_plugin_menu"
    },
-   "effects": [
-    {
-     "type": "mason_repair_declaration",
-     "declares_only": true,
-     "dice": {
-      "count": 3,
-      "sides": 8
-     },
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3118",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "range": {
@@ -41,7 +29,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

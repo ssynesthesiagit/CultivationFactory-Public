@@ -337,10 +337,6 @@
         "kind": "until_start_of_your_next_turn"
        },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:79"
-      },
-      {
-       "type": "sabers_feint_next",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:79"
       }
      ],
      "on_success": [
@@ -367,7 +363,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sabers.short_saber_infighting_entry": {
    "text_sha256": "e7b7a99b49a881b2f9a2512e6b330fc9c985a72c293095f3f4336161d9698b71",
@@ -471,12 +468,7 @@
    "text_sha256": "eddfae2497ef6e08db9031f2fc19e016e067563c4a9b659498540cee993613d1",
    "target": "self",
    "modifier": null,
-   "effects": [
-    {
-     "type": "wenxue_hard_draw_cut_activate",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:50"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -488,7 +480,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#daybreak_seal": {
    "text_sha256": "61c3bc134762d268a51d5041753759da48abe5a199b00f54cbb005044638fc27",

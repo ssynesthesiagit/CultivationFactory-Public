@@ -79,11 +79,7 @@
   },
   "tianxia.talent.weather.foundation_atmospheric_control#sudden_shift": {
    "text_sha256": "62c4b34c5a02ba04f02ce71e9eb23a83a050a66719a543e859d24415cceb69f2",
-   "effects": [
-    {
-     "type": "weather_shift"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -107,13 +103,7 @@
   },
   "WEATHER_BASE_GATHER_WEATHER": {
    "text_sha256": "0e28461d0410034cdc5f6e18fa4ad941f16416bc222e07afc677d24b90c60daa",
-   "effects": [
-    {
-     "type": "weather_gather",
-     "radius": 20,
-     "maximum": 1
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,

@@ -1505,60 +1505,7 @@
   },
   "JESTER_BASE_SET_THE_SCENE": {
    "text_sha256": "9e947d6bcb52b339d6e284239471f67245de5e3f682e600f1970920145ff009a",
-   "options": [
-    {
-     "label": "Come Closer",
-     "effects": [
-      {
-       "type": "jester_foil",
-       "proposition": "Come Closer",
-       "applies_to": "target",
-       "harmful": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:29",
-       "origin": "sys_menus_forms"
-      }
-     ]
-    },
-    {
-     "label": "Strike the Fool",
-     "effects": [
-      {
-       "type": "jester_foil",
-       "proposition": "Strike the Fool",
-       "applies_to": "target",
-       "harmful": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:29",
-       "origin": "sys_menus_forms"
-      }
-     ]
-    },
-    {
-     "label": "Ignore the Fool",
-     "effects": [
-      {
-       "type": "jester_foil",
-       "proposition": "Ignore the Fool",
-       "applies_to": "target",
-       "harmful": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:29",
-       "origin": "sys_menus_forms"
-      }
-     ]
-    },
-    {
-     "label": "Show Your Hand",
-     "effects": [
-      {
-       "type": "jester_foil",
-       "proposition": "Show Your Hand",
-       "applies_to": "target",
-       "harmful": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:29",
-       "origin": "sys_menus_forms"
-      }
-     ]
-    }
-   ],
+   "options": null,
    "effects": [],
    "activation": {
     "economy": "bonus_action",
@@ -1578,7 +1525,8 @@
    },
    "target": {
     "text": "one visible/audible creature"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#excellent_idea": {
    "text_sha256": "03c9619a038bcd257c65a8c698e5b0a279a1161129d4be10b00be19dce302b76",
@@ -1832,13 +1780,6 @@
    },
    "effects": [
     {
-     "type": "jester_applause",
-     "ac": 2,
-     "applies_to": "ally",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:48",
-     "origin": "sys_menus_forms"
-    },
-    {
      "type": "spend_mark",
      "mark": "Foil: Ignore the Fool",
      "applies_to": "target",
@@ -1943,13 +1884,6 @@
      "flat": 0,
      "formula": "double_pb",
      "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:94",
-     "origin": "sys_menus_forms"
-    },
-    {
-     "type": "jester_applause",
-     "ac": 0,
-     "applies_to": "ally",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:94",
      "origin": "sys_menus_forms"
     },
@@ -2118,12 +2052,6 @@
        "duration": "until_start_of_next_turn",
        "menu": "absurd_agreement",
        "option": "It cannot take Bonus Actions until the start of its next turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:67"
-      },
-      {
-       "type": "jester_ally_advantage",
-       "menu": "absurd_agreement",
-       "option": "Grant an ally Advantage on its next attack against the Foil",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:67"
       }
      ],

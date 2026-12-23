@@ -234,14 +234,6 @@
   "tianxia.talent.protection.sovereign_aegises_unbreakable_citadels#heaven_sheltering_aegis": {
    "effects": [
     {
-     "type": "protection_aegis",
-     "talent": "tianxia.talent.protection.sovereign_aegises_unbreakable_citadels#heaven_sheltering_aegis",
-     "persistent": false,
-     "applies_to": "ally",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:104",
-     "origin": "reviewed"
-    },
-    {
      "roll_target": null,
      "type": "advantage",
      "applies_to": "ally",
@@ -308,7 +300,7 @@
    },
    "target": null,
    "text_sha256": "44ac6261830c7d288b87c3a1c6efb03b831aeecab4dc0e98d5dc107291c86459",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.protection.the_wall_that_remains_after_heaven_breaks": {
    "effects": [
@@ -896,11 +888,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:92",
      "origin": "model_v2",
      "follows_owner": true
-    },
-    {
-     "type": "vessel_theater",
-     "applies_to": "self",
-     "duration": "one_minute"
     }
    ],
    "options": null,
@@ -933,7 +920,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "9c9bc520b0d39baf0a11485d76859a03df73cc07e20b2a8008a5a5051267f663"
+   "text_sha256": "9c9bc520b0d39baf0a11485d76859a03df73cc07e20b2a8008a5a5051267f663",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.puppetry.self_marionette_method_vessel_body_refining": {
    "effects": [
@@ -1011,13 +999,7 @@
    "text_sha256": "b87725377ed3b935fbb4de7ea762f425e82a0771936dc72321539ebdb5af59ac"
   },
   "tianxia.talent.puppetry.thousand_puppet_incarnation_sovereign_form": {
-   "effects": [
-    {
-     "type": "vessel_incarnation",
-     "applies_to": "self",
-     "duration": "one_minute"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1044,7 +1026,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "072806f959e923a59a7e6caa103a35a8492f5c36685417a5cd664da0bc2a9671"
+   "text_sha256": "072806f959e923a59a7e6caa103a35a8492f5c36685417a5cd664da0bc2a9671",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.puppetry.sovereign_marionette_arts#soul_thread_warning": {
    "effects": [],

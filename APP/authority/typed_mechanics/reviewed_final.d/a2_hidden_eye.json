@@ -34,12 +34,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "notice_profiling"
-    }
-   ],
+   "effects": [],
    "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -48,7 +43,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "5ab43d65b23a0c11daf5eee4cd548f68779e7976953866c3506a3a0059df4d9f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

@@ -3184,10 +3184,6 @@
    },
    "effects": [
     {
-     "type": "thread_passage",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:119"
-    },
-    {
      "type": "teleport",
      "applies_to": "self",
      "flat": 0,
@@ -3208,7 +3204,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "16f85b221b2d52326a865adf175e659f8cf91a7720cdb0f4a7eaba1462a5a867"
+   "text_sha256": "16f85b221b2d52326a865adf175e659f8cf91a7720cdb0f4a7eaba1462a5a867",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.blood.crimson_feast_thread": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3556,12 +3553,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "open_the_veins",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:123"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -3583,7 +3575,7 @@
     "effects": []
    },
    "text_sha256": "25d2c854b77df6cf78a7cb469815a0a1a68c0a17d00a06198e032a0875b1d20e",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "DREAMS_BASE_DREAM_SEED": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -1476,15 +1476,17 @@ def _joined(base: list[dict[str, Any]], extra: list[dict[str, Any]]) -> list[dic
     return [*base, *extra]
 
 
-def upgraded(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
+def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, Any]:
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
     distance it moves or the Speed it gives, "effects" adds effects, "options" adds buttons that do the ability with one more
-    thing each, and "set" replaces parts of the record (its range, cost, use limit ...)."""
+    thing each, and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it starts at."""
     changed: dict[str, Any] = {}
     buttons: dict[str, list[dict[str, Any]]] = {}
     for key in ids:
         for upgrade in (mechanics.get(key) or {}).get("upgrades") or []:
+            if cl < upgrade.get("from_cl", 0):
+                continue
             for target in upgrade["of"]:
                 if target not in ids:
                     continue
@@ -1507,6 +1509,39 @@ def upgraded(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
                              *({**option, "effects": _joined(record["effects"], option["effects"])} for option in options)]
         record["effects"] = []  # every button does all of it
     return {**mechanics, **changed} if changed else mechanics
+
+
+def offer_riders(ids: list[str], mechanics: dict[str, Any], primary: str, pools: Any, foundation_resource: Any) -> tuple[dict[str, Any], set[str]]:
+    """The records with every "apply one of these talents" choice filled in, and the talents offered there.
+
+    A ``choose_effects`` that names a kind of talent (``riders``: "Exploit") offers each owned talent of its Aspect that
+    prints that kind, once per way of paying for it. A talent that opens such a choice itself ("two different Exploits")
+    is an option like any other, and its own choice leaves it out."""
+    offered: set[str] = set()
+
+    def fill(aspect: str, effects: list[dict[str, Any]], skip: set[str]) -> list[dict[str, Any]]:
+        effects = copy.deepcopy(effects)
+        for row in list(_walk(effects)):
+            if row.get("type") != "choose_effects" or not row.get("riders"):
+                continue
+            row["options"] = []
+            for key in ids:
+                talent = mechanics.get(key) or {}
+                if key in skip or talent.get("aspect_id") != aspect or not talent.get("effects") or row["riders"] not in (talent.get("tags") or []):
+                    continue
+                offered.add(key)
+                for number, costs, _words in _modifier_payments({"cost": talent.get("cost")}, [], primary, pools, foundation_resource):
+                    row["options"].append({"label": f"{key}:{number}", "rider": key, "display_label": talent["name"], "costs": costs,
+                                           "effects": fill(aspect, talent["effects"], skip | {key})})
+            row["options"].sort(key=lambda option: bool(option["costs"]))  # what costs nothing first: nobody answering takes that
+        return effects
+
+    changed = {}
+    for key in ids:
+        record = mechanics.get(key) or {}
+        if any(row.get("riders") for row in _walk(record.get("effects") or []) if row.get("type") == "choose_effects"):
+            changed[key] = {**record, "effects": fill(record["aspect_id"], record["effects"], {key})}
+    return {**mechanics, **{key: row for key, row in changed.items() if key not in offered}}, offered
 
 
 def _insight_record_ids(owner_sheet: dict[str, Any]) -> list[str]:
@@ -2335,8 +2370,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     """``equipment``: this fighter's already resolved kit when compiling a whole roster.
     ``summon_plan``: the owner's pick of this character's creatures (combat/summons.py: {group: count, "beasts": [...]}).
     ``held_weapons``: the other fighters' weapons in the same fight ({"owner_action", "row"} from their bundles'
-    "weapons"), compiled with this character's own numbers and offered only while it holds one it took (owner
-    2026-09-26: "we will need improvised weapons anyway so we will need that capability")."""
+    "weapons"), compiled with this character's own numbers and offered only while it holds one it took."""
     if typed_authority:
         # Explicit authority injection keeps its existing mutable input and
         # file-provenance contract; only the default file parse is cached.
@@ -2442,7 +2476,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # earned occurrence and its sheet projection). Ownership is an ordered set;
     # occurrence-sensitive providers still read the original owner sheet.
     ids = list(dict.fromkeys(ids))
-    mechanics = upgraded(ids, mechanics)
+    mechanics, offered = offer_riders(ids, upgraded(ids, mechanics, int(numbers["cl"])), primary, pools, foundation_resource)
     owner_sheet, skill_features = compiled_skill_sheet(owner_sheet, ids, mechanics, mods, pb, diagnostics)
     stats = owner_sheet["ability_scores_and_statistics"]
     # Every other named pool the character's abilities use (owner 2026-09-26); from here on the Foundation's pool
@@ -2460,7 +2494,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                             armor=_worn_armor(kit, armor_choice_ac, mods), shield=_carries_shield(kit, owner_items), mechanics=mechanics,
                             build_choices=(owner_sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {},
                             numbers_by_source=subpath_numbers, character_numbers=numbers)
-    blocks["automated"].extend(skill_features)
+    blocks["automated"].extend([*skill_features, *offered])
     from .source_authority import stamp_source_levels
     source_levels = (owner_sheet.get("path_and_subpath") or {}).get("source_cl_by_feature") or {}
     stamp_source_levels(blocks, source_levels)
@@ -2950,38 +2984,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     reaction_modifier_rows, reaction_modifier_ids = _attach_reaction_modifiers(generic_reactions, owned, mechanics, set(blocks["automated"]),
                                                                                primary=primary, pools=pools)
 
-    # The Piercing Needle (owner 2026-09-28): Feint -- Help yourself against a creature within 5 feet; your next attack
-    # against it has Advantage -- and Exploits, applied once a round on a qualifying melee hit (combat/typed_executor.py
-    # apply_exploit), with a free pick among the ones it knows.
-    if "tianxia.aspect.the_piercing_needle" in aspects:
-        actions.append(ActionDefinition(
-            source_definition_id=f"action:typed.{short}.feint", display_name="Feint", owner_id=actor_id,
-            economy=EconomyKind.BONUS_ACTION if int(numbers.get("cl") or 1) >= 5 else EconomyKind.ACTION,
-            resolution_kind="TYPED", target_kind="HOSTILE_ENTITY", range_ft=5,
-            parameters={"typed": {"effects": [{"type": "needle_feint"}],  # combat/ext/needle_feint.py: Help, aimed at an enemy within 5 feet
-                                  "numbers": numbers, "duration": {"kind": "instant"}, "riders": [], "feint": True}, "expected_damage": 0}))
-    exploits = []
-    for mid in owned_ids:
-        mechanic = mechanics.get(mid) or {}
-        if "Exploit" not in _talent_tags(mid, mechanic) or mechanic.get("aspect_id") != "tianxia.aspect.the_piercing_needle":
-            continue
-        effects = copy.deepcopy(((mechanic.get("modifier") or {}).get("effects")) or mechanic.get("effects") or [])
-        if effects:
-            # "Cost: Expend Martial Focus" is paid when the Exploit lands (combat/ext/needle.py apply_exploit).
-            focus = sum(int(part.get("amount") or 0) for part in ((mechanic.get("cost") or [[]])[0] or [])
-                        if isinstance(part, dict) and part.get("resource") == "martial_focus")
-            exploits.append({"id": mid, "name": mechanic["name"], "effects": effects, **({"focus": focus} if focus else {})})
-    if exploits:
-        blocks["passives"].append({"feature_id": "tianxia.aspect.the_piercing_needle.exploits", "block": "exploits", "name": "Exploits",
-                                   "options": exploits})
-        blocks["automated"].extend(row["id"] for row in exploits)
-        skipped["passive"] = [name for name in skipped["passive"] if name not in {row["name"] for row in exploits}]
-        for row in exploits:
-            actions.append(ActionDefinition(
-                source_definition_id=f"action:typed.{short}.exploit.{row['id'].split('.')[-1].lower()}", display_name=f"Exploit: {row['name']}",
-                owner_id=actor_id, economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
-                parameters={"setting_only": True, "typed": {"effects": [{"type": "pick_exploit", "exploit": row["id"], "name": row["name"]}], "source": row["id"], "numbers": numbers,
-                                      "duration": {"kind": "instant"}, "riders": []}, "expected_damage": 0, "player_only": True}))
     # Talents that change other abilities (owner 2026-09-25): an always-on modifier becomes part of the
     # ability it changes; an optional one ("you may...") is its own choice, "Water Lash + Water Whip".
     modifier_rows = reaction_modifier_rows + apply_modifiers(built, owned, mechanics, primary, pools,

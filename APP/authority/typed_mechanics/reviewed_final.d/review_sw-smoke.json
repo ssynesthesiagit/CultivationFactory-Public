@@ -3,12 +3,7 @@
  "mechanics": {
   "TAL_SOUND_READ_THE_VIBRATION": {
    "text_sha256": "41558f76d19ef0e1068fe7f567dcb2da913df25100bb805f7b6bda2ef32b3703",
-   "effects": [
-    {
-     "type": "sound_read_vibration",
-     "applies_to": "self"
-    }
-   ],
+   "effects": [],
    "manual_inline_choice": true,
    "coverage": "CORE_WITH_RIDERS",
    "activation": {
@@ -26,7 +21,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_SMOKE_CINDER_WISP": {
    "effects": [
@@ -144,48 +140,7 @@
     "group": "",
     "precondition": "",
     "extra_cp": 1,
-    "effects": [
-     {
-      "type": "smoke_choking",
-      "triggers": [
-       {
-        "id": "smoke_choking",
-        "on": [
-         "enter",
-         "start"
-        ],
-        "who": "hostile",
-        "effects": [
-         {
-          "type": "save",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "on_fail": [
-           {
-            "type": "condition",
-            "applies_to": "target",
-            "condition": "poisoned",
-            "duration": "until_start_of_next_turn",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:67"
-           }
-          ],
-          "on_success": [
-           {
-            "type": "speed",
-            "applies_to": "target",
-            "flat": -10,
-            "duration": "until_start_of_next_turn",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:67"
-           }
-          ]
-         }
-        ]
-       }
-      ]
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -204,7 +159,7 @@
    },
    "target": null,
    "text_sha256": "22c5d905ad32df4f9e3c330a054fb85f75debb907bca7777302578e683621cfc",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.smoke.smoke_domain_court_of_hidden_witnesses_domain": {
    "effects": [
@@ -372,12 +327,7 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sniper.perfect_shot_bonus_action_expend_focus": {
-   "effects": [
-    {
-     "type": "sniper_perfect",
-     "applies_to": "self"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -404,7 +354,7 @@
    },
    "target": null,
    "text_sha256": "6d71af73bc8b6d7da6555bd2a39476b8421ce51732786f5adf7a945f4c6cc939",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sniper.core_precision_arts#severing_the_flight_line": {
    "effects": [

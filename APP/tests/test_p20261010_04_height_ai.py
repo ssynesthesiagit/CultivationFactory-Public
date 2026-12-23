@@ -141,8 +141,8 @@ def _commit(service, session, choice, data):
 
 
 def _ranged_sources(engine, aid=ME):
-    from combat.attack_provenance import ranged_attacks
-    return {row["source_id"] for row in ranged_attacks(engine, engine.state.actors[aid])}
+    typed = {source: engine.action_catalog[source].parameters.get("typed") or {} for source in engine.state.actors[aid].action_ids}
+    return {source for source, row in typed.items() if row.get("range_ft") and any(effect["type"] == "attack" for effect in row["effects"])}
 
 
 def _melee_actions(engine, aid):

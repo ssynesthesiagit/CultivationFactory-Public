@@ -45,10 +45,6 @@
        "type": "half_damage"
       }
      ]
-    },
-    {
-     "type": "metal_fan_scrap",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:61"
     }
    ],
    "modifier": null,
@@ -92,7 +88,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

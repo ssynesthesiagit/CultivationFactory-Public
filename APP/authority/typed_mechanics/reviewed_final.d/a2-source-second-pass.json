@@ -126,12 +126,7 @@
    "activation": {
     "economy": "passive"
    },
-   "effects": [
-    {
-     "type": "source_seam_origin",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:73"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "cost": [],
    "duration": {
@@ -139,7 +134,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

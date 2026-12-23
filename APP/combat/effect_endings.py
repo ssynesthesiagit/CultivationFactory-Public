@@ -291,7 +291,7 @@ def apply_suppression(ctx, eff):
             suppress(ctx.engine, ctx.actor, holder, 'condition:' + chosen[0], 'owner_turn', ctx.source,
                      label=f'{ctx.action.display_name}: {labels[chosen[0]]}')
 # --- Effect durations, moved from combat/ext/effect_durations.py (ENGINLIVE12) ---
-"""Shared duration API for typed_executor, barrage_hits, needle, needle_feint, needle_footwork, shield_faces,
+"""Shared duration API for typed_executor, barrage_hits, needle, needle_footwork, shield_faces,
 senses and docket_terrain.
 
 ``until_round`` preserves the docket senses/aura round clock: callers store its integer in condition data and remove the

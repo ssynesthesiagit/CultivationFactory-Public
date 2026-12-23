@@ -3,13 +3,7 @@
  "mechanics": {
   "tianxia.talent.barrage.suppressing_fire_covering_volley_blitz": {
    "text_sha256": "6e46a1200aecff85d00300a8fc7bed01798ebf2b29789ed7c21853882372c23c",
-   "effects": [
-    {
-     "type": "barrage_second_pass",
-     "kind": "suppress",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:53"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
@@ -20,13 +14,7 @@
     "when": "use",
     "optional": true,
     "group": "Blitz",
-    "effects": [
-     {
-      "type": "barrage_second_pass",
-      "kind": "cover",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:54"
-     }
-    ],
+    "effects": [],
     "_choice": true
    },
    "activation": {
@@ -42,7 +30,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
    ]

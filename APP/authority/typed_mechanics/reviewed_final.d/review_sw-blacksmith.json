@@ -174,10 +174,6 @@
    "text_sha256": "fd177831e901d835bcb7fbb0f7cde29e66456698f41171f1798ff89d41cfe5c6",
    "effects": [
     {
-     "type": "blacksmith_living_forge",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:155"
-    },
-    {
      "type": "immunity",
      "applies_to": "self",
      "flat": 0,
@@ -215,7 +211,8 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "name": "Incarnation of the Living Forge *(Craft Engine Apex — Grounded Master)*"
+   "name": "Incarnation of the Living Forge *(Craft Engine Apex — Grounded Master)*",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.blood.blood_emperor_incarnation_vital_tide_apex": {
    "text_sha256": "87b079ef6c43095790a73d116753d887b6430b8876e74235ed2e38b4a95e15d5",
@@ -757,10 +754,6 @@
        ]
       }
      ]
-    },
-    {
-     "type": "rivers_run_red",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:138"
     }
    ],
    "activation": {
@@ -808,7 +801,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_BRUTE_HEAVEN_CRASHING_THROW": {
    "text_sha256": "64bb9442443126307c8bfe586c1c811ed858296972e1edae345f1ed5f0ae9fa2",

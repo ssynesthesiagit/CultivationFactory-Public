@@ -44,16 +44,7 @@
   },
   "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#smoke_mirror_trail": {
    "text_sha256": "9f88faeef88223b59db8c443edae0ab70c24c4cfc80c5116cffa5e59588bf92c",
-   "effects": [
-    {
-     "type": "smoke_mirror_trail",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:68"
-    },
-    {
-     "type": "smoke_mirror_trail",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:68"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -67,7 +58,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#soul_echo_hearing": {
    "text_sha256": "41df2cad218652b1b32e0f04b1df3bb8ec36624cbeadada3e6aeadd72d1735d7",

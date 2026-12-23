@@ -64,21 +64,6 @@
    "text_sha256": "16c385c457ab88ade23136df309e92c6a80476cf55aaf512f9daaffe28a2b210",
    "effects": [
     {
-     "type": "hold_position",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:51",
-     "origin": "reviewed",
-     "max_ft": 5
-    },
-    {
      "type": "gain_resource",
      "applies_to": "self",
      "flat": 1,
@@ -106,7 +91,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wrestling.rest_hold_bonus_action_set_speed_0": {
    "text_sha256": "c5030c70a59e84876e28de38b274239ce03d99e1ee59648314ba1bf78dd33ac2",

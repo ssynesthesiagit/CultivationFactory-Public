@@ -309,3 +309,62 @@ def test_meridian_economy_returns_one_of_two():
     known = ["insight.meridian-economy", "TAL_DARK_DARK_SLAUGHTER"]
     assert in_darkness(known).pool("qi") == 5
     assert in_darkness(known, "Darkness + Persistent Darkness").pool("qi") == 4
+
+
+# The Piercing Needle: Feint opens the foe, Fatal Thrust answers the hit, and asks for one owned Exploit.
+NEEDLE = "tianxia.talent.the_piercing_needle."
+EXPLOIT = NEEDLE + "exploit_talents_apply_1_exploit_per_fatal_thrust#"
+THRUST = "THE_PIERCING_NEEDLE_BASE_FATAL_THRUST"
+
+
+def needle(*exploits, feint=True, dice=(15, 15, 1, 1, 1, 1, 1, 1, 1, 1), **pools):
+    f = Fight(["TAL_FENCING_FEINT", THRUST, *exploits], kit=DAGGER_PAIR_KIT, **pools)
+    if feint:
+        f.me_uses("Feint")
+    press(f, "Bi Shou (Dagger) attack", dice=dice)
+    return f
+
+
+def thrusts(f):
+    return [x.payload["expression"] for x in own(f, "DAMAGE_ROLLED", THRUST)]
+
+
+def test_fatal_thrust_needs_an_opening():
+    assert not thrusts(needle(EXPLOIT + "chest_strike", feint=False))
+    f = needle(EXPLOIT + "chest_strike")
+    assert thrusts(f) == ["3d6+0"] and len(own(f, "SAVE_ROLLED", THRUST)) == 1
+
+
+def test_dice_added_to_my_hit_double_on_a_critical():
+    assert thrusts(needle(dice=(20, 20, *[1] * 12))) == ["6d6+0"]
+
+
+@pytest.mark.parametrize("exploit, happens", [
+    (EXPLOIT + "hamstring", "speed_halved"),
+    (EXPLOIT + "distracting_blades", "no_opportunity_attacks"),
+    (NEEDLE + "sovereign_duelist_techniques#empty_hand_open_meridian", "healing_reduction"),
+], ids=["hamstring", "distracting-blades", "empty-hand"])
+def test_an_exploit_lands_with_fatal_thrust(exploit, happens):
+    f = needle(exploit, focus=1)
+    assert happens in str(f.foe.conditions) + str(f.foe.modifiers)
+
+
+def test_an_exploit_i_cannot_pay_for_is_not_offered():
+    soul = NEEDLE + "core_needle_arts#soul_strike"
+    assert len(own(needle(soul, focus=1), "SAVE_ROLLED", THRUST)) == 1
+    assert not own(needle(soul, focus=0), "SAVE_ROLLED", THRUST)
+
+
+def test_skewer_applies_two_exploits(monkeypatch):
+    """Skewer costs one Martial Focus and asks for two of the others; it is not offered inside itself."""
+    asked = []
+
+    def answer(engine, intent, checkpoint, chooser, choice, options, **kw):
+        asked.append(options)
+        skewer = [label for label in options if "skewer" in label]
+        return skewer or list(options)[:kw["maximum"]]
+
+    monkeypatch.setattr("combat.needle.ask", answer)
+    f = needle(EXPLOIT + "skewer", EXPLOIT + "hamstring", EXPLOIT + "distracting_blades", focus=1)
+    assert [len(options) for options in asked] == [3, 2] and f.pool("focus") == 0
+    assert "speed_halved" in str(f.foe.conditions) + str(f.foe.modifiers) and "no_opportunity_attacks" in str(f.foe.conditions)

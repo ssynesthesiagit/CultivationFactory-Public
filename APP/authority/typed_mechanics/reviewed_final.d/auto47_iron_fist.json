@@ -1,12 +1,7 @@
 {
  "mechanics": {
   "tianxia.talent.iron_fist.hundred_form_combination_sequence_prereq_flowing_combination": {
-   "effects": [
-    {
-     "type": "iron_fist_rider",
-     "kind": "hundred_forms"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -36,7 +31,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "a053243f1e0c2e8ee2f9ac3fc38dabac47ee362a705b0d63bede504463a9e038"
+   "text_sha256": "a053243f1e0c2e8ee2f9ac3fc38dabac47ee362a705b0d63bede504463a9e038",
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

@@ -32,11 +32,6 @@
    },
    "effects": [
     {
-     "type": "abyssal_liquid_body",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:12673"
-    },
-    {
      "type": "creature_passage",
      "applies_to": "self",
      "duration": "until_start_of_next_turn",
@@ -45,7 +40,8 @@
     }
    ],
    "options": null,
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.abyssal_depths_cultivator.feature.moon_s_pull": {
    "text_sha256": "bb13642d56aa8463ebd5c6613c76723ba21d0b623ee7f1a5c704f601547ba246",
@@ -1503,9 +1499,6 @@
       }
      ],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1293"
-    },
-    {
-     "type": "dust_storm_viewers"
     }
    ],
    "options": null,
@@ -1544,7 +1537,8 @@
     "kind": "point",
     "text": "One point within range"
    },
-   "min_cl": 14
+   "min_cl": 14,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.emotion_cultivator.feature.weather_of_the_heart": {
    "text_sha256": "dad4ceeefc1bc7b36bf33b7dbadc59fe3e2ea679344de078bbecbeb649fc1c1f",
@@ -4602,11 +4596,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "fortitude",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     },
@@ -4616,11 +4605,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "precision",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     },
@@ -4630,11 +4614,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "motion",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     },
@@ -4644,12 +4623,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "endurance",
-       "damage_type": "acid",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     },
@@ -4659,12 +4632,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "endurance",
-       "damage_type": "cold",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     },
@@ -4674,12 +4641,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "endurance",
-       "damage_type": "fire",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     },
@@ -4689,12 +4650,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "endurance",
-       "damage_type": "lightning",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     },
@@ -4704,12 +4659,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "endurance",
-       "damage_type": "necrotic",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     },
@@ -4719,12 +4668,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "endurance",
-       "damage_type": "poison",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     },
@@ -4734,12 +4677,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "endurance",
-       "damage_type": "radiant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     },
@@ -4749,12 +4686,6 @@
       {
        "type": "state",
        "name": "great_mantra"
-      },
-      {
-       "type": "great_mantra_aura",
-       "kind": "endurance",
-       "damage_type": "thunder",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1110"
       }
      ]
     }
@@ -4790,7 +4721,7 @@
    "target": {
     "text": "Yourself"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.mantra_cultivator.feature.mantra_of_silence": {
    "text_sha256": "503a044a0084e4bb2d3d4a19cb766f38adb78fda868677418b9cddd24464c8ae",

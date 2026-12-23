@@ -151,12 +151,7 @@
    },
    "cost": [],
    "use_limit": null,
-   "effects": [
-    {
-     "type": "foundation_protected_subject",
-     "applies_to": "self"
-    }
-   ],
+   "effects": [],
    "range": {
     "kind": "self",
     "feet": 0
@@ -168,7 +163,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "foundation.iron_oath_skin_v0_2B.iron_interposition": {
    "text_sha256": "051f28709b5c952aef354893e57f2a5aebb0c07dabe3663f7b5a5fc5f7cfd60d",

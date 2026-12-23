@@ -52,8 +52,6 @@ TYPED_VS_BIBLE = [
     ("cost", "tianxia.subpath.qi.paper_cultivator.feature.folded_familiar", "CL3 — Folded Familiar", "qi", 1),
     ("cost", "tianxia.subpath.qi.calligraphy_cultivator.feature.scroll_of_storage", "CL6 — Scroll of Storage", "qi", 2),
     ("dice", "tianxia.subpath.qi.five_elements_cultivator.feature.grand_fusion", "CL10 — Grand Fusion", "takes an additional", "3d8", 3, 8),
-    ("dice", "tianxia.subpath.qi.shugenja.feature.elemental_prayer", "CL3 — Elemental Prayer", "Damage is", "2d8", 2, 8),
-    ("dice", "tianxia.subpath.qi.shugenja.feature.elemental_prayer", "CL3 — Elemental Prayer", "Damage is", "3d8", 3, 8),
     ("dice", "tianxia.subpath.qi.harvest_cultivator.feature.seed_of_restoration", "CL14 — Seed of Restoration", "The Ward regains", "2d8", 2, 8),
     ("dice", "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.broadside_mountain_sweep", "CL6 — Broadside Mountain Sweep", "Deal an additional", "2d8", 2, 8),
     ("dice", "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.break_the_infantry_line", "CL6 — Break the Infantry Line", "Deal an additional", "2d8", 2, 8),

@@ -25,28 +25,8 @@
    "min_cl": 10,
    "modifier": null,
    "options": [],
-   "effects": [
-    {
-     "type": "river_without_edges",
-     "applies_to": "self",
-     "surfaces": [
-      "liquid",
-      "loose rubble",
-      "narrow branches",
-      "collapsing terrain",
-      "hostile occupied space"
-     ],
-     "must_end_supported": true,
-     "excludes": [
-      "flight",
-      "teleportation",
-      "movement not granted by Flowing Response"
-     ],
-     "origin": "reviewed",
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1185"
-    }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "effects": [],
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

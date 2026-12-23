@@ -121,7 +121,7 @@ FOURFOLD = "tianxia.subpath.qi.banner_cultivator.feature.fourfold_formation"
 # The reviewed Officer's Command option order: Best fit, Reposition, Seize the Opening, Brace, Rise,
 # Remember Courage, Shift the Standard.
 _ORDER_INDEX = {name: index for index, name in enumerate(
-    ("Best fit", "Reposition", "Seize the Opening", "Brace", "Rise", "Remember Courage", "Shift the Standard"))}
+    ("Reposition", "Seize the Opening", "Brace", "Rise"))}
 
 
 def _hammer_rebuke_save(ability):

@@ -1040,13 +1040,7 @@
      },
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "guardian_challenge",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:32"
-      }
-     ],
+     "on_fail": [],
      "on_success": [],
      "origin": "model_v2"
     }
@@ -1074,7 +1068,7 @@
    "target": {
     "text": "One creature that can perceive your challenge"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.guardian.adamant_guardian_incarnation_sovereign_form": {
    "activation": {
@@ -1145,15 +1139,9 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110",
      "origin": "reviewed"
-    },
-    {
-     "type": "guardian_adamant",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110",
-     "origin": "reviewed"
     }
-   ]
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.guardian.fortress_breaker_s_denial_i_will_hear": {
    "text_sha256": "4b02b7487f348be136a1929dc56fdd65456d0f571fad45b585c800c9f47ee7a2",

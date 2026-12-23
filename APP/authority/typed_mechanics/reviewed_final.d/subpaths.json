@@ -951,12 +951,7 @@
   },
   "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.witness_note": {
    "text_sha256": "c27af56f34e097210e9a3ec0e4bf43ed24e42e7380489d0c01a8495a87084363",
-   "effects": [
-    {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2361"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1010,7 +1005,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.hymn_of_stillness": {
    "text_sha256": "90cd83292f00ad2208369cf8ccb33aa5fae4da287d50392b8cb33438e7649a2b",
@@ -2476,14 +2472,7 @@
          "applies_to": "target",
          "ability": "wis",
          "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "lucid_horizon",
-           "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:11854"
-          }
-         ],
+         "on_fail": [],
          "on_success": [],
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:11854"
         }
@@ -2516,7 +2505,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_refinement": {
    "text_sha256": "44dd3cbd87c37781f07c059bc96d7683e86348982963234a8f85d884a07db78f",
@@ -3079,12 +3068,7 @@
   },
   "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask": {
    "text_sha256": "1e868cd7c1685e3e69c314f0d8cd792ca409d301c2a1a750c28b00dc327f7c0f",
-   "effects": [
-    {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:1484"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -3105,17 +3089,12 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.tradition.spirit.yokai_channeler.feature.unmasking": {
    "text_sha256": "97e4d5c6a9c3c473e67dd41276ef4af14afcb39541832f33766da50a7e565f85",
-   "effects": [
-    {
-     "type": "yokai_unmask",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:1503"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -3144,7 +3123,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.tradition.spirit.yokai_channeler.feature.yokai_s_bargain": {
    "text_sha256": "59f3ea1a3c637588198bedb3f408d5302a1dd842ef89edcd232a0f70bccc652f",
@@ -3386,11 +3366,6 @@
      "no_oa_from_target": true,
      "label": "Slip the Conclusion: your 10 free feet",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5678"
-    },
-    {
-     "type": "unwritten_ambush",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5678"
     }
    ],
    "options": null,
@@ -3423,16 +3398,12 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.unwritten_footprint.feature.knife_between_thoughts": {
    "text_sha256": "aea4aa7089c73d163c0678262ff4dc4512cb1eb498aa3a0b298d39d863c2c521",
-   "effects": [
-    {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5708"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -3461,7 +3432,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.tradition.spirit.unwritten_footprint.feature.steal_the_witness": {
    "text_sha256": "824f2cb52321d2260587cd125d8308de32bbdcd09ad89da77aa94c9813f2bc0d",
@@ -4972,12 +4944,7 @@
   },
   "tianxia.tradition.spirit.candlemaker.feature.candle_against_the_dark": {
    "text_sha256": "ec64c1fc0f22038097fa2586a3a42f4155ba070fa57c96811f1a7636d177f274",
-   "effects": [
-    {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3246"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -5005,20 +4972,13 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.tradition.spirit.candlemaker.feature.funeral_light": {
    "text_sha256": "b4b2cfa1bb7a075d00a0ccff552f558a3ac106231a6798a5f4d4a689ef9cf944",
    "effects": [],
    "options": [
-    {
-     "label": "Vigil of the Departed",
-     "effects": []
-    },
-    {
-     "label": "Funeral Suppression",
-     "effects": []
-    },
     {
      "label": "Funeral Candle (Psychic)",
      "effects": [
@@ -5086,10 +5046,6 @@
           "psychic"
          ],
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3269"
-        },
-        {
-         "type": "candle_sustained",
-         "applies_to": "target"
         }
        ]
       }
@@ -5162,10 +5118,6 @@
           "fire"
          ],
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3269"
-        },
-        {
-         "type": "candle_sustained",
-         "applies_to": "target"
         }
        ]
       }
@@ -5238,10 +5190,6 @@
           "necrotic"
          ],
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3269"
-        },
-        {
-         "type": "candle_sustained",
-         "applies_to": "target"
         }
        ]
       }
@@ -5278,7 +5226,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.candlemaker.feature.last_flame": {
    "text_sha256": "12affca4529cb933264e7d81dd092e464b67d6ed9bfe8a34fe26f367f271b3a1",
@@ -5531,116 +5479,7 @@
   },
   "tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution": {
    "text_sha256": "36b5df9cc059fa8d9a9a647a8beb0cdfa34f0746f903703e29e31531c310945e",
-   "effects": [
-    {
-     "type": "echo_three_step",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923",
-     "final_save": {
-      "type": "save",
-      "applies_to": "target",
-      "ability": "cha",
-      "dc": "technique_save_dc",
-      "on_fail": [
-       {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "duration": {
-         "kind": "until_end_of_your_next_turn"
-        },
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923"
-       },
-       {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": 0,
-        "halved": true,
-        "duration": {
-         "kind": "until_end_of_your_next_turn"
-        },
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923"
-       },
-       {
-        "roll_target": {
-         "kind": "save",
-         "next": true,
-         "against": [],
-         "abilities": [
-          "INT",
-          "WIS",
-          "CHA"
-         ],
-         "preview": {
-          "kind": "save",
-          "group": "its next intelligence, wisdom, or charisma saving throw"
-         },
-         "inside": {
-          "saves": [
-           "INT",
-           "WIS",
-           "CHA"
-          ]
-         }
-        },
-        "type": "disadvantage",
-        "applies_to": "target",
-        "on": "its next Intelligence, Wisdom, or Charisma saving throw",
-        "duration": {
-         "kind": "until_end_of_your_next_turn"
-        },
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923"
-       }
-      ],
-      "on_success": [
-       {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "duration": {
-         "kind": "until_start_of_next_turn"
-        },
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923",
-        "expires_on": "START_OF_TARGET_NEXT_TURN"
-       }
-      ],
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923"
-     },
-     "dice": {
-      "count": 3,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [
-      "psychic",
-      "force",
-      "slashing",
-      "necrotic"
-     ],
-     "formula": "none",
-     "flat": 0
-    },
-    {
-     "type": "echo_three_step",
-     "applies_to": "self",
-     "dice": {
-      "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [
-      "psychic",
-      "force",
-      "slashing",
-      "necrotic"
-     ],
-     "formula": "none",
-     "flat": 0,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5923"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -5669,17 +5508,11 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.tradition.spirit.echo_step_disciple.feature.pursuit_without_distance": {
    "text_sha256": "65723738735626eb3168d3410db963cefec9b8f7ae3ef7288d16b27dba0ba495",
-   "effects": [
-    {
-     "type": "echo_follow",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5948"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -5707,7 +5540,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.qi.devil_heart_second_furnace.feature.demon_seed_overdraw": {
    "text_sha256": "d1636a6a65decd38d4281f47e4203ae6646e181ec9c676feb3c502492aa33d9e",

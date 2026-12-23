@@ -1164,12 +1164,7 @@
    "automation_coverage": "FULL"
   },
   "POISON_BASE_APPRAISE_THE_VENOM": {
-   "effects": [
-    {
-     "type": "poison_appraisal",
-     "applies_to": "self"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1196,7 +1191,7 @@
    },
    "text_sha256": "66c3e60f330ec10460bada7f9e111bcb1118ea47169612de7f113501ffb1e4e3",
    "decoded_rules_text_sha256": "39ee306edfffa683cad887972e68ed007986f760905ce0dd6318e1cf1a97eda8",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.poison.bitter_trace": {
    "effects": [
@@ -1399,35 +1394,7 @@
    "text_sha256": "afc9fbac5f7a81808e8058bc5231670bb94e8dc5bd5ceed038e1ae46b80aa789"
   },
   "tianxia.talent.poison.numbing_dose_1_cp_when_target_fails_save_vs_deliver_the_dose": {
-   "effects": [
-    {
-     "type": "poison_dose_followup",
-     "name": "Numbing Dose",
-     "cost_cp": 1,
-     "paid_delivery_discount": 0,
-     "on_fail": [
-      {
-       "type": "speed",
-       "flat": -10,
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "speed",
-       "flat": -5,
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1447,68 +1414,10 @@
    },
    "target": null,
    "text_sha256": "217815537770a3a6346fe21d24c62538dca40d20f396177e923deff0377a7259",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#paralytic_dose": {
-   "effects": [
-    {
-     "type": "poison_dose_followup",
-     "name": "Paralytic Dose",
-     "cost_cp": 2,
-     "paid_delivery_discount": 1,
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "held_fast",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      },
-      {
-       "type": "condition",
-       "condition": "bound_balance",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      },
-      {
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [],
-        "abilities": [
-         "DEX"
-        ],
-        "preview": {
-         "kind": "save",
-         "group": "dexterity saving throws"
-        },
-        "inside": {
-         "saves": [
-          "DEX"
-         ]
-        }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "Dexterity saving throws",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:67",
-       "origin": "model_v2"
-      }
-     ],
-     "on_success": []
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1528,7 +1437,7 @@
    },
    "target": null,
    "text_sha256": "29e71db92f8e9085f01fec2f5b288d55e1b138ca201895a422727f705d1de84d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#miasma_form": {
    "effects": [

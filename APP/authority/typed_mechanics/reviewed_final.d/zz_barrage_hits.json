@@ -3,15 +3,7 @@
  "mechanics": {
   "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#blitz_focus": {
    "text_sha256": "6dde990dc76f6a6f1bb0bbaa566e00e57808bb9c4d00016c2235a6e9b2b6c35e",
-   "effects": [
-    {
-     "type": "barrage_hit_rule",
-     "rule": "regain_focus",
-     "hits": 2,
-     "scope": "one_barrage",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:39"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -26,7 +18,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.barrage.pinning_volley_blitz": {
    "text_sha256": "a5a5b99ead821058b7954042c3df4dab67fab8d0ad94a16daf6c42aee7bda516",
@@ -43,15 +35,7 @@
     "limit": "none",
     "group": "",
     "precondition": "at least two attacks in your Barrage hit the same creature",
-    "effects": [
-     {
-      "type": "barrage_hit_rule",
-      "rule": "pinning",
-      "hits": 2,
-      "scope": "same_creature_one_barrage",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:81"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -65,20 +49,12 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal": {
    "text_sha256": "19202742b3f8a362134bb5f2e4facd695d3203490179f52e642c65f2945ee529",
-   "effects": [
-    {
-     "type": "barrage_hit_rule",
-     "rule": "cascade",
-     "trigger": "critical_or_zero_hp",
-     "scope": "one_barrage",
-     "different_target": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:127"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -93,7 +69,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.barrage.court_of_falling_stars_martial_domain": {
    "text_sha256": "0bfe4c775d6ad98c05e4b3a23b2832940193c7ff8e8223c8af52ffb6b9a0f3bd",
@@ -143,14 +119,7 @@
     "group": "",
     "precondition": "",
     "martial_focus": true,
-    "effects": [
-     {
-      "type": "barrage_hit_rule",
-      "rule": "hammering",
-      "scope": "follow_up_only",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:40"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -165,7 +134,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot": {
    "text_sha256": "0c05e9821af0400695f0a8bc03cf37f72d99001ff1cb6944cd0e9174dd9ffff3",
@@ -182,14 +151,7 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "barrage_hit_rule",
-      "rule": "distracting",
-      "scope": "primary_only",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:46"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -204,7 +166,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

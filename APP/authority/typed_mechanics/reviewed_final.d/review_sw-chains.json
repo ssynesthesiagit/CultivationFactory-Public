@@ -604,11 +604,6 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "chains_crane_descent",
-       "distance_ft": 30,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:91"
-      },
-      {
        "type": "condition",
        "applies_to": "target",
        "flat": 0,
@@ -623,13 +618,7 @@
        "origin": "model_v2"
       }
      ],
-     "on_success": [
-      {
-       "type": "chains_crane_descent",
-       "distance_ft": 10,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:91"
-      }
-     ],
+     "on_success": [],
      "origin": "model_v2"
     }
    ],
@@ -1447,11 +1436,6 @@
      },
      "duration": "one_minute",
      "type": "condition"
-    },
-    {
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:118",
-     "type": "rider_inner_incarnation"
     }
    ],
    "options": null,
@@ -1486,7 +1470,8 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#world_devouring_maw": {
    "effects": [

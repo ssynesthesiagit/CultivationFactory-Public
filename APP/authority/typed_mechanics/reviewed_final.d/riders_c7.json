@@ -305,13 +305,6 @@
        "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3669"
       },
       {
-       "type": "thorn_bleeding",
-       "applies_to": "target",
-       "damage_type": "piercing",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3669"
-      },
-      {
        "type": "stop_movement",
        "applies_to": "target",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3669"
@@ -336,7 +329,7 @@
    "subpath_id": "tianxia.subpath.body.black_thorn_demon_body",
    "structure_source": "model_v2",
    "text_sha256": "0212b607298045ce35c062663cf1ad17c061d1abc6ad6ea71cdf4a8a9afbefb3",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.bone_monarch.feature.bone_armor": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -445,26 +438,14 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "bone_cocoon",
-     "dice": {
-      "count": 6,
-      "sides": 6
-     },
-     "damage_types": [
-      "piercing"
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:936"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "subpath_id": "tianxia.subpath.body.bone_monarch",
    "structure_source": "model_v2",
    "text_sha256": "9a290ec37825238d16b0bda06729ce4de3ed754edb7cc2d682397eda691e56da",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.bone_monarch.feature.unbroken_bones": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1295,19 +1276,15 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "refine_the_impure",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2664"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "subpath_id": "tianxia.subpath.body.five_viscera_immortal_furnace",
    "structure_source": "model_v2",
    "options": null,
-   "text_sha256": "bc8db296b9fdafdc24225d6f01358bf52700298ef7cc3e67ea313b22f562df1d"
+   "text_sha256": "bc8db296b9fdafdc24225d6f01358bf52700298ef7cc3e67ea313b22f562df1d",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.flesh_crucible.feature.titan_s_frame": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1349,10 +1326,6 @@
    },
    "effects": [
     {
-     "type": "flesh_frame_growth",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:21"
-    },
-    {
      "type": "state",
      "name": "titan_s_frame",
      "label": "Titan's Frame",
@@ -1367,7 +1340,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "options": null,
-   "text_sha256": "d066f6fcadce0ce1116b2731532253e4b39885e6fdfd29091673f91038b94cee"
+   "text_sha256": "d066f6fcadce0ce1116b2731532253e4b39885e6fdfd29091673f91038b94cee",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.flesh_crucible.feature.mountain_demon_might": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1409,10 +1383,6 @@
    },
    "effects": [
     {
-     "type": "flesh_frame_growth",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:55"
-    },
-    {
      "type": "state",
      "name": "mountain_demon_might",
      "label": "Mountain-Demon Might",
@@ -1448,7 +1418,7 @@
    "subpath_id": "tianxia.subpath.body.flesh_crucible",
    "structure_source": "model_v2",
    "text_sha256": "83050d611696593ce301539081bbe6e15cbd4c4c787d089f9c123439252d5172",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.flesh_crucible.feature.titanic_frame": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1920,10 +1890,6 @@
      "applies_to": "self",
      "keep": 1,
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1242"
-    },
-    {
-     "type": "golden_statue",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1242"
     }
    ],
    "provenance": {
@@ -1933,7 +1899,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "2c23081fabe7c0f4c4febb6eee02ce4e7358d82ffd4e1643d7531ceab13c4249",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.heaven_answering_adaptive_body.feature.flesh_remembers_pain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2383,12 +2349,7 @@
         },
         {
          "label": "Swing It to a Space Within 20 Feet",
-         "effects": [
-          {
-           "type": "chain_rotate",
-           "distance_ft": 20
-          }
-         ]
+         "effects": []
         }
        ],
        "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2578"
@@ -2468,7 +2429,7 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "821aaaef2a6210d68fa5a6a70e211421eed8b44d3b5a815437e6676de4f305a4",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.heaven_binding_chain_body.feature.guardian_chain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2859,12 +2820,6 @@
      "kind": "devouring_maw",
      "role": "regurgitate",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3534"
-    },
-    {
-     "type": "maw_regurgitate",
-     "mode": "creature",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3534",
-     "harmful": true
     }
    ],
    "provenance": {
@@ -2872,54 +2827,9 @@
    },
    "subpath_id": "tianxia.subpath.body.heaven_devouring_maw_body",
    "structure_source": "model_v2",
-   "options": [
-    {
-     "effects": [
-      {
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3534",
-       "harmful": true,
-       "mode": "creature",
-       "type": "maw_regurgitate"
-      }
-     ],
-     "label": "One Creature"
-    },
-    {
-     "area": {
-      "centered_on_self": true,
-      "explicit_harmful_recipients": "every_creature",
-      "printed_recipient_seal": {
-       "chosen": false,
-       "cues": {
-        "allies": false,
-        "choice": false,
-        "enemy": false,
-        "in_area": true,
-        "self": false
-       },
-       "inclusive": true,
-       "other_creatures": false,
-       "payload_scopes": {
-        "695ce1e27f039f670d6096b621848b6711a7467e3b158764d21c65b8007d029b": "all"
-       }
-      },
-      "shape": "line",
-      "size_ft": 30,
-      "width_ft": 5
-     },
-     "effects": [
-      {
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3534",
-       "harmful": true,
-       "mode": "line",
-       "type": "maw_regurgitate"
-      }
-     ],
-     "label": "Line"
-    }
-   ],
+   "options": null,
    "text_sha256": "1d3adff8ece4067713e2b8417c9d4f077993c94dd1bef556998bb1982b3209b4",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.heaven_devouring_maw_body.feature.swallow_the_technique": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3254,11 +3164,6 @@
      },
      "formula": "key_ability_modifier",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2498"
-    },
-    {
-     "type": "resonance_burst",
-     "only_if_zero": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2498"
     }
    ],
    "provenance": {
@@ -3267,7 +3172,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_thunder_drum_body",
    "structure_source": "model_v2",
    "text_sha256": "6d13860e75a11e5059fb850dc0a63c182b9e5f0835bd71bbf2eccb27989432b6",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.heaven_thunder_drum_body.feature.heaven_drum_circulation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3377,20 +3282,7 @@
        "type": "save",
        "ability": "con",
        "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2485",
-       "on_fail": [
-        {
-         "type": "echoing",
-         "dice": {
-          "count": 3,
-          "sides": 8
-         },
-         "damage_types": [
-          "thunder"
-         ],
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2485"
-        }
-       ],
+       "on_fail": [],
        "on_success": [
         {
          "type": "damage",
@@ -3422,7 +3314,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_thunder_drum_body",
    "structure_source": "model_v2",
    "text_sha256": "b4d984238b5cd667995d44608bd7542d9b9586ad227693d456fe3dc85c69f858",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.heaven_thunder_drum_body.feature.world_shaking_cadence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3513,11 +3405,6 @@
          "type": "lose_concentration",
          "applies_to": "target",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2519"
-        },
-        {
-         "type": "cadence_suppress_flight",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2519"
         }
        ],
        "on_success": [
@@ -3549,7 +3436,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_thunder_drum_body",
    "structure_source": "model_v2",
    "text_sha256": "cf76ad7397bca5e8593fa59565ac188602a994eb152f53f5bc8af1f1e17b8691",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.hundred_beast_scripture.feature.beast_scripture_initiate": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3745,10 +3632,6 @@
      "label": "Sovereign of Ten Thousand Beasts",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2338"
-    },
-    {
-     "type": "beast_sovereign",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2338"
     }
    ],
    "provenance": {
@@ -3757,7 +3640,8 @@
    "subpath_id": "tianxia.subpath.body.hundred_beast_scripture",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "93e6fcdc2778b4e4943f99171812e45961dfa05bf280f1146d06f559a1dad8db"
+   "text_sha256": "93e6fcdc2778b4e4943f99171812e45961dfa05bf280f1146d06f559a1dad8db",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.hundred_hand_battle_mandala.feature.four_hand_sequence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3944,13 +3828,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "circle_hand",
-     "harmful": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3092"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -3958,7 +3836,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "4811d34e5b72cc7089698b06dd096340552c452a87853cc80894b8563fdcb5fd",
-   "options": null
+   "options": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.hundred_hand_battle_mandala.feature.thousand_hand_incarnation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4007,10 +3886,6 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3108"
     },
     {
-     "type": "hundred_hands_fill",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3108"
-    },
-    {
      "type": "path_passive",
      "kind": "reach_bonus",
      "feet": 5,
@@ -4027,7 +3902,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "options": null,
-   "text_sha256": "f578c7cd9435d3df5479ccd7d83f3d2f9b7e18f2bc7bda0de77e99f67ded1375"
+   "text_sha256": "f578c7cd9435d3df5479ccd7d83f3d2f9b7e18f2bc7bda0de77e99f67ded1375",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.hundred_venom_body.feature.venom_furnace": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4097,12 +3973,7 @@
      "options": [
       {
        "label": "Use Venom Furnace",
-       "effects": [
-        {
-         "type": "venom_furnace",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2160"
-        }
-       ]
+       "effects": []
       }
      ],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2160"
@@ -4115,7 +3986,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "9a23fe5673e44712dc7ea7c62e878889f30dc97a823f8288efb0bd1003fdfc7c",
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.hundred_venom_body.feature.swallow_the_poison": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4170,11 +4042,6 @@
       "poison"
      ],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2172"
-    },
-    {
-     "type": "venom_adaptation",
-     "only_if_zero": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2172"
     }
    ],
    "provenance": {
@@ -4184,7 +4051,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "options": null,
-   "text_sha256": "61afbd6e5d014fae44e8a32491f8786337a7e6303a5e619d341436f2722bf44a"
+   "text_sha256": "61afbd6e5d014fae44e8a32491f8786337a7e6303a5e619d341436f2722bf44a",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.hundred_venom_body.feature.poisoned_body_poisoned_world": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4510,10 +4378,6 @@
      "applies_to": "self",
      "keep": 1,
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:163"
-    },
-    {
-     "type": "invincible_iron",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:163"
     }
    ],
    "provenance": {
@@ -4523,7 +4387,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c1b9418b6d11e43d95f83a37bfbe2bfea60ff7c1acc4842b84602a357336214c",
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.jigoku.feature.hell_tempered": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5056,13 +4921,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "jujutsu_throw",
-     "harmful": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:532"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5070,7 +4929,8 @@
    "structure_source": "model_v2",
    "text_sha256": "29476fe76500637ea5ffa41e89c086f70304b9de63ecfce5ec7364b3324b3240",
    "modifier": null,
-   "options": null
+   "options": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.jujutsu.feature.empty_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5835,17 +5695,6 @@
      "type": "half_damage",
      "applies_to": "self",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1361"
-    },
-    {
-     "type": "phase_flesh",
-     "dice": {
-      "count": 2,
-      "sides": 10
-     },
-     "damage_types": [
-      "force"
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1361"
     }
    ],
    "provenance": {
@@ -5855,7 +5704,8 @@
    "structure_source": "model_v2",
    "text_sha256": "316fbf70b60b6d1245015ad5390a6cfecbb0671dfbdef578edbfcc26433fe7da",
    "options": null,
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.kukishin.feature.soul_severance": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6042,10 +5892,6 @@
      ],
      "duration": "one_minute",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1433"
-    },
-    {
-     "type": "empty_world",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1433"
     }
    ],
    "provenance": {
@@ -6055,7 +5901,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "9d673a640c97881dfc0811454110e8c2e39c20a6ed158160d2b6014334f2f02b",
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.mantis_style.feature.mantis_hooks": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6284,13 +6131,7 @@
     "amount": 1,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_of_the_mantis",
-     "harmful": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:458"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -6299,7 +6140,7 @@
    "modifier": null,
    "text_sha256": "5971a237f868e376dd6fc33fb70c42bc31a702d86813ae0006527681933c00a7",
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.mantis_style.feature.death_of_a_thousand_cuts": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6631,11 +6472,6 @@
          "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2375",
          "on_hit_bonus": null,
          "type": "extra_damage"
-        },
-        {
-         "amount": 1,
-         "expires_on": "START_OF_SELF_NEXT_TURN",
-         "type": "ac_against"
         }
        ],
        "label": "+1 AC against it"
@@ -6652,7 +6488,7 @@
    "modifier": null,
    "text_sha256": "c5f739b52d58e6f23f31312808c5e668c84eeac0cbca0611ecd4863b1985c4f3",
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.nine_star_meridian_body.feature.orbital_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6709,12 +6545,6 @@
      "distance_ft": 10,
      "no_opportunity_attacks": true,
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2390"
-    },
-    {
-     "type": "orbital_step",
-     "feet": 15,
-     "only_if_zero": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2390"
     }
    ],
    "provenance": {
@@ -6724,7 +6554,8 @@
    "structure_source": "model_v2",
    "text_sha256": "0b394870021bf12572b847bd81858e0aa9f391a9b6a20ac6fe9af3adefa92cde",
    "modifier": null,
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.nine_star_meridian_body.feature.falling_star_descent": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -7445,17 +7276,6 @@
      "applies_to": "self",
      "keep": 1,
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1550"
-    },
-    {
-     "type": "crimson_oni",
-     "dice": {
-      "count": 3,
-      "sides": 6
-     },
-     "damage_types": [
-      "necrotic"
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1550"
     }
    ],
    "provenance": {
@@ -7465,7 +7285,8 @@
    "structure_source": "model_v2",
    "text_sha256": "3c495be6cbd5e3b9c7a3414132f5966bba7f76f7adc0352efc0ebc1cb9502d33",
    "modifier": null,
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.phoenix_rebirth_body.feature.cinder_blood": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -7711,10 +7532,6 @@
      "applies_to": "self",
      "keep": 1,
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3190"
-    },
-    {
-     "type": "rebirth_from_cinders",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3190"
     }
    ],
    "provenance": {
@@ -7725,7 +7542,7 @@
    "text_sha256": "e00d1b418408c9c1e6f8ccd668a9e23196bfe306b586de5f5c65a4a9c1656d36",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.returning_heaven_momentum_body.feature.store_the_collision": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -7783,11 +7600,6 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1800"
     },
     {
-     "type": "momentum_gain",
-     "only_if_zero": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1800"
-    },
-    {
      "type": "path_passive",
      "kind": "momentum",
      "role": "store",
@@ -7801,7 +7613,8 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "b6d0ba798b1b0e9b49e2ce82a6b28aff3d8a776d1dddb595207b30fe1682ed7c",
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.returning_heaven_momentum_body.feature.avalanche_meridian_circuit": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -8603,10 +8416,6 @@
      "resource_id": "resource:core.stamina",
      "flat": 0,
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3008"
-    },
-    {
-     "type": "serpent_follow",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3008"
     }
    ],
    "provenance": {
@@ -8616,7 +8425,8 @@
    "structure_source": "model_v2",
    "text_sha256": "73454f92b852105e7b3b7bf70dfc4155b293a7b3ed27fb88b8879f62f384fa87",
    "modifier": null,
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.seven_coiled_serpent_spine.feature.seventh_coil_heaven_swallowing_serpent": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -8822,10 +8632,6 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1156"
     },
     {
-     "type": "vanishing_flesh",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1156"
-    },
-    {
      "roll_target": {
       "kind": "check",
       "checks": [
@@ -8855,7 +8661,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "9fcb2f66ef892f0de2193b7bc4b8544993d65e149d6cc6a69e0ed2ad1cd70bc9",
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.sky_treading_tendon_school.feature.thousand_mile_legs": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -9044,12 +8851,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "pursuit_without_horizon",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1741"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -9058,7 +8860,7 @@
    "modifier": null,
    "text_sha256": "6d81e557143c34f63bea4c1fde7a65803a0a3271c68292cb725a8caf39069072",
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.still_water_draw_body.feature.drawn_from_stillness": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -9262,13 +9064,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "heaven_divided",
-     "range_ft": 120,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2774"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -9276,7 +9072,8 @@
    "structure_source": "model_v2",
    "text_sha256": "e179bbb14c65ad0f1f1fbfa2c3f8fa463ad428b3ccf04666f8c7030dbecaa3a1",
    "modifier": null,
-   "options": null
+   "options": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.stone_fist.feature.breaking_fist": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -9567,12 +9364,7 @@
      "options": [
       {
        "label": "Break the Guard",
-       "effects": [
-        {
-         "type": "break_the_guard",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:216"
-        }
-       ]
+       "effects": []
       }
      ],
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:216"
@@ -9585,7 +9377,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "e6447043f319f68e420efed6437853e39d5d82453cea1e13c92c8d876fd52a9f",
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.stone_fist.feature.heaven_cracking_blow": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -9629,10 +9422,6 @@
      ],
      "limit": "fight",
      "effects": [
-      {
-       "type": "heaven_cracking",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:250"
-      },
       {
        "type": "save",
        "ability": "str",
@@ -9685,7 +9474,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "2027675c2b0e2ce1a11dd7859218dd8b87eff2dd20d04b8ada197c5273585e8d",
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.stone_fist.feature.earth_shattering_fist": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -10335,12 +10125,7 @@
        1
       ]
      ],
-     "effects": [
-      {
-       "type": "parasite_strike",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3740"
-      }
-     ],
+     "effects": [],
      "options": [
       {
        "label": "Infesting Strike",
@@ -10358,7 +10143,7 @@
    "modifier": null,
    "text_sha256": "d91f8c0b6bcb3967615977b0699227cfe2ac7fd2e20bd0ecc1bfa1f8b92b2f2f",
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.gnawing_infestation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -10506,10 +10291,6 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3765"
     },
     {
-     "type": "brood_swap",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3765"
-    },
-    {
      "type": "path_passive",
      "kind": "parasite",
      "role": "substitution",
@@ -10523,7 +10304,8 @@
    "structure_source": "model_v2",
    "text_sha256": "795db8ca7f5911f3039bd71a86ced62ca426a3fd619fd57e055be2fb39e729f0",
    "modifier": null,
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.ten_thousand_worm_demon_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -10755,10 +10537,6 @@
      "applies_to": "self",
      "formula": "pb",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3411"
-    },
-    {
-     "type": "eye_beneath",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3411"
     }
    ],
    "provenance": {
@@ -10769,7 +10547,7 @@
    "text_sha256": "aff50af4f15fdcf14e8b90ccde326cbc4b29063f3db6b2c68585fd70c4977640",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.thousand_eyed_calamity_body.feature.hundred_eyes_open": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -10811,10 +10589,6 @@
    },
    "effects": [
     {
-     "type": "hundred_eyes_answer",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3432"
-    },
-    {
      "type": "path_passive",
      "kind": "calamity",
      "role": "hundred",
@@ -10829,7 +10603,8 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "e8c2cda88b460cacba9a4f4a4151dd4b62d11bae31f8c70b6baeddcba6673d35",
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.thousand_eyed_calamity_body.feature.thousand_eyed_revelation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -11248,13 +11023,7 @@
     "amount": 1,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "closed_gate",
-     "radius_ft": 30,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1929"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -11262,7 +11031,8 @@
    "structure_source": "model_v2",
    "text_sha256": "9e85812a3cbaa4fb42d37e39861812c868b6ac4520d0043793dc34a63f46b26d",
    "modifier": null,
-   "options": null
+   "options": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.white_elephant_sovereign_body.feature.sovereign_frame": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -11445,10 +11215,6 @@
    },
    "effects": [
     {
-     "type": "sovereign_size",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3334"
-    },
-    {
      "type": "path_passive",
      "kind": "elephant",
      "role": "mountain",
@@ -11472,7 +11238,7 @@
    "text_sha256": "2b49ead41642f4b7b7bbc590e0d2e775b93cd81383ee1075c59a97a542c13a14",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.white_elephant_sovereign_body.feature.world_bearing_elephant_king": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -11766,12 +11532,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "one_legged_guard",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1991"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -11780,7 +11541,7 @@
    "options": null,
    "text_sha256": "c4ca8555ff93df3f6a290a26c79f81f85427e8e25ed8202b27a0e2c212eb8c09",
    "modifier": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.moon_over_the_reed_sea": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -11825,18 +11586,6 @@
    },
    "effects": [
     {
-     "type": "moon_over_the_reed_sea",
-     "dice": {
-      "count": 10,
-      "sides": 8
-     },
-     "damage_types": [
-      "slashing",
-      "force"
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2041"
-    },
-    {
      "type": "path_passive",
      "kind": "reach_bonus",
      "feet": 5,
@@ -11855,7 +11604,8 @@
    "structure_source": "model_v2",
    "text_sha256": "c4ca907df18ce76b60bb513901728907248503bacbcc0cd344cda33bb58f282a",
    "modifier": null,
-   "options": null
+   "options": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.yamabushi.feature.avatar_of_the_mountain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

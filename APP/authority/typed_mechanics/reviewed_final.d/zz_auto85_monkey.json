@@ -165,14 +165,6 @@
      },
      "formula": "key+cl",
      "on": "reducing damage"
-    },
-    {
-     "type": "monkey_moon",
-     "menu": "monkey_catches_the_moon",
-     "name": "Monkey Catches the Moon",
-     "optional": true,
-     "effects_by_option": {},
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:86"
     }
    ],
    "text_sha256": "f06688712260d15b0ca45563663d8044d1b23a8b127de06e25c3e9f19dde1134",

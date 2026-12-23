@@ -29,13 +29,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "far_sight_analysis",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:70"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -44,7 +38,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "5c9651f979c75d0a21671454b4849a1214458d810ff79b2bd50ef1ef964f7f21",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#persistent_analysis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -74,13 +68,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "persistent_analysis",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:59"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -89,7 +77,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a79af3008944fa3ded094741341f85fa876667abaeca448a890fb1c8238e91e7",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#greater_stalker": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -119,13 +107,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "greater_stalker",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:113"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -134,7 +116,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "e5f71b6e2f853078d6f56e74e4ac1b5abd4b13f09e3d1a74aa4c4783888894aa",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#assault_analysis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -164,13 +146,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "assault_analysis",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:52"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -179,7 +155,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "08a9b04c96fa5b41572bdf9dc253a7edd2cda5f3b05abf2bbf33a6ed6c317e00",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#sabotage_mobility": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -209,13 +185,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "sabotage_mobility",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:61"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -224,7 +194,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "6a03e8aed79ca413768eb6319ae5c92d2329a1c27c4824e14ddbeea23909f253",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#prognosis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -254,13 +224,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "prognosis",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:60"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -269,7 +233,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "42d9adca130b19aba153a82b7b394636e779fa705bcddadd592760a4aaa81166",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.shifty_poisoner_120_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -302,13 +266,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "shifty_poisoner",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:90"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -317,7 +275,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a842ae3eb273af5fcff469f419ab6048c9b876e0af44092c0b436e0ae0a6ce65",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#discern_illusions": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -350,20 +308,15 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "discern_illusions",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:106"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "d73df8b8e7c12ef4a40e78b825c5efc76426b783ba8cd5a566690fe10a7e3244"
+   "text_sha256": "d73df8b8e7c12ef4a40e78b825c5efc76426b783ba8cd5a566690fe10a7e3244",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#worthy_opponent": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -393,13 +346,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "worthy_opponent",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:63"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -407,7 +354,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "09bbebb033a3baa3471c11750296888936a6e607dc4be072238223614fbdaa56",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#folklorist": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -440,12 +387,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "folklorist"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -454,7 +396,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "b462b72aeef1673d1ebd4103348d7965e437c9686c4de77b662be331731406f9",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#social_engineering": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -486,12 +428,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "social_engineering"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -500,7 +437,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "835ca56b7b00b26f242a11f500571b1afd386d8da6ca8a574d7f0a25b4b101ff",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#biological_insight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -532,12 +469,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "biological_insight"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -546,7 +478,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "161304b9346ba85b8984808205daa3082b457b9498a87edc6feb481ae204ef35",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#discern_tells": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -578,12 +510,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "discern_tells"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -591,7 +518,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "222a5b68d53e85f80036e51a964eaa51cc74ca845f2e913a01cef8770bba1dbf",
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#detect_surface_thoughts": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -628,13 +556,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_surface_thoughts",
-     "harmful": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:103"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -642,7 +564,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "08d355955e6e906b442925b4879d9ee78d252c81d97750fd4762070deab1e23a",
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.unblinking_phantom_omniscience_sovereign_hidden_eye_incarnation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -893,18 +816,15 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_vanish"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "5b2ac402ca6a81a386abe8a5af935b11f80b2603d1bd4c497fc87ba82848fb2d"
+   "text_sha256": "5b2ac402ca6a81a386abe8a5af935b11f80b2603d1bd4c497fc87ba82848fb2d",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -936,12 +856,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "uncanny_stalker"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -949,7 +864,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "006532f552bb77548d68e8ef1927e14988fc06b925ae882ad3750e1de1366c40"
+   "text_sha256": "006532f552bb77548d68e8ef1927e14988fc06b925ae882ad3750e1de1366c40",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_THE_HIDDEN_EYE_FAST_STEALTH": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -982,12 +898,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "fast_stealth"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -996,7 +907,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c6767cd56ccf5f3de9948c89ec41b53d3b0385c035bf7f2b1be44734a0ce598d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.keen_observation_sudden_acuity": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1028,12 +939,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "sudden_acuity"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1042,7 +948,7 @@
    "structure_source": "model_v2",
    "text_sha256": "7407341efa4769e724d8b64c6f888157710adfd346c0feac07a5ec519eab68ab",
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#modify_characteristics": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1072,13 +978,7 @@
     "amount": 1,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "modify_characteristics",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:132"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1087,7 +987,7 @@
    "structure_source": "model_v2",
    "text_sha256": "2f25216aee04b029879c4f082a3fe38a28c813fbca91814f8bf198b7621707b1",
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#thorough_analysis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1117,13 +1017,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "thorough_analysis",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:62"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1132,7 +1026,7 @@
    "structure_source": "model_v2",
    "text_sha256": "94b1e935c98edf5114a1c0f4bac58559041b8b9f1a79ba26ce1c97b0968c3b73",
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#thousand_lantern_sweep": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1175,19 +1069,15 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_lantern_search",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:134"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "809831f989da867cdaa8d5d6443d15e25903f4599836e908e6c9f05e52bf3c00"
+   "text_sha256": "809831f989da867cdaa8d5d6443d15e25903f4599836e908e6c9f05e52bf3c00",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_hidden_eye.cooperative_perception_expend_focus_60_ft_1_hour": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1220,20 +1110,15 @@
     "amount": 1,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "eye_rider_rule",
-     "kind": "cooperative_perception",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:66"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "bcaaabe980345fdbe105d23034d00ed03fe447380629012f9172b4525884551b"
+   "text_sha256": "bcaaabe980345fdbe105d23034d00ed03fe447380629012f9172b4525884551b",
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

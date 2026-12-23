@@ -878,11 +878,7 @@
   "tianxia.talent.puppetry.core_stagecraft_substitutions#core_stagecraft": {
    "text_sha256": "49be8fe9a529461ec6fb75f8f95876804a0f59db39fa093fccac67d8d8472775",
    "modifier": null,
-   "effects": [
-    {
-     "type": "vessel_swap"
-    }
-   ],
+   "effects": [],
    "cost": [
     [
      {
@@ -917,7 +913,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_ILLUSION_CREATE_FIGMENT": {
    "text_sha256": "082bcb0a2ff367cdad69bebce323e5a36f2d42cc92c00c308e0c35c76595cca3",
@@ -1133,15 +1130,6 @@
    "effects": [],
    "options": [
     {
-     "label": "Best fit",
-     "effects": [
-      {
-       "type": "banner_order",
-       "order": "auto"
-      }
-     ]
-    },
-    {
      "label": "Reposition",
      "effects": [
       {
@@ -1206,24 +1194,6 @@
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2312"
       }
      ]
-    },
-    {
-     "label": "Remember Courage",
-     "effects": [
-      {
-       "type": "banner_order",
-       "order": "courage"
-      }
-     ]
-    },
-    {
-     "label": "Shift the Standard",
-     "effects": [
-      {
-       "type": "banner_order",
-       "order": "shift"
-      }
-     ]
     }
    ],
    "activation": {
@@ -1250,7 +1220,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.banner_cultivator.feature.imperial_standard_of_heaven": {
    "text_sha256": "ddf912f60ef01a6ff6bb9b350ded2f2ecf6ace90ffca5342ff3e69bea5886009",
@@ -1344,9 +1315,6 @@
      "type": "hold_at_1hp",
      "applies_to": "self",
      "keep": 1
-    },
-    {
-     "type": "vessel_spare"
     }
    ],
    "cost": [
@@ -1372,7 +1340,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.trap.core_rigging_arts#interlocking_lattice": {
    "text_sha256": "e427ab4a8a7433bd00c7a6c82fb302fbcbc4f3a6abe3a27618c569b310a1f67e",

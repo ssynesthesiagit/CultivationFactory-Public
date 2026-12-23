@@ -144,13 +144,7 @@
     "limit": "none",
     "group": "Counter",
     "precondition": "",
-    "effects": [
-     {
-      "type": "retribution_set_up",
-      "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/56_retribution.md:51"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -169,7 +163,7 @@
    },
    "target": null,
    "coverage": "CORE_WITH_RIDERS",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

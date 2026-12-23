@@ -3,12 +3,7 @@
  "mechanics": {
   "tianxia.subpath.qi.riverway_cultivator.feature.flowing_passage": {
    "text_sha256": "57a3f11925ba2d0373377a5611fbed9764f2982ef57882d67dcfa342e709f946",
-   "effects": [
-    {
-     "type": "riverway_passage",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2697"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "options": null,
    "area": null,
@@ -38,7 +33,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

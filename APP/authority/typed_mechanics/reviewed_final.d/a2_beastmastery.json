@@ -2,12 +2,7 @@
  "mechanics": {
   "tianxia.talent.beastmastery.steady_handler_focus": {
    "text_sha256": "2fc93326599bfd7ab45141ff11be2665e8cf8ca075b18dd767e789f7944440c9",
-   "effects": [
-    {
-     "type": "beastmastery_steady_handler",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:62"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -21,7 +16,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.beastmastery.focusing_connection_bonus_action": {
    "text_sha256": "7d7837b14055c4fbfaacee8fee56de768ce07b6ce9965eb9f05db49e81eb1e09",

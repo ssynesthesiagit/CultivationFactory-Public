@@ -74,18 +74,13 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "guardian_patrol",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:36"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "926484b0dc58d8196a1a9112696f6f3143f5c36f6bc1d3ff5b0b5e93aa93240d"
+   "text_sha256": "926484b0dc58d8196a1a9112696f6f3143f5c36f6bc1d3ff5b0b5e93aa93240d",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.brute.brutal_manhandle_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

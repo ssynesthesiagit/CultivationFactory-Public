@@ -63,13 +63,7 @@
     "group": "",
     "precondition": "Impact pushes a creature into another creature",
     "extra_cp": 2,
-    "effects": [
-     {
-      "type": "force_marker",
-      "augment": "cascading_collision",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:77"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -907,11 +901,6 @@
        }
       ],
       "on_success": []
-     },
-     {
-      "type": "force_marker",
-      "augment": "hammerfall",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:52"
      }
     ]
    },
@@ -1616,15 +1605,6 @@
       }
      },
      "type": "advantage"
-    },
-    {
-     "applies_to": "self",
-     "duration": {
-      "amount": 1,
-      "kind": "minutes"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:117",
-     "type": "force_bracing_barriers"
     }
    ],
    "options": null,
@@ -2433,13 +2413,7 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.force.sundering_pressure_impact_augment_1_cp": {
-   "effects": [
-    {
-     "type": "force_sundering",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:53",
-     "deferred": true
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -2454,12 +2428,7 @@
     "group": "",
     "precondition": "",
     "extra_cp": 1,
-    "effects": [
-     {
-      "type": "force_sundering",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:53"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -2485,7 +2454,7 @@
    },
    "target": null,
    "text_sha256": "476acbcf39888aaee65b6af5fbc6b58ef9b979db8c301910c38601f93f8014ec",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

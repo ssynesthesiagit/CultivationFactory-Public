@@ -821,8 +821,6 @@ def map_zones(engine: Any) -> list[ZoneState]:
             persisted = engine.state.zones.get(zone.zone_id)
             if persisted is not None:
                 zone.per_turn_triggered = copy.deepcopy(persisted.per_turn_triggered)
-            if zone.trigger_profile.get("triggers"):
-                _restore_legacy_map_usage(engine, zone)
         return cached
     rows = (getattr(engine, "battlefield_document", None) or {}).get("map_terrain") or []
     terrains = terrain_rules().get("terrains") or {}
@@ -849,21 +847,7 @@ def map_zones(engine: Any) -> list[ZoneState]:
                              "numbers": {"save_dc": int(row.get("save_dc") or 13), "pb": int(row.get("pb") or 2), "cl": 1}},
         ))
     engine.__dict__["_map_zones"] = cached
-    for zone in cached:
-        if zone.trigger_profile.get("triggers"):
-            _restore_legacy_map_usage(engine, zone)
     return cached
-
-
-def _restore_legacy_map_usage(engine: Any, zone: ZoneState) -> None:
-    """Restore current-turn map hazards from pre-snapshot PASSIVE_TRIGGERED events."""
-    trigger_id = f"{zone.zone_id}:terrain"
-    turn_started_at = max((i for i, event in enumerate(engine.events)
-                           if event.event_type == "TURN_STARTED"), default=-1)
-    for event in engine.events[turn_started_at + 1:]:
-        if event.event_type == "PASSIVE_TRIGGERED" and event.payload.get("zone_id") == zone.zone_id:
-            for creature_id in event.target_ids:
-                zone.per_turn_triggered[f"{trigger_id}:{creature_id}"] = _turn_key(engine)
 
 
 def _marked_by_owner(zone: ZoneState, actor: ActorState, mark: str) -> bool:

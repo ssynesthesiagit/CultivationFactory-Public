@@ -1804,15 +1804,6 @@
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:49",
        "origin": "model_v2"
-      },
-      {
-       "type": "sand_bury",
-       "applies_to": "target",
-       "only_in": [
-        "deep"
-       ],
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:49"
       }
      ],
      "on_success": [],
@@ -1843,89 +1834,11 @@
     "text": "One creature standing on Sand Terrain you control"
    },
    "text_sha256": "87f121a25244aece24db7ee658abf6b48de953fa5c565b39c7509556a1c8e5d9",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#sand_needle_volley": {
    "min_cl": 5,
-   "effects": [
-    {
-     "type": "sand_nearby_targets",
-     "count": 3,
-     "range_ft": 90,
-     "hostile_only": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:68",
-     "applies_to": "target",
-     "harmful": true,
-     "effects": [
-      {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 3,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "piercing"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:68",
-         "origin": "model_v2",
-         "dice_by_cl": [
-          [
-           1,
-           9,
-           3,
-           8
-          ],
-          [
-           10,
-           20,
-           5,
-           8
-          ]
-         ]
-        },
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -10,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "until_start_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:68",
-         "origin": "model_v2"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "origin": "model_v2"
-        }
-       ],
-       "origin": "model_v2"
-      }
-     ],
-     "near_sand_ft": 10
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1957,7 +1870,8 @@
    "target": {
     "text": "up to 3 enemies within 10 feet of Sand Terrain"
    },
-   "text_sha256": "be791b737105a76e53c98141bddc15fcf175ef65ce8613bdfa7b56371aa3cff0"
+   "text_sha256": "be791b737105a76e53c98141bddc15fcf175ef65ce8613bdfa7b56371aa3cff0",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sand.sand_sovereign_incarnation_desert_architect_apex": {
    "min_cl": 15,

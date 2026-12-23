@@ -1793,16 +1793,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.sovereign_ruin_arts#sever_the_mountain_s_memory": {
-   "effects": [
-    {
-     "type": "unmaking_object_check",
-     "dice": {
-      "count": 24,
-      "sides": 10
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:114"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1834,7 +1825,8 @@
    "target": {
     "text": "One gate, wall section, fortress barrier, bridge support, or mountain seal"
    },
-   "text_sha256": "063821a9cec3404ce20c98efe565e78fd52854d50ffe3d21817c95fb84d73428"
+   "text_sha256": "063821a9cec3404ce20c98efe565e78fd52854d50ffe3d21817c95fb84d73428",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#shred_the_temporary_shape": {
    "effects": [
@@ -2236,23 +2228,6 @@
      ]
     },
     {
-     "type": "if_unmaking_weakened",
-     "effects": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 6,
-        "sides": 10
-       },
-       "damage_types": [
-        "force"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:120"
-      }
-     ]
-    },
-    {
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
@@ -2386,7 +2361,8 @@
    "target": {
     "text": "One creature, Barrier, Construct, Formation node, or vessel"
    },
-   "text_sha256": "f5be9c06ff76e7f1f8bb6980ef2740c07911736804bde5ae62c4c494d455604b"
+   "text_sha256": "f5be9c06ff76e7f1f8bb6980ef2740c07911736804bde5ae62c4c494d455604b",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

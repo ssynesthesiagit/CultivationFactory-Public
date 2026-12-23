@@ -8,6 +8,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   weapon          true: only a weapon or unarmed attack
   of              only these abilities (mechanic ids; a base ability stands for its options too), or "weapon",
                   "unarmed", "shove", "grapple", "paired_strike" (the other weapon's answer)
+  with            a weapon that is any of these: a property it has ("finesse", "light"), a damage type it deals
   aspects         only techniques of these Aspects ("tianxia.aspect.sabers")
   scoped          true: only the kinds of technique the owner's Foundation names (its pool row's "scope")
   melee           true: not a ranged attack
@@ -130,6 +131,11 @@ def _hits(engine: Any, actor: Any, subject: Any, of: list[str] | None) -> int:
     return count
 
 
+def _weapon_words(typed: dict[str, Any]) -> set[str]:
+    weapon = typed.get("weapon") or {}
+    return {word.strip().lower() for word in [*str(weapon.get("properties") or "").split(","), *(weapon.get("damage_types") or ())]}
+
+
 def _names(typed: dict[str, Any]) -> set[Any]:
     from .typed_reactions import _source_attack_kinds
 
@@ -200,13 +206,14 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     for limit, who in (("within_ft", subject), ("by_within_ft", actor)):
         if line.get(limit) and engine._distance_actor_to_actor(owner, who) > line[limit]:
             return False
-    if any(line.get(limit) for limit in ("weapon", "scoped", "of", "aspects")):
+    if any(line.get(limit) for limit in ("weapon", "scoped", "of", "aspects", "with")):
         from .typed_reactions import _source_attack_kinds, _typed
 
         typed = _typed(engine, event.get("source_id"))
         attack = WEAPON_ATTACKS & _source_attack_kinds(typed)
         wanted = scope(engine, owner)
         if line.get("weapon") and not attack or line.get("aspects") and typed.get("aspect") not in line["aspects"] \
+                or line.get("with") and not _weapon_words(typed) & set(line["with"]) \
                 or line.get("of") and not _names(typed) & set(line["of"]) \
                 or line.get("scoped") and not (wanted.get("weapon") and attack or typed.get("aspect") in wanted["aspects"]):
             return False

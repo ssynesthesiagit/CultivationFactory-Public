@@ -495,42 +495,6 @@
      ]
     },
     {
-     "label": "Character of Mend",
-     "target": {
-      "text": "One willing creature"
-     },
-     "effects": [
-      {
-       "type": "qi_character_mend",
-       "applies_to": "ally",
-       "dice": {
-        "count": 1,
-        "sides": 8
-       },
-       "dice_by_cl": [
-        [
-         1,
-         10,
-         1,
-         8
-        ],
-        [
-         11,
-         16,
-         2,
-         8
-        ],
-        [
-         17,
-         20,
-         3,
-         8
-        ]
-       ]
-      }
-     ]
-    },
-    {
      "label": "Character of Shield",
      "target": {
       "text": "One willing creature"
@@ -562,10 +526,6 @@
        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9641"
       }
      ]
-    },
-    {
-     "label": "Character of Light",
-     "effects": []
     }
    ],
    "area": null,

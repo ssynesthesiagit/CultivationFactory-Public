@@ -3,13 +3,7 @@
  "mechanics": {
   "tianxia.talent.athletics.tumbling_recovery_capoeira_spin_technique#capoeira_spin": {
    "text_sha256": "9a15522e0a755a25ce8e3968b8a592e7f77578f4344b96474cc76d2e6b66b5a9",
-   "effects": [
-    {
-     "type": "capoeira_spin",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:58"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -22,7 +16,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.athletics.scale_foe_close_quarters_technique#close_quarters_training": {
    "text_sha256": "b5f6e61e4a824837df5e8f441cab5088f74df944a2a55fe8e43fa861e6920603",
@@ -581,12 +575,7 @@
    ]
   },
   "TAL_FLOWING_RIVER_TURNING_GUARD": {
-   "effects": [
-    {
-     "type": "river_second_pass",
-     "kind": "turning_guard"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -602,7 +591,7 @@
    "text_sha256": "8cd922cc823b171e218c27d74da6e337841b46ea36b27944a2598fceddccfd1d",
    "modifier": null,
    "options": [],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip": {
    "text_sha256": "c4703bdde872987e3e9712da689b0a8b08f7fe820008890ff8f6fda34d6ee212",
