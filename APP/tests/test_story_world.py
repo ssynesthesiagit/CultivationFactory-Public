@@ -1,7 +1,7 @@
 """The Story: what the game master records stays in the world, and the dice decide who lives."""
 import pytest
 
-from story import book, dao, gm, models, mortal, table, trial
+from story import book, dao, days, gm, mind, models, mortal, standing, table, trial
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -12,8 +12,11 @@ def play(tmp_path, monkeypatch):
     script, prompts = [], []
 
     def ask(model, system, talk, on_text=None, **_):
-        if talk[-1].startswith(gm.OFFER[:60]) and str(script[0]).split(" ")[0] not in gm.OFFERS:
-            return ""  # choices are scripted only where a test looks at them
+        coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
+        if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
+            return ""
+        if "\nFACES |" in talk[-1] and coming not in ("BEGAN", "PAST", "FACES"):
+            raise OSError
         prompts.append("\n".join(talk))
         answer = script.pop(0)
         if isinstance(answer, Exception):
@@ -22,11 +25,13 @@ def play(tmp_path, monkeypatch):
             on_text(answer)
         return answer
 
-    def no_embedding(self, texts):
+    def no_embedding(self, texts, patience=0):
         raise OSError
 
     monkeypatch.setattr(models, "ask", ask)
+    monkeypatch.setattr(models, "ahead", lambda *_: None)
     monkeypatch.setattr(table.Table, "_embed", no_embedding)
+    monkeypatch.setattr(days, "OFTEN", 0)  # dealings before the player only where a test wants them
 
     class Play:
         game = table.Table(tmp_path)
@@ -66,13 +71,14 @@ def test_what_is_recorded_is_still_there_after_a_restart(play, tmp_path):
     who = play.born()
     purse = play.game.world.thing(who["player"])["data"]["coin"]
     play.act(who, "Wen Tao sells you a bell.", "TIME | 2 hours\nCOIN | you | -1 CC | a bell\nPERSON | Wen Tao | bell seller, blind in one eye | sells stolen bells | here\n"
-                                               "ITEM | cracked bell | rings flat | you\nFACT | Wen Tao | knows every barge by its sound\nPROMISE | you | bring Wen Tao his brother's letter | dawn")
+                                               "ITEM | cracked bell | rings flat | you\nFACT | Wen Tao | knows every barge by its sound\nFACT | Wen Tao | a bell seller who is blind in one eye\nPROMISE | you | bring Wen Tao his brother's letter | dawn")
     again = table.Table(tmp_path)
     seen = again.view(who["party"], who["player"])
     wen = next(one for one in seen["known"] if one["name"] == "Wen Tao")
     assert wen["facts"] == ["knows every barge by its sound"] and wen["here"] and "stolen" not in str(seen["known"])
     assert "cracked bell" in [item["name"] for item in seen["you"]["items"]] and seen["you"]["coin"] == purse - 1
-    prompt = gm.Scene(again.world, who["party"], who["player"]).records("I look for the bell seller.", None)
+    scene = gm.Scene(again.world, who["party"], who["player"])
+    prompt = scene.page(None) + scene.brought("I look for the bell seller.", None)
     assert "Wen Tao" in prompt and "sells stolen bells" in prompt and "brother's letter" in prompt
 
 
@@ -122,7 +128,8 @@ def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(pla
     assert all(sum(answer in truth for answer in block) == 1 for block in book.mysteries()[page])
     again = table.Table(tmp_path)
     assert again.world.setting("truths")[page] == truth
-    prompt = gm.Scene(again.world, who["party"], who["player"]).records("Is the Emperor on the Dragon Throne still alive?", None)
+    scene = gm.Scene(again.world, who["party"], who["player"])
+    prompt = scene.page(None) + scene.brought("Is the Emperor on the Dragon Throne still alive?", None)
     assert f"Secret: {truth}" in prompt and not [one for block in book.mysteries()[page] for one in block if one in prompt.replace(truth, "")]
     assert truth not in str(again.view(who["party"], who["player"]))
 
@@ -200,3 +207,175 @@ def test_a_dao_offers_a_choice_calls_its_shadow_and_changes_after_a_night(play):
     seen = play.act(who, "They burn.", "TIME | 1 minute", text="I bar it.")
     seen = play.act(who, "DAO | You hold on after it is dead. | You barred the gate.", "Morning.", "TIME | 1 minute", kind="sleep", text="")
     assert "I bar it." in play.asked[-3] and (seen["you"]["dao"], seen["you"]["wrong"]) == ("You hold on after it is dead.", True)
+
+
+def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | wants his boat back | here")
+    before = play.game.world.named("Old Shen", "person")["data"]
+    assert len(before["older"]) == 6  # sixty: two years as a child, one young, two grown, and something lately
+    monkeypatch.setattr(mind, "like", lambda being: [[0.0] * 4, [0.0, 0.0, 0.0, 99.0], [0.0] * 4])  # stubborn, before the weak
+    play.act(who, "Old Shen sits down in the boat.", "TIME | 1 minute", text="I wave to Shen.")
+    assert "Old Shen has a will of their own. Without being asked they refuse" in play.asked[-2] and before["older"][0] in play.asked[-2]
+    assert play.game.world.named("Old Shen", "person")["data"]["being"] != before["being"]  # it has become part of who they are
+
+
+def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_about(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | Mei | a cook, thirty | | here")
+    world = play.game.world
+    monkeypatch.setattr(mind, "like", lambda being: [[0.0] * 4] * 3)
+    for way, told in ((3, True), (1, False)):  # what is refused is talked about, what is given way to is not
+        monkeypatch.setattr(mind, "pick", lambda own, everybody: way)
+        before = world.one("SELECT coalesce(max(id), 0) AS id FROM event")["id"]
+        with world.saving():
+            world.set("clock", world.now + 9 * 1440)
+        play.act(who, "Rain.", "TIME | 5 minutes")  # the game master is asked nothing more
+        since = world.rows("SELECT e.* FROM event e JOIN part p ON p.event=e.id WHERE e.id>? GROUP BY e.id HAVING count(*)=2", before)
+        assert len(since) == 9 * days.MEETINGS and {row["reach"] for row in since} == {"town" if told else "here"}
+        assert bool(world.news(world.thing(who["player"]), 60)) and any(row["text"] in {one["text"] for one in world.news(world.thing(who["player"]), 60)} for row in since) is told
+    assert not [one for one in play.game.view(who["party"], who["player"])["known"] if one["events"]]
+    shown = {sign for signs in book.signs().values() for sign in signs} & {row["text"] for row in world.rows("SELECT text FROM event")}
+    assert shown  # something that is secretly true has shown itself in 18 days
+
+
+def test_a_spirit_keeps_to_its_rules_and_the_player_sees_what_it_does(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here")
+    world = play.game.world
+    here, spirit = world.thing(who["player"])["place"], next(one for one in world.things("kind='person'") if "spirit" in one["data"])
+    assert spirit["data"]["older"] and all(f" {rule} " in spirit["hidden"] for rule in ("takes in payment", "cannot refuse", "cannot bear"))
+    with world.saving():
+        for one in world.things("kind='person'"):
+            world.change(one["id"], place=here if one["name"] in ("Old Shen", spirit["name"]) else None)
+    monkeypatch.setattr(days, "OFTEN", 1)
+    seen = lambda: [text for one in play.game.view(who["party"], who["player"])["known"] if one["name"] == spirit["name"] for text in one["events"]]
+    play.act(who, OSError())
+    assert "Something between two people here" in play.asked[-1] and not seen()  # what was never told has not happened
+    play.act(who, f"Shen talks with {spirit['name']} at the well.", "TIME | 5 minutes")
+    assert spirit["hidden"] in play.asked[-2] and len(seen()) == 1 and seen()[0] in play.asked[-2]
+
+
+def disciple(play, aspect="Way of Air", **data):
+    """Somebody who has passed the trial, on the first morning."""
+    who, world = play.born(), play.game.world
+    one = world.thing(who["player"])["data"]
+    mortal.awaken(one, "Qi Cultivation", aspect)
+    with world.saving():
+        world.change(who["player"], data={**one, "trial": "disciple", **data})
+    play.act(who, "The dormitory.", "TIME | 5 minutes\nGO | Disciples' Terrace")
+    return who, world
+
+
+def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(standing, "ATTAINED", {1: 20, 2: 20, 3: 20})
+    who, world = disciple(play)
+    start, duty = world.now, play.game.view(who["party"], who["player"])["standing"]["board"][0]
+    merit = int(duty["pay"].split()[0])
+    seen = play.act(who, "The way there.", "TIME | 1 hour\nGO | Baizha", kind="errand", text=duty["title"])
+    mate = world.named(seen["standing"]["errand"]["mate"], "person")
+    came = seen["place"]["name"], mate["place"]
+    assert came == (duty["place"], seen["place"]["id"]) and not seen["standing"]["board"]
+    play.act(who, "It comes out.", "TIME | 1 hour")
+    play.act(who, "It comes to a head.", "TIME | 1 hour")
+    assert f"{mate['name']} has a will of their own" in play.asked[-2]
+    seen = play.act(who, "It is over.", "Written down.", "TIME | 1 hour\nMERIT | you | +9 | the duty")  # the merit of a duty is the game's to count
+    assert seen["place"]["name"] == "Merit Hall" and world.now == start + duty["hours"] * 60
+    assert (seen["standing"]["merit"], seen["standing"]["attained"], seen["standing"]["errand"]) == (merit, 20, None) and duty["title"] not in str(seen["standing"]["board"])
+    seen = play.act(who, "Gu smiles.", "TIME | 1 minute\nMERIT | you | -2 | what Gu calls a lesson")
+    assert seen["standing"]["merit"] == merit - 2
+    play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=seen["standing"]["board"][0]["title"])
+    seen = play.act(who, "You turn back.", "TIME | 1 hour\nLEFT | went home")
+    assert seen["standing"]["merit"] == merit - 2 and not seen["standing"]["errand"]
+
+
+def test_whoever_was_turned_away_wakes_another_way_and_lives_off_work(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    who, world = play.born(), play.game.world
+    line = world.one("SELECT max(id) m FROM line")["m"]
+    with world.saving():
+        world.change(who["player"], data={**world.thing(who["player"])["data"], "trial": "refused", "climb": {"event": 2, "stumbles": 3, "from": line}})
+    first, second, _ = play.game.view(who["party"], who["player"])["standing"]["board"]
+    for way, last in ((first, "LEFT | was afraid"), (second, "")):
+        seen = play.act(who, "It begins.", "TIME | 1 hour", kind="errand", text=way["title"])
+        assert (seen["standing"]["errand"]["mate"], seen["place"]["name"]) == (way["who"], way["place"])
+        for told in (["It goes on."],) if last else (["It goes on."], ["It goes on."], ["It is over.", "Heat."]):
+            seen = play.act(who, *told, "TIME | 1 hour\n" + last)
+        assert seen["you"]["trial"] == ("refused" if last else "weighing")
+        assert not last or first["title"] not in str(seen["standing"]["board"])  # a way that closed stays closed
+    aspect = next(name for name, one in dao.aspects().items() if "Qi Cultivation" in one["paths"])
+    seen = play.act(who, f"DAO | You wait.\nASPECT | {aspect} | You waited.", kind="weigh")
+    purse, kit = seen["you"]["coin"], seen["you"]["offer"]["kits"]["Qi Cultivation"]["coin"]
+    seen = play.act(who, "Heat.", "TIME | 1 hour\nCOIN | you | +10 ST | what was kept for them", kind="vow", text=f"{aspect} | Qi Cultivation | coin")
+    assert second["who"] in play.asked[-2] and (seen["you"]["trial"], seen["you"]["level"]) == ("sectless", 1)
+    coin = seen["you"]["coin"]
+    assert coin == purse + mortal.COINS[kit.split()[1]] * int(kit.split()[0])
+    job = play.act(who, "Rain.", "TIME | 1 hour\nGO | Baizha")["standing"]["board"][0]
+    play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=job["title"])
+    play.act(who, "It comes out.", "TIME | 1 hour")
+    play.act(who, "It comes to a head.", "TIME | 1 hour")
+    seen = play.act(who, "It is over.", "Paid.", f"TIME | 1 hour\nCOIN | you | +{job['pay']} | the job")
+    assert seen["place"]["name"] == "The Green Lamp" and seen["you"]["coin"] == coin + int(job["pay"].split()[0]) * 100
+    assert seen["standing"]["heat"] == job["danger"]
+    monkeypatch.setattr(standing, "HUNTED", 0.001)
+    play.act(who, "A green cap.", "TIME | 5 minutes")
+    assert "cultivates without papers. This passage brings" in play.asked[-2]
+
+
+def test_merit_buys_what_leads_to_the_next_level(play, monkeypatch):
+    who, world = disciple(play, merit=30, attained=280)
+    seen = play.act(who, "In the margin.", "TIME | 5 hours\nMERIT | you | -4 | reading", kind="study", text="Is the Emperor on the Dragon Throne still alive?")
+    assert world.setting("truths")["p:empire:The Emperor and the Dragon Throne"] in play.asked[-2] and seen["place"]["name"] == "Scripture Pavilion"
+    seen = play.act(who, "Bitter.", "TIME | 5 hours", kind="pill")
+    assert (seen["standing"]["merit"], seen["standing"]["attained"], seen["standing"]["ripe"]) == (30 - 4 - 12, 300, True)
+    before = seen["you"]["max_hp"]
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
+    seen = play.act(who, "Close.", "TIME | 1 minute", kind="rise", text="mat")
+    assert (seen["you"]["level"], seen["standing"]["attained"], seen["standing"]["merit"]) == (1, 150, 14)
+    with world.saving():
+        world.change(who["player"], data={**world.thing(who["player"])["data"], "attained": 300})
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    seen = play.act(who, "It opens.", "TIME | 1 minute", kind="rise", text="chamber")
+    assert (seen["you"]["level"], seen["standing"]["attained"], seen["standing"]["needed"], seen["standing"]["merit"]) == (2, 0, 600, 6)
+    assert seen["you"]["hp"] == seen["you"]["max_hp"] > before and seen["place"]["name"] == "The Spirit Chambers"
+
+
+def test_arts_come_with_waking_cost_qi_and_are_learned_by_choice_or_by_days(play, monkeypatch):
+    who, world = disciple(play, aspect="Way of Ash")
+    seen = play.game.view(who["party"], who["player"])["arts"]
+    costly, other, third = sorted(seen["open"], key=lambda one: -one["cost"])[:3]
+    assert seen["free"] == 2 and seen["pool"] == {"name": "Qi", "left": 2, "most": 2} and {"Qi Sensing", "Cinder Brand"} <= {one["name"] for one in seen["known"]}
+    play.act(who, kind="learn", text=costly["name"])
+    seen = play.act(who, kind="learn", text=other["name"])["arts"]
+    assert seen["free"] == 0 and {costly["name"], other["name"]} <= {one["name"] for one in seen["known"]}
+    left = 2
+    while left >= costly["cost"]:
+        left -= costly["cost"]
+        assert play.act(who, "Ash.", "TIME | 1 minute", text=f"I use {costly['name'].lower()} on the post")["arts"]["pool"]["left"] == left
+        assert f"uses {costly['name']}, which takes {costly['cost']} Qi" in play.asked[-2] and f"{costly['name']} (costs {costly['cost']})" in play.asked[-2]
+    assert play.act(who, "Nothing.", "TIME | 1 minute", text=f"I use {costly['name']} on the post")["arts"]["pool"]["left"] == left and "too little Qi" in play.asked[-2]
+    play.act(who, "Nothing.", "TIME | 1 minute", text=f"I use {third['name']} on the post")
+    assert f"has never learned {third['name']}" in play.asked[-2]
+    assert play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")["arts"]["pool"]["left"] == 2
+    start = world.now
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
+    seen = play.act(who, "Nothing comes.", "TIME | 3 weeks", kind="practise", text=third["name"])
+    assert seen["arts"]["practice"] == 3 and third["name"] in {one["name"] for one in seen["arts"]["open"]} and (world.now - start) // 1440 == 2
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    seen = play.act(who, "It comes.", "TIME | 3 weeks", kind="practise", text=third["name"])
+    assert seen["arts"]["practice"] == 2 and third["name"] in {one["name"] for one in seen["arts"]["known"]} and (world.now - start) // 1440 == 3
+
+
+def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPROMISE | you | bring Old Shen his oar | in three days")
+    world, shen = play.game.world, play.game.world.named("Old Shen", "person")
+    play.act(who, "Rain.", "TIME | 3 days")
+    assert "Time left: 3 days" in play.asked[-2] and "The time is up" not in play.asked[-2]
+    play.act(who, "Shen is here.", "TIME | 5 minutes")
+    assert "The time is up for a promise. you: bring Old Shen his oar" in play.asked[-2]
+    play.act(who, "Rain.", "TIME | 4 days")
+    assert "The time is up" not in play.asked[-2]  # he came today
+    assert play.game.view(who["party"], who["player"])["promises"][0]["state"] == "broken" and world.bond(shen["id"], who["player"]) == -3

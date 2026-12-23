@@ -1,9 +1,9 @@
 const page = document.querySelector("#page");
 const HOURS = [["卯", "Rabbit", 5], ["辰", "Dragon", 7], ["巳", "Snake", 9], ["午", "Horse", 11], ["未", "Goat", 13], ["申", "Monkey", 15],
   ["酉", "Rooster", 17], ["戌", "Dog", 19], ["亥", "Pig", 21], ["子", "Rat", 23], ["丑", "Ox", 1], ["寅", "Tiger", 3]];
-const TITLES = new Set("auntie uncle clerk sergeant steward old young master mister madam lady lord captain elder brother sister inspector doctor the and house hall".split(" "));
+const TITLES = new Set("auntie uncle clerk sergeant steward old young master mister madam lady lord captain elder brother sister inspector doctor senior junior deacon ledger little the and house hall".split(" "));
 const wide = matchMedia("(min-width: 861px)");
-let token, home, view, tab = "you", card = null, older = [], playing = 0, held = 0, follows = true;
+let token, home, view, tab, card = null, older = [], playing = 0, held = 0, follows = true;
 
 // Small tools
 
@@ -167,8 +167,9 @@ async function birth(background = "", spent = null) {
 
 async function play(player) {
   const mine = ++playing;
-  older = []; card = null; tab = "you";
+  older = []; card = null;
   try { view = await call(`/lives/${player}`); } catch { location.hash = ""; return; }
+  tab = view.standing ? "standing" : "you";
   document.body.dataset.view = "play";
   const box = el("textarea", { id: "say", rows: 1, placeholder: "What do you do?", ariaLabel: "What you do or say", enterKeyHint: "send", oninput: grow,
     onkeydown: event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); send("you"); } } });
@@ -257,13 +258,13 @@ function reading() {
   const kit = el("fieldset"), choose = () => {
     const { gear, purse, coin } = view.you.offer.kits[paths.value];
     const one = (value, name, text) => el("label", { className: "way kit" }, el("input", { type: "radio", name: "kit", value, checked: value === "gear" }), el("span", {}, el("strong", {}, name), el("span", {}, text)));
-    kit.replaceChildren(el("legend", {}, "The sect gives a new disciple one of these."), one("gear", "Gear", `${gear.join(", ")} and ${purse}`), one("coin", "Coin", coin));
+    kit.replaceChildren(el("legend", {}, view.you.way ? "This was kept for whoever came through. Take one." : "The sect gives a new disciple one of these."), one("gear", "Gear", `${gear.join(", ")} and ${purse}`), one("coin", "Coin", coin));
   };
   fill(view.offer[0].name); explain(); choose();
   return el("form", { className: "reading", onchange: event => { if (event.target.name === "kit") return; if (event.target.name === "way") fill(event.target.value); explain(); choose(); },
     onsubmit: event => { event.preventDefault(); const chosen = new FormData(event.target); send("vow", `${chosen.get("way")} | ${chosen.get("path")} | ${chosen.get("kit")}`); } },
   el("p", { className: "dao" }, view.you.offer.dao), el("fieldset", {}, el("legend", {}, "Three ways answer you. Take one."), ways),
-  el("label", { className: "path" }, el("span", {}, "Your path"), paths, means), kit, el("button", { className: "primary" }, "Swallow the grey pill"));
+  el("label", { className: "path" }, el("span", {}, "Your path"), paths, means), kit, el("button", { className: "primary" }, view.you.way ? "Wake" : "Swallow the grey pill"));
 }
 const PATHS = { "Body Refining": "Flesh and bone become the weapon.", "Qi Cultivation": "You breathe in the world's qi and shape it.", "Spirit Awakening": "The soul wakes, and you hear things." };
 const hexagram = lines => el("span", { className: "hexagram", ariaHidden: "true" }, lines.map(whole => el("i", { className: whole ? "" : "broken" })).reverse());
@@ -287,7 +288,7 @@ function drawn(lines) {
     else if (line.kind === "roll") out.push(rolled(line.data));
     else if (line.data?.type === "dao") out.push(el("div", { className: `turning ${line.data.how === "wrong" ? "shadow" : ""}` }, el("p", {}, { further: "Your Dao deepens", against: "Your Dao turns", wrong: "Your Dao darkens" }[line.data.how]),
       el("p", { className: "dao" }, line.data.dao), el("p", { className: "muted" }, line.data.why)));
-    else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. You can go on without a sect, or leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
+    else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. There are other ways to qi, and you find them under Ways. Or you leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
     else if (line.data?.type === "go") out.push(el("p", { className: "arrive" }, line.text));
     else {
       const mark = el("span", { className: `mark ${line.data?.type || ""}` }, line.data?.type === "death" ? `${line.text} (rolled ${line.data.die})` : line.text);
@@ -352,22 +353,25 @@ function composer() {
   if (you.state === "dead") inside = [el("p", {}, `${you.name} is dead. The world keeps what they did.`), button("Begin another life", () => { location.hash = ""; }, "primary")];
   else if (you.dying) inside = [el("p", {}, `${you.name} is dying. Each roll of 10 or more is a success. Three successes and the bleeding stops, three failures and this life is over.`),
     el("p", { className: "tally" }, `Successes ${you.dying.good} of 3. Failures ${you.dying.bad} of 3.`), button("Hold on", () => send("cling", ""), "primary")];
-  else if (you.trial === "weighing") inside = [el("p", {}, "It is over. Someone has written down everything you did."), button("Hear what it says", () => send("weigh", ""), "primary")];
+  else if (you.trial === "weighing") inside = [el("p", {}, you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."), button("Hear what it says", () => send("weigh", ""), "primary")];
   else if (you.trial === "offered") inside = [];
   document.querySelector("#composer").hidden = Boolean(inside);
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
-  const climb = document.querySelector("#trial"), { event, stumbles } = you.climb || {};
-  climb.hidden = you.trial !== "climbing" || !event || you.state === "dead";
-  climb.replaceChildren(el("strong", {}, `The trial, ${event} of 6. `), "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent down.` : "");
+  const climb = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand;
+  const owed = !errand && view.arts?.free;
+  climb.hidden = you.state === "dead" || !errand && !owed && (you.trial !== "climbing" || !event);
+  climb.replaceChildren(...errand ? [el("strong", {}, `${STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${errand.mate}.`]
+    : owed ? [button(owed === 1 ? "An art is yours to choose" : `${owed} arts are yours to choose`, () => { tab = "you"; card = null; side(); lift(); document.querySelector("#choose").scrollIntoView({ block: "start" }); })]
+    : [el("strong", {}, `The trial, ${event} of 6. `), "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent down.` : ""]);
   instead.replaceChildren(...(inside || []));
 }
 
 function rail() {
-  const { place, clock, hour, you } = view;
+  const { place, clock, season, hour, you } = view;
   const spot = document.querySelector("#rail-place"), hours = document.querySelector("#hours");
   spot.hidden = hours.hidden = false;
-  spot.replaceChildren(el("h1", {}, place.name), el("p", {}, place.in ? `In ${place.in}` : view.region.name), el("p", { className: "rail-clock" }, clock));
+  spot.replaceChildren(el("h1", {}, place.name), el("p", {}, place.in ? `In ${place.in}` : view.region.name), el("p", { className: "rail-clock" }, clock), el("p", { className: "rail-sky", title: season.about }, `${season.name}: ${season.sky}`));
   const at = HOURS.findIndex(([, , from]) => from === (Math.floor((hour + 1) / 2) * 2 - 1 + 24) % 24);
   hours.replaceChildren(...HOURS.map(([sign, beast], index) => el("li", { className: index === at ? "current" : "", ariaCurrent: index === at ? "time" : null },
     el("span", { lang: "zh-Hant" }, sign), index === at && el("span", { className: "hour-name" }, `Hour of the ${beast}`))),
@@ -388,22 +392,68 @@ function open(id) { card = id; side(); lift(); }
 
 function side() {
   const box = document.querySelector("#side");
-  const choose = key => el("button", { type: "button", role: "tab", ariaSelected: String(tab === key && !card), onclick: () => { tab = key; card = null; side(); lift(); } }, { you: "You", here: "Here", journal: "Journal" }[key]);
+  if (tab === "standing" && !view.standing) tab = "you";
+  const choose = key => el("button", { type: "button", role: "tab", ariaSelected: String(tab === key && !card), onclick: () => { tab = key; card = null; side(); lift(); } }, { standing: STANDING[view.standing?.kind]?.tab, you: "You", here: "Here", journal: "Journal" }[key]);
   const one = card && view.known.find(each => each.id === card);
-  box.replaceChildren(el("div", { className: "tabs", role: "tablist" }, ["you", "here", "journal"].map(choose),
+  box.replaceChildren(el("div", { className: "tabs", role: "tablist" }, [...view.standing ? ["standing"] : [], "you", "here", "journal"].map(choose),
     el("button", { type: "button", className: "side-close", ariaLabel: "Close", onclick: lower }, icon("close"))),
-    el("div", { className: "side-page" }, (one ? about(one) : { you, here, journal }[tab]()).filter(Boolean)));
+    el("div", { className: "side-page" }, (one ? about(one) : { standing, you, here, journal }[tab]()).filter(Boolean)));
+}
+
+/** What the character lives by: the errands on offer, what they pay, what that buys, and the next level. */
+const STANDING = {
+  disciple: { tab: "Sect", on: "On duty", board: "Duty board", empty: "The board hangs in the Merit Hall. Go back to the sect to read it.", take: "Take this duty", buys: "What merit buys", mat: "Try on your mat",
+    with: mate => `${mate} was sent with you. Merit is written down when you come back. Walk away from it or fail two rolls, and you get none.` },
+  sectless: { tab: "Work", on: "On a job", board: "Work without papers", empty: "Granny Moth gives out the work, at the Green Lamp in Baizha. Go back to the town to hear of it.", take: "Take this job", buys: "What gold buys", mat: "Try where you are",
+    with: mate => `${mate} came along for a share. You are paid when you come back. Walk away from it or fail two rolls, and you are not.` },
+  refused: { tab: "Ways", on: "On the way", board: "What people speak of", empty: "Whoever knows of such things is in Baizha.", take: "Try this way",
+    with: mate => `${mate} knows the way. Walk away from it or fail two rolls, and it is closed to you for good.` } };
+const HEAT = [[0, "Nobody is looking for you."], [1, "There is talk about you."], [6, "People are asking for you by name."], [14, "You are hunted."]];
+function standing() {
+  const { kind, merit, heat, attained, needed, ripe, home, errand, board, costs, light, books, chamber } = view.standing, { level, purse } = view.you, words = STANDING[kind];
+  const free = home && !errand && !document.querySelector("#composer").hidden;
+  const bought = (text, { can, text: price }, act) => { const one = button(`${text}, ${price}`, act); one.disabled = !can; return one; };
+  const question = el("input", { id: "question", required: true, autocomplete: "off", placeholder: "Who drowned the magistrate?" });
+  return [kind === "refused" ? el("p", {}, "Qi can be reached without a sect. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : purse), kind === "disciple" ? " merit" : ""),
+    needed ? el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}`) : el("p", {}, "The next step is the Foundation Realm."),
+    needed ? el("progress", { max: needed, value: attained, ariaLabel: "Attainment" }) : null,
+    kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
+  errand ? el("section", { className: "group" }, el("h3", {}, `${words.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, words.with(errand.mate))) : null,
+  ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for level ${level + 1}`),
+    el("p", {}, `It takes ten hours and one roll. Failing costs half of your attainment, and sometimes blood.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}`),
+    el("p", { className: "muted" }, "Where nothing disturbs you, you roll twice and keep the better one."),
+    el("div", { className: "act-row" }, button(words.mat, () => send("rise", "mat")), bought(chamber, costs.chamber, () => send("rise", "chamber")))) : null,
+  errand ? null : group(words.board, board.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about),
+    el("p", { className: "muted" }, `${one.place}, ${one.hours} hours. ${one.pay && `${one.pay}. `}${["", "Quiet work.", "It may turn ugly.", "People have died of it."][one.danger]}`),
+    free && button(words.take, () => send("errand", one.title)))), words.empty),
+  free && costs.pill ? el("section", { className: "group" }, el("h3", {}, words.buys),
+    el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("study", question.value.trim()); } }, el("label", { htmlFor: "question" }, `Two hours in ${books.replace(/^(The )?/, "the ")}, to find out`), question,
+      el("button", { disabled: !costs.reading.can }, `Read, ${costs.reading.text}`)),
+    needed ? el("div", { className: "entry" }, el("p", {}, "A cultivation pill, for 50 attainment"), bought("Swallow one", costs.pill, () => send("pill", ""))) : null) : null];
+}
+
+/** What the character can do with qi, what the last level lets them choose, and what they can practise. */
+const art = (one, ...acts) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name), one.cost ? ` ${one.cost} ${view.arts.pool.name}` : ""), el("p", {}, one.text), ...acts));
+function arts(idle) {
+  const { known, free, practice, open } = view.arts, more = idle && (free || practice > 0) && open.length;
+  return [group("What you can do", known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),
+    more ? el("section", { className: "group", id: "choose" }, el("h3", {}, free ? "Yours to choose" : "What you could learn"),
+      el("p", { className: "muted" }, free ? `Your level has opened ${free === 1 ? "one more art" : `${free} more arts`} to you. They cost nothing.`
+        : `Practice takes days, and a roll decides whether it was enough. You can still learn ${practice} this way before your next level.`),
+      el("ul", {}, open.map(one => art(one, free ? button("Take this one", () => send("learn", one.name)) : button("Practise it", () => send("practise", one.name)))))) : null];
 }
 
 function you() {
-  const one = view.you;
+  const one = view.you, idle = !document.querySelector("#composer").hidden && one.trial !== "climbing" && !one.errand;
   return [el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, [...one.hanzi].map(sign => el("span", {}, sign))),
     el("div", {}, el("h2", {}, one.name), el("p", {}, `${one.background}, ${one.age}`), el("p", {}, one.level ? `${one.path}, level ${one.level}` : "Mortal, level 0"))),
   view.way ? el("section", { className: "group my-way" }, hexagram(one.wrong ? view.way.dark : view.way.lines), el("div", {}, el("h3", {}, one.aspect), el("p", {}, one.dao), el("p", { className: "muted" }, view.way.principle))) : null,
   el("div", { className: "life-points" }, el("p", {}, el("strong", {}, `${one.hp} of ${one.max_hp}`), " hit points"),
-    el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" })))),
+    el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" }))),
+    view.arts ? el("p", {}, el("strong", {}, `${view.arts.pool.left} of ${view.arts.pool.most}`), ` ${view.arts.pool.name}`) : null),
   el("ul", { className: "scores" }, Object.entries(one.mods).map(([key, bonus]) => el("li", {}, el("span", {}, key), el("strong", {}, bonus.replace("-", "−"))))),
-  document.querySelector("#composer").hidden || one.trial === "climbing" ? null : el("div", { className: "act-row" }, button("Rest an hour", () => send("rest", "")), button("Sleep", () => send("sleep", ""))),
+  idle ? el("div", { className: "act-row" }, button("Rest an hour", () => send("rest", "")), button("Sleep", () => send("sleep", ""))) : null,
+  ...view.arts ? arts(idle) : [],
   el("p", {}, el("strong", {}, one.purse), " in the purse"),
   group("Carrying", one.items.map(item => row(item)), "Nothing."),
   el("section", { className: "group" }, el("h3", {}, "Trained in"), el("p", {}, `${one.trained.join(", ")}.`)),

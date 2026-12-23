@@ -28,7 +28,7 @@ LOOSE = (  # what the backgrounds leave open, and what it can turn out to be
     (r"artisan's tool|practical trade", CRAFTS), (r"service trade", ("Cook's Utensils", "Cleaning Tools")), (r"labor tool", ("Miner's Tools", "Farmer's Tools")),
     (r"hunting trade", ("Trapper's Tools", "Leatherworker's Tools")), (r"river trade", ("Fisher's Tools", "Navigator's Tools")), (r"^vehicle", ("Land Vehicles", "Water Vehicles")),
     (r"courtly tool|gaming set", ("Tile games", "Weiqi", "Dice")), (r"instrument", ("Bamboo flute", "Two-string fiddle", "Hand drum", "Zither", "Temple bells")),
-    (r"cant|argot", ("Lock-gang cant",)), (r"tribal", ("Steppe speech",)), (r"sacred|ancestral|scholarly", ("Old Sutra script", "Grave script")),
+    (r"cant|argot", ("Lock-gang cant",)), (r"tribal", ("Steppe speech",)), (r"yamato", ("Yamato speech",)), (r"jambudvipan", ("Jambu speech",)), (r"sacred|ancestral|scholarly", ("Old Sutra script", "Grave script")),
     (r"trade language", ("Harbour pidgin",)), (r"court language", ("Court speech",)), (r"language", ("Canal dialect", "Yamato speech", "Steppe speech", "Jambu speech", "Hand-sign of the deaf")),
     (r"ritual|divin|funer|practice|occult", ("Reading the lots", "Funeral rites", "Shrine keeping", "Dream reading", "Spirit offerings", "Breath practice")))
 EASE = {"very hard": 19, "hard": 16, "fair": 13, "medium": 13, "moderate": 13, "easy": 10}
@@ -47,6 +47,11 @@ def backgrounds() -> list[dict]:
             "equipment": [part.strip() for part in re.split(r",\s*(?![^(]*\))", re.sub(r"[`*]", "", line["Equipment"]))],
             "origins": [part.strip() for part in line["Suggested Origins"].split(",")]})
     return rows
+
+
+def raised(past: dict) -> str:
+    """A background in one sentence and what it marks a person with."""
+    return f"{past['name']}, {past['wealth'].lower()}, good at {' and '.join(past['skills'])}. Marked by: {', '.join(past['origins'])}."
 
 
 @lru_cache(maxsize=1)
@@ -167,13 +172,20 @@ def roll(dice: str) -> tuple[int, str]:
     return max(0, sum(fell) + extra), " + ".join(map(str, fell)) + (f" {extra:+d}" if extra else "")
 
 
+def key(who: dict) -> str:
+    """The ability a cultivator's path rests on; of several, the best."""
+    return max({"Body Refining": ("STR", "DEX", "CON"), "Qi Cultivation": ("INT", "CHA"), "Spirit Awakening": ("WIS",)}[who["path"]], key=who["abilities"].get)
+
+
 def check(who: dict, skill: str, difficulty: str, edge: str = "") -> dict:
     """A d20 test. ``who`` is the character's sheet; ``skill`` is a skill or an ability."""
     number = re.search(r"\d+", difficulty)
     dc = int(number[0]) if number else next((value for word, value in EASE.items() if word in difficulty.lower()), 13)
     named = next((name for name in SKILLS if name.lower() == skill.strip().lower()), None)
-    ability = SKILLS.get(named) or next((key for key in ABILITIES if skill.strip().upper().startswith(key)), "WIS")
-    bonus = mod(who["abilities"][ability]) + (2 if who["level"] and named in who["trained"] else 0)  # a mortal's proficiency bonus is +0
+    if skill == "Cultivation" and who["level"]:
+        named = skill
+    ability = key(who) if named == "Cultivation" else SKILLS.get(named) or next((each for each in ABILITIES if skill.strip().upper().startswith(each)), "WIS")
+    bonus = mod(who["abilities"][ability]) + (2 if who["level"] and named in (*who["trained"], "Cultivation") else 0)  # a mortal's proficiency bonus is +0
     tilt = "advantage" if edge.lower().startswith("adv") else "disadvantage" if edge.lower().startswith("dis") else ""
     fell = [chance.randint(1, 20) for _ in range(2 if tilt else 1)]
     kept = (max if tilt == "advantage" else min)(fell)

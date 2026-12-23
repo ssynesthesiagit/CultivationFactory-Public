@@ -3,9 +3,11 @@
 Every turn the game looks up the pages that matter and hands them to the game master, who never has to search.
 A page is a ``## Title`` and the paragraph under it. What follows ``Secret:`` is for the game master alone.
 Lines that start with ``- `` are possible answers to a mystery: each new world draws one from every block of them.
+An answer may be followed by the signs it gives of itself, each after `` > ``. They become news one after another (days.py).
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from pathlib import Path
 import re
 
@@ -16,6 +18,12 @@ ANSWERS = re.compile(r"(?:^- [^\n]+\n?)+", re.M)
 def books(region: str) -> tuple[str, ...]:
     """The files that hold true in this land."""
     return "everywhere", "running", region
+
+
+def cases(file: Path) -> list[tuple[str, str, list[str]]]:
+    """From a file of cases: the part each stands in, what it is about, and the four ways it can go."""
+    return [(part, case, re.findall(r"^- (.+)$", ways, re.M)) for part, text in re.findall(r"^# ([^\n]+)\n(.*?)(?=^# |\Z)", file.read_text(encoding="utf-8"), re.M | re.S)
+            for case, ways in re.findall(r"^## (.+)\n((?:- .+\n?)+)", text, re.M)]
 
 
 def ref(book: str, title: str) -> str:
@@ -34,5 +42,11 @@ def pages() -> dict[str, str]:
 
 def mysteries() -> dict[str, list[list[str]]]:
     """The possible answers on each page that has any, block by block."""
-    return {ref(file, title): [re.findall(r"^- ([^\n]+)", block, re.M) for block in blocks]
+    return {ref(file, title): [[line.split(" > ")[0] for line in re.findall(r"^- ([^\n]+)", block, re.M)] for block in blocks]
             for file, title, text in _written() if (blocks := ANSWERS.findall(text))}
+
+
+@lru_cache(maxsize=1)
+def signs() -> dict[str, list[str]]:
+    """The answers that show themselves in time, and how."""
+    return {answer: shown for _, _, text in _written() for line in re.findall(r"^- ([^\n]+)", text, re.M) for answer, *shown in [line.split(" > ")] if shown}

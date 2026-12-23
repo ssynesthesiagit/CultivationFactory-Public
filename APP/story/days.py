@@ -1,0 +1,173 @@
+"""What goes on in the world by itself while time passes. None of it costs the game master a word.
+
+The year turns: seasons of 15 days, each with its customs and its skies, from the land's file. Every day some people have
+to do with each other (days.md); each does what they are like (mind.py), and both keep what they make of it. What is secretly
+true begins to show: an answer in the world book may carry signs, which come out one by one as news. And a promise whose time
+is up brings whoever is waiting for it.
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+import random
+
+from . import book, mind, mortal, spirits
+from .world import DAY, World, plain
+
+SEASON = 15  # days
+MEETINGS = 3  # a day, in the whole land
+SELDOM = 1 / 4  # how often a spirit has to do with somebody, next to a person
+GRUDGE = -6  # from here on, force means a killing
+GRACE = 3 * DAY  # how long a promise may be late before it is broken
+
+OFTEN = 1 / 4  # of the turns that two people with a mind are around
+
+BEFORE = "(Something between two people here: {text} Show how {player} comes to see or hear of it in this passage. It is their affair until {player} steps in.)"
+DUE = "(The time is up for a promise. {who}: {what}. {name} has come about it, or has sent someone, and they {how}. Show that in this passage.\n{record})"
+
+
+def season(land: dict, at: int) -> dict:
+    """The time of the year and today's weather."""
+    now = land["year"][at // DAY // SEASON % len(land["year"])]
+    return {**now, "sky": random.Random(at // DAY).choice(now["skies"])}
+
+
+@lru_cache(maxsize=1)
+def cases() -> list[tuple[str, str, list[str]]]:
+    """Who stands before the one who decides (and which of the two is a spirit), what it is about, and the four ways it can go."""
+    return book.cases(Path(__file__).with_name("days.md"))
+
+
+def go_on(world: World, land: dict, embed) -> None:
+    """Let every day happen that has gone by since the last time."""
+    today, lived = world.now // DAY, world.setting("lived")
+    if lived == today:
+        return
+    told: dict[int, list[str]] = {}
+    since = range(max(lived + 1, today - 30), today + 1) if lived is not None else range(today, today)
+    with world.saving():
+        for day in since or [today]:
+            spirits.arrive(world, land, day)
+    new = [one for one in _people(world, land) if "being" not in one["data"]]
+    for one in new:
+        mind.begin(one, embed)
+    with world.saving():
+        for one in new:
+            world.change(one["id"], data=one["data"])
+        for day in since:
+            _signs(world, land, day)
+            for _ in range(MEETINGS):
+                _meeting(world, land, day * DAY, told)
+        for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
+            settled(world, late, "broken")
+        world.set("lived", today)
+    for person, lines in told.items():
+        one = world.thing(person)
+        mind.lives(one, lines, embed)
+        with world.saving():
+            world.change(person, data=one["data"])
+
+
+def _people(world: World, land: dict) -> list[dict]:
+    """Everybody alive in this land who has a name of their own and somewhere to be."""
+    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL", land["key"]) if one["name"][0].isupper()]
+
+
+def _signs(world: World, land: dict, day: int) -> None:
+    """The next sign of whatever is secretly true, on the days they fall."""
+    truths, shown, town = " ".join(world.setting("truths").values()), world.setting("signs") or {}, world.named(land["start"], "place")
+    for answer, signs in book.signs().items():
+        if answer in truths:
+            count, due = shown.setdefault(answer, [0, day + mortal.chance.randint(0, 12)])
+            if day >= due and count < len(signs):
+                world.happened(signs[count], place=town["id"], region=land["key"], reach="region", at=day * DAY)
+                shown[answer] = [count + 1, day + mortal.chance.randint(5, 14)]
+    world.set("signs", shown)
+
+
+def _meeting(world: World, land: dict, at: int, told: dict[int, list[str]]) -> None:
+    """Two people have to do with each other."""
+    towns: dict[int, list[dict]] = {}
+    for one in _people(world, land):
+        if one["data"].get("age", 0) >= 15:
+            towns.setdefault(world.town(one["place"]), []).append(one)
+    if not (met := [(one, town) for town in towns.values() if len(town) > 1 for one in town]):
+        return
+    one, town = mortal.chance.choices(met, [SELDOM if "spirit" in one["data"] else 1 for one, _ in met])[0]
+    others = [other for other in town if other["id"] != one["id"]]
+    begun = lambda other: 3 if world.bond(one["id"], other["id"]) or world.bond(other["id"], one["id"]) else 1  # what has begun goes on
+    other = mortal.chance.choices(others, [begun(other) * (SELDOM if "spirit" in other["data"] else 1) for other in others])[0]
+    score = world.bond(one["id"], other["id"])
+    if score <= GRUDGE and "spirit" not in {**one["data"], **other["data"]} and mind.does(one, "weaker", score) == 0:
+        world.change(one["id"], hidden=f"{one['hidden']} Killed {other['name']}.".strip())
+        world.change(other["id"], "Killed, and nobody has been named for it", state="dead")
+        world.happened(text := f"{other['name']} was found dead in the water under the lock wall.", place=one["place"], region=land["key"], reach="town", about=(one["id"], other["id"]), at=at)
+    else:
+        happens(world, deal := _deal(world, one, other), at)
+        text = deal["text"]
+    for who in (one, other):
+        told.setdefault(who["id"], []).append(text)
+
+
+def _deal(world: World, one: dict, other: dict) -> dict:
+    """What there is between two people today, and what the first of them does about it."""
+    kind = ", {a} is a spirit" if "spirit" in one["data"] else ", {b} is a spirit" if "spirit" in other["data"] else ""
+    past = world.setting("cases") or []
+    fit = [number for number, (part, *_) in enumerate(cases()) if part.partition(",")[1] + part.partition(",")[2] == kind]
+    number = mortal.chance.choice([number for number in fit if number not in past[-len(fit) // 2:]] or fit)
+    part, case, ways = cases()[number]
+    did = mind.does(one, part.partition(",")[0], world.bond(one["id"], other["id"]))
+    return {"one": one, "other": other, "case": number, "did": did, "text": f"{case} {ways[did]}".format(a=one["name"], b=other["name"])}
+
+
+def happens(world: World, deal: dict, at: int, seen=()) -> None:
+    """It has happened: the other one makes something of it, and what was loud or odd is talked about."""
+    one, other, did = deal["one"], deal["other"], deal["did"]
+    world.set("cases", [*(world.setting("cases") or []), deal["case"]][-len(cases()):])
+    world.feels(other["id"], one["id"], (-3, 2, 0, -1)[did], deal["text"])
+    world.happened(deal["text"], place=one["place"], region=one["region"], reach="here" if did in (1, 2) else "town", about=(one["id"], other["id"], *seen), at=at)
+
+
+def before(scene) -> dict | None:
+    """Now and then two of the people around the player have to do with each other then and there."""
+    here = [one for one in scene.people() if one["data"].get("age", 0) >= 15 and one["name"][0].isupper()]
+    if len(here) < 2 or mortal.chance.random() > OFTEN:
+        return None
+    deal = _deal(scene.world, *mortal.chance.sample(here, 2))
+    return {**deal, "told": BEFORE.format(text=deal["text"], player=scene.actor["name"])}
+
+
+# Promises
+
+def _between(world: World, promise: dict) -> dict | None:
+    """The person a character has this promise with."""
+    words = plain(f"{promise['name']} {promise['about']}").split()
+    near = lambda one: len(set(plain(one["name"]).split()) & set(words))
+    best = max(world.things("kind='person' AND state='' AND region=?", promise["region"]), key=near)
+    return best if near(best) else None
+
+
+def due(scene) -> str:
+    """Whoever is waiting for a promise whose time is up, and how they go about it. Each comes once a day."""
+    world = scene.world
+    for promise in scene.promises():
+        data = promise["data"]
+        if data.get("due", world.now + 1) <= world.now and world.now - data.get("called", -DAY) >= DAY and (one := _between(world, promise)) and "being" in one["data"]:
+            with world.saving():
+                world.change(promise["id"], data={**data, "called": world.now})
+            how = mind.HOW[mind.does(one, "asking", world.bond(one["id"], scene.actor["id"]))]
+            return DUE.format(who=promise["name"], what=promise["about"], name=one["name"], how=how, record=scene.person(one, True))
+    return ""
+
+
+def settled(world: World, promise: dict, how: str) -> None:
+    """A promise is kept or broken. Whoever it was given to makes something of that, and people hear of a broken one."""
+    player, one = world.thing(promise["holder"]), _between(world, promise)
+    world.change(promise["id"], f"Promise {how}", state=how)
+    if one:
+        theirs = bool(set(plain(one["name"]).split()) & set(plain(promise["name"].partition(" to ")[0]).split()))
+        who, whom = (one, player) if theirs else (player, one)
+        if not theirs:
+            world.feels(one["id"], player["id"], *((-3, f"did not keep a promise: {promise['about']}") if how == "broken" else (2, f"kept a promise: {promise['about']}")))
+        if how == "broken":
+            world.happened(f"{who['name']} did not keep a promise to {whom['name']}: {promise['about']}.", place=player["place"], region=promise["region"], reach="town", about=(one["id"], player["id"]))
