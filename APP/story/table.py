@@ -404,9 +404,9 @@ class Table:
             rolls.append(realm.meets(scene, self._judge(realm.JUDGE, realm.asked(scene, text), realm.SHAPE)))
             self._show(party_id, rolls=list(rolls))
         while True:
-            asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + order()
-            shape = "" if kind == "ask" else gm.ARRIVED if kind == "open" else gm.TOLD if kind != "you" or rolls or blows else gm.TOLD_OR_CHECK
-            passage, called = gm.split(models.ask(model, scene.system(), [asked], show, shape=shape))
+            asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + order() + gm.PLAINLY * (kind != "ask")
+            shape = gm.answer(scene) if kind == "ask" else gm.ARRIVED if kind == "open" else gm.TOLD if kind != "you" or rolls or blows else gm.TOLD_OR_CHECK
+            passage, called = gm.split(models.ask(model, scene.system(), [asked], show, heat=0.3 if kind == "ask" else 0.6, shape=shape))
             if passage:
                 then = ((souls.RISES if reborn else gm.MOMENT).format(**first) if kind == "open" else "" if kind == "ask" or rolls and rolls[0]["left"] else
                         tried.then(scene, rolls) if tried else standing.then(scene, rolls) if kind == "you" else "")
