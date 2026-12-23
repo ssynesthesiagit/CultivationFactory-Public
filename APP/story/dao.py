@@ -122,7 +122,7 @@ def deeds(scene, since: int) -> str:
 def reading(scene) -> tuple[str, str]:
     """The question that turns the climber's deeds into a Dao, and the shape of its answer."""
     one, every = scene.actor, aspects()
-    names = [name for name, row in scene.world.bodies.offer(one["data"]["background"], list(every))["ways"].items() if row["homes"]]
+    names = [name for name, row in scene.world.bodies.offer(one["data"]["background"], list(every))["ways"].items() if row]
     ways = [f"{name}: {every[name]['principle']} Goes wrong as: {every[name]['shadow']}" for name in names]
     mortal.chance.shuffle(ways)  # so that no way is favoured for standing first
     return (READ.format(name=one["name"], NAME=one["name"].upper(), sheet=scene.sheet(one), deeds=deeds(scene, one["data"]["climb"]["from"]), ways="\n".join(ways)),

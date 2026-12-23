@@ -11,6 +11,7 @@ import re
 
 from combat import table_advance, table_foundation, table_levelup
 from combat.gate5_service import FACTORY_ACTOR_PREFIX
+from factory_authoring import path_access
 from non_aspect_authority import foundation_mechanics
 from path_keys import sheet_key
 from . import arts, dao, fight, mortal, standing
@@ -53,7 +54,8 @@ class Bodies:
         """The arts that somebody who has all this can learn now."""
         return [row["canonical_talent_id"] for row in self.table._catalog_talents()
                 if row.get("owning_canonical_aspect_id") in have["aspects"] and row["canonical_talent_id"] not in have["talents"]
-                and not row.get("automatic_grant") and not row.get("background_only") and table_advance.talent_status(row, have)["legal"]]
+                and not row.get("automatic_grant") and not row.get("background_only") and table_advance.talent_status(row, have)["legal"]
+                and not path_access.blocked(row["canonical_talent_id"], have["paths"], owned_ids=have["talents"])]
 
     def _spare(self, have: dict) -> int:
         """How many arts are left once every level still to come has taken its own. Some Aspects have very few."""
@@ -67,17 +69,16 @@ class Bodies:
     # Waking
 
     def offer(self, background: str, ways: list[str]) -> dict:
-        """What there is to choose when somebody of this background wakes: an art of their home, with its Aspect, and the first arts of
-        each Aspect, with those homes that leave it enough arts to grow on: two at the waking, and one for every level."""
+        """What there is to choose when somebody of this background wakes: an art of their home, with its Aspect, and on each path of a
+        way the first arts of its Aspect, with those homes that leave enough arts to grow on: two at the waking, and one for every level."""
         homes = self.state.creation.rules().menus.routes("tianxia.background." + mortal.slug(background))
-        new = lambda aspects, *arts: {"cl": 1, "pb": 2, "paths": [], "path_id": None, "aspects": set(aspects), "talents": set(arts), "forged": []}
+        new = lambda aspects, *arts, path=None: {"cl": 1, "pb": 2, "paths": ["tianxia.path." + mortal.slug(path)] if path else [], "path_id": None, "aspects": set(aspects), "talents": set(arts), "forged": []}
         rows = {row["canonical_talent_id"]: row for row in self.table._catalog_talents()}
         homes = [{"id": one["background_talent_choice_id"], "name": one["background_talent_display_name"], "way": self.table._aspect_names()[one["canonical_aspect_id"]], "aspect": one["canonical_aspect_id"], "art": one["canonical_talent_id"],
-                  "arts": self._open(new([one["canonical_aspect_id"]]))} for one in homes
+                  "arts": {path: self._open(new([one["canonical_aspect_id"]], path=path)) for path in dao.PATHS}} for one in homes
                  if table_advance.talent_status(rows[one["canonical_talent_id"]], new([one["canonical_aspect_id"]]))["legal"]]  # one of them needs a higher level
-        first = {way: self._open(new([dao.aspects()[way]["record"]])) for way in ways}
-        return {"homes": homes, "ways": {way: {"arts": mine, "homes": [home["id"] for home in homes if self._spare(new([dao.aspects()[way]["record"], home["aspect"]], home["art"])) >= 2]}
-                                         for way, mine in first.items()}}
+        grown = lambda way, path: [home["id"] for home in homes if self._spare(new([dao.aspects()[way]["record"], home["aspect"]], home["art"], path=path)) >= 2]
+        return {"homes": homes, "ways": {way: {path: {"arts": self._open(new([dao.aspects()[way]["record"]], path=path)), "homes": left} for path in dao.aspects()[way]["paths"] if (left := grown(way, path))} for way in ways}}
 
     def build(self, one: dict, home: str, method: str, learned: list[str], kit: str, picks: dict) -> str:
         """Make the character of somebody who awakens, out of everything the player chose. The dice take what the Story has no question for."""
@@ -90,7 +91,7 @@ class Bodies:
 
     def _make(self, name: str, concept: str, level: int, choices: dict[str, list[str]]) -> str:
         """A finished character of the game's own. In the Story nobody starts with more arts than their levels give, or with treasures."""
-        none = [*(f"training:{number}" for number in range(1, level + 1)), "forged", "treasure_weapon", "treasure_armor", "wondrous", "consumables"]
+        none = [*(f"training:{number}" for number in range(1, level + 1)), "forged", "treasure_weapon", "treasure_armor", "wondrous", "consumables", "bought"]
         return self.state.creation.make({"name": name, "idea": concept, "level": level, "power": "heroic", "choices": {**dict.fromkeys(none, []), **choices}})
 
     def _born_with(self, insight: str, data: dict) -> list[str]:
@@ -123,9 +124,9 @@ class Bodies:
 
     def ahead(self, one: dict) -> dict:
         """What the next level brings by itself, and what it lets them choose."""
-        menu = self._menu(one["data"]["project"])
+        menu, have = self._menu(one["data"]["project"]), table_advance.known(self._sheet(one["data"]["project"]))
         able = lambda rows: [row for row in rows if row["legal"]]
-        return {"arts": [arts.art(row["id"]) for row in able(menu["talents"])],
+        return {"arts": [arts.art(row["id"]) for row in able(menu["talents"]) if not path_access.blocked(row["id"], have["paths"], owned_ids=have["talents"])],
                 "schools": [row for group in menu["subpaths"] for row in self._schools(one, group)],
                 "scores": [key for key, score in menu["scores"].items() if score <= menu["ability_rule"]["cap"] - 2] if menu["advancement_choice"] else [],
                 "insights": [{"id": row["id"], "name": row["name"], "text": arts.plain(row["summary"]), "scores": row["ability_rule"]["allowed_abilities"]}
@@ -183,11 +184,11 @@ class Bodies:
         """Their Dao and their past are given, and the dice choose the rest."""
         own, pick = person["data"], mortal.chance.choice
         name, past = own["dao"], own["background"] if own["background"] != "Spirit" else None
-        while not (homes := self.offer((born := past or pick(mortal.backgrounds())["name"]), [name])["ways"][name]["homes"]):
+        while not (paths := self.offer((born := past or pick(mortal.backgrounds())["name"]), [name])["ways"][name]):
             name, past = name if past else pick(list(dao.aspects())), None  # too few arts for their Aspect: another past, then another Aspect
-        path = pick(dao.aspects()[name]["paths"])
+        path = pick(list(paths))
         project = self._make(person["name"], name, level, {"path": ["tianxia.path." + mortal.slug(path)], "method": [pick(dao.suited(name, path))["id"]], "aspect": [dao.aspects()[name]["record"]],
-                                                           "background": ["tianxia.background." + mortal.slug(born)], "background_talent": [pick(homes)]})
+                                                           "background": ["tianxia.background." + mortal.slug(born)], "background_talent": [pick(paths[path]["homes"])]})
         return {**person, "data": {**own, "path": path, "aspect": name, "project": project}}
 
     def actor(self, one: dict) -> str:
