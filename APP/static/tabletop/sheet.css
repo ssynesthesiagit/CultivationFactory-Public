@@ -47,6 +47,9 @@ input:is([type="checkbox"], [type="radio"]) { flex: none; width: 18px; height: 1
 .sheet { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100dvh; max-width: 1680px; margin: 0 auto; padding: 0 var(--space-4); }
 .plate { display: flex; gap: var(--space-4); align-items: center; margin: 0 calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4) calc(var(--space-2) + 3px); background: var(--cf-rail-shell) bottom / 100% 3px no-repeat, var(--cf-lacquer) var(--cf-rail); color: var(--cf-rail-text); }
 .plate button.number:hover { background: var(--cf-rail-deep); }
+.back { display: flex; flex: none; gap: var(--space-1); align-items: center; min-height: 40px; padding: 0 var(--space-2); border: 0; background: none; color: inherit; }
+.back[hidden] { display: none; }
+.back:hover { background: var(--cf-rail-deep); }
 .plate :focus-visible { outline-color: var(--cf-rail-text); }
 .who { flex: 1; min-width: 180px; }
 .who h1 { font: 700 var(--text-xl)/1.15 var(--cf-font-display); }

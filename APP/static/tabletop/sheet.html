@@ -11,13 +11,14 @@
   <meta name="color-scheme" content="dark light">
   <title>Character Sheet · Tianxia Character Foundry</title>
   <link rel="stylesheet" href="/static/tabletop/character-sheet.css?v=tablelook1">
-  <link rel="stylesheet" href="/static/tabletop/sheet.css?v=tablelook1">
-  <script type="module" src="/static/tabletop/sheet.js?v=tablerules1"></script>
+  <link rel="stylesheet" href="/static/tabletop/sheet.css?v=back1">
+  <script type="module" src="/static/tabletop/sheet.js?v=back1"></script>
 </head>
 <body>
   <a class="skip-link" href="#panels">Skip to actions</a>
   <div class="sheet" id="sheet" aria-busy="true">
     <header class="plate">
+      <button type="button" class="back" id="back" hidden aria-label="Back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
       <div class="portrait" id="portrait" role="button" tabindex="0" data-tip="Drop a picture here, or click to change the token"
            aria-label="Character token: drop a picture here, or press to change it"><span id="portrait-text"></span>
         <button type="button" class="portrait-gen" id="portrait-gen" data-tip="Make a token with Anima Studio" aria-label="Make a token with Anima Studio"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM18.5 3l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1zM18 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></button>

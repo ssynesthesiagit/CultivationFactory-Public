@@ -7,6 +7,7 @@
 
 const TOKEN = 512;              // the saved token, in pixels
 const BOX = { w: 360, h: 540 }; // the picture on screen, at most
+const TAKES = "20 seconds on a graphics card, 3 to 4 minutes while Qwen has the cards.";
 // Where the head usually is, as fractions of the picture's width/height, for each framing Anima paints.
 const HEAD = { portrait: { x: 0.5, y: 0.42, r: 0.36 }, upper: { x: 0.5, y: 0.21, r: 0.19 }, full: { x: 0.5, y: 0.11, r: 0.08 } };
 
@@ -138,7 +139,7 @@ async function quickAnima() {
   const portrait = deps.$("portrait");
   if (portrait.classList.contains("is-busy")) return;
   portrait.classList.add("is-busy");
-  toast("ok", "Anima is painting…", "About 10–20 seconds.");
+  toast("ok", "Anima is painting…", TAKES);
   try {
     const projectId = deps.projectId();
     const result = await call(projectId, "token/generate", { look: deps.sheet()?.token_look || null, framing: "upper" });
@@ -237,7 +238,7 @@ async function makeWithAnima() {
   const button = $("pic-anima");
   button.disabled = true;
   const framing = $("pic-framing").value;
-  status("Anima is painting… (about 10–20 seconds)");
+  status(`Anima is painting… ${TAKES}`);
   try {
     const result = await call(view.projectId, "token/generate", { look: $("pic-look").value.trim() || null, framing });
     await show(result.image, true, result.framing || framing);

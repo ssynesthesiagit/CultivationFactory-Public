@@ -5,6 +5,7 @@ and sends the finished PNG; it is kept per character under <data>/tabletop_token
 character's token at the table. "Make with Anima" asks the owner's local Anima Studio (ComfyUI on 127.0.0.1:8189,
 ~/.local/opt/anima-character-trial) for a portrait with the graph its accepted trial images used (Anima Turbo v1.1,
 768x768, 12 steps; receipts/01_reference_turbo.json), prompted from the character's sheet and the owner's own words.
+While that one is off (it needs a graphics card), a copy on the processor paints one smaller picture and stops again.
 Generation is local; nothing leaves the machine.
 """
 
@@ -14,18 +15,24 @@ import json
 import os
 import re
 import struct
+import subprocess
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from .tabletop import TabletopError, _atomic_write
 
 ANIMA_URL = os.environ.get("TIANXIA_ANIMA_URL", "http://127.0.0.1:8189")
+STUDIO = Path.home() / ".local/opt/anima-character-trial"
+PROCESSOR_URL, PROCESSOR_UNIT = "http://127.0.0.1:8190", "tianxia-anima-cpu"
+_PROCESSOR = threading.Lock()  # it takes about 14 GB while it paints: one at a time
 MAX_TOKEN_BYTES = 4 * 1024 * 1024
 _PNG = b"\x89PNG\r\n\x1a\n"
 NEGATIVE = ("blurry, low quality, malformed hands, extra limbs, duplicate person, multiple people, multiple views, character sheet, "
@@ -125,7 +132,7 @@ def portrait_prompt(sheet: dict[str, Any], look: str | None = None, framing: str
     return ", ".join(part for part in parts if part)
 
 
-def _graph(prompt: str, seed: int, size: int = 768, prefix: str = "tianxia_token", height: int | None = None) -> dict[str, Any]:
+def _graph(prompt: str, seed: int, width: int, height: int, steps: int, prefix: str) -> dict[str, Any]:
     """The text-to-image graph of the accepted Anima trial (receipts/01_reference_turbo.json)."""
     return {
         "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "anima-turbo-v1.1.safetensors", "weight_dtype": "default"}},
@@ -133,9 +140,9 @@ def _graph(prompt: str, seed: int, size: int = 768, prefix: str = "tianxia_token
         "3": {"class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_vae.safetensors"}},
         "4": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": prompt}},
         "5": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": NEGATIVE}},
-        "6": {"class_type": "EmptySD3LatentImage", "inputs": {"width": size, "height": height or size, "batch_size": 1}},
+        "6": {"class_type": "EmptySD3LatentImage", "inputs": {"width": width, "height": height, "batch_size": 1}},
         "7": {"class_type": "KSampler", "inputs": {"model": ["1", 0], "positive": ["4", 0], "negative": ["5", 0], "latent_image": ["6", 0],
-                                                   "seed": int(seed), "steps": 12, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}},
+                                                   "seed": int(seed), "steps": steps, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}},
         "8": {"class_type": "VAEDecodeTiled", "inputs": {"samples": ["7", 0], "vae": ["3", 0], "tile_size": 256, "overlap": 64,
                                                          "temporal_size": 16, "temporal_overlap": 4}},
         "9": {"class_type": "SaveImage", "inputs": {"images": ["8", 0], "filename_prefix": prefix}},
@@ -150,15 +157,48 @@ def _call(url: str, body: dict[str, Any] | None = None, *, timeout: float = 15.0
     return data if raw else json.loads(data)
 
 
-def anima_generate(prompt: str, seed: int, *, base_url: str = ANIMA_URL, timeout: float = 240.0, framing: str = "portrait") -> bytes:
-    """One picture from Anima Studio: queue the graph, wait for it, fetch the PNG."""
-    _, width, height = FRAMINGS.get(framing, FRAMINGS["portrait"])
-    graph = _graph(prompt, seed, width, "tianxia_token" if framing == "portrait" else "tianxia_picture", height)
+def _answers(base_url: str) -> bool:
     try:
-        queued = _call(f"{base_url}/prompt", {"prompt": graph, "client_id": f"tianxia-{uuid.uuid4().hex[:12]}"})
-    except (urllib.error.URLError, OSError) as exc:
-        raise TabletopError("TABLETOP_ANIMA_UNAVAILABLE",
-                            "Anima Studio isn't running (127.0.0.1:8189). Start it with: systemctl --user start anima-character-trial", 503) from exc
+        _call(f"{base_url}/system_stats", timeout=1.0)
+        return True
+    except OSError:
+        return False
+
+
+@contextmanager
+def _on_the_processor() -> Iterator[str]:
+    """Anima without a graphics card, for as long as one picture takes."""
+    with _PROCESSOR:
+        subprocess.run(["systemd-run", "--user", "--quiet", "--collect", f"--unit={PROCESSOR_UNIT}", f"--working-directory={STUDIO / 'ComfyUI'}",
+                        "--property=MemoryMax=16G", "--property=Nice=5", "--property=RuntimeMaxSec=900",
+                        "--setenv=HF_HUB_OFFLINE=1", "--setenv=TRANSFORMERS_OFFLINE=1", "--setenv=OMP_NUM_THREADS=8", "--setenv=HIP_VISIBLE_DEVICES=",
+                        str(STUDIO / "venv/bin/python"), "main.py", "--cpu", "--listen", "127.0.0.1", "--port", PROCESSOR_URL.rpartition(":")[2],
+                        "--extra-model-paths-config", str(STUDIO / "model-paths.yaml"), "--disable-api-nodes", "--disable-all-custom-nodes",
+                        "--preview-method", "none"], check=True)
+        try:
+            deadline = time.monotonic() + 60
+            while not _answers(PROCESSOR_URL):
+                if time.monotonic() > deadline:
+                    raise TabletopError("TABLETOP_ANIMA_UNAVAILABLE", "Anima did not start. Try again.", 503)
+                time.sleep(0.5)
+            yield PROCESSOR_URL
+        finally:
+            subprocess.run(["systemctl", "--user", "stop", PROCESSOR_UNIT], check=False)
+
+
+def anima_generate(prompt: str, seed: int, *, framing: str = "portrait") -> bytes:
+    """One picture: from Anima Studio while it runs on a graphics card, otherwise smaller and slower from the processor."""
+    _, width, height = FRAMINGS.get(framing, FRAMINGS["portrait"])
+    prefix = "tianxia_token" if framing == "portrait" else "tianxia_picture"
+    if _answers(ANIMA_URL):
+        return _painted(ANIMA_URL, _graph(prompt, seed, width, height, 12, prefix), 240.0)
+    with _on_the_processor() as base_url:
+        return _painted(base_url, _graph(prompt, seed, width * 7 // 12, height * 7 // 12, 8, prefix), 800.0)
+
+
+def _painted(base_url: str, graph: dict[str, Any], timeout: float) -> bytes:
+    """Queue the graph, wait for it, fetch the PNG."""
+    queued = _call(f"{base_url}/prompt", {"prompt": graph, "client_id": f"tianxia-{uuid.uuid4().hex[:12]}"})
     prompt_id = queued.get("prompt_id")
     if not prompt_id:
         raise TabletopError("TABLETOP_ANIMA_FAILED", f"Anima did not accept the job: {json.dumps(queued)[:300]}", 502)
@@ -173,4 +213,4 @@ def anima_generate(prompt: str, seed: int, *, base_url: str = ANIMA_URL, timeout
             for image in output.get("images") or []:
                 query = urllib.parse.urlencode({"filename": image["filename"], "subfolder": image.get("subfolder", ""), "type": image.get("type", "output")})
                 return _call(f"{base_url}/view?{query}", timeout=30.0, raw=True)
-    raise TabletopError("TABLETOP_ANIMA_TIMEOUT", "Anima took too long; try again once it has warmed up.", 504)
+    raise TabletopError("TABLETOP_ANIMA_TIMEOUT", "Anima took too long. Try again.", 504)

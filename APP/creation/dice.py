@@ -151,15 +151,18 @@ class Dice:
         return self._background_ability(walk, name, option)
 
     def _talent(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        """Mostly the first Aspect's; higher arts first, attacks until there are a few, and the kinds the character lacks."""
+        """Mostly the first Aspect's; higher arts first, attacks until there are a few, and what the character lacks; few that take turns with each other."""
         row = walk.menus.talents[option["id"]]
-        have = [walk.menus.talents[key]["option"]["does"] for key in walk.have["talents"] if key in walk.menus.talents]
+        known = [walk.menus.talents[key] for key in walk.have["talents"] if key in walk.menus.talents]
+        have = [one["option"]["does"] for one in known]
         attacks = have.count("Attack")
         fit = (1.0 + row["minimum"] / 4) * (12.0 if self.main(walk, option) else 1.0)
         if option["does"] == "Attack":
             fit *= 6.0 if attacks < 2 else 1.5
         elif option["does"] not in have:
             fit *= 2.0
+        if row["kind"] and sum(one["kind"] == row["kind"] for one in known) >= 2:
+            fit *= 0.01
         return fit
 
     _aspect_talent = _bonus = _talent
