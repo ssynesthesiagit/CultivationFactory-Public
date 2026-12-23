@@ -73,15 +73,17 @@ def test_a_form_offers_its_own_action_only_while_it_runs():
     assert enemy.maximum_hp - enemy.current_hp == 2 * (25 + 2)
 
 
-@pytest.mark.parametrize("talent, attack, owner_loses, puppet_loses, swapped", [
-    (VESSELS + "substitute_harm_body", {}, 14, 10, False),  # 2d8 + 2 goes to the puppet
-    (SWAPS + "puppet_drinks_the_blow", {}, 10, 7, False),  # 3d8 + 2 taken off, half of it goes to the puppet
-    (P + "puppet_screen_substitute_reaction", {"reach_ft": None, "range_ft": 60, "attack_bonus": -4}, 0, 4, False),  # 15 against AC 14 and 2 of cover: the puppet absorbs PB
-    (SWAPS + "marionette_substitution_body", {}, 0, 24, True),
+@pytest.mark.parametrize("talent, attack, marks, owner_loses, puppet_loses, swapped", [
+    (VESSELS + "substitute_harm_body", {}, 1, 14, 10, False),  # 2d8 + 2 goes to the puppet
+    (SWAPS + "puppet_drinks_the_blow", {}, 1, 10, 7, False),  # 3d8 + 2 taken off, half of it goes to the puppet
+    (SWAPS + "puppet_drinks_the_blow", {}, 0, 24, 0, False),  # no Tension Mark to pay with: not offered
+    (P + "puppet_screen_substitute_reaction", {"reach_ft": None, "range_ft": 60, "attack_bonus": -4}, 0, 0, 4, False),  # 15 against AC 14 and 2 of cover: the puppet absorbs PB
+    (SWAPS + "marionette_substitution_body", {}, 0, 0, 24, True),
 ])
-def test_a_puppet_takes_the_blow(talent, attack, owner_loses, puppet_loses, swapped):
+def test_a_puppet_takes_the_blow(talent, attack, marks, owner_loses, puppet_loses, swapped):
     engine, owner, enemy, vessel = _fight(talent)
-    engine._apply_condition(enemy, mark_condition_id("Tension Mark", OWNER), "test", OWNER, expires_on="UNTIL_REMOVED")
+    if marks:
+        engine._apply_condition(enemy, mark_condition_id("Tension Mark", OWNER), "test", OWNER, expires_on="UNTIL_REMOVED")
     before = owner.position, vessel.position
     engine.state.current_actor_id = FOE
     script(engine, [19, 4, 4, 4, 4, 4])

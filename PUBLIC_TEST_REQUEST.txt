@@ -1,0 +1,4 @@
+APP/tests/test_powers_answers.py
+APP/tests/test_powers_arrays.py
+APP/tests/test_powers_puppets.py
+APP/tests/test_summons.py
