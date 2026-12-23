@@ -81,7 +81,7 @@ Far villages send in the same small news for years before anybody reads it toget
 Those who grow by feeding on people are called demonic, and every land kills them on sight. They seldom look the part. The word is also thrown at foreigners, rivals and anyone with a new idea, so a real accusation comes with a crowd and very little checking.
 
 ## Reincarnation
-People believe the soul drinks a bowl of forgetting and comes round again. Strong souls are said to spill a little. Families watch newborns for a dead grandfather's scowl, and there are old monsters who shop for a body to be born in. A cultivator past Foundation may truly leave something for the next life to find.
+People believe the soul drinks a bowl of forgetting and comes round again. Strong souls are said to spill a little. Families watch newborns for a dead grandfather's scowl, and there are old monsters who shop for a body to be born in. A cultivator past Foundation may truly leave something for the next life to find. Whoever sits up on the washer's table is called twice-born: people leave a door open for them and take the children away. Secret: a soul from the Foundation Realm spills nothing. It wakes in somebody who has just died, with the whole of its memory, and by an old law that no office likes to quote it has inherited its own debts.
 
 ## The four lands
 Shengzhou, the Empire, rules by paper and the Five Phases. The Great Northern Steppe rides under the open sky and counts oaths. Yamato, over the sea, holds that the body is the only honest scripture. Jambudvipa, to the south, is a country of ancient walled cities raised by formations, of many gods and many answers. Each believes the others are damned, and trades with them.

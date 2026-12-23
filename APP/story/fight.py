@@ -13,12 +13,24 @@ import re
 from . import arts, mind, mortal, standing
 from .world import DAY
 
-BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hit|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for))\b", re.I)
-BOUT = re.compile(r"\b(bouts?|spar(?:ring|s)?|duels?|friendly)\b", re.I)
+BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hit|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+)\b", re.I)
 LINE = "FIGHT | who | bout or blood. A bout is agreed on and ends when one is down; anything else is blood."
-ASKED = """(Before anything is told: do {name}'s own words start a fight now, by going at one of these cultivators with a weapon, with blows or with an art that harms? {foes}. If they do, write FIGHT | who | blood, or bout in place of blood if the two have agreed on one. If they only talk of it, or go at somebody or something else, write NO.)"""
+JUDGE = """You read what somebody in a story does next, and answer one question: does a fight start with it, because they go at one of the people there with a weapon, with blows or with an art that harms?
+FIGHT | who | blood: they strike at that person, or set out to.
+FIGHT | who | bout: the same, but the two have agreed on a bout, or it is asked for as a bout, a duel or a friendly fight.
+NO: anything else. They talk of a fight, remember one, threaten, warn, draw or clean a weapon, practise alone, or strike a thing.
+
+""" + "\n\n".join(f"There: {there}\nBefore: {before}\nNow: {now}\nAnswer: {answer}" for there, before, now, answer in (
+    ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan blocks the door with her sabre across her knees.", "I kick the stool from under her and go for her throat.", "FIGHT | Shen Lan | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Cook Hu asks what happened to your hand.", "I tell him about the night I stabbed a man at the ferry.", "NO"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi says you hold your spear like a broom.", "I ask him to show me, one bout, first to fall. Then I come at him.", "FIGHT | Brother Qi | bout"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi has Cook Hu by the collar.", "I hit Cook Hu before he can say my name.", "FIGHT | Cook Hu | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Cook Hu tells Brother Qi that the rice is gone.", "I walk up to Shen Lan, ask for a duel and lash out at them before they can answer.", "FIGHT | Shen Lan | bout"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Nobody in the yard speaks.", "I draw my sword so that all of them can see it, and wait.", "NO"),
+    ("Cook Hu, Shen Lan, Brother Qi", "The practice post stands in the rain.", "I strike the post until my knuckles bleed.", "NO")))
+STOP = " Stop at the moment before the first blow lands: nobody has hit or parried anything yet."
 RULE = " If another disciple or cultivator goes at {name}, write up to the moment before the first blow lands and stop there: the game fights it out."
-BEGUN = "\n(It comes to blows between {name} and {foe}, and the game fights that out. Nothing of it has happened yet. Write up to the moment before the first blow lands and stop there.)"
+BEGUN = "\n(It comes to blows between {name} and {foe}, and the game fights that out. Nothing of it has happened yet.)"
 FAR = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement, and {name} is on the ground, hardly able to stand, and alive because {foe} let it be so. Write that.)"
 SPENT = "\n({name} and {foe} have had it out today already, and it does not come to blows again. Write what keeps them apart.)"
 RECORD = """
@@ -46,21 +58,32 @@ def may(scene) -> bool:
     return bool(scene.actor["body"]["level"]) and scene.actor["state"] == "" and not data.get("dying") and "storm" not in data and "fight" not in scene.party["data"]
 
 
-def asked(scene, words: str) -> tuple[str, str] | None:
-    """Do the player's own words start a fight? That is a question of its own, and only if they could."""
-    foes = [one["name"] for one in scene.people() if mind.level(one)]
-    if not foes or not may(scene) or not (BLOWS.search(words) or arts.harms(scene.actor, words)):
-        return None
-    return (ASKED.format(name=scene.actor["name"], foes=", ".join(foes)),
-            f'root ::= "NO" | "FIGHT | " ({" | ".join(json.dumps(name, ensure_ascii=False) for name in foes)}) " | " ("bout" | "blood")')
+def strikes(scene, words: str, ask) -> str:
+    """Do the player's own words start a fight? Returns what the game master is told if they do."""
+    people = scene.people()
+    if not any(map(mind.level, people)) or not may(scene) or not (BLOWS.search(words) or arts.harms(scene.actor, words)):
+        return ""
+    # mortals and whoever is named but elsewhere as well, or a blow at one of them would be taken for one at the cultivator who is here
+    names = [one["name"] for one in people] + [one["name"] for one in scene.elsewhere(words)]
+    answer = ask(JUDGE, f"There: {', '.join(names)}\nBefore: {' '.join(scene.last.split()[-60:])}\nNow: {words}\nAnswer:",
+                 f'root ::= "NO" | "FIGHT | " ({" | ".join(json.dumps(name, ensure_ascii=False) for name in names)}) " | " ("bout" | "blood")')
+    if "|" not in answer:
+        return ""
+    _, who, kind = answer.split(" | ")
+    if who not in [one["name"] for one in people]:
+        return ""
+    with scene.world.saving():
+        return begins(scene, who, kind, first=True)
 
 
 def begins(scene, who: str, kind: str, first: bool = False) -> str:
     """Blows are about to fall. Whoever is met again after a week has not been idle in between.
-    Returns what the game master is told if the player struck ``first``."""
+    Returns what the game master is told if the player struck ``first``, and nothing if it was at a mortal: that is left to the dice."""
     world, one = scene.world, scene.actor
     scene.on_person([], who)
     foe = world.named(who, "person", near=scene.place["id"])
+    if first and not mind.level(foe):
+        return ""
     if not foe or foe["state"] or (since := world.now - foe["data"].get("fought", world.now - DAY)) < DAY:
         return SPENT.format(name=one["name"], foe=who)
     level = max(1, mind.level(foe), one["body"]["level"] if since >= WEEK else 0)

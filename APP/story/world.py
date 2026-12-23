@@ -53,9 +53,12 @@ def plain(name: str) -> str:
     return re.sub(r"\W+", " ", name.lower().removeprefix("the ").removeprefix("a ").removeprefix("an ")).strip()
 
 
+TITLES = set("The Elder Senior Junior Sister Brother Master Mistress Mister Auntie Uncle Granny Old Young Little Doctor Clerk Sergeant Captain Steward Deacon Lord Lady".split())
+
+
 def named(name: str, text: str) -> bool:
-    """Whether a text speaks of the one with this name: a part of the name with its capital, or all of it."""
-    return bool(set(name.removeprefix("The ").split()) & set(re.findall(r"\w+", text))) or plain(name) in plain(text)
+    """Whether a text speaks of the one with this name: a part of the name with its capital, or all of it. A title alone could be anybody's."""
+    return bool(({part for part in name.split() if part[0].isupper()} - TITLES) & set(re.findall(r"\w+", text))) or plain(name) in plain(text)
 
 
 class World:

@@ -47,7 +47,9 @@ def storm(scene) -> dict:
                      "WHERE t.kind='person' AND t.state='dead' AND (b.score IS NOT NULL OR instr(ending,?)) ORDER BY instr(ending,?) DESC, abs(b.score) DESC LIMIT 1", one["id"], name, name)
     broken = world.things("kind='promise' AND state='broken' AND holder=? ORDER BY id DESC LIMIT 1", one["id"])
     hates, trusts = world.one(felt + "b.score<=-2 ORDER BY b.score LIMIT 1", one["id"]), world.one(felt + "b.score>=2 ORDER BY b.score DESC LIMIT 1", one["id"])
-    heavy = [dead and f"{dead['name']}, who is dead ({dead['ending']})" + (f", and who felt this about {name}: {dead['why']}" if dead["why"] else "") + f". It asks what that death was worth to {name}.",
+    past = data.get("past")
+    heavy = [past and f"{past['name']}, who {name} was in the life before, as they looked when they died. It asks what became of the one whose body this was.",
+             dead and f"{dead['name']}, who is dead ({dead['ending']})" + (f", and who felt this about {name}: {dead['why']}" if dead["why"] else "") + f". It asks what that death was worth to {name}.",
              broken and f"a promise that {name} broke, {broken[0]['name']}: {broken[0]['about']}. It wears the face of whoever waited for it.",
              hates and f"{hates['name']}, who hates {name}: {hates['why']}. It says which part of that is just.",
              trusts and f"{trusts['name']}, who trusts {name}: {trusts['why']}. It asks what {name} would let happen to them to go on climbing.",
