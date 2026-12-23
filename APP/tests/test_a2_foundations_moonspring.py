@@ -34,7 +34,7 @@ KIT = {'starting_kit': {'items': [{'item_id': 'tianxia.mortal.weapon.jian', 'nam
 
 
 def foundation_sheet(stage):
-    doc = sheet([], kit=KIT)
+    doc = sheet([], kit=KIT, cl=9 if stage == 'Awakened' else 10)
     doc['foundation'] = {'foundation_id': V, 'stage': stage,
         'resource': {'name': 'Spring Dew', 'resource_id': 'tianxia.resource.foundation.' + V,
                      'maximum': 1, 'current': 1}}

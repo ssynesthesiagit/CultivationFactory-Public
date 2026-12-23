@@ -99,7 +99,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.divine_king_body_v0_2B.moon_disc_descent": {
    "text_sha256": "89d28358e49d66460bda8cf76f8adcbe3510afdec59984a85a9f432c3eb0667c",
@@ -177,7 +177,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -201,6 +201,29 @@
      "type": "temp_hp",
      "applies_to": "self",
      "formula": "pb+key"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "until_start_of_your_next_turn",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "amount": -5,
+         "duration": "until_end_of_turn"
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -229,7 +252,9 @@
       "in_area": false,
       "self": false
      }
-    }
+    },
+    "centered_on_self": true,
+    "follows_owner": true
    },
    "cost": [
     [
@@ -272,7 +297,7 @@
     },
     {
      "type": "on_event",
-     "event": "hit",
+     "event": "own_hit",
      "while": "Sea-Risen Moon Court",
      "by": "self",
      "on": "enemy",

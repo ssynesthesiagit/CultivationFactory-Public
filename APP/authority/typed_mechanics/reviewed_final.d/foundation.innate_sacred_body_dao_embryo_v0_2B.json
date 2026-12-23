@@ -67,7 +67,7 @@
    "target": {
     "text": "One hostile creature you hit"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "free": true
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.no_beginning_guard": {

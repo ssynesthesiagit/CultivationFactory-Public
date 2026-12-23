@@ -571,8 +571,15 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: str
             return False
         if zones.hidden_from(engine, viewer, seen):
             return False
-    if where == "darkness" and not (motion.obscured(engine, actor) and motion.obscured_at(engine, cell)):
-        return False
+    # The printed destination: "darkness" (from shadow to shadow), "shadowed" (only the landing), or the actor's or its
+    # ally's own area of that name ("smoke veil").
+    if where == "darkness":
+        return motion.obscured(engine, actor) and motion.obscured_at(engine, cell)
+    if where == "shadowed":
+        return motion.obscured_at(engine, cell)
+    if where:
+        return any(zones._inside(engine, actor, zone, position=cell) for owner in engine.state.actors.values()
+                   if owner.team_id == actor.team_id for zone in zones.owned(engine, owner, where))
     return True
 
 

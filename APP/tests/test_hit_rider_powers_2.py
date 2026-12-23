@@ -189,6 +189,8 @@ ESCAPES = [
     (T + "space.blink_guard_close_gate_spatial_displacement#blink_guard", ME),
     (T + "shadow.core_shadow_arts#shadowless_reversal", ME),
     (T + "monkey_style.sovereign_monkey_techniques#impossible_ape_reversal", ME),
+]
+INTO_SMOKE = [  # these land only in a place of their own: my smoke, a shadow
     (T + "smoke.sovereign_smoke_arts#thousand_chimney_escape", ME),
     (T + "smoke.sovereign_smoke_arts#thousand_chimney_escape", ALLY),
     (T + "shadow.shadow_ambush_binding_lurks#shadow_exchange", ALLY),
@@ -202,6 +204,14 @@ def test_a_hit_misses_whoever_teleports_out_of_its_reach():
         stood, hp = who.position, who.current_hp
         f.foe_hits(20, who=struck)
         assert who.position != stood and who.current_hp == hp, (feature, struck)
+    for feature, struck in INTO_SMOKE:
+        for smoke in (False, True):
+            f = Fight([feature, "SMOKE_BASE_SMOKE_VEIL"], qi=20)
+            if smoke: f.me_uses("Smoke Veil at 6,6")
+            who, held = f.e.state.actors[struck], f.pool("qi")
+            stood, hp = who.position, who.current_hp
+            f.foe_hits(20, who=struck)
+            assert (who.position != stood, who.current_hp == hp, f.pool("qi") < held) == (smoke,) * 3, (feature, struck, smoke)
 
 
 def test_peach_thief_escape_slips_the_grapple_and_the_square():

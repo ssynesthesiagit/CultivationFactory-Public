@@ -227,6 +227,33 @@
        "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ]
+    },
+    {
+     "label": "Advantage on your next save against being moved, seized or knocked Prone",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb+key",
+       "inherit_damage_type": true
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "on": "the next save against being moved, seized or knocked Prone",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [
+         "forced_movement",
+         "prone",
+         "grappled",
+         "restrained"
+        ]
+       }
+      }
+     ]
     }
    ]
   },

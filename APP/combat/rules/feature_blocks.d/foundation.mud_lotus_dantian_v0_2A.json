@@ -24,6 +24,10 @@
       {
        "lotus_dew": 1
       }
+     ],
+     "rolls": [
+      "save",
+      "check"
      ]
     }
    ]

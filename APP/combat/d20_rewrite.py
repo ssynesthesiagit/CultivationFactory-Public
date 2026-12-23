@@ -10,6 +10,9 @@ each printed option). Nothing here knows an ability by name. An entry says:
                    natural (a friend's 1, a foe's 20)
   abilities, skills, against, concentration, own_talent      which rolls qualify
   while            only while the owner is in this named state
+  scoped           true: only what the owner's own technique or attack asked for, of a kind its Foundation names
+  other            a state the other creature must be in, an attack's target or whoever forced the save ("marked"; the
+                   states of combat/event_filters.py)
   op               reroll (default), advantage, disadvantage, better (roll again, the owner keeps the die they like),
                    set (a friend's die becomes a 20, a foe's a 1), succeed, bonus
   bonus            what is added, a list of "pb", "key_mod" and numbers; taken off a foe's roll. A reroll may carry one too
@@ -17,6 +20,10 @@ each printed option). Nothing here knows an ability by name. An entry says:
   limit, uses      "round" or "fight" ("target_fight": once for each creature), and how many times
   unwilling        the save a foe makes first; its success leaves the roll alone
   then             what follows: {"success" | "failure" | "always": effect rows}
+
+An upgrade (combat/factory_compiler.py upgraded) changes such an ability with "plus", which adds to the bonus, and with
+"rewrite": any field above, set anew; its "then" adds effect rows, and its "plus" {state: [amounts]} adds to the bonus
+while the owner is in that state.
 
 Everything happens between the roll and its result, so whoever asked for the roll only ever sees the final one.
 """
@@ -33,13 +40,25 @@ _POOLS = {"qi": "resource:core.qi", "stamina": "resource:core.stamina", "resonan
           "focus": "resource:core.martial_focus"}
 
 
-def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any], plus: list[str] = ()) -> list[dict[str, Any]]:
-    """One passive row for each printed option, with the owner's numbers filled in; ``plus`` is what its upgrades add."""
-    return [{**row, "op": "reroll", "rolls": ["save"], "who": "self", "when": "bad",
-             **{name: value for name, value in rule.items() if name != "costs"}, "ways": rule.get("costs") or [{}],
-             "key": f"{row['feature_id']}/{index}", "numbers": numbers,
-             "bonus": sum(numbers[part] if part in numbers else int(part) for part in [*(rule.get("bonus") or []), *plus])}
-            for index, rule in enumerate(spec["rules"])]
+def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any], record: dict[str, Any]) -> list[dict[str, Any]]:
+    """One passive row for each printed option, with the owner's numbers and its upgrades filled in."""
+    def total(parts: list[Any]) -> int:
+        return sum(numbers[part] if part in numbers else int(part) for part in parts)
+
+    changes = record.get("rewrite") or []
+    made = []
+    for index, rule in enumerate(spec["rules"]):
+        then = {name: list(effects) for name, effects in (rule.get("then") or {}).items()}
+        for change in changes:
+            rule = {**rule, **{name: value for name, value in change.items() if name not in ("then", "plus")}}
+            for name, effects in (change.get("then") or {}).items():
+                then.setdefault(name, []).extend(effects)
+        made.append({**row, "op": "reroll", "rolls": ["save"], "who": "self", "when": "bad",
+                     **{name: value for name, value in rule.items() if name != "costs"}, "ways": rule.get("costs") or [{}],
+                     "key": f"{row['feature_id']}/{index}", "numbers": numbers, "then": then,
+                     "bonus": total([*(rule.get("bonus") or []), *(record.get("plus") or [])]),
+                     "bonus_while": [(state, total(parts)) for change in changes for state, parts in (change.get("plus") or {}).items()]})
+    return made
 
 
 def pool_id(actor: Any, name: str) -> str | None:
@@ -88,16 +107,19 @@ def _shifted(roll: Any, amount: int) -> Any:
     return roll.model_copy(update={"modifier": roll.modifier + amount, "total": roll.total + amount})
 
 
-def _signed(row: dict[str, Any], actor: Any, roller: Any) -> int:
-    return row["bonus"] if roller.team_id == actor.team_id else -row["bonus"]
+def _signed(engine: Any, row: dict[str, Any], actor: Any, roller: Any) -> int:
+    from .typed_executor import active
+
+    bonus = row["bonus"] + sum(amount for state, amount in row["bonus_while"] if active(engine, actor, state) is not None)
+    return bonus if roller.team_id == actor.team_id else -bonus
 
 
 def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any], roll: Any) -> bool:
     """Whether the printed text lets this creature change this roll now."""
-    from . import concentration, stealth
+    from . import concentration, event_filters, stealth
     from .gate2_engine import SYSTEM_CONCENTRATION
     from .typed_executor import active
-    from .typed_reactions import _can_react
+    from .typed_reactions import _can_react, _typed
 
     own, friend = roller is actor, roller.team_id == actor.team_id
     if not actor.active or actor.life_state in ("DYING", "STABLE"):
@@ -118,6 +140,13 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
     if row.get("own_talent") and not (context["source_actor_id"] == actor.entity_id
                                       and str(context["source_id"]).startswith("tianxia.talent.")):
         return False
+    if row.get("scoped") and not (context["source_actor_id"] == actor.entity_id
+                                  and event_filters.in_scope(engine, actor, _typed(engine, context["source_id"]))):
+        return False
+    if row.get("other"):
+        other = engine.state.actors.get(context["target_id" if context["kind"] == "attack" else "source_actor_id"])
+        if other is None or not event_filters._in_state(engine, actor, other, row["other"]):
+            return False
     result = succeeded(engine, context, roll)
     if row["when"] == "natural":
         if roll.natural_result != (1 if friend else 20):
@@ -127,7 +156,7 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
             return False
     elif result is not (not friend):
         return False
-    if row["op"] == "bonus" and succeeded(engine, context, _shifted(roll, _signed(row, actor, roller))) is result:
+    if row["op"] == "bonus" and succeeded(engine, context, _shifted(roll, _signed(engine, row, actor, roller))) is result:
         return False  # it would not change the outcome
     if row.get("limit") and _used(engine, actor, row, roller) >= row.get("uses", 1):
         return False
@@ -218,7 +247,7 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
             if saved.total >= dc:
                 note(engine, source, actor, f"{roller.display_name} resists {row['name']} ({saved.total} against DC {dc}).", (roller,))
                 return roll
-        result = _changed(engine, actor, row, _signed(row, actor, roller), context, roll)
+        result = _changed(engine, actor, row, _signed(engine, row, actor, roller), context, roll)
         engine._append_event("D20_REWRITTEN", source, actor_id=roll.actor_id, payload={
             "operation": row["op"] if row["op"] in ("bonus", "succeed", "set") else "reroll", "original": roll.model_dump(mode="json"),
             "result": result.model_dump(mode="json"), "user_id": actor.entity_id, "rule": row["key"],

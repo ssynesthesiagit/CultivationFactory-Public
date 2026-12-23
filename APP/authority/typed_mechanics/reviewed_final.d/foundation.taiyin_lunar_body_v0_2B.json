@@ -109,7 +109,7 @@
     },
     {
      "type": "on_event",
-     "event": "hit",
+     "event": "own_hit",
      "while": "True Moon Yin Palace",
      "by": "self",
      "on": "enemy",

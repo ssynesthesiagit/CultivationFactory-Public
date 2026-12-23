@@ -263,9 +263,6 @@ class Stage2AdvancementService:
         elif kind == "foundation_expression":
             base=state["foundation"] if isinstance(state["foundation"],dict) else {}
             state["foundation"]={**base,"record_id":details["foundation_record_id"],"path_expression":rid,"path_id":details["path_id"],"status":"expressed","event_id":eid}
-        elif kind == "foundation_stage":
-            base=state["foundation"] if isinstance(state["foundation"],dict) else {}
-            state["foundation"]={**base,"stage":details["stage"],"status":"active","event_id":eid}
         elif kind == "aspect_acquisition":
             if rid not in state["known_aspects"]: state["known_aspects"].append(rid)
             if event["legal_channel"] == "new-aspect-acquisition": state["new_aspect_bonus"].setdefault(str(adv["target_cl"]),{"aspect_event_id":eid,"talent_event_id":None})
@@ -421,7 +418,7 @@ class Stage2AdvancementService:
                 "background_talent": ["background_talent_acquisition"],
                 "origin_insight": ["origin_insight_acquisition"],
                 "method": ["method_activation", "method_acquisition"],
-                "foundation": ["foundation_stage", "foundation_expression", "foundation_acquisition"],
+                "foundation": ["foundation_expression", "foundation_acquisition"],
                 "subpaths_after_level": ["subpath_acquisition", "typed_none"],
             }
             if top in scalar_kinds:
@@ -658,15 +655,6 @@ class Stage2AdvancementService:
             if state.get("foundation",{}).get("record_id") != foundation_id: blockers.append(_block("FOUNDATION_NOT_ACQUIRED",pointer,"The expression does not match the acquired Foundation.",required_foundation_id=foundation_id))
             if path_id not in state["paths"]: blockers.append(_block("FOUNDATION_PATH_EXPRESSION_MISMATCH",pointer,"The Foundation expression does not match an acquired Path.",required_path_id=path_id,active_paths=state["paths"]))
             details.update({"foundation_record_id":foundation_id,"path_id":path_id}); outputs={"foundation_expression_id":rid}
-        elif kind == "foundation_stage":
-            stages=auth.get("stage_order") or ["awakened","refined","perfected"]
-            requested=params.get("stage")
-            current=state.get("foundation",{}).get("stage")
-            expected=stages[0] if current is None else (stages[stages.index(current)+1] if current in stages and stages.index(current)+1<len(stages) else None)
-            if requested != expected: blockers.append(_block("FOUNDATION_STAGE_PROGRESSION_INVALID",pointer+"/parameters/stage","Foundation stages must advance exactly one published step.",current=current,expected=expected,requested=requested))
-            min_by_stage=auth.get("minimum_cl_by_stage",{})
-            if requested in min_by_stage and cl<int(min_by_stage[requested]): blockers.append(_block("FOUNDATION_STAGE_TOO_EARLY",pointer,"Foundation stage precedes its published CL.",stage=requested,minimum_cl=min_by_stage[requested]))
-            details["stage"]=requested; outputs={"stage":requested}
         elif kind == "talent_acquisition":
             if channel == "free-level-talent":
                 path_record=self.projects._resolve_locked_record(conn,project_id,state["paths"][0]) if state["paths"] else None
@@ -710,7 +698,7 @@ class Stage2AdvancementService:
 
         if blockers: return None,state,blockers
         # Create a provisional event, apply it mechanically, then bind both mechanical and generic hashes.
-        event_type="evolve" if kind in {"level_advance","ability_score_change","method_activation","foundation_stage"} else "author_metadata" if kind=="starting_state" else "acquire"
+        event_type="evolve" if kind in {"level_advance","ability_score_change","method_activation"} else "author_metadata" if kind=="starting_state" else "acquire"
         created=[rid] if event_type=="acquire" else []
         updated=[rid] if event_type=="evolve" else []
         adv={"kind":kind,"target_cl":cl,"calculation":{"rule_id":calc_rule,"inputs":inputs,"outputs":outputs},"prerequisite_record_ids":[x.get("target_id") for x in record.get("legality",{}).get("prerequisites",[]) if x.get("operator")=="requires"],"prerequisite_event_ids":prereq_event_ids,"details":details,"none_state":none_state}

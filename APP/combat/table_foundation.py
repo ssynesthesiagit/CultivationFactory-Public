@@ -17,9 +17,9 @@ from . import table_advance as ta
 
 
 @lru_cache(maxsize=512)
-def initial_mechanics(foundation_id: str, paths: tuple[str, ...], stage: str) -> dict[str, Any]:
+def initial_mechanics(foundation_id: str, paths: tuple[str, ...], stage: str, cl: int) -> dict[str, Any]:
     """Immutable source result, cached by the complete choice (never character state)."""
-    return fm.resolve_initial_foundation_mechanics(fm.verified_foundation_records()[foundation_id], list(paths), stage=stage)
+    return fm.resolve_initial_foundation_mechanics(fm.verified_foundation_records()[foundation_id], list(paths), stage=stage, cl=cl)
 
 
 def possessed(sheet: dict[str, Any]) -> bool:
@@ -66,7 +66,7 @@ def menu(sheet: dict[str, Any], cl: int, paths: list[str], method_id: str, autho
         previews = {}
         if check["legal"]:
             for stage in record["stage"].split(" or "):
-                mechanics = initial_mechanics(key, tuple(paths), stage)
+                mechanics = initial_mechanics(key, tuple(paths), stage, cl)
                 previews[stage] = {
                     "hp": [m["formula"]["root"] for m in mechanics["hp_maximum_modifiers"]],
                     "resource": [m["formula"]["root"] for m in mechanics["resource_modifiers"]
@@ -108,7 +108,7 @@ def install(sheet: dict[str, Any], choice: dict[str, Any], cl: int, authority: A
     checked = selection(sheet, cl, {"foundation_id": choice["id"], "foundation_initial_stage": choice["stage"]},
                         ta.known(sheet)["paths"], choice.get("method_id") or "", authority)
     record = fm.verified_foundation_records()[checked["id"]]
-    mechanics = copy.deepcopy(initial_mechanics(checked["id"], tuple(ta.known(sheet)["paths"]), checked["stage"]))
+    mechanics = copy.deepcopy(initial_mechanics(checked["id"], tuple(ta.known(sheet)["paths"]), checked["stage"], cl))
     # The table overlay now has a Foundation, even when the sealed baseline explicitly had none.
     if isinstance(sheet.get("explicit_none_systems"), dict):
         sheet["explicit_none_systems"].pop("foundation", None)
@@ -130,7 +130,8 @@ def project(sheet: dict[str, Any]) -> None:
     if not foundation.get("table_acquired"):
         return
     record = fm.verified_foundation_records()[foundation["foundation_id"]]
-    mechanics = copy.deepcopy(initial_mechanics(record["foundation_id"], tuple(ta.known(sheet)["paths"]), foundation["stage"]))
+    mechanics = copy.deepcopy(initial_mechanics(record["foundation_id"], tuple(ta.known(sheet)["paths"]), foundation["stage"],
+                                                ta.known(sheet)["cl"]))
     foundation["mechanics"] = mechanics
     for field in ("active_expression_path_ids", "unsupported_active_path_ids", "dormant_expression_path_ids"):
         foundation[field] = mechanics["initial_state"][field]

@@ -104,12 +104,21 @@
     "requirement": null,
     "source": "printed_action_type",
     "trigger": "When you hit with qualifying attack or technique",
-    "trigger_reading": {
-     "kind": "own_hit",
-     "where": {
-      "scoped": true
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "scoped": true
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "scoped": true
+      }
      }
-    }
+    ]
    },
    "range": {
     "feet": 0,

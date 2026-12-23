@@ -61,7 +61,8 @@
         "duration": "until_start_of_target_next_turn"
        }
       ]
-     }
+     },
+     "scoped": true
     }
    ]
   }

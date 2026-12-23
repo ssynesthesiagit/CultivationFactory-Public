@@ -10,17 +10,18 @@ from tests.foundation_fight import ALLY, FOE, ME, Fight
 from tests.h1_support import duel, force_save, ready, script, use
 
 
-@pytest.mark.parametrize("stage, more", [("Awakened", 0), ("Refined", 4), ("Perfected", 8)])
-def test_sword_bones(stage, more):
-    f = Fight("sword_bones_v0_2B", stage)
+@pytest.mark.parametrize("stage, refined, cut, guard", [
+    ("Awakened", "", 0, 0), ("Refined", "refined_tempered_severance", 4, 0), ("Perfected", "refined_bone_sheath_guard", 4, 8)])
+def test_sword_bones(stage, refined, cut, guard):
+    f = Fight("sword_bones_v0_2B", stage, refined=refined)  # one Refined expression, the player's pick
     f.me_hits()
     assert (f.pool(), f.foe.current_hp) == (1, 1997)  # the hit that gave the Edge cannot spend it
     f.me_hits()
-    assert (f.pool(), f.foe.current_hp) == (0, 1994 - 4 - more)  # Sword-Bone Cut
+    assert (f.pool(), f.foe.current_hp) == (0, 1994 - 4 - cut)  # Sword-Bone Cut
     f.next_round()
     f.me_hits()
     f.foe_hits(24)
-    assert (f.pool(), f.me.current_hp) == (0, 60 - 24 + 6 + more)  # Sheath-Bone Guard
+    assert (f.pool(), f.me.current_hp) == (0, 60 - 24 + 6 + guard)  # Sheath-Bone Guard
 
 
 def with_abilities(monkeypatch, *mids):
@@ -65,7 +66,7 @@ def test_jade_furnace(monkeypatch, stage):
     assert rolls(f, 7)["success"] and f.pool() == 0  # 7 + PB + key on the save
     f = Fight("jade_furnace_meridian_v0_2B", "Perfected")
     f.me_uses("Perfected: Jade Furnace Meridian Cycle")
-    assert f.me.temporary_hp == 12
+    assert f.me.temporary_hp == 15 + 2
 
 
 @pytest.mark.parametrize("stage", ["Awakened", "Perfected"])
@@ -89,7 +90,7 @@ def test_ancient_desolate(stage):
     if stage == "Perfected":
         f = Fight(fid, stage, held=1)
         f.me_uses("Perfected: Sacred Body Wake")
-        assert (f.me.temporary_hp, f.pool()) == (12, 0)
+        assert (f.me.temporary_hp, f.pool()) == (15 + 2, 0)
         f.me.turn_flags.clear()
         f.me_hits()
         assert f.foe.current_hp == 1997 - 4
@@ -135,7 +136,7 @@ def test_red_lotus(monkeypatch, stage, extra):
     assert (f.pool(), f.me.temporary_hp) == (0, 6)
     f = Fight(fid, "Perfected")
     f.me_uses("Perfected: Ninefold Red Lotus Ash Garden")
-    assert f.me.temporary_hp == 12
+    assert f.me.temporary_hp == 15 + 2
 
 
 @pytest.mark.parametrize("stage", ["Awakened", "Perfected"])
@@ -153,7 +154,7 @@ def test_divine_king(stage):
     if stage == "Perfected":
         f = Fight(fid, stage)
         f.me_uses("Perfected: Sea-Risen Moon Court")
-        assert f.me.temporary_hp == 12
+        assert f.me.temporary_hp == 15 + 2
 
 
 def test_empty_bowl(monkeypatch):
@@ -186,7 +187,7 @@ def test_moon_mirror(stage, extra):
     assert (f.pool(), f.foe.current_hp) == (0, 1997 - 6 - extra)  # Reflected Opening
     f = Fight(fid, "Perfected")
     f.me_uses("Perfected: Moon-Mirror Lake")
-    assert f.me.temporary_hp == 12
+    assert f.me.temporary_hp == 15 + 2
 
 
 def _walk_out_and_back(f):
@@ -225,7 +226,7 @@ def test_dragon_wind_vessel(stage, moved_more):
     f.me_hits()
     before = f.me.current_hp
     f.foe_hits(24)
-    assert (f.pool(), f.me.current_hp) == (0, before - 24 + 6)  # Momentum Guard: PB + key
+    assert (f.pool(), f.me.current_hp) == (0, before - 24 + 6 + (stage != "Awakened"))  # Momentum Guard: PB + key, +1 Integrated
 
 
 @pytest.mark.parametrize("stage, more", [("Awakened", 0), ("Refined", 4)])
@@ -255,7 +256,7 @@ def test_heaven_tyrant_body(stage, more):
 def test_heaven_tyrant_declaration():
     f = Fight("heaven_tyrant_body_v0_2D", "Perfected")
     f.me_uses("Perfected: Heaven Tyrant Blood Declaration")
-    assert f.me.temporary_hp == 10 + 2
+    assert f.me.temporary_hp == 15 + 2
     f.me_hits()
     assert f.foe.current_hp == 2000 - 3 - 4
 
@@ -305,10 +306,10 @@ def test_shedding_womb_perfected(monkeypatch):
     _with_technique(monkeypatch, "tianxia.talent.void.sovereign_erasure_arts#heaven_emptying_lance")
     f = Fight("heaven_devouring_shedding_womb_v0_2B", "Perfected")
     f.me_uses("Perfected: Imperishable Heaven Womb")
-    assert f.me.temporary_hp == 12
+    assert f.me.temporary_hp == 15 + 2
     hp = f.foe.current_hp
     _needle(f)
-    assert hp - f.foe.current_hp == 13 + 4
+    assert hp - f.foe.current_hp == 17 + 4
 
 
 @pytest.mark.parametrize("stage, strike, fail_die", [("Awakened", 6, 8), ("Refined", 10, 4)])
@@ -337,17 +338,17 @@ def test_nine_bitter_heartfire(stage, strike, fail_die):
 @pytest.mark.parametrize("stage, cut, strike, save", [("Awakened", 6, 4, 4), ("Refined", 10, 4, 4), ("Perfected", 14, 8, 8)])
 def test_heavenly_body(stage, cut, strike, save):
     name = "heavenly_body_v0_2F"
-    f = Fight(name, stage)
+    f = Fight(name, stage, refined="jade_gold_guard")
     f.foe_hits(5)
     assert f.pool() == 1  # hurt by the foe
-    f = Fight(name, stage, held=1)
+    f = Fight(name, stage, refined="jade_gold_guard", held=1)
     f.foe_hits(24)  # Integrity Guard
     assert f.me.current_hp == 60 - (24 - cut)
-    f = Fight(name, stage, held=1)
+    f = Fight(name, stage, refined="jade_gold_guard", held=1)
     hp = f.foe.current_hp
     f.me_hits()  # Integrity Strike
     assert (hp - f.foe.current_hp, f.pool()) == (3 + strike, 0)
-    f = Fight(name, stage, held=1)
+    f = Fight(name, stage, refined="jade_gold_guard", held=1)
     die = 14 - save  # fails unaided, passes with the bonus
     _save(f, [die])  # Integrity Rejection
     assert f.pool() == 0 and not _felled(f)
@@ -379,7 +380,7 @@ def test_sacred_body_dao_embryo(stage, cut, strike, temp):
 def test_sacred_body_origin_court():
     f = Fight("innate_sacred_body_dao_embryo_v0_2B", "Perfected")
     f.me_uses("Perfected — No-Beginning Origin Court")
-    assert f.me.temporary_hp == 12
+    assert f.me.temporary_hp == 15 + 2
     hp = f.foe.current_hp
     f.me_hits()
     assert hp - f.foe.current_hp == 3 + 4
@@ -406,7 +407,7 @@ def test_white_crane_cloud_step(stage, temp, speed):
 def test_white_crane_crossing():
     f = Fight("white_crane_cloud_step_v0_2B", "Perfected")
     f.me_uses("Perfected: Cloud-Crane Crossing")
-    assert f.me.temporary_hp == 12
+    assert f.me.temporary_hp == 15 + 2
 
 
 def aligned(monkeypatch, aspect):
@@ -414,22 +415,21 @@ def aligned(monkeypatch, aspect):
     monkeypatch.setattr(typed_reactions, "_typed", lambda engine, source: {"aspect": "tianxia.aspect." + aspect})
 
 
-@pytest.mark.parametrize("stage, guard, extra", [("Awakened", 6, 4), ("Perfected", 14, 12)])
+@pytest.mark.parametrize("stage, guard, extra", [("Awakened", 6, 4), ("Perfected", 14, 8)])
 def test_true_blackblood(stage, guard, extra):
-    f = Fight("true_blackblood_physique_v0_2C", stage)
+    f = Fight("true_blackblood_physique_v0_2C", stage, refined="refined_clotted_iron_blood")
     f.foe_hits(20)
     assert f.pool() == 0  # not Bloodied yet
     f.foe_hits(20)
     assert (f.pool(), f.me.current_hp) == (1, 20)  # Bloodied; the gaining hit is not guarded
     f.foe_hits(16)
     assert (f.pool(), f.me.current_hp) == (0, 20 - 16 + guard)
-    f = Fight("true_blackblood_physique_v0_2C", stage, held=1)
+    f = Fight("true_blackblood_physique_v0_2C", stage, refined="refined_clotted_iron_blood", held=1)
     f.me_hits()
     assert (f.pool(), f.foe.current_hp) == (0, 1997 - extra)  # Blackblood Return
     if stage == "Perfected":
-        f = Fight("true_blackblood_physique_v0_2C", stage, held=1)
-        f.save(ME, "CON", success=False, condition="prone")
-        assert f.pool() == 0 and not any("prone" in c.condition_id for c in f.me.conditions.values())  # Refusal
+        f = Fight("true_blackblood_physique_v0_2C", stage, refined="refined_clotted_iron_blood", held=1)
+        assert rolls(f, 6, condition="prone")["success"] and f.pool() == 0  # Refusal
 
 
 @pytest.mark.parametrize("stage, plus", [("Awakened", 0), ("Refined", 4)])
@@ -449,7 +449,7 @@ def test_verdant_returning_spring(stage, plus):
     assert (f.pool(), f.ally.temporary_hp) == (0, 6 + plus)
     f = Fight("verdant_returning_spring_v0_2B", "Perfected")
     f.me_uses("Perfected: Returning-Spring Grove")
-    assert f.me.temporary_hp == 12
+    assert f.me.temporary_hp == 15 + 2
 
 
 @pytest.mark.parametrize("stage, plus", [("Awakened", 0), ("Refined", 4)])
@@ -457,13 +457,14 @@ def test_golden_mandate_seal(monkeypatch, stage, plus):
     f = Fight("golden_mandate_seal_v0_2B", stage)
     f.save(ME, "WIS", condition="frightened")
     assert f.pool() == 1  # held my command against fear
+    aligned(monkeypatch, "karma")  # a Mandate technique, which Final Authority asks for
     f = Fight("golden_mandate_seal_v0_2B", stage, held=1)
     f.i_force_save(FOE, "WIS", success=True, condition="frightened")
-    assert f.pool() == 0 and any("frightened" in c.condition_id for c in f.foe.conditions.values())  # Final Authority
+    assert any("frightened" in c.condition_id for c in f.foe.conditions.values())  # Final Authority turned it into a failure
+    assert f.pool() == 1  # and the failure it caused fills the next Seal
     f = Fight("golden_mandate_seal_v0_2B", stage, held=1)
     f.me_uses([c.display_name for c in f.e.legal_candidates() if c.display_name.endswith("Golden Seal Bearing")][0])
     assert f.me.temporary_hp == 6 + plus
-    aligned(monkeypatch, "karma")
     f = Fight("golden_mandate_seal_v0_2B", stage, held=1)
     f.me_hits()
     assert (f.pool(), f.foe.current_hp) == (0, 1997 - 6 - plus)  # Golden Writ Rebuke
@@ -486,9 +487,9 @@ def test_taiyin_lunar_body(monkeypatch, stage, plus):
     assert (f.pool(), f.ally.temporary_hp) == (0, 6 + plus)
 
 
-@pytest.mark.parametrize("stage, judge, guard", [("Awakened", 4, 6), ("Perfected", 12, 14)])
+@pytest.mark.parametrize("stage, judge, guard", [("Awakened", 4, 6), ("Perfected", 12, 10)])
 def test_karma_knot_root(stage, judge, guard):
-    f = Fight("karma_knot_root_v0_2B", stage)
+    f = Fight("karma_knot_root_v0_2B", stage, refined="refined_debt_answer_judgment")
     f.me_hits()
     assert f.pool() == 0  # no debt yet
     f.foe_hits(20)
@@ -497,7 +498,7 @@ def test_karma_knot_root(stage, judge, guard):
     assert f.pool() == 1
     f.me_hits()
     assert (f.pool(), f.foe.current_hp) == (0, 1991 - judge)  # Knot Judgment
-    f = Fight("karma_knot_root_v0_2B", stage, held=1)
+    f = Fight("karma_knot_root_v0_2B", stage, refined="refined_debt_answer_judgment", held=1)
     f.foe_hits(24)
     assert f.me.current_hp == 60 - 24 + guard  # Red Cord Guard
 
@@ -569,11 +570,11 @@ def _zap(f, kind, who=ME, amount=24):
 
 
 def test_furnace_heart(monkeypatch):
-    f = _with(monkeypatch, RAY, "furnace_heart_record_v0_2B", "Perfected")
+    f = _with(monkeypatch, RAY, "furnace_heart_record_v0_2B", "Perfected", refined="alchemy_heart")
     _cast(f, "Scorching")
     assert f.pool() == 1  # a technique that cost CP
     assert (_zap(f, "POISON"), f.pool()) == (24 - 6 - 4 - 4, 0)  # Furnace Guard, Heart-Cauldron, Alchemy Heart
-    f.next_round()
+    f = Fight("furnace_heart_record_v0_2B", "Perfected", refined="battle_furnace")
     f.me.resources[f._pool()] = 1
     f.me.current_hp = 20
     before = sum(x.payload["hp_damage"] for x in f.e.events if x.event_type == "DAMAGE_COMMITTED" and x.actor_id == ME)
@@ -718,7 +719,8 @@ def test_ac_against_one_attack(fid, name):
     assert f.me.current_hp == 36, name
 
 
-FAILED_SAVES = [("karma_knot_root_v0_2B", 4), ("divine_king_body_v0_2B", 6)]
+FAILED_SAVES = [("karma_knot_root_v0_2B", 4), ("divine_king_body_v0_2B", 6), ("dream_mirror_soul_anchor_v0_2B", 4),
+                ("star_sovereign_core_imprint_v0_2B", 4)]
 
 
 @pytest.mark.parametrize("fid, damage", FAILED_SAVES)

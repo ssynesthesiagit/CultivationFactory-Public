@@ -45,9 +45,9 @@ def ready(row: dict) -> bool:
         return False
 
 
-def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, limit: int = 500, heat: float = 0.8) -> str:
+def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, limit: int = 500, heat: float = 0.8, shape: str = "") -> str:
     """The model's answer to ``talk`` (what was asked, its answer, what is asked now). ``on_text`` gets the answer so far
-    as it arrives, and stops it by returning True."""
+    as it arrives, and stops it by returning True. ``shape`` is a grammar that a local model cannot write outside of."""
     if "url" not in row:
         from provider_transport import cli_completion
         text = cli_completion(_argv(row), "\n\n".join([system, *talk]), timeout=240)
@@ -55,7 +55,7 @@ def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, l
         return text
     messages = [{"role": "system", "content": system},
                 *({"role": "assistant" if turn % 2 else "user", "content": text} for turn, text in enumerate(talk))]
-    body = {"model": row["model"], "stream": True, "max_tokens": limit, "temperature": heat, "messages": messages, **row.get("options", {})}
+    body = {"model": row["model"], "stream": True, "max_tokens": limit, "temperature": heat, "messages": messages, "grammar": shape, **row.get("options", {})}
     request = Request(row["url"] + "/chat/completions", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     text = ""
     with urlopen(request, timeout=240) as answer:

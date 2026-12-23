@@ -614,5 +614,115 @@
         }
       }
     ]
+  },
+  "foundation.heavenly_body_v0_2F.refined_expression": {
+    "source_id": "foundation.heavenly_body_v0_2F.refined_expression",
+    "name": "Heavenly Body: Refined expression",
+    "options": [
+      {
+        "id": "foundation.heavenly_body_v0_2F.jade_gold_guard",
+        "name": "Jade-Gold Guard",
+        "grants": {}
+      },
+      {
+        "id": "foundation.heavenly_body_v0_2F.heaven_rejecting_marrow",
+        "name": "Heaven-Rejecting Marrow",
+        "grants": {}
+      },
+      {
+        "id": "foundation.heavenly_body_v0_2F.orthodox_answering_strike",
+        "name": "Orthodox Answering Strike",
+        "grants": {}
+      }
+    ]
+  },
+  "foundation.true_blackblood_physique_v0_2C.refined_expression": {
+    "source_id": "foundation.true_blackblood_physique_v0_2C.refined_expression",
+    "name": "True Blackblood Physique: Refined expression",
+    "options": [
+      {
+        "id": "foundation.true_blackblood_physique_v0_2C.refined_clotted_iron_blood",
+        "name": "Clotted Iron Blood",
+        "grants": {}
+      },
+      {
+        "id": "foundation.true_blackblood_physique_v0_2C.refined_venom_dark_marrow",
+        "name": "Venom-Dark Marrow",
+        "grants": {}
+      },
+      {
+        "id": "foundation.true_blackblood_physique_v0_2C.refined_hidden_vitality_return",
+        "name": "Hidden Vitality Return",
+        "grants": {}
+      }
+    ]
+  },
+  "foundation.sword_bones_v0_2B.refined_expression": {
+    "source_id": "foundation.sword_bones_v0_2B.refined_expression",
+    "name": "Sword Bones: Refined expression",
+    "options": [
+      {
+        "id": "foundation.sword_bones_v0_2B.refined_tempered_severance",
+        "name": "Tempered Severance",
+        "grants": {}
+      },
+      {
+        "id": "foundation.sword_bones_v0_2B.refined_bone_sheath_guard",
+        "name": "Bone-Sheath Guard",
+        "grants": {}
+      },
+      {
+        "id": "foundation.sword_bones_v0_2B.refined_marrow_decision",
+        "name": "Marrow Decision",
+        "grants": {}
+      }
+    ]
+  },
+  "foundation.karma_knot_root_v0_2B.refined_expression": {
+    "source_id": "foundation.karma_knot_root_v0_2B.refined_expression",
+    "name": "Karma Knot Root: Refined expression",
+    "options": [
+      {
+        "id": "foundation.karma_knot_root_v0_2B.refined_debt_answer_judgment",
+        "name": "Debt-Answer Judgment",
+        "grants": {}
+      },
+      {
+        "id": "foundation.karma_knot_root_v0_2B.refined_guardian_knot",
+        "name": "Guardian Knot",
+        "grants": {}
+      },
+      {
+        "id": "foundation.karma_knot_root_v0_2B.refined_true_ledger_witness",
+        "name": "True Ledger Witness",
+        "grants": {}
+      }
+    ]
+  },
+  "foundation.furnace_heart_record_v0_2B.refined_expression": {
+    "source_id": "foundation.furnace_heart_record_v0_2B.refined_expression",
+    "name": "Furnace Heart Record: Refined expression",
+    "options": [
+      {
+        "id": "foundation.furnace_heart_record_v0_2B.medicine_furnace",
+        "name": "Medicine Furnace",
+        "grants": {}
+      },
+      {
+        "id": "foundation.furnace_heart_record_v0_2B.battle_furnace",
+        "name": "Battle Furnace",
+        "grants": {}
+      },
+      {
+        "id": "foundation.furnace_heart_record_v0_2B.alchemy_heart",
+        "name": "Alchemy Heart",
+        "grants": {}
+      },
+      {
+        "id": "foundation.furnace_heart_record_v0_2B.hunger_furnace",
+        "name": "Hunger Furnace",
+        "grants": {}
+      }
+    ]
   }
 }

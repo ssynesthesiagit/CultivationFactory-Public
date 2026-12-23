@@ -45,6 +45,14 @@
      "on": "ally",
      "within_ft": 30,
      "while": "Dream-Mirror Domain"
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "ally",
+     "on": "enemy",
+     "by_within_ft": 30,
+     "scoped": true,
+     "while": "Dream-Mirror Domain"
     }
    ]
   }

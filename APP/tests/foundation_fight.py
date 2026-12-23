@@ -1,6 +1,7 @@
 """A small fight to try a Foundation's powers, or any abilities: me, an ally and a foe beside me.
 
   f = Fight("sword_bones_v0_2B", "Awakened", held=1)      # held = points in the pool; loud=True prints what happens
+  f = Fight("sword_bones_v0_2B", "Refined", refined="refined_bone_sheath_guard")   # where the Bible has the player pick one
   f = Fight(["<ability id>", ...], qi=5, focus=1)          # these abilities instead, with points in the pools they use
   f.rows()                                                 # what the character compiled to: passives, reactions, buttons
   f.pool() / f.pool("qi")                                 # points held now
@@ -18,12 +19,13 @@ from non_aspect_authority.foundation_features import features_for_stage
 from non_aspect_authority.foundation_mechanics import verified_foundation_records
 from tests.h1_support import ALLY, FOE, ME, amount, duel, force_save, give, mechanics, ready, script, use
 
-DUEL = {"primary", "seed", "dc", "key", "body_key", "score", "kit", "name", "foundation"}
+DUEL = {"refined", "primary", "seed", "dc", "key", "body_key", "score", "kit", "name", "foundation"}
 
 
 class Fight:
-    def __init__(self, fid, stage="Awakened", held=0, cl=10, loud=False, **kw):
+    def __init__(self, fid, stage="Awakened", held=0, cl=None, loud=False, **kw):
         self.loud = loud
+        cl = cl or (10 if isinstance(fid, list) else {"Refined": 10, "Perfected": 15}.get(stage, 9))  # the CL sets the stage
         if isinstance(fid, list):
             pools = {name: kw.pop(name) for name in list(kw) if name not in DUEL}
             self.name = None
@@ -37,6 +39,7 @@ class Fight:
         if held: self.me.resources[self._pool()] = held
         self.mark = len(self.e.events)
     def _foundation(self, fid, stage, held, cl, kw):
+        if "refined" in kw: kw["refined"] = kw["refined"] and f"foundation.{fid}.{kw['refined']}"
         ids = [r["id"] for r in features_for_stage(fid, stage)]
         auth = [r for r in ids if r in mechanics()]
         self.name = pool_name(fid)

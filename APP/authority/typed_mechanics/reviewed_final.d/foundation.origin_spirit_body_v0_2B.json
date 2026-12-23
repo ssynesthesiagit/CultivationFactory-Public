@@ -31,8 +31,7 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "coverage": "CORE_WITH_RIDERS",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -46,6 +45,23 @@
        "no_opportunity_attacks": true
       }
      ]
+    },
+    {
+     "of": [
+      "foundation.origin_spirit_body_v0_2B.feed_the_living_circuit"
+     ],
+     "rewrite": {
+      "then": {
+       "success": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     }
     }
    ]
   },
@@ -225,6 +241,36 @@
        ]
       }
      ]
+    },
+    {
+     "of": [
+      "foundation.origin_spirit_body_v0_2B.feed_the_living_circuit"
+     ],
+     "rewrite": {
+      "then": {
+       "always": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "Origin-Spirit Returning Field"
+         ],
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "ally",
+           "formula": "pb",
+           "distance_ft": 30,
+           "target_select": {
+            "who": "ally",
+            "count": 1
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
     }
    ]
   },
@@ -408,6 +454,14 @@
        "feet": 60,
        "kind": "feet"
       }
+     }
+    },
+    {
+     "of": [
+      "foundation.origin_spirit_body_v0_2B.feed_the_living_circuit"
+     ],
+     "rewrite": {
+      "range_ft": 60
      }
     }
    ]

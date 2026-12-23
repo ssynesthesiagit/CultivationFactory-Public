@@ -301,7 +301,7 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
             from .d20_rewrite import compile_rows
 
             passives.extend(compile_rows(spec, row, {**(character_numbers or {}), **source_numbers, "pb": pb, "key_mod": key_mod, "cl": cl},
-                                         (record or {}).get("plus") or ()))
+                                         record or {}))
             if spec.get("keeps_compiling"):
                 continue  # the feature is more than this: it still compiles as it did
         elif block == "held_harm":
@@ -2403,6 +2403,13 @@ def _attack_row_reaches(engine: Any, reactor: Any, other: Any | None, row: dict[
     return any(attack_reaches(engine, reactor, other, e, row.get("range_ft"), action=action) for e in attacks)
 
 
+def _has_landing(engine: Any, reactor: Any, protected: Any, row: dict[str, Any]) -> bool:
+    """False for a row whose printed place ("into a shadow", "inside your smoke") holds no square its teleport can reach."""
+    from .paid_relocation import destinations
+    return all(destinations(engine, protected if e.get("applies_to") == "ally" else reactor, int(e.get("distance_ft") or 0), where=e["where"])
+               for e in row.get("effects") or [] if isinstance(e, dict) and e.get("type") == "teleport" and e.get("where"))
+
+
 def _beast_ally_partner_ok(engine: Any, reactor: Any, subject: Any) -> bool:
     """A row typed subject_relation "beast_ally_or_self" ("while within one Beast Ally's reach, when an attack
     targets you or that ally"): the harmed creature is the reactor or the reactor's own Beast Ally -- a tamer
@@ -2462,8 +2469,8 @@ def _ally_row_ok(engine: Any, reactor: Any, source: Any | None, subject: Any, ro
         return False
     if row.get("source_within_reach") and not _within_reach(engine, reactor, source, row):
         return False
-    if not _attack_row_reaches(engine, reactor, source, row):
-        return False  # its counterattack cannot reach the attacker
+    if not _attack_row_reaches(engine, reactor, source, row) or not _has_landing(engine, reactor, subject, row):
+        return False  # its counterattack cannot reach the attacker, or its teleport has nowhere to land
     if ally_sight_allowed(engine, reactor, subject, row) is False:
         return False  # "an ally you can see" (combat/ext/reaction_sight.py)
     return not _held_for_mark(engine, reactor, source, row)
@@ -2684,6 +2691,8 @@ def _subject_ok_rest(engine: Any, reactor: Any, other: Any | None, row: dict[str
     # A selectable attack's reach is checked against its legal recipient list,
     # not against the creature responsible for the triggering condition.
     if row.get("reaction_target") != "creature_in_reach" and not _attack_row_reaches(engine, reactor, other, row):
+        return False
+    if not _has_landing(engine, reactor, reactor, row):
         return False
     return _generic_mark_ok(reactor, holder, row) and not _held_for_mark(engine, reactor, other, row)
 

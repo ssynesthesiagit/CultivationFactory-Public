@@ -937,10 +937,10 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     if table["feature_picks"]:
         # Build picks made at the table for owned features that have none recorded (a character levelled before the
         # pick existed). Only owned features with a pick option are applied; the same resolver as level-up.
-        from character_creation.feature_choices import contracts, resolve as resolve_feature_choices
+        from character_creation.feature_choices import owed as owed_picks, resolve as resolve_feature_choices
         paths = out.setdefault("path_and_subpath", {})
         built = paths.setdefault("feature_build_choices", {})
-        owed = [key for key in paths.get("path_feature_record_ids") or [] if key in contracts() and key not in built]
+        owed = owed_picks(out)
         picks = {key: value for key, value in table["feature_picks"].items() if key in owed}
         built.update(resolve_feature_choices([{"canonical_id": key, "display_name": key} for key in owed], picks,
                                              required=False, existing=built))

@@ -58,9 +58,17 @@
     "requirement": null,
     "source": "printed_action_type",
     "trigger": "that later hit or damaging effect",
-    "trigger_reading": {
-     "kind": "own_hit"
-    }
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self"
+      }
+     }
+    ]
    },
    "range": {
     "feet": null,
@@ -259,6 +267,18 @@
        ]
       }
      ]
+    },
+    {
+     "of": [
+      "foundation.dream_mirror_soul_anchor_v0_2B.true_name_witness"
+     ],
+     "rewrite": {
+      "plus": {
+       "Dream-Mirror Domain": [
+        "pb"
+       ]
+      }
+     }
     }
    ]
   },

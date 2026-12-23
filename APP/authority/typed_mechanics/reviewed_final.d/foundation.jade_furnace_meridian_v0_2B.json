@@ -168,7 +168,34 @@
        "duration": "until_end_of_your_next_turn",
        "on": "saving throws against poisoned, poison, miasma, furnace_backlash, contaminated_qi, technique_residue"
       }
-     ]
+     ],
+     "rewrite": {
+      "then": {
+       "always": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [
+           "poisoned",
+           "poison",
+           "miasma",
+           "furnace_backlash",
+           "contaminated_qi",
+           "technique_residue"
+          ],
+          "abilities": [
+           "CON"
+          ]
+         },
+         "duration": "until_end_of_your_next_turn",
+         "on": "saving throws against poisoned, poison, miasma, furnace_backlash, contaminated_qi, technique_residue"
+        }
+       ]
+      }
+     }
     }
    ]
   },
@@ -196,7 +223,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.jade_furnace_meridian_v0_2B.banked_furnace_expenditure": {
    "text_sha256": "22a0acdc7f6111c1771df5abd297b4046b24aa2b549ad4031f053ea055bff58a",
@@ -229,7 +256,7 @@
    "target": {
     "text": "One qualifying CP expenditure"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "foundation.jade_furnace_meridian_v0_2B.jade_furnace_release": {
    "text_sha256": "40dc726c78e1c091214e470033d49ab3b055f41aba5a92d98361bbe4364d34ea",
@@ -271,6 +298,31 @@
      "type": "temp_hp",
      "applies_to": "self",
      "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Jade Furnace Meridian Cycle",
+     "label": "Jade Furnace Meridian Cycle",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "while": "Jade Furnace Meridian Cycle",
+     "by": "self",
+     "scoped": true,
+     "own_turn": true,
+     "least": 2,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "evidence": "cp"
+      }
+     ]
     }
    ],
    "range": {

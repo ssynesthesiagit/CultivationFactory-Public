@@ -51,7 +51,7 @@ def mechanics():
     return _load_mechanics(str(factory_compiler.TYPED_AUTHORITY))
 
 
-def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=14, foundation=None, kit=None, name=None):
+def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=14, foundation=None, refined=None, kit=None, name=None):
     """A character owning exactly ``mids`` (talents, aspect base abilities, path/subpath/tradition features, foundation features)."""
     mids = [mids] if isinstance(mids, str) else list(mids)
     mods = mechanics()
@@ -126,6 +126,9 @@ def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=
         out["path_and_subpath"] = {"path_feature_record_ids": features}
     if found:
         out["foundation"] = found
+    if refined:  # the one Refined expression this character picked (a Foundation feature id)
+        out.setdefault("path_and_subpath", {})["feature_build_choices"] = {
+            refined.rsplit(".", 1)[0] + ".refined_expression": {"choice": refined}}
     return out
 
 

@@ -2971,14 +2971,13 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
                    key=lambda item: (item["cl"] or 0, item["name"]))
     # The sheet's own "Foundation" row (above) only carries the short description; list its
     # printed features too, cumulative by stage (owner 2026-09-25, non_aspect_authority/foundation_features.py).
-    from non_aspect_authority.foundation_features import features_for_stage
+    from non_aspect_authority.foundation_features import owned_features
 
-    foundation = sheet.get("foundation") or {}
     foundation_features = [
         entry({"record_id": row["id"], "display_name": row["name"], "one_line_description": row["fields"].get("Effect") or "",
                "full_description": "\n".join(f"{key}: {value}" for key, value in row["fields"].items()), "acquisition_cl": None},
               "Foundation feature")
-        for row in features_for_stage(foundation.get("foundation_id"), foundation.get("stage"))
+        for row in owned_features(sheet)
     ]
     forged_rows = list(of("Forged Technique Component"))
     forged_ids = {str(row.get("record_id") or "") for row in forged_rows}

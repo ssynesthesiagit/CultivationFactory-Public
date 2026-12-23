@@ -34,10 +34,14 @@ def validate_initial_foundation_mechanics(record, events):
         or adv.get("target_cl") != 5 or levels != [1, 2, 3, 4, 5]
         or set(adv.get("details") or {}) - {"stage"}
         or (adv.get("calculation") or {}).get("rule_id") != authority["rule_id"]
-        or any((event.get("advancement") or {}).get("kind") in {"foundation_expression", "foundation_stage"} for event in events)
+        or any((event.get("advancement") or {}).get("kind") == "foundation_expression" for event in events)
     ):
         invalid("installation_timing_or_binding")
     mechanics = initial_foundation_mechanics_for_record(record, paths, stage=(adv.get("details") or {}).get("stage"))
+
+    def mechanics_at(cl):
+        return initial_foundation_mechanics_for_record(record, paths, stage=(adv.get("details") or {}).get("stage"), cl=cl)
+
     actual = (adv.get("calculation") or {}).get("outputs") or {}
     if canonical_json(actual.get("initial_foundation_mechanics")) != canonical_json(mechanics):
         invalid("installed_state_differs_from_source")
@@ -58,6 +62,7 @@ def validate_initial_foundation_mechanics(record, events):
                 previous_maximum[resource_id] = int(resource.get("maximum", 0))
             continue
         context = {"pb": proficiency_bonus(advancement["target_cl"])}
+        mechanics = mechanics_at(advancement["target_cl"])
         hp = output.get("hp_after")
         if hp is not None:
             expected = sum(_formula_value(modifier["formula"], context)[0] for modifier in mechanics["hp_maximum_modifiers"])

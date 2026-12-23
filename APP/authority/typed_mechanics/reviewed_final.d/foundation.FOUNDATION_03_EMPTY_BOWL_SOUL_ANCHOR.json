@@ -73,7 +73,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.share_the_bowl": {
    "text_sha256": "d8270c14a938de7672f5dfb0c40b564890f7cb981277aa9cebf2cbd131c690f8",
@@ -100,7 +100,7 @@
       ],
       "abilities": []
      },
-     "duration": "until_start_of_your_next_turn",
+     "duration": "until_end_of_next_turn",
      "on": "saving throws against hunger, deprivation, fear_of_scarcity, despair, famine_aura, devouring, spiritual_consumption"
     }
    ],
@@ -132,7 +132,7 @@
    "target": {
     "text": "Self or one ally within 30 feet"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

@@ -82,6 +82,18 @@
        ]
       }
      ]
+    },
+    {
+     "of": [
+      "foundation.star_sovereign_core_imprint_v0_2B.omen_witness"
+     ],
+     "rewrite": {
+      "plus": {
+       "Star-Sovereign Core State": [
+        "pb"
+       ]
+      }
+     }
     }
    ]
   },
@@ -105,9 +117,17 @@
     "trigger": null,
     "requirement": null,
     "source": "inferred",
-    "trigger_reading": {
-     "kind": "own_hit"
-    }
+    "trigger_reading": [
+     {
+      "kind": "own_hit"
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self"
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -185,7 +205,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "modifier": null,
    "upgrades": [
     {

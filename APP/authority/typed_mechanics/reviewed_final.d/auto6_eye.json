@@ -321,7 +321,7 @@
     },
     {
      "type": "on_event",
-     "event": "hit",
+     "event": "own_hit",
      "effects": [
       {
        "type": "extra_damage",

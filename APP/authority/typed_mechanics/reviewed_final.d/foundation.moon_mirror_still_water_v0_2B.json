@@ -249,6 +249,19 @@
       "cold",
       "force"
      ]
+    },
+    {
+     "type": "disadvantage",
+     "applies_to": "target",
+     "duration": "until_start_of_your_next_turn",
+     "on": "checks to hide or deceive",
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "stealth",
+       "deception"
+      ]
+     }
     }
    ],
    "activation": {
@@ -323,6 +336,14 @@
        "feet": 60,
        "kind": "feet"
       }
+     }
+    },
+    {
+     "of": [
+      "foundation.moon_mirror_still_water_v0_2B.still_water_reflection"
+     ],
+     "rewrite": {
+      "range_ft": 60
      }
     }
    ]

@@ -405,7 +405,7 @@ def test_background_route_consequence_is_not_reconciled_as_delegated_conflict():
 
 @pytest.mark.parametrize("slot,acquisition,lifecycle,bucket", [
     ("method_choice", "method_acquisition", ["method_activation"], "method_ids"),
-    ("foundation_choice", "foundation_acquisition", ["foundation_expression", "foundation_stage"], "foundation_ids"),
+    ("foundation_choice", "foundation_acquisition", ["foundation_expression"], "foundation_ids"),
 ])
 def test_lifecycle_operations_do_not_count_as_additional_acquisitions(slot, acquisition, lifecycle, bucket):
     identity = "METHOD-083" if slot == "method_choice" else "FOUNDATION-ALL"
