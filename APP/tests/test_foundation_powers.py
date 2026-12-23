@@ -704,6 +704,14 @@ def test_glass_heart(monkeypatch):
     assert f.pool() == 1
 
 
+@pytest.mark.parametrize("kind, die, taken", [("PSYCHIC", 19, 18), ("FIRE", 19, 24), ("FIRE", 20, 25)])
+def test_a_guard_answers_only_the_damage_its_trigger_names(kind, die, taken):
+    """Shatter-Guard: Psychic damage or a critical hit, never an ordinary Fire hit."""
+    f = Fight("glass_heart_meridian_v0_2A", held=1)
+    f.foe_hits(24, kind, die=die)
+    assert (f.me.maximum_hp - f.me.current_hp, f.pool()) == (taken, int(taken == 24))
+
+
 @pytest.mark.parametrize("fid, name", [
     ("moon_mirror_still_water_v0_2B", "Still-Water Reflection"),
     ("white_crane_cloud_step_v0_2B", "Cloud-Step Deflection"),
@@ -735,7 +743,14 @@ def test_power_after_a_failed_save(fid, damage):
 def test_crane_wing_and_mercy_bloom():
     f = Fight("white_crane_cloud_step_v0_2B", held=1)
     f.me_hits()
-    assert (f.pool(), f.foe.current_hp) == (0, 1997 - 6)
+    assert f.pool() == 1  # not after standing still
+    ready(f.e)
+    f.foe.reaction_available = False
+    start = f.me.position
+    use(f.e, "Move to 3,2")  # 15 feet
+    f.me.position = start
+    f.me_hits()
+    assert (f.pool(), f.foe.current_hp) == (0, 1994 - 6)
     f = Fight("verdant_returning_spring_v0_2B", held=1)
     f.ally.current_hp = 20
     f.heal(ALLY, 5)

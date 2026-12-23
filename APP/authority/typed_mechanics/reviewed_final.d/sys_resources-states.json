@@ -896,16 +896,17 @@
    "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#legion_unending": {
-   "text_sha256": "bfaddbb29b04bd15d3e4cb0ac3b332514237a249578eb00329ceaf2492e24194",
+   "text_sha256": "d7b1767b23b19e30de5aa9b4e88b29258e4ccf9f7d61f97e5e9d759be7a10cb7",
    "activation": {
-    "economy": "no_action",
+    "economy": "reaction",
     "trigger": "A Commanded ally drops to 0 Hit Points",
     "requirement": null,
     "source": "reviewed",
     "trigger_reading": {
      "kind": "ally_drop_to_zero",
      "where": {
-      "within_ft": 30
+      "within_ft": 30,
+      "while": "warleader_standard"
      }
     }
    },
@@ -913,14 +914,15 @@
     {
      "type": "temp_hp",
      "applies_to": "target",
-     "formula": "2*cl"
+     "formula": "2*cl",
+     "duration": "until_start_of_next_turn"
     }
    ],
    "modifier": null,
    "cost": [
     [
      {
-      "resource": "martial_focus",
+      "resource": "resource:named.momentum_mark",
       "amount": 1
      }
     ]
@@ -931,7 +933,7 @@
     "kind": "instant"
    },
    "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true
+   "free": null
   },
   "tianxia.talent.warleader.sovereign_command_immortal_legions#general_s_soul_standard": {
    "text_sha256": "bf178e5f6509d779bc1beb98dd234a1193982ce09bef8acca628aa1e3106d68c",

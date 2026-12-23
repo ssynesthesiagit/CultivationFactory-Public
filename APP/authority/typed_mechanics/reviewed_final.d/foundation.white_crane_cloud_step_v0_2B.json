@@ -1,7 +1,7 @@
 {
  "mechanics": {
   "foundation.white_crane_cloud_step_v0_2B.light_body_recovery": {
-   "text_sha256": "fe5d7e2428e70bfcfc705477700f34a370eddadeba27dd6f7b0b1fa548b10272",
+   "text_sha256": "0950afb7df59341203864785e90c6de3685864428866fba1d3b1b15243271496",
    "effects": [
     {
      "type": "temp_hp",
@@ -168,7 +168,7 @@
    ]
   },
   "foundation.white_crane_cloud_step_v0_2B.cloud_step_deflection": {
-   "text_sha256": "706bb4a24ef89a91060b61cf8bc3eefce3802812840a9b6c56a06b8d11a12221",
+   "text_sha256": "f243bb6c88ff8388f02641c7b544cc73ea53027d7d0d1c9855a8d322135ed990",
    "effects": [
     {
      "type": "ac_bonus",
@@ -211,10 +211,10 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.white_crane_cloud_step_v0_2B.crane_wing_cut": {
-   "text_sha256": "05be5c7364bab5ebbc8323ae5f4bff42e2e1e84125ed41726c377f52a32c5127",
+   "text_sha256": "18c8cb6b5915acb20bbfe216d58ad92211a03230ea72d1672709fe62337467b3",
    "effects": [
     {
      "type": "extra_damage",
@@ -232,11 +232,14 @@
    ],
    "activation": {
     "economy": "no_action",
-    "trigger": "You hit a creature.",
+    "trigger": null,
     "requirement": null,
     "source": "inferred",
     "trigger_reading": {
-     "kind": "own_hit"
+     "kind": "own_hit",
+     "where": {
+      "walked_ft": 10
+     }
     }
    },
    "range": null,
@@ -256,7 +259,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "free": true
   }
  }

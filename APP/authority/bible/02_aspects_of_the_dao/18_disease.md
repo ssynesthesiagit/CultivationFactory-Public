@@ -53,7 +53,7 @@ Inspect a creature, corpse, wound, room, or sample to detect any Disease, Contag
 - **Fever Symptom (+1 CP on *Fever Seed* hit):** Constitution save: **Fail** = **Sickened** until your next turn (`+key mod` damage at CL 10+); **Success** = next healing cut by `PB`.
 - **Malaise Symptom (+1 CP on *Fever Seed* hit):** Constitution save: **Fail** = `−10 ft` Speed, **no Reactions**, and Disadvantage on Strength checks; **Success** = `−5 ft` Speed.
 - **Coughing Breath (+1 CP on *Fever Seed* hit):** Constitution save: **Fail** = **no Reactions** and Disadvantage on Concentration saves; **Success** = Disadvantage on next Concentration save.
-- **Contaminated Wound (Trigger: Hit with weapon or *Fever Seed*, 1/turn, 1 CP):** Add **`+1d8` Necrotic/Poison** (`+2d8` CL 5, **`+3d8`** CL 10); Constitution save or gain **1 Contagion Token** and healing reduced by `PB`.
+- **Contaminated Wound (Trigger: Hit with weapon or *Fever Seed*, 1/turn, 1 CP):** Add **`+1d8` Necrotic/Poison** (`+2d8` CL 5, **`+3d8`** CL 10); Constitution save or gain **1 Contagion Token** and healing reduced by `PB` until the start of your next turn.
 - **Plague Needle (1 CP):** Deliver *Sow the Fever Seed* through a melee/thrown needle, dagger, dart, claw, or unarmed strike hit, adding its damage directly to the weapon hit.
 
 ### Quarantine & Physician Talents

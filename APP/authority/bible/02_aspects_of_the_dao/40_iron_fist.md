@@ -178,7 +178,7 @@ Step forward, exhale every ounce of ornament, and throw one unadorned straight p
 ## Cultivation Insights
 
 - **Tempered Knuckles** *(Iron Fist, CL 4+):* `+PB` damage (1/turn) vs objects, Barriers, and armored foes; reduce recoil damage from striking hard/thorny surfaces by `PB`.
-- **Flowing Combination Adept** *(Iron Fist, Flowing Combination, CL 6+):* When *Flowing Combination* triggers, also shift 10 ft freely or knock the target Prone (Strength save).
+- **Flowing Combination Adept** *(Iron Fist, Flowing Combination, CL 6+):* Once per turn when *Flowing Combination* grants a free Grapple or Shove attempt, increase its Save DC by `+1`, on a failed save shift `5 ft` without provoking Opportunity Attacks from the target, and if the target was already Opened regain Martial Focus if absent.
 - **Empty-Hand Mastery** *(Iron Fist, CL 8+):* 1/Short Rest keep Martial Focus when an Iron Fist talent would expend it.
 - **Bell-Ring Counter** *(Iron Fist, Centerline Counter, CL 8+):* Your *Centerline Counter* Unarmed Strike has Advantage and deals `+1 Iron Fist Die` if the attacker was already Opened.
 

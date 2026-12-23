@@ -2584,7 +2584,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 or _has_property(weapon["properties"], "Paired") or (greater_blades and _one_handed_melee(weapon)))]
     ambidexterity, paired_rhythm = "TAL_DUAL_WIELDING_AMBIDEXTERITY" in ids, "TAL_DUAL_WIELDING_PAIRED_RHYTHM" in ids
     # Dual Wielding Pair and Rhythm talents.
-    synchronous, following, tandem = ("tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike" in ids, "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike" in ids,
+    synchronous, following, tandem = ("tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#synchronous_accuracy" in ids, "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike" in ids,
                                       "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE" in ids)
     offhand_flag = lambda index: f"offhand:{index}"  # noqa: E731
     rules = _weapon_rules()
@@ -4723,7 +4723,7 @@ def _rules_text() -> dict[str, str]:
 _BUILD_CHOICE = re.compile(r"^(When you learn |When you (?:first )?gain the \w[\w -]* aspect, (?:choose|gain proficiency)|At (?:each listed CL|CL\d+), choose one|Choose one |When you enter [^.]{0,60}Realm[^.]*\.[^.]*\bChoose one)")
 # Talents the compiler runs in its own code rather than through typed effects (the weapon pairing above).
 HANDLED_IN_CODE = frozenset({"TAL_DUAL_WIELDING_GREATER_BLADES", "TAL_DUAL_WIELDING_AMBIDEXTERITY", "TAL_DUAL_WIELDING_PAIRED_RHYTHM",
-                             "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike", "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike", "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE",
+                             "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#synchronous_accuracy", "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike", "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE",
                              "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING"})
 FEATURE_STATUS = Path(__file__).resolve().parent / "rules" / "feature_status.json"
 

@@ -3444,7 +3444,7 @@ class Gate2Engine:
         if intent is not None and reaction_depth <= 2:
             if typed_target:
                 pending = typed_reactions.on_damage(self, target, pending, reaction_depth, source_definition_id, source_actor_id,
-                                                    defer_zero_hp=True)
+                                                    damage_type=typed_kind, defer_zero_hp=True)
             else:
                 pending = self._resolve_damage_reaction(target, pending, intent, reaction_depth)
         if pending < 0:

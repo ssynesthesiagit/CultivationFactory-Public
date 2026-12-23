@@ -145,6 +145,34 @@
    },
    "while_state": "court_of_turning_faces",
    "name": "Court of Ten Thousand Turning Faces"
+  },
+  "foundation.glass_heart_meridian_v0_2A.transparent_witness": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Transparent Witness",
+     "against": [
+      "illusion",
+      "charmed",
+      "fear",
+      "frightened",
+      "deception",
+      "gaze",
+      "beauty_pressure",
+      "emotional_manipulation",
+      "falsehood"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "glass_reflection": 1
+      }
+     ]
+    }
+   ]
   }
  }
 }

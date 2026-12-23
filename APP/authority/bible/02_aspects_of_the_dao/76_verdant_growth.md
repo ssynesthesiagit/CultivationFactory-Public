@@ -71,7 +71,7 @@ Lash with bursting seed-spikes, thorn-vines, or bark-knuckles (**Cultivation Att
 - **Graft the Wound Shut *(Bloom, Action Touch, 1 CP)*:** Willing ally spends 1 Hit Die (`+key mod` HP, plus **`+PB`** if touching a Living Claim or Medium) and stabilizes immediately.
 - **Vine Bridge *(Action, 60 ft, 1 min, 1 CP)*:** Grow a 30×5-ft living vine bridge between two anchor points (`AC 12`, `10` HP/section).
 - **Shelter-Grove Posture:** *Shelter* grants **2 options** at once (e.g., Half Cover + Temp HP).
-- **Hungry Root Drinks the Spill:** When a creature heals near your Living Claim, place **1 Growth Mark** on it (unwilling: Con save).
+- **Hungry Root Drinks the Spill:** When a creature within 60 feet regains HP while touching or adjacent to one of your Living Claims, place **1 Growth Mark** on it or on the Claim (unwilling creature: Con save; does not reduce the healing).
 - **Wild Trellis Step, Seed-Script Marker & Willow-Bend Defense:** Run up vertical walls/trees while touching Living Mediums; inscribe secret 25-word 24-hour leaf messages; cut forced movement by **10 feet** while touching plants/soil (marking the attacker if reduced to 0).
 
 ---
