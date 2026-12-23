@@ -304,7 +304,7 @@ const priced = (one, pool, from = "") => ({ key: one.key, name: from ? `${one.na
 /** The Dao the trial read and the ways it opens. The player takes one of them, and with it a path, a scripture, gear or coin, and three arts. */
 function reading() {
   const { dao, ways, kits, rests } = view.offer, alone = Boolean(view.you.way);
-  const taken = name => form.querySelector(`[name=${name}]:checked`).value, way = () => ways.find(one => one.name === taken("way")), homes = () => view.offer.homes.filter(one => way().homes.includes(one.id));
+  const taken = name => form.querySelector(`[name=${name}]:checked`).value, way = () => ways.find(one => one.name === taken("way")), open = () => way().opens[path.chosen], homes = () => view.offer.homes.filter(one => open().homes.includes(one.id));
   const card = (name, value, checked, title, ...text) => el("label", { className: name === "way" ? "way" : "way plain" }, el("input", { type: "radio", name, value, checked }),
     name === "way" && hexagram(ways.find(one => one.name === value).lines), el("span", {}, el("strong", {}, title), text));
   const books = el("fieldset"), kit = el("fieldset");
@@ -323,9 +323,9 @@ function reading() {
   function arts() {
     const { pool } = PATHS[path.chosen];
     home.fill(homes().map(one => ({ ...priced(one.art, pool, one.way), key: one.id })));
-    const of = homes().find(one => one.id === home.chosen), free = (rows, ...not) => rows.filter(one => ![of.art.key, ...not].includes(one.key));
-    first.fill(free(way().arts).map(one => priced(one, pool)), `Your first art of the ${way().name}`);
-    second.fill([...free(way().arts, first.chosen).map(one => priced(one, pool)), ...of.way === way().name ? [] : free(of.arts, first.chosen).map(one => priced(one, pool, of.way))]);
+    const of = homes().find(one => one.id === home.chosen), free = (keys, ...not) => keys.filter(key => ![of.art.key, ...not].includes(key)).map(key => view.offer.arts[key]);
+    first.fill(free(open().arts).map(one => priced(one, pool)), `Your first art of the ${way().name}`);
+    second.fill([...free(open().arts, first.chosen).map(one => priced(one, pool)), ...of.way === way().name ? [] : free(of.arts[path.chosen], first.chosen).map(one => priced(one, pool, of.way))]);
   }
   const turn = () => { path.fill(way().paths.map(one => ({ key: one, name: one, means: `${PATHS[one].means} It rests on your ${rests[one]}.` }))); paths(); };
   const form = el("form", { className: "reading", onchange: event => { if (event.target.name === "way") turn(); },

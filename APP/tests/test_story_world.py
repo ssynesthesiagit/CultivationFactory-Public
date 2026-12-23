@@ -14,13 +14,13 @@ pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExce
 class Sheets:
     """Stands in for the game's own character sheets, which need the whole game around them."""
     ARTS = ["ASH_TAL_ASHEN_BURIAL", "ASH_TAL_CINDER_BURST", "ASH_TAL_CREMATION_PRISON", "ASH_TAL_RUINOUS_ASH"]
-    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "", "art": "AIR_BASE_WIND_LASH", "arts": ARTS}
+    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "", "art": "AIR_BASE_WIND_LASH", "arts": dict.fromkeys(dao.PATHS, ARTS)}
 
     def __init__(self):
         self.kept, self.rose, self.fights = {}, [], []
 
     def offer(self, background, ways):
-        return {"homes": [self.HOME], "ways": {way: {"arts": self.ARTS, "homes": ["HOME"]} for way in ways}}
+        return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "homes": ["HOME"]} for path in dao.aspects()[way]["paths"]} for way in ways}}
 
     def build(self, one, learned=(), **_):
         data = one["data"]
@@ -229,7 +229,7 @@ def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_p
 def vow(seen, way, path, option):
     """What the page sends when somebody has chosen how they wake."""
     this = next(one for one in seen["offer"]["ways"] if one["name"] == way)
-    return " | ".join((way, path, this["scriptures"][path][0]["id"], option, this["homes"][0], this["arts"][0]["key"], this["arts"][1]["key"]))
+    return " | ".join((way, path, this["scriptures"][path][0]["id"], option, this["opens"][path]["homes"][0], *this["opens"][path]["arts"][:2]))
 
 
 def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(play):

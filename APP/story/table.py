@@ -656,11 +656,12 @@ class Table:
         """Everything that somebody chooses when they wake."""
         ways = [{**dao.aspects()[way["name"]], **way} for way in data["offer"]["ways"]]
         first = self.world.bodies.offer(data["background"], [way["name"] for way in ways])
-        shown = lambda keys: [arts.art(key) for key in keys]
+        opens = [*(row["arts"] for paths in first["ways"].values() for row in paths.values()), *(keys for home in first["homes"] for keys in home["arts"].values())]
         rests = {path: mortal.key({**data, "path": path}) for path in dao.PATHS}
         return {"dao": data["offer"]["dao"], "rests": {path: f"{key}, {mortal.signed(mortal.mod(data['abilities'][key]))}" for path, key in rests.items()},
-                "ways": [{**way, "paths": sorted(way["paths"], key=lambda path: -data["abilities"][rests[path]]), "arts": shown(first["ways"][way["name"]]["arts"]), "homes": first["ways"][way["name"]]["homes"], "scriptures": {path: dao.suited(way["name"], path) for path in way["paths"]}} for way in ways],
-                "homes": [{"id": home["id"], "way": home["way"], "art": {**arts.art(home["art"]), "name": home["name"]}, "arts": shown(home["arts"])} for home in first["homes"]],
+                "ways": [{**way, "paths": sorted(first["ways"][way["name"]], key=lambda path: -data["abilities"][rests[path]]), "opens": first["ways"][way["name"]], "scriptures": {path: dao.suited(way["name"], path) for path in way["paths"]}} for way in ways],
+                "homes": [{"id": home["id"], "way": home["way"], "art": {**arts.art(home["art"]), "name": home["name"]}, "arts": home["arts"]} for home in first["homes"]],
+                "arts": {key: arts.art(key) for key in {key for keys in opens for key in keys}},
                 "kits": {path: mortal.kits(path) for path in {path for way in ways for path in way["paths"]}}}
 
     def about(self) -> dict:
