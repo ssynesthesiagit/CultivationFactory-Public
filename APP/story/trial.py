@@ -8,6 +8,7 @@ from __future__ import annotations
 from . import mortal
 
 EVENTS, STUMBLES = 6, 3  # the trial's length, and the failed rolls that end it
+SETTLED = ["TIME", "REST", "GO", "EVENT"]  # what the game writes down itself
 PULLS = (
     "their own life against a stranger's", "the truth against what a lie would win them", "an order against what they know is right",
     "waiting against striking first", "an old wrong they could repay against letting it lie", "knowing something forbidden against staying safe",

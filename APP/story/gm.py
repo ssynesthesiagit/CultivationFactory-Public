@@ -312,6 +312,9 @@ class Scene:
         shown = {one["id"] for one in people} | {place["id"], *self.ids}
         out.append("HERE\n" + ("\n".join(self.person(one, number < 5) for number, one in enumerate(people[:12])) or "- nobody known by name")
                    + (("\nLying here: " + ", ".join(item["name"] for item in lying)) if lying else ""))
+        if dead := [one for one in world.things("kind='person' AND state='dead'") if named(one["name"], spoken)]:
+            shown |= {one["id"] for one in dead}
+            out.append("DEAD, and nobody meets them any more\n" + "\n".join(f"- {one['name']}: {one['about']} {' '.join(world.notes(one['id'], 'change', 1))}" for one in dead))
         town = world.town(place["id"])
         near = world.things("kind='place' AND place=? AND id!=? ORDER BY id LIMIT 14", town, place["id"])
         out.append("NEARBY\n" + "\n".join(

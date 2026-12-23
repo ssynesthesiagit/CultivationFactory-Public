@@ -7,8 +7,13 @@ import json
 from pathlib import Path
 import threading
 
-from . import arts, book, dao, days, fight, gm, mind, models, mortal, standing, trial
+from . import arts, book, dao, days, fight, gm, mind, models, mortal, realm, standing, trial
 from .world import DAY, GONE, HOUR, World, clock_label
+
+
+def ordeal(one: dict):
+    """Whose rules hold while the character is being tried: the sect's trial, or Heaven's."""
+    return None if one["state"] == "dead" else trial if one["data"]["trial"] == "climbing" else realm if "storm" in one["data"] else None
 
 
 class Table:
@@ -164,7 +169,7 @@ class Table:
                     if not text:
                         return self._show(party_id, busy=False)
                 self._go_on(scene.land)
-                free = kind == "you" and scene.actor["data"]["trial"] != "climbing" and not scene.actor["data"].get("dying")
+                free = kind == "you" and not ordeal(scene.actor) and not scene.actor["data"].get("dying")
                 acts = standing.now(scene) or days.due(scene) if free else ""
                 deal = days.before(scene) if free and not acts else None
                 acts = acts or (deal["told"] if deal else mind.acts(scene, text) if free else "")
@@ -190,10 +195,10 @@ class Table:
                     if kind == "ask":  # a mistake is put right at once
                         self._marks(party_id, scene.write([row for row in called if row[0] in ("COIN", "ITEM", "GONE", "HEAL", "FACT", "DONE")]))
                     else:  # the game has already settled the time, and nobody has paid for anything or gone anywhere before their first turn
-                        climbing = scene.actor["data"]["trial"] == "climbing"
+                        tried = ordeal(scene.actor)
                         errand = kind in ("you", "errand") and scene.actor["data"].get("errand")
-                        settled = ["TIME", "REST", "GO", "EVENT"] if climbing else {"rest": ["TIME", "REST", "HEAL"], "sleep": ["TIME", "REST", "HEAL"], "open": ["COIN", "GO"], "errand": ["GO"], "fight": ["FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT"], "vow": ["COIN", "GO", "ITEM"],
-                                                                                    "practise": ["TIME", "REST", "HEAL"], "pill": ["TIME", "REST", "COIN", "MERIT"], "study": ["TIME", "REST", "GO", "COIN", "MERIT"], "rise": ["TIME", "REST", "GO", "COIN", "MERIT", "HEAL"]}.get(kind, [])
+                        settled = tried.SETTLED if tried else {"rest": ["TIME", "REST", "HEAL"], "sleep": ["TIME", "REST", "HEAL"], "open": ["COIN", "GO"], "errand": ["GO"], "fight": ["FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT"], "vow": ["COIN", "GO", "ITEM"],
+                                                                                    "practise": ["TIME", "REST", "HEAL"], "pill": ["TIME", "REST", "COIN", "MERIT"], "study": ["TIME", "REST", "GO", "COIN", "MERIT"], "rise": ["TIME", "REST", "GO", "COIN", "MERIT", "HEAL"], "settle": ["TIME", "REST", "HEAL"]}.get(kind, [])
                         scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "asked": asked, "stumbles": trial.failed(rolls), "errand": bool(errand), "mercy": mercy,
                                                               "settled": settled + (["COIN", "MERIT"] if errand and standing.pays(errand) else [])}
                     scene.keep()
@@ -226,8 +231,8 @@ class Table:
         owed = world.thing(party_id)["data"]["unrecorded"]
         scene = gm.Scene(world, party_id, owed["who"])
         one, offered = scene.actor, []
-        going = one["data"]["trial"] == "climbing" and not trial.lost(one, owed["stumbles"])
-        if one["state"] == "dead" or one["data"].get("dying") or going and trial.last(one):
+        tried = ordeal(one)
+        if one["state"] == "dead" or one["data"].get("dying") or tried and not tried.lost(one, owed["stumbles"]) and tried.last(one):
             return  # there is nothing to choose
 
         def show(so_far: str) -> None:
@@ -240,7 +245,7 @@ class Table:
                 self._show(party_id, offered=len(offered))
 
         four, shape = dao.four(one)
-        question = gm.OFFER.format(four=four) + ("\n" + trial.OFFER if going else "")
+        question = gm.OFFER.format(four=four) + ("\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "")
         show(models.ask(model, scene.system(), [*self._told(owed), question], show, heat=0.5, shape=shape) + "\n")
 
     def _record(self, party_id: int, model: dict) -> None:
@@ -250,18 +255,18 @@ class Table:
             return
         scene = gm.Scene(world, party_id, owed["who"])
         one = scene.actor
-        climbing = one["data"]["trial"] == "climbing" and one["state"] != "dead"
+        tried = ordeal(one)
         told = self._told(owed)
         question, shape = gm.records(scene, told[0].rpartition("\nNOW\n")[2] + told[1])
-        if climbing and not trial.lost(one, owed["stumbles"]):
-            question += "\n" + trial.RECORDS.format(name=one["name"])
+        if tried and not tried.lost(one, owed["stumbles"]):
+            question += "\n" + tried.RECORDS.format(name=one["name"])
         if owed.get("errand"):
             question += "\n" + standing.RECORDS.format(name=one["name"], **one["data"]["errand"])
         called = gm.split(models.ask(model, scene.system(), [*told, question], heat=0.2, shape=shape))[1]
         with world.saving():
             self._marks(party_id, scene.save([row for row in called if row[0] not in owed.get("settled", ())]))
-            if climbing:
-                self._marks(party_id, trial.after(scene, called, owed["stumbles"]))
+            if tried:
+                self._marks(party_id, tried.after(scene, called, owed["stumbles"]))
             if owed.get("errand"):
                 self._marks(party_id, standing.after(scene, called, owed["stumbles"]))
             if owed.get("mercy"):
@@ -337,7 +342,7 @@ class Table:
     def _ask(self, party_id: int, scene: gm.Scene, model: dict, text: str, kind: str, acts: str) -> tuple[str, str, list[list[str]], list[dict]]:
         """What was asked, the game master's passage, the lines that came with it, and the dice rolled on the way."""
         one, rolls, blows, fights = scene.actor, [], "", kind == "you" and fight.may(scene)
-        climbing = one["data"]["trial"] == "climbing"
+        tried = ordeal(one)
         page = scene.page(self._about(scene.last))
         base = page + scene.brought(text, self._about(text)) + "NOW\n"
         action = f"> {one['name']}: {text}" if kind in ("you", "ask") else f"({one['name']} has just arrived.)" if kind == "open" else text
@@ -356,7 +361,7 @@ class Table:
             if kind == "fight":
                 return fight.ORDER.format(name=one["name"])
             return ((f"If what {one['name']} just tried can go wrong, answer with a CHECK line alone. Talk, looking and quiet work cannot: write the passage. " if kind == "you" and not rolls and not blows else "Write the passage now. ")
-                    + (trial.rule(scene, rolls) if climbing else
+                    + (tried.rule(scene, rolls) if tried else
                        f"130 words at most, in two or three paragraphs of full sentences. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
                     + (fight.RULE.format(name=one["name"]) if fights and not blows else "")
                     + (fate.get(rolls[0]["left"], "") if rolls else ""))
@@ -371,13 +376,16 @@ class Table:
             if called:
                 with self.world.saving():
                     blows = fight.begins(scene, called[0][1], "bout" if fight.BOUT.search(text) else called[0][2], first=True)
+        if tried is realm and kind == "you":
+            rolls.append(realm.meets(scene, models.ask(model, realm.JUDGE, [realm.asked(scene, text)], heat=0, shape=realm.SHAPE)))
+            self._show(party_id, rolls=list(rolls))
         while True:
             asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + order()
             shape = "" if kind == "ask" else gm.ARRIVED if kind == "open" else gm.TOLD if kind != "you" or rolls or blows else gm.TOLD_OR_CHECK
             passage, called = gm.split(models.ask(model, scene.system(), [asked], show, shape=shape))
             if passage:
                 then = (gm.MOMENT.format(**first) if kind == "open" else "" if kind == "ask" or rolls and rolls[0]["left"] else
-                        trial.then(scene, rolls) if climbing else standing.then(scene, rolls) if kind == "you" else "")
+                        tried.then(scene, rolls) if tried else standing.then(scene, rolls) if kind == "you" else "")
                 if then:
                     told = passage + "\n\n"
                     passage = told + gm.split(models.ask(model, scene.system(), [asked, passage, then], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0]
@@ -539,6 +547,10 @@ class Table:
     def _rise(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
         """The attempt at the next level, where they sleep or where it is quiet."""
         return self._rolled(party_id, scene, standing.climb, chosen)
+
+    def _settle(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
+        """After Heaven's storm, the form that the new realm takes."""
+        return self._told_and_marked(party_id, scene, standing.settle, chosen)
 
     def _rolled(self, party_id: int, scene: gm.Scene, does, *asked) -> str:
         roll, text = self._told_and_marked(party_id, scene, does, *asked)

@@ -5,7 +5,7 @@ from types import SimpleNamespace as Some
 import pytest
 
 from character_creation.creative_controller.seeded_picker import decided_option
-from story import arts, book, dao, days, gm, mind, models, mortal, standing, table, trial
+from story import arts, book, dao, days, gm, mind, models, mortal, realm, standing, table, trial
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -24,7 +24,7 @@ class Sheets:
     def build(self, one):
         data, learned = one["data"], one["data"]["vow"]["arts"]
         self.kept[one["name"]] = {"level": 1, "pb": 2, "hp": 8 + mortal.mod(data["abilities"]["CON"]), "die": 8, "pool": "Qi", "most": 2, "key": "WIS", "scores": data["abilities"], "method": "A Method", "learned": 3,
-                                  "skills": {name: mortal.mod(data["abilities"][mortal.SKILLS[name]]) + 2 for name in data["trained"] if name in mortal.SKILLS}, "insights": [], "spare": 1,
+                                  "skills": {name: mortal.mod(data["abilities"][mortal.SKILLS[name]]) + 2 for name in data["trained"] if name in mortal.SKILLS}, "insights": [], "spare": 1, "foundation": None,
                                   "arts": ["tianxia.path.qi_cultivation.feature.qi_sensing", "ASH_BASE_CINDER_BRAND", *learned], "open": [key for key in self.ARTS if key not in learned]}
         return one["name"]
 
@@ -37,11 +37,11 @@ class Sheets:
         one["body"] = self.of(one)
 
     def ahead(self, one):
-        return {"arts": [arts.art(key) for key in one["body"]["open"]], "schools": [], "scores": [], "insights": []}
+        return {"arts": [arts.art(key) for key in one["body"]["open"]], "schools": [], "scores": [], "insights": [], "foundations": []}
 
     def rise(self, one, art, *chosen):
         self.rose.append(chosen)
-        self.kept[one["data"]["project"]].update(level=one["body"]["level"] + 1, hp=one["body"]["hp"] + 6)
+        self.kept[one["data"]["project"]].update(level=one["body"]["level"] + 1, hp=one["body"]["hp"] + 6, foundation={"name": "Still Lake", "about": "It is calm.", "saying": "", "does": []} if len(chosen) > 3 else None)
         self.learn(one, art)
 
     def end(self, one):
@@ -79,7 +79,7 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
             return ""
-        if "Before anything is told" in talk[-1] and coming != "FIGHT":
+        if "Before anything is told" in talk[-1] and coming != "FIGHT" or system == realm.JUDGE and coming != "FACED":
             return "NO"
         if "\nFACES |" in talk[-1] and coming not in ("BEGAN", "PAST", "FACES"):
             raise OSError
@@ -419,6 +419,43 @@ def test_merit_buys_what_leads_to_the_next_level(play, monkeypatch):
     assert (seen["you"]["level"], seen["standing"]["attained"], seen["standing"]["needed"], seen["standing"]["merit"]) == (2, 0, 600, 6)
     assert seen["you"]["hp"] == seen["you"]["max_hp"] > before and seen["place"]["name"] == "The Spirit Chambers" and seen["lines"][-1]["kind"] == "gm"
     assert world.bodies.rose == [("a school", "", "WIS")] and art["name"] in [one["name"] for one in seen["arts"]["known"]] and f"{art['name']}: {art['about']}" in play.asked[-2]
+
+
+def test_heaven_tries_whoever_reaches_a_new_realm_with_what_they_have_done(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # no summary in between
+    who, world = disciple(play)
+    me, mine = world.thing(who["player"]), next(iter(world.bodies.kept.values()))
+    mine["level"], art, falls = 4, mine["open"][0], lambda way: monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high if way else low)
+    with world.saving():
+        world.add("promise", "Bring the lamp back", "It was sworn at the well", state="broken", holder=me["id"])
+        world.feels(world.add("person", "Ma Wen", "A porter.", region="empire"), me["id"], -3, "They let the cart roll.")
+
+    def storm():
+        with world.saving():
+            world.change(who["player"], data={**world.thing(who["player"])["data"], "attained": 3800, "hurt": 0})
+        falls(True)
+        seen = play.act(who, "The wall gives.", "It says: the lamp.", "TIME | 1 minute", kind="rise", text="mat | ")
+        assert (seen["you"]["storm"]["part"], seen["you"]["level"]) == (1, 4) and "Bring the lamp back" in play.asked[-2] and not world.bodies.rose
+
+    storm()
+    falls(False)
+    play.act(who, "It burns.", "It says: the cart.", "TIME | 1 minute", text="I never swore anything.")
+    assert "Ma Wen, who hates" in play.asked[-2]
+    seen = play.act(who, "The gate shuts.", "TIME | 1 minute", text="It was the porter's own fault.")
+    assert (seen["you"]["level"], seen["you"]["attained"], seen["you"]["light"]) == (4, 1900, ["1d4"]) and "storm" not in seen["you"]
+
+    storm()
+    falls(True)
+    play.act(who, "FACED", "It bows.", "It says: the cart.", "TIME | 1 minute", text="I swore it and I sold it.")
+    falls(False)
+    play.act(who, "It burns.", "It has your face.", "TIME | 1 minute", text="I was not even there.")
+    assert dao.aspects()["Way of Air"]["shadow"] in play.asked[-2]
+    falls(True)
+    seen = play.act(who, "FACED", "It nods.", "The sky clears.", "TIME | 1 minute", text="You are me.")
+    edges = [line["data"]["edge"] for line in seen["lines"] if line["kind"] == "roll" and "Tribulation" in line["text"]]
+    assert edges == ["disadvantage", "disadvantage", "advantage", "disadvantage", "advantage"] and (seen["you"]["level"], seen["you"]["open"]) == (4, 1)
+    seen = play.act(who, "It settles.", "TIME | 1 minute", kind="settle", text=f"{art} |  |  |  | A-LAKE")
+    assert seen["you"]["level"] == 5 and seen["arts"]["foundation"]["name"] == "Still Lake" and "the Still Lake. It is calm." in play.asked[-2] and "open" not in seen["you"]
 
 
 def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):

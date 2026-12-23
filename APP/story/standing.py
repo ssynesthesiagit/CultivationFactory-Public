@@ -11,13 +11,13 @@ from functools import lru_cache
 import random
 import re
 
-from . import arts, dao, mind, mortal, trial
+from . import arts, dao, mind, mortal, realm, trial
 from .world import DAY, HOUR, clock_label
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
 ATTAINED = {1: 0, 2: 50, 3: 100}  # attainment points for coming through it, by how dangerous it is, times the level
 PILL_GAIN = 50  # a common cultivation pill
-TOP = 4  # the next level is the Foundation Realm, and that needs more than a breakthrough
+TOP = 9  # the next level is the Core Formation Realm, and nobody has written down yet what that takes
 HUNTED = 60  # one in so many free turns, for every point of heat, brings somebody who hunts those without papers
 
 KINDS = {
@@ -226,53 +226,74 @@ def ripe(one: dict) -> bool:
     return 0 < level < TOP and one["data"].get("attained", 0) >= thresholds()[level]
 
 
-def breakthrough(one: dict, calm: bool, rise) -> dict:
-    """The roll for the next level, and what it makes of the character. Ten undisturbed hours give advantage. ``rise`` gives them the level."""
+def breakthrough(one: dict, calm: bool) -> dict:
+    """The roll for the next level. Ten undisturbed hours give advantage, and a new realm is much harder to reach."""
     data, has = one["data"], one["body"]
-    level, need, key = has["level"], thresholds()[has["level"]], has["key"]
+    level, key = has["level"], has["key"]
     fell = [mortal.chance.randint(1, 20) for _ in range(2 if calm else 1)]
     light = sum(mortal.roll(die)[0] for die in data.get("light", []))
-    bonus, dc = mortal.mod(has["scores"][key]) + has["pb"] + light, 10 + level + 1
+    bonus, dc = mortal.mod(has["scores"][key]) + has["pb"] + light, 10 + (level + 1) * (2 if mortal.gate(level) else 1)
     total = max(fell) + bonus
-    roll = {"skill": "Breakthrough", "ability": key, "dc": dc, "dice": fell, "kept": max(fell), "bonus": bonus, "total": total, "edge": "advantage" if calm else "", "passed": total >= dc, "left": ""}
-    if roll["passed"]:
-        rise()
-        data["attained"] = 0
-        mortal.rest(one, True)
-        roll["stake"] = f"{mortal.rung(level + 1)}, with {one['body']['hp'] - has['hp']} more hit points"
-    else:
-        data["attained"] = need // 2
+    roll = {"skill": "Breakthrough", "ability": key, "dc": dc, "dice": fell, "kept": max(fell), "bonus": bonus, "total": total, "edge": "advantage" if calm else "", "passed": total >= dc, "left": "", "stake": ""}
+    if not roll["passed"]:
+        data["attained"] //= 2
         if dc - total < 5:
             data["light"] = [*data.get("light", []), "1d4"]
             roll["stake"] = "half of what was gathered is lost, and something was understood: 1d4 more on every later breakthrough"
         else:
             data["hurt"] = min(has["hp"] - 1, data.get("hurt", 0) + mortal.roll("2d6")[0])
             roll["stake"] = "half of what was gathered is lost, and the qi tore something on its way out"
-    roll["text"] = f"Breakthrough {total} against {dc}: {'success' if roll['passed'] else 'failure'}. At stake: {roll['stake']}"
     return roll
 
 
 def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     """Ten hours of sitting, and then the attempt. A disciple has a mat in the dormitory; anybody else sits where they are.
-    ``chosen`` is where they sit, and what they reach for: an art, a school, an insight, a score."""
+    ``chosen`` is where they sit, and what they reach for: an art, a school, an insight, a score. Before a new realm there is nothing to reach for yet."""
     one, kind, way = scene.actor, of(scene), dao.aspects()[scene.actor["data"]["aspect"]]
     where, *reach = (part.strip() for part in chosen.split("|"))
-    calm, had = where == "chamber", {each["key"] for each in arts.known(one)}
-    school = next((each for each in scene.world.bodies.ahead(one)["schools"] if each["id"] in reach), None)
+    calm = where == "chamber"
     if calm:
         pay(scene, marks, -kind["costs"]["chamber"], f"ten hours in {kind['chamber']}")
     if spot := kind["chamber"] if calm else kind.get("mat"):
         scene.on_go(marks, spot)
     scene.on_time(marks, "10 hours")
-    roll = breakthrough(one, calm, lambda: scene.world.bodies.rise(one, *reach))
+    level, roll = one["body"]["level"], breakthrough(one, calm)
+    if not roll["passed"]:
+        came = f"failed. Write it in the image of {way['tested']}: how near it was, what it cost the body, and what they understand now that they did not before"
+    elif mortal.gate(level):
+        one["data"]["storm"] = realm.storm(scene)
+        roll["stake"], came = f"the gate of the {mortal.REALMS[(level + 1) // 5]} is open, and Heaven has seen it", "and the wall gave way"
+    else:
+        roll["stake"], new = _grown(scene, reach)
+        came = f"broke through to {mortal.rung(level + 1)}. Write it in the image of {way['nature']}: what had to give way, what opened, and the first thing that is different when they stand up. {new}"
+    roll["text"] = f"Breakthrough {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: {roll['stake']}"
+    return roll, f"({one['name']} sat for ten hours in {scene.place['name']}, {'alone and undisturbed' if calm else 'with others breathing and coughing around them'}, went for the next {'realm' if mortal.gate(level) else 'level'}, and {came}.)"
+
+
+def settle(scene, marks: list[dict], chosen: str) -> str:
+    """After the storm, what is open in the character takes the form that the player chose, and with it comes the new realm."""
+    one, reach = scene.actor, [part.strip() for part in chosen.split("|")]
+    del one["data"]["open"]
+    stake, new = _grown(scene, reach, "region")
+    form = one["body"]["foundation"]
+    marks.append({"type": "got", "text": f"{one['name']} stands at {stake}"})
+    return (f"(What is open in {one['name']} takes its form, and they stand at {mortal.rung(one['body']['level'])}. The form is their Foundation, the {form['name']}. {form['about']} {form['saying']} "
+            f"Write how it settles into the body, what it looks like from inside and what somebody standing near would see, and the first thing that is different when they stand up. {new})")
+
+
+def _grown(scene, reach: list[str], word: str = "town") -> tuple[str, str]:
+    """The next level, with what was chosen for it. ``word`` is how far people hear of it. Returns what it brought, for the player and for the game master."""
+    one, has, had = scene.actor, scene.actor["body"], {each["key"] for each in arts.known(scene.actor)}
+    school = next((each for each in scene.world.bodies.ahead(one)["schools"] if each["id"] in reach), None)
+    scene.world.bodies.rise(one, *reach)
+    one["data"]["attained"] = 0
+    mortal.rest(one, True)
+    if of(scene)["unit"] != "merit":
+        one["data"]["heat"] = one["data"].get("heat", 0) + 3
+    rung = mortal.rung(one["body"]["level"])
+    scene.world.happened(f"{one['name']} broke through to {rung}.", place=scene.place["id"], region=scene.party["region"], reach=word, about=scene.ids)
     new = " ".join(f"{each['name']}: {each['about']}" for each in arts.known(one) if each["key"] not in had)
-    came = (f"broke through to {mortal.rung(one['body']['level'])}. Write it in the image of {way['nature']}: what had to give way, what opened, and the first thing that is different when they stand up. This has come with it. {new}{SCHOOL.format(**school) if school else ''}"
-            if roll["passed"] else f"failed. Write it in the image of {way['tested']}: how near it was, what it cost the body, and what they understand now that they did not before")
-    if roll["passed"]:
-        if kind["unit"] != "merit":
-            one["data"]["heat"] = one["data"].get("heat", 0) + 3
-        scene.world.happened(f"{one['name']} broke through to {mortal.rung(one['body']['level'])}.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
-    return roll, f"({one['name']} sat for ten hours in {scene.place['name']}, {'alone and undisturbed' if calm else 'with others breathing and coughing around them'}, went for the next level, and {came}.)"
+    return f"{rung}, with {one['body']['hp'] - has['hp']} more hit points", f"This has come with it. {new}{SCHOOL.format(**school) if school else ''}"
 
 
 # What the player sees
@@ -283,7 +304,7 @@ def view(scene) -> dict | None:
     one, data, level = scene.actor, scene.actor["data"], scene.actor["body"]["level"]
     on, here, unit, able = data.get("errand"), home(scene), kind.get("unit"), ripe(one)
     shown = lambda errand: {key: errand[key] for key in ("title", "about", "place", "hours", "danger", "who")} | {"pay": _worth(kind, errand)}
-    return {"kind": data["trial"], "at": kind["at"], "home": here, "merit": data.get("merit", 0), "heat": data.get("heat", 0), "light": data.get("light", []), "ripe": able and scene.world.bodies.ahead(one),
+    return {"kind": data["trial"], "at": kind["at"], "home": here, "merit": data.get("merit", 0), "heat": data.get("heat", 0), "light": data.get("light", []), "ripe": able and ({"gate": mortal.REALMS[(level + 1) // 5]} if mortal.gate(level) and "open" not in data else scene.world.bodies.ahead(one)),
             "attained": data.get("attained", 0), "needed": thresholds()[level] if 0 < level < TOP else 0,
             "errand": on and {"title": on["title"], "about": _open(scene)[on["title"]]["about"], "mate": scene.world.thing(on["mate"])["name"]},
             "board": [shown(errand) for errand in board(scene)] if here and not on else [], "books": kind.get("books"), "chamber": kind.get("chamber"),

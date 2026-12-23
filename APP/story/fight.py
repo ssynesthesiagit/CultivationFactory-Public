@@ -43,7 +43,7 @@ GAIN = {"rival": 150, "fight": 50, "mercy": 25}  # attainment points by the Bibl
 def may(scene) -> bool:
     """Can the character get into a fight at all? A mortal has only the dice."""
     data = scene.actor["data"]
-    return bool(scene.actor["body"]["level"]) and scene.actor["state"] == "" and not data.get("dying") and "fight" not in scene.party["data"]
+    return bool(scene.actor["body"]["level"]) and scene.actor["state"] == "" and not data.get("dying") and "storm" not in data and "fight" not in scene.party["data"]
 
 
 def asked(scene, words: str) -> tuple[str, str] | None:
@@ -64,7 +64,7 @@ def begins(scene, who: str, kind: str, first: bool = False) -> str:
     if not foe or foe["state"] or (since := world.now - foe["data"].get("fought", world.now - DAY)) < DAY:
         return SPENT.format(name=one["name"], foe=who)
     level = max(1, mind.level(foe), one["body"]["level"] if since >= WEEK else 0)
-    if level > standing.TOP:
+    if level // 5 > one["body"]["level"] // 5:
         if first:
             one["data"]["hurt"] = one["body"]["hp"] - 1
         return FAR.format(name=one["name"], foe=foe["name"])
@@ -134,7 +134,7 @@ def after(scene, marks: list[dict], foe: dict, bout: bool, fought: dict) -> str:
         if "errand" in data:
             data["errand"]["failed"] += 1
         end = _lost(scene, marks, foe, bout, bond)
-    story, used = fought["story"], {each["name"]: each["about"] for each in (*arts.known(one), *arts.known(foe))}
+    story, used = fought["story"], {each["name"]: each["about"] for each in (*arts.known(one), *arts.known(foe), *arts.form(one), *arts.form(foe))}
     return TOLD.format(name=name, foe=foe["name"], story=story, end="How it ended: " + end, used=" ".join(f"{art}: {about}" for art, about in used.items() if art in story) or "none but their hands and weapons.")
 
 

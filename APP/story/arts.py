@@ -65,6 +65,11 @@ def known(one: dict) -> list[dict]:
     return list({each["name"]: each for each in own}.values())
 
 
+def form(one: dict) -> list[dict]:
+    """What the Foundation does for them, for whoever stands on one."""
+    return (one["body"].get("foundation") or {}).get("does", [])
+
+
 def open_to(one: dict) -> list[dict]:
     return [art(key) for key in one["body"]["open"]]
 
@@ -106,6 +111,7 @@ def sheet(one: dict) -> list[str]:
     has, now = one["body"], left(one)
     return [f"{has['pool']} {now} of {has['most']}." + ("" if now or not has["most"] else " It is spent: nothing that costs any will come before they have rested."),
             "Arts, which is all that they can do with qi (whoever offers the player one as a choice calls it by its name): " + " ".join(f"{each['name']}{' (costs ' + str(each['cost']) + ')' if each['cost'] else ''}: {each['about']}" for each in known(one)),
+            *([f"Their Foundation, the {has['foundation']['name']}: {has['foundation']['about']} " + " ".join(f"{each['name']}: {each['about']}" for each in form(one))] if has["foundation"] else []),
             *(f"Insight, {name}: {short(plain(text), name)}" for name, text in has["insights"])]
 
 
@@ -133,6 +139,6 @@ def practise(scene, marks: list[dict], name: str) -> tuple[dict, str]:
 
 def view(one: dict) -> dict | None:
     has = one["body"]
-    return {"pool": {"name": has["pool"], "left": left(one), "most": has["most"]}, "method": has["method"], "known": known(one), "open": open_to(one),
+    return {"pool": {"name": has["pool"], "left": left(one), "most": has["most"]}, "method": has["method"], "known": known(one), "open": open_to(one), "foundation": has["foundation"],
             "insights": [{"name": name, "text": plain(text)} for name, text in has["insights"]],
             "practice": min(has["spare"], PRACTISED - one["data"].get("practised", {}).get(str(has["level"]), 0))} if has["pool"] else None
