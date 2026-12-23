@@ -322,8 +322,7 @@
       {
        "type": "damage",
        "applies_to": "target",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+       "weapon_damage": true
       },
       {
        "type": "damage",
@@ -360,12 +359,10 @@
        ],
        "damage_types": [
         "piercing"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+       ]
       }
      ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+     "on_miss": []
     },
     {
      "type": "attack",
@@ -375,8 +372,7 @@
       {
        "type": "damage",
        "applies_to": "target",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+       "weapon_damage": true
       },
       {
        "type": "damage",
@@ -388,12 +384,10 @@
        "damage_types": [
         "piercing"
        ],
-       "formula": "pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+       "formula": "pb"
       }
      ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+     "on_miss": []
     },
     {
      "type": "attack",
@@ -403,8 +397,7 @@
       {
        "type": "damage",
        "applies_to": "target",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+       "weapon_damage": true
       },
       {
        "type": "damage",
@@ -416,18 +409,20 @@
        "damage_types": [
         "piercing"
        ],
-       "formula": "2*pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+       "formula": "2*pb"
       }
      ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:87"
+     "on_miss": []
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
+   },
+   "target": {
+    "text": "One Feinted target",
+    "requires_mark": "Feinted"
    }
   },
   "tianxia.talent.the_piercing_needle.core_needle_arts#heart_needle_counter": {
@@ -573,21 +568,30 @@
         "force"
        ],
        "formula": "key_ability_modifier"
+      },
+      {
+       "type": "choose_effects",
+       "riders": "Exploit",
+       "name": "Seven-Star Piercing Line",
+       "count": 1,
+       "result": "was pierced"
       }
      ],
      "on_success": [
       {
        "type": "half_damage"
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:107"
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#needle_through_ten_thousand_shields": {
    "text_sha256": "eb3cbfaea74a2424748c3c5e71c392bcd3c439a6a294a3686afd1153fdbd888f",
    "effects": [
+    {
+     "type": "shatter_barriers"
+    },
     {
      "type": "save",
      "ability": "dex",
@@ -617,15 +621,30 @@
       {
        "type": "half_damage"
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:131"
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "area": {
     "shape": "line",
     "size_ft": 90,
-    "width_ft": 5
+    "width_ft": 5,
+    "printed_recipient_seal": {
+     "inclusive": false,
+     "other_creatures": false,
+     "chosen": false,
+     "payload_scopes": {
+      "4e6582126ceaa6c27283494b7e42201f23c6d8f43489a74742a8ca597a1a02a6": "hostile"
+     },
+     "cues": {
+      "enemy": false,
+      "allies": false,
+      "choice": false,
+      "in_area": false,
+      "self": false
+     }
+    },
+    "spreads": true
    },
    "range": {
     "kind": "self"
@@ -678,8 +697,7 @@
      "type": "move_then_attack",
      "distance_ft": 60,
      "no_oa": true,
-     "weapon_attack": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:131"
+     "weapon_attack": true
     },
     {
      "type": "advantage",
@@ -693,14 +711,12 @@
        "kind": "attack",
        "group": "attack"
       }
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:131"
+     }
     },
     {
      "type": "attack",
      "attack_kind": "cultivation_melee",
      "count": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:131",
      "on_miss": [],
      "on_hit": [
       {
@@ -713,8 +729,7 @@
        "damage_types": [
         "piercing"
        ],
-       "formula": "key_ability_modifier",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:131"
+       "formula": "key_ability_modifier"
       },
       {
        "type": "if_bloodied",
@@ -728,18 +743,29 @@
          },
          "damage_types": [
           "piercing"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:131"
+         ]
         }
        ]
+      },
+      {
+       "type": "choose_effects",
+       "riders": "Exploit",
+       "name": "Zero-Distance Execution",
+       "count": 2,
+       "result": "was pierced"
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
+   },
+   "target": {
+    "kind": "enemy",
+    "requires_mark": "Feinted",
+    "requires_condition": "bloodied"
    }
   },
   "tianxia.talent.ink.brush_sovereign_incarnation_living_scroll_apex_ink_step": {
@@ -783,6 +809,24 @@
      "range_for": {
       "tianxia.talent.ink.combat_strokes_mobility#ink_step": 60
      }
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "brush_sovereign_incarnation_body",
+     "condition_data": {
+      "passive_traits": [
+       {
+        "kind": "movement_speed_grant",
+        "mode": "climb",
+        "basis": "walk",
+        "numerator": 1,
+        "denominator": 1
+       }
+      ],
+      "climb_ceiling": true,
+      "label": "Brush-Sovereign: walks on walls"
+     }
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -806,6 +850,57 @@
         "type": "target_cover_ignored",
         "applies_to": "target",
         "duration": "this_attack"
+       }
+      ],
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "Ink Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ]
+     },
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 120
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.ink.combat_strokes_mobility#ink_step"
+     ],
+     "while": "brush_sovereign_incarnation",
+     "set": {
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": "any",
+        "who": "hostile",
+        "within_ft": 5,
+        "prefer": "all_hostile",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "teleport",
+        "applies_to": "self",
+        "distance_ft": 60
        }
       ]
      }
@@ -1006,8 +1101,18 @@
       "count": 2,
       "sides": 4
      },
-     "resource_id": "resource:core.qi",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:127"
+     "resource_id": "resource:core.qi"
+    },
+    {
+     "type": "end_effect",
+     "applies_to": "allies_in_area",
+     "select": "hostile",
+     "kinds": [
+      "any"
+     ],
+     "count": 1,
+     "choose_instance": true,
+     "on_success": "end"
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -1026,16 +1131,28 @@
     {
      "type": "healing",
      "applies_to": "ally",
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:66"
+     "hit_dice": 1,
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "if_target_state",
+     "states": [
+      "near sow living claim"
+     ],
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
     },
     {
      "type": "stabilize",
-     "applies_to": "ally",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:66"
+     "applies_to": "ally"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -1137,11 +1254,30 @@
    "text_sha256": "23158b5749329a2d9d8aefc72d9499c435a326050b95f4594e8c0cb85594b994",
    "effects": [
     {
+     "type": "ignore_resistance",
+     "applies_to": "target",
+     "damage_types": [
+      "necrotic",
+      "psychic"
+     ]
+    },
+    {
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
      "applies_to": "target",
      "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Contagion Token",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "stacking": "PB",
+       "count": "max"
+      },
       {
        "type": "damage",
        "applies_to": "target",
@@ -1153,17 +1289,18 @@
         "necrotic",
         "psychic"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:132"
+       "duration": "instant"
       },
       {
        "type": "ongoing",
-       "applies_to": "target",
        "condition": "dao_disease",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
+       "applies_to": "target",
+       "duration": "concentration",
+       "rule": {
+        "healing_denied": true,
+        "no_cp_regain": true,
+        "immunity_as_resistance": true
        },
-       "rule": {},
        "turn_start_effects": [
         {
          "type": "damage",
@@ -1176,17 +1313,9 @@
           "necrotic",
           "psychic"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:132"
+         "duration": "instant"
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:132"
-      },
-      {
-       "type": "healing_reduction",
-       "applies_to": "target",
-       "amount": "none",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:132"
+       ]
       }
      ],
      "on_success": [
@@ -1201,17 +1330,15 @@
         "necrotic",
         "psychic"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:132"
+       "duration": "instant"
       },
       {
        "type": "condition",
-       "applies_to": "target",
        "condition": "sickened",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:132"
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn"
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:132"
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS"

@@ -1130,7 +1130,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110",
      "origin": "model_v2"
     },
     {
@@ -1149,14 +1148,12 @@
       "slashing",
       "thunder"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110"
+     "duration": "one_minute"
     },
     {
      "type": "state",
      "name": "adamant_guardian_incarnation",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110"
+     "duration": "one_minute"
     },
     {
      "type": "immunity",
@@ -1164,10 +1161,10 @@
      "conditions": [
       "prone",
       "grappled",
-      "restrained"
+      "restrained",
+      "forced_movement"
      ],
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:110",
      "origin": "reviewed"
     },
     {
@@ -1186,7 +1183,8 @@
        },
        "damage_types": [
         "force"
-       ]
+       ],
+       "on_hit_bonus": null
       }
      ]
     }

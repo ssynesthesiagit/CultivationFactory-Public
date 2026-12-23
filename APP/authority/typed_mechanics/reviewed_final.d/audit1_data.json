@@ -30,9 +30,30 @@
      "type": "immunity",
      "applies_to": "self",
      "conditions": [
-      "prone"
+      "prone",
+      "forced_movement",
+      "bleeding"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "ninefold_adamant_body",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "double_pb",
+       "damage_types": [
+        "slashing",
+        "piercing"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -78,6 +99,52 @@
       ],
       "attacks": 2
      }
+    }
+   ],
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When hit by a melee attack",
+      "trigger_reading": {
+       "kind": "hit",
+       "where": {
+        "while": "ninefold_adamant_body",
+        "melee": true
+       }
+      }
+     },
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "attacker",
+       "formula": "pb+key_ability_modifier",
+       "damage_types": [
+        "piercing"
+       ]
+      }
+     ]
+    },
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A critical hit against you",
+      "trigger_reading": {
+       "kind": "hit",
+       "where": {
+        "while": "ninefold_adamant_body",
+        "critical": true
+       }
+      }
+     },
+     "free": true,
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "critical_becomes_normal"
+      }
+     ]
     }
    ]
   },

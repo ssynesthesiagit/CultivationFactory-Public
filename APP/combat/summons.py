@@ -251,6 +251,9 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                    # 'lifetime'; read by combat/gate2_engine.py). A string, so it travels with ActorState.summon
                    # through commit/reload. Absent = the creature keeps the lifetime its own printed text already gives.
                    **({"lifetime": str(source["lifetime"])} if source.get("lifetime") else {}),
+                   **({"counts_as": source["counts_as"]} if source.get("counts_as") else {}),  # "counts as your Shadow Anchor"
+                   # "Bonus Action commands 2 Swords", and the AC those left uncommanded give while they orbit their owner.
+                   **({key: int(source[key]) for key in ("commands", "orbit_ac") if source.get(key)}),
                    **({"duration_rounds": int(source["duration_rounds"])} if source.get("duration_rounds") else {}),
                    **({"default_movement": dict(creature["default_movement"])} if creature.get("default_movement") else {}),
                    **({"size": str(creature["size"]).lower()} if creature.get("size") else {}),
@@ -697,8 +700,17 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
     return arrived
 
 
+def orbit_ac(engine: Any, owner: ActorState) -> int:
+    """The bonus of creatures that orbit their owner ("uncommanded swords grant +1 AC"), once however many do."""
+    return max((creature.summon["orbit_ac"] for creature in engine.state.actors.values()
+                if creature.summon and creature.summon.get("orbit_ac") and creature.active and not creature.summon["commanded"]
+                and creature.summon["owner"] == owner.entity_id), default=0)
+
+
 def command(engine: Any, owner: ActorState, group: str, source_id: str) -> list[str]:
     commanded = [creature.entity_id for creature in commandable(engine, owner, group)]
+    if commanded and engine.state.actors[commanded[0]].summon.get("commands"):
+        commanded = commanded[:engine.state.actors[commanded[0]].summon["commands"]]
     for creature_id in commanded:
         engine.state.actors[creature_id].summon["commanded"] = True
     engine._append_event("SUMMONS_COMMANDED", source_id, actor_id=owner.entity_id, target_ids=tuple(commanded), payload={"group": group})

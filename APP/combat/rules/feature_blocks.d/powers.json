@@ -889,6 +889,357 @@
      "while": "condition:typed.state.returning_blade"
     }
    ]
+  },
+  "tianxia.talent.water.living_current_water_pressure#pressure_lance": {
+   "block": "object_damage",
+   "on": "technique",
+   "double": true,
+   "double_for": [
+    "unattended",
+    "structure"
+   ],
+   "label": "Double damage to Barriers and structures"
+  },
+  "tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Heavenly Ledger: raise an ally's roll",
+     "rolls": [
+      "attack",
+      "save"
+     ],
+     "who": "ally",
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       4
+      ],
+      [
+       5,
+       9,
+       1,
+       6
+      ],
+      [
+       10,
+       14,
+       1,
+       8
+      ],
+      [
+       15,
+       20,
+       1,
+       10
+      ]
+     ],
+     "range_ft": 30,
+     "while": "heavenly_ledger",
+     "limit": "round"
+    },
+    {
+     "name": "Heavenly Ledger: lower an enemy's roll",
+     "rolls": [
+      "attack",
+      "save"
+     ],
+     "who": "enemy",
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       4
+      ],
+      [
+       5,
+       9,
+       1,
+       6
+      ],
+      [
+       10,
+       14,
+       1,
+       8
+      ],
+      [
+       15,
+       20,
+       1,
+       10
+      ]
+     ],
+     "range_ft": 30,
+     "while": "heavenly_ledger",
+     "limit": "round"
+    }
+   ]
+  },
+  "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#serendipity_edict": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Serendipity Edict",
+     "rolls": [
+      "attack",
+      "save"
+     ],
+     "who": "ally",
+     "roller": "inside serendipity edict",
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       20,
+       1,
+       4
+      ]
+     ],
+     "limit": "round"
+    }
+   ]
+  },
+  "tianxia.talent.fate.words#jinxed_name": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Jinxed Name",
+     "rolls": [
+      "attack",
+      "save",
+      "check"
+     ],
+     "who": "enemy",
+     "roller": "jinxed_name",
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       9,
+       1,
+       4
+      ],
+      [
+       10,
+       20,
+       1,
+       6
+      ]
+     ],
+     "limit": "round"
+    }
+   ]
+  },
+  "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#complete_mandala_auspice": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Release the Complete Mandala",
+     "rolls": [
+      "attack",
+      "save"
+     ],
+     "who": "team",
+     "op": "set",
+     "value": 15,
+     "release": "d20_floor",
+     "reaction": true
+    }
+   ]
+  },
+  "tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption": {
+   "block": "object_damage",
+   "on": "technique",
+   "shatters": true,
+   "label": "World-Breaking Eruption"
+  },
+  "tianxia.talent.magma.sea_of_molten_heaven": {
+   "block": "object_damage",
+   "on": "technique",
+   "multiplier": 3,
+   "shatters": true,
+   "label": "Sea of Molten Heaven"
+  },
+  "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE": {
+   "block": "object_damage",
+   "on": "technique",
+   "needs_any": [
+    "structure",
+    "temporary_barrier",
+    "barrier"
+   ],
+   "shatters": true,
+   "label": "When the Sea Forgets the Shore"
+  },
+  "tianxia.talent.ash.ash_sovereign_incarnation": {
+   "block": "reaction_economy",
+   "while_state": "ash_sovereign_incarnation",
+   "name": "Ash-Sovereign Incarnation",
+   "grants": [
+    {
+     "grant": "free",
+     "covers": {
+      "features": [
+       "tianxia.talent.ash.ashes_of_the_fallen"
+      ]
+     }
+    },
+    {
+     "grant": "no_cost",
+     "covers": {
+      "features": [
+       "tianxia.talent.ash.ashes_of_the_fallen"
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.talent.beauty.sovereign_of_unbearable_grace_court_presence_apex_grounded": {
+   "block": "reaction_economy",
+   "while_state": "beauty_sovereign_form",
+   "name": "Sovereign of Unbearable Grace",
+   "grant": "no_cost",
+   "covers": {
+    "features": [
+     "BEAUTY_BASE_TURN_THE_BLADE_ASIDE"
+    ]
+   }
+  },
+  "tianxia.talent.destruction.calamity_sovereign_incarnation_sovereign_form": {
+   "block": "object_damage",
+   "on": "direct",
+   "double": true,
+   "needs_condition": "condition:typed.state.calamity_sovereign_incarnation",
+   "label": "Calamity-Sovereign Incarnation"
+  },
+  "tianxia.talent.force.world_bracing_incarnation_sovereign_form": {
+   "block": "reaction_economy",
+   "while_state": "world_bracing_incarnation",
+   "name": "World-Bracing Incarnation",
+   "grant": "no_cost",
+   "covers": {
+    "features": [
+     "TAL_FORCE_COUNTERPRESSURE"
+    ]
+   }
+  },
+  "tianxia.talent.glass.incarnation_of_the_transparent_fault_mirror_architect_apex": {
+   "block": "reaction_economy",
+   "while_state": "incarnation_of_the_transparent_fault",
+   "name": "Incarnation of the Transparent Fault",
+   "grant": "extra",
+   "covers": {
+    "features": [
+     "GLASS_BASE_CORE_REFRACTION_RESPONSES"
+    ]
+   }
+  },
+  "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": {
+   "block": "reaction_economy",
+   "while_state": "karma_sovereign_form",
+   "name": "Karma-Sovereign Incarnation",
+   "grants": [
+    {
+     "grant": "free",
+     "covers": {
+      "features": [
+       "TAL_KARMA_RECORD_THE_DEED"
+      ]
+     },
+     "use": 1
+    },
+    {
+     "grant": "free",
+     "covers": {
+      "features": [
+       "TAL_KARMA_RECORD_THE_DEED"
+      ]
+     },
+     "use": 2
+    }
+   ]
+  },
+  "tianxia.talent.the_piercing_needle.zero_motion_duelist_zenith_sovereign_needle_incarnation": {
+   "block": "critical_range",
+   "lowest": 18,
+   "weapons": [
+    "piercing",
+    "finesse",
+    "light"
+   ],
+   "while_state": "sovereign_needle_incarnation",
+   "also": [
+    {
+     "block": "reaction_economy",
+     "while_state": "sovereign_needle_incarnation",
+     "name": "Zero-Motion Duelist Zenith",
+     "grant": "extra",
+     "covers": {
+      "aspect": "tianxia.aspect.the_piercing_needle"
+     }
+    }
+   ]
+  },
+  "tianxia.talent.qiweaving.sovereign_qiweaver_incarnation_sovereign_form": {
+   "block": "reaction_economy",
+   "while_state": "sovereign_qiweaver",
+   "name": "Sovereign Qiweaver Incarnation",
+   "grant": "extra",
+   "covers": {
+    "aspect": "tianxia.aspect.qiweaving"
+   }
+  },
+  "tianxia.talent.shield.sovereign_shield_soul_bastion_absolute_defense_apex": {
+   "block": "reaction_economy",
+   "while_state": "sovereign_shield_soul_incarnation",
+   "name": "Sovereign Shield-Soul Bastion",
+   "grant": "extra",
+   "covers": {
+    "aspect": "tianxia.aspect.shield"
+   }
+  },
+  "tianxia.talent.sound.sound_sovereign_incarnation_resonance_apex": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "THUNDER"
+     ],
+     "requires_condition": "condition:typed.state.sound_sovereign_form"
+    }
+   ]
+  },
+  "tianxia.talent.sword.sword_sovereign_incarnation_sovereign_form": {
+   "block": "critical_range",
+   "lowest": 19,
+   "weapons": "sword",
+   "while_state": "sword_sovereign_incarnation"
+  },
+  "tianxia.talent.lightning.sovereign_thunder_techniques#one_circuit_under_heaven": {
+   "block": "object_damage",
+   "on": "technique",
+   "formula": "2*cl",
+   "needs_any": [
+    "iron",
+    "steel",
+    "mithral",
+    "adamantine",
+    "construct",
+    "temporary_barrier",
+    "formation_anchor"
+   ],
+   "label": "One Circuit Under Heaven"
   }
  }
 }

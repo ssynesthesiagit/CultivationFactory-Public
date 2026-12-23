@@ -36,6 +36,7 @@ def lowest(engine, attacker, target, spec, *, typed_ctx=None):
         answer = own_rows(typed_ctx, target)
         if answer is not None:
             answers.append(answer)
+        answers.append(typed_ctx.attack_effect.get("lowest_critical", 20))  # printed on this very attack
         from .roll_modifiers import critical_ranges
         from .typed_executor import _attack_weapon
         held = critical_ranges(attacker, _attack_weapon(typed_ctx, typed_ctx.attack_effect))
@@ -139,7 +140,13 @@ def _weapon_fits(ctx: Any, wanted: str | None) -> bool:
             action.owner_id == ctx.actor.entity_id and "#integrated_" in action.source_definition_id
             and ((action.parameters or {}).get("typed") or {}).get("source") == source
             for action in ctx.engine.action_catalog.values())
-    return False
+    if isinstance(wanted, list):  # a weapon that is any of these (event_filters: "with")
+        from .event_filters import weapon_words
+
+        return bool(weapon_words(ctx.typed) & set(wanted))
+    from .factory_compiler import in_group
+
+    return in_group(ctx.typed, wanted)
 
 
 def own_rows(ctx: Any, target: Any) -> int | None:

@@ -6183,38 +6183,68 @@
             "necrotic",
             "poison",
             "psychic"
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:100"
+           ]
           },
           {
            "type": "condition",
            "condition": "sickened",
            "applies_to": "target",
-           "duration": "until_start_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:100"
+           "duration": "until_start_of_your_next_turn"
+          },
+          {
+           "type": "if_marked",
+           "mark": "Contagion Token",
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Plague Eruption",
+             "result": "failed its save",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Spend 1 Contagion Token: +3d6",
+               "effects": [
+                {
+                 "type": "spend_mark",
+                 "mark": "Contagion Token",
+                 "applies_to": "target",
+                 "count": 1
+                },
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "dice": {
+                  "count": 3,
+                  "sides": 6
+                 },
+                 "damage_types": [
+                  "necrotic",
+                  "poison",
+                  "psychic"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
           }
          ],
          "on_success": [
           {
-           "type": "half_damage",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:100"
+           "type": "half_damage"
           }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:100"
+         ]
         }
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:100"
-    },
-    {
-     "type": "rider",
-     "text": "Spend 1 Contagion Token on a foe that fails its save for +3d6 bonus damage.",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:100"
+     ]
     }
    ],
    "options": null,
-   "modifier": null
+   "modifier": null,
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -1286,6 +1286,37 @@
       "slashing"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "conditions": [
+      "forced_movement"
+     ]
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "sky_sovereign_incarnation_body",
+     "condition_data": {
+      "rule": {
+       "damage_resistance_rules": [
+        {
+         "kind": "immunity",
+         "damage_types": [
+          "BLUDGEONING",
+          "SLASHING"
+         ],
+         "attack_kinds": [
+          "ranged",
+          "weapon_ranged",
+          "cultivation_ranged",
+          "cultivation_thrown"
+         ]
+        }
+       ]
+      },
+      "label": "Sky-Sovereign: ranged weapons that bludgeon or slash do it no harm"
+     }
     }
    ],
    "modifier": {

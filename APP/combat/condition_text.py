@@ -93,6 +93,13 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It can't become Poisoned")
     if rule.get("no_cp_regain"):
         lines.append("It can't regain CP (Qi, Stamina, Resonance)")
+    if rule.get("no_cost_reduction"):
+        lines.append("It can't reduce what its techniques cost")
+    if rule.get("shield_useless"):
+        lines.append("Its Shield adds nothing to its AC")
+    if rule.get("cover"):
+        lines.append("It has Half Cover (+2 to AC and Dexterity saving throws)" if rule["cover"] == 2
+                     else "It has Three-Quarters Cover (+5 to AC and Dexterity saving throws)")
     if rule.get("no_dash"):
         lines.append("It can't benefit from the Dash action")
     if rule.get("escape_checks") in mode:
@@ -103,6 +110,12 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("Disadvantage to hear it; its heavy armor gives no Stealth Disadvantage")
     if rule.get("no_teleport"):
         lines.append("It can't teleport, and can't be teleported or summoned")
+    if "target_within_ft" in rule:
+        lines.append(f"It can harm only creatures within {rule['target_within_ft']} feet of it")
+    if rule.get("flight_disabled"):
+        lines.append("It can't fly" + (" unless it can hover" if rule.get("flight_disabled_unless_hover") else ""))
+    if rule.get("teleport_save"):
+        lines.append(f"It can't teleport without passing a {_ability(rule['teleport_save']['ability'])} save")
     if rule.get("no_willing_teleport") and not rule.get("no_teleport"):
         lines.append("It can't teleport willingly, but can be teleported against its will")
     if rule.get("no_cp_reactions"):
@@ -114,10 +127,20 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
             lines.append(f"{mode[how]} on {label} checks{qualifier}")
     if rule.get("concentration_mode") in mode:
         lines.append(f"{mode[rule['concentration_mode']]} on Concentration saving throws")
+    if (rule.get("save_against") or {}).get("of_source"):
+        lines.append(f"{mode[rule['save_against']['mode']]} on saving throws against the abilities of whoever caused this")
     if rule.get("healing_halved"):
         lines.append("Hit Points it regains are halved")
     if rule.get("no_disengage"):
         lines.append("It can't take the Disengage action")
+    if rule.get("no_invisible"):
+        lines.append("It can't turn Invisible")
+    if {"visual_concealment", "sound_reliance"} <= set(rule.get("hiding_denied") or ()):
+        lines.append("It can't Hide")
+    if rule.get("immunity_as_resistance"):
+        lines.append("Its damage Immunities count as Resistance")
+    if rule.get("no_advantage_against_source"):
+        lines.append("It can't have Advantage on attack rolls against whoever caused this")
     companions = {"no_temp_hp": "It can't gain Temporary Hit Points", "no_invisible": "It can't turn Invisible"}
     lines.extend(companions[name] for name in rule.get("companions") or [] if name in companions)
     return lines

@@ -175,31 +175,64 @@
      "type": "save",
      "applies_to": "target",
      "ability": "con",
+     "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "condition",
-       "condition": "paralyzed",
+       "type": "damage",
        "applies_to": "target",
-       "duration": "until_end_of_next_turn"
-      },
-      {
-       "type": "condition",
-       "condition": "silenced",
-       "applies_to": "target",
-       "duration": "until_end_of_next_turn"
+       "dice": {
+        "count": 14,
+        "sides": 10
+       },
+       "damage_types": [
+        "force",
+        "psychic"
+       ]
       },
       {
        "type": "lose_concentration",
        "applies_to": "target"
       },
       {
-       "type": "speed",
+       "type": "condition",
+       "condition": "paralyzed",
        "applies_to": "target",
-       "becomes": 0,
-       "duration": "until_end_of_next_turn"
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      },
+      {
+       "type": "condition",
+       "condition": "silenced",
+       "applies_to": "target",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      },
+      {
+       "type": "condition",
+       "condition": "no_cp_regain",
+       "applies_to": "target",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "count": "all",
+       "on_success": "suppress",
+       "until": "holder"
       }
      ],
      "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 7,
+        "sides": 10
+       },
+       "damage_types": [
+        "force",
+        "psychic"
+       ]
+      },
       {
        "type": "reaction_denied",
        "applies_to": "target",
@@ -212,29 +245,21 @@
        "duration": "until_start_of_your_next_turn"
       },
       {
-       "roll_target": {
-        "kind": "concentration",
-        "next": false,
-        "preview": {
-         "kind": "save",
-         "group": "concentration saving throws"
-        }
-       },
        "type": "disadvantage",
        "applies_to": "target",
+       "roll_target": {
+        "kind": "concentration"
+       },
        "on": "Concentration saving throws",
        "duration": "until_start_of_your_next_turn"
       },
       {
-       "roll_target": {
-        "kind": "incoming_attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
        "type": "advantage",
        "applies_to": "target",
+       "roll_target": {
+        "kind": "incoming_attack"
+       },
+       "shared_next_attack": true,
        "on": "the next attack against it",
        "duration": "until_start_of_your_next_turn"
       }

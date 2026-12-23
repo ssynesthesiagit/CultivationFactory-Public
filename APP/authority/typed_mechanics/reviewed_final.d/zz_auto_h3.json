@@ -25,7 +25,8 @@
      "type": "immunity",
      "applies_to": "self",
      "conditions": [
-      "prone"
+      "prone",
+      "forced_movement"
      ],
      "duration": "one_minute"
     },
@@ -64,16 +65,78 @@
       "tianxia.talent.shield.projected_shield_face_returning_shield_disc#returning_shield_disc"
      ],
      "while": "sovereign_shield_soul_incarnation",
-     "strike": {
-      "dice": [
-       4,
-       10
-      ],
-      "damage_types": [
-       "force"
-      ],
-      "targets": 3,
-      "within_ft": 30
+     "set": {
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "weapon",
+        "attack_delivery": "ranged",
+        "count": 1,
+        "on_miss": [],
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 10
+          },
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "force"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "extra_targets",
+        "count": 2,
+        "who": "hostile",
+        "exclude_first": true,
+        "within_ft_of_first": 30,
+        "prefer": "all_hostile",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "weapon",
+          "attack_delivery": "ranged",
+          "count": 1,
+          "on_miss": [],
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 4,
+             "sides": 10
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "force"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "SHIELD_BASE_ACTIVE_DEFENSE"
+     ],
+     "while": "sovereign_shield_soul_incarnation",
+     "set": {
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "formula": "pb",
+        "flat": 0,
+        "on": "the triggering attack",
+        "duration": "triggering_attack"
+       }
+      ]
      }
     }
    ]

@@ -403,19 +403,31 @@
      "ability": "wis",
      "dc": "technique_save_dc",
      "applies_to": "enemies_in_area",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:55",
      "on_fail": [
+      {
+       "type": "if_condition",
+       "condition": "frightened",
+       "min_cl": 11,
+       "effects": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "frightened",
+         "duration": "one_minute"
+        }
+       ]
+      },
       {
        "type": "condition",
        "applies_to": "target",
        "condition": "frightened",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:55"
+       "duration": "until_end_of_your_next_turn"
       }
      ],
      "on_success": []
     }
-   ]
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#thunder_banner_cry": {
    "text_sha256": "9c9897afeed75ad0e34b2a72c4a1ec338da483d38ac12fa610107b0465dc9a0a",
@@ -656,14 +668,24 @@
    ],
    "effects": [
     {
-     "type": "gain_resource",
-     "applies_to": "ally",
-     "exclude_self": true,
-     "resource_id": "resource:core.martial_focus",
-     "flat": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:53"
+     "type": "rider_targets",
+     "area_only": true,
+     "automatic_side": "allies",
+     "count": "half_pb_up",
+     "minimum": 1,
+     "prompt": "Focusing Cry: who regains Martial Focus?",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "target",
+       "exclude_self": true,
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue": {
    "text_sha256": "ac7dc7ccb8e9ca5c726469972eba5aeddc836d869d9a2078b32b20ad480d476d",
@@ -2122,165 +2144,192 @@
    "effects": [],
    "options": [
     {
-     "label": "Debt",
+     "label": "Debt: spend an Imprint",
+     "target": {
+      "text": "One creature with your Debt Imprint",
+      "requires_mark": "Debt Imprint"
+     },
      "effects": [
       {
        "type": "spend_mark",
        "harmful": true,
        "mark": "Debt Imprint",
        "applies_to": "target",
-       "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:33"
+       "count": 1
       },
       {
        "type": "save",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
        "ability": "cha",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:33",
+       "dc": "technique_save_dc",
        "on_fail": [
         {
          "type": "damage",
          "applies_to": "target",
-         "flat": 0,
-         "formula": "key_ability_modifier",
          "damage_types": [
           "psychic",
           "radiant"
          ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:33",
          "dice_by_cl": [
           [
            1,
            4,
-           1,
+           2,
            8
           ],
           [
            5,
            9,
-           2,
+           3,
            8
           ],
           [
            10,
            14,
-           3,
+           4,
            8
           ],
           [
            15,
            20,
-           4,
+           5,
            8
           ]
-         ]
+         ],
+         "formula": "key_ability_modifier"
         },
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:33"
+         "duration": "until_start_of_your_next_turn"
         }
        ],
        "on_success": [
         {
          "type": "half_damage",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "psychic",
-          "radiant"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:33",
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           8
-          ],
-          [
-           5,
-           9,
-           2,
-           8
-          ],
-          [
-           10,
-           14,
-           3,
-           8
-          ],
-          [
-           15,
-           20,
-           4,
-           8
-          ]
-         ]
+         "applies_to": "target"
         }
        ]
       }
      ]
     },
     {
-     "label": "Grace",
+     "label": "Debt: karmic probe",
+     "cost": [],
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "duration": "instant"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Grace: heal",
+     "target": {
+      "text": "One ally with your Grace Imprint",
+      "requires_mark": "Grace Imprint"
+     },
      "effects": [
       {
        "type": "spend_mark",
        "mark": "Grace Imprint",
        "applies_to": "target",
-       "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:33"
+       "count": 1
+      },
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier"
+      }
+     ]
+    },
+    {
+     "label": "Grace: shelter",
+     "target": {
+      "text": "One ally with your Grace Imprint",
+      "requires_mark": "Grace Imprint"
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Grace Imprint",
+       "applies_to": "target",
+       "count": 1
       },
       {
        "type": "temp_hp",
        "applies_to": "target",
-       "flat": 0,
        "formula": "double_pb",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:33",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        }
       },
       {
        "type": "remove_condition",
        "applies_to": "target",
-       "condition": "frightened",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:33"
+       "condition": "frightened"
       }
      ]
     }
@@ -2304,8 +2353,9 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature carrying one of your Karmic Imprints"
-   }
+    "text": "One creature"
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.karma.grace_repaid_reaction_60_ft_1_cp_1_grace": {
    "text_sha256": "8eec63483ca8cca2da63d03e57591f23e1374da88f2e999cafa40c80b28ff609",

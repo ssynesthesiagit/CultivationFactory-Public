@@ -164,7 +164,7 @@ def test_star_sundering_preparation(ids, dice):
 def test_dune_sovereign_s_mercy(sand, hp):
     f = Fight(["insight.dune-sovereign-s-mercy", "SAND_BASE_GATHER_SAND"], cl=15)
     if sand:
-        at = f"Gather Sand at {f.me.position.x},{f.me.position.y}"
+        at = f"Gather Sand: Action at {f.me.position.x},{f.me.position.y}"
         press(f, next(b for b in buttons(f) if b.startswith(at)), None)
     f.foe_hits(f.me.current_hp + 5)
     assert f.me.current_hp == hp

@@ -330,7 +330,8 @@ def if_condition(ctx: Any, eff: dict[str, Any]) -> None:
     named condition (a bare name, e.g. "battered", resolved as ``condition:typed.<name>``, or a full condition id).
     Mirrors typed_executor.block_if_marked's shape for a plain condition instead of a placed mark; added here because
     Heaven-Crushing Exertion's own "if the target was already Battered, add 6d10 Force damage" was compiling as an
-    unconditional bonus (no gate existed for a plain named condition, only for the mark system)."""
+    unconditional bonus (no gate existed for a plain named condition, only for the mark system).
+    ``unless`` names a condition that closes the gate (Buried but not Restrained)."""
     from .typed_executor import run_effects
 
     name = str(eff.get("condition") or "").strip()
@@ -339,7 +340,9 @@ def if_condition(ctx: Any, eff: dict[str, Any]) -> None:
         return
     condition_id = name if name.startswith("condition:") else f"condition:typed.{name}"
     pool = [ctx.target] if ctx.target is not None else list(ctx.targets)
-    subjects = [subject for subject in pool if subject is not None and any(c.condition_id == condition_id for c in subject.conditions.values())]
+    held = lambda subject, wanted: any(c.condition_id == wanted for c in subject.conditions.values())
+    subjects = [subject for subject in pool if subject is not None and held(subject, condition_id)
+                and not (eff.get("unless") and held(subject, f"condition:typed.{eff['unless']}"))]
     if not subjects:
         return
     run_effects(replace(ctx, targets=subjects, target=subjects[0] if len(subjects) == 1 else None), nested)

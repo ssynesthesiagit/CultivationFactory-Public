@@ -631,48 +631,22 @@
       "count": 4,
       "sides": 8
      },
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
+     "formula": "key_ability_modifier"
     },
     {
-     "type": "menu",
-     "id": "dawn_cleansing",
-     "name": "Dawn-Cleansing Wave",
-     "label": "End one condition on each ally",
+     "type": "end_effect",
+     "applies_to": "allies_in_area",
+     "conditions": [
+      "frightened",
+      "blinded",
+      "poisoned"
+     ],
+     "select": "any",
      "count": 1,
-     "options": [
-      "End Frightened",
-      "End Blinded",
-      "End Poisoned"
-     ],
-     "default": [
-      "End Frightened"
-     ],
-     "cast_only": true
-    },
-    {
-     "type": "remove_condition",
-     "applies_to": "allies_in_area",
-     "condition": "frightened",
-     "menu": "dawn_cleansing",
-     "option": "End Frightened",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
-    },
-    {
-     "type": "remove_condition",
-     "applies_to": "allies_in_area",
-     "condition": "blinded",
-     "menu": "dawn_cleansing",
-     "option": "End Blinded",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
-    },
-    {
-     "type": "remove_condition",
-     "applies_to": "allies_in_area",
-     "condition": "poisoned",
-     "menu": "dawn_cleansing",
-     "option": "End Poisoned",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
+     "choose_instance": true,
+     "kinds": [
+      "curse"
+     ]
     },
     {
      "type": "save",
@@ -690,8 +664,7 @@
        },
        "damage_types": [
         "radiant"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
+       ]
       }
      ],
      "on_success": [
@@ -700,8 +673,7 @@
        "applies_to": "enemies_in_area",
        "damage_types": [
         "radiant"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:90"
+       ]
       }
      ]
     }
@@ -746,7 +718,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts": {
    "text_sha256": "341223fe062a91b23ba3d1aef5239fee3dbc75c32014783c94984aa1cc51689d",
@@ -972,8 +944,44 @@
    "text_sha256": "35f540de69d78ff21ac19804bffcfa7642004476defd435a831746c5eceed092",
    "effects": [
     {
-     "type": "gm",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:68"
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "sides": 8
+       },
+       "damage_types": [
+        "radiant"
+       ],
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "unclean"
+       ],
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "radiant"
+         ],
+         "on_hit_bonus": null
+        }
+       ]
+      }
+     ],
+     "on_miss": []
     }
    ],
    "activation": {
@@ -1314,7 +1322,7 @@
    },
    "target": null,
    "text_sha256": "7b6a1d477f1f88696240c108135b3a61072093f20375ee87c31fa69edf5911f2",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#mirror_of_clean_dawn": {
    "text_sha256": "f10ede1b7f2888d2494742e86d28b6caebfd4196bb23f4915aab1d872b98ea1c",

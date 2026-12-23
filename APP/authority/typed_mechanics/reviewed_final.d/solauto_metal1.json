@@ -3,50 +3,7 @@
  "mechanics": {
   "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#hundred_needles_fan": {
    "text_sha256": "ffdaf3c99617c280f857d455925f778002692b00b4533d44c07d020a24643ca2",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "dice": {
-        "count": 4,
-        "sides": 8
-       },
-       "damage_types": [
-        "piercing"
-       ],
-       "dice_by_cl": [
-        [
-         1,
-         9,
-         4,
-         8
-        ],
-        [
-         10,
-         14,
-         6,
-         8
-        ],
-        [
-         15,
-         20,
-         8,
-         8
-        ]
-       ]
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -88,7 +45,110 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Formed metal",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "piercing"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           4,
+           8
+          ],
+          [
+           10,
+           14,
+           6,
+           8
+          ],
+          [
+           15,
+           20,
+           8,
+           8
+          ]
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Scatter real needles, coins or filings",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "piercing"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           4,
+           8
+          ],
+          [
+           10,
+           14,
+           6,
+           8
+          ],
+          [
+           15,
+           20,
+           8,
+           8
+          ]
+         ],
+         "formula": "pb"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

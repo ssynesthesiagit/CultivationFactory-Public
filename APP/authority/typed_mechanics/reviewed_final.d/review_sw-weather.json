@@ -543,7 +543,8 @@
      "type": "response_use",
      "group": "slam",
      "name": "Slam",
-     "per": "turn"
+     "per": "turn",
+     "second_while": "sovereign_grappling"
     },
     {
      "type": "release_grapple",
@@ -746,16 +747,153 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 60,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:94",
-     "origin": "model_v2"
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "if_target_state",
+         "conditions": [
+          "invisible"
+         ],
+         "states": [
+          "hidden"
+         ],
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Overkindled Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          },
+          {
+           "type": "ongoing",
+           "condition": "noon_revealed",
+           "applies_to": "target",
+           "duration": "until_end_of_your_next_turn",
+           "rule": {
+            "save_against": {
+             "mode": "DISADVANTAGE",
+             "of_source": true,
+             "aspect": "tianxia.aspect.yang"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "became_hidden",
+     "by": "enemy",
+     "about": "actor",
+     "within_ft": 60,
+     "inside": "noon reveals the hidden work",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Overkindled Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "ongoing",
+       "condition": "noon_revealed",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn",
+       "rule": {
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "of_source": true,
+         "aspect": "tianxia.aspect.yang"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "enemy",
+     "about": "actor",
+     "within_ft": 60,
+     "inside": "noon reveals the hidden work",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Overkindled Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "ongoing",
+       "condition": "noon_revealed",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn",
+       "rule": {
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "of_source": true,
+         "aspect": "tianxia.aspect.yang"
+        }
+       }
+      }
+     ],
+     "aspects": [
+      "tianxia.aspect.illusion",
+      "tianxia.aspect.dark"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_free",
+     "by": "enemy",
+     "about": "actor",
+     "within_ft": 60,
+     "inside": "noon reveals the hidden work",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Overkindled Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "ongoing",
+       "condition": "noon_revealed",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn",
+       "rule": {
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "of_source": true,
+         "aspect": "tianxia.aspect.yang"
+        }
+       }
+      }
+     ],
+     "aspects": [
+      "tianxia.aspect.illusion",
+      "tianxia.aspect.dark"
+     ]
     }
    ],
    "activation": {
@@ -787,25 +925,78 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.yang.yang_domain_court_of_unfinished_noon_domain": {
    "text_sha256": "86b956f4f2dd18eee5ab5214a06f623a6343445e73475d14d5d6ab30415bd19b",
    "effects": [
     {
-     "type": "zone",
-     "follows_owner": true,
+     "type": "state",
+     "name": "unfinished_noon",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:83",
-     "origin": "model_v2"
+     "label": "Mark Limit + key modifier; a second Rising Mark each round",
+     "rule": {
+      "mark_limit": {
+       "marks": [
+        "kindled mark",
+        "overkindled mark",
+        "rising mark"
+       ],
+       "plus": "key_ability_modifier"
+      },
+      "twice_a_round": [
+       "TAL_YANG_SPENDING_A_RISING_MARK"
+      ]
+     }
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "requires_mark": "Overkindled Mark",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "fire",
+          "radiant"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "ally",
+     "by_within_ft": 30,
+     "to": "actor",
+     "while": "unfinished_noon",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Kindled Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "activation": {
@@ -832,26 +1023,70 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.yang.sovereign_completion_arts#no_seal_holds_the_sun": {
    "text_sha256": "ad3f9873eaa6508f9e60b53a7d610f34df113f0490c779ef6348526baeee9469",
    "options": null,
    "effects": [
     {
-     "ability": "wis",
+     "type": "save",
      "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:111",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_fail": [],
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "harmful": true,
      "on_success": [],
-     "type": "save"
+     "on_fail": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "any",
+       "count": 1,
+       "choose_instance": true,
+       "spares_secret": true,
+       "kinds": [
+        "curse",
+        "prison",
+        "barrier",
+        "ward"
+       ],
+       "modifiers": [
+        "armor_class",
+        "damage_resistance",
+        "damage_immunity"
+       ],
+       "conditions": [
+        "silenced",
+        "restrained",
+        "cannot_teleport",
+        "no_cp_regain",
+        "held_fast"
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "hostile",
+       "range_from_user": false,
+       "within_ft_of_first": 15,
+       "sight": false,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 10
+         },
+         "damage_types": [
+          "radiant"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -879,7 +1114,15 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "kind": "any_creature",
+    "text": "a creature bearing your Mark",
+    "requires_mark": [
+     "Kindled Mark",
+     "Overkindled Mark"
+    ]
+   }
   },
   "tianxia.talent.yang.sovereign_completion_arts#ten_thousand_motions_become_noon": {
    "text_sha256": "70b828c3b0c7e0810ff0ea80e927a500555bf4145cf9c1af7e189131e32ce00d",
@@ -887,17 +1130,8 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 60,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:113",
-     "origin": "model_v2",
-     "obscured": null,
      "triggers": [
       {
        "on": [
@@ -907,13 +1141,52 @@
        "effects": [
         {
          "type": "mark",
-         "applies_to": "target",
          "mark": "Kindled Mark",
+         "applies_to": "target",
          "duration": {
           "kind": "until_end_of_your_next_turn"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:113",
-         "origin": "reviewed"
+         "harmful": false
+        }
+       ]
+      },
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "if_target_state",
+         "conditions": [
+          "invisible"
+         ],
+         "states": [
+          "hidden",
+          "obscured"
+         ],
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Overkindled Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          },
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 5,
+            "sides": 8
+           },
+           "damage_types": [
+            "radiant"
+           ],
+           "duration": "instant"
+          }
+         ]
         }
        ]
       }
@@ -951,7 +1224,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.yang.kindle_the_wounded_breath_bonus_action_60_ft_2_cp_1_sr_per_ally": {
    "text_sha256": "8763dbe9aaee0f498cd5a913901ddf1f1090ad555d53a4fabf2a2da1e7b423c5",

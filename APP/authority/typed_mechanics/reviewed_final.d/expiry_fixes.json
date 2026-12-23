@@ -102,19 +102,135 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "wis",
      "dc": "technique_save_dc",
      "on_fail": [
       {
        "type": "condition",
-       "condition": "no_cp_regain",
        "applies_to": "target",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:124"
+       "condition": "no_cp_regain",
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "mark",
+       "mark": "Black Sun",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Dimmed Dantian",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Black Sun",
+       "applies_to": "target"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "necrotic"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "duration": "instant"
+      }
+     ],
+     "watcher": "any_creature",
+     "mark": "Black Sun",
+     "spent": "resource:core.qi"
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Black Sun",
+       "applies_to": "target"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "necrotic"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "duration": "instant"
+      }
+     ],
+     "watcher": "any_creature",
+     "mark": "Black Sun",
+     "spent": "resource:core.stamina"
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Dimmed Dantian",
+       "applies_to": "target"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "necrotic"
+       ],
+       "formula": "pb"
+      }
+     ],
+     "watcher": "any_creature",
+     "mark": "Dimmed Dantian",
+     "spent": "resource:core.qi"
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Dimmed Dantian",
+       "applies_to": "target"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "necrotic"
+       ],
+       "formula": "pb"
+      }
+     ],
+     "watcher": "any_creature",
+     "mark": "Dimmed Dantian",
+     "spent": "resource:core.stamina"
     }
    ],
    "activation": {
@@ -176,13 +292,16 @@
        "damage_types": [
         "thunder"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:103",
        "origin": "parser"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "disarmed"
       },
       {
        "type": "lose_concentration",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:103",
        "origin": "reviewed"
       }
      ],
@@ -404,68 +523,92 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "STR_OR_DEX",
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "condition",
+       "type": "damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "grappled",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:110",
-       "origin": "model_v2",
-       "repeat_save": {
-        "ability": "STR",
-        "when": "end"
-       }
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "restrained",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:110",
-       "origin": "model_v2",
-       "repeat_save": {
-        "ability": "STR",
-        "when": "end"
-       }
-      },
-      {
-       "roll_target": {
-        "kind": null,
-        "inside": {
-         "exclude": true
-        }
+       "dice": {
+        "count": 15,
+        "sides": 10
        },
-       "type": "disadvantage",
+       "damage_types": [
+        "bludgeoning",
+        "force"
+       ]
+      },
+      {
+       "type": "condition",
+       "condition": "grappled",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "saving throws and checks made to escape this hold",
        "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:110",
-       "origin": "model_v2"
+       "repeat_save": {
+        "ability": "STR_OR_DEX",
+        "when": "end",
+        "mode": "DISADVANTAGE"
+       }
+      },
+      {
+       "type": "condition",
+       "condition": "restrained",
+       "applies_to": "target",
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "STR_OR_DEX",
+        "when": "end",
+        "mode": "DISADVANTAGE"
+       }
+      },
+      {
+       "type": "deny_teleport",
+       "applies_to": "target",
+       "duration": "one_minute",
+       "parent_condition": "grappled"
+      },
+      {
+       "type": "lose_concentration",
+       "applies_to": "target"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "categories": [
+        "movement"
+       ],
+       "count": "all",
+       "on_success": "suppress",
+       "until": "holder"
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "sides": 10
+       },
+       "damage_types": [
+        "bludgeoning",
+        "force"
+       ]
+      },
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "deny_teleport",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "disadvantage_if_condition": "grappled"
     }
    ],
    "activation": {
@@ -493,7 +636,7 @@
     "kind": "instant"
    },
    "prerequisite": "CL 17+, Court of the Closed Distance, World-Pinning Clinch, hidden restraint scripture",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.hundred_venom_body.feature.three_sovereign_venoms": {
    "text_sha256": "5b5fe42338e7e2f481c5996092bd4f2b26476e2c307467fc14d8aff9eb42f04c",
@@ -668,12 +811,11 @@
       "The Circuit Was Always One"
      ],
      "gm": {
-      "The Ward Forgets Its Shape": "Target one non-Secret ward, barrier, talisman array, qi construct, or formation segment and roll a Lightning Check against its DC: on a success suppress it until the end of your next turn; on a failure reduce one major numerical effect by your CL until the end of your next turn.",
-      "The Command Arrives Too Late": "Chosen enemies in the area issuing commands, holding Concentration, controlling formations, directing summons, or sustaining technique-states make a Constitution save: on a failure no Reactions, audible commands, or granting allies Advantage until the end of their next turn; on a success no Reactions until the start of their next turn.",
-      "The Sky Writes the Shortest Path": "Move up to 1 mile without Opportunity Attacks to a visible point, a perceived Charged target, or a Conductive path you marked within the last minute.",
-      "The Thunder Speaks After": "After other decrees resolve, chosen creatures within 120 feet of any damaged target make a Constitution save: on a failure Deafened and Frightened of you until the end of your next turn; on a success Deafened until the start of your next turn."
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:139"
+      "The Ward Forgets Its Shape": "Target one non-Secret ward, barrier, talisman array, qi construct, or formation segment and roll a Lightning Check against its DC: on a success suppress it until the end of your next turn; on a failure reduce one major numerical effect by your CL until the end of your next turn."
+     }
+    },
+    {
+     "type": "shatter_barriers"
     },
     {
      "type": "save",
@@ -702,7 +844,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:133",
        "origin": "reviewed"
       },
       {
@@ -712,7 +853,6 @@
         "lightning",
         "thunder"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:133",
        "origin": "reviewed"
       },
       {
@@ -726,18 +866,15 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:133",
        "origin": "reviewed"
       }
      ],
      "on_success": [
       {
        "type": "half_damage",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:133",
        "origin": "reviewed"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:133",
      "origin": "reviewed"
     },
     {
@@ -749,7 +886,6 @@
       "kind": "rounds",
       "amount": 1
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:133",
      "origin": "reviewed"
     },
     {
@@ -766,7 +902,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "until_end_of_your_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:133",
      "origin": "reviewed"
     },
     {
@@ -788,11 +923,9 @@
       "against": [],
       "next": false
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:133",
      "origin": "reviewed"
     },
     {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:133",
      "hit_riders": [
       {
        "attack_kinds": [
@@ -811,7 +944,6 @@
             "sides": 8
            },
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:133",
            "on_hit_bonus": null,
            "origin": "riders-lane1",
            "type": "extra_damage"
@@ -860,36 +992,105 @@
            },
            "damage_types": [
             "lightning"
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:140"
+           ]
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:140"
+           "duration": "until_end_of_next_turn"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:140"
+           "applies_to": "target"
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:140"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:140"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "rider_targets",
+     "menu": "judgment_decrees",
+     "option": "The Command Arrives Too Late",
+     "hostile_only": true,
+     "requires_visibility": false,
+     "range_ft": 5280,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_end_of_next_turn"
         }
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:140"
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:140"
+     ]
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "menu": "judgment_decrees",
+     "option": "The Sky Writes the Shortest Path",
+     "distance_ft": 5280,
+     "no_opportunity_attacks": true
+    },
+    {
+     "type": "rider_targets",
+     "menu": "judgment_decrees",
+     "option": "The Thunder Speaks After",
+     "hostile_only": true,
+     "requires_visibility": false,
+     "range_ft": 5280,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "deafened",
+         "duration": "until_end_of_your_next_turn"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "frightened",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "deafened",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS"
@@ -897,12 +1098,37 @@
   "tianxia.talent.music.sovereign_compositions#heartstring_severing_prelude": {
    "effects": [
     {
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
+     "type": "extra_targets",
+     "count": "pb",
+     "who": "hostile",
+     "include_first": true,
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 10
+         },
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -1133,70 +1359,7 @@
     "amount": 1,
     "concentration": false
    },
-   "options": [
-    {
-     "label": "All Steel Forgets Its Edge",
-     "effects": []
-    },
-    {
-     "label": "All Walls Forget Their Hardness",
-     "effects": []
-    },
-    {
-     "label": "All Footsteps Become Lead",
-     "effects": [
-      {
-       "type": "speed",
-       "applies_to": "enemies_in_area",
-       "amount": 0,
-       "halved": true,
-       "ability": "none",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "one_minute",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:118",
-       "origin": "model_options"
-      }
-     ]
-    },
-    {
-     "label": "All Allied Gear Becomes Sovereign",
-     "effects": [
-      {
-       "type": "ac_bonus",
-       "applies_to": "ally",
-       "ability": "none",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "one_minute",
-       "flat": 3,
-       "formula": "none",
-       "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:118",
-       "origin": "model_options"
-      },
-      {
-       "type": "extra_damage",
-       "applies_to": "ally",
-       "ability": "none",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "flat": 0,
-       "formula": "cl",
-       "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:118",
-       "origin": "model_options"
-      }
-     ]
-    }
-   ],
+   "options": null,
    "effects": [
     {
      "type": "save",
@@ -1223,7 +1386,6 @@
         "count_formula": null
        },
        "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:118",
        "origin": "reviewed"
       }
      ],
@@ -1231,12 +1393,91 @@
       {
        "type": "half_damage",
        "applies_to": "enemies_in_area",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:118",
        "origin": "reviewed"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:118",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "applies_to": "enemies_in_area"
+    },
+    {
+     "type": "menu",
+     "id": "world_law",
+     "name": "World Law",
+     "label": "Declare two laws",
+     "count": 2,
+     "cast_only": true,
+     "options": [
+      "All Footsteps Become Lead",
+      "All Allied Gear Becomes Sovereign",
+      "All Steel Forgets Its Edge",
+      "All Walls Forget Their Hardness"
+     ],
+     "default": [
+      "All Footsteps Become Lead",
+      "All Allied Gear Becomes Sovereign"
+     ],
+     "gm": {
+      "All Steel Forgets Its Edge": "Enemy weapons in the area deal half damage and cannot score Critical Hits for 1 minute. The Game Master applies it.",
+      "All Walls Forget Their Hardness": "Enemy Barriers and structures in the area lose Resistance and Immunity for 1 minute. The Game Master applies it.",
+      "All Allied Gear Becomes Sovereign": "Allies' weapons in the area also have +3 to hit and damage, ignore non-Secret Resistance, and add your Cultivation Level to one hit's damage. The Game Master applies it."
+     }
+    },
+    {
+     "type": "speed",
+     "menu": "world_law",
+     "option": "All Footsteps Become Lead",
+     "applies_to": "enemies_in_area",
+     "halved": true,
+     "amount": 0,
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "menu": "world_law",
+     "option": "All Footsteps Become Lead",
+     "name": "All Footsteps Become Lead",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "inside": [
+      {
+       "id": "steps_of_lead",
+       "who": "hostile",
+       "name": "All Footsteps Become Lead",
+       "rule": {
+        "flight_disabled": true,
+        "no_dash": true
+       },
+       "reading": "Enemies inside cannot fly or Dash."
+      }
+     ]
+    },
+    {
+     "type": "zone",
+     "menu": "world_law",
+     "option": "All Allied Gear Becomes Sovereign",
+     "name": "All Allied Gear Becomes Sovereign",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "inside": [
+      {
+       "id": "sovereign_gear",
+       "who": "ally",
+       "name": "All Allied Gear Becomes Sovereign",
+       "rule": {},
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 3
+        }
+       ],
+       "reading": "Allies inside have +3 AC."
+      }
+     ]
     }
    ],
    "activation": {
@@ -1254,7 +1495,8 @@
     "shape": "sphere",
     "size_ft": 120
    },
-   "prerequisite": "CL 17+, Sovereign of the True Name of Things, naming scripture"
+   "prerequisite": "CL 17+, Sovereign of the True Name of Things, naming scripture",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.heartbinder.feature.heart_s_rebuke": {
    "text_sha256": "f5d5a1f73f89e9205798fe1d9999b531b71a145f5a6362ad7aa3256e35bff4de",

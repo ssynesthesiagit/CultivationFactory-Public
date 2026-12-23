@@ -700,7 +700,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2081,7 +2081,6 @@
    "effects": [
     {
      "type": "zone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91",
      "triggers": [
       {
        "on": [
@@ -2106,25 +2105,31 @@
             "necrotic",
             "poison",
             "psychic"
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
+           ]
+          },
+          {
+           "type": "mark",
+           "mark": "Contagion Token",
+           "applies_to": "target",
+           "stacking": "PB",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
           },
           {
            "type": "condition",
            "applies_to": "target",
            "condition": "sickened",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
+           "applies_to": "target"
           }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
+         ]
         }
        ]
       }
@@ -2133,15 +2138,23 @@
       {
        "id": "court_resistance",
        "who": "ally",
-       "exclude_owner": true,
        "name": "Court of the Crawling Fever",
-       "reading": "Allies of the aura's maker resist Poison and Necrotic damage while they are inside it.",
        "rule": {
         "damage_resistances": [
          "POISON",
          "NECROTIC"
-        ]
-       }
+        ],
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "disease",
+          "diseased"
+         ],
+         "abilities": []
+        }
+       },
+       "reading": "Allies of the aura's maker resist Poison and Necrotic damage and have Advantage on saves against Disease while they are inside it.",
+       "exclude_owner": true
       }
      ]
     }
@@ -2187,7 +2200,7 @@
     "kind": "minutes"
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_VOID_VOID_TRAINING": {
    "text_sha256": "5579ed6592bd6231153de2a87f6d03bddc42db53166c500295d065dcd700b0c0",

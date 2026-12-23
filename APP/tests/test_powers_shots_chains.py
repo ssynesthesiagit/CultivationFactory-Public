@@ -69,7 +69,7 @@ def test_own_side_buttons():
         assert f.e._effective_speed(f.me) == speed + 20 and amount(f.e, ME, "focus") == 0
         before = len(f.e.events)
         press(f, button, FOE, [15])
-        assert sum(str(e.event_type).endswith("PASSIVE_TRIGGERED") for e in f.e.events[before:]) == extra, item
+        assert sum(str(e.event_type).endswith("PASSIVE_TRIGGERED") and e.payload["on_event"] != "attacked" for e in f.e.events[before:]) == extra, item
         assert "Sovereign Arsenal Tempo" not in buttons(f)  # once per Long Rest
 
 

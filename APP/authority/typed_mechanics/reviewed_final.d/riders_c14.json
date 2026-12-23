@@ -571,9 +571,36 @@
      "type": "immunity",
      "applies_to": "self",
      "conditions": [
-      "prone"
+      "prone",
+      "forced_movement"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "while": "mountain_felling_axe_body",
+     "limit": "once_per_turn",
+     "mark": "Bite",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "sides": 10
+       },
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
     }
    ],
    "cost": [
@@ -595,7 +622,136 @@
    "range": null,
    "area": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_AXES_HEWING_STRIKE"
+     ],
+     "while": "mountain_felling_axe_body",
+     "set": {
+      "options": null,
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 10
+          },
+          "damage_types": [
+           "force",
+           "slashing"
+          ],
+          "on_hit_bonus": null
+         },
+         {
+          "type": "choose_effects",
+          "name": "Hewing Strike",
+          "applies_to": "target",
+          "count": 2,
+          "options": [
+           {
+            "label": "Bite",
+            "effects": [
+             {
+              "applies_to": "target",
+              "duration": {
+               "kind": "until_start_of_your_next_turn"
+              },
+              "mark": "Bite",
+              "type": "mark"
+             }
+            ]
+           },
+           {
+            "label": "Drive",
+            "effects": [
+             {
+              "applies_to": "target",
+              "direction": "away",
+              "distance_ft": 10,
+              "type": "forced_movement",
+              "max_size_larger": 1
+             }
+            ]
+           },
+           {
+            "label": "Hook",
+            "effects": [
+             {
+              "applies_to": "target",
+              "direction": "toward",
+              "distance_ft": 5,
+              "type": "forced_movement",
+              "max_size_larger": 1
+             }
+            ]
+           },
+           {
+            "label": "Hook: Prone",
+            "effects": [
+             {
+              "type": "save",
+              "ability": "str",
+              "dc": "technique_save_dc",
+              "applies_to": "target",
+              "on_fail": [
+               {
+                "type": "condition",
+                "condition": "prone",
+                "applies_to": "target"
+               }
+              ],
+              "on_success": []
+             }
+            ]
+           },
+           {
+            "label": "Split Guard",
+            "effects": [
+             {
+              "applies_to": "target",
+              "axe": true,
+              "next": true,
+              "shield": true,
+              "type": "break_guard"
+             }
+            ]
+           },
+           {
+            "label": "Hamper",
+            "effects": [
+             {
+              "applies_to": "target",
+              "duration": "until_start_of_next_turn",
+              "flat": -10,
+              "type": "speed"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_miss": []
+       },
+       {
+        "type": "ignore_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "slashing"
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.death.grave_formation_bone_general_corpse_command": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

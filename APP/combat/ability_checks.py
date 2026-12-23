@@ -355,17 +355,21 @@ def _optional(sub: Any, opponent: Any, rider: dict[str, Any]) -> bool:
 
 
 def contest_against(ctx: Any, row: dict[str, Any]) -> None:
+    """The user's check against each target's; with ``one_roll`` its first check is applied to every one of them."""
     from .typed_executor import effect_subjects, resolve_opposed_check, run_effects
 
+    first = None
     for target in effect_subjects(ctx, row, harmful=True):
         if target is ctx.actor or not target.active:
             continue
         sub = replace(ctx, targets=[target], target=target)
-        ours = select_check(sub, ctx.actor, target, row["actor_check"], "actor", opposing=row["target_check"])
+        ours = first or select_check(sub, ctx.actor, target, row["actor_check"], "actor", opposing=row["target_check"])
         theirs = select_check(sub, target, ctx.actor, row["target_check"], "target", opposing=ours)
         result = resolve_opposed_check(sub, target, ours, theirs,
                                       save_fail_effects=row.get("on_success") or [],
                                       save_success_effects=row.get("on_fail") or [])
+        if row.get("one_roll"):
+            first = {**ours, "rolled": result.actor}
         branch = row.get("on_success" if result.success else "on_fail") or []
         run_effects(sub, [dict(e) for e in branch])
         if result.success:

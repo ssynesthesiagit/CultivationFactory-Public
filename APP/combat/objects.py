@@ -21,7 +21,7 @@ is everything that touches the fight:
                  inside take double damage") has an "object_damage" row for that feature: after its effects ran, each object
                  in the area takes the technique's damage roll (an object makes no saving throw: the texts have it "take" the
                  damage, not half), doubled once when the text says so; a row's "dice" gives objects their own printed amount
-                 ("Objects ... in the line take 24d10 Ruin damage automatically")
+                 ("Objects ... in the line take 24d10 Ruin damage automatically"), its "formula" an amount without dice ("2*cl")
  direct rows    (an attack technique aimed at an object) also take "add_pb": true (Black Trace's Crack) and "after_effects": the
                 ability's own top-level row types to run after the attack at the object, hit or miss (Unbound Trace's price);
                 like every object row they take the tag words "needs"/"needs_any"/"forbids", read by _direct_allows at
@@ -389,9 +389,12 @@ def object_target_actions(info: dict[str, Any]) -> list[Any] | None:
     return out or None
 
 
+OBJECT_EFFECTS = ("object_damage", "seal_object")  # what a technique may do to one chosen object
+
+
 def _object_effects(action: Any) -> list[dict[str, Any]]:
     return [item for item in ((action.parameters or {}).get("typed") or {}).get("effects") or []
-            if isinstance(item, dict) and item.get("type") in ("object_attack", "object_damage")]
+            if isinstance(item, dict) and item.get("type") in ("object_attack", *OBJECT_EFFECTS)]
 
 
 def _source(action: Any) -> str:
@@ -454,12 +457,12 @@ def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> b
         return bool(aim is not None and row is not None and _struck(engine, actor.position, aim, typed.get("area") or {}, row))
     effects = [eff for eff in ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or []
                if eff.get("type") != "menu"]
-    if effects and all(isinstance(item, dict) and item.get("type") in ("object_attack", "object_damage") for item in effects):
+    if effects and all(isinstance(item, dict) and item.get("type") in ("object_attack", *OBJECT_EFFECTS) for item in effects):
         if not (getattr(candidate, "metadata", None) or {}).get("object_target"):
             return False
         obj = engine.state.objects.get(next(iter(getattr(candidate, "target_ids", None) or ()), None))
         # An object the ability cannot touch (Crumble Matter and an artifact) is not offered, rather than offered and refused.
-        return None if obj is None or all(_why_not(obj, item) is None for item in effects if item.get("type") == "object_damage") else False
+        return None if obj is None or all(_why_not(obj, item) is None for item in effects if item.get("type") in OBJECT_EFFECTS) else False
     return None
 
 
@@ -688,6 +691,8 @@ def _why_not(obj: Any, eff: dict[str, Any]) -> str | None:
     """Why an object_damage effect cannot touch this object ("needs" / "forbids" are the ability's own words, as tags)."""
     from . import object_rules
 
+    if eff.get("type") == "seal_object":
+        return None if object_rules.simple_door_state(obj.component or {}) else "needs a door."
     for tag in eff.get("needs") or []:
         if not object_rules.has_tag(obj, tag):
             return f"needs a {tag} object; {object_rules.label(obj)} is not."
@@ -797,7 +802,7 @@ def object_action(engine: Any, actor: Any, action: Any, obj: Any, candidate: Any
     if (action.parameters or {}).get("object_attack"):
         _attack(ctx, obj)
         return True
-    effects = [item for item in typed.get("effects") or [] if isinstance(item, dict) and item.get("type") == "object_damage"]
+    effects = [item for item in typed.get("effects") or [] if isinstance(item, dict) and item.get("type") in OBJECT_EFFECTS]
     if not effects:
         direct = _direct_row(engine, actor, action)
         if direct is None:
@@ -824,6 +829,8 @@ def object_action(engine: Any, actor: Any, action: Any, obj: Any, candidate: Any
             from .paid_relocation import technique_completed
             technique_completed(ctx)
         return True
+    if (typed.get("duration") or {}).get("concentration"):
+        engine._start_concentration(actor, action.source_definition_id)
     menus = [item for item in typed.get('effects') or [] if item.get('type') == 'menu']
     typed_executor.run_effects(ctx, [*menus, *effects])
     riders = [" ".join(str(text).split()) for text in typed.get("riders") or [] if str(text).strip()]
@@ -1031,16 +1038,20 @@ def area_reaches(engine: Any, vertex: Any, aim: Any, obj: Any, area: dict[str, A
     """Shared by effect_kinds.piercing_area and this module: whether an area reaches an object: inside its shape, with no other blocking square in the way. The general rule
     ("the wall's own squares are not in it", typed_executor._clear_line) keeps an area out of a wall's square; an object that
     fills its square is the very thing the area strikes, so only the squares before it count."""
+    from .object_geometry import target_cells
+
+    return bool(cells_reached(engine, vertex, aim, target_cells(engine, obj), area))
+
+
+def cells_reached(engine: Any, vertex: Any, aim: Any, cells: Any, area: dict[str, Any]) -> list[Any]:
+    """The squares of one solid thing (an object, a raised wall) that an area reaches."""
     from . import typed_executor
 
-    from .object_geometry import target_cells
-    cells = target_cells(engine, obj)
     own_cells = {(cell.x, cell.y) for cell in cells}
     blocked = getattr(engine.grid, "blocked", None) or set()
     origin = vertex if (area.get("shape") or "sphere") in ("line", "cone") else aim
-    return any(typed_executor.in_area(engine, vertex, aim, cell, {**area, "spreads": True})
-               and not any(p in blocked and p not in own_cells for p in engine.grid.ray_cells(origin, cell)[1:-1])
-               for cell in cells)
+    return [cell for cell in cells if typed_executor.in_area(engine, vertex, aim, cell, {**area, "spreads": True})
+            and not any(p in blocked and p not in own_cells for p in engine.grid.ray_cells(origin, cell)[1:-1])]
 
 
 def _technique_row(engine: Any, actor: Any, typed: dict[str, Any]) -> dict[str, Any] | None:
@@ -1059,6 +1070,26 @@ def _struck(engine: Any, vertex: Any, aim: Any, area: dict[str, Any], row: dict[
             and not any(object_rules.has_tag(obj, tag) for tag in row.get("forbids") or [])]
 
 
+WALL_TAGS = {"structure", "barrier", "temporary_barrier"}  # what a wall raised by a power counts as in a technique's row
+
+
+def _walls_struck(engine: Any, vertex: Any, aim: Any, area: dict[str, Any], row: dict[str, Any]) -> list[tuple[Any, list[Any]]]:
+    """Walls raised by powers that the area reaches, each with the sections it reaches (one for a wall with one pool of hit points)."""
+    from . import effect_cover, zones
+
+    if not WALL_TAGS.issuperset(row.get("needs") or []) or (row.get("needs_any") and WALL_TAGS.isdisjoint(row["needs_any"])):
+        return []
+    struck = []
+    for zone in zones.typed_zones(engine):
+        numbers = effect_cover.stats(zone) if zone.trigger_profile.get("wall") else None
+        if numbers is None:
+            continue
+        sections = cells_reached(engine, vertex, aim, zone.affected_cells, area)
+        if sections:
+            struck.append((zone, sections[:1] if numbers["scope"] == "wall" else sections))
+    return struck
+
+
 def technique_used(ctx: Any) -> None:
     """Objects in a technique's area take its damage when its own text says so (an "object_damage" row for that feature)."""
     from . import object_rules, typed_executor
@@ -1067,10 +1098,17 @@ def technique_used(ctx: Any) -> None:
         return  # an owning ordered-area effect already resolved these objects
     typed, engine, actor = ctx.typed or {}, ctx.engine, ctx.actor
     area = typed.get("area") or {}
-    if typed.get("weapon") is not None or not area.get("size_ft") or (area.get("shape") or "sphere") == "wall" or not engine.state.objects:
+    if typed.get("weapon") is not None or not area.get("size_ft") or (area.get("shape") or "sphere") == "wall":
         return
     row = _technique_row(engine, actor, typed)
     if row is None:
+        return
+    aim = ctx.damage_cache.get("_checkpoint_aim") or actor.position
+    # Everything the blast reaches is found before any of it takes damage: a wall in front shields what is behind it,
+    # and a door the blast breaks does not open the way for the same blast.
+    struck = _struck(engine, actor.position, aim, area, row)
+    walls = _walls_struck(engine, actor.position, aim, area, row)
+    if not struck and not walls:
         return
     packets = [value for key, value in ctx.damage_cache.items() if isinstance(key, int) and isinstance(value, tuple) and len(value) == 2
                and isinstance(value[0], int) and isinstance(value[1], str)]
@@ -1082,6 +1120,9 @@ def technique_used(ctx: Any) -> None:
                                     actor_id=actor.entity_id, reason=f"DAMAGE:{ctx.source}:object", critical=False)
         engine._record_roll(rolled)
         packets = [(int(rolled.total), str((first.get("damage_types") or ["force"])[0]).upper())]
+    if row.get("formula"):  # a printed amount without dice ("2 x CL Lightning damage automatically")
+        first = _first_damage(typed.get("effects")) or {}
+        packets = [(ctx.formula(row["formula"]), str((first.get("damage_types") or ["force"])[0]).upper())]
     if not packets and row.get("packet_types"):
         first = _first_damage(typed.get("effects")) or {}
         declared = {str(kind).upper() for kind in first.get("damage_types") or []}
@@ -1099,23 +1140,39 @@ def technique_used(ctx: Any) -> None:
         packets = [(amount, kind) for amount, kind in packets if str(kind).upper() in allowed_types]
         if not packets:
             return
-    aim = ctx.damage_cache.get("_checkpoint_aim") or actor.position
     first = _first_damage(typed.get("effects")) or {}
     sides = int((typed_executor._effect_dice(ctx, first) or {}).get("sides") or 0) if first else 0
-    # Every object the blast reaches is found before any of them takes damage: a wall in front shields what is behind it,
-    # and a door the blast breaks does not open the way for the same blast.
-    struck = _struck(engine, actor.position, aim, area, row)
-    for obj in struck:
+
+    def dealt(tagged: Any) -> tuple[list[tuple[int, str]], int]:
+        """This blast's packets and multiplier for one thing it strikes; ``tagged`` answers for the words of the row."""
         each = [(int(amount), str(kind).upper()) for amount, kind in packets]
-        if row.get("extra_die") and sides >= 2 and (not row.get("extra_die_for") or any(object_rules.has_tag(obj, tag) for tag in row["extra_die_for"])):
+        if row.get("extra_die") and sides >= 2 and (not row.get("extra_die_for") or any(tagged(tag) for tag in row["extra_die_for"])):
             from .gate2_runtime_models import DiceSpec
 
             extra = engine.roller.roll(DiceSpec(count=1, sides=sides, modifier=0), actor_id=actor.entity_id, reason=f"DAMAGE:{ctx.source}:object", critical=False)
             engine._record_roll(extra)
             each.append((int(extra.total), each[0][1]))
-        double = row.get("double") and (not row.get("double_for") or any(object_rules.has_tag(obj, tag) for tag in row["double_for"]))
-        deal(engine, actor, obj, each, ctx.source, ignore_threshold=bool(row.get("ignore_threshold")), ignore_resistance=bool(row.get("ignore_resistance")),
-             multiplier=2 if double else 1)
+        more = not row.get("double_for") or any(tagged(tag) for tag in row["double_for"])
+        return each, int(row.get("multiplier") or (2 if row.get("double") else 1)) if more else 1
+
+    for obj in struck:
+        each, multiplier = dealt(lambda tag: object_rules.has_tag(obj, tag))
+        if row.get("shatters") and any(object_rules.has_tag(obj, tag) for tag in WALL_TAGS):
+            deal(engine, actor, obj, [(int(obj.current_hp), "UNTYPED")], ctx.source, ignore_threshold=True)
+        else:
+            deal(engine, actor, obj, each, ctx.source, ignore_threshold=bool(row.get("ignore_threshold")),
+                 ignore_resistance=bool(row.get("ignore_resistance")), multiplier=multiplier)
+    from . import effect_cover, zones
+
+    for zone, sections in walls:
+        if row.get("shatters"):
+            zones.remove(engine, zone, "DESTROYED")
+            continue
+        numbers = effect_cover.stats(zone)
+        each, multiplier = dealt(WALL_TAGS.__contains__)
+        amount = sum(effect_cover.reduced(numbers, amount, kind) for amount, kind in each) * multiplier
+        for section in sections:
+            effect_cover.damage_section(engine, zone, section, amount, ctx.source, each[0][1])
 
 
 def technique_damage_row(effects):

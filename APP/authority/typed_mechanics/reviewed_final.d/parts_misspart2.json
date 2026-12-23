@@ -1792,7 +1792,7 @@
      "origin": "reviewed"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:122",
    "origin": "reviewed"
   },
@@ -3002,10 +3002,26 @@
         }
        ]
       }
+     ],
+     "inside": [
+      {
+       "id": "dawn_gate",
+       "who": "hostile",
+       "name": "Dawn Gate Ward",
+       "kinds": [
+        "Unclean"
+       ],
+       "rule": {
+        "save_to_cross": {
+         "ability": "cha",
+         "way": "any"
+        }
+       }
+      }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:93",
    "origin": "reviewed"
   },
@@ -3044,6 +3060,23 @@
    },
    "target": null,
    "effects": [
+    {
+     "type": "end_areas",
+     "kinds": [
+      "darkness",
+      "illusion"
+     ]
+    },
+    {
+     "type": "end_effect",
+     "applies_to": "creatures_in_area",
+     "conditions": [],
+     "select": "any",
+     "count": "all",
+     "kinds": [
+      "illusion"
+     ]
+    },
     {
      "type": "save",
      "ability": "dex",
@@ -3365,7 +3398,7 @@
      "type": "summon"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:69",
    "origin": "reviewed"
   },
@@ -4041,26 +4074,31 @@
      "duration": "one_minute"
     },
     {
-     "type": "extra_damage",
-     "applies_to": "self",
-     "damage_types": [
-      "force",
-      "psychic"
-     ],
-     "dice": {
-      "count": 3,
-      "sides": 10
-     },
-     "deferred": true,
-     "duration": "one_minute",
-     "on_hit_bonus": {
-      "attach_to_attack": true,
-      "bound": false,
-      "clause": "",
-      "limit": "once_per_turn",
-      "named": false,
-      "trigger": "hit"
-     }
+     "type": "state",
+     "name": "avatar_hosting",
+     "label": "Avatar Hosting"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "avatar_hosting",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 10
+       },
+       "damage_types": [
+        "force",
+        "psychic"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -4704,28 +4742,43 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
        "type": "ongoing",
        "condition": "constellation_prison",
        "applies_to": "target",
-       "rule": {
-        "no_reactions": true,
-        "no_teleport": true
-       },
-       "turn_start_effects": [],
        "duration": "concentration",
+       "base_condition": "restrained",
+       "rule": {
+        "no_teleport": true,
+        "no_invisible": true,
+        "no_reactions": true
+       },
+       "turn_start_effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ],
+         "duration": "instant"
+        }
+       ],
        "repeat_save": {
         "ability": "CHA",
         "when": "end"
-       },
-       "base_condition": "restrained"
+       }
       }
      ],
      "on_success": []
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:95",
    "origin": "reviewed"
   },
@@ -5091,15 +5144,41 @@
    "target": null,
    "effects": [
     {
+     "type": "advantage",
+     "applies_to": "ally",
+     "on": "saving throws against poison, disease, bleeding, and environmental hazards",
+     "duration": {
+      "kind": "scene"
+     },
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "poison",
+       "poisoned",
+       "disease",
+       "diseased",
+       "bleeding",
+       "environment"
+      ],
+      "abilities": [],
+      "preview": {
+       "kind": "save",
+       "group": "saving throws against poison, disease, bleeding, and environmental hazards"
+      }
+     }
+    },
+    {
      "type": "repeat_save",
      "applies_to": "ally",
      "conditions": [
-      "poisoned"
+      "poisoned",
+      "diseased"
      ],
      "count": "1"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:171",
    "origin": "reviewed"
   },
@@ -5728,31 +5807,36 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
+   "target": {
+    "text": "One creature bearing your Waning Mark",
+    "requires_mark": "Waning Mark"
+   },
    "effects": [
     {
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:70",
+     "applies_to": "target",
      "on_fail": [
       {
-       "type": "if_marked",
-       "mark": "Waning Mark",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:70",
-       "effects": [
-        {
-         "type": "healing_reduction",
-         "amount": "half",
-         "applies_to": "target",
-         "duration": "concentration",
-         "expires_on": "CONCENTRATION_END",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:70"
-        }
-       ]
+       "type": "healing_reduction",
+       "amount": "half",
+       "includes_temp_hp": true,
+       "applies_to": "target",
+       "duration": "concentration",
+       "expires_on": "CONCENTRATION_END"
       }
      ],
-     "on_success": []
+     "on_success": [
+      {
+       "type": "healing_reduction",
+       "amount": "pb",
+       "includes_temp_hp": true,
+       "applies_to": "target",
+       "duration": "concentration",
+       "expires_on": "CONCENTRATION_END"
+      }
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -5878,6 +5962,21 @@
           "count": 4,
           "sides": 8
          }
+        },
+        {
+         "type": "if_creature_kind",
+         "kinds": [
+          "spirit"
+         ],
+         "effects": [
+          {
+           "type": "exposed",
+           "applies_to": "target",
+           "benefits": "invisible",
+           "against": "anyone",
+           "duration": "until_start_of_its_next_turn"
+          }
+         ]
         }
        ]
       }

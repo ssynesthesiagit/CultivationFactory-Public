@@ -1450,7 +1450,8 @@
     "concentration": true
    },
    "target": {
-    "text": "One creature bearing your Beauty Mark"
+    "text": "One creature bearing your Beauty Mark",
+    "requires_mark": "Beauty Mark"
    },
    "text_sha256": "d601490cc6f531d44e8a1b323550a0dc606411852fcb9653a62daab9deb3f287",
    "automation_coverage": "CORE_WITH_RIDERS"

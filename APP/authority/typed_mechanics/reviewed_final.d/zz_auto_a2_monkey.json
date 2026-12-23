@@ -209,7 +209,7 @@
   },
   "tianxia.talent.monkey_style.core_monkey_mastery#hundred_handed_trickster": {
    "text_sha256": "a66b3414aed8bd49d1630ca404e3eb5220079eb9ac51463e810939bd6b2e5e31",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -278,6 +278,61 @@
       }
      ],
      "applies_to": "enemies_in_area"
+    },
+    {
+     "type": "rider_targets",
+     "area_only": true,
+     "count": "pb",
+     "hostile_only": true,
+     "harmful": true,
+     "applies_to": "target",
+     "prompt": "Hundred-Handed Trickster: who is tripped or robbed?",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Hundred-Handed Trickster",
+       "count": 1,
+       "result": "was struck",
+       "options": [
+        {
+         "label": "Laughing Trip",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str_or_dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "prone"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Snatch",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str_or_dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "disarmed"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": []

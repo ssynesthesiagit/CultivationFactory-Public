@@ -62,6 +62,10 @@ def _events(engine, *kinds):
     return [event for event in engine.events if event.event_type in kinds]
 
 
+def _held(foe):
+    return [c for c in foe.conditions.values() if "restrained" in c.condition_id]
+
+
 def _speed_modifiers(foe):
     return [(m.value, m.expires_on) for m in foe.modifiers.values() if m.target_field == "speed_ft"]
 
@@ -148,8 +152,9 @@ def test_the_cutting_ground_covers_the_whole_canvas_and_saves_an_enemy_entering_
     row = _row(bundle, "World as Canvas")
     typed = row["parameters"]["typed"]
     assert row["radius_ft"] == 60 and typed["zone_spec"]["size_ft"] == 60
-    assert [e["type"] for e in typed["effects"]] == ["zone", "menu"]  # no cast-time save; the menu is the printed three strokes
-    [trigger] = typed["zone_spec"]["triggers"]
+    assert not [e for e in typed["effects"] if e["type"] == "save"]  # nothing is saved against at the moment of casting
+    assert typed["zone_spec"]["triggers"] == []  # each stroke acts only while it is one of the three picked
+    [trigger] = typed["zone_spec"]["menu_parts"][0]["triggers"]
     assert sorted(trigger["on"]) == ["enter", "start"] and trigger["who"] == "hostile"
     [save] = trigger["effects"]
     assert save["type"] == "save" and save["ability"] == "dex" and save["dc"] == "technique_save_dc" and save["on_success"] == []
@@ -163,7 +168,7 @@ def test_casting_world_as_canvas_saves_nobody():
     foe = engine.state.actors[FOE]
     _cast(engine, "World as Canvas")
     assert zones.typed_zones(engine) and not _events(engine, "SAVE_ROLLED")
-    assert not foe.conditions  # it was inside the area; nothing happened yet
+    assert not _held(foe)  # it was inside the area; the Ink Mark stroke does not hold it
 
 
 def test_an_enemy_that_fails_at_the_start_of_its_turn_is_cut_and_not_held():
@@ -174,7 +179,7 @@ def test_an_enemy_that_fails_at_the_start_of_its_turn_is_cut_and_not_held():
     _foes_turn(engine)
     [save] = _events(engine, "SAVE_ROLLED")
     assert save.payload["success"] is False
-    assert 7 <= 200 - foe.current_hp <= 56 and not foe.conditions
+    assert 7 <= 200 - foe.current_hp <= 56 and not _held(foe)
 
 
 def test_a_creature_entering_the_zone_makes_the_save_once_and_a_creature_outside_it_makes_none():

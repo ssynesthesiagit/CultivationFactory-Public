@@ -58,6 +58,7 @@
     },
     "tianxia.talent.shadow.core_shadow_arts#shadow_doppelganger": {
       "creature": "shadow_twin",
+      "counts_as": "shadow anchor",
       "choose_visible_space": true,
       "arrives": "action",
       "count": 1,
@@ -137,6 +138,15 @@
       "command": "bonus_action",
       "command_range_ft": 120,
       "range_ft": 30,
+      "concentration": true
+    },
+    "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas#illustrations": {
+      "ability": "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas",
+      "creature": "living_illustration",
+      "arrives": "action",
+      "count": 2,
+      "command": "bonus_action",
+      "command_range_ft": 120,
       "concentration": true
     },
     "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#ten_thousand_illustrated_soldiers": {
@@ -388,7 +398,9 @@
     "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation": {
       "creature": "formation_flying_sword",
       "arrives": "action",
-      "count": 2,
+      "count": [[1, 2], [9, 3], [17, 4]],
+      "commands": 2,
+      "orbit_ac": 1,
       "command": "bonus_action",
       "command_range_ft": 1000,
       "concentration": true,
@@ -541,6 +553,14 @@
       "command": "free",
       "concentration": true,
       "range_ft": 60
+    },
+    "tianxia.talent.monkey_style.sovereign_monkey_techniques#thousand_monkey_uprising": {
+      "creature": "monkey_clone",
+      "arrives": "action",
+      "count": 4,
+      "command": "free",
+      "range_ft": 30,
+      "concentration": true
     }
   },
   "control_limits": {
@@ -1058,6 +1078,15 @@
       "hp": 1,
       "speed": 0,
       "attacks": []
+    },
+    "living_illustration": {
+      "name": "Living Illustration (Tiger)",
+      "creature_type": "Construct",
+      "ac": "14+pb",
+      "hp": "6*cl",
+      "speed": 40,
+      "immune_damage": ["POISON", "PSYCHIC"],
+      "attacks": [{"name": "Tiger Strike", "attack_bonus": "atk", "dice": "3d8", "bonus": "key", "damage_type": "SLASHING", "damage_types": ["SLASHING", "PSYCHIC"], "reach_ft": 5}]
     },
     "painted_beast": {
       "name": "Painted Beast",
@@ -2541,6 +2570,13 @@
           ]
         }
       ]
+    },
+    "monkey_clone": {
+      "name": "Monkey Clone",
+      "ac": 16,
+      "hp": "4*cl",
+      "speed": 40,
+      "moves_only": true
     }
   },
   "companion_dice_by_cl": {

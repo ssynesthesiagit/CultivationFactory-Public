@@ -583,7 +583,31 @@
      ]
     }
    ],
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "targets": [
+     "Ignite"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "extra_cp": 1,
+    "name": "Overheat",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 10
+      },
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ]
+   },
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -605,7 +629,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "FIRE_TAL_BURNING_WEAPON": {
    "text_sha256": "88015cdc60430aa5253b5abb73be6b7016066e6ca34ec1d081975ca1bc9de19f",
@@ -983,28 +1007,6 @@
      "origin": "model_v2"
     },
     {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "dice": {
-      "count": 6,
-      "count_formula": null,
-      "sides": 12,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [
-      "fire"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Ignite",
-     "duration": "one_minute",
-     "origin": "model"
-    },
-    {
      "type": "state",
      "name": "fire_sovereign_form",
      "applies_to": "self",
@@ -1022,6 +1024,28 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "fire_sovereign_form",
+     "of": [
+      "FIRE_BASE_IGNITE"
+     ],
+     "effects": [
+      {
+       "type": "rolled_burn",
+       "name": "Sovereign Burn",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "damage_type": "fire",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
     }
    ],
    "options": null,
@@ -1100,6 +1124,53 @@
        12
       ]
      }
+    }
+   ],
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "Once per turn when you drop a creature to 0 HP with Fire damage",
+      "trigger_reading": {
+       "kind": "own_kill",
+       "where": {
+        "while": "fire_sovereign_form"
+       }
+      }
+     },
+     "free": true,
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 12
+         },
+         "damage_types": [
+          "fire"
+         ],
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "condition",
+         "condition": "burning",
+         "applies_to": "target"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
     }
    ]
   },
@@ -1195,7 +1266,60 @@
   },
   "tianxia.talent.fire.firebird_avatar": {
    "text_sha256": "616feba8fbd6555bb28a92627bd3061305c5a3aa89c9f7284b631f09020ace61",
-   "effects": [],
+   "effects": [
+    {
+     "type": "summon",
+     "applies_to": "self",
+     "duration": "minutes",
+     "group": "firebird_avatar"
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "any",
+       "within_ft_of_first": 10,
+       "exclude_first": true,
+       "range_from_user": false,
+       "sight": false,
+       "choose": false,
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "fire"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 6
+           },
+           "duration": "instant"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "watcher": "any_creature",
+     "own_summon": "firebird_avatar"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1224,7 +1348,8 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fire.blazing_armor": {
    "effects": [
@@ -1741,88 +1866,185 @@
    "text_sha256": "10a0161dd932e88dd9501dc31e2dfd44867d72733776ff2471972c1f26cbcc5e",
    "effects": [
     {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "effects": [
       {
-       "type": "ongoing",
+       "type": "extra_targets",
+       "count": "any",
+       "who": "ally",
+       "within_ft_of_first": 40,
+       "exclude_first": true,
+       "range_from_user": false,
+       "sight": false,
+       "choose": false,
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         }
+        }
+       ]
+      }
+     ],
+     "watcher": "any_creature",
+     "subject": "final_breath_blossom"
+    }
+   ],
+   "options": [
+    {
+     "label": "Wither the Crown",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "effects": [
+      {
+       "type": "save",
        "applies_to": "target",
-       "condition": "final_breath_blossom",
-       "rule": {},
-       "duration": "one_minute",
-       "turn_start_effects": [
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
         {
          "type": "damage",
          "applies_to": "target",
-         "dice": {
-          "count": 5,
-          "count_formula": null,
-          "sides": 10,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
          "damage_types": [
           "poison",
           "necrotic"
          ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:131",
-         "origin": "model_v2"
+         "dice": {
+          "count": 15,
+          "sides": 10
+         },
+         "duration": "instant"
+        },
+        {
+         "type": "ongoing",
+         "condition": "final_breath_blossom",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "rule": {
+          "healing_halved": true,
+          "speed_halved": true
+         },
+         "turn_start_effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "poison",
+            "necrotic"
+           ],
+           "dice": {
+            "count": 5,
+            "sides": 10
+           },
+           "duration": "instant"
+          }
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "poison",
+          "necrotic"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "duration": "instant"
         },
         {
          "type": "healing_reduction",
          "amount": "half",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:131"
+         "duration": "until_start_of_your_next_turn"
         }
        ]
       }
-     ],
-     "on_success": [
+     ]
+    },
+    {
+     "label": "Bloom the Sanctuary",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "area": {
+      "shape": "sphere",
+      "size_ft": 60
+     },
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
+       "type": "healing",
+       "applies_to": "allies_in_area",
        "dice": {
-        "count": 4,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
+        "count": 10,
+        "sides": 8
        },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "poison",
-        "necrotic"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:131",
-       "origin": "model_v2"
+       "formula": "key_ability_modifier"
       },
       {
-       "type": "healing_reduction",
-       "amount": "half",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:131"
+       "type": "remove_condition",
+       "applies_to": "allies_in_area",
+       "condition": "poisoned"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "allies_in_area",
+       "condition": "diseased"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "allies_in_area",
+       "condition": "charmed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "allies_in_area",
+       "condition": "frightened"
+      },
+      {
+       "type": "save",
+       "applies_to": "enemies_in_area",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "rider_repeat_group",
+         "name": "Fragrant vines",
+         "duration": "one_minute",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "charmed",
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "WIS",
+            "when": "end"
+           }
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "restrained",
+           "duration": "one_minute"
+          }
+         ]
+        }
+       ]
       }
-     ],
-     "origin": "model_v2"
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",

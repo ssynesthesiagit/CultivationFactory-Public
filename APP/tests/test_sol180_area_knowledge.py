@@ -25,7 +25,8 @@ def area_context(engine, ability):
 
 def action_of(engine, source=FIRE):
     return next(a for a in engine.action_catalog.values()
-                if a.owner_id == LEFT and (a.parameters.get('typed') or {}).get('source') == source)
+                if a.owner_id == LEFT and (a.parameters.get('typed') or {}).get('source') == source
+                and not a.parameters['typed'].get('variant_of'))
 
 
 def test_unknown_occupancy_changes_neither_preview_nor_ai_metadata(hidden_fight, tmp_path, monkeypatch):
@@ -87,7 +88,7 @@ def test_player_origin_and_preview_use_square_sight_and_remembered_location(hidd
     assert caught == 1
     assert safety['hostile_damage_by_id'] == {RIGHT: 28}
     # The AI picker expands to the same legal squares under observed knowledge.
-    picker = next(c for c in area_context(engine, FIRE) if c.metadata.get('placement_picker'))
+    picker = next(c for c in area_context(engine, FIRE) if c.metadata.get('placement_picker') and 'Overheat' not in c.display_name)
     with candidate_knowledge.query(engine):
         rows = [(c.destination, c.metadata) for c in placement_menu.cells(engine, picker)]
     option = next(m for destination, m in rows if destination == Position(x=11, y=11))

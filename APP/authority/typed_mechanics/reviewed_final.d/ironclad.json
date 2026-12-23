@@ -1528,7 +1528,9 @@
     {
      "type": "response_use",
      "group": "smoke",
-     "name": "Smoke Response"
+     "name": "Smoke Response",
+     "second_while": "incense_body_of_the_vanishing_witness_subterfuge_mist",
+     "times": 9
     },
     {
      "roll_target": {
@@ -1542,21 +1544,20 @@
      "applies_to": "attacker",
      "roll": "triggering_attack",
      "on": "the triggering attack roll",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:23"
+     "duration": "instant"
     },
     {
      "type": "spend_mark",
      "mark": "Smoke Trace",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:23"
+     "applies_to": "target"
     }
    ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.blacksmith.hammer_rebuke_flaw_quench": {
    "text_sha256": "4643f4c144422d444d2bfe5607ebc1f0da4c7e177f6383927418f9249b304f19",

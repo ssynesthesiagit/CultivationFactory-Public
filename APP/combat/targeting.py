@@ -164,7 +164,7 @@ def required_mark(action):
     parameters = getattr(action, 'parameters', None) or {}
     typed = parameters.get('typed') or {}
     if typed.get('target_requires_mark'):
-        return str(typed['target_requires_mark'])
+        return typed['target_requires_mark']
     if parameters.get('target_requires_condition'):
         return None  # Explicit reviewed eligibility already has the engine's gate.
     source = mechanic_of(action)

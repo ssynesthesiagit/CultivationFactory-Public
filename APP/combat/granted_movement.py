@@ -521,7 +521,9 @@ def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
     from . import needle
 
     engine, actor = ctx.engine, ctx.actor
-    feet = engine._effective_speed(actor) if spec.get("distance_ft") == "speed" else int(spec.get("distance_ft") or 0)
+    from .typed_executor import movement_distance_ft
+
+    feet = movement_distance_ft(engine, actor, spec.get("distance_ft"), ctx.numbers)
     intent = ctx.intent or getattr(engine, "_active_intent", None)
     if feet <= 0 or intent is None:
         return

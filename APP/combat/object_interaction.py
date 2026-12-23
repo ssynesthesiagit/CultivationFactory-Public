@@ -12,6 +12,7 @@ from .history_feed import note
 from .object_rules import label, simple_door_state
 
 SCOPE = 'system:object_interaction'
+FORCE = {'strength': "Strength", 'tools': "Thieves' Tools", 'cultivation': 'Cultivation Check'}  # ways a seal may name
 FLAG = 'once_per_turn:' + SCOPE
 
 
@@ -48,11 +49,68 @@ def install_doors(engine):
                         'description': f'{operation.title()} an unlocked, unstuck door within 5 feet. '
                         + ('Uses your one free object interaction this turn.' if payment == 'free'
                            else 'Uses your Action because your free object interaction is already used.')})
+    for way, name in FORCE.items():
+        engine.action_catalog['system:door.force.' + way] = ActionDefinition(
+            source_definition_id='system:door.force.' + way, display_name=f'Force the Sealed Door ({name})',
+            owner_id='*', economy='ACTION', resolution_kind='TYPED', target_kind='OBJECT', range_ft=5,
+            parameters={'door_interaction': 'force', 'seal_way': way, 'player_only': True,
+                        'description': f"Break a seal within 5 feet: {name} against the seal's DC. A success opens the door."})
+
+
+def seals(engine, obj):
+    """The seals holding this door shut: areas on its square, so duration, Concentration and dispelling end them."""
+    return [zone for zone in engine.state.zones.values()
+            if zone.active and (zone.trigger_profile.get('seal') or {}).get('object') == obj.object_id]
+
+
+def seal_object(ctx, row):
+    """Shut a door and hold it: {"type": "seal_object", "dc": "save_dc+2", "force": ["strength", "cultivation"],
+    "strength_skill": "Athletics", "opposed": the Cultivation Check is rolled against the sealer's own}."""
+    from . import zones
+    from .object_geometry import target_cells
+
+    engine, obj = ctx.engine, ctx.engine.state.objects[ctx.damage_cache['_object'].object_id]
+    if obj.component['door_open']:
+        change_door(engine, ctx.actor, obj, False, ctx.source)
+    dc = formula(row.get('dc') or 'save_dc', ctx.numbers)
+    zones.create(ctx, {'name': ctx.action.display_name, 'cells': tuple(target_cells(engine, obj)), 'size_ft': 5,
+                       'duration': ctx.typed.get('duration'),
+                       'seal': {'object': obj.object_id, 'dc': dc, 'force': list(row['force']),
+                                'strength_skill': row.get('strength_skill') or '', 'opposed': int(bool(row.get('opposed'))),
+                                'check': int(ctx.numbers['pb']) + int(ctx.numbers['key_mod'])}})
+    note(engine, ctx.source, ctx.actor, f'{ctx.action.display_name}: {label(obj)} is sealed shut (DC {dc} to force).',
+         targets=(obj.object_id,))
+
+
+def force_seal(engine, actor, obj, way, source):
+    from . import zones
+    from .ability_checks import ordinary_check_bonus
+    from .compiled_numbers import sealed_actor_numbers
+    from .source_expressions import cultivation_check_detail
+    from .typed_executor import check_modes
+
+    zone = next(row for row in seals(engine, obj) if way in row.trigger_profile['seal']['force'])
+    seal, numbers = zone.trigger_profile['seal'], sealed_actor_numbers(engine, actor) or {}
+    dc, modes = seal['dc'], ()
+    if way == 'cultivation':
+        if seal['opposed']:
+            against = engine.roll_check(modifier=seal['check'], actor_id=zone.owner_id, reason=f'CHECK:{source}:SEAL', modes=())
+            engine._record_roll(against)
+            dc = against.total
+    else:
+        ability, skill = ('STR', seal['strength_skill']) if way == 'strength' else ('DEX', FORCE['tools'])
+        numbers = {'key_mod': ordinary_check_bonus(engine, actor, ability, skill) or 0}
+        modes = check_modes(actor, ability, skill or None, engine=engine)
+    if cultivation_check_detail(engine, actor, numbers, dc, source, FORCE[way], modes)[1]:
+        zones.remove(engine, zone, 'FORCED')
+        if not seals(engine, obj):
+            change_door(engine, actor, obj, True, source)
 
 
 def offer_doors(engine, actor):
     return [source for source in ('system:door.open.free', 'system:door.close.free',
-                                 'system:door.open.utilize', 'system:door.close.utilize')
+                                 'system:door.open.utilize', 'system:door.close.utilize',
+                                 *('system:door.force.' + way for way in FORCE))
             if source in engine.action_catalog and door_targets(engine, actor, engine.action_catalog[source])]
 
 
@@ -66,12 +124,15 @@ def door_targets(engine, actor, action):
     operation = params.get('door_interaction')
     if not operation:
         return []
+    if operation == 'force':
+        return [obj.object_id for obj in engine.state.objects.values() if not obj.destroyed
+                and any(params['seal_way'] in zone.trigger_profile['seal']['force'] for zone in seals(engine, obj))]
     if used(actor) != (params['door_payment'] == 'utilize'):
         return []
     result = []
     for obj in engine.state.objects.values():
         state = simple_door_state(obj.component or {})
-        if (state is None or obj.destroyed or state['door_locked'] or state['door_jammed']
+        if (state is None or obj.destroyed or state['door_locked'] or state['door_jammed'] or seals(engine, obj)
                 or bool(state['door_open']) == (operation == 'open')
                 or (operation == 'close' and closing_blocked(engine, obj))):
             continue
@@ -85,6 +146,9 @@ def interact(engine, actor, action, obj, candidate, intent):
         return None
     if obj.object_id not in door_targets(engine, actor, action):
         raise ValueError('This door interaction is no longer available.')
+    if params['door_interaction'] == 'force':
+        force_seal(engine, actor, obj, params['seal_way'], action.source_definition_id)
+        return True
     opening = params['door_interaction'] == 'open'
     change_door(engine, actor, obj, opening, action.source_definition_id)
     if params['door_payment'] == 'free':

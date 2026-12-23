@@ -52,7 +52,7 @@ def condition_present(actor: object, requirement: object) -> bool:
 
 from typing import Any
 from .target_knowledge import can_see
-from .typed_executor import condition_rules
+from .typed_executor import condition_rule_instances, condition_rules, formula_value
 
 
 def source_visible(engine: Any, actor: Any, source_id: str | None) -> bool:
@@ -72,9 +72,11 @@ def condition_defenses(engine, target, damage_type, typed, source_actor_id):
     ``_defense_applies`` still judges against the packet). One With The Night
     and Ash Form carry the second shape in their condition data.
     """
+    from .needle import numbers_of
+
     rows = []
     kind = str(damage_type).upper()
-    for rule in condition_rules(target):
+    for condition, rule in condition_rule_instances(target):
         kinds = [str(item).upper() for item in rule.get('damage_resistances') or ()]
         if 'ALL' in kinds or kind in kinds:
             rows.append({'kind': 'resistance', 'damage_types': [kind]})
@@ -84,8 +86,11 @@ def condition_defenses(engine, target, damage_type, typed, source_actor_id):
             named = defense.get('damage_types')
             if named is not None and kind not in [str(item).upper() for item in named]:
                 continue
-            rows.append({**defense, 'kind': defense.get('kind') or 'resistance',
-                         'damage_types': [kind]})
+            row = {'feature_id': (condition.data or {}).get('name') or condition.condition_id, **defense,
+                   'kind': defense.get('kind') or 'resistance', 'damage_types': [kind]}
+            if isinstance(row.get('amount'), str):  # "reduce it by PB": of whoever grants it
+                row['amount'] = formula_value(row['amount'], numbers_of(engine, engine.state.actors[condition.source_actor_id]))[0]
+            rows.append(row)
     return rows
 
 

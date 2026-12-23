@@ -99,7 +99,7 @@ def choose_replacement(ctx, effect, subject, expires, data):
 #
 # A typed `mark` row that stacks says so in its own data: `"stacking"` is absent for an
 # ordinary mark (placement refreshes it and spending removes it whole), or `"PB"` (or
-# `{"cap": "PB", "shared": name}`) for a counted mark that keeps at most that many. The Bible
+# `{"cap": "PB", "shared": name}`), `"double_pb"`, `"pb+2"` or a number for a counted mark that keeps at most that many. The Bible
 # print is the source: a mark that says "Maintain up to PB" or "gains one Token" stacks, an
 # ordinary tag does not.
 #
@@ -114,10 +114,9 @@ def _stacking(effect: dict[str, Any]) -> Any:
 
 
 def _cap(ctx: Any, stacking: Any) -> int | None:
-    """Resolve a declared cap. The data declares only "PB" (reviewed_final.d): the row's proficiency number."""
-    if stacking != "PB":
-        return None
-    return int((getattr(ctx, "numbers", None) or {}).get("pb") or getattr(ctx.actor, "proficiency_bonus", 0) or 0) or None
+    """Resolve a declared cap: a number, "PB" (the row's proficiency number), or what a form makes of that."""
+    pb = int((getattr(ctx, "numbers", None) or {}).get("pb") or getattr(ctx.actor, "proficiency_bonus", 0) or 0)
+    return {"PB": pb, "double_pb": 2 * pb, "pb+2": pb + 2}.get(stacking) or int(stacking)
 
 
 def _key(name: str, subject: Any) -> str:
@@ -193,7 +192,8 @@ def placed(ctx: Any, effect: dict[str, Any], subject: Any, expires: str, data: d
     name = str(effect.get("mark") or "")
     cap_value, shared = _declared(stacking)
     cap = _cap(ctx, cap_value)
-    number = count(ctx.engine, ctx.actor, subject, name) + 1
+    # "count": "max" places every mark the maximum allows at once.
+    number = cap if effect.get("count") == "max" else count(ctx.engine, ctx.actor, subject, name) + 1
     if cap:
         number = min(number, cap)
     if shared is None:

@@ -13,9 +13,12 @@ target that cannot perceive the user is left out (the aimed one too: nothing hap
 makes its own saving throw.  ``within_ft_of_first`` additionally requires each chosen creature to stand within that many feet of the aimed creature
 (and never to be it), for a clause that picks the extra creature next to the first one rather than next to the user; the aimed creature keeps its
 own effects either way.  ``within_ft_of_first_by_cl`` replaces that distance in a Cultivation Level band ("15 feet at CL 11"), read the same way as
-``range_ft_by_cl``.  Inert without the key.  Read by combat/effect_kinds.py (the EFFECTS registry).
+``range_ft_by_cl``.  ``choose``: false takes every one of them unasked ("creatures within 10 feet of it": a burst).  ``behind_first``
+({"shape": "cone", "size_ft": 15}) takes the creatures in that area running on behind the aimed one, away from the user; ``half_damage``: they
+take half.  Inert without the key.  Read by combat/effect_kinds.py (the EFFECTS registry).
 The pool first goes through the one selector (combat/target_selection.py) for ``who``/``requires_mark``/
-``requires_condition``; ``bearing_mark`` and ``in_my_zone`` are checked per creature in ``eligible`` below.
+``requires_condition``; ``bearing_mark`` and ``in_my_zone`` (true: in an area of the user; "beside": in or within 5 feet of one) are
+checked per creature in ``eligible`` below.
 """
 import copy
 from dataclasses import replace
@@ -41,6 +44,7 @@ def _count(ctx: Any, row: dict[str, Any], options: int) -> int:
 
 def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
     from . import stealth
+    from .event_filters import beside_own_zone
     from .typed_amounts import by_cl
     from .typed_executor import in_own_zone, mark_condition_id, run_effects
 
@@ -66,14 +70,24 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
     # the user-distance test off with ``range_from_user: false``.  Absent, behaviour is unchanged.
     from_user = row.get("range_from_user", True)
 
+    behind = None
+    if row.get("behind_first") and first is not None:
+        from .typed_executor import in_area
+
+        at, by = first.position, actor.position
+        beyond = at.model_copy(update={"x": 2 * at.x - by.x, "y": 2 * at.y - by.y, "z": 2 * at.z - by.z})
+        behind = lambda other: in_area(engine, at, beyond, other.position, row["behind_first"])
+
     def eligible(other: Any) -> bool:
         from .effect_eligibility import resists, ability_id
+        if behind is not None and (other is first or not behind(other)):
+            return False
         if row.get("exclude_self") and other is actor or row.get("exclude_first") and other is first:
             return False
         if row.get("bearing_mark") and not any(
                 c.condition_id == mark_condition_id(str(row["bearing_mark"]), actor.entity_id) for c in other.conditions.values()):
             return False
-        if row.get("in_my_zone") and not in_own_zone(engine, actor, other):
+        if row.get("in_my_zone") and not (beside_own_zone if row["in_my_zone"] == "beside" else in_own_zone)(engine, actor, other):
             return False
         if row.get("legal_recipient"):
             from .recipients import allowed
@@ -111,10 +125,10 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
         automatic = bool(preferred)
         default = "first" if preferred else "decline"
         default_count = len(preferred)  # no-answer fallback takes the preferred hostiles, up to count
-    if row.get("prefer") == "all_hostile":
+    if row.get("prefer") in ("all_hostile", "all"):  # "all": everyone the row reaches ("healing allies within 15 feet")
         # "Make saber attacks against up to your Proficiency Bonus creatures within reach" (Circle-Cleaving Saber, rider lane C5): with
         # no answer the user takes every hostile creature it may, the aimed one first.
-        preferred = list(dict.fromkeys([*preferred, *[other.entity_id for other in others if other.team_id != actor.team_id]]))[:count]
+        preferred = list(dict.fromkeys([*preferred, *[other.entity_id for other in others if row["prefer"] == "all" or other.team_id != actor.team_id]]))[:count]
         default_count = len(preferred)
     side = row.get("automatic_recipients")
     automatic_ids = None
@@ -129,7 +143,7 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
         # the printed count with the nearest remaining creatures, the user
         # themself included); a player chooser keeps the full pool.
         automatic_ids = [other.entity_id for other in others if other.team_id != actor.team_id]
-    ids = needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "BEAUTY_TARGETS", ctx.source), actor,
+    ids = options if row.get("choose") is False else needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "BEAUTY_TARGETS", ctx.source), actor,
                      "choice:needle.beauty_targets", options, labels={other.entity_id: other.display_name for other in others},
                      prompt=(str(row["choice_prompt"]).format(action=ctx.action.display_name, actor=actor.display_name,
                               first=first.display_name if first else "the original creature") if row.get("choice_prompt") else
@@ -139,4 +153,5 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
     chosen = [engine.state.actors[entity_id] for entity_id in ids if entity_id in options][:count]
     spend_extras(ctx, row, len(chosen))
     if chosen:
-        run_effects(replace(ctx, targets=chosen, target=chosen[0] if len(chosen) == 1 else None), copy.deepcopy(row.get("effects") or []))
+        run_effects(replace(ctx, targets=chosen, target=chosen[0] if len(chosen) == 1 else None,
+                            damage_divisor=2 if row.get("half_damage") else ctx.damage_divisor), copy.deepcopy(row.get("effects") or []))

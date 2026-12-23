@@ -200,9 +200,9 @@ def test_buttons(ability):
     elif ability == "soul_seizing":
         ident = WR + "sovereign_throws_soul_seizing#soul_seizing_embrace"
         f = Fight([ident], focus=1, cl=15)
-        assert "Soul-Seizing Embrace" not in buttons(f)
+        assert "Soul-Seizing Embrace: Soul-crush" not in buttons(f)
         f.e._apply_condition(f.foe, "condition:typed.grappled", "test", ME, expires_on=None)
-        assert press(f, "Soul-Seizing Embrace", (1,) + (9,) * 8) == 72 and "Soul-Seizing Embrace" not in buttons(f)
+        assert press(f, "Soul-Seizing Embrace: Soul-crush", (1,) + (9,) * 8) == 72 and "Soul-Seizing Embrace: Soul-crush" not in buttons(f)
     else:
         hurl = BR + "crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#mighty_hurl"
         for extra, squares in (([], 3), ([hurl], 5)):

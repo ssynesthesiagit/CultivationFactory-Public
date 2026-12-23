@@ -137,12 +137,13 @@ def plan_distance(engine, actor):
 
 def settings(actor):
     """Recorded generic protection data, e.g. an active Featherfall effect."""
-    caps = [c.data["fall_speed_ft"] for c in actor.conditions.values() if "fall_speed_ft" in c.data]
+    held = [{**c.data, **(c.data.get("rule") or {})} for c in actor.conditions.values()]  # its own, and those of the areas it is in
+    caps = [data["fall_speed_ft"] for data in held if "fall_speed_ft" in data]
     if any(type(value) is not int or value < 5 or value % 5 for value in caps):
         raise ValueError("fall_speed_ft must be positive five-foot increments")
     return (min(caps) if caps else None,
-            any(c.data.get("fall_damage_immune") for c in actor.conditions.values()),
-            any(c.data.get("fall_lands_upright") for c in actor.conditions.values()))
+            any(data.get("fall_damage_immune") for data in held),
+            any(data.get("fall_lands_upright") for data in held))
 
 
 def soft_fall(ctx, row):

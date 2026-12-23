@@ -349,6 +349,7 @@ TERRAIN_CREATES = {
 }
 TERRAIN_OPTIONS = {
     ("FIRE_BASE_IGNITE", "Fire Terrain Square"): ["fire terrain"],
+    ("tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth", "Compress the Dune"): [],  # strikes the area it already has
 }
 TERRAIN_MENTIONS = {
     "tianxia.talent.glass.glass_domain_court_of_visible_faults_glass_domain", "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#thousand_pane_palace",

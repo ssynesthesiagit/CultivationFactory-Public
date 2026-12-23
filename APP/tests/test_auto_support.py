@@ -221,7 +221,8 @@ def test_demon_subduing_tag_is_one_action_with_outcomes_on_the_right_branch():
     gate = tag["parameters"]["typed"]["effects"][0]
     assert gate["type"] == "if_creature_kind" and {"demon", "fiend", "undead"} <= set(gate["kinds"])
     save = gate["effects"][0]
-    held = save["on_fail"][0]  # one group: the repeated save ends every part of it
+    assert save["on_fail"][0]["dice"] == {"count": 6, "sides": 8}  # printed 6d8, on a failure only
+    held = save["on_fail"][1]  # one group: the repeated save ends every part of it
     assert [row["type"] for row in held["effects"]] == ["condition", "condition", "deny_invisible"]
     assert held["effects"][0]["condition"] == "restrained"
     assert held["effects"][0]["repeat_save"] == {"ability": "CHA", "when": "end"}

@@ -183,7 +183,7 @@ def if_failed_by(ctx: Any, row: dict[str, Any]) -> None:
         return
     payload = event.payload or {}
     short = int(payload.get("dc") or 0) - int(payload.get("total") or 0)
-    if short >= int(row.get("min") if row.get("min") is not None else 5):
+    if int(row.get("min") if row.get("min") is not None else 5) <= short <= int(row.get("max") or short):
         _run(ctx, subject, row.get("effects"))
 
 
@@ -988,6 +988,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "held_at_distance": movement_steps.held_at_distance,
     "suppress_area": area_safety.suppress_area,
     "suppress_area_apply": area_safety.suppress_area_apply,
+    "end_areas": area_safety.end_areas,
     "periodic_damage_state": gate2_engine.periodic_damage_state,
     "move_typed_area": gate2_engine.move_typed_area,
     "reveal_attack_direction": information_results.reveal,
@@ -1002,6 +1003,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "rolled_burn": rolled_burn,
     "if_condition": effect_eligibility.if_condition,
     "bound_object": object_interaction.bound_object,
+    "seal_object": object_interaction.seal_object,
     "creature_bar": relations.creature_bar,
     "if_perceives": relations.if_perceives,
     "relation_link": relation_link.apply,
@@ -1095,6 +1097,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "pending_technique_result": pending_technique.apply,
     "persist_without_concentration": persist,
     "piercing_area": piercing_area,
+    "shatter_barriers": zones.shatter_barriers,
     "origin_choice": origin_choice,
     "use_now": use_now,
     "soft_fall": falling.soft_fall,

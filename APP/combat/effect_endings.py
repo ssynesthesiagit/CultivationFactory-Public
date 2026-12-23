@@ -18,7 +18,7 @@ from typing import Any
 from .history_feed import note
 from .needle import ask, checkpoint_id, CHOICE
 from .gate2_engine import suppress
-from .observer_information import stored_power, protected_power, catalog_action
+from .observer_information import stored_power, protected_power, catalog_action, is_secret_inheritance
 
 ENDING_EVENTS = frozenset({
     "CONDITION_REMOVED", "MODIFIER_REMOVED", "ZONE_REMOVED",
@@ -905,7 +905,8 @@ CATEGORIES: dict[str, dict[str, tuple[str, ...]]] = {
 BENEFIT_FIELDS = ("armor_class", "armor_class_vs_melee", "armor_class_vs_ranged", "damage_resistance", "damage_resistance_next", "damage_immunity", "speed_ft")
 DEFENSE_FIELDS = tuple(field for field in BENEFIT_FIELDS if field != "speed_ft")
 _BOOKKEEPING = ("mark.", "suppressed.", "concentration_held")
-_TAKES_AWAY = ("speed_zero", "no_actions", "no_reactions", "no_cp_regain", "save_mode", "cant_hear", "no_dash", "no_teleport")
+_TAKES_AWAY = ("speed_zero", "no_actions", "no_reactions", "no_cp_regain", "save_mode", "cant_hear", "no_dash", "no_teleport", "teleport_save", "flight_disabled",
+               "no_invisible", "hiding_denied", "immunity_as_resistance", "no_advantage_against_source")
 
 # The reviewed eligibility filters an end_effect row can declare. Each answers True (this instance may be
 # ended), False (it may not) or None (the table cannot tell, so the caller keeps it a GM decision).
@@ -997,6 +998,18 @@ def _has_ongoing_harm(value: Any) -> bool:
     return isinstance(value, list) and any(_has_ongoing_harm(child) for child in value)
 
 
+def of_kind(engine: Any, holder: Any, item: Any, kind: str) -> bool:
+    """What an effect is by where it came from: its technique's printed tag ("curse", "prison", "ward", "barrier") or its
+    Aspect ("illusion"), or "any" technique. An area's own effect on those inside it is not theirs to lose; a curse or
+    prison is a foe's doing."""
+    if (getattr(item, "data", None) or {}).get("zone_id"):
+        return False
+    typed = (getattr(catalog_action(engine, item.source_definition_id), "parameters", None) or {}).get("typed") or {}
+    if kind.title() in (typed.get("tags") or ()):
+        return kind not in ("curse", "prison") or _hostile(engine, holder, item)
+    return bool(typed) if kind == "any" else str(typed.get("aspect") or "").endswith("." + kind)
+
+
 def found(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str, Any]]:
     """(kind, key, item) for each effect of the kinds ``eff`` names that ``select`` allows on ``holder``."""
     from .motion import grouped_speed_penalty
@@ -1008,23 +1021,27 @@ def found(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str,
     grouped_speed = bool({"speed", "movement"}.intersection(categories))
     ongoing_harm = "ongoing_damage_or_forced_movement" in categories
     select = str(eff.get("select") or "hostile")
-    every = select == "beneficial" and not conditions and not fields and not ongoing_harm
+    of_kinds = eff.get("kinds") or ()
+    every = select == "beneficial" and not conditions and not fields and not ongoing_harm and not of_kinds
     out = []
     for key, condition in holder.conditions.items():
         grouped_match = grouped_speed and grouped_speed_penalty(engine, holder, condition) > 0
         ongoing_match = (ongoing_harm and is_active_typed_condition(condition)
                          and _has_ongoing_harm((condition.data or {}).get("ongoing_effects")))
-        if (every or condition.condition_id in conditions or grouped_match or ongoing_match) \
+        if (every or condition.condition_id in conditions or grouped_match or ongoing_match
+                or any(of_kind(engine, holder, condition, kind) for kind in of_kinds)) \
                 and _sources_ok(engine, holder, condition, select) \
                 and (select != "beneficial" or helpful(condition, "condition", defensive_only=bool(eff.get("defensive_only")))):
             out.append(("condition", key, condition))
     for key, modifier in holder.modifiers.items():
-        if (every or modifier.target_field in fields) and _sources_ok(engine, holder, modifier, select) \
+        if (every or modifier.target_field in fields or any(of_kind(engine, holder, modifier, kind) for kind in of_kinds)) and _sources_ok(engine, holder, modifier, select) \
                 and (select != "beneficial" or helpful(modifier, "modifier", defensive_only=bool(eff.get("defensive_only")))) \
                 and not (modifier.target_field == "speed_ft" and select != "beneficial" and isinstance(modifier.value, int) and modifier.value >= 0):
             out.append(("modifier", key, modifier))
     if not _FILTER_KEYS.isdisjoint(eff):
         out = [row for row in out if eligibility(engine, row[2], eff) is True]
+    if eff.get("spares_secret"):
+        out = [row for row in out if not is_secret_inheritance(catalog_action(engine, row[2].source_definition_id))]
     if eff.get("magical_only"):
         from .area_safety import effect_mundane
 
@@ -1340,6 +1357,8 @@ def _choice_outcome(ctx: Any, holder: Any, eff: dict[str, Any]) -> str:
 def _check(ctx: Any, holder: Any, item: Any, check: dict[str, Any]) -> bool:
     if check.get("ordinary_below_cl") and source_cl(ctx, item) < int(ctx.numbers.get("cl") or 0):
         return True  # an ordinary effect of a lower source needs no roll
+    if check.get("only_secret") and not is_secret_inheritance(catalog_action(ctx.engine, item.source_definition_id)):
+        return True  # "non-Secret ... automatically; Secret effects contested by Cultivation Check"
     dc = _dc(ctx, item, check)
     from .typed_executor import _exhaustion_check_penalty
 
@@ -1474,9 +1493,10 @@ def _steady(ctx: Any, holder: Any, name: str, rule: dict[str, Any]) -> None:
 
 def offered_only_against_something_to_end(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     typed = ((getattr(action, "parameters", None) or {}).get("typed") or {}) if action is not None else {}
-    rows = [row for row in _end_rows(typed.get("effects") or [])] + [row for option in typed.get("options") or []
-                                                                      for row in _end_rows(option.get("effects") or [])]
-    if not rows:
+    printed = [row for group in (typed, *(typed.get("options") or [])) for row in group.get("effects") or []
+               if isinstance(row, dict) and row.get("type") != "origin_choice"]  # that row only says where the action starts
+    rows = _end_rows(printed)
+    if not rows or len(rows) < len(printed):  # an action that also heals, harms or stands is worth taking with nothing to end
         return None
     holders = [engine.state.actors[t] for t in candidate.target_ids or () if t in engine.state.actors] or [actor]
     for row in rows:

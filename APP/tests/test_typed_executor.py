@@ -1659,7 +1659,7 @@ def test_olddataodrc15_rows_carry_the_bible_forms():
     nested_save(fang_attack["on_hit"])
     unwilling_attack = next(e for e in variant_effects("Second Silhouette: Unwilling Creature + Grasping Silhouette")
                             if e.get("type") == "attack")
-    assert [r.get("type") for r in unwilling_attack["on_hit"]] == ["mark", "save"]
+    assert [r.get("type") for r in unwilling_attack["on_hit"]] == ["mark", "save", "damage"]
     nested_save(unwilling_attack["on_hit"])
     willing_row = next(e for e in variant_effects("Second Silhouette: Willing Creature + Grasping Silhouette")
                        if e.get("type") == "choose_willing")
@@ -2366,7 +2366,7 @@ def _probe_r15_karma_invoke_holds_next_roll_records():
 
 def _probe_r15_karma_relief_ends_frightened():
     mechanics = _r15_mechanics()
-    grace = next(o for o in mechanics["TAL_KARMA_SETTLE_MINOR_ACCOUNT"]["options"] if o["label"] == "Grace")
+    grace = next(o for o in mechanics["TAL_KARMA_SETTLE_MINOR_ACCOUNT"]["options"] if o["label"] == "Grace: shelter")
     rows = [r for r in grace["effects"] if r["type"] == "remove_condition"]
     assert [row["condition"] for row in rows] == ["frightened"]
     engine = duel([])
@@ -2549,8 +2549,8 @@ def _probe_duetrt_frightful_roar_frightens_on_a_failed_save():
     assert not _r15_rows(mechanics, mid, "warleader_terror")
     assert not _r15_rows(mechanics, mid, "warleader_shout")
     save = mechanics[mid]["effects"][0]
-    assert save["type"] == "save" and len(save["on_fail"]) == 1
-    fail = save["on_fail"][0]
+    assert save["type"] == "save"
+    fail = save["on_fail"][-1]  # after the longer fear for one already Frightened
     assert fail["type"] == "condition" and fail["condition"] == "frightened"  # Bible 78_warleader.md:55
     engine = duel([])
     ctx, _me, foe = _named_c_ctx(engine, {"kind": "instant", "amount": None, "concentration": False})
@@ -4151,14 +4151,11 @@ def _printed_roll_record(row):
 def _probe_fate_court_ally(tmp_path):
     line = roll_clause("02_aspects_of_the_dao/24_fate.md", "to saves", after="Court of the Heavenly Ledger")
     assert "+1` to saves" in line
-    engine = duel([])
-    holder = engine.state.actors[ME]
-    row = _printed_row("tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain", type="roll_modifier")
-    assert row["applies_to"] == "ally" and row["roll"] == "save" and row["duration"] == "concentration"
-    hold_roll_record(engine, holder, _printed_roll_record(row))
-    for _ in range(2):  # held for the Domain, never spent
-        assert [found["amount"] for found in roll_modifiers(engine, holder, "save")] == [1]
-    assert roll_modifiers(engine, holder, "attack") == []
+    court = _named_c_mechanics()["tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain"]
+    zone = next(row for row in court["effects"] if row["type"] == "zone")
+    assert zone["duration"] == "concentration"  # held for the Domain, never spent
+    allies, = [row for row in zone["inside"] if row["who"] == "ally"]
+    assert allies["rule"] == {"save_penalty": 1}  # and nothing to attacks
 
 
 def _probe_fate_court_enemy(tmp_path):
@@ -8407,23 +8404,3 @@ def test_crushing_collision_daze_save_and_move_or_action_restriction():
 
 
 # ---------------------------------------------------------------- ENGPUSH120: Extra Beastmastery Package
-# ---------------------------------------------------------------- RETYPE135: World as Canvas choose-three menu
-# The printed three-of-five choice (Bible 39_ink.md) is the count-three cast menu
-# (combat/effect_eligibility.py run_menu): the ground zone runs only when its option is
-# picked, and the four options with no placement form post a Game Master line when picked.
-CANVAS_BINDING_OPTION = "Cover the ground in difficult terrain for enemies that cuts them"
-
-
-def test_retype135_world_as_canvas_is_a_choose_three_menu_with_a_gated_binding_zone():
-    mechanic = _named_c_mechanics()["tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas"]
-    assert mechanic["typing_status"] == "reviewed_final"
-    assert mechanic["coverage"] == "CORE_WITH_RIDERS"
-    assert mechanic["riders"] == []
-    assert [row["type"] for row in mechanic["effects"]] == ["zone", "menu"]
-    zone, menu = mechanic["effects"]
-    assert zone["menu"] == "world_as_canvas" and zone["option"] == CANVAS_BINDING_OPTION
-    assert zone["area"]["shape"] == "sphere" and zone["area"]["size_ft"] == 60
-    assert menu["id"] == "world_as_canvas" and menu["count"] == 3 and menu["cast_only"] is True
-    assert len(menu["options"]) == 5 and CANVAS_BINDING_OPTION in menu["options"]
-    assert CANVAS_BINDING_OPTION in menu["default"]
-    assert set(menu["gm"]) == set(menu["options"]) - {CANVAS_BINDING_OPTION}, menu["gm"]

@@ -2,7 +2,14 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#doorstone_seal": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "seal_object",
+     "force": [
+      "strength"
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -31,9 +38,9 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null,
+   "target": {},
    "text_sha256": "853280cf3e6d70e7a7f7612f25b4b9a7b5573f3780b65d1b56bf2d743f04e1e9",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#earth_carries_the_fallen": {
    "effects": [
@@ -354,7 +361,6 @@
             "bludgeoning"
            ],
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:72",
            "origin": "reviewed"
           },
           {
@@ -366,7 +372,6 @@
            "condition": "none",
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:72",
            "origin": "model_v2",
            "halved": true,
            "expires_on": "START_OF_TARGET_NEXT_TURN"
@@ -377,8 +382,7 @@
            "applies_to": "target",
            "duration": {
             "kind": "until_removed"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:72"
+           }
           }
          ],
          "on_success": [
@@ -391,7 +395,8 @@
         }
        ]
       }
-     ]
+     ],
+     "difficult": "hostile"
     }
    ],
    "options": null,
@@ -428,7 +433,7 @@
    },
    "target": null,
    "text_sha256": "d6c06883732d7e1c312b9e40c1a57b4150834edde1af55af9f7fff7ec753f26a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#terraced_ascent": {
    "effects": [
@@ -477,134 +482,217 @@
    "text_sha256": "f2dea9be8eb1206087ae932efb6dac273216dc9f9a6a04ba8d3742ac616c92be"
   },
   "TAL_EARTH_THE_WORLD_RESTS_ON_MY_PALM": {
-   "effects": [],
-   "options": [
+   "effects": [
     {
+     "type": "on_event",
+     "event": "damaged",
+     "about": "actor",
+     "on": "enemy",
+     "while": "The Burden Returns to the Violent",
      "effects": [
       {
-       "ability": "cha",
-       "applies_to": "enemies_in_area",
-       "condition": "none",
-       "damage_types": [],
-       "deferred": true,
-       "distance_ft": 0,
-       "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:141",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_success": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "none",
-         "damage_types": [
-          "force"
-         ],
-         "dice": {
-          "bonus": null,
-          "bonus_formula": null,
-          "count": 6,
-          "count_formula": null,
-          "sides": 10
-         },
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:141",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "type": "damage"
-        },
-        {
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:141",
-         "mark": "Burden Mark",
-         "origin": null,
-         "type": "mark"
-        }
-       ],
-       "origin": "model_options",
-       "type": "save"
+       "type": "mark",
+       "mark": "Burden Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
       }
-     ],
-     "label": "Nothing Unmoored May Rule"
-    },
-    {
-     "effects": [
-      {
-       "ability": "none",
-       "applies_to": "ally",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "special",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:141",
-       "flat": 0,
-       "formula": "none",
-       "on": "death saving throws",
-       "origin": "model_options",
-       "roll_target": {
-        "first": false,
-        "kind": "death_save"
-       },
-       "type": "advantage"
-      }
-     ],
-     "label": "The Ground Bears the Innocent"
-    },
-    {
-     "effects": [],
-     "label": "The Burden Returns to the Violent"
+     ]
     }
    ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "bludgeoning",
-       "force"
-      ],
-      "dice": {
-       "bonus": null,
-       "bonus_formula": null,
-       "count": 5,
-       "count_formula": null,
-       "sides": 10
+   "options": [
+    {
+     "label": "Nothing Unmoored May Rule",
+     "range": {
+      "kind": "self",
+      "feet": 0
+     },
+     "area": {
+      "shape": "emanation",
+      "size_ft": 120,
+      "centered_on_self": true
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "enemies_in_area",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 14,
+          "sides": 10
+         },
+         "damage_types": [
+          "bludgeoning",
+          "force"
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
       },
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:141",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Earth Response"
-    ],
-    "when": "use"
-   },
+      {
+       "type": "deny_teleport",
+       "applies_to": "enemies_in_area",
+       "duration": {
+        "kind": "hours",
+        "amount": 1,
+        "concentration": false
+       }
+      }
+     ]
+    },
+    {
+     "label": "The Ground Bears the Innocent",
+     "range": {
+      "kind": "self",
+      "feet": 0
+     },
+     "area": {
+      "shape": "emanation",
+      "size_ft": 120,
+      "centered_on_self": true
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "enemies_in_area",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 14,
+          "sides": 10
+         },
+         "damage_types": [
+          "bludgeoning",
+          "force"
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "advantage",
+       "applies_to": "allies_in_area",
+       "roll_target": {
+        "kind": "death_save"
+       },
+       "on": "death saving throws",
+       "duration": {
+        "kind": "hours",
+        "amount": 1,
+        "concentration": false
+       }
+      },
+      {
+       "type": "immunity",
+       "applies_to": "allies_in_area",
+       "conditions": [
+        "forced_movement"
+       ],
+       "duration": {
+        "kind": "hours",
+        "amount": 1,
+        "concentration": false
+       }
+      }
+     ]
+    },
+    {
+     "label": "The Burden Returns to the Violent",
+     "range": {
+      "kind": "self",
+      "feet": 0
+     },
+     "area": {
+      "shape": "emanation",
+      "size_ft": 120,
+      "centered_on_self": true
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "enemies_in_area",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 14,
+          "sides": 10
+         },
+         "damage_types": [
+          "bludgeoning",
+          "force"
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "The Burden Returns to the Violent",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 1,
+        "concentration": false
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
    "area": {
     "shape": "special",
     "size_ft": null,
@@ -1334,25 +1422,181 @@
     {
      "type": "save",
      "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
      "ability": "cha",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:119",
-     "on_success": [],
+     "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "condition",
-       "condition": "chain_of_misfortune",
+       "type": "mark",
+       "mark": "Chain of Misfortune",
        "applies_to": "target",
-       "expires_on": "CONCENTRATION_END",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:119"
+       "duration": {
+        "kind": "concentration"
+       }
       }
-     ]
+     ],
+     "on_success": []
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "enemy",
+     "mark": "Chain of Misfortune",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Chain of Misfortune",
+       "count": 1,
+       "harmful": true,
+       "options": [
+        {
+         "label": "3d8 Psychic damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "psychic"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Strip its Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_target_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Knock it Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "about": "actor"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "on": "enemy",
+     "mark": "Chain of Misfortune",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Chain of Misfortune",
+       "count": 1,
+       "harmful": true,
+       "options": [
+        {
+         "label": "3d8 Psychic damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "psychic"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Strip its Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_target_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Knock it Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "about": "actor"
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "on": "enemy",
+     "mark": "Chain of Misfortune",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Chain of Misfortune",
+       "count": 1,
+       "harmful": true,
+       "options": [
+        {
+         "label": "3d8 Psychic damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "psychic"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Strip its Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_target_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Knock it Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "condition": "prone"
     }
    ],
    "options": [],
@@ -1387,44 +1631,30 @@
     "text": "One creature"
    },
    "text_sha256": "a7cda7f5b918b584504e4b47a6dc98f9c1aa0b15e3329b3124a68f279af7cb62",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#consequence_edict": {
    "effects": [
     {
      "type": "zone",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:52",
-     "origin": "model_v2",
-     "distance_ft_by_cl": [
-      [
-       1,
-       4,
-       10
-      ],
-      [
-       5,
-       10,
-       15
-      ],
-      [
-       11,
-       16,
-       20
-      ],
-      [
-       17,
-       20,
-       25
-      ]
+     "applies_to": "self"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "about": "actor",
+     "on": "enemy",
+     "subject": "inside consequence edict",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "psychic"
+       ]
+      }
      ]
     }
    ],
@@ -1440,6 +1670,28 @@
    "area": {
     "shape": "emanation",
     "size_ft": 10,
+    "size_ft_by_cl": [
+     [
+      1,
+      4,
+      10
+     ],
+     [
+      5,
+      10,
+      15
+     ],
+     [
+      11,
+      16,
+      20
+     ],
+     [
+      17,
+      20,
+      25
+     ]
+    ],
     "centered_on_self": true
    },
    "cost": [
@@ -1459,35 +1711,62 @@
    },
    "target": null,
    "text_sha256": "634016e282bee90709bc2d0e7ac58bde1e172ec658080f385787e9ccdb8442a0",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain": {
    "effects": [
     {
-     "type": "ac_bonus",
-     "applies_to": "ally",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:107",
-     "origin": "model_v2"
-    },
-    {
-     "type": "roll_modifier",
-     "applies_to": "ally",
-     "roll": "save",
-     "amount": 1,
-     "consume": "held",
+     "type": "state",
+     "name": "heavenly_ledger",
+     "applies_to": "self",
      "duration": "concentration"
     },
     {
      "type": "zone",
-     "follows_owner": true
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "follows_owner": true,
+     "inside": [
+      {
+       "id": "heavenly_ledger",
+       "who": "ally",
+       "name": "Court of the Heavenly Ledger",
+       "rule": {
+        "save_penalty": 1
+       },
+       "reading": "Allies inside have +1 AC and +1 on saving throws.",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_nat",
+     "natural": [
+      1
+     ],
+     "by": "enemy",
+     "by_within_ft": 30,
+     "while": "heavenly_ledger",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "damage_types": [
+        "psychic"
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -1521,7 +1800,7 @@
    },
    "target": null,
    "text_sha256": "90cfe393c089f7b112408d5a4abfc1a89dbd271b40e28a041509ddd73655badc",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.words#exorcising_name": {
    "effects": [],
@@ -1646,7 +1925,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:132",
      "origin": "reviewed"
     },
     {
@@ -1661,15 +1939,24 @@
      "distance_ft": 0,
      "on": "saving throws",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:132",
      "origin": "reviewed"
     },
     {
      "type": "state",
      "name": "fate_sovereign_incarnation",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:129",
      "origin": "reviewed"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "fate_sovereign_incarnation_body",
+     "condition_data": {
+      "rule": {
+       "unprovoking": true
+      },
+      "label": "Fate-Sovereign: no Opportunity Attacks"
+     }
     }
    ],
    "options": null,
@@ -1698,7 +1985,22 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "0ef495450abdb6360834bd39b7891f970ac4d4793a15ecca60fa693509df7900"
+   "text_sha256": "0ef495450abdb6360834bd39b7891f970ac4d4793a15ecca60fa693509df7900",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FATE_TWIST_OF_FATE"
+     ],
+     "while": "fate_sovereign_incarnation",
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 60
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.fate.edicts#hallow_mandate_edict": {
    "effects": [
@@ -2069,7 +2371,6 @@
      "distance_ft": 10,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:50",
      "origin": "model_v2",
      "distance_ft_by_cl": [
       [
@@ -2092,7 +2393,8 @@
        20,
        25
       ]
-     ]
+     ],
+     "follows_owner": true
     }
    ],
    "options": null,
@@ -2148,7 +2450,7 @@
    },
    "target": null,
    "text_sha256": "a662e68120fb1e0f7ec658cf883ec551bedcdf733b7ab08bc43cc4dd4f44a744",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#red_thread_auspice": {
    "effects": [
@@ -2206,7 +2508,6 @@
      "distance_ft": 10,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:55",
      "origin": "model_v2",
      "distance_ft_by_cl": [
       [
@@ -2229,6 +2530,23 @@
        20,
        25
       ]
+     ],
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "hurt"
+       ],
+       "who": "any",
+       "per_round": true,
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
      ]
     }
    ],
@@ -2244,7 +2562,29 @@
    "area": {
     "shape": "emanation",
     "size_ft": 10,
-    "centered_on_self": true
+    "centered_on_self": true,
+    "size_ft_by_cl": [
+     [
+      1,
+      4,
+      10
+     ],
+     [
+      5,
+      10,
+      15
+     ],
+     [
+      11,
+      16,
+      20
+     ],
+     [
+      17,
+      20,
+      25
+     ]
+    ]
    },
    "cost": [
     [
@@ -2263,7 +2603,71 @@
    },
    "target": null,
    "text_sha256": "f7ea671ffa6218214becf2cd31705be04e8b762b03f91dab4d200cfd6b97af6a",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#undo_harm_edict"
+     ],
+     "from_cl": 5,
+     "set": {
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 10,
+        "on": "",
+        "duration": "concentration",
+        "origin": "model_v2",
+        "distance_ft_by_cl": [
+         [
+          1,
+          4,
+          10
+         ],
+         [
+          5,
+          10,
+          15
+         ],
+         [
+          11,
+          16,
+          20
+         ],
+         [
+          17,
+          20,
+          25
+         ]
+        ],
+        "follows_owner": true,
+        "triggers": [
+         {
+          "on": [
+           "hurt"
+          ],
+          "who": "any",
+          "per_round": true,
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "formula": "pb+key"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

@@ -643,19 +643,80 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 30,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:82",
-     "origin": "model_v2",
+     "centered_on_self": true,
      "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "cold"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "duration": "instant"
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "expires_on": "START_OF_HOLDER_NEXT_TURN"
+          },
+          {
+           "type": "mark",
+           "mark": "Fracture Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "written_winter_allies",
+       "who": "ally",
+       "name": "Palace of Written Winter: you and allies",
+       "rule": {
+        "terrain_immunity": {
+         "names": [
+          "mundane ice",
+          "frost lattice"
+         ]
+        },
+        "damage_resistances": [
+         "COLD"
+        ]
+       }
+      }
+     ],
      "move_through": {
-      "min_ft": 10,
+      "min_ft": 5,
       "inclusive": true,
       "who": "hostile",
       "effects": [
@@ -669,6 +730,13 @@
        }
       ]
      }
+    },
+    {
+     "type": "state",
+     "name": "written_winter",
+     "label": "Palace of Written Winter: two Fracture Responses a round",
+     "applies_to": "self",
+     "duration": "concentration"
     }
    ],
    "options": null,
@@ -701,7 +769,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "e60931ea7dbc68abafb109922ba9b6d1fbc0a690b68c3d69b59fa4f54078adb8"
+   "text_sha256": "e60931ea7dbc68abafb109922ba9b6d1fbc0a690b68c3d69b59fa4f54078adb8",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ice.tactical_reactions_lattice_manipulation#living_glacier_advance": {
    "effects": [
@@ -777,7 +846,7 @@
     {
      "type": "extra_targets",
      "count": "any",
-     "in_my_zone": true,
+     "in_my_zone": "beside",
      "range_ft": 60,
      "prefer": "all_hostile",
      "effects": [
@@ -868,23 +937,97 @@
     "text": "Up to PB enemies"
    },
    "text_sha256": "1413c30fd3581a4d321a89f63266e92597aeb3019792d9e29ac5c4504f498575",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_ICE_THE_WORLD_BECOMES_A_SINGLE_CRYSTAL": {
    "effects": [
     {
+     "type": "save",
+     "applies_to": "enemies_in_area",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "cold",
+        "piercing"
+       ],
+       "dice": {
+        "count": 15,
+        "sides": 10
+       },
+       "duration": "instant",
+       "ignore_resistance": true
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "petrified",
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "cold"
+       ],
+       "dice": {
+        "count": 5,
+        "sides": 10
+       },
+       "duration": "instant"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "halved": true,
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    },
+    {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 120,
-     "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:126",
-     "origin": "model_v2"
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Fracture Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "single_crystal",
+       "who": "hostile",
+       "name": "Frost Lattice",
+       "rule": {
+        "teleport_save": {
+         "ability": "CHA"
+        }
+       }
+      }
+     ]
     },
     {
      "type": "mark",
@@ -892,9 +1035,7 @@
      "applies_to": "enemies_in_area",
      "duration": {
       "kind": "one_minute"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:126",
-     "origin": "structure"
+     }
     }
    ],
    "options": null,
@@ -923,7 +1064,7 @@
      }
     ]
    ],
-   "use_limit": "once per long rest",
+   "use_limit": "once_per_long_rest",
    "duration": {
     "kind": "minutes",
     "amount": 1,
@@ -1027,41 +1168,99 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 30,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:89",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Deception",
-       "Stealth"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "stealth and deception checks"
+     "duration": "concentration",
+     "centered_on_self": true,
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "psychic"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "duration": "instant"
+          },
+          {
+           "type": "mark",
+           "mark": "False Premise",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           }
+          },
+          {
+           "type": "ongoing",
+           "condition": "false_court",
+           "applies_to": "target",
+           "duration": "concentration",
+           "rule": {
+            "check_mode": {
+             "Investigation": "DISADVANTAGE",
+             "Perception": "DISADVANTAGE"
+            }
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "on": [
+        "leave"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "false_court",
+         "applies_to": "target"
+        }
+       ]
       }
-     },
-     "type": "advantage",
-     "applies_to": "allies_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Stealth and Deception checks",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/37_illusion.md:89",
-     "origin": "model_v2"
+     ],
+     "inside": [
+      {
+       "id": "false_court_allies",
+       "who": "ally",
+       "name": "Court of False Premises: you and allies",
+       "rule": {
+        "check_mode": {
+         "Stealth": "ADVANTAGE",
+         "Deception": "ADVANTAGE"
+        }
+       },
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 2
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -1111,7 +1310,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "a7e197cf4d3c945181f8e2b8317314ccc050f36ccff1bcff2f3532e93c5e54bf"
+   "text_sha256": "a7e197cf4d3c945181f8e2b8317314ccc050f36ccff1bcff2f3532e93c5e54bf",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp": {
    "effects": [
@@ -1601,7 +1801,17 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     }
+     },
+     "free_use": [
+      {
+       "of": [
+        "Create Figment",
+        "Plant False Premise"
+       ],
+       "once": null,
+       "economy": "bonus_action"
+      }
+     ]
     },
     {
      "type": "immunity",
@@ -1613,6 +1823,18 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "roll_target": {
+      "kind": "incoming_attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "on": "attack rolls against you"
     }
    ],
    "options": null,
@@ -1678,9 +1900,38 @@
         "duration": {
          "kind": "until_start_of_your_next_turn"
         }
+       },
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "no_oa": true
        }
       ]
      }
+    }
+   ],
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An attack misses you",
+      "trigger_reading": {
+       "kind": "missed",
+       "where": {
+        "while": "sovereign_illusion_incarnation"
+       }
+      }
+     },
+     "free": true,
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 20
+      }
+     ]
     }
    ]
   },
@@ -1850,10 +2101,42 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "int",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": []
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "duration": "instant"
+      },
+      {
+       "type": "ongoing",
+       "condition": "phantom_prison",
+       "applies_to": "target",
+       "duration": "concentration",
+       "rule": {
+        "speed_zero": true
+       },
+       "repeat_save": {
+        "ability": "INT",
+        "when": "end"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      }
+     ]
     }
    ],
    "activation": {

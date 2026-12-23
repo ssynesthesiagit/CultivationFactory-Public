@@ -1035,7 +1035,7 @@
     "size_ft": 120,
     "centered_on_self": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#sky_fire_nerve_net": {
    "text_sha256": "37027dd2c24e59445e1fea1d40ddf86bbacddb510927108fb2c7d642b897571b",
@@ -1317,12 +1317,27 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
      "distance_ft": 30,
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:88",
-     "origin": "model_v2"
+     "name": "Court of Charged Paths",
+     "inside": [
+      {
+       "id": "charged_paths_allies",
+       "who": "ally",
+       "name": "Court of Charged Paths",
+       "rule": {
+        "ignore_difficult": true
+       },
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 15
+        }
+       ],
+       "reading": "Allies inside ignore Difficult Terrain and have +15 ft Speed."
+      }
+     ]
     },
     {
      "type": "rider_damage_state",
@@ -1336,6 +1351,61 @@
        "flat": 1,
        "resource_id": "resource:named.thunder_charge",
        "duration": "instant"
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "hostile",
+       "in_my_zone": true,
+       "sight": false,
+       "range_ft": 0,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Conductive",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "damage_type": "lightning",
+     "subject": "near court of charged paths",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "requires_mark": "Conductive",
+       "in_my_zone": true,
+       "exclude_first": true,
+       "sight": false,
+       "range_ft": 0,
+       "prefer": "hostile_or_decline",
+       "choice_name": "Arc",
+       "choice_prompt": "Court of Charged Paths: choose the Conductive enemy the lightning arcs to",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "damage_types": [
+          "lightning"
+         ]
+        }
+       ]
       }
      ]
     }
@@ -1363,7 +1433,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#current_beyond_the_skin": {
    "text_sha256": "01510f5a19989ae104ecdb129033330100163cc5209c9d6473b743a24116ec74",
@@ -1431,6 +1502,17 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
+     }
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "immortal_winter_crucible_body",
+     "condition_data": {
+      "rule": {
+       "ignore_difficult": true
+      },
+      "label": "Glacial Stride: walks over ice, water and snow"
      }
     }
    ],
@@ -1633,9 +1715,32 @@
    "use_limit": null,
    "cost": [],
    "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "Up to two 5-foot Foundation Spaces"
+    "shape": "cube",
+    "size_ft": 5,
+    "blocks_by_cl": [
+     [
+      1,
+      4,
+      2
+     ],
+     [
+      5,
+      9,
+      3
+     ],
+     [
+      10,
+      14,
+      4
+     ],
+     [
+      15,
+      20,
+      6
+     ]
+    ],
+    "placed": true,
+    "text": "Up to two 5-ft spaces (`3` CL 5, `4` CL 10, `6` CL 15)"
    },
    "range": {
     "kind": "feet",
@@ -1653,10 +1758,22 @@
    "effects": [
     {
      "type": "zone",
-     "difficult": "hostile"
+     "difficult": "hostile",
+     "duration": "one_minute",
+     "inside": [
+      {
+       "id": "set_foundation",
+       "who": "ally",
+       "name": "Foundation Space",
+       "rule": {
+        "ignore_difficult": true
+       },
+       "reading": "Allies in your Foundation Spaces ignore ordinary difficult terrain."
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -101,14 +101,16 @@ def test_nightmare_chain_ticks_at_turn_start_and_stops_on_repeat_save():
     assert _expressions(e)==['5d8']
 
 
-def test_nightmare_chains_success_only_makes_the_target_drowsy():
-    """No lasting tick on a success. The printed half of one tick is not typed: the engine has no half of a start-of-turn tick."""
+def test_nightmare_chains_success_makes_the_target_drowsy_for_half_of_one_tick():
+    """Half of one tick now, no lasting tick."""
     _,e,me,foe=_fight(CHAIN,dc=-40)
+    before=foe.current_hp
     _cast(e,'Nightmare Chain')
-    assert not _expressions(e) and _condition(foe,'drowsy')
+    assert before-foe.current_hp==_payloads(e,'DAMAGE_ROLLED')[0]['total']//2>0
+    assert _condition(foe,'drowsy')
     assert not _condition(foe,'nightmare_chain')
     e.end_turn()
-    assert not _expressions(e)
+    assert _expressions(e)==['5d8']
 
 
 def test_nightmare_glimpse_does_not_add_cultivation_level_to_damage():
@@ -142,7 +144,7 @@ def test_waking_world_incapacitates_until_the_end_of_turn_save():
     saves=len(_payloads(e,'SAVE_ROLLED'))
     e.end_turn()
     assert _expressions(e)==['15d10','4d10']
-    assert len(_payloads(e,'SAVE_ROLLED'))==saves
+    assert len(_payloads(e,'SAVE_ROLLED'))==saves+1  # the damage forces a repeat save
     foe.saving_throws['WIS']=100
     e.end_turn()
     assert e._effective_speed(foe)==30 and e._attack_mode(foe,me)=='NORMAL'

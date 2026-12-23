@@ -1895,54 +1895,91 @@
   },
   "tianxia.talent.metal.sovereign_metal_techniques#mountain_ore_dictate": {
    "text_sha256": "9b1a1ae98fec2686b1d2347e24d91a4b1bd69779db976cd85a6da1ced50cfb14",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "menu",
-     "id": "mountain_ore_dictate",
-     "name": "Mountain-Ore Dictate",
-     "label": "Raise the wall or crush the area",
-     "count": 1,
-     "cast_only": true,
-     "options": [
-      "Metal fortress wall",
-      "Collapsing iron pillars"
-     ],
-     "default": [
-      "Collapsing iron pillars"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:102"
+     "label": "Fortress Wall",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": false
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "wall": {
+        "blocks_movement": true,
+        "blocks_sight": true,
+        "height_ft": 10,
+        "length_ft": 60,
+        "thick_ft": 5,
+        "material": "metal",
+        "object": {
+         "ac": 18,
+         "hp": "25*cl",
+         "scope": "wall",
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ]
+        }
+       }
+      }
+     ]
     },
     {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "bludgeoning"
-       ],
-       "dice": {
-        "count": 11,
-        "sides": 10
+     "label": "Collapsing Pillars",
+     "area": {
+      "shape": "sphere",
+      "size_ft": 30,
+      "centered_on_self": false,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "625b4364dba02c5ac63a7ce502a17adaae52e09ec31ddb439bf3e6fb77b51f34": "hostile"
+       },
+       "cues": {
+        "enemy": false,
+        "allies": false,
+        "choice": false,
+        "in_area": false,
+        "self": false
        }
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "restrained",
-       "duration": "until_end_of_your_next_turn"
       }
-     ],
-     "on_success": [],
-     "applies_to": "enemies_in_area",
-     "menu": "mountain_ore_dictate",
-     "option": "Collapsing iron pillars",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:102"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "dice": {
+          "count": 11,
+          "sides": 10
+         }
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "restrained",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ],
+       "on_success": [],
+       "applies_to": "enemies_in_area"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1954,11 +1991,7 @@
     "kind": "feet",
     "feet": 120
    },
-   "area": {
-    "shape": "sphere",
-    "size_ft": 30,
-    "centered_on_self": false
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -1974,7 +2007,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.core_metal_supremacy#metal_body_formation": {
    "text_sha256": "f5f20d200be59123c94a16e70bbcf7e20ee6d086a42a933986c73af7d8de1232",

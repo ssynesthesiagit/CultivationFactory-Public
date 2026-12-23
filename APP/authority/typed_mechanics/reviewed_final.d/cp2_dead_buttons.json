@@ -39,24 +39,25 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
+     "applies_to": "enemies_in_area",
      "on_fail": [
       {
        "type": "damage",
        "applies_to": "target",
-       "damage_types": [
-        "force"
-       ],
        "dice": {
         "count": 14,
         "sides": 10
-       }
+       },
+       "damage_types": [
+        "force"
+       ],
+       "duration": "instant"
       },
       {
-       "type": "forced_movement",
+       "type": "directed_forced_movement",
        "applies_to": "target",
-       "flat": 30,
        "distance_ft": 30,
-       "direction": "away"
+       "optional_distance_ft": true
       },
       {
        "type": "deny_teleport",
@@ -69,8 +70,7 @@
        "type": "half_damage",
        "applies_to": "target"
       }
-     ],
-     "applies_to": "enemies_in_area"
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS"
@@ -314,22 +314,85 @@
    },
    "target": null,
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:86",
-   "effects": [
+   "effects": [],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
     {
-     "type": "damage",
-     "applies_to": "creatures_in_area",
-     "damage_types": [
-      "fire",
-      "bludgeoning"
-     ],
-     "dice": {
-      "count": 10,
-      "sides": 10
+     "label": "Fissure",
+     "range": {
+      "kind": "feet",
+      "feet": 90
      },
-     "harmful": true
+     "area": {
+      "shape": "line",
+      "size_ft": 40,
+      "width_ft": 10
+     },
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "damage_types": [
+        "fire",
+        "bludgeoning"
+       ],
+       "dice": {
+        "count": 10,
+        "sides": 10
+       },
+       "duration": "instant",
+       "harmful": true
+      },
+      {
+       "type": "save",
+       "applies_to": "enemies_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "duration": "instant"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Rupture an object",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "effects": [
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 10,
+        "sides": 10
+       },
+       "damage_types": [
+        "fire",
+        "bludgeoning"
+       ],
+       "ignore_threshold": true,
+       "ignore_resistance": true
+      }
+     ]
     }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   ]
   },
   "tianxia.talent.magma.cooling_crust_reaction_when_hit_1_cp": {
    "text_sha256": "b59afed8f93254223e106494421f32f184822b0dd053b78ef687dec142e653a2",
@@ -437,7 +500,9 @@
        }
       },
       {
-       "type": "deny_invisible",
+       "type": "exposed",
+       "benefits": "invisible",
+       "against": "anyone",
        "applies_to": "target",
        "duration": "one_minute"
       },
@@ -502,7 +567,9 @@
        }
       },
       {
-       "type": "deny_invisible",
+       "type": "exposed",
+       "benefits": "invisible",
+       "against": "anyone",
        "applies_to": "target",
        "duration": "until_end_of_its_next_turn"
       }

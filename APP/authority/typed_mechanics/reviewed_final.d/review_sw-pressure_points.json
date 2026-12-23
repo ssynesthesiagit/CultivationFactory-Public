@@ -7,7 +7,6 @@
      "type": "zone",
      "applies_to": "creatures_in_area",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:122",
      "triggers": [
       {
        "on": [
@@ -34,15 +33,13 @@
            "damage_types": [
             "psychic",
             "force"
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:122"
+           ]
           },
           {
            "type": "condition",
            "condition": "reaction_denied",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:122"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": []
@@ -71,8 +68,18 @@
           "force"
          ],
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:122",
          "origin": "reviewed"
+        },
+        {
+         "type": "speed",
+         "flat": -15,
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
        "requires_mark": "Pressure Point"
@@ -234,7 +241,33 @@
   "tianxia.talent.protection.sovereign_aegises_unbreakable_citadels#heaven_sheltering_aegis": {
    "effects": [
     {
-     "roll_target": null,
+     "type": "condition",
+     "condition": "heaven_sheltering_aegis",
+     "applies_to": "ally",
+     "duration": "one_minute"
+    },
+    {
+     "type": "ac_becomes",
+     "base": true,
+     "applies_to": "ally",
+     "formula": "save_dc",
+     "flat": 2,
+     "duration": "one_minute"
+    },
+    {
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [],
+      "abilities": [
+       "STR",
+       "DEX",
+       "CON",
+       "INT",
+       "WIS",
+       "CHA"
+      ]
+     },
      "type": "advantage",
      "applies_to": "ally",
      "flat": 0,
@@ -245,7 +278,6 @@
      "distance_ft": 0,
      "on": "saving throws",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:104",
      "origin": "model_v2"
     },
     {
@@ -300,7 +332,40 @@
    },
    "target": null,
    "text_sha256": "44ac6261830c7d288b87c3a1c6efb03b831aeecab4dc0e98d5dc107291c86459",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "use_limit": "once_per_long_rest",
+     "free": true,
+     "cost": [],
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "ally",
+       "keep": 1
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "ally",
+       "flat": 25
+      }
+     ],
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "ally_drop_to_zero",
+        "includes_self": true,
+        "where": {
+         "subject": "heaven_sheltering_aegis"
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.protection.the_wall_that_remains_after_heaven_breaks": {
    "effects": [
@@ -983,7 +1048,6 @@
      "distance_ft": 30,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:92",
      "origin": "model_v2",
      "follows_owner": true
     },
@@ -1028,7 +1092,99 @@
    },
    "target": null,
    "text_sha256": "9c9bc520b0d39baf0a11485d76859a03df73cc07e20b2a8008a5a5051267f663",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Second Vessel Strike",
+     "state": "puppet_theater",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "second_vessel_strike",
+       "name": "Second Vessel Strike",
+       "per": "turn"
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Tension Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         },
+         "origin": "structure"
+        }
+       ],
+       "on_miss": [],
+       "origin": "model_v2"
+      },
+      {
+       "type": "origin_choice",
+       "summon": "puppet_vessel",
+       "only": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.puppetry.self_marionette_method_vessel_body_refining": {
    "effects": [

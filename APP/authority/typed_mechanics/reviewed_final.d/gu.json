@@ -408,17 +408,17 @@
     "concentration": false
    },
    "target": {
-    "text": "1 Buried foe"
+    "text": "One Buried creature",
+    "requires_condition": "buried"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#mountain_crashing_suplex": {
    "text_sha256": "a36b8f536a658bd4a6e9d3e3abb377baf3919eeb2b0adddedba3f8a80103385e",
    "effects": [
     {
      "type": "release_grapple",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:70"
+     "applies_to": "target"
     },
     {
      "type": "damage",
@@ -440,7 +440,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:70",
      "origin": "model_v2",
      "dice_by_cl": [
       [
@@ -474,7 +473,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:70",
      "origin": "model_v2"
     },
     {
@@ -488,8 +486,20 @@
      "distance_ft": 10,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:70",
-     "origin": "model"
+     "origin": "model",
+     "on_collision": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "damage_types": [
+        "bludgeoning"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -519,7 +529,7 @@
     "requires_condition": "grappled"
    },
    "prerequisite": "CL 7+",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.brute.mountain_swing_throw_meridian_lever_reversal_terrain_trasher": {
    "text_sha256": "fa9039ae34761ee4ba3f1d7dff8edd0057c70c3826825a31ec7fbcda690c5321",
@@ -835,7 +845,34 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "SAND_BASE_GATHER_SAND"
+     ],
+     "from_cl": 5,
+     "options": [
+      {
+       "label": "Action",
+       "effects": []
+      },
+      {
+       "label": "Bonus Action (1 CP)",
+       "effects": [],
+       "economy": "bonus_action",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.dust_cultivator.feature.dust_cloud": {
    "text_sha256": "42415227c31dd01d6b55f68381a78ea03cfed037ebe71c76c5957006940ee071",

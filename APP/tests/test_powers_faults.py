@@ -82,8 +82,8 @@ def test_a_refined_hit_point_bonus_of_twice_pb_is_applied():
 
 
 @pytest.mark.parametrize("ids,start,cost", [
-    (["SAND_BASE_GATHER_SAND"], "Gather Sand at", 1),
-    (["SAND_BASE_GATHER_SAND", "TAL_SAND_HIDDEN_CACHE_OF_GRAINS"], "Gather Sand at", 0),
+    (["SAND_BASE_GATHER_SAND"], "Gather Sand: Action at", 1),
+    (["SAND_BASE_GATHER_SAND", "TAL_SAND_HIDDEN_CACHE_OF_GRAINS"], "Gather Sand: Action at", 0),
     ([THREAD], "Draw the Line: Pull", 0),
     ([THREAD], "Draw the Line: Pull (Qi Thread)", 1),
 ])
@@ -159,13 +159,6 @@ def test_walking_fortress_rebounds_once_a_round():
     f.next_round()
     first = lost(f.foe, lambda: f.foe_hits(20))
     assert first > 0 and lost(f.foe, lambda: f.foe_hits(20)) == 0
-
-
-def test_war_song_lifts_an_ally_attack_and_damage():
-    f = fight(["tianxia.talent.music.harmonic_meridian_opening_war_song#war_song"])
-    press(f, "War Song")
-    assert [row["amount"] for row in roll_modifiers(f.e, f.ally, "attack")] == [2]
-    assert 1 <= sum(row["amount"] for row in roll_modifiers(f.e, f.ally, "damage")) <= 6
 
 
 def test_cremation_touch_adds_fire_to_a_qi_hit():

@@ -206,10 +206,13 @@ def targets(ctx: Any, spec: dict[str, Any]) -> None:
 
 
 def zone_targets(ctx: Any, spec: dict[str, Any]) -> None:
-    """Select creatures inside this caster/source's actual active zone cells."""
-    cells = {(cell.x, cell.y) for zone in ctx.engine.state.zones.values()
-             if zone.active and zone.owner_id == ctx.actor.entity_id and zone.source_definition_id == ctx.source
-             for cell in zone.affected_cells}
+    """Select creatures inside this caster's own active areas of this ability (``area_source``: of another of its abilities)."""
+    from .gate2_engine import _areas_of
+
+    areas = _areas_of(ctx.engine, ctx.actor, spec["area_source"]) if spec.get("area_source") else [
+        zone for zone in ctx.engine.state.zones.values()
+        if zone.active and zone.owner_id == ctx.actor.entity_id and zone.source_definition_id == ctx.source]
+    cells = {(cell.x, cell.y) for zone in areas for cell in zone.affected_cells}
     pool = [actor for actor in ctx.engine.state.actors.values()
             if any(cell in cells for cell in ctx.engine._actor_cells(actor))]
     targets(replace(ctx, targets=pool, target=None), {"requires_visibility": False, **spec, "area_only": True})

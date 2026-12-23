@@ -110,7 +110,6 @@ ZONES=[
     ('tianxia.talent.magma.volcanic_control_siege_arts#lava_wall','Lava Wall',['4d8','2d8']),
     ('tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp','Molten Ground',['7d6']),
     ('tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption','Volcanic Eruption',['8d6','4d6']),
-    ('tianxia.talent.magma.sea_of_molten_heaven','Sea of Molten Heaven',['8d10','8d10']),
     ('tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades','Domain of Ten Thousand Blades',['5d8']),
     ('tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud','Iron Filings Cloud',['3d8']),
 ]
@@ -133,13 +132,17 @@ def test_zone_damage_waits_for_turn_start(key,prefix,dice):
         assert (4,7) in {(p.x,p.y) for p in zone.affected_cells}
 
 
-def test_world_breaking_eruption_bursts_at_once_and_keeps_erupting():
-    _,engine,_,foe=_fight('tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption')
-    _cast(engine,'World-Breaking Eruption')
+@pytest.mark.parametrize('key,name,later',[
+    ('tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption','World-Breaking Eruption',['8d8','5d8']),
+    ('tianxia.talent.magma.sea_of_molten_heaven','Sea of Molten Heaven',['8d10','8d10']),
+])
+def test_an_eruption_bursts_at_once_and_keeps_erupting(key,name,later):
+    _,engine,_,foe=_fight(key)
+    _cast(engine,name)
     burst=_damage(engine)
     assert burst and foe.current_hp<2000
     engine.end_turn()
-    assert _damage(engine)[len(burst):][:2]==['8d8','5d8']
+    assert _damage(engine)[len(burst):][:2]==later
 
 
 @pytest.mark.parametrize('key,prefix,cl,dice',[
@@ -267,11 +270,9 @@ def test_formation_extinguishing_edict_suppresses_a_non_secret_area_without_a_ch
     engine.state.zones[ward.zone_id]=ward
     _cast(engine,'Formation-Extinguishing Edict')
     assert not _rolls(engine,'CHECK:')
-    assert foe.current_hp==2000 and not _damage(engine)
-    assert ward.affected_cells==()
-    records=ward.trigger_profile.get('suppressed') or []
-    assert len(records)==1 and records[0]['all']==1
-    assert records[0]['until']
+    # Printed: the ward is shattered outright, and its collapse deals 10d10 Thunder around the core.
+    assert not any(zone.active for zone in engine.state.zones.values() if zone.zone_id==ward.zone_id)
+    assert 5<=2000-foe.current_hp<=100
 
 
 def test_magma_armor_resists_fire_without_global_immunity():

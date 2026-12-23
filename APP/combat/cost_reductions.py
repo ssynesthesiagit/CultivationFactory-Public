@@ -55,7 +55,12 @@ def reductions(actor: Any, totals: dict[str, int]) -> dict[str, int]:
 
 
 def apply(actor: Any, rows) -> tuple[tuple[str, int], ...]:
-    """``rows`` with every live temporary reduction taken off, in their original order."""
+    """``rows`` with every live temporary reduction taken off, in their original order. A creature under a rule
+    "no_cost_reduction" (Hollowed, a Void domain) pays them in full."""
+    from .typed_executor import condition_rules
+
+    if any(rule.get("no_cost_reduction") for rule in condition_rules(actor)):
+        return tuple(rows)
     totals: dict[str, int] = {}
     for resource_id, amount in rows:
         totals[resource_id] = totals.get(resource_id, 0) + amount

@@ -116,82 +116,83 @@
    },
    "effects": [
     {
-     "type": "ignore_difficult",
-     "applies_to": "allies_in_area",
+     "type": "zone",
+     "applies_to": "creatures_in_area",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:128",
-     "origin": "reviewed"
-    },
-    {
-     "ability": "str",
-     "applies_to": "enemies_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "deferred": true,
-     "distance_ft": 0,
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:129",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_fail": [
+     "triggers": [
       {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [
-        "bludgeoning"
+       "on": [
+        "enter",
+        "start"
        ],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:129",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "dice": {
-        "count": 8,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null,
-        "count_formula": null
-       },
-       "origin": "reviewed",
-       "type": "damage"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "restrained",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "until_start_of_target_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:129",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "reviewed",
-       "type": "condition"
-      },
-      {
-       "type": "mark",
-       "mark": "Burden Mark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_end_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:129",
-       "origin": "reviewed"
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 8,
+            "sides": 8
+           },
+           "damage_types": [
+            "bludgeoning"
+           ]
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "restrained",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          },
+          {
+           "type": "mark",
+           "mark": "Burden Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
       }
      ],
-     "on_success": [
+     "inside": [
       {
-       "type": "half_damage",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:129",
-       "origin": "reviewed"
+       "id": "valley_allies",
+       "who": "ally",
+       "name": "Valley That Receives the Army",
+       "rule": {
+        "ignore_difficult": true,
+        "cover": 2,
+        "damage_resistance_rules": [
+         {
+          "kind": "reduction",
+          "amount": "pb",
+          "damage_types": [
+           "BLUDGEONING",
+           "PIERCING",
+           "SLASHING"
+          ],
+          "once_per_round": true
+         }
+        ]
+       },
+       "reading": "Allies inside ignore all difficult terrain, have Half Cover, and once per round reduce Bludgeoning, Piercing or Slashing damage by its maker's Proficiency Bonus."
       }
-     ],
-     "type": "save"
+     ]
     }
    ],
    "options": [],
@@ -215,7 +216,8 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": true
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.culinary_cultivator.feature.thousand_person_commissary": {
    "text_sha256": "946e6478059c80484e3dfe09184e66e73ef5e6b71ff47da6334efc2a228c3345",

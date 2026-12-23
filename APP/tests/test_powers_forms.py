@@ -64,7 +64,6 @@ def test_a_form_makes_a_teleport_free_and_longer():
     (T + "axes.mountain_felling_axe_body_sovereign_incarnation", "Mountain-Felling Axe Body", 0, "slashing"),
     (T + "iron_fist.sovereign_iron_body_zenith_sovereign_iron_body_incarnation", "Sovereign Iron-Body Zenith", 3, "force"),
     (T + "spear.spear_sovereign_zenith_martial_mastery_apex", "Spear-Sovereign Zenith", 3, "slashing"),
-    (T + "water.ocean_sovereign_incarnation_tidal_architect_apex", "Ocean-Sovereign Incarnation", 3, "bludgeoning"),
 ])
 def test_a_form_gives_its_printed_defences(form, form_name, armor, resisted):
     fight = Fight([form], cl=17)

@@ -29,16 +29,20 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   answered_with   the owner answered this attack with one of these abilities
   hits            {"least": 2, "of": [...]}: the owner has hit this creature that often this turn, with these abilities;
                   "anyone": true: whoever they hit
+  natural         the die showed one of these ([1], [20])
   least           at least this much (CP paid, HP regained)
-  self, subject   a state each must be in, or several: the name of a condition (prone, dodging), hidden (when it attacked),
+  self, subject   a state each must be in, or several: the name of a condition (prone, dodging), hidden (when it attacked), obscured,
                   unmoved (this turn), shieldless, bloodied, below_half, wounded (below its maximum HP), pressed_us (it harmed,
                   moved or hampered the owner since the start of the owner's previous turn), hurt_team (it damaged the
                   owner or an ally since the owner's last turn ended), beside_ally (an ally of the owner is within 30 feet),
-                  marked (it bears a mark the owner placed), "near <area>" (in or beside an area of the owner of this name)
+                  marked (it bears a mark the owner placed), "inside <area>" / "near <area>" (in, or in or beside, an area
+                  of the owner of this name), "near 15 <area>" (within that many feet of it)
   actor           a state (as for self, subject) whoever did it must be in
   prepared        the owner holds a prepared attack of this name that waits for one of ``for`` (prepared_attack.py)
   kinds           creature kinds of the subject
-  while           only while the owner is in this named state (a "state" effect started it)
+  to              "actor": the effects go to whoever did it, not to whom it happened
+  while           only while the owner is in this named state (a "state" effect started it); unless: only while it is not
+  about           "actor": whoever did it is the subject: the line's limits and effects read that creature
   pool_below      {"resource_id": ..., "than": 1 or "pb" or "double_pb"}: the owner holds less than this of that resource
 """
 from __future__ import annotations
@@ -169,6 +173,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return all(_in_state(engine, owner, who, one) for one in state)
     if state == "hidden":
         return _was_hidden(engine, who)
+    if state == "obscured":
+        from .motion import obscured
+
+        return obscured(engine, who)
     if state == "unmoved":
         return not walked_ft(engine, who)
     if state == "wounded":
@@ -183,8 +191,13 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .typed_executor import bears_mark
 
         return bears_mark(who, owner.entity_id)
+    if state.startswith("inside "):
+        from . import zones
+
+        return any(zones._inside(engine, who, zone) for zone in zones.owned(engine, owner, state[7:]))
     if state.startswith("near "):
-        return near(engine, owner, who, state[5:])
+        feet, _, area = state[5:].partition(" ")
+        return near(engine, owner, who, area, int(feet)) if feet.isdigit() else near(engine, owner, who, state[5:])
     if state.startswith("repeatable "):  # "repeatable poisoned,diseased": one of them is held, with a saving throw to repeat
         from .save_adjustments import repeatable
 
@@ -231,6 +244,7 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
         if not waits(owner, line):
             return False
     return not (line.get("while") and not _holds_state(engine, owner, line["while"])
+                or line.get("unless") and _holds_state(engine, owner, line["unless"])
                 or line.get("own_turn") and engine.state.current_actor_id != owner.entity_id
                 or line.get("walked_ft") and walked_ft(engine, owner) < line["walked_ft"]
                 or line.get("self") and not _in_state(engine, owner, owner, line["self"]))
@@ -249,13 +263,28 @@ def _answered_with(engine: Any, owner: Any, attacker: Any, abilities: list[str])
     return False
 
 
-def near(engine: Any, owner: Any, who: Any, area: str) -> bool:
-    """In, or within 5 feet of, an area of the owner of this name."""
+def beside_own_zone(engine: Any, owner: Any, who: Any) -> bool:
+    """In, or within 5 feet of, any area of the owner."""
+    from . import zones
+
+    return _touches(engine, who, [zone for zone in zones.typed_zones(engine) if zone.owner_id == owner.entity_id])
+
+
+def near(engine: Any, owner: Any, who: Any, area: str, feet: int = 5) -> bool:
+    """In, or within this many feet of, an area of the owner of this name."""
+    from . import zones
+
+    return _touches(engine, who, zones.owned(engine, owner, area), feet)
+
+
+def _touches(engine: Any, who: Any, areas: list[Any], feet: int = 5) -> bool:
     from . import zones
 
     x, y, z = who.position.x, who.position.y, who.position.z
-    around = [who.position.model_copy(update={"x": x + dx, "y": y + dy, "z": z}) for dx in (0, -1, 1) for dy in (0, -1, 1)]
-    return any(zones._inside(engine, who, zone, at) for zone in zones.owned(engine, owner, area) for at in around)
+    reach = feet // engine.grid.square_size_ft
+    steps = range(-reach, reach + 1)
+    around = [who.position.model_copy(update={"x": x + dx, "y": y + dy, "z": z}) for dx in steps for dy in steps]
+    return any(zones._inside(engine, who, zone, at) for zone in areas for at in around)
 
 
 def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -> bool:
@@ -311,9 +340,11 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
             return False
     if "melee" in line and line["melee"] == bool(event.get("ranged")):
         return False
+    if line.get("natural") and event.get("natural") not in line["natural"]:
+        return False
     if line.get("least") and int(event.get("amount") or 0) < line["least"]:
         return False
-    if line.get("spent") and line["spent"] not in (event.get("spent") or ()):  # "paid": a resource id
+    if line.get("spent") and not {*([line["spent"]] if isinstance(line["spent"], str) else line["spent"])} & {*(event.get("spent") or ())}:  # "paid": a resource id, or any of several
         return False
     if line.get("to_zero") and event.get("left") != 0:  # "damage_reduced": nothing is left of the damage
         return False

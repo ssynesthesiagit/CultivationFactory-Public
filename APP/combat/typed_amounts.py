@@ -80,6 +80,10 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         return int(numbers.get('key_mod', 0)), None
     if name == 'half_trigger_damage':
         return min(int(trigger_damage or 0) // 2, 5 * int(numbers.get('cl', 1) or 1)), None
+    if name in {'trigger_damage', 'trigger_damage_to_cl_x10'}:
+        # damage that rebounds: all of it, or no more than ten times the Cultivation Level
+        cap = 10 * int(numbers.get('cl', 1) or 1) if name.endswith('x10') else int(trigger_damage or 0)
+        return min(int(trigger_damage or 0), cap), None
     if name.startswith('text:'):
         value, rest = text_formula(name[5:], numbers)
         if value is not None:

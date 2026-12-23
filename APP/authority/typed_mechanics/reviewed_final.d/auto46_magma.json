@@ -90,6 +90,75 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "size_change",
+     "size": "Large"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "volcano_body",
+     "condition_data": {
+      "burrow_speed_ft": 40,
+      "label": "Volcano-Sovereign: Burrow 40 feet"
+     }
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "area": {
+      "shape": "emanation",
+      "size_ft": 20
+     },
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "name": "Volcano-Sovereign Incarnation",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "damage_types": [
+            "fire",
+            "bludgeoning"
+           ]
+          },
+          {
+           "type": "rolled_burn",
+           "name": "Volcanic Burn",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_type": "fire",
+           "expires_on": "END_OF_HOLDER_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -130,6 +199,16 @@
       "dice": [
        6,
        10
+      ],
+      "on_hit": [
+       {
+        "type": "terrain_patch",
+        "terrain": "molten terrain",
+        "radius_ft": 10,
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
       ]
      }
     }

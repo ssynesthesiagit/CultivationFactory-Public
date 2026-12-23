@@ -256,6 +256,41 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 40,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "incense_body_of_the_vanishing_witness_subterfuge_mist",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "within_ft": 60,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Smoke Trace",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -547,7 +582,6 @@
         "force"
        ],
        "on_hit_bonus": null,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:116",
        "origin": "reviewed"
       },
       {
@@ -555,7 +589,6 @@
        "applies_to": "target",
        "ability": "con",
        "dc": "technique_save_dc",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:116",
        "origin": "reviewed",
        "on_fail": [
         {
@@ -569,29 +602,248 @@
          "distance_ft": 0,
          "on": "",
          "duration": "until_end_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:116",
          "origin": "reviewed"
         },
         {
          "type": "deny_teleport",
          "applies_to": "target",
-         "duration": "until_end_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:116",
+         "duration": "until_end_of_your_next_turn",
          "origin": "reviewed"
+        },
+        {
+         "type": "lose_concentration",
+         "applies_to": "target"
+        },
+        {
+         "type": "healing_reduction",
+         "applies_to": "target",
+         "amount": "none",
+         "duration": "until_end_of_your_next_turn"
         }
        ],
-       "on_success": []
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_end_of_your_next_turn"
+        },
+        {
+         "type": "affliction",
+         "applies_to": "target",
+         "menu": "arrow_shaken",
+         "name": "Shaken focus",
+         "duration": "until_end_of_your_next_turn",
+         "parts": {
+          "Shaken focus": {
+           "rule": {
+            "concentration_mode": "DISADVANTAGE"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "choose_effects",
+       "name": "Decisive Lines",
+       "count": 3,
+       "result": "was hit",
+       "options": [
+        {
+         "label": "Line Through the Hand",
+         "effects": [
+          {
+           "type": "drop_item",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Foot",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "held_fast",
+           "duration": "until_end_of_its_next_turn"
+          },
+          {
+           "type": "deny_teleport",
+           "applies_to": "target",
+           "duration": "until_end_of_next_turn",
+           "expires_on": "END_OF_HOLDER_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Breath",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "silenced",
+           "duration": "until_end_of_its_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Eye",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "blinded",
+           "duration": "until_end_of_its_next_turn"
+          },
+          {
+           "type": "deny_invisible",
+           "applies_to": "target",
+           "duration": "one_minute"
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Technique",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "harmful": true,
+           "select": "beneficial",
+           "count": "1",
+           "check": {
+            "name": "Cultivation Check"
+           },
+           "on_success": "end",
+           "on_failure": "none"
+          }
+         ]
+        }
+       ]
       }
      ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:116",
+     "on_miss": [
+      {
+       "type": "choose_effects",
+       "name": "Decisive Lines",
+       "count": 1,
+       "result": "was missed",
+       "options": [
+        {
+         "label": "Line Through the Hand",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "drop_item",
+             "applies_to": "target"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Foot",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "held_fast",
+             "duration": "until_end_of_its_next_turn"
+            },
+            {
+             "type": "deny_teleport",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_HOLDER_NEXT_TURN"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Breath",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "silenced",
+             "duration": "until_end_of_its_next_turn"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Eye",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "blinded",
+             "duration": "until_end_of_its_next_turn"
+            },
+            {
+             "type": "deny_invisible",
+             "applies_to": "target",
+             "duration": "one_minute"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Technique",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "harmful": true,
+           "select": "beneficial",
+           "count": "1",
+           "check": {
+            "name": "Cultivation Check"
+           },
+           "on_success": "end",
+           "on_failure": "none"
+          }
+         ]
+        }
+       ]
+      }
+     ],
      "origin": "reviewed"
     },
     {
      "type": "target_cover_ignored",
      "applies_to": "target",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:116",
      "origin": "reviewed"
     },
     {
@@ -601,7 +853,6 @@
       "piercing",
       "force"
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:116",
      "origin": "reviewed"
     },
     {
@@ -622,7 +873,6 @@
        "group": "attack"
       }
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:116",
      "origin": "reviewed"
     }
    ],
@@ -677,7 +927,8 @@
     "family": null,
     "kind": "ranged",
     "special_attack": false
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sound.bell_shell_guard_reaction_when_you_ally_within_30_ft_takes_thunder_damage_deafened_or_sonic_concentration_loss_1_cp_focus": {
    "effects": [
@@ -1719,6 +1970,63 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "gain_sense",
+     "sense": "blindsight",
+     "range_ft": 90
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.sound"
+     ],
+     "while": "sound_sovereign_form",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 10
+       },
+       "damage_types": [
+        "thunder"
+       ]
+      },
+      {
+       "type": "choose_effects",
+       "name": "Shatter its balance",
+       "applies_to": "target",
+       "count": 1,
+       "options": [
+        {
+         "label": "Knock it Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Push it 15 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 15,
+           "direction": "away"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -1749,7 +2057,7 @@
    "target": null,
    "text_sha256": "6178daa73ac8a9a765eac9008731ec91462d1b863fbf525fc2047d81abd7ce71",
    "name": "Sound-Sovereign Incarnation *(Resonance Apex — Grounded Bell)*",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

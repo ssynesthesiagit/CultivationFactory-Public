@@ -588,10 +588,10 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         direction = effect.get("direction")
         reference = {None: "away from you", "": "away from you", "away": "away from you",
                      "toward": "toward you", "toward_center": "toward the area's center",
-                     "away_center": "away from the area's center"}.get(direction)
+                     "away_center": "away from the area's center", "down": "toward the ground"}.get(direction)
         if reference is None:
             return ""  # Unknown direction has no faithful generated description.
-        verb = "pulled" if direction in ("toward", "toward_center") else "pushed"
+        verb = "pulled" if direction in ("toward", "toward_center", "down") else "pushed"
         return f"{who} is {verb} {distance} feet {reference}{_tail(when)}" if distance else ""
     if kind == "movement":
         distance = int(effect.get("distance_ft") or 0)

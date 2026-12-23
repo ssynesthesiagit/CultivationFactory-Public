@@ -13,8 +13,7 @@
      "condition": "blinded",
      "distance_ft": 0,
      "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:59",
+     "duration": "concentration",
      "origin": "model",
      "max_cl": 9
     }
@@ -35,12 +34,13 @@
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
    },
    "target": null,
-   "text_sha256": "1dccfdc99e5d40cf1844eea7245d1361a15def4fd48b212e5284d363457b660b"
+   "text_sha256": "1dccfdc99e5d40cf1844eea7245d1361a15def4fd48b212e5284d363457b660b",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#hosted_battle_form": {
    "effects": [
@@ -238,32 +238,20 @@
      "type": "attack",
      "attack_kind": "cultivation_ranged",
      "count": 1,
-     "object_target": "any",
      "on_hit": [
       {
        "type": "damage",
        "applies_to": "target",
        "dice": {
         "count": 1,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
+        "sides": 8
        },
-       "flat": 0,
-       "formula": "key_ability_modifier",
        "damage_types": [
         "radiant",
         "force",
         "cold"
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:34",
-       "origin": "model_v2",
+       "formula": "key_ability_modifier",
        "dice_by_cl": [
         [
          1,
@@ -292,17 +280,37 @@
        ]
       },
       {
-       "type": "mark",
+       "type": "if_marked",
        "mark": "Stellar Mark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:34"
+       "at": "hit",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "inherit_damage_type": true,
+         "once_per_turn": "star_glint",
+         "on_hit_bonus": null
+        }
+       ]
+      },
+      {
+       "type": "if_not_marked",
+       "mark": "Stellar Mark",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Stellar Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
       }
      ],
      "on_miss": [],
-     "origin": "model_v2"
+     "object_target": "any"
     }
    ],
    "options": null,
@@ -330,7 +338,8 @@
    },
    "text_sha256": "9af51857463539506a6e37ebdd7f6656fc5813a0dafcdfdcbb133bfc46183157",
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps#comet_spear": {
    "effects": [
@@ -490,7 +499,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:94",
        "origin": "model_v2",
        "dice_by_cl": [
         [
@@ -508,6 +516,24 @@
        ]
       },
       {
+       "type": "if_marked",
+       "mark": "Stellar Mark",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "radiant",
+          "force"
+         ]
+        }
+       ]
+      },
+      {
        "type": "condition",
        "applies_to": "target",
        "flat": 0,
@@ -518,7 +544,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:94",
        "origin": "model_v2"
       }
      ],
@@ -534,7 +559,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:94",
        "origin": "model_v2"
       }
      ],
@@ -780,25 +804,24 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
        "type": "ongoing",
        "condition": "star_name_seal",
        "applies_to": "target",
-       "rule": {
-        "no_teleport": true
-       },
-       "turn_start_effects": [],
        "duration": "concentration",
+       "rule": {
+        "no_teleport": true,
+        "no_invisible": true
+       },
        "repeat_save": {
         "ability": "CHA",
         "when": "end"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:117"
+       }
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_success": []
     }
    ],
    "options": null,
@@ -841,6 +864,7 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
        "type": "damage",
@@ -849,19 +873,32 @@
         "count": 18,
         "sides": 10
        },
-       "flat": 0,
-       "formula": "none",
        "damage_types": [
         "radiant",
         "force"
-       ]
+       ],
+       "duration": "instant"
+      },
+      {
+       "type": "mark",
+       "mark": "Stellar Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "concentration"
+       }
       },
       {
        "type": "ongoing",
        "condition": "named_constellation",
        "applies_to": "target",
+       "duration": "concentration",
        "rule": {
-        "no_teleport": true
+        "no_teleport": true,
+        "no_invisible": true,
+        "hiding_denied": [
+         "visual_concealment",
+         "sound_reliance"
+        ]
        },
        "turn_start_effects": [
         {
@@ -873,7 +910,8 @@
          },
          "damage_types": [
           "radiant"
-         ]
+         ],
+         "duration": "instant"
         },
         {
          "type": "damage",
@@ -884,20 +922,20 @@
          },
          "damage_types": [
           "force"
-         ]
+         ],
+         "duration": "instant"
         }
        ],
-       "duration": "one_minute",
        "repeat_save": {
         "ability": "CHA",
         "when": "end"
-       },
-       "mark": "Stellar Mark"
+       }
       }
      ],
      "on_success": [
       {
-       "type": "half_damage"
+       "type": "half_damage",
+       "applies_to": "target"
       }
      ]
     }
@@ -1157,7 +1195,20 @@
      "type": "state",
      "name": "star_sovereign_incarnation",
      "label": "Star-Sovereign Incarnation",
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "free_use": [
+      {
+       "of": [
+        "Starpath Step"
+       ],
+       "once": "turn",
+       "costless": true,
+       "keep_economy": true
+      }
+     ],
+     "range_for": {
+      "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp": 60
+     }
     }
    ],
    "options": null,
@@ -1190,7 +1241,7 @@
    },
    "target": null,
    "text_sha256": "73fb6accae0ab372b57aacb675c3ae1c3784a7a5768f3ebc586520d7cf3e1484",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1199,14 +1250,15 @@
      "while": "star_sovereign_incarnation",
      "strike": {
       "dice": [
-       6,
+       4,
        10
       ],
       "damage_types": [
        "radiant",
        "force",
        "cold"
-      ]
+      ],
+      "attacks": 2
      }
     }
    ]
@@ -1505,6 +1557,9 @@
      "type": "zone",
      "applies_to": "creatures_in_area",
      "duration": "concentration",
+     "holds_marks": [
+      "Stellar Mark"
+     ],
      "triggers": [
       {
        "on": [
@@ -1515,54 +1570,40 @@
        "effects": [
         {
          "type": "mark",
-         "applies_to": "target",
          "mark": "Stellar Mark",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115",
-         "origin": "reviewed",
+         "applies_to": "target",
          "duration": {
           "kind": "until_start_of_your_next_turn"
          }
         },
         {
          "type": "save",
-         "recipient_text": "When an enemy enters the area for the first time on a turn or starts its turn inside, it makes a Charisma saving throw.",
-         "applies_to": "enemies_in_area",
          "ability": "cha",
          "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
            "dice": {
             "count": 5,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
+            "sides": 8
            },
-           "flat": 0,
-           "formula": "none",
            "damage_types": [
             "radiant",
             "force",
             "cold"
            ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115",
-           "origin": "model_v2"
+           "duration": "instant"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "origin": "model_v2"
+           "applies_to": "target"
           }
          ],
-         "origin": "model_v2"
+         "recipient_text": "When an enemy enters the area for the first time on a turn or starts its turn inside, it makes a Charisma saving throw."
         }
        ]
       }
@@ -1592,15 +1633,31 @@
         }
        ],
        "reading": "Allies inside have +2 AC, Advantage on Perception checks and Advantage on saves against teleportation and displacement."
+      },
+      {
+       "id": "constellations_foes",
+       "who": "hostile",
+       "name": "World Beneath the Constellations",
+       "rule": {
+        "no_invisible": true
+       },
+       "reading": "Enemies inside cannot turn Invisible."
       }
      ]
+    },
+    {
+     "type": "mark",
+     "mark": "Stellar Mark",
+     "applies_to": "enemies_in_area",
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
     },
     {
      "type": "state",
      "name": "world_beneath_the_constellations",
      "label": "World Beneath the Constellations",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:115"
+     "duration": "concentration"
     }
    ],
    "options": null,
@@ -1636,7 +1693,7 @@
    },
    "target": null,
    "text_sha256": "a7eb1c62952aaf0720b23660bdabbe7fb960f562572c9b70f7690aea31692618",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sword.sovereign_sword_arts#myriad_sword_procession": {
    "effects": [
@@ -2301,6 +2358,38 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "sword_sovereign_incarnation",
+     "of": [
+      "SWORD_BASE_SWORD_IN_HAND"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "on_hit_bonus": null
+      },
+      {
+       "type": "mark",
+       "mark": "Sword Intent",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -2344,7 +2433,144 @@
    },
    "target": null,
    "text_sha256": "c2ff8b86c795c6947c695d17450a642c025088ea922e69d9c216a469561c1a27",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "SWORD_BASE_SWORD_BEYOND_HAND"
+     ],
+     "while": "sword_sovereign_incarnation",
+     "strike": {
+      "dice": [
+       6,
+       10
+      ],
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "attacks": 2,
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "Sword Intent",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "effects": [
+       {
+        "type": "ignore_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing",
+         "force"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "SWORD_BASE_SWORD_IN_HAND"
+     ],
+     "while": "sword_sovereign_incarnation",
+     "set": {
+      "effects": [
+       {
+        "type": "ignore_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing",
+         "force"
+        ]
+       },
+       {
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "ability": "none",
+          "applies_to": "target",
+          "condition": "none",
+          "damage_types": [
+           "slashing",
+           "force"
+          ],
+          "dice": {
+           "bonus": null,
+           "bonus_formula": null,
+           "count": 1,
+           "count_formula": null,
+           "sides": 8
+          },
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "on_hit_bonus": null,
+          "origin": "model_v2",
+          "type": "extra_damage"
+         },
+         {
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          },
+          "mark": "Sword Intent",
+          "type": "mark"
+         }
+        ],
+        "on_miss": [],
+        "origin": "model_v2",
+        "type": "attack"
+       }
+      ]
+     }
+    }
+   ],
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When a creature bearing your Sword Intent misses you",
+      "trigger_reading": {
+       "kind": "missed",
+       "requires_mark": "Sword Intent",
+       "where": {
+        "while": "sword_sovereign_incarnation"
+       }
+      }
+     },
+     "use_limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 10
+         },
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
+         "formula": "key_ability_modifier"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#life_severing_sword": {
    "effects": [],
@@ -3057,8 +3283,7 @@
      ],
      "default": [
       "River of Edges"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:85"
+     ]
     },
     {
      "type": "zone",
@@ -3125,11 +3350,19 @@
           }
          ],
          "reading": "Allies inside have Half Cover: +2 AC."
+        },
+        {
+         "id": "still_blade_edge",
+         "who": "ally",
+         "name": "Still Blade Court",
+         "rule": {
+          "cover_ignored": true
+         }
         }
        ]
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:85"
+     "name": "Sword Intent Manifestation"
     },
     {
      "type": "extra_damage",
@@ -3152,14 +3385,42 @@
       "trigger": "hit"
      },
      "menu": "sword_manifestation",
-     "option": "Still Blade Court",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:85"
+     "option": "Still Blade Court"
+    },
+    {
+     "type": "state",
+     "name": "still_blade_court",
+     "duration": "concentration",
+     "menu": "sword_manifestation",
+     "option": "Still Blade Court"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "enemy",
+     "on": "ally",
+     "melee": true,
+     "while": "still_blade_court",
+     "subject": "near sword intent manifestation",
+     "to": "actor",
+     "name": "Still Blade Court",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "slashing",
+        "force"
+       ]
+      }
+     ]
     }
    ],
    "modifier": null,
    "options": null,
    "text_sha256": "6e8656ef1b4644cf6cadbd5b856187bda11eb2993a43b46630e62e30205efcb2",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#iron_sword_body": {
    "activation": {

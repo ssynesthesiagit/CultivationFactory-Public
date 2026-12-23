@@ -5,143 +5,132 @@
    "text_sha256": "974c491c4a1658a6f9d3c4f715886764791f64b47f7b908423f57f17fb900a6a",
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "rider_targets",
+     "count": "pb",
+     "range_ft": 60,
+     "hostile_only": true,
+     "harmful": true,
+     "applies_to": "target",
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 11,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "force",
-        "bludgeoning"
-       ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-       "origin": "reviewed"
-      },
-      {
-       "type": "mark",
-       "applies_to": "target",
-       "mark": "Off-Rhythm",
-       "duration": {
-        "kind": "rounds",
-        "amount": 2
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-       "origin": "reviewed"
-      },
-      {
-       "type": "choose_effects",
-       "name": "Heaven Trips Over You",
-       "result": "failed its Wisdom saving throw",
-       "count": 3,
-       "options": [
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
         {
-         "label": "Knocked Prone",
-         "effects": [
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "condition": "prone",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-           "origin": "reviewed"
-          }
-         ]
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 11,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "force",
+          "bludgeoning"
+         ],
+         "duration": "instant",
+         "origin": "reviewed"
         },
         {
-         "label": "No Reactions",
-         "effects": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-           "origin": "reviewed"
-          }
-         ]
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Off-Rhythm",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         },
+         "origin": "reviewed"
         },
         {
-         "label": "Speed halved",
-         "effects": [
+         "type": "choose_effects",
+         "name": "Heaven Trips Over You",
+         "result": "failed its Wisdom saving throw",
+         "count": 3,
+         "options": [
           {
-           "type": "speed",
-           "applies_to": "target",
-           "halved": true,
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-           "origin": "reviewed"
-          }
-         ]
-        },
-        {
-         "label": "Disadvantage on its next turn's attacks",
-         "effects": [
-          {
-           "type": "disadvantage",
-           "applies_to": "target",
-           "roll_target": {
-            "kind": "attack",
-            "preview": {
-             "kind": "attack",
-             "group": "attack"
+           "label": "Knocked Prone",
+           "effects": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "prone",
+             "duration": "instant",
+             "origin": "reviewed"
             }
-           },
-           "on": "attack rolls",
-           "duration": "until_end_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-           "origin": "reviewed"
+           ]
+          },
+          {
+           "label": "No Reactions",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "origin": "reviewed"
+            }
+           ]
+          },
+          {
+           "label": "Speed halved",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "halved": true,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "origin": "reviewed"
+            }
+           ]
+          },
+          {
+           "label": "Disadvantage on its next turn's attacks",
+           "effects": [
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "attack",
+              "preview": {
+               "kind": "attack",
+               "group": "attack"
+              }
+             },
+             "on": "attack rolls",
+             "duration": "until_end_of_next_turn",
+             "origin": "reviewed"
+            }
+           ]
           }
          ]
         }
-       ]
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "origin": "reviewed"
+        },
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Off-Rhythm",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         },
+         "origin": "reviewed"
+        }
+       ],
+       "origin": "model_v2",
+       "applies_to": "target"
       }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "origin": "reviewed"
-      },
-      {
-       "type": "mark",
-       "applies_to": "target",
-       "mark": "Off-Rhythm",
-       "duration": {
-        "kind": "rounds",
-        "amount": 2
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-       "origin": "reviewed"
-      }
-     ],
-     "origin": "model_v2",
-     "applies_to": "enemies_in_area"
-    },
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 60,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:133",
-     "origin": "model_v2"
+     ]
     }
    ],
    "activation": {
@@ -150,26 +139,7 @@
     "source": "printed_action_type",
     "trigger": null
    },
-   "area": {
-    "centered_on_self": true,
-    "printed_recipient_seal": {
-     "chosen": false,
-     "cues": {
-      "allies": true,
-      "choice": false,
-      "enemy": true,
-      "in_area": false,
-      "self": false
-     },
-     "inclusive": false,
-     "other_creatures": false,
-     "payload_scopes": {
-      "ea855848679c606bbe35c32baa9f819e3a22452f5b8fa76246757898bcd6d4d7": "hostile"
-     }
-    },
-    "shape": "emanation",
-    "size_ft": 60
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -185,7 +155,11 @@
     "kind": "instant"
    },
    "min_cl": 15,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   }
   },
   "tianxia.subpath.qi.calamity_banner_cultivator.feature.calamity_court_field": {
    "text_sha256": "59182f665c730d84e0ec4cb8802a0d4e6310aff8ae32b2ecc5d40fbfb578c8d3",
@@ -1340,31 +1314,6 @@
    "text_sha256": "e4ae8fdb70be6dc7aba3d90cd643e337ffb8536a3a50ccac26c3adb524c74386",
    "effects": [
     {
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_end_of_turn",
-       "becomes": 0,
-       "origin": "reviewed",
-       "expires_on": "END_OF_CURRENT_TURN"
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2",
-     "applies_to": "enemies_in_area"
-    },
-    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "flat": 0,
@@ -1375,7 +1324,22 @@
      "distance_ft": 30,
      "on": "",
      "duration": "concentration",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "follows_owner": true,
+     "inside": [
+      {
+       "id": "distorted_stride",
+       "who": "hostile",
+       "name": "Distorted Stride",
+       "rule": {
+        "save_to_cross": {
+         "ability": "cha",
+         "way": "closer"
+        }
+       },
+       "reading": "A Charisma save to move closer to you."
+      }
+     ]
     },
     {
      "type": "state",
@@ -1464,7 +1428,22 @@
      "distance_ft": 60,
      "on": "",
      "duration": "concentration",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "follows_owner": true,
+     "inside": [
+      {
+       "id": "distorted_stride",
+       "who": "hostile",
+       "name": "Distorted Stride",
+       "rule": {
+        "save_to_cross": {
+         "ability": "cha",
+         "way": "closer"
+        }
+       },
+       "reading": "A Charisma save to move closer to you."
+      }
+     ]
     },
     {
      "type": "state",

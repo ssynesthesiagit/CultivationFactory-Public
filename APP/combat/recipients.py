@@ -7,6 +7,17 @@ from .relations import relation, ALLY, ENEMY
 from .read_queries import pure
 
 
+def _bears(engine, target, wanted):
+    """Whether a creature has the condition an action asks of its target; Bloodied and shadowed are read from where it stands."""
+    if wanted == 'condition:typed.bloodied':
+        from .effect_eligibility import is_bloodied
+        return is_bloodied(target)
+    if wanted == 'condition:typed.shadowed':
+        from .motion import obscured
+        return obscured(engine, target)
+    return engine._has_condition(target, wanted)
+
+
 @pure
 def allowed(engine, actor, target, action, *, allow_remembered=False):
     """Creature eligibility; candidate builders may explicitly bind a remembered aim.
@@ -54,9 +65,19 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
                        and (c.data or {}).get('allows_harming_source') is not True
                        for c in actor.conditions.values()):
         return reject('CHARMED', 'You cannot use this harmful action against the creature charming you.')
+    if harmful:
+        from .condition_requirements import condition_rules
+        reach = min((rule['target_within_ft'] for rule in condition_rules(actor) if 'target_within_ft' in rule), default=None)
+        if reach is not None and engine._distance_actor_to_actor(actor, target) > reach:
+            return reject('TARGET_RANGE', f'While held, you can affect only creatures within {reach} feet of you.')
     needs = action.parameters.get('target_requires_condition')
-    if needs and not any(engine._has_condition(target, one) for one in ([needs] if isinstance(needs, str) else needs)):
+    if needs and not any(_bears(engine, target, one) for one in ([needs] if isinstance(needs, str) else needs)):
         return reject('TARGET_CONDITION', 'The target does not have the effect required by this action.')
+    if action.parameters.get('target_mark_count'):
+        from .mark_limits import count
+        mark, number = action.parameters['typed']['target_requires_mark'], action.parameters['target_mark_count']
+        if count(engine, actor, target, mark) < number:
+            return reject('TARGET_CONDITION', f'The target must bear {number} of your {mark}s.')
     if action.parameters.get('needs_hold'):
         from .hold_position import hold_on
         held, wanted = hold_on(engine, actor, target), action.parameters['needs_hold']

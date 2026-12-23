@@ -35,7 +35,8 @@ NEUTRAL = "neutral"        # grey: a note for play, not a change to the creature
 # The three kinds of rule field, because "Advantage" means opposite things depending on who rolls.
 # Being set is itself the loss: no actions, Speed 0, no Reactions, halved healing and so on.
 # combat/effect_endings.py keeps its own list of the same names.
-_SELF_LOSS = ("speed_zero", "no_actions", "no_reactions", "no_dash", "no_teleport", "no_cp_regain",
+_SELF_LOSS = ("speed_zero", "no_actions", "no_reactions", "no_dash", "no_teleport", "teleport_save", "flight_disabled", "no_cp_regain",
+              "no_invisible", "hiding_denied", "immunity_as_resistance", "no_advantage_against_source",
               "no_cp_reactions", "cant_hear", "no_save_advantage", "no_disengage", "healing_halved")
 # Modes on the bearer's own rolls: Disadvantage (or an automatic failure) costs it, Advantage helps it.
 _SELF_MODE = ("attacks_have", "attacks_others_have", "save_mode", "check_mode", "save_against",

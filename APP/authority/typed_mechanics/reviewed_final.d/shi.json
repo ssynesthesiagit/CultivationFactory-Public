@@ -414,23 +414,12 @@
        "applies_to": "target",
        "dice": {
         "count": 2,
-        "count_formula": null,
-        "sides": 6,
-        "bonus": null,
-        "bonus_formula": null
+        "sides": 6
        },
-       "flat": 0,
-       "formula": "key_ability_modifier",
        "damage_types": [
         "bludgeoning"
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:51",
-       "origin": "model_v2",
+       "formula": "key_ability_modifier",
        "dice_by_cl": [
         [
          1,
@@ -457,10 +446,66 @@
          6
         ]
        ]
+      },
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "within_ft_of_first": 15,
+       "range_from_user": false,
+       "sight": false,
+       "prefer": "hostile_or_decline",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 1,
+            "sides": 6
+           },
+           "damage_types": [
+            "bludgeoning"
+           ],
+           "formula": "key_ability_modifier",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             6
+            ],
+            [
+             5,
+             9,
+             2,
+             6
+            ],
+            [
+             10,
+             14,
+             3,
+             6
+            ],
+            [
+             15,
+             20,
+             4,
+             6
+            ]
+           ]
+          }
+         ],
+         "on_miss": []
+        }
+       ]
       }
      ],
-     "on_miss": [],
-     "origin": "model_v2"
+     "on_miss": []
     }
    ],
    "options": null,

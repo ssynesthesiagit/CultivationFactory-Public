@@ -55,7 +55,7 @@ def _compiled(record_id: str, *, cl: int = 17) -> dict:
         f"{record_id} compiled to no action at CL{cl}, so it cannot be checked at the action level. "
         f"Diagnostics: {json.dumps(bundle.get('diagnostics'), default=str)}."
     )
-    return actions[0]
+    return next(action for action in actions if not action["display_name"].startswith("Command "))  # not a summon's own button
 
 
 def _typed(action: dict) -> dict:

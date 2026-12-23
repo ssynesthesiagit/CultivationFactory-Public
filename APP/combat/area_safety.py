@@ -586,6 +586,80 @@ def suppress_area_apply(ctx: Any, row: dict[str, Any]) -> None:
          "it does nothing there until then, though its own duration keeps running.")
 
 
+# ------------------------------------------------------------------------------------------------ dispelling darkness and illusion
+#     {"type": "end_areas", "kinds": ["darkness", "illusion"], "check": {"name": "Cultivation Check"}}
+# ends every magical area of those kinds that touches the ability's own area. The same row under a zone effect's
+# ``dispels`` keeps doing it for as long as that zone stands. ``spares_secret`` leaves a
+# Secret one alone.
+def _is_kind(engine: Any, zone: Any, wanted: Any) -> bool:
+    if "darkness" in wanted and (zone.trigger_profile.get("visual") or {}).get("darkness") and zones.scope(engine, zone) != "ordinary":
+        return True
+    return "illusion" in wanted and _aspect(engine, zone).endswith(".illusion")
+
+
+def _aspect(engine: Any, zone: Any) -> str:
+    action = engine.action_catalog.get(zone.source_definition_id)
+    return str((((getattr(action, "parameters", None) or {}).get("typed") or {}).get("aspect")) or "").lower()
+
+
+def _dispel(engine: Any, zone: Any) -> None:
+    """The area ends, and so does the Concentration that held it up."""
+    from . import concentration
+
+    owner = engine.state.actors.get(zone.owner_id)
+    for state in [owner.concentration, *(state for _, state in concentration.held(owner))] if owner else []:
+        if state is not None and state.zone_id == zone.zone_id:
+            concentration.end_copy(engine, owner, state.started_sequence, "DISPELLED")
+    zones.remove(engine, zone, "DISPELLED")
+
+
+def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = ()) -> list[str]:
+    """End what ``row`` names on ``cells``; the ids that withstood its check."""
+    from .observer_information import catalog_action, is_secret_inheritance
+    from .on_hit_data import roll_aspect
+
+    engine, here, check, held = ctx.engine, {(c.x, c.y) for c in cells}, row.get("check"), []
+    for zone in zones.typed_zones(engine):
+        if not _stored(engine, zone) or zone.zone_id in withstood or not _is_kind(engine, zone, row["kinds"]) \
+                or not any((c.x, c.y) in here for c in zone.affected_cells):
+            continue
+        secret = zones.scope(engine, zone) == "superior" or is_secret_inheritance(catalog_action(engine, zone.source_definition_id))
+        if secret and row.get("spares_secret"):
+            continue
+        dc = save_dc(engine, zone)
+        if check and roll_aspect(ctx, check["name"], dc).total < dc:
+            held.append(zone.zone_id)
+            continue
+        _dispel(engine, zone)
+        note(engine, ctx.source, ctx.actor, f"{ctx.action.display_name} dispels {_label(engine, zone)}.")
+    return held
+
+
+def end_areas(ctx: Any, row: dict[str, Any]) -> None:
+    from .action_geometry import point
+    from .typed_executor import area_cells
+
+    start = point(ctx.engine, ctx.actor)
+    aim = getattr(ctx.intent, "destination", None) or ctx.damage_cache.get("_checkpoint_aim") or start
+    _end_kinds(ctx, row, area_cells(ctx.engine, start, aim, ctx.typed["area"]))
+
+
+def standing_dispels(engine: Any) -> None:
+    """Each standing area with ``dispels`` ends what has come inside it. One that withstood the check is not asked again."""
+    from .typed_executor import Context
+
+    for zone in zones.typed_zones(engine):
+        row = zone.trigger_profile.get("dispels")
+        if not row or not zone.active:
+            continue
+        action = engine.action_catalog[zone.source_definition_id]
+        ctx = Context(engine, engine.state.actors[zone.owner_id], action, None, action.parameters["typed"], [])
+        held = _end_kinds(ctx, row, zone.affected_cells, row.get("withstood") or ())
+        if held:
+            zone.trigger_profile = {**zone.trigger_profile, "dispels": {**row, "withstood": [*(row.get("withstood") or ()), *held]}}
+            _save(engine, zone)
+
+
 # ------------------------------------------------------------------------------------------------ offering it
 def aim_at_any_square(action: Any, info: dict[str, Any]) -> Any:
     """An ability with a ``suppress_area`` row is aimed at a square in range and sight (gate4_engine any_cell candidates)."""
