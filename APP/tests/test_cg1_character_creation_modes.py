@@ -207,6 +207,11 @@ def snapshot(db):
     files={x.relative_to(db.settings.data_dir).as_posix():x.read_bytes() for x in db.settings.data_dir.rglob('*') if x.is_file() and x.name != db.settings.db_path.name and not x.name.endswith(('-wal','-shm')) and x.relative_to(db.settings.data_dir).parts[0] not in {'logs','backups','diagnostics'}}
     return rows,files
 
+def test_a_build_does_not_touch_the_story_that_is_being_played(tmp_path):
+    svc,_,db=make(tmp_path/'game'); (db.settings.data_dir/'story').mkdir(); (db.settings.data_dir/'story'/'world.db').write_bytes(b'open')
+    svc._snapshot_data(tmp_path/'copy',hash_tree=False)
+    assert (tmp_path/'copy'/db.settings.db_path.name).exists() and not (tmp_path/'copy'/'story').exists()
+
 def test_three_modes_real_two_scratch_parity_and_no_preview_mutation(tmp_path):
     ids=[]
     for mode in ('MANUAL_CHAT','STANDARD_API','AUTO_FINALIZE_WHEN_CLEAN'):

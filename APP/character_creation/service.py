@@ -19164,14 +19164,12 @@ class CharacterCreationExecutionService:
         ``backups/`` holds the pre-migration database copies (4.6 GB on the
         owner's machine next to a 2.1 GB live database).  Every scratch
         compile copied it into the service's tmpfs inside a 12 GB cgroup.
-        Nothing in a compile reads those backups; staging uses the same exclusion.
+        ``story/`` holds the Story's database, open in this same process:
+        reading the file here would drop the locks SQLite has on it, and the
+        next program to look at it could then throw its newest changes away.
+        Nothing in a compile reads either; staging uses the same exclusion.
         """
-        settings = self.db.settings
-        try:
-            relative = settings.backups_dir.resolve().relative_to(settings.data_dir.resolve())
-        except ValueError:
-            return frozenset()
-        return frozenset({relative.parts[0]}) if len(relative.parts) == 1 else frozenset()
+        return frozenset({"story", self.db.settings.backups_dir.name})
 
     def _snapshot_data(self, target: Path, *, hash_tree: bool = True) -> dict[str, str]:
         """Stage the live data root into ``target``.

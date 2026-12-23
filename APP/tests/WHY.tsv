@@ -70,7 +70,7 @@ APP/tests/test_candidate_gm_context.py	creation capture binds sealed candidate c
 APP/tests/test_carry.py	dropping gear lightens load and gates weapon attacks	APP/combat/carry.py:speed_limit
 APP/tests/test_cat3_p1r_persistence.py	clean character save, reopen, export and import	APP/project_store/service.py:export_project
 APP/tests/test_cat3_p1r_r2_r1_prerequisite_scope.py	talent prerequisites lock creation picks until met	APP/canonical_catalog/service.py:creator_projection_for_initial_creation
-APP/tests/test_cg1_character_creation_modes.py	three creation modes submit, reload and finalize cleanly	APP/character_creation/service.py:finalize
+APP/tests/test_cg1_character_creation_modes.py	three creation modes submit, reload and finalize cleanly; building a character leaves the Story's open database alone, so no saved progress is lost	APP/character_creation/service.py:finalize
 APP/tests/test_cg1_owner_resolution_finalization.py	owner decisions applied before creation finalize, never after	APP/character_creation/service.py:_apply_owner_resolutions
 APP/tests/test_character_follows_current_rules.py	a finished character shows a rule changed after it was made	APP/character_creation/production_release.py:refresh
 APP/tests/test_character_sheet_builder.py	point-buy budgets and catalog-backed sheet options at creation	APP/character_builder/service.py:create_project
