@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {setImmediate as tick} from 'node:timers/promises';
 import {fightSummaryHtml, summaryAutoOpen} from '../static/tabletop/fight-summary.js';
-import {economyPills} from '../static/tabletop/action-economy.js';
 import {createViewerStore} from '../static/tabletop/viewer-identity.js';
 import {renderFightSetup} from '../static/tabletop/fight-setup-prompt.js';
 import {Element, installDOM} from './objects_dom_stub.mjs';
@@ -432,7 +431,6 @@ test('identity changes close passive summary and seat dialogs without reopening 
 });
 
 const summaryBindings = {fightSummaryHtml,initials:() => '',TEAM_COLORS:['#fff'],tokenImage:() => null};
-const pipBindings = {pct:(current,maximum) => current/maximum*100,movementLeft:() => '30 ft',economyPills};
 
 test('a covered terminal fight preserves its one-time summary until the viewer is ready', async () => {
   const state = tableState([actor('own',OUT)]);
@@ -455,92 +453,6 @@ test('a covered terminal fight preserves its one-time summary until the viewer i
   h.document.querySelector('#ttSummary').close();
   await renderActionBar();
   assert.equal(h.document.querySelector('#ttSummary').open, false, 'automatic summary is still once per fight');
-});
-
-test('the mini sheet is cleared while covered and cannot be opened before confirmation', async () => {
-  const h = createTableHarness({boundIds:['own']});
-  const root = new Element('div');
-  root.className = 'tt-pip-root';
-  // Model the native textContent setter here, because the shared minimal DOM's
-  // plain text property deliberately does not model removal of child elements.
-  let text = '';
-  Object.defineProperty(root,'textContent',{get:() => text,set:value => {
-    text = String(value);root.replaceChildren();
-  }});
-  const pipDocument = {querySelector:selector => selector === '.tt-pip-root' ? root : null,
-    createElement:tag => new Element(tag)};
-  h.app.pip = {closed:false,document:pipDocument};
-  let requested = 0;
-  h.window.documentPictureInPicture = {requestWindow:() => {requested++;throw Error('must stay covered');}};
-  const {renderPip,openPip} = production(h,
-    ['renderPip','openPip','openFightSummary','fightSummaryOptions'], {...pipBindings,...summaryBindings});
-  h.app.selected.add('own');
-  renderPip();
-  assert.equal(root.querySelector('strong').textContent, 'own');
-  h.app.seatStatus = null;
-  h.renderTokens();
-  assert.equal(root.querySelector('strong'), null, 'cover synchronously removes prior fighter stats');
-  assert.match(root.textContent, /Choose My fighters/);
-  h.app.selected.add('own');
-  renderPip();
-  assert.equal(root.querySelector('strong'), null);
-  await openPip();
-  assert.equal(requested, 0);
-  assert.equal(h.document.querySelector('#ttViewerPicker').open, true);
-  h.app.seatStatus = {seats:{}};
-  h.renderTokens();
-  h.app.selected.add('own');
-  renderPip();
-  assert.equal(root.querySelector('strong').textContent, 'own');
-});
-
-test('the open mini sheet shows the live fight summary with or without a selected fighter', async () => {
-  const state = tableState([actor('own',OUT)]);
-  const h = createTableHarness({state,boundIds:['own']});
-  const root = new Element('div');
-  const pipDocument = {querySelector:selector => selector === '.tt-pip-root' ? root : null,
-    createElement:tag => new Element(tag)};
-  h.app.pip = {closed:false,document:pipDocument};
-  const {renderPip} = production(h,
-    ['renderPip','openFightSummary','fightSummaryOptions'], {...pipBindings,...summaryBindings});
-  h.app.selected.add('own');
-  renderPip();
-  assert.match(root.querySelector('p').textContent, /is acting/);
-
-  const summary = {actors:[{
-    entity_id:'own', display_name:'own', team:'team1', final_hp:10, maximum_hp:10, active:true,
-    metrics:{damage_dealt:{total:0}, damage_taken:{rolled:0,applied:0}, healing_done:0,
-      attacks:{hits:0,made:0}, saves_forced:{failed:0,total:0}, creatures_downed:[], times_downed:0, turns_taken:1},
-  }],limitations:['A recorded summary is available.']};
-  const dialog = h.document.querySelector('#ttSummary');
-  // Native dialogs start with open=false; the minimal DOM leaves it undefined
-  // until the first open/close. Establish that native default before observing.
-  dialog.close();
-  for (const selected of [true, false]) {
-    if (!selected) h.app.selected.clear();
-    state.presentation.terminal = true;
-    state.summary = summary;
-    renderPip();
-    assert.match(root.innerHTML, /recorded summary/);
-    assert.doesNotMatch(root.querySelector('p')?.textContent ?? '', /is acting/);
-    const button = root.querySelector('.tt-btn');
-    assert.equal(button?.textContent, 'Fight summary');
-    const stats = root.querySelector('.tt-sum-scroll');
-    assert.ok(stats);
-    renderPip();
-    assert.equal(root.querySelector('.tt-btn'), button, 'an unchanged refresh preserves button focus');
-    assert.equal(root.querySelector('.tt-sum-scroll'), stats, 'an unchanged refresh preserves stats scroll');
-    assert.equal(dialog.open, false);
-    await button.click();
-    assert.equal(dialog.open, true);
-    dialog.close();
-
-    state.presentation.terminal = false;
-    delete state.summary;
-    renderPip();
-    assert.equal(root.querySelector('.tt-sum-scroll'), null);
-    assert.equal(root.querySelector('.tt-btn'), null);
-  }
 });
 
 test('the complete production table binds b, replaces private facts on rebinding, and clears them for GM', async () => {

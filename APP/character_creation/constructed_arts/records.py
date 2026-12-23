@@ -375,6 +375,27 @@ def immortal_art_record_text(art: Mapping[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def immortal_art_player_display(art: Mapping[str, Any]) -> dict[str, str]:
+    """What a player reads: when it is used, its own cost, the ability it refines and what each Factor adds.
+
+    ``immortal_art_record_text`` is the full construction record; hashes, paths and forging steps stay there."""
+    action, source = art["action_surface"], art["source"]
+    application = action.get("factor_application") or {}
+    use = f"{action['activation']}, {art['activation_cp']} {action.get('resource_name') or 'CP'}"
+    aspect = art["dao_aspect"]["display_name"]
+    factors = " and ".join(factor["display_name"] for factor in art["factors"])
+    short = f"{source['display_name']} refined with {aspect}: {factors}. {use}."
+    lines = [use, f"This cost replaces the one printed for {source['display_name']}.", "", source["published_text"].strip()]
+    for factor in art["factors"]:
+        lines += ["", f"### {aspect}: {factor['display_name']}"]
+        refinement = (application.get("effective_effect") or {}).get("factor_refinement")
+        if factor["factor_id"] == application.get("factor_id") and refinement:
+            lines += [f"- {key.replace('_', ' ').capitalize().replace(' hp', ' HP')}: {value}" for key, value in refinement.items()]
+        else:
+            lines.append(factor["mechanical_chassis"].strip())
+    return {"short_description": short, "full_description": "\n".join(lines)}
+
+
 def build_immortal_art_record(art: Mapping[str, Any]) -> dict[str, Any]:
     """Build one authenticated catalog record for a typed Immortal Art."""
     if not isinstance(art, Mapping) or art.get("schema") != IMMORTAL_ART_SCHEMA:
@@ -770,9 +791,8 @@ def _rebuilt_art_display(record: Mapping[str, Any], projected_kind: str | None) 
     """
     if projected_kind is not None:
         if projected_kind == IMMORTAL_ART_KIND:
-            text = immortal_art_record_text(record)
-            short = text[:500]
-        elif projected_kind == "forged_technique":
+            return {"display_projection": immortal_art_player_display(record)}
+        if projected_kind == "forged_technique":
             from .forged_technique import render_forged_technique_fields
 
             text = forged_technique_record_text({**record, **render_forged_technique_fields(record)})
@@ -791,7 +811,8 @@ def _rebuilt_art_display(record: Mapping[str, Any], projected_kind: str | None) 
         technique = contract["technique"]
         rebuilt = build_forged_technique_record({**technique, **render_forged_technique_fields(technique)})
     elif kind == IMMORTAL_ART_KIND:
-        rebuilt = build_immortal_art_record(contract["art"])
+        display = immortal_art_player_display(contract["art"])
+        return {"summary": display["short_description"], "display_projection": display}
     elif kind == STARTING_KIT_KIND:
         rebuilt = build_starting_kit_record(contract["kit"])
     else:  # Authenticated Manual or Recorded Art.

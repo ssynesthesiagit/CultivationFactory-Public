@@ -4,7 +4,6 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {fightSummaryHtml, idLabel, summaryAutoOpen} from '../static/tabletop/fight-summary.js';
 import {resolveViewerIdentity} from '../static/tabletop/viewer-identity.js';
-import {bindPress} from '../static/tabletop/kept-bar.js?v=speedreuse2-3';
 
 const metrics = (over = {}) => ({damage_dealt: {total: 0, by_type: {}}, damage_taken: {rolled: 0, applied: 0, hp_damage: 0, temporary_hp_absorbed: 0},
   healing_done: 0, healing_received: 0, temporary_hp_granted: 0, attacks: {made: 0, hits: 0, misses: 0, critical_hits: 0, concealment_misses: 0},
@@ -83,7 +82,7 @@ test('a departed summon leading a highlight keeps its recorded name, never an id
 function table(state, {viewer = null} = {}) {
   const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
   const from = source.indexOf('function openFightSummary()');
-  const to = source.indexOf('\n}', source.indexOf('async function renderActionBar(')) + 2;
+  const to = source.indexOf('\n}', source.indexOf('function renderActionBar(')) + 2;
   const el = () => ({listeners: {}, textContent: '', addEventListener(type, fn) { this.listeners[type] = fn; }});
   const bar = {html: '', parts: {}, set innerHTML(value) { this.html = value; this.parts = {}; }, get innerHTML() { return this.html; },
     querySelector(selector) { return (this.parts[selector] ||= el()); }};
@@ -95,10 +94,10 @@ function table(state, {viewer = null} = {}) {
   const actors = () => app.state.presentation.actors.filter(actor => actor.summon_status !== 'gone');
   // Summary wording/open-once behavior is exercised with an explicit GM view.
   const currentViewer = viewer || (() => resolveViewerIdentity({version:1,role:'gm',actor_ids:[]},[],{seats:{}}));
-  const fns = new Function('$', 'app', 'presentation', 'actorById', 'tokenImage', 'initials', 'TEAM_COLORS', 'openLobby', 'fightSummaryHtml', 'summaryAutoOpen', 'currentViewer', 'bindPress', 'createProviderList',
+  const fns = new Function('$', 'app', 'presentation', 'actorById', 'tokenImage', 'initials', 'TEAM_COLORS', 'openLobby', 'fightSummaryHtml', 'summaryAutoOpen', 'currentViewer', 'createProviderList',
     source.slice(from, to) + '\nreturn {openFightSummary, renderActionBar, maybeOpenFightSummary};')(
     $, app, presentation, id => actors().find(actor => actor.entity_id === id), actor => actor.portrait || null, n => n.slice(0, 2), ['red', 'blue'],
-    () => {}, fightSummaryHtml, summaryAutoOpen, currentViewer, bindPress,
+    () => {}, fightSummaryHtml, summaryAutoOpen, currentViewer,
     // The extracted span also declares the setup model list (provider-list.js, SEATLIST1); it is
     // inert here because the summary tests never open the fight builder.
     () => ({state: {unavailable: false}, load: async () => ({})}));

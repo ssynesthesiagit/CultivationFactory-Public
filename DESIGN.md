@@ -92,16 +92,24 @@ Text never sits on a drawing. A new look needs its own `--cf-scene`, `--cf-rule`
 ## Showing a character in a fight
 
 One set of rules for every place that shows a character's abilities. `entries.js` reads the server's buttons,
-`character-sheet.js` draws them, `sheet-tips.js` holds the words of the cards.
+`character-sheet.js` draws them, `live-state.js` reads the creature's state in the fight, `sheet-tips.js` holds the words of the cards.
 
 - **Name:** the server's label. One ability is one entry; its ways (thrown, longer reach, an added Talent) are buttons
   inside it, and copies of one weapon are one entry marked ×2.
-- **Order:** Attacks, Actions, Bonus Actions, Reactions, No action, Combos. Inside a section the server's order, the actions
-  everybody has last. On the character's turn what can be used stands first; the rest waits in one closed line per section.
+- **Versions:** an ability with several choices that can each be improved (a Wind Lash with an added Talent) asks for the version
+  first, in one list on its card; the choices and the numbers below follow it. An improvement that stays set is one switch for the
+  whole ability, never one per choice.
+- **Order:** Attacks, Actions, Bonus Actions, Reactions, No action, Combos. Inside a section the server's order
+  (`_button_rank` in combat/tabletop.py): Attacks start with the weapon the character starts a fight holding, then its own strikes,
+  then weapons to draw, Unarmed Strike, improvised weapons; elsewhere the character's own abilities, then what everybody can do. On the character's turn what can be used stands first; the rest waits in one closed line per section.
+  A weapon that can only be drawn or stowed, or an ability whose options alone can still change, waits there too.
 - **Facts:** to hit, save, damage, range, area, attacks, cost, always in that order. The action type is written only where
   the section does not already say it.
+- **Automation:** a card says "Not automated" only when the table runs nothing of the ability. Which lines of the others are
+  skipped stands in the hover card.
 - **Action types:** Action, Bonus Action, Reaction, No action, Free, Move. No other words for them.
-- **Uses left:** numbers, as "2/3" on the resource and "1 of 2 attacks left" on the attack.
+- **Uses left:** numbers, as "2/3" on the resource and "1 of 2 attacks left" on the attack. The turn strip shows what is left of the
+  turn; between turns it shows the Reaction alone.
 - **Greyed:** only when the ability cannot be used now, and then its reason is written on it or on the line that holds
   it. The server's reason first; then "already used this turn"; then "press it to see why". On another creature's turn
   nothing is greyed one by one: the turn strip says it once.
@@ -109,6 +117,12 @@ One set of rules for every place that shows a character's abilities. `entries.js
 - **Hover card:** the ability's one rules card from the game's data, with the reason on top when it is greyed. Hover, keyboard
   focus and, on touch, the small "i" open the same card.
 - **A change redraws only what it changed.**
+- **On the table** the bar under the board, the panel of the chosen creature and the pop-out are the same sheet; items keep their own
+  panel. Moving, aiming and heights belong to the table and stand beside the turn strip.
+- **On a phone** (`/play`) nothing covers the map while a square or a target is asked: the sheet and the questions stand
+  under it, and what can be tapped is lit on it. In a question the answers stand above the long rules text.
+- **Outside a fight** the Character Sheets page and the builder show the same page (`/tabletop/sheet`) in a frame. What a
+  character is made of stands on it; only the Game Master notes, saving and exports are beside it.
 
 ## The Story
 

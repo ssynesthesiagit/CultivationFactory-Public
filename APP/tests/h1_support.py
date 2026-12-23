@@ -108,7 +108,8 @@ def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=
     if name:
         identity["name"] = name
     out = {
-        "identity": identity,
+        "identity": identity, "equipment": [kit] if kit else [],
+        "selected_record_sections": {}, "advancement_history": {"levels": []},
         "ability_scores_and_statistics": {
             "abilities": [{"ability": a, "score": score, "modifier": modifier} for a in ("STR", "DEX", "CON", "INT", "WIS", "CHA")],
             "primary_resource": {"name": primary, "maximum": 30}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 60},
@@ -118,8 +119,6 @@ def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=
     if aspects:
         bases = [k for k, m in mods.items() if m.get("aspect_id") in aspects and m.get("kind") == "base_ability"]
         out["aspects_and_talents"] = {"aspect_record_ids": aspects, "learned_talent_record_ids": talents, "automatic_aspect_component_record_ids": bases}
-    if kit:
-        out["equipment"] = [kit]
     if insights:
         out.setdefault("aspects_and_talents", {})["cultivation_insight_record_ids"] = insights
     if features:

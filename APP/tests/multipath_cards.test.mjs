@@ -1,4 +1,4 @@
-// SOL197: real card and sheet renderers, without a browser or network.
+// SOL197: real card renderers, without a browser or network.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -40,32 +40,6 @@ test("fighter picker displays and searches second Subpath; single Path is unchan
   assert.equal(describe(row), `CL 10 · ${summary}`);
   assert.ok(matchesQuery(row, "goruden"));
   assert.equal(describe({...row, path_summary: null}), "CL 10 · Spirit Awakening · Soulstring Dancer");
-});
-
-test("real owner sheet header uses the server summary once", () => {
-  // Minimal synthetic snapshot: only the fields the sheet view model reads for
-  // the header, with invented values. The GM scratch fixture is not shipped
-  // publicly, and this header test asserts none of its record sections.
-  const snapshot = {
-    identity: {display_name: "Fixture Traveller", cultivation_level: 10, path: "Spirit Awakening",
-      species: "Human", proficiency_bonus: 3},
-    ability_scores_and_statistics: {abilities: [], skills: []},
-    background_and_origin: {},
-    path_and_subpath: {paths: [{path_id: "fixture-path", display_name: "Spirit Awakening"}],
-      subpaths: [{owning_path_id: "fixture-path", name: "Soulstring Dancer"}]},
-    aspects_and_talents: {aspect_record_ids: [], learned_talent_record_ids: [],
-      cultivation_insight_record_ids: [], automatic_aspect_component_record_ids: []},
-    method: {display_name: "Fixture Method"},
-    foundation: {display_name: "Fixture Foundation"},
-    owner_facing_action_feature_index: [],
-    selected_record_sections: {},
-    advancement_history: {levels: []},
-  };
-  sandbox.renderOwnerSheet({project_id: "sol197", name: "Two Paths", identity: {name: "Two Paths", current_cl: 10},
-    path_summary: summary, owner_character_sheet: snapshot, sections: {}, readiness: {}, gm_export: {available: false}});
-  const pills = descendants(registry.get("ownerCharacterSheet")).filter(n => n.className === "gm-pill gm-path-summary");
-  assert.equal(pills.length, 1);
-  assert.equal(pills[0].textContent, summary);
 });
 
 test("Aspect explanation shows the printed opening and then every automatic ability", () => {

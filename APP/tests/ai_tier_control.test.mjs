@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {installDOM} from './objects_dom_stub.mjs';
+import {h} from '../static/tabletop/dom.js';
 
 const source = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
 const start = source.indexOf('function renderInspector() {');
@@ -22,16 +23,16 @@ test('clicking TRICKY preserves stored API_AUTO, not a display label', async () 
   const noop = () => {};
   const bindings = {
     app, document, $: selector => document.querySelector(selector),
-    TianxiaSheetViewModel: {armorBreakdown: () => '', armorCard: () => ({})},
-    sheetFor: async () => null,
+    h, loadedSheet: () => null, NO_SHEET: {}, liveOf: row => row,
+    createVitals: () => ({numbers: h('div'), state: h('div'), update: noop}), createPips: () => ({node: h('div'), update: noop}),
     renderInformation: noop, currentViewer: () => ({status: 'gm'}), actors: () => [actor],
-    isOwnedActor: () => true, hoverCard: {isOpen: false}, actorById: () => actor,
+    isOwnedActor: () => true, actorById: () => actor,
     projectOf: () => null, teamIndex: () => 0, TEAM_COLORS: ['red'], initials: () => 'M',
-    pct: () => 100, concentrationCard: () => '', unseenByViewers: () => false,
-    economyPills: () => '', shownCondition: () => false, playedByHtml: () => '',
+    concentrationCard: () => '', unseenByViewers: () => false,
+    playedByHtml: () => '',
     modelOwner: () => 'model-seat', providerLabel: () => 'Model', escapeHtml: String,
     openSeatLog: noop,
-    movementLeft: () => '', flightText: () => '', board: {}, playedByWord: () => 'a model',
+    board: {}, playedByWord: () => 'a model',
     isManualActor: () => false, controlOf: () => 'MODEL', presentation: () => ({terminal: false}),
     enc: encodeURIComponent, refresh: async () => { refreshes++; }, toast: text => notices.push(text),
     api: async (path, options) => {

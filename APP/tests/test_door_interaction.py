@@ -161,11 +161,6 @@ def test_door_free_group_carries_object_target_kind_for_the_bar(tmp_path):
     state = table.state(session.match_id)
     group = next(row for row in state['menu']['actions'] if row['source_definition_id'] == 'system:door.open.free')
     assert group['target_kind'] == 'OBJECT'
-    node = shutil.which('node')
-    assert node, 'Node.js is required for the action bar regression'
-    result = subprocess.run([node, '--test', str(ROOT / 'static/tabletop/interact-group.test.mjs')],
-                            cwd=ROOT, text=True, capture_output=True, check=False)
-    assert result.returncode == 0, result.stdout + result.stderr
 
 
 @pytest.mark.parametrize('flag,word', [('door_locked', 'Locked'), ('door_jammed', 'Stuck')])

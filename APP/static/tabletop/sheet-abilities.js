@@ -1,6 +1,6 @@
 // The Abilities tab: everything the character has, each listed once, with its rules and how the table handles it.
-import {idName} from "./entries.js?v=onesheet1";
-import {actionCardModel, cleanRules, renderReadableRules, renderTipCard, ruleSummary} from "./rules.js?v=onesheet1";
+import {idName} from "./entries.js?v=onesheet4";
+import {actionCardModel, cleanRules, renderReadableRules, renderTipCard, ruleSummary} from "./rules.js?v=onesheet4";
 import {layoutText} from "./presentation.js?v=mmx104r2";
 
 const STATUS = {
@@ -36,7 +36,7 @@ export function initAbilities({h, $, press, sheet, view, ...page}) {
 
   // The library's own groups, then what the character has that the library does not name.
   function read() {
-    const {library, features = {}} = sheet();
+    const {library, choices, features = {}} = sheet();
     groups = library.groups.flatMap(g => g.aspects
       ? g.aspects.map(a => ({title: a.id ? `${a.name} Aspect` : a.name, about: a.text, items: a.entries.map(item => ({...item}))}))
       : [{title: g.title, items: g.entries.map(item => ({...item}))}]);
@@ -63,6 +63,9 @@ export function initAbilities({h, $, press, sheet, view, ...page}) {
       item.changes = row.status !== "applied" ? row.not_automated_targets?.length ? `Changes ${row.not_automated_targets.join(", ")} (not automated yet).` : row.status === "no matching ability" ? "You do not have the ability it changes." : "Nothing it adds is automated yet."
         : row.applied?.length ? `Always part of ${row.applied.join(", ")}.` : `A choice under ${(row.targets || []).join(", ")}.`;
     }
+    // A lasting choice reads in the ability's own name line.
+    for (const row of choices.made) if (byId.has(row.id)) byId.get(row.id).picked = row.picked;
+    for (const row of choices.open) if (byId.has(row.id)) byId.get(row.id).picked = "not chosen yet";
     if (others.length) groups.push({title: "Also on this character", items: others});
   }
 
@@ -93,8 +96,8 @@ export function initAbilities({h, $, press, sheet, view, ...page}) {
 
   function row(item) {
     const [label, about] = STATUS[item.status] || STATUS.info;
-    item.find = words([item.name, item.kind, item.economy, cleanRules(item.summary), cleanRules(item.text)].join(" "));
-    return fold(h("details", {class: "ability"}, h("summary", null, h("b", null, item.name),
+    item.find = words([item.name, item.picked, item.kind, item.economy, cleanRules(item.summary), cleanRules(item.text)].join(" "));
+    return fold(h("details", {class: "ability"}, h("summary", null, h("b", null, item.name, item.picked && `: ${item.picked}`),
       h("span", {class: "muted"}, [item.kind, item.economy, item.cl && `CL ${item.cl}`].filter(Boolean).join(", ")),
       h("span", {class: `status is-${item.status}`, title: about}, label),
       h("span", {class: "ability-line"}, abilityLine(item)))),

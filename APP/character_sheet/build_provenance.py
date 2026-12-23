@@ -4,7 +4,6 @@ Pure acquisition instructions belong in build provenance. Mixed training rows
 with ongoing benefits remain abilities; downtime designations remain reference
 rules. Classification uses printed prose, never an ability ID.
 """
-from copy import deepcopy
 import re
 
 
@@ -50,7 +49,7 @@ def component_purpose(row):
 
 
 def present_build_provenance(snapshot):
-    """Copy only when needed; retain source rows and all signed identities unchanged.
+    """Copy only the lists it changes; retain source rows and all signed identities unchanged.
 
     Acquisitions are already resolved by the Stage 2 causal grant pipeline. This
     display projection keeps their instructions inspectable without claiming the
@@ -67,13 +66,13 @@ def present_build_provenance(snapshot):
         if purpose == "ability":
             kept.append(row)
             continue
-        (moved if purpose == "build" else references).append(deepcopy(row))
+        (moved if purpose == "build" else references).append(row)
     if not moved and not references:
         return snapshot
-    out = deepcopy(snapshot)
-    out["selected_record_sections"]["aspect_automatic_components"] = deepcopy(kept)
-    if moved:
-        out.setdefault("build_provenance", {})["grant_instructions"] = moved
+    sections = {**snapshot["selected_record_sections"], "aspect_automatic_components": kept}
     if references:
-        out["selected_record_sections"].setdefault("equipment_reference", []).extend(references)
+        sections["equipment_reference"] = [*(sections.get("equipment_reference") or []), *references]
+    out = {**snapshot, "selected_record_sections": sections}
+    if moved:
+        out["build_provenance"] = {**(snapshot.get("build_provenance") or {}), "grant_instructions": moved}
     return out

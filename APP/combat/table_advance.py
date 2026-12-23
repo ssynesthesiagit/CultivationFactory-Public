@@ -302,7 +302,7 @@ def recompute_from_abilities(sheet: dict[str, Any], old_scores: dict[str, int], 
     The equipment projection is ephemeral: it must not update advancement,
     permanent HP progression or CP maximums.
     """
-    out = copy.deepcopy(sheet)
+    out = copy_to_write(sheet)
     block = out.setdefault("ability_scores_and_statistics", {})
     for field in ("abilities", "initiative", "armor_class", "hit_points", "skills", "saving_throws"):
         if field in block:
@@ -442,6 +442,11 @@ def recompute_from_abilities(sheet: dict[str, Any], old_scores: dict[str, int], 
         out.setdefault("table_advancement", {}).setdefault("ability_recomputes", []).append(
             {"old": dict(old_scores), "new": dict(new_scores), "modifier_delta": {a: v for a, v in delta.items() if v}})
     return out
+
+
+def copy_to_write(sheet: dict[str, Any]) -> dict[str, Any]:
+    """The sheet's own copy for growth to change. The creation history, nine tenths of the record, is only ever read."""
+    return {key: value if key == "advancement_history" else copy.deepcopy(value) for key, value in sheet.items()}
 
 
 def memorized(sheet: dict[str, Any]) -> dict[str, Any]:
@@ -895,7 +900,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
             and not table["variant_key_abilities"]:
         return sheet
     from .table_method import replay
-    out = copy.deepcopy(replay(sheet, table["levels"], table["method_changes"]))
+    out = copy_to_write(replay(sheet, table["levels"], table["method_changes"]))
     if table["variant_key_abilities"]:
         # The printed Strength/Dexterity-or-Constitution choice for a Body
         # Refining Aspect. It is a saved table decision read by the compiler,

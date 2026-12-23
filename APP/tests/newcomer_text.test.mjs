@@ -14,7 +14,6 @@ import {effectText, durationText} from '../static/tabletop/zone-text.js';
 import {MARK_DURATIONS} from '../static/tabletop/zone-text-data.js';
 import {zoneTooltip, zoneLook} from '../static/tabletop/zones.js';
 import {concentrationCard} from '../static/tabletop/concentration.js';
-import {economyPills} from '../static/tabletop/action-economy.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js?v=rel6-2';
 import {resolveViewerIdentity} from '../static/tabletop/viewer-identity.js';
 import {heightFeet, flightText} from '../static/tabletop/flight-ui.js';
@@ -40,7 +39,7 @@ test('token hover condition projection uses a neutral label when display text is
     board: {map: {width: 10}, setTokens: rows => {rendered = rows;}, setFog() {}, setLight() {}, setRoofView() {}},
     presentation: () => ({actors: [actor], current_actor_id: 'foe'}), tokenLabels: () => new Map(), visibility: () => null,
     actors: () => [actor], tokenGeometry: () => ({}), teamIndex: () => 0, TEAM_HEX: ['#fff'], unseenByViewers: () => false,
-    isManualActor: () => false, shownCondition: () => true, conditionText: () => '', conditionTone: () => 'debuff', OBJECT_FACE: {}, tableObjectTokens,
+    isManualActor: () => false, shownCondition: () => true, conditionInfo: {rows: {}}, conditionText: () => '', conditionTone: () => 'debuff', OBJECT_FACE: {}, tableObjectTokens,
     fogGeometry: () => [], tokenImage: () => null});
   vm.runInContext(renderTokens, ctx);
   ctx.renderTokens();
@@ -263,46 +262,6 @@ class Rendered {
   setAttribute(name, value) { this.attributes[name] = String(value); }
   addEventListener() {}
 }
-
-test('the table inspector explains resource amounts without mutating the actor', () => {
-  function body(file, name) {
-    const source = fs.readFileSync(new URL(`../static/tabletop/${file}`, import.meta.url), 'utf8');
-    const start = source.indexOf(`function ${name}(`);
-    assert.ok(start >= 0);
-    return source.slice(start, source.indexOf('\n}', start) + 2);
-  }
-  function node() {return {textContent: '', innerHTML: '', style: {}, dataset: {}, classList: {toggle() {}}, children: [],
-    setAttribute(name, value) {this[name] = value;}, removeAttribute(name) {delete this[name];}, addEventListener() {}, querySelector() {return node();}, querySelectorAll() {return [];},
-    append(...kids) {this.children.push(...kids);}, replaceChildren(...kids) {this.children = kids;},
-    get childNodes() {return this.children;}, ownerDocument: {createElement: tag => new Rendered(tag)}};}
-  const nodes = new Map();
-  const $ = key => {if (!nodes.has(key)) nodes.set(key, node()); return nodes.get(key);};
-  const actor = {display_name: 'Test', hit_points: {current: 10, maximum: 20},
-    conditions: [{condition_id: 'condition:typed.internal_secret_condition'}],
-    resources: [{resource_id: 'resource:core.qi', display_name: 'Qi', current: 7, maximum: 51}]};
-  const before = JSON.stringify(actor);
-  const context = vm.createContext({$, resourceText, concentrationCard, flightText, heightFeet, economyPills, Node: Rendered,
-    document: {querySelector: () => null, createElement: tag => new Rendered(tag)}, app: {selected: new Set(['test'])}, actorById: () => actor,
-    // renderInspector() also paints the private-findings panel (information.js) for the current view.
-    currentViewer: () => ({status: 'gm', ready: true}), isOwnedActor: () => false, actors: () => [actor],
-    projectOf: () => null, unseenByViewers: () => false, TEAM_COLORS: ['blue'], teamIndex: () => 0, initials: () => 'T',
-    shownCondition: () => true, conditionTone: () => 'neutral', conditionText: () => '', isManualActor: () => true,
-    // Model seats (seats.js): no model plays this actor.
-    ...seats, openSeatPicker() {}, openSeatLog() {},
-
-    // The inspector's AC card and the shared card it refreshes (tabletop.js module bindings).
-    TianxiaSheetViewModel, renderTipCard, hoverCard: {isOpen: false, trigger: null}, tableTipTargets: {show() {}},
-    sheetFor: async () => null,
-    armorTipCard: () => () => null, board: {centerOn() {}}});
-  vm.runInContext(['escapeHtml', 'pct', 'renderInspector'].map(name => body('tabletop.js', name)).join('\n') +
-    body('information.js', 'renderInformation'), context);
-  context.renderInspector();
-  assert.match($('#ttInspector').innerHTML, /data-tip="Qi: 7 current \/ 51 maximum/);
-  assert.match($('#ttInspector').innerHTML, />Condition<\/span>/);
-  assert.doesNotMatch($('#ttInspector').innerHTML, /internal_secret_condition/);
-  assert.match($('#ttInspector').innerHTML, /Short [Rr]est/);
-  assert.equal(JSON.stringify(actor), before);
-});
 
 if (process.argv[2]) {
   const roster = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));

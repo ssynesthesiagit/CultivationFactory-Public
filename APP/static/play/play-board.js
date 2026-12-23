@@ -4,7 +4,7 @@ import {initials, CELL} from '../tabletop/board.js';
 import {perceivedObjects, tokenSensePresentation} from '../tabletop/vision.js';
 import {tableObjectTokens} from '../tabletop/object-presentation.js';
 import {recordSeen, ghostCells, memoryKey} from '../tabletop/fog_memory.js';
-import {mapFromState} from './play-model.js';
+import {mapFromState} from './play-model.js?v=onesheet4';
 
 const colors = ['#5fb8e8','#e8795f','#c9a2ff','#e8d25f'];
 // Phone-only framing through the shared board's public camera API. Hidden
@@ -15,7 +15,7 @@ export function fitFighters(board, state, view) {
   const bounds = rows => ({left:Math.min(...rows.map(a=>a.position.x)), top:Math.min(...rows.map(a=>a.position.y)),
     right:Math.max(...rows.map(a=>a.position.x+(a.footprint?.width_cells || 1))),
     bottom:Math.max(...rows.map(a=>a.position.y+(a.footprint?.height_cells || 1)))});
-  const rect=board.element.getBoundingClientRect(), box=bounds(actors);
+  const rect=board.viewport.getBoundingClientRect(), box=bounds(actors);
   const zoom=Math.max(28/CELL, Math.min(1, rect.width/((box.right-box.left+4)*CELL), rect.height/((box.bottom-box.top+4)*CELL)));
   const owned=actors.filter(a=>view.isOwned(a));
   const center=(box.right-box.left+4)*CELL*zoom>rect.width || (box.bottom-box.top+4)*CELL*zoom>rect.height
@@ -23,7 +23,7 @@ export function fitFighters(board, state, view) {
   board.zoomBy(zoom/board.view.zoom);
   board.centerOn((center.left+center.right)/2-.5,(center.top+center.bottom)/2-.5);
 }
-export function renderMap(board, state, view, {matchId, actorId, memoryStore, targeting = null}) {
+export function renderMap(board, state, view, {matchId, actorId, memoryStore, targeting = null, picks = null}) {
   const map = mapFromState(state), actors = state.presentation.actors || [];
   const key = JSON.stringify(map);
   const changed = key !== board.element.dataset.playMap;
@@ -67,7 +67,7 @@ export function renderMap(board, state, view, {matchId, actorId, memoryStore, ta
   // Always use last-seen artwork on remembered squares, including changed floors.
   board.setFog(view.seen,explored,{squareFog:true},new Uint8Array(explored));
   board.setRemembered({cells:memory.cells,ghosts,changed:ghosts,width:map.width});
-  board.setHighlights({moves: targeting?.move ? targeting.options.map(o=>o.destination) : [],
+  board.setHighlights({moves: picks ? picks.map(o=>o.cell) : targeting?.move ? targeting.options.map(o=>o.destination) : [],
     targets:visibleActors.filter(a=>targetable.has(a.entity_id)).map(a=>({...a.position,width:a.footprint?.width_cells || 1,height:a.footprint?.height_cells || 1})),
     areas:(targeting?.options || []).map(o=>o.area?.center).filter(Boolean),
     areaCells:(targeting?.options || []).map(o=>o.destination || o.area?.center).filter(Boolean)});

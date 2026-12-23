@@ -7,9 +7,10 @@ import {emptyMemory} from '../static/tabletop/fog_memory.js';
 import {createBoard} from '../static/tabletop/board.js';
 import {playerView, eligibleFighters, ownedMenu, ownPrompt, optionsAt, pendingSubmission, reactionAnswer, mapFromState, optionText} from '../static/play/play-model.js';
 import * as playModel from '../static/play/play-model.js';
-import {renderActions, renderOptions, renderReaction, renderCharacter} from '../static/play/play-ui.js';
+import {renderOptions, renderReaction} from '../static/play/play-ui.js';
 import {renderMap, fitFighters} from '../static/play/play-board.js';
 import {createPlay} from '../static/play/play-client.js';
+import {NO_SHEET} from '../static/tabletop/live-state.js';
 import {installTouch} from '../static/play/play-touch.js';
 
 const mine='actor:factory.phone', enemy='actor:enemy', ally='actor:ally', summon='actor:summon';
@@ -34,6 +35,9 @@ function dom() {
   return doc;
 }
 const text=n=>[n.textContent,...(n.children || []).map(text)].join(' ');
+const settle=()=>new Promise(setImmediate); // the cards follow the character's sheet, which is read once
+const sent=[]; // what the open Character sheet was sent
+globalThis.BroadcastChannel=class {addEventListener() {} postMessage(message) {sent.push(message);} close() {}};
 const memory={read:()=>emptyMemory(),ready:()=>false,save() {}};
 
 test('F12 guided turn without optional ranking confirms an exact legal step and keeps all alternatives',async()=>{
@@ -41,12 +45,12 @@ test('F12 guided turn without optional ranking confirms an exact legal step and 
     const h=clientHarness({preferred:'SUGGESTED'}), state=fixture();
     state.presentation.actors[0].controller='SUGGESTED';
     Object.assign(state.menu,{control_mode:'SUGGESTED',ranked_slots:ranking});
-    state.menu.actions.push({label:'Self aid',options:[{candidate_id:'aid',target_ids:[mine],label:'Help yourself'}]});
+    state.menu.actions.push({label:'Self aid',source_definition_id:'aid',options:[{candidate_id:'aid',target_ids:[mine],label:'Help yourself'}]});
     h.setState(state); await h.client.load('phone-fight');
     assert.equal(h.doc.getElementById('actionsButton').disabled,false);
     const confirm=h.doc.getElementById('actionList').querySelectorAll('button').find(b=>text(b)==='Confirm this step');
     assert.ok(confirm,'Optional ranking must not prevent confirmation');
-    await h.client.change();
+    h.client.change();await settle();
     assert.ok(text(h.doc.getElementById('actionList')).includes('Strike'));
     assert.ok(text(h.doc.getElementById('actionList')).includes('Self aid'));
     await confirm.click();
@@ -54,32 +58,6 @@ test('F12 guided turn without optional ranking confirms an exact legal step and 
     assert.equal(writes.length,1);
     assert.equal(writes[0].body.candidate_id,'aid','Never propose an unseen target as a fallback');
     assert.ok(writes[0].path.endsWith('/act'));
-  }
-});
-
-test('F12 resource summary is one sentence and details are collapsed without duplicate sentences',()=>{
-  const doc=dom(), actor=fixture().presentation.actors[0], host=doc.getElementById('characterBody');
-  actor.resources=[{display_name:'Martial Focus',current:1,maximum:1},{display_name:'Qi',current:16,maximum:16}];
-  renderCharacter(host,actor,{buttons:[{label:'Wind',description:'Move a willing creature.'}],
-    library:{groups:[{entries:[{name:'Wind',text:'Move a willing creature.'}]}]}});
-  assert.equal((text(host).match(/Move a willing creature\./g)||[]).length,1,'Library and button copies share one card');
-  const sections=host.querySelectorAll('.play-resource');
-  assert.equal(sections.length,2);
-  for (const section of sections) {
-    const details=section.querySelector('details');
-    assert.equal(text(details.querySelector('summary')),'Details');
-    assert.ok(!details.open);
-    const visible=section.children.filter(c=>c!==details).map(text).join(' ');
-    assert.equal((visible.match(/\d+ \/ \d+/g)||[]).length,1);
-    const summary=section.children.find(c=>c!==details && c.tagName==='P');
-    const summaryText=text(summary).trim();
-    assert.ok(summaryText,'the resource summary is present');
-    assert.equal(summaryText.split(/(?<=[.!?])\s+/).filter(Boolean).length,1,'the resource summary is one sentence');
-    assert.equal(visible.split(summaryText).length-1,1,'the resource summary appears once outside Details');
-    const detailsBody=text(details).trim().replace(/^Details\s*/,'');
-    assert.ok(detailsBody.length>0 && detailsBody!==summaryText,'the remaining resource rules are in Details');
-    const lines=text(details).split(/\n+|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
-    assert.equal(new Set(lines).size,lines.length,'Exact sentences should appear once');
   }
 });
 
@@ -132,7 +110,7 @@ function clientHarness({preferred = 'MANUAL', reply = () => undefined} = {}) {
     if(path.includes('/state?')) {const read=deferredRead;deferredRead=null;if(read) await read;return structuredClone(current);}
     if(path.endsWith('/seat-status')) {if(control===null) throw new Error('Seat read failed'); return control;}
     if(path.includes('/events?')) return {events:[],last_sequence:current.last_sequence};
-    if(path.endsWith('/sheet')) return {buttons:[],library:{groups:[]}};
+    if(path.endsWith('/sheet')) return NO_SHEET;
     if(path==='/api/tabletop/conditions') return {conditions:{prone:{reading:'You are prone.',mechanics:['Crawl to move']}}};
     if(path==='/api/combat/matches') return [{match_id:'phone-fight',display_name:'Frozen lake'}];
     throw new Error(`Unexpected fake request: ${path}`);
@@ -148,7 +126,7 @@ test('lazy phone action expands once and survives the unchanged-state refresh be
   const state=fixture();
   state.menu.actions[0].lazy=true;state.menu.actions[0].options=[];
   const h=clientHarness({reply:(path)=>path.includes('/action-options?') ? {
-    actions:[{source_definition_id:'attack',label:'Strike',options:[{candidate_id:'exact-strike',target_ids:[mine]}]}]
+    actions:[{source_definition_id:'attack',label:'Strike',options:[{candidate_id:'exact-strike',target_ids:[enemy]}]}]
   } : undefined});
   h.setState(state);await h.client.load('phone-fight');
   await h.client.choose(h.client.state.menu.actions[0]);
@@ -210,14 +188,10 @@ test('only owned manual menus are actionable; owned Ask-me cards appear on other
   assert.equal(ownPrompt({reaction:{context:{reactor_id:enemy}}},v),false);
 });
 
-test('phone action DOM retains every legal group and option, including low-ranked items and settings',async()=>{
+test('the option list keeps every legal option',async()=>{
   const doc=dom(), host=doc.getElementById('actionList'), state=fixture();
   const options=Array.from({length:81},(_,i)=>({candidate_id:`c${i}`,target_ids:[],label:`Option ${i}`}));
-  const groups=Array.from({length:18},(_,i)=>({label:`Ability ${i}`,source_definition_id:`source${i}`,options,options_shown:3,item:i===16,shape:i===17,cost_label:'Bonus Action · 2 Stamina'}));
-  const menu={...state.menu,actions:groups,actions_shown:3};
-  const chosen=[];renderActions(host,menu,{buttons:[]},{choose:g=>chosen.push(g),move(){},end(){}});
-  assert.equal(host.querySelectorAll('details').length,groups.length);
-  const last=host.querySelectorAll('button').find(b=>text(b).includes('Ability 17'));assert.ok(last);await last.click();assert.equal(chosen[0],groups[17]);
+  const chosen=[];
   renderOptions(host,options,state,playerView(binding,state,seats),o=>chosen.push(o),()=>{});
   const candidates=host.querySelectorAll('button').filter(b=>b.dataset.candidate);
   assert.equal(candidates.length,options.length);
@@ -280,36 +254,12 @@ test('remembered map snapshots reuse shared memory and record only perceived ene
   const remembered=board.calls.find(c=>c[0]==='setRemembered')[1];assert.deepEqual(remembered.ghosts,[11]);assert.deepEqual(remembered.changed,[11]);
 });
 
-test('character panel shows live HP/resources, condition mechanics and full printed library text',()=>{
-  const doc=dom(), actor=fixture().presentation.actors[0];
-  const card = {text:'Selected effect.', html:'<article><details><summary>Rules</summary></details></article>'};
-  const context = 'The next hit consumes this mark. Used by: Spend Form. Applied by Mei, from Form. Lasts until the end of the current turn.';
-  const selected = {condition_id:'condition:typed.selected',display_name:'Selected Form',stacks:3,
-    detail:`${card.text}\n\n${context}`,expires_on:'until_end_of_turn',hover:{player_card:card,context}};
-  actor.conditions=[{condition_id:'condition:typed.prone',display_name:'Prone',expires_on:'until_end_of_turn'}, selected, selected];
-  actor.resources=[{display_name:'Stamina',current:7,maximum:10}];
-  renderCharacter(doc.getElementById('characterBody'),actor,{buttons:[],library:{groups:[{name:'Air',aspects:[{name:'Wind',text:'Full source rules.',entries:[{name:'Lift',text:'Lift a willing creature for one turn.'}]}]}]}},
-    {prone:{mechanics:['Crawl to move'],reading:'Attacks nearby have Advantage.'}});
-  const content=text(doc.getElementById('characterBody'));
-  for(const value of ['HP 20 / 30','Stamina','7 / 10','Crawl to move','Full source rules.','Lift a willing creature','until the end of the current turn']) assert.ok(content.includes(value),value);
-  assert.equal(content.includes('condition:typed'),false);
-  for (const reading of ['The next hit consumes this mark.', 'Used by: Spend Form.', 'Applied by Mei, from Form.', 'Lasts until the end of the current turn.']) {
-    assert.equal(content.split(reading).length-1,1,`Carded statuses retain live context once: ${reading}`);
-  }
-  assert.equal((content.match(/Selected Form ×3/g)||[]).length,1,'Carded status labels retain stacks and deduplicate');
-  // Native rules bold the label in a separate node; this test's text() inserts
-  // spaces between nodes. Both complete expiry readings must still be present.
-  assert.equal((content.match(/Duration:\s+until the end of the current turn/g)||[]).length,2,'Both native and carded statuses retain live expiry');
-  const rules = doc.getElementById('characterBody').querySelector('article details');
-  assert.ok(rules && !rules.open,'The selected card still has collapsed Rules');
-});
-
 test('client scopes state to binding, reads events, sends one exact candidate and closes stale target picks',async()=>{
   const h=clientHarness();await h.client.load('phone-fight');
   assert.ok(h.calls.find(c=>c.path.includes('fog_actor_ids=actor%3Afactory.phone')));
   assert.ok(h.calls.find(c=>c.path.includes('/events?after=')));
   h.client.choose(h.client.state.menu.actions[0]);
-  const next=fixture();next.menu.decision_id='d2';h.setState(next);await h.client.refresh();
+  const next=fixture();next.menu.decision_id='d2';h.setState(next);await h.client.refresh();await settle();
   assert.ok(text(h.doc.getElementById('actionList')).includes('Strike'));
   assert.equal(await h.client.submit('end1'),true);
   assert.deepEqual(h.calls.filter(c=>c.body).map(c=>c.body),[{candidate_id:'end1',decision_id:'d2',state_version:1,after:2}]);
@@ -329,7 +279,7 @@ test('pending choice survives refresh; prompt supersession discards old answer o
   const h=clientHarness(),state=fixture();state.menu.manual=false;state.menu.actor_id=enemy;state.presentation.current_actor_id=enemy;
   state.pending_action={method:'auto_step',request:{decision_id:'d1',state_version:1},reactions:[],reaction:{reactor:'Player',reaction:'Shield',
     context:{reactor_id:mine,hit:'1'},choice:{minimum:1,maximum:2,options:[{id:'one',label:'Shield yourself'}]}}};
-  h.setState(state);await h.client.load('phone-fight');assert.equal(h.doc.getElementById('reactionCard').open,true);
+  h.setState(state);await h.client.load('phone-fight');assert.equal(h.doc.getElementById('reactionCard').hidden,false);
   const input=h.doc.getElementById('reactionBody').querySelector('input');input.checked=true;await input.dispatch('change');
   await h.client.refresh();assert.equal(h.doc.getElementById('reactionBody').querySelector('input'),input);
   const button=h.doc.getElementById('reactionBody').querySelector('button');
@@ -341,12 +291,12 @@ test('pending choice survives refresh; prompt supersession discards old answer o
   assert.deepEqual(writes[0].body.reactions,[{reactor_id:mine,hit:'2',selection:'USE',option_ids:['one']}]);
 });
 
-test('open character panel follows committed HP changes and unchanged polling does not repaint the map',async()=>{
+test('the open character sheet follows committed HP changes and unchanged polling does not repaint the map',async()=>{
   const h=clientHarness();await h.client.load('phone-fight');await h.client.character();
   const paints=h.board.calls.filter(c=>c[0]==='setFog').length;
   await h.client.refresh();assert.equal(h.board.calls.filter(c=>c[0]==='setFog').length,paints);
   const next=fixture();next.presentation.actors[0].hit_points.current=9;h.setState(next);await h.client.refresh();
-  assert.ok(text(h.doc.getElementById('characterBody')).includes('HP 9 / 30'));
+  assert.equal(sent.at(-1).hp.current,9);
 });
 
 test('rebinding during an in-flight read waits for the old read then fetches the new viewer scope',async()=>{
@@ -413,7 +363,7 @@ test('F1 choosing an alternative keeps mandatory ability choices and Back; Pass 
 
 test('F2 action button and target tap wait for an in-flight poll, then commit once',async()=>{
   for(const via of ['button','tap']) {
-    const h=clientHarness();await h.client.load('phone-fight');
+    const h=clientHarness();await h.client.load('phone-fight');await settle();
     if(via==='tap') h.client.choose({label:'Move',options:h.client.state.menu.moves},true);
     const release=h.deferRead(),read=h.client.refresh();
     const send=via==='button' ? findButton(h.doc.getElementById('actionList'),'End turn').click() : h.client.tap({x:1,y:0});
@@ -529,13 +479,14 @@ test('F5 binding defaults to existing Assisted, suggests a server-ranked action,
   const host=h.doc.getElementById('actionList');
   assert.ok(text(host).includes('Suggested plan — next step'));assert.equal(findButton(host,'End turn'),undefined);
   assert.ok(text(host).includes('Unseen creature'));assert.equal(text(host).includes('Unseen enemy'),false);
-  await findButton(host,'Change — edit target').click();
-  assert.ok(findButton(host,'Move — tap a square'));assert.ok(findButton(host,'Strike'));assert.ok(findButton(host,'End turn'));
+  await findButton(host,'Change — edit target').click();await settle();
+  assert.ok(findButton(host,'Move'));assert.ok(findButton(host,'Strike'));assert.ok(findButton(host,'End turn'));
   assert.equal(h.calls.filter(c=>c.body).length,1);
   await findButton(host,'Confirm this step').click();
   assert.equal(h.calls.filter(c=>c.body).at(-1).body.candidate_id,'strike1');
   const select=host.querySelector('select');select.value='MANUAL';await select.dispatch('change');
   assert.equal(h.calls.filter(c=>c.body).at(-1).body.controller_mode,'MANUAL');
+  await settle();
   assert.equal(text(host).includes('Suggested plan'),false);assert.ok(findButton(host,'End turn'));
   const writes=h.calls.filter(c=>c.body).length;await h.client.load('phone-fight');
   assert.equal(h.calls.filter(c=>c.body).length,writes);assert.equal(text(host).includes('Suggested plan'),false);
@@ -548,12 +499,12 @@ test('F5 guided Change retains low-ranked groups/options and movement; unknown r
   state.menu.ranked_slots={Action:['invalid','last0'],Movement:['move1']};
   assert.equal(playModel.suggestedOption(state.menu).option.candidate_id,'last0');
   h.setState(state);await h.client.load('phone-fight');const host=h.doc.getElementById('actionList');
-  await findButton(host,'Change — edit target').click();await findButton(host,'Last alternative').click();
+  await findButton(host,'Change — edit target').click();await settle();await findButton(host,'Last alternative').click();
   assert.equal(host.querySelectorAll('button').filter(b=>b.dataset.candidate).length,81);
   await findButton(host,'Alternative 80').click();assert.equal(h.calls.filter(c=>c.body).at(-1).body.candidate_id,'last80');
   state.menu.ranked_slots={Action:['invalid']};h.setState(state);await h.client.refresh();
-  assert.ok(text(host).includes('No ranked suggestion'));await findButton(host,'Change — edit target').click();
-  assert.ok(findButton(host,'Last alternative'));assert.ok(findButton(host,'Move — tap a square'));
+  assert.ok(text(host).includes('No ranked suggestion'));await findButton(host,'Change — edit target').click();await settle();
+  assert.ok(findButton(host,'Last alternative'));assert.ok(findButton(host,'Move'));
 });
 
 test('F5 suggested move carries its route quote and commits that exact offered candidate',async()=>{

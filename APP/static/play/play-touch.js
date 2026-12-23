@@ -50,11 +50,11 @@ export function installTouch(viewport, board, tap) {
     } else baseline = geometry();
   }
   for (const [name,handler] of [['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',up]]) viewport.addEventListener(name,handler,{capture:true,passive:false});
-  // Prevent a synthetic click after touch from submitting the same candidate twice.
-  const click = e => { if (e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents) { e.preventDefault(); e.stopImmediatePropagation(); } };
-  viewport.addEventListener('click',click,true);
+  // The tap has been answered: no click may follow it, on the map or on a button that the answer has just put under the finger.
+  const noClick = e => e.preventDefault();
+  viewport.addEventListener('touchend',noClick,{passive:false});
   return () => {
     for (const [name,handler] of [['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',up]]) viewport.removeEventListener(name,handler,true);
-    viewport.removeEventListener('click',click,true);
+    viewport.removeEventListener('touchend',noClick);
   };
 }

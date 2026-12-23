@@ -132,6 +132,8 @@ def _record_display(data, record, section, feature_section):
         clarified = build_player_text({record: printed})["records"][record]
     except ValueError:
         clarified = display_prose(printed)
+    # A rule printed as one bullet, "- Name (cost): text" or "1. Name: text", is headed by its name.
+    clarified = re.sub(r"\A(?:-|\d+\.) ([^:(\n]+?)(?: \((.+?)\))?: ", lambda m: "\n".join(filter(None, m.groups())) + "\n", clarified)
     card = project_player_card(clarified, printed)
     # A section name is a printed heading, not an internal effect/condition id.
     section, _, evidence = section.partition(" — ")

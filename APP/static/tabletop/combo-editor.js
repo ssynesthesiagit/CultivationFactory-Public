@@ -1,6 +1,6 @@
 // The dialog that builds one combo: a button that runs several buttons and rolls in order.
-import {SECTIONS, sectionOf} from "./entries.js?v=onesheet1";
-import {icon} from "./dom.js?v=onesheet1";
+import {SECTIONS, sectionOf} from "./entries.js?v=onesheet4";
+import {icon} from "./dom.js?v=onesheet4";
 
 const MAX_STEPS = 8;
 const DICE = /^[0-9d+\-\s]+(adv|dis)?$/i; // the server's own rule

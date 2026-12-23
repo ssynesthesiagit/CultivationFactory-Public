@@ -26,6 +26,7 @@ def sheet(scores=OLD, cl=4):
     mods = {a: ta.ability_modifier(scores[a]) for a in ABILITIES}
     con = {"op": "add", "terms": [{"op": "constant", "value": 10}, {"op": "ability_modifier", "ability": "CON"}, {"op": "pb", "value": 2}]}
     return {
+        "selected_record_sections": {}, "advancement_history": {"levels": []}, "equipment": [],
         "identity": {"cultivation_level": cl, "key_ability": "CON", "proficiency_bonus": 2, "path": "Qi Cultivation"},
         "ability_scores_and_statistics": {
             "abilities": [{"ability": a, "score": scores[a], "modifier": mods[a]} for a in ABILITIES],

@@ -3060,7 +3060,7 @@ class CharacterSheetService:
         """Add a preview to older cached sheets without rewriting their sealed bytes."""
         if not snapshot.get("equipment") or snapshot.get("starting_loadout"):
             return snapshot
-        display = deepcopy(snapshot)
+        display = dict(snapshot)
         self._publish_starting_loadout(display)
         return display
 
@@ -3679,13 +3679,10 @@ class CharacterSheetService:
                         by_parent.setdefault(parent, []).append(art)
                 manuals = (display_snapshot.get("selected_record_sections") or {}).get("manuals")
                 if by_parent and isinstance(manuals, list):
-                    display_snapshot = deepcopy(display_snapshot)
-                    for row in display_snapshot["selected_record_sections"]["manuals"]:
-                        if not isinstance(row, dict):
-                            continue
-                        children = by_parent.get(str(row.get("record_id") or ""))
-                        if children:
-                            row["recorded_arts"] = deepcopy(children)
+                    display_snapshot = {**display_snapshot, "selected_record_sections": {
+                        **display_snapshot["selected_record_sections"],
+                        "manuals": [{**row, "recorded_arts": by_parent[row["record_id"]]} if row.get("record_id") in by_parent else row
+                                    for row in manuals]}}
             build_status = "CHARACTER_SHEET_READY"
         elif ledger:
             build_status = "ADVANCEMENT_READY"
