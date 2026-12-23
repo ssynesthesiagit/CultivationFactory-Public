@@ -38,7 +38,8 @@
     "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "Once per long rest as a Bonus Action, you establish a Seven-Star Sword Court for 1 minute."
+    "trigger": "Once per long rest as a Bonus Action, you establish a Seven-Star Sword Court for 1 minute.",
+    "button": true
    },
    "range": {
     "feet": 0,
@@ -61,7 +62,7 @@
    "target": {
     "text": "Self and your Marked Star"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.seven_star_sword_heart_v0_2B.seven_star_correction": {
    "text_sha256": "5312eb4b8ceacf7c35b40bc556ac6fa1a515942c468e561a5fcc161588ceba3e",

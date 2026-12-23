@@ -70,7 +70,7 @@ def test_a_remote_origin_root_binds_cold_and_commits_through_the_table(tmp_path)
     combat, table, mid = fixture(tmp_path, ['tianxia.talent.force.shockwave_action_origin_self_or_anchor_within_60_ft_10_ft_sphere_enemies_only_2_cp'])
     aim = Position(x=6, y=5)  # empty square beside the foe, inside the burst from the ally's square
     set_anchor = next(c for c in combat._legal_candidates(combat._load_session(mid))
-                      if c.display_name == 'Set Anchor' and c.target_ids == (ALLY,))
+                      if c.display_name == 'Set Anchor: Willing creature' and c.target_ids == (ALLY,))
     settle(table, mid, set_anchor.candidate_id)
     settle(table, mid, table.state(mid)['menu']['end_turn'])
     prompt_turn(table, mid, OWNER)

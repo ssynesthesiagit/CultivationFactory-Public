@@ -171,7 +171,11 @@
      "damage_types": [
       "BLUDGEONING"
      ],
-     "amount": "pb"
+     "amount": "pb",
+     "requires": [
+      "martial_focus",
+      "no_shield"
+     ]
     }
    ]
   },
@@ -215,6 +219,23 @@
      ],
      "attack_kinds": [
       "unarmed"
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "generate",
+     "resource": "resource:named.thunder_charge",
+     "max": "pb",
+     "expires": null,
+     "on": [
+      {
+       "event": "missed",
+       "by": "enemy",
+       "on": "self",
+       "melee": true,
+       "by_within_ft": 5
+      }
      ]
     }
    ]
@@ -303,6 +324,46 @@
       "LIGHTNING"
      ]
     }
+   ],
+   "also": [
+    {
+     "block": "generate",
+     "resource": "resource:named.thunder_charge",
+     "max": "pb",
+     "expires": null,
+     "on": [
+      {
+       "event": "damage_reduced",
+       "by": "self",
+       "cause": "stamina_guard",
+       "least": "pb"
+      },
+      {
+       "event": "own_save_succeeded",
+       "by": "self",
+       "on": "enemy",
+       "abilities": [
+        "STR",
+        "CON"
+       ]
+      },
+      {
+       "event": "damaged",
+       "by": "enemy",
+       "on": "self",
+       "types": [
+        "lightning",
+        "thunder",
+        "force"
+       ]
+      },
+      {
+       "event": "own_hit",
+       "by": "self",
+       "walked_ft": 10
+      }
+     ]
+    }
    ]
   },
   "tianxia.subpath.body.heaven_thunder_drum_body.feature.heaven_drum_circulation": {
@@ -348,6 +409,34 @@
       "FIRE"
      ]
     }
+   ],
+   "also": [
+    {
+     "block": "generate",
+     "resource": "resource:named.rebirth_ember",
+     "max": "pb",
+     "expires": null,
+     "on": [
+      {
+       "event": "damaged",
+       "by": "enemy",
+       "on": "self",
+       "least": "pb"
+      },
+      {
+       "event": "condition_gained",
+       "on": "self",
+       "conditions": [
+        "blinded",
+        "deafened",
+        "frightened",
+        "poisoned",
+        "restrained",
+        "stunned"
+       ]
+      }
+     ]
+    }
    ]
   },
   "tianxia.subpath.body.phoenix_rebirth_body.feature.furnace_without_fuel": {
@@ -386,6 +475,22 @@
      "kind": "resistance",
      "damage_types": [
       "POISON"
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "generate",
+     "resource": "resource:named.brood",
+     "max": "pb",
+     "expires": null,
+     "on": [
+      {
+       "event": "damaged",
+       "by": "enemy",
+       "on": "self",
+       "least": "pb"
+      }
      ]
     }
    ]
@@ -440,6 +545,42 @@
       "THUNDER"
      ]
     }
+   ],
+   "also": [
+    {
+     "block": "generate",
+     "resource": "tribulation_spark",
+     "max": "pb",
+     "per": "round",
+     "on": [
+      {
+       "event": "damaged",
+       "by": "enemy",
+       "on": "self",
+       "types": [
+        "lightning",
+        "thunder"
+       ]
+      },
+      {
+       "event": "technique_paid",
+       "by": "self",
+       "least": 3,
+       "aspects": [
+        "tianxia.aspect.lightning",
+        "tianxia.aspect.thunder",
+        "tianxia.aspect.air",
+        "tianxia.aspect.weather"
+       ]
+      },
+      {
+       "event": "technique_paid",
+       "by": "enemy",
+       "mark": "Thunder Seal",
+       "by_within_ft": 60
+      }
+     ]
+    }
    ]
   },
   "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.living_mercury_body": {
@@ -469,7 +610,7 @@
    "rules": [
     {
      "kind": "speed_bonus",
-     "ft": 10,
+     "ft": 15,
      "while": "martial_focus"
     },
     {
@@ -548,16 +689,67 @@
    "defenses": [
     {
      "kind": "reduction",
-     "amount": "pb",
      "damage_types": [
       "BLUDGEONING"
      ],
-     "mundane_only": true,
-     "attacks_only": true,
+     "amount": "pb",
+     "attack_kinds": [
+      "weapon",
+      "unarmed"
+     ],
      "requires": [
       "martial_focus",
       "no_heavy_armor"
-     ]
+     ],
+     "requires_condition": "condition:typed.state.iron_shirt_bludgeoning"
+    },
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "PIERCING"
+     ],
+     "amount": "pb",
+     "attack_kinds": [
+      "weapon",
+      "unarmed"
+     ],
+     "requires": [
+      "martial_focus",
+      "no_heavy_armor"
+     ],
+     "requires_condition": "condition:typed.state.iron_shirt_piercing"
+    },
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "SLASHING"
+     ],
+     "amount": "pb",
+     "attack_kinds": [
+      "weapon",
+      "unarmed"
+     ],
+     "requires": [
+      "martial_focus",
+      "no_heavy_armor"
+     ],
+     "requires_condition": "condition:typed.state.iron_shirt_slashing"
+    },
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "FORCE"
+     ],
+     "amount": "pb",
+     "attack_kinds": [
+      "weapon",
+      "unarmed"
+     ],
+     "requires": [
+      "martial_focus",
+      "no_heavy_armor"
+     ],
+     "requires_condition": "condition:typed.state.iron_shirt_force"
     }
    ]
   },
@@ -580,13 +772,16 @@
       "exhaustion",
       "paralyzed",
       "petrified",
-      "stunned"
+      "stunned",
+      "forced_transformation",
+      "body_corruption"
      ]
     }
    ]
   },
   "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#mountain_pattern_shell": {
    "block": "defense",
+   "keeps_compiling": true,
    "defenses": [
     {
      "kind": "ac",

@@ -405,7 +405,7 @@
      "distance_ft": 25
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.heaven_reveals_the_single_faultline_shattering_counter_miracle": {
    "text_sha256": "1aef76273524d172f3501a82ee06180ea1b20f18ce893a3a8d520b008acad01b",
@@ -413,10 +413,24 @@
     "economy": "reaction",
     "trigger": "A visible foe declares any attack, spell, Domain, Realm Evolution, or Secret technique",
     "source": "printed_action_type",
-    "trigger_events": [
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
      {
       "kind": "attacked",
       "range_ft": 120
+     },
+     {
+      "kind": "ally_attacked",
+      "range_ft": 120
+     },
+     {
+      "kind": "technique_used",
+      "range_ft": 120,
+      "where": {
+       "by": "enemy"
+      }
      }
     ]
    },
@@ -450,35 +464,68 @@
        "applies_to": "self"
       },
       {
+       "type": "pending_technique_result",
+       "cancel": true
+      },
+      {
        "type": "damage",
        "applies_to": "target",
-       "damage_types": [
-        "slashing",
-        "force"
-       ],
        "dice": {
         "count": 15,
         "sides": 10
-       }
+       },
+       "damage_types": [
+        "slashing",
+        "force"
+       ]
+      },
+      {
+       "type": "condition",
+       "condition": "sovereign_fault",
+       "applies_to": "target",
+       "condition_data": {
+        "label": "Sovereign Fault: the next hit is a critical hit and ignores Resistance and Cover",
+        "rule": {
+         "laid_open": true
+        }
+       },
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
       }
      ],
      "on_success": [
       {
+       "type": "pending_technique_result",
+       "halve": true
+      },
+      {
        "type": "damage",
        "applies_to": "target",
-       "damage_types": [
-        "slashing",
-        "force"
-       ],
        "dice": {
         "count": 5,
         "sides": 10
-       }
+       },
+       "damage_types": [
+        "slashing",
+        "force"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "any",
+     "subject": "sovereign_fault",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "sovereign_fault",
+       "applies_to": "target"
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowers.lotus_garden_sovereign_support_control_apex_grounded": {
    "text_sha256": "c531d5734f2b23b1eccbb8bb22f1c97261bdb15dc9c5251b2f4d1c96c553330c",
@@ -567,7 +614,25 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
-     }
+     },
+     "label": "Lotus-Garden Sovereign",
+     "rule": {
+      "mark_limit": {
+       "marks": [
+        "blossom"
+       ],
+       "double": true
+      }
+     },
+     "free_use": [
+      {
+       "of": [
+        "Delayed Bloom"
+       ],
+       "once": "turn",
+       "less": 2
+      }
+     ]
     }
    ],
    "area": {
@@ -579,7 +644,7 @@
     "kind": "self",
     "feet": 0
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -598,26 +663,19 @@
       "on_hit": [
        {
         "type": "mark",
-        "mark": "Blossom",
         "applies_to": "target",
+        "mark": "Blossom",
         "duration": {
-         "kind": "one_minute"
+         "kind": "one_hour"
         },
         "stacking": "double_pb"
        },
        {
-        "type": "mark",
-        "mark": "Blossom",
-        "applies_to": "target",
-        "duration": {
-         "kind": "one_minute"
-        },
-        "stacking": "double_pb"
-       },
-       {
-        "type": "choose_willing",
-        "applies_to": "ally",
-        "range_ft": 60,
+        "type": "extra_targets",
+        "count": 1,
+        "who": "ally",
+        "within_ft_of_first": 15,
+        "exclude_first": true,
         "effects": [
          {
           "type": "healing",
@@ -631,6 +689,26 @@
        }
       ]
      }
+    },
+    {
+     "of": [
+      "TAL_FLOWERS_DELAYED_BLOOM"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "names": [
+        "lotus_garden"
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -669,9 +747,9 @@
     },
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "applies_to": "target",
      "on_fail": [
       {
        "type": "damage",
@@ -693,14 +771,58 @@
        "on_success": "end"
       },
       {
-       "type": "ongoing",
-       "applies_to": "target",
-       "condition": "no_healing",
-       "duration": "one_minute",
-       "rule": {
-        "healing_denied": true
+       "type": "rider_repeat_group",
+       "name": "Severed from karma",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
        },
-       "turn_start_effects": []
+       "effects": [
+        {
+         "type": "ongoing",
+         "applies_to": "target",
+         "condition": "no_healing",
+         "duration": "one_minute",
+         "rule": {
+          "healing_denied": true,
+          "temp_hp_denied": true
+         },
+         "repeat_save": {
+          "ability": "CHA",
+          "when": "end"
+         }
+        },
+        {
+         "type": "mark",
+         "mark": "Severed Thread",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "damaged",
+       "on": "ally",
+       "to": "actor",
+       "mark": "Severed Thread",
+       "limit": "once_per_turn",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic"
+         ],
+         "dice": {
+          "count": 3,
+          "sides": 10
+         }
+        }
+       ]
       }
      ],
      "on_success": [
@@ -736,10 +858,21 @@
     "source": "printed_action_type",
     "trigger_events": [
      {
-      "kind": "attacked",
-      "range_ft": 120
+      "kind": "attacked"
+     },
+     {
+      "kind": "technique_targets"
+     },
+     {
+      "kind": "ally_attacked",
+      "range_ft": 120,
+      "where": {
+       "own_summon": "puppet_vessel"
+      }
      }
-    ]
+    ],
+    "trigger_reading": null,
+    "modifies": null
    },
    "cost": [
     [
@@ -761,8 +894,101 @@
    "use_limit": "text:once per week",
    "effects": [
     {
-     "type": "negate_attack",
-     "applies_to": "self"
+     "type": "negate_attack"
+    },
+    {
+     "type": "choose_effects",
+     "name": "The Thread's Answer",
+     "count": 1,
+     "options": [
+      {
+       "label": "Send the blow into a thread-echo",
+       "effects": []
+      },
+      {
+       "label": "Turn a blow on an enemy within 60 feet",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_ft": 60,
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "cultivation_ranged",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 14,
+              "sides": 10
+             },
+             "damage_types": [
+              "force"
+             ]
+            },
+            {
+             "type": "damage",
+             "weapon_damage": true
+            }
+           ],
+           "on_miss": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "summon",
+     "group": "sovereign_spirit_puppet"
+    },
+    {
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": 3,
+     "range_from_user": false,
+     "sight": false,
+     "near_summon": {
+      "summon": "sovereign_spirit_puppet",
+      "within_ft": 5
+     },
+     "prefer": "all_hostile",
+     "choice_name": "Spirit-Puppet strikes",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "sides": 12
+       },
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ]
+      },
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "harmful": true,
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "restrained",
+         "applies_to": "target",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS"
@@ -833,6 +1059,22 @@
            8
           ]
          ]
+        },
+        {
+         "type": "if_dropped_by_attack",
+         "effects": [
+          {
+           "type": "terrain_patch",
+           "applies_to": "target",
+           "name": "Remnant",
+           "terrain": "ash terrain",
+           "at_once": "pb",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
         }
        ]
       },
@@ -887,7 +1129,20 @@
          "structure",
          "burned"
         ]
-       ]
+       ],
+       "on_destroy": {
+        "ground": {
+         "type": "terrain_patch",
+         "applies_to": "self",
+         "name": "Remnant",
+         "terrain": "ash terrain",
+         "at_once": "pb",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        }
+       }
       }
      ]
     }
@@ -961,7 +1216,8 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "replaces_attack": true
   },
   "tianxia.talent.thread.sovereign_thread_arts#borrowed_limb_scripture": {
    "text_sha256": "8e99181a1cb3007a672215d20a707593a70b0eaa6ec911b3623569d705358948",
@@ -1002,7 +1258,8 @@
          "label": "Drop a held weapon",
          "effects": [
           {
-           "type": "drop_item",
+           "type": "condition",
+           "condition": "disarmed",
            "applies_to": "target"
           }
          ]
@@ -1044,7 +1301,11 @@
      "on_success": []
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "requires_mark": "Thread Line",
+    "mark_count": 2
+   }
   },
   "tianxia.talent.thread.sovereign_thread_arts#dao_spinning_cocoon": {
    "text_sha256": "e9a7c6483404f1340d4fcc735b01cab2e7f2edfea1e6aa5c56148e584b70760a",
@@ -1062,8 +1323,8 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "touch",
+    "feet": 5
    },
    "duration": {
     "kind": "minutes",
@@ -1118,7 +1379,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#heart_sound_palace": {
    "text_sha256": "3443f940f82fca88f5ff2f3a4bb7b359195e25aec150ca8b792187d8d4f55c93",
@@ -1265,7 +1526,8 @@
          "INT": "DISADVANTAGE",
          "WIS": "DISADVANTAGE",
          "CHA": "DISADVANTAGE"
-        }
+        },
+        "no_ally_help": true
        }
       }
      ],

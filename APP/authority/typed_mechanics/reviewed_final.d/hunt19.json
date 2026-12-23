@@ -64,27 +64,12 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beastmastery.accomplice_bonus_action": {
    "text_sha256": "e4f2e3bebfe1320c8bf372d29afa6aac39b7bbdb70ac9aa0554ed02e871eea19",
-   "effects": [
-    {
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "ally",
-     "on": "one attack roll",
-     "duration": "until_end_of_turn",
-     "recipient_choice": "accomplice",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:53"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -97,7 +82,43 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "options": [
+    {
+     "label": "You help the Beast Ally",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "ally",
+       "on": "one attack roll",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_end_of_turn"
+      }
+     ]
+    },
+    {
+     "label": "The Beast Ally helps you",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "one attack roll",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_end_of_turn"
+      }
+     ]
+    }
+   ]
   }
  }
 }

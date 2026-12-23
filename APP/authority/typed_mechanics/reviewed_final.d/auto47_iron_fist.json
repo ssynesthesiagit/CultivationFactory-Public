@@ -1,25 +1,39 @@
 {
  "mechanics": {
   "tianxia.talent.iron_fist.hundred_form_combination_sequence_prereq_flowing_combination": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_turn",
+     "of": [
+      "unarmed"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Hundred-Form Combination",
+       "group": "Form",
+       "count": 2,
+       "free": true,
+       "options": [],
+       "allow_decline": true,
+       "result": "was hit"
+      }
+     ]
+    }
+   ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_aspect_technique",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Form",
-    "precondition": "choose two different Form talents you know",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When you take the Attack action and make at least two Unarmed Strikes",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "range": null,
    "area": null,
@@ -32,7 +46,7 @@
    },
    "target": null,
    "text_sha256": "a053243f1e0c2e8ee2f9ac3fc38dabac47ee362a705b0d63bede504463a9e038",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -84,7 +84,8 @@
    "target": {
     "text": "One creature"
    },
-   "text_sha256": "2beb581768bf32de112f19765aa4491d4dfb6d07f86e53def417baf506c78513"
+   "text_sha256": "2beb581768bf32de112f19765aa4491d4dfb6d07f86e53def417baf506c78513",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.metal.core_metal_supremacy#thousand_edge_rain": {
    "effects": [
@@ -106,9 +107,9 @@
         "bonus_formula": null
        },
        "damage_types": [
-        "piercing"
+        "piercing",
+        "slashing"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:78",
        "origin": "parser"
       }
      ],
@@ -124,7 +125,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:78",
        "origin": "model_v2"
       }
      ],
@@ -164,7 +164,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "da5822ef4f0744b37f394cc4611e3ee8c8637ccab85009c4e426531fee906a17"
+   "text_sha256": "da5822ef4f0744b37f394cc4611e3ee8c8637ccab85009c4e426531fee906a17",
+   "automation_coverage": "FULL"
   }
  }
 }

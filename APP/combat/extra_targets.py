@@ -15,10 +15,12 @@ makes its own saving throw.  ``within_ft_of_first`` additionally requires each c
 own effects either way.  ``within_ft_of_first_by_cl`` replaces that distance in a Cultivation Level band ("15 feet at CL 11"), read the same way as
 ``range_ft_by_cl``.  ``choose``: false takes every one of them unasked ("creatures within 10 feet of it": a burst).  ``behind_first``
 ({"shape": "cone", "size_ft": 15}) takes the creatures in that area running on behind the aimed one, away from the user; ``half_damage``: they
-take half.  Inert without the key.  Read by combat/effect_kinds.py (the EFFECTS registry).
+take half.  ``chain``: one after the other, each measured from the one before ("leap to up to PB targets, each within 30 feet
+of the previous").  Inert without the key.  Read by combat/effect_kinds.py (the EFFECTS registry).
 The pool first goes through the one selector (combat/target_selection.py) for ``who``/``requires_mark``/
-``requires_condition``; ``bearing_mark`` and ``in_my_zone`` (true: in an area of the user; "beside": in or within 5 feet of one) are
-checked per creature in ``eligible`` below.
+``requires_condition``; ``bearing_mark``, ``in_my_zone`` (true: in an area of the user; "beside": in or within 5 feet of one),
+``beside_departure`` (next to where the user stood before this teleport) and ``near_summon`` ({"summon": group, "within_ft": N}: beside one of the user's own creatures of that group)
+and ``requires_state`` (any of these states of event_filters) are checked per creature in ``eligible`` below.
 """
 import copy
 from dataclasses import replace
@@ -43,9 +45,22 @@ def _count(ctx: Any, row: dict[str, Any], options: int) -> int:
 
 
 def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
+    if not row.get("chain"):
+        _pick(ctx, row)
+        return
+    reached = [ctx.target]
+    for _ in range(_count(ctx, row, len(ctx.engine.state.actors))):
+        chosen = _pick(replace(ctx, target=reached[-1], targets=[reached[-1]]), {**row, "count": 1}, reached)
+        if not chosen:
+            return
+        reached += chosen
+
+
+def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     from . import stealth
-    from .event_filters import beside_own_zone
+    from .event_filters import _in_state, beside_own_zone
     from .typed_amounts import by_cl
+    from .summons import nearest
     from .typed_executor import in_own_zone, mark_condition_id, run_effects
 
     engine, actor = ctx.engine, ctx.actor
@@ -69,6 +84,11 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
     # target") is not bounded by how far the extra creature stands from the user, so such a row turns
     # the user-distance test off with ``range_from_user: false``.  Absent, behaviour is unchanged.
     from_user = row.get("range_from_user", True)
+    # "In a 60-foot cone toward the attacker": the shape starts at the user and points at the already-aimed creature.
+    shape = None
+    if row.get("area"):
+        from .typed_executor import area_cells
+        shape = {(cell.x, cell.y) for cell in area_cells(engine, actor.position, first.position, row["area"])}
 
     behind = None
     if row.get("behind_first") and first is not None:
@@ -82,12 +102,20 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
         from .effect_eligibility import resists, ability_id
         if behind is not None and (other is first or not behind(other)):
             return False
-        if row.get("exclude_self") and other is actor or row.get("exclude_first") and other is first:
+        if row.get("exclude_self") and other is actor or row.get("exclude_first") and other is first or other in reached:
             return False
         if row.get("bearing_mark") and not any(
                 c.condition_id == mark_condition_id(str(row["bearing_mark"]), actor.entity_id) for c in other.conditions.values()):
             return False
+        if shape is not None and (other.position.x, other.position.y) not in shape:
+            return False
         if row.get("in_my_zone") and not (beside_own_zone if row["in_my_zone"] == "beside" else in_own_zone)(engine, actor, other):
+            return False
+        if row.get("near_summon") and nearest(engine, actor, row["near_summon"]["summon"], other, row["near_summon"]["within_ft"]) is None:
+            return False
+        if row.get("beside_departure") and engine._distance_actor_to_cell(other, ctx.damage_cache.get(("teleport_departure", ctx.source), actor.position)) > 5:
+            return False
+        if row.get("requires_state") and not any(_in_state(engine, actor, other, state) for state in row["requires_state"]):
             return False
         if row.get("legal_recipient"):
             from .recipients import allowed
@@ -143,7 +171,7 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
         # the printed count with the nearest remaining creatures, the user
         # themself included); a player chooser keeps the full pool.
         automatic_ids = [other.entity_id for other in others if other.team_id != actor.team_id]
-    ids = options if row.get("choose") is False else needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "BEAUTY_TARGETS", ctx.source), actor,
+    ids = options if row.get("choose") is False else needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "BEAUTY_TARGETS", ctx.source, *(other.entity_id for other in reached)), actor,
                      "choice:needle.beauty_targets", options, labels={other.entity_id: other.display_name for other in others},
                      prompt=(str(row["choice_prompt"]).format(action=ctx.action.display_name, actor=actor.display_name,
                               first=first.display_name if first else "the original creature") if row.get("choice_prompt") else
@@ -153,5 +181,7 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
     chosen = [engine.state.actors[entity_id] for entity_id in ids if entity_id in options][:count]
     spend_extras(ctx, row, len(chosen))
     if chosen:
+        ctx.damage_cache["_first_target"] = first.entity_id if first is not None else ""
         run_effects(replace(ctx, targets=chosen, target=chosen[0] if len(chosen) == 1 else None,
                             damage_divisor=2 if row.get("half_damage") else ctx.damage_divisor), copy.deepcopy(row.get("effects") or []))
+    return chosen

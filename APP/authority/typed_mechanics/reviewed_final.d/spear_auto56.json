@@ -249,7 +249,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spear.core_piercing_supremacy#heaven_piercing_spear_light": {
    "text_sha256": "78fda6fcab80000bd4452d19b6ca547c3cdb6450bfca2b0ce35176e1554dd4b9",
@@ -390,14 +391,12 @@
    "effects": [
     {
      "type": "rider_after_failed_save",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101",
      "effects": [
       {
        "type": "save",
        "ability": "dex",
        "dc": "technique_save_dc",
        "applies_to": "creatures_in_area",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101",
        "on_fail": [
         {
          "type": "damage",
@@ -409,15 +408,13 @@
          "damage_types": [
           "piercing",
           "force"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+         ]
         }
        ],
        "on_success": [
         {
          "type": "half_damage",
-         "applies_to": "creatures_in_area",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+         "applies_to": "creatures_in_area"
         }
        ]
       }
@@ -427,14 +424,12 @@
        "type": "speed",
        "applies_to": "target",
        "becomes": 0,
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+       "duration": "until_start_of_your_next_turn"
       },
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+       "duration": "until_start_of_your_next_turn"
       },
       {
        "type": "target_resistance_ignored",
@@ -444,15 +439,12 @@
         "force"
        ],
        "attacker_scope": "anyone",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+       "duration": "until_start_of_your_next_turn"
       },
       {
-       "type": "held_at_distance",
+       "type": "deny_teleport",
        "applies_to": "target",
-       "mode": "both",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:101"
+       "duration": "until_start_of_your_next_turn"
       }
      ]
     }
@@ -504,35 +496,25 @@
     [
      {
       "resource": "cp",
-      "amount": 10,
-      "amount_formula": null
+      "amount": 10
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 10
      }
     ]
    ],
    "use_limit": "once_per_long_rest",
    "effects": [
     {
-     "duration": "one_minute",
-     "label": "Spear-Sovereign Incarnation",
+     "type": "state",
      "name": "spear_sovereign_incarnation",
-     "origin": "reviewed",
-     "type": "state"
-    },
-    {
-     "ability": "none",
+     "label": "Spear-Sovereign Incarnation",
      "applies_to": "self",
-     "condition": "none",
-     "damage_types": [
-      "piercing",
-      "force"
-     ],
-     "distance_ft": 0,
      "duration": "one_minute",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "resistance"
+     "jump_times": 2
     },
     {
      "type": "ac_bonus",
@@ -550,19 +532,12 @@
      "type": "resistance",
      "applies_to": "self",
      "damage_types": [
+      "force",
       "bludgeoning",
+      "piercing",
       "slashing"
      ],
      "duration": "one_minute"
-    },
-    {
-     "type": "condition",
-     "applies_to": "self",
-     "condition": "spear_sovereign_incarnation_body",
-     "condition_data": {
-      "jump_times": 2,
-      "label": "Spear-Sovereign: double jumps"
-     }
     },
     {
      "type": "path_passive",
@@ -578,11 +553,11 @@
      "type": "on_event",
      "event": "own_hit",
      "by": "self",
-     "while": "spear_sovereign_incarnation",
      "of": [
       "SPEAR_BASE_SPEAR_THRUST"
      ],
      "limit": "once_per_turn",
+     "while": "spear_sovereign_incarnation",
      "effects": [
       {
        "type": "extra_damage",
@@ -592,8 +567,8 @@
         "sides": 10
        },
        "damage_types": [
-        "piercing",
-        "force"
+        "force",
+        "piercing"
        ],
        "on_hit_bonus": null
       }
@@ -721,18 +696,178 @@
    ],
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 30,
+     "type": "zone",
+     "follows_owner": true,
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:73",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "zone"
+     "inside": [
+      {
+       "id": "spear_pressure_allies",
+       "name": "Spear Pressure",
+       "who": "ally",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "forced_movement"
+         ],
+         "abilities": []
+        }
+       },
+       "reading": "You and allies inside have Advantage against forced movement."
+      }
+     ],
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Spear Intent",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          },
+          {
+           "type": "choose_effects",
+           "name": "Spear Pressure",
+           "count": 1,
+           "options": [
+            {
+             "label": "-10 feet Speed",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "duration": "until_start_of_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "No Reactions",
+             "effects": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "duration": "until_start_of_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Cannot advance toward you",
+             "effects": [
+              {
+               "type": "movement_bar",
+               "applies_to": "target",
+               "avoid": "source",
+               "duration": "until_start_of_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Disadvantage on its next attack",
+             "effects": [
+              {
+               "type": "disadvantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "attack",
+                "next": true
+               },
+               "on": "its next attack roll",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              }
+             ]
+            }
+           ],
+           "result": "failed the Wisdom saving throw"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "mark",
+           "mark": "Spear Intent",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "spear_pressure",
+     "label": "Spear Pressure",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "self",
+     "actor": "marked Spear Intent",
+     "while": "spear_pressure",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "ally",
+     "within_ft": 30,
+     "actor": "marked Spear Intent",
+     "while": "spear_pressure",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_turn",
+     "weapon": true,
+     "with": [
+      "spear"
+     ],
+     "while": "spear_pressure",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "label": "Spear Pressure",
+       "no_oa": true
+      }
+     ]
     }
    ],
    "activation": {
@@ -750,7 +885,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spear.charges_nets_spear_light#spear_wall_formation": {
    "text_sha256": "c95e4393562f8a7736ff076f1188c65849753c57790a20ade7f0f6e5c74e0e28",
@@ -763,22 +899,58 @@
      }
     ]
    ],
-   "effects": [],
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "spear_wall",
+     "applies_to": "self",
+     "duration": "concentration",
+     "condition_data": {
+      "label": "Spear-Wall Formation: 5 feet more reach for Opportunity Attacks",
+      "rule": {
+       "opportunity_reach": {
+        "ft": 5,
+        "group": "spear"
+       }
+      }
+     }
+    },
+    {
+     "type": "state",
+     "name": "spear_wall",
+     "label": "Spear-Wall Formation",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "area": {
+      "shape": "emanation",
+      "size_ft": 5,
+      "centered_on_self": true,
+      "follows_owner": true
+     },
+     "duration": "concentration",
+     "inside": [
+      {
+       "id": "spear_wall",
+       "who": "ally",
+       "name": "Spear-Wall Formation",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 1
+        }
+       ],
+       "reading": "Allies beside you gain 1 AC."
+      }
+     ]
+    }
+   ],
    "options": null,
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Intercepting Thrust"
-    ],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -791,61 +963,107 @@
     "kind": "minutes"
    },
    "min_cl": 7,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.spear.intercepting_thrust_reaction_when_a_foe_enters_your_spear_line_or_moves_10_ft_toward_you_adjacent_ally_1_resource_or_focus"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "weapon_damage": true
+         },
+         {
+          "type": "if_marked",
+          "mark": "Spear Intent",
+          "effects": [
+           {
+            "type": "remaining_movement",
+            "applies_to": "target",
+            "becomes": 0
+           }
+          ]
+         },
+         {
+          "type": "remaining_movement",
+          "applies_to": "target",
+          "flat": -10
+         },
+         {
+          "type": "if_state",
+          "applies_to": "self",
+          "names": [
+           "spear_wall"
+          ],
+          "effects": [
+           {
+            "type": "remaining_movement",
+            "applies_to": "target",
+            "becomes": 0
+           }
+          ]
+         }
+        ],
+        "on_miss": []
+       }
+      ]
+     }
+    }
+   ]
   },
   "TAL_SPEAR_LONG_SHAFT_DISCIPLINE": {
    "text_sha256": "57a832571c7f99a9d983ff0c24e574f70a8d2b567f77fb5add6971f6ec0cfeff",
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:48",
-     "flat": -5,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "speed"
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "opportunity": true,
+     "with": [
+      "spear"
+     ],
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -5,
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "tianxia.talent.spear.intercepting_thrust_reaction_when_a_foe_enters_your_spear_line_or_moves_10_ft_toward_you_adjacent_ally_1_resource_or_focus"
+     ],
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -5,
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
     }
    ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:48",
-      "flat": -5,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "speed"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "hitting a moving foe",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Intercepting Thrust"
-    ],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Two-handed Reach spears"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -853,7 +1071,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spear.sovereign_army_breaking_arts#ten_thousand_spear_shadows": {
    "text_sha256": "1a46dcda672f46e3588e94cfbfaba357f93444eca16c0d93da80756fd48dd4f4",

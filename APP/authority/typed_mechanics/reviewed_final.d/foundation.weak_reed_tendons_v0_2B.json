@@ -128,7 +128,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.weak_reed_tendons_v0_2B.reed_recovery": {
    "text_sha256": "066be1857d986640d24f5311e61ae75d21df4ad8d831094ff89fff98b3d335ae",
@@ -158,7 +159,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.weak_reed_tendons_v0_2B.refined_wire_tendons": {
    "text_sha256": "a4f315c65ed0df8cb9f117659be468ff9fc3b94f69a40d556597b2ac7a5c868a",

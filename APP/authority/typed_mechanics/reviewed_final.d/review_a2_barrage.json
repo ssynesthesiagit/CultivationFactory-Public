@@ -3,26 +3,49 @@
  "mechanics": {
   "tianxia.talent.barrage.suppressing_fire_covering_volley_blitz": {
    "text_sha256": "6e46a1200aecff85d00300a8fc7bed01798ebf2b29789ed7c21853882372c23c",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Barrage"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "group": "Blitz",
-    "effects": [],
-    "_choice": true
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "ally",
+     "mark": "Covering Volley",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Covering Volley",
+       "applies_to": "target"
+      },
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "on": "ally",
+     "mark": "Covering Volley",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Covering Volley",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "modifies": "Barrage",
+    "economy": "bonus_action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -30,9 +53,93 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "options": [
+    {
+     "label": "Suppressing Fire",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Suppressing Fire",
+       "chooser": "target",
+       "result": "is pinned down",
+       "count": 1,
+       "options": [
+        {
+         "label": "Duck: Speed halved and -2 to attacks",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "halved": true,
+           "expires_on": "END_OF_HOLDER_NEXT_TURN"
+          },
+          {
+           "type": "roll_modifier",
+           "applies_to": "target",
+           "roll": "attack",
+           "amount": -2,
+           "consume": "until_expiry",
+           "harmful": true,
+           "expires_on": "END_OF_HOLDER_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Push through: two ranged attacks against you",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "weapon_ranged",
+           "count": 2,
+           "on_hit": [
+            {
+             "type": "damage",
+             "weapon_damage": true
+            }
+           ],
+           "on_miss": [],
+           "strike_with": "ranged"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Covering Volley",
+     "who": "ally",
+     "target": {
+      "kind": "ally"
+     },
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Covering Volley",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "ally",
+       "roll_target": {
+        "kind": "incoming_attack"
+       },
+       "shared_next_attack": true,
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
    ]
   },
   "tianxia.talent.barrage.vigilant_sharpshooter_quick_draw_arsenal_arsenal": {

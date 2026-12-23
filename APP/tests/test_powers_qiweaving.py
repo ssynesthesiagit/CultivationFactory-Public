@@ -136,9 +136,9 @@ def test_answers():
 def test_sundering_pressure():
     """The augment adds two Impact dice against a Construct only, for 1 CP."""
     ability = T + "force.sundering_pressure_impact_augment_1_cp"
-    for kind, button, dice, price in [("Construct", "Impact + Sundering Pressure", ["3d10+2", "2d10+0"], 1),
-                                      ("Construct", "Impact", ["3d10+2"], 0),
-                                      ("Humanoid", "Impact + Sundering Pressure", ["3d10+2"], 1)]:
+    for kind, button, dice, price in [("Construct", "Impact: Melee + Sundering Pressure", ["3d10+2", "2d10+0"], 1),
+                                      ("Construct", "Impact: Melee", ["3d10+2"], 0),
+                                      ("Humanoid", "Impact: Melee + Sundering Pressure", ["3d10+2"], 1)]:
         f = Fight(["TAL_FORCE_IMPACT", ability], cl=10, qi=20)
         f.e.state.actors[FOE].creature_types = (kind,)
         before = qi(f)

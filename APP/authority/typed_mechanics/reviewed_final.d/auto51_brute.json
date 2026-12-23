@@ -2,11 +2,41 @@
  "mechanics": {
   "tianxia.talent.brute.focused_might_focus": {
    "activation": {
-    "economy": "passive",
-    "trigger": "Whenever you successfully shove a creature",
+    "economy": "bonus_action",
+    "trigger": null,
     "requirement": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "of": [
+      "shove"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "focused_might",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "if_state",
+     "names": [
+      "focused_might"
+     ],
+     "applies_to": "self",
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
    "text_sha256": "fd2abe8c2cf04dc5f7efc72c63f50edcafa9674d61a88f5bee46334602530a51",
    "cost": [],
    "duration": {

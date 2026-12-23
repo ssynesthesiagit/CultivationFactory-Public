@@ -46,13 +46,14 @@ def next_mode(ctx, row):
     if 'check' in kinds:
         rule['check_mode'] = {'ALL': mode}
     if 'save' in kinds:
-        rule['save_mode'] = {a: mode for a in ('STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA')}
+        rule['save_mode'] = {a: mode for a in row.get('abilities') or ('STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA')}
         # Death saves read a separate native rule but share the d20 checkpoint.
-        rule['death_save_mode'] = {'mode': mode, 'first': False}
-    for subject in subjects(ctx):
+        if not row.get('abilities'):
+            rule['death_save_mode'] = {'mode': mode, 'first': False}
+    for subject in [ctx.actor] if row.get('applies_to') == 'self' else subjects(ctx):
         ctx.engine._apply_condition(subject, NEXT, ctx.source, ctx.actor.entity_id,
             expires_on=effect_expiry(ctx, row, subject, condition=True),
-            data={'rule': rule, 'kinds': list(kinds), 'label': f'{mode.title()} on the next qualifying roll'})
+            data={'rule': rule, 'kinds': list(kinds), 'abilities': row.get('abilities'), 'label': f'{mode.title()} on the next qualifying roll'})
 
 
 def consume_next_mode(engine, roll):
@@ -64,7 +65,8 @@ def consume_next_mode(engine, roll):
         return
     from .condition_requirements import remove_instance
     for held in list(actor.conditions.values()):
-        if held.condition_id == NEXT and category in held.data.get('kinds', []):
+        if held.condition_id == NEXT and category in held.data.get('kinds', []) and (
+                not held.data.get('abilities') or str(roll.reason).rpartition(':')[2] in held.data['abilities']):
             remove_instance(engine, actor, held.instance_id, held.source_definition_id)
 
 

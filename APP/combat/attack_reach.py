@@ -26,29 +26,22 @@ def maximum(engine, actor, action, *, base=None, opportunity=False):
     if base is None:
         base = action.range_ft if action.range_ft is not None else action.reach_ft
     if base is not None:
-        # A held condition may lengthen Opportunity Attacks alone with one weapon group ("opportunity_reach"),
+        # A held condition or a passive trait may lengthen Opportunity Attacks alone with one weapon group ("opportunity_reach"),
         # or stretch ranged weapon attacks out to a printed distance ("ranged_range_ft").
-        from .factory_compiler import in_group
+        from .event_filters import suits
+        from .source_compilation import _traits
         from .typed_executor import condition_rules
 
         typed = (action.parameters or {}).get('typed') or {}
         rows = condition_rules(actor, engine=engine)
         if opportunity:
-            base = int(base) + sum(int(row['opportunity_reach']['ft']) for row in rows
-                                   if row.get('opportunity_reach') and in_group(typed, row['opportunity_reach']['group']))
+            longer = [*(row['opportunity_reach'] for row in rows if row.get('opportunity_reach')), *_traits(engine, actor, 'opportunity_reach')]
+            base = int(base) + sum(int(row['ft']) for row in longer if suits(typed, {row['group']}))
         elif typed.get('weapon') and int(typed.get('range_ft') or 0) > 5:
             base = max([int(base)] + [int(row['ranged_range_ft']) for row in rows if row.get('ranged_range_ft')])
         if not opportunity and any(isinstance(e, dict) and e.get('shield_disc') for e in typed.get('effects') or []):
             base = int(base) + sum(int(row.get('shield_throw_ft') or 0) for row in rows)
     return None if base is None else int(base)
-
-
-def opportunity_distance(engine, actor, row):
-    """Reach of the bound OA attack, independent of whether Reaction is available."""
-    action = engine.action_catalog.get(row.get('action_id'))
-    if action is None:
-        return int(row.get('reach_ft') or 5)
-    return maximum(engine, actor, action, base=int(row.get('reach_ft') or 5), opportunity=True)
 
 
 def spec_maximum(engine, actor, source, spec):

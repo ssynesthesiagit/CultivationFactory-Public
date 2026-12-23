@@ -4,89 +4,215 @@
    "text_sha256": "44b0ebcb8f8102ba5f50159b2878d5a2388f7adc907292ff2223ad021849e5c6",
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:120",
-     "flat": -10,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "speed"
+     "type": "mount_up",
+     "free": true,
+     "applies_to": "target"
     },
     {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 5,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:120",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "movement"
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "encircled",
+       "duration": "until_end_of_turn",
+       "condition_data": {
+        "rule": {
+         "no_disengage": true
+        },
+        "label": "Encircled: cannot Disengage"
+       }
+      }
+     ],
+     "by": "enemy",
+     "subject": "beset 2 beast_ally"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "by": "beast_ally",
+     "on": "enemy",
+     "subject": "beset 2 beast_ally",
+     "limit": "once_per_round"
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "beast_ally",
+       "effects": [
+        {
+         "type": "move_without_provoking",
+         "applies_to": "target",
+         "distance_ft": 5
+        }
+       ]
+      }
+     ],
+     "by": "enemy",
+     "actor": "beset 2 beast_ally"
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "once_per_round",
-    "optional": false,
-    "precondition": "the first Beast Ally hitting it each round",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_attack",
-    "source": "model_v2",
-    "targets": [],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When at least two Beast Allies threaten one creature"
+    "source": "printed",
+    "trigger": null,
+    "button": true,
+    "needs": "mounted",
+    "needs_target": "my beast_ally"
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 15
+   },
+   "area": null,
+   "options": null,
+   "target": {
+    "kind": "ally",
+    "text": "A willing mount within 15 feet"
+   },
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You are attacked beside your companion",
+      "requirement": null,
+      "source": "printed",
+      "modifies": null,
+      "trigger_reading": {
+       "kind": "attacked",
+       "where": {
+        "self": "with 5 beast_ally"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 3,
+       "duration": "triggering_attack"
+      }
+     ]
+    },
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Your companion is attacked beside you",
+      "requirement": null,
+      "source": "printed",
+      "modifies": null,
+      "trigger_reading": {
+       "kind": "ally_attacked",
+       "where": {
+        "on": "beast_ally",
+        "within_ft": 5
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 3,
+       "duration": "triggering_attack"
+      }
+     ]
+    },
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You are damaged beside your companion",
+      "requirement": null,
+      "source": "printed",
+      "modifies": null,
+      "trigger_reading": {
+       "kind": "damaged",
+       "where": {
+        "self": "with 5 beast_ally"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "move_without_provoking",
+       "applies_to": "self",
+       "distance_ft": 5
+      }
+     ]
+    },
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Your companion is damaged beside you",
+      "requirement": null,
+      "source": "printed",
+      "modifies": null,
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "where": {
+        "on": "beast_ally",
+        "within_ft": 5
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "beast_ally",
+       "effects": [
+        {
+         "type": "move_without_provoking",
+         "applies_to": "target",
+         "distance_ft": 5
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.beastmastery.call_across_the_wild_worlds_sovereign_pack_mind": {
    "text_sha256": "3b55726f1d1a023d9962e64bc1c37f704513855feacc97e2b78252b2588e0dba",
-   "effects": [
-    {
-     "type": "condition",
-     "condition": "sovereign_pack_mind",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "condition_data": {
-      "choice_owner": 1
-     }
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "source": "printed",
+    "trigger": null,
+    "modifies": null
    },
    "cost": [
     [
      {
-      "amount": 1,
-      "resource": "martial_focus"
+      "resource": "martial_focus",
+      "amount": 1
      }
     ]
    ],
-   "use_limit": "once_per_long_rest",
+   "use_limit": null,
    "duration": {
     "amount": 1,
     "concentration": false,
@@ -95,7 +221,56 @@
    "notes": [
     "Not typed in this row: Call Across the Wild Worlds (Action, Expend Martial Focus, 1/LR) (authority/bible/02_aspects_of_the_dao/07_beastmastery.md:148).",
     "Not typed in this row: Sovereign Pack Mind (Bonus Action, Expend Martial Focus, 1 min, 1/LR) (authority/bible/02_aspects_of_the_dao/07_beastmastery.md:149)."
-   ]
+   ],
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "modifier": null,
+   "options": [
+    {
+     "label": "Call Across the Wild Worlds",
+     "economy": "action",
+     "use_limit": "once_per_long_rest",
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "beast_ally",
+       "effects": [
+        {
+         "type": "teleport",
+         "applies_to": "target",
+         "distance_ft": 10000,
+         "no_opportunity_attacks": true,
+         "beside_user": true
+        }
+       ],
+       "within_ft": 10000
+      }
+     ]
+    },
+    {
+     "label": "Sovereign Pack Mind",
+     "economy": "bonus_action",
+     "use_limit": "once_per_long_rest",
+     "effects": [
+      {
+       "type": "state",
+       "name": "sovereign_pack_mind",
+       "label": "Sovereign Pack Mind",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ],
+   "target": {
+    "kind": "self"
+   }
   }
  }
 }

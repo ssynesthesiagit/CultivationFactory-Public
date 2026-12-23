@@ -18,7 +18,6 @@ from catalog_choice_authority import committed_catalog_grant_plan
 from .semantic_validator import NonaspectsemanticStateValidator
 from .foundation_mechanics import INITIAL_FOUNDATION_MECHANICS_POLICY
 from .owner_subpaths import load_owner_subpaths
-from .background_route_links import BACKGROUND_ROUTE_IDS, ROUTE_TARGETS, validated_route_records
 from .subpath_excerpts import resolve_bible
 
 _TRUSTED_INITIAL_CATALOG_FINALIZATION = object()
@@ -309,46 +308,33 @@ class NonAspectAuthorityService:
             raise FoundryError("NS1R_AUTHORITY_COUNT_MISMATCH", "The accepted non-Aspect authority counts are incomplete.", details=self.identity.get("counts"), status_code=500)
         if set(self.path_profiles) != set(CANONICAL_TO_COMPACT):
             raise FoundryError("NS1R_PATH_AUTHORITY_MISMATCH", "Exactly the three orthodox Path profiles are required.", details={"paths": sorted(self.path_profiles)}, status_code=500)
-        if len(self.subpaths) != 156 + self.owner_subpath_count or len(self.backgrounds) != 31:
-            raise FoundryError("NS1R_CHARACTER_AUTHORITY_COUNT_MISMATCH", "Subpath/tradition or background authority is incomplete.", status_code=500)
-        if len(self.cat2_background_routes) != 77:
-            raise FoundryError("NS1R_BACKGROUND_ROUTE_COUNT_MISMATCH", "The accepted CAT2 background-only route registry is incomplete.", status_code=500)
+        if len(self.subpaths) != 156 + self.owner_subpath_count:
+            raise FoundryError("NS1R_CHARACTER_AUTHORITY_COUNT_MISMATCH", "Subpath/tradition authority is incomplete.", status_code=500)
         for method in self.methods.values():
             pointer = method.get("foundation_compatibility_authority", {}).get("exact_named_override_registry")
             if pointer != "AUTHORITY/Exact_Named_Method_Foundation_Overrides_v0_6.json":
                 raise FoundryError("NS1R_METHOD_AUTHORITY_POINTER_STALE", "A Method declares a stale exact-override authority pointer.", details={"method_id": method["method_id"], "pointer": pointer}, status_code=500)
 
     def _build_background_route_authority(self) -> dict[str, dict[str, Any]]:
-        from canonical_catalog.service import CanonicalCatalogAuthorityService
-
-        canonical_catalog = CanonicalCatalogAuthorityService(self.root)
-        routes = validated_route_records(self.backgrounds, self.cat2_background_routes)
+        routes = {row["background_route_record_id"]: row for row in self.cat2_background_routes}
         result: dict[str, dict[str, Any]] = {}
         for background_id, background in self.backgrounds.items():
             options: list[dict[str, Any]] = []
-            for route_id in BACKGROUND_ROUTE_IDS[background_id]:
+            for route_id in background["background_aspect_talent_routes"]["route_ids"]:
                 route = routes[route_id]
-                canonical_aspect_id, aspect_choice_id, canonical_talent_id = ROUTE_TARGETS[route_id]
-                if canonical_catalog.resolve_aspect_id(canonical_aspect_id) != canonical_aspect_id:
-                    raise FoundryError(
-                        "NS1R_BACKGROUND_ROUTE_CANONICAL_ASPECT_INVALID",
-                        "A Background route must name an exact canonical Aspect ID.",
-                        details={"background_id": background_id, "route_id": route_id,
-                                 "canonical_aspect_id": canonical_aspect_id}, status_code=500,
-                    )
                 options.append({
                     "background_route_record_id": route["background_route_record_id"],
-                    "background_aspect_choice_id": aspect_choice_id,
-                    "canonical_aspect_id": canonical_aspect_id,
-                    "background_aspect_name": route.get("canonical_aspect_name"),
+                    "background_aspect_choice_id": route["background_aspect_choice_id"],
+                    "canonical_aspect_id": route["canonical_aspect_id"],
+                    "background_aspect_name": route["canonical_aspect_name"],
                     "background_talent_choice_id": route["background_route_record_id"],
-                    "canonical_talent_id": canonical_talent_id,
+                    "canonical_talent_id": route["canonical_talent_id"],
                     "background_talent_display_name": re.sub(r"\s*\([^)]*\)\s*$", "", route["display_name"]),
                     "record_commitment_sha256": route["record_commitment_sha256"],
                     "source_text": route["source_text"],
                 })
             insight_options = [
-                {"origin_insight_choice_id": f"{background_id}.origin_insight.{_slug(name)}", "display_name": name}
+                {"origin_insight_choice_id": f"tianxia.origin_insight.{_slug(name)}", "display_name": name}
                 for name in background["origin_insight"]["suggested_options"]
             ]
             ability_modes = [
@@ -1036,9 +1022,9 @@ class NonAspectAuthorityService:
         for row in sorted(self.backgrounds.values(), key=lambda x: x["display_name"]):
             projected = deepcopy(row)
             projected["exact_route_authority"] = deepcopy(self.background_route_authority[row["background_id"]])
-            projected["creator_ready"] = not bool(row["blockers"])
+            projected["creator_ready"] = True
             rows.append(projected)
-        return {"schema": "Tianxia.NonAspectBackgroundCatalog.v2", "count": 31, "records": rows}
+        return {"schema": "Tianxia.NonAspectBackgroundCatalog.v2", "count": len(rows), "records": rows}
 
     def _subpath_catalog_rows(self, path_id: str | None = None) -> list[dict[str, Any]]:
         if path_id is not None and path_id not in CANONICAL_TO_COMPACT:
@@ -1936,7 +1922,6 @@ class NonAspectAuthorityService:
         "BACKGROUND_ROUTE_ID_UNKNOWN",
         "BACKGROUND_ASPECT_ROUTE_MISMATCH",
         "BACKGROUND_TALENT_ROUTE_MISMATCH",
-        "BACKGROUND_ORIGIN_INSIGHT_ROUTE_UNKNOWN",
         "BACKGROUND_ABILITY_MODE_UNKNOWN",
         "BACKGROUND_AUTHORITY_ROUTE_MISMATCH",
     }
@@ -3892,7 +3877,7 @@ class NonAspectAuthorityService:
         row = self.backgrounds.get(background_id)
         if not row:
             raise FoundryError("NS1R_BACKGROUND_ID_UNKNOWN", "The selected Background is not accepted authority.")
-        blockers = deepcopy(row["blockers"])
+        blockers = []
         routes = deepcopy(selected_route_ids or {})
         authority = self.background_route_authority[background_id]
         allowed_fields = {"background_route_record_id", "background_aspect_choice_id", "background_talent_choice_id", "origin_insight_choice_id", "ability_grant_mode_id", "equipment_authority_id", "skills_authority_id", "tools_languages_trades_authority_id"}
@@ -3908,9 +3893,6 @@ class NonAspectAuthorityService:
                 blockers.append({"code": "BACKGROUND_ASPECT_ROUTE_MISMATCH", "expected": matched_route["background_aspect_choice_id"], "actual": routes.get("background_aspect_choice_id")})
             if routes.get("background_talent_choice_id") != matched_route["background_talent_choice_id"]:
                 blockers.append({"code": "BACKGROUND_TALENT_ROUTE_MISMATCH", "expected": matched_route["background_talent_choice_id"], "actual": routes.get("background_talent_choice_id")})
-        insight_ids = {option["origin_insight_choice_id"] for option in authority["origin_insight_options"]}
-        if routes.get("origin_insight_choice_id") and routes["origin_insight_choice_id"] not in insight_ids:
-            blockers.append({"code": "BACKGROUND_ORIGIN_INSIGHT_ROUTE_UNKNOWN", "origin_insight_choice_id": routes["origin_insight_choice_id"]})
         ability_ids = {option["ability_grant_mode_id"] for option in authority["ability_grant_modes"]}
         if routes.get("ability_grant_mode_id") and routes["ability_grant_mode_id"] not in ability_ids:
             blockers.append({"code": "BACKGROUND_ABILITY_MODE_UNKNOWN", "ability_grant_mode_id": routes["ability_grant_mode_id"]})

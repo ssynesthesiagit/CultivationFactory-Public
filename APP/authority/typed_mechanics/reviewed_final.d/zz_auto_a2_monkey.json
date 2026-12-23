@@ -41,35 +41,179 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Tiny Scout",
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet": 20,
+     "attacks": "melee",
+     "state": "colossal_war_ape",
+     "label": "Colossal War-Ape"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "of": [
+      "weapon",
+      "unarmed"
+     ],
+     "while": "colossal_war_ape",
      "effects": [
       {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "options": [
+    {
+     "label": "Colossal War-Ape",
+     "effects": [
+      {
+       "type": "size_change",
+       "applies_to": "self",
+       "size": "Huge",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      },
+      {
+       "type": "state",
+       "name": "colossal_war_ape",
+       "label": "Colossal War-Ape",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "ability": "str",
+       "on": "Strength checks",
        "roll_target": {
         "kind": "check",
         "checks": [
-         "Stealth"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "dexterity (stealth) checks"
-        }
+         "STR"
+        ]
        },
-       "type": "advantage",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      }
+     ]
+    },
+    {
+     "label": "Golden Cicada, Sparrow or Fish",
+     "effects": [
+      {
+       "type": "size_change",
        "applies_to": "self",
-       "flat": 0,
-       "formula": "none",
-       "ability": "dex",
-       "on": "Dexterity (Stealth) checks",
-       "distance_ft": 0,
+       "size": "Tiny",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      },
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 90,
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      },
+      {
+       "type": "state",
+       "name": "swim_form",
+       "label": "Swim Speed 90 feet",
+       "applies_to": "self",
        "duration": {
         "kind": "minutes",
         "amount": 10
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
-       "origin": "reviewed_final"
+       "swim_speed_ft": 90
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "ability": "dex",
+       "on": "Dexterity (Stealth) checks",
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Stealth"
+        ]
+       },
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      }
+     ]
+    },
+    {
+     "label": "Tiny Scout",
+     "effects": [
+      {
+       "type": "size_change",
+       "applies_to": "self",
+       "size": "Tiny",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      },
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "becomes": 30,
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      },
+      {
+       "type": "state",
+       "name": "climb_form",
+       "label": "Climb Speed 30 feet",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "climb_speed_ft": 30
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "ability": "dex",
+       "on": "Dexterity (Stealth) checks",
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Stealth"
+        ]
+       },
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
       }
      ]
     },
@@ -77,29 +221,29 @@
      "label": "Swift Beast",
      "effects": [
       {
+       "type": "speed",
+       "applies_to": "self",
+       "becomes": 60,
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "ability": "dex",
+       "on": "Dexterity (Acrobatics) checks",
        "roll_target": {
         "kind": "check",
         "checks": [
          "Acrobatics"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "dexterity (acrobatics) checks"
-        }
+        ]
        },
-       "type": "advantage",
-       "applies_to": "self",
-       "flat": 0,
-       "formula": "none",
-       "ability": "dex",
-       "on": "Dexterity (Acrobatics) checks",
-       "distance_ft": 0,
        "duration": {
         "kind": "minutes",
         "amount": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
-       "origin": "reviewed_final"
+       }
       }
      ]
     },
@@ -107,29 +251,31 @@
      "label": "Climbing Beast",
      "effects": [
       {
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "Athletics"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "strength (athletics) checks"
-        }
-       },
-       "type": "advantage",
+       "type": "state",
+       "name": "climb_form",
+       "label": "Climb Speed 50 feet",
        "applies_to": "self",
-       "flat": 0,
-       "formula": "none",
-       "ability": "str",
-       "on": "Strength (Athletics) checks",
-       "distance_ft": 0,
        "duration": {
         "kind": "minutes",
         "amount": 10
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
-       "origin": "reviewed_final"
+       "climb_speed_ft": 50
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "ability": "str",
+       "on": "Strength (Athletics) checks",
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Athletics"
+        ]
+       },
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
       }
      ]
     },
@@ -137,11 +283,15 @@
      "label": "Aquatic Beast",
      "effects": [
       {
-       "type": "rider",
+       "type": "state",
+       "name": "swim_form",
+       "label": "Swim Speed 60 feet",
        "applies_to": "self",
-       "text": "can breathe underwater",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
-       "origin": "reviewed_final"
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "swim_speed_ft": 60
       }
      ]
     },
@@ -150,39 +300,28 @@
      "effects": [
       {
        "type": "size_change",
-       "size": "Large",
        "applies_to": "self",
+       "size": "Large",
        "duration": {
         "kind": "minutes",
         "amount": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
-       "origin": "reviewed_final"
+       }
       },
       {
+       "type": "advantage",
+       "applies_to": "self",
+       "ability": "str",
+       "on": "Strength checks",
        "roll_target": {
         "kind": "check",
         "checks": [
          "STR"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "strength checks"
-        }
+        ]
        },
-       "type": "advantage",
-       "applies_to": "self",
-       "flat": 0,
-       "formula": "none",
-       "ability": "str",
-       "on": "Strength checks",
-       "distance_ft": 0,
        "duration": {
         "kind": "minutes",
         "amount": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
-       "origin": "reviewed_final"
+       }
       }
      ]
     },
@@ -190,18 +329,38 @@
      "label": "Armored Beast",
      "effects": [
       {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 3,
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      },
+      {
        "type": "speed",
        "applies_to": "self",
        "flat": -10,
-       "formula": "none",
-       "on": "walk",
-       "distance_ft": 0,
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      }
+     ]
+    },
+    {
+     "label": "Burrowing Beast",
+     "effects": [
+      {
+       "type": "state",
+       "name": "burrow_form",
+       "label": "Burrow Speed 30 feet",
+       "applies_to": "self",
        "duration": {
         "kind": "minutes",
         "amount": 10
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
-       "origin": "reviewed_final"
+       "burrow_speed_ft": 30
       }
      ]
     }
@@ -339,7 +498,7 @@
   },
   "tianxia.talent.monkey_style.tail_qi_hook_link": {
    "text_sha256": "2ec65cac22b241105b3d9dc3abdfe5b0cf6a469b643101b397d6318186820c8f",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "linked_modifier",
     "trigger": "as part of your movement or attack",

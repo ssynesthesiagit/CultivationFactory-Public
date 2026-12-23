@@ -4,12 +4,44 @@
   "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#snipe_talents": {
    "effects": [],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "limit": "none",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "forgo_attacks",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "on_hit_bonus": null,
+        "inherit_damage_type": true
+       }
+      ]
+     }
+    ],
+    "optional": true,
+    "group": "Snipe"
+   },
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "range": null,
    "area": null,
@@ -22,7 +54,10 @@
    },
    "target": null,
    "text_sha256": "1db88bed97412d21d37931991bdc27b30f26845db45a95e636696ae822522c1d",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Snipe"
+   ]
   },
   "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#deadly_shot": {
    "effects": [
@@ -208,7 +243,7 @@
    },
    "target": null,
    "text_sha256": "c34d39e577adea6ceba79fcf89527b2ced80b346e50b8fbc42c1fd69bd0b4688",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

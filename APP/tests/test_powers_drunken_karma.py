@@ -172,12 +172,12 @@ def deepen_the_calamity():
 
 def ruin_that_remembers():
     ids = [BLAST, CAT + "#ruin_that_remembers", DS + "blast_types#staggering_break"]
-    leave, spend = ("Destructive Blast + Ruin That Remembers: " + label for label in ("Leave a Ruin Trace (2 CP)", "Spend the Trace"))
     f = fight(ids, cl=10, qi=30)
     plain = blast(f)
-    assert blast(f, leave) == plain and pool(f) == 28
-    assert blast(f, spend) == plain + 3, "three more dice"
-    assert blast(f, spend) == plain and pool(f) == 28, "the trace is gone, and spending it is free"
+    assert pool(f) == 28, "a trace is left"
+    f.me.resources["resource:core.qi"] = 1
+    assert blast(f) == plain + 3, "three more dice, and no Qi for a new trace"
+    assert blast(f) == plain and pool(f) == 1, "the trace is gone"
 
 
 def chain_reaction():

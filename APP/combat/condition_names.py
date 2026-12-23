@@ -70,6 +70,7 @@ NAMES = {
     # "It can't regain CP (Qi, Stamina, Resonance)." / "It can't benefit from the
     # Dash action." -- the log must not print the bare abbreviation.
     "no_cp_regain": "Cannot Regain Cultivation Points",
+    "no_cp_spend": "Cannot Spend Cultivation Points",
     "no_dash": "Cannot Dash",
     # "Something has taken its Reaction until it recovers."
     "reaction_denied": "Reactions Taken Away",
@@ -144,7 +145,7 @@ def _canonical_names() -> dict[str, str]:
     names: dict[str, str] = {}
     for key in set(table) | set(aliases):
         canonical = str(aliases.get(key, key))
-        titled = _title(canonical)
+        titled = _title(canonical.rsplit(".", 1)[-1])  # the scope ("state.") is not part of the name
         if titled:
             names[canonical] = titled
             names.setdefault(key, titled)

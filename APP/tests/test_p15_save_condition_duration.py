@@ -452,18 +452,18 @@ def test_counted_reaction_effect_uses_triggering_turn_slot_not_sources_slot():
         engine.state.round_number + 10, engine.state.current_slot_index)
 
 
-CREEPING_LETHARGY = "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness"
+CREEPING_LETHARGY = "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#creeping_lethargy"
 FEARFUL_DARKNESS = "TAL_DARK_FEARFUL_DARKNESS"
-UNCONSCIOUS = "condition:typed.unconscious"
+ASLEEP = "condition:typed.dream_sleep"
 LETHARGIC = "condition:typed.creeping_lethargy"
 FRIGHTENED = "condition:typed.frightened"
 
 
 def _shipped_save(engine, mechanic_id):
-    """The shipped save row for ``mechanic_id`` in the shared-save harness, at a beatable DC."""
+    """The save ``mechanic_id`` adds to the Darkness area, in the shared-save harness, at a beatable DC."""
     ctx = _shared_save_context(engine, [])
     ctx.typed["numbers"]["save_dc"] = 10
-    return ctx, deepcopy(mechanics()[mechanic_id]["effects"][0])
+    return ctx, deepcopy(mechanics()[mechanic_id]["effects"][0]["shape_spec"]["triggers"][0]["effects"][0])
 
 
 def _roll_shipped_save(engine, ctx, save, die):
@@ -483,31 +483,27 @@ def _foe_saves(engine):
 
 
 def test_creeping_lethargy_shipped_zone_save_is_the_single_start_of_turn_save():
-    # Creeping Lethargy: "Foes entering or starting turn inside save (Wisdom) or may take only an Action
-    # or Bonus Action (not both) until leaving". That is ONE save per turn, and the zone save is it. The
-    # sleep after a second failure lasts "until damaged or shaken awake": no save wakes the sleeper, and
-    # the engine has no such ending yet, so the row carries no sleep and no wake.
+    # One save per turn, the area's own. A second failure in a row puts the creature to sleep; no save wakes it
+    # (damage or a shake does), and a success between two failures starts the count again.
     engine = duel([])
     ctx, save = _shipped_save(engine, CREEPING_LETHARGY)
 
     assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
-    assert _has(engine, LETHARGIC) and not _has(engine, UNCONSCIOUS)
+    assert _has(engine, LETHARGIC) and not _has(engine, ASLEEP)
+    assert _roll_shipped_save(engine, ctx, save, 20).payload["success"] is True
+    assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
+    assert not _has(engine, ASLEEP)
 
     # The foe's turn starting rolls no second save beside the zone save.
     saves_before = len(_foe_saves(engine))
     script(engine, [1])
     engine.end_turn()  # our turn ends; the foe's turn starts
-    engine.end_turn()  # the foe's turn ends; our next turn starts
     assert len(_foe_saves(engine)) == saves_before
-
-    # A failed save puts the penalty back; a successful one inside does not lift it ("until leaving").
     assert _roll_shipped_save(engine, ctx, save, 1).payload["success"] is False
-    assert _has(engine, LETHARGIC) and not _has(engine, UNCONSCIOUS)
-    assert _roll_shipped_save(engine, ctx, save, 20).payload["success"] is True
-    assert _has(engine, LETHARGIC)
+    assert _has(engine, ASLEEP)
 
 
-def test_fearful_darkness_shipped_zone_save_ends_frightened_on_success():
+def test_fearful_darkness_shipped_zone_save_never_ends_frightened_inside():
     # Fearful Darkness: "Foes entering or starting turn inside save (Charisma) or become Frightened until
     # ending a turn outside." One save per turn (the zone save), and a later success inside does not end it.
     engine = duel([])

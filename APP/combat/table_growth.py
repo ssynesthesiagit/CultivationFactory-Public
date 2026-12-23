@@ -19,7 +19,8 @@ from character_creation.constructed_arts.immortal_art import (
     compile_immortal_art, construct_immortal_art, immortal_art_count_ceiling,
     load_immortal_art_authority,
 )
-from stage2.insight_authority import compile_insight_stage2_authority
+from stage2.insight_authority import compile_insight_stage2_authority, insight_resources
+from stage2.formulas import evaluate_formula
 from . import table_advance as ta
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -309,6 +310,23 @@ def art_description(art: dict[str, Any]) -> str:
     return "\n\n".join(lines)
 
 
+def widen_pools(sheet: dict[str, Any], insight_id: str) -> None:
+    """What this Insight adds to a Path's pool: a larger maximum, not a refill."""
+    primary = (sheet.get("ability_scores_and_statistics") or {}).get("primary_resource") or {}
+    for modifier in insight_resources().get(insight_id, ()):
+        pool = next((row for row in primary.get("definitions") or [primary] if row.get("resource_id") == modifier["resource_id"]), None)
+        if pool is None:
+            continue
+        value = evaluate_formula(modifier["formula"]["root"], ta._formula_context(sheet, ta.current_scores(sheet))).value
+        if not pool.get("authority_components"):
+            pool["authority_components"] = [{k: copy.deepcopy(pool[k]) for k in ("base_formula", "formula_trace", "formula_id") if k in pool}]
+        pool["authority_components"].append({"role": "insight_delta", "record_id": insight_id, "base_formula": copy.deepcopy(modifier["formula"]), "value": value})
+        field = "max" if "max" in pool else "maximum"
+        pool[field] += value
+        if primary.get("resource_id") in (None, pool["resource_id"]) and pool is not primary:
+            primary["maximum"] = pool[field]
+
+
 def project(sheet: dict[str, Any], table: dict[str, Any]) -> None:
     """Overlay stored acquisitions onto an already copied sheet, in place."""
     block = sheet.setdefault("aspects_and_talents", {})
@@ -326,6 +344,7 @@ def project(sheet: dict[str, Any], table: dict[str, Any]) -> None:
         sections.setdefault("insights", []).append(
             {"record_id": key, "display_name": row["name"], "full_description": row["text"],
              "acquisition_cl": row["cl"], "one_line_description": "Gained in play: " + row["note"]})
+        widen_pools(sheet, key)
     for row in table["immortal_arts"]:
         art = copy.deepcopy(row["art"])
         art.update(name=row["name"], display_name=row["name"], table_growth_label=True)

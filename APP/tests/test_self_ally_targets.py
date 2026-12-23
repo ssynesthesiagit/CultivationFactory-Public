@@ -130,7 +130,7 @@ def test_a_stance_cast_with_no_movement_left_takes_effect():
     # The forced-movement clause is typed data now (MOVEPERM1), not a GM rider, so it
     # reads 15 -> 10 through on_forced_movement instead of a rider event.
     from combat import typed_reactions
-    assert typed_reactions.on_forced_movement(engine, me, None, 15) == 10
+    assert typed_reactions.on_forced_movement(engine, me, engine.state.actors[FOE], 15) == 10
 
 
 # ---------------------------------------------------------------- bug 4: a cast on the caster reaches the caster

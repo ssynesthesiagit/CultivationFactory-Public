@@ -5,71 +5,51 @@
    "text_sha256": "992f03a4acc4cbf17cd4d2499efb9c99c086e490d97d9bd62c03c4443d7dae8b",
    "effects": [
     {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "applies_to": "target",
-     "distance_ft": 0,
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:112",
-     "origin": "needle-review"
-    }
-   ],
-   "modifier": null,
-   "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": null
-   },
-   "cost": [
-    [
-     {
-      "amount": 1,
-      "resource": "martial_focus"
-     }
-    ]
-   ],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
-  },
-  "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques": {
-   "text_sha256": "df44f4aac7f39c970d1ba78ec7a6155d609468d155b773453fc72518b3937f74",
-   "effects": [
-    {
-     "type": "save",
-     "mundane": false,
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "applies_to": "target",
-     "distance_ft": 0,
-     "on_fail": [
+     "type": "if_bloodied",
+     "effects": [
       {
-       "type": "healing_reduction",
-       "amount": "none",
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:133",
-       "origin": "needle-review",
-       "duration": "until_end_of_your_next_turn"
+       "on_fail": [
+        {
+         "type": "rolled_condition_rounds",
+         "condition": "bleed_air",
+         "duration_dice": {
+          "count": 1,
+          "sides": 4,
+          "modifier": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "condition": "bleed_air",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "sides": 8
+       },
+       "damage_types": [
+        "piercing",
+        "force"
+       ]
       },
       {
        "type": "condition",
-       "condition": "no_cp_regain",
+       "condition": "incapacitated",
        "applies_to": "target",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:133",
-       "origin": "needle-review"
+       "duration": "until_start_of_its_next_turn"
       }
-     ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:133",
-     "origin": "needle-review"
+     ]
     }
    ],
    "modifier": null,
@@ -93,7 +73,26 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques": {
+   "text_sha256": "df44f4aac7f39c970d1ba78ec7a6155d609468d155b773453fc72518b3937f74",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#heart_stopping_reversal": {
    "text_sha256": "9b6daa1ee57a4188e91eb84d6f89caf4b14760ba0a9e2998c7eea6c870945120",
@@ -107,8 +106,7 @@
     {
      "type": "hold_at_1hp",
      "applies_to": "self",
-     "keep": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:134"
+     "keep": 1
     },
     {
      "type": "attack",
@@ -118,13 +116,55 @@
      "on_hit": [
       {
        "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:134"
+       "weapon_damage": true
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "piercing"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         2,
+         6
+        ],
+        [
+         10,
+         14,
+         3,
+         6
+        ],
+        [
+         15,
+         20,
+         4,
+         6
+        ]
+       ]
+      },
+      {
+       "type": "choose_effects",
+       "riders": "Exploit",
+       "name": "Exploit",
+       "result": "was hit by Fatal Thrust",
+       "allow_decline": true
       }
      ],
      "on_miss": [],
-     "origin": "needle-review",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:134"
+     "origin": "needle-review"
     }
    ],
    "modifier": null,
@@ -141,7 +181,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#needle_through_ten_thousand_guards": {
    "text_sha256": "269476079d0a8ad69674015f610223aba87b6a21c9542f2fbeff3c79301ae09b",
@@ -156,7 +197,7 @@
     },
     {
      "type": "attack",
-     "attack_kind": "melee weapon",
+     "attack_kind": "weapon",
      "count": 1,
      "on_hit": [
       {
@@ -174,7 +215,16 @@
        "damage_types": [
         "piercing",
         "force"
-       ]
+       ],
+       "on_hit_bonus": null
+      },
+      {
+       "type": "choose_effects",
+       "riders": "Exploit",
+       "name": "Exploit",
+       "count": 1,
+       "result": "was struck in passing",
+       "allow_decline": true
       }
      ]
     }
@@ -198,23 +248,30 @@
    "duration": {
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
-    "kind": "feet",
-    "feet": 5
+    "kind": "reach",
+    "feet": 5,
+    "weapon_delivery": {
+     "kind": "melee"
+    }
    }
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#repositioning_strike": {
    "text_sha256": "ba738128070cb053ef373cb131d9479c2332467f71cf0a8d2e2be51176f827d8",
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "target",
-     "distance_ft": 5,
-     "choose_subject_destination": true,
-     "forced": true,
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:55"
+     "type": "if_size_at_most",
+     "larger": 1,
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "forced": true,
+       "no_opportunity_attacks": true
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -375,7 +432,11 @@
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#wide_open": {
    "text_sha256": "06f08c824d0f892dac96a0500602cf8c2d1fe147b25939158d66f4cdf6e5eb22",
-   "effects": [],
+   "effects": [
+    {
+     "type": "help_advantage"
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -390,7 +451,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.zero_motion_duelist_zenith_sovereign_needle_incarnation": {
    "text_sha256": "12d4eea1a92e33beb0a848d0118c5169da47f1cb89542f62ee2e0032cebc8f5a",
@@ -404,6 +465,12 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
+     },
+     "rule": {
+      "unprovoking": true,
+      "used_twice": [
+       "THE_PIERCING_NEEDLE_BASE_FATAL_THRUST"
+      ]
      }
     },
     {
@@ -425,37 +492,15 @@
      }
     },
     {
-     "type": "condition",
-     "applies_to": "self",
-     "condition": "sovereign_needle_incarnation_body",
-     "condition_data": {
-      "rule": {
-       "unprovoking": true
-      },
-      "label": "Zero-Motion Duelist: no Opportunity Attacks"
-     }
-    },
-    {
      "type": "on_event",
-     "event": "own_hit",
-     "by": "self",
+     "event": "creature_turn_start",
+     "by": "enemy",
+     "within_ft": 60,
      "while": "sovereign_needle_incarnation",
-     "of": [
-      "THE_PIERCING_NEEDLE_BASE_FATAL_THRUST"
-     ],
      "effects": [
       {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 4,
-        "sides": 10
-       },
-       "damage_types": [
-        "piercing",
-        "force"
-       ],
-       "on_hit_bonus": null
+       "type": "use_now",
+       "of": "TAL_FENCING_FEINT"
       }
      ]
     },
@@ -467,18 +512,13 @@
      "effects": [
       {
        "type": "extra_targets",
-       "count": 1,
        "who": "hostile",
-       "within_ft": 60,
-       "prefer": "all_hostile",
+       "range_ft": 60,
+       "count": 1,
        "effects": [
         {
-         "type": "mark",
-         "mark": "Feinted",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_turn"
-         }
+         "type": "use_now",
+         "of": "TAL_FENCING_FEINT"
         }
        ]
       }
@@ -507,7 +547,7 @@
     "kind": "minutes"
    },
    "name": "Zero-Motion Duelist Zenith *(Sovereign Needle Incarnation — Grounded Grandmaster)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

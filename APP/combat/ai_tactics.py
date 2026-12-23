@@ -24,6 +24,7 @@ from .gate2_grid import SquareGrid
 from .ai_tiers import effective_tier
 from .gate2_runtime_models import CandidateKind
 from .knowledge_policy import enabled, roster
+from .rider_value import LASTING_KINDS, damage_against
 
 
 def _creates_darkness(engine, actor, action):
@@ -204,6 +205,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             if damage is None:
                 d = action.damage
                 damage = (d.count * (d.sides + 1) // 2 + d.modifier) * action.attack_count if d else 0
+            elif foes and action.parameters.get("gated_damage"):
+                damage = max(damage_against(action, actor.entity_id, engine.state.actors[foe.entity_id]) for foe in foes)
             utility = int(action.parameters.get("rider_utility") or 0)
             kinds = {e.get("type") for e in effects}
             non_damage_zone = ("zone" in kinds and _plain_zone_effects(typed)
@@ -220,7 +223,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                                                      economy=action.economy.value, source_id=typed.get("source") or action.source_definition_id)
             hit_percent = (75 if any(e.get("type") == "half_damage" for e in effects) else 50) if "save" in kinds else (65 if "attack" in kinds or action.attack_bonus is not None else 100)
             setup = bool(not damage and action.target_kind == "SELF" and
-                         kinds & {"condition", "modifier", "weapon_buff", "buff"})
+                         kinds & (LASTING_KINDS | {"modifier", "weapon_buff", "buff"}))
             # Recovery and utility rows (Pick up, Escape a grapple) keep their damage
             # price for scoring but must never become the turn's attack: their
             # nominal reach would plan the turn's movement and pull the fighter into
@@ -690,7 +693,8 @@ class TurnPlan:
                     value += self.best_attack_value
                 progress = (self.range_error(self.actor.position)
                             - self.range_error(candidate.destination))
-                if value > 0 and progress <= 0 and not candidate.metadata.get("cover_from_nearest_hostile"):
+                gains_cover = candidate.metadata.get("cover_from_nearest_hostile") and not self.profile.get("current_cover")
+                if value > 0 and progress <= 0 and not gains_cover:
                     # The approach reward is per candidate; without a per-turn
                     # memory it paid again for every one-square hop and
                     # altitude change, so a flier could shuffle in place for a
@@ -789,7 +793,8 @@ class TurnPlan:
                             value = -1000
                             remove |= {"character_policy", "policy_sequence"}
                         elif self.actor.action_available and self.has_strike and candidate.kind == "BONUS_ACTION":
-                            value += max(0, self.best_attack_value) + self.context.policy.tactic_weights.get("setup", self.weights.get("character_policy", 1))
+                            # The strike that follows it carries its target's worth as well.
+                            value += max(0, self.best_attack_value) + (max(0, self.target_value(self.focus)) if self.focus else 0) + self.context.policy.tactic_weights.get("setup", self.weights.get("character_policy", 1))
                     if info.get("too_late"):
                         value = -1000
                         remove |= {"character_policy", "policy_sequence"}
@@ -1066,6 +1071,10 @@ def restraint(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | No
         return None
 
 
+def _price(costs: Any) -> int:
+    return sum(int(cost) for _pool, cost in costs)
+
+
 def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     source = candidate.source_definition_id
     summon = actor.summon or {}
@@ -1109,6 +1118,16 @@ def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | Non
     # offer redundant. Keep that admission authoritative in the AI context too.
     if (action.parameters or {}).get("meld_runtime") != 2 and (typed.get("duration") or {}).get("concentration") and any(same(held) for held in concentration.sources(actor)):
         return False
+    if (typed.get("duration") or {}).get("concentration") and not concentration.free_slot(engine, actor):
+        # Starting it ends one it holds: not for something that costs no more than that one did.
+        held = [engine.action_catalog[other].costs for other in concentration.sources(actor) if other in engine.action_catalog]
+        if held and _price(action.costs) <= min(map(_price, held)):
+            return False
+    if (action.parameters or {}).get("summon_group"):
+        from .summons import called
+        creatures = called(engine, actor, action.parameters["summon_group"])
+        if creatures and all(creature.active and creature.current_hp * 2 >= creature.maximum_hp for creature in creatures):
+            return False  # calling it again would only bring back the creature that already stands there
     def same_activation(zone: Any) -> bool:
         if not same(zone.source_definition_id):
             return False
@@ -1136,4 +1155,10 @@ def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | Non
                 any(c.source_actor_id == actor.entity_id and same(c.source_definition_id) for c in actor.conditions.values()) or
                 any(same(m.source_definition_id) and not m.consumed for m in actor.modifiers.values())):
             return False
+    elif len(candidate.target_ids) == 1 and not action.parameters.get("expected_damage"):
+        effects = _action_effects(action)
+        subject = engine.state.actors.get(candidate.target_ids[0])
+        if (subject is not None and not any(e.get("stacking") or e.get("type") in ("attack", "healing", "temp_hp") for e in effects)
+                and any(c.source_actor_id == actor.entity_id and same(c.source_definition_id) for c in subject.conditions.values())):
+            return False  # what it would leave on that creature is still there
     return None

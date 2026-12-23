@@ -4,6 +4,7 @@
  "display_name": "Ruined Spirit Shrine",
  "description": "A broken spirit shrine stands between shattered prayer halls. Broken walls and the central shrine block sight and movement; fallen masonry gives cover (+2 AC). Rubble costs double movement for everyone. Sparse brazier fires paint lightly obscured heat shimmer throughout the fight; this map's painted fire adds no automatic damage or burning.",
  "picker_order": 4,
+ "places": ["settlement"],
  "width_squares": 20,
  "height_squares": 14,
  "square_size_ft": 5,

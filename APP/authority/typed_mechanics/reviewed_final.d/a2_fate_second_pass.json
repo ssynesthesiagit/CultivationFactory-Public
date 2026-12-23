@@ -5,9 +5,39 @@
    "text_sha256": "98fc23abbc58d263e936c845d6aed50afba5ee5ac5188a32da7e54975e5c8dc0",
    "activation": {
     "economy": "action",
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger": null,
+    "requirement": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "auspice_lone_lantern",
+     "applies_to": "ally",
+     "duration": "concentration",
+     "label": "Lone Lantern"
+    },
+    {
+     "type": "bearer_action",
+     "state": "auspice_lone_lantern",
+     "economy": "bonus_action",
+     "alone_ft": 5,
+     "name": "Lone Lantern: Help yourself",
+     "effects": [
+      {
+       "type": "next_d20_mode",
+       "applies_to": "self",
+       "mode": "ADVANTAGE",
+       "kinds": [
+        "attack",
+        "check",
+        "save"
+       ],
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ],
    "range": {
     "kind": "touch",
     "feet": 5
@@ -32,7 +62,7 @@
    },
    "modifier": null,
    "options": [],
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

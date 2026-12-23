@@ -30,9 +30,10 @@
     "kind": "touch"
    },
    "target": {
-    "text": "One willing creature"
+    "text": "One willing creature",
+    "kind": "ally_or_self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Wind",
@@ -63,6 +64,41 @@
         ]
        ],
        "duration": "concentration"
+      },
+      {
+       "type": "state",
+       "name": "wind_mantle",
+       "label": "Wind Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "disadvantage",
+       "stance": "helpful",
+       "applies_to": "target",
+       "on": "Opportunity Attacks against it once it has moved 10 feet",
+       "duration": "concentration",
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "side": "target",
+        "after_moving_ft": 10
+       }
+      },
+      {
+       "type": "state",
+       "name": "sky_mantle",
+       "label": "Sky Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "state",
+       "name": "mantle_held",
+       "label": "Your Sky Mantle: refresh or swap it as a Bonus Action",
+       "applies_to": "self",
+       "duration": "concentration"
       }
      ]
     },
@@ -84,6 +120,29 @@
        ],
        "on": "checks to escape a grapple",
        "duration": "concentration"
+      },
+      {
+       "type": "state",
+       "name": "rain_mantle",
+       "label": "Rain Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "state",
+       "name": "sky_mantle",
+       "label": "Sky Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "state",
+       "name": "mantle_held",
+       "label": "Your Sky Mantle: refresh or swap it as a Bonus Action",
+       "applies_to": "self",
+       "duration": "concentration"
       }
      ]
     },
@@ -98,6 +157,50 @@
        ],
        "duration": "concentration",
        "min_cl": 5
+      },
+      {
+       "type": "state",
+       "name": "cold_mantle",
+       "label": "Cold Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "condition",
+       "condition": "timed_trait",
+       "applies_to": "target",
+       "condition_data": {
+        "label": "Cold Mantle: ice, snow and slick ground are not Difficult Terrain",
+        "rule": {
+         "terrain_immunity": {
+          "names": [
+           "mundane ice",
+           "ice",
+           "snow",
+           "frost lattice"
+          ],
+          "owner": "any"
+         }
+        }
+       },
+       "stance": "helpful",
+       "duration": "concentration"
+      },
+      {
+       "type": "state",
+       "name": "sky_mantle",
+       "label": "Sky Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "state",
+       "name": "mantle_held",
+       "label": "Your Sky Mantle: refresh or swap it as a Bonus Action",
+       "applies_to": "self",
+       "duration": "concentration"
       }
      ]
     },
@@ -116,6 +219,42 @@
          "formula": "pb"
         }
        ]
+      },
+      {
+       "type": "state",
+       "name": "heat_mantle",
+       "label": "Heat Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "on": "saves against Exhaustion",
+       "min_cl": 10,
+       "duration": "concentration",
+       "roll_target": {
+        "kind": "save",
+        "against": [
+         "exhaustion"
+        ]
+       }
+      },
+      {
+       "type": "state",
+       "name": "sky_mantle",
+       "label": "Sky Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "state",
+       "name": "mantle_held",
+       "label": "Your Sky Mantle: refresh or swap it as a Bonus Action",
+       "applies_to": "self",
+       "duration": "concentration"
       }
      ]
     },
@@ -134,6 +273,29 @@
         ]
        },
        "on": "saves against poison and disease",
+       "duration": "concentration"
+      },
+      {
+       "type": "state",
+       "name": "dry_mantle",
+       "label": "Dry Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "state",
+       "name": "sky_mantle",
+       "label": "Sky Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "state",
+       "name": "mantle_held",
+       "label": "Your Sky Mantle: refresh or swap it as a Bonus Action",
+       "applies_to": "self",
        "duration": "concentration"
       }
      ]
@@ -162,8 +324,44 @@
        },
        "on": "saves against Stunned or Frightened",
        "duration": "concentration"
+      },
+      {
+       "type": "state",
+       "name": "thunder_mantle",
+       "label": "Thunder Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "state",
+       "name": "sky_mantle",
+       "label": "Sky Mantle",
+       "applies_to": "target",
+       "duration": "concentration",
+       "stance": "helpful"
+      },
+      {
+       "type": "state",
+       "name": "mantle_held",
+       "label": "Your Sky Mantle: refresh or swap it as a Bonus Action",
+       "applies_to": "self",
+       "duration": "concentration"
       }
      ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_SKY_MANTLE"
+     ],
+     "while": "mantle_held",
+     "set": {
+      "activation": {
+       "economy": "bonus_action"
+      }
+     }
     }
    ]
   }

@@ -33,7 +33,7 @@
     "street_hardened": {
       "anchor": "heading:1-street_hardened:lines:60-64",
       "path": "authority/bible/01_cultivators_handbook/14_origin_insights.md",
-      "source_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19"
+      "source_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef"
     }
   },
   "authority_classification": "OWNER_APPROVED_FIXTURE_SELECTION",
@@ -48,7 +48,7 @@
     "revision": 26
   },
   "schema_version": "TianxiaFoundry.OwnerFixtureSelections.v1",
-  "seal_sha256": "35a9e9f428db7bc1a77055fffdf9562452c34bef81c217f8a01c508b6e3b95d9",
+  "seal_sha256": "6e646044245bdeab204da5394c30ceb3bc367da7ce267e6675b1ff550c94445e",
   "selections": {
     "display_name": "C1A Clean Fire-Qi Proof",
     "language": "tianxia.language.classical",

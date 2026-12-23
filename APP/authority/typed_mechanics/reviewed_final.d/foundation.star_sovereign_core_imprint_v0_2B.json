@@ -188,7 +188,22 @@
   },
   "foundation.star_sovereign_core_imprint_v0_2B.delayed_starlight": {
    "text_sha256": "732b2498cc57871c5a0be6c19e87ff257a37a443e31c8093aa8385198bde1f18",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "self": "outdoors",
+     "while": "Delayed Starlight",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -205,14 +220,23 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": null,
    "upgrades": [
     {
      "of": [
       "foundation.star_sovereign_core_imprint_v0_2B.distant_core_guard"
      ],
-     "plus": "pb"
+     "plus": "pb",
+     "effects": [
+      {
+       "type": "state",
+       "name": "Delayed Starlight",
+       "label": "Delayed Starlight",
+       "applies_to": "self",
+       "duration": "until_end_of_next_turn"
+      }
+     ]
     }
    ]
   },

@@ -25,7 +25,7 @@ def settle(send, picker=None):
         ids = [o['id'] for o in choice.get('options', [])]
         chosen = picker(p) if picker else ids[:max(1, choice.get('minimum', 1))]
         decline = not chosen and choice.get('allow_decline', True)
-        answers.append({**p['context'], 'selection': 'DECLINE' if decline else 'USE', 'option_ids': chosen})
+        answers.append({**p['context'], 'selection': 'DECLINE' if decline else 'USE', 'option_ids': [] if chosen is True else chosen})
     raise AssertionError('too many choices')
 
 @pytest.mark.parametrize('ai', [False, True])

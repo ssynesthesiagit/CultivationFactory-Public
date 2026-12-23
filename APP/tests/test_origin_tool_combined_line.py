@@ -134,8 +134,7 @@ def test_shinobi_quick_hands_tool_validates_and_projects_expertise():
                 "choice_id": origin_id,
                 "name": "Quick Hands",
                 "summary": (
-                    "You gain proficiency in Sleight of Hand or thieves' tools. "
-                    "If you already have proficiency in the chosen option, gain expertise in it."
+                    "**Proficiency:** Sleight of Hand or Thieves' Tools."
                 ),
                 "source_evidence": [{
                     "source_path": "authority/bible/01_cultivators_handbook/14_origin_insights.md",

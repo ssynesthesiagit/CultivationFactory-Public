@@ -9,6 +9,37 @@
       "COLD"
      ]
     }
+   ],
+   "also": [
+    {
+     "block": "generate",
+     "resource": "inner-sea_depth",
+     "max": "pb",
+     "per": "round",
+     "on": [
+      {
+       "event": "mark_applied",
+       "by": "self",
+       "on": "enemy"
+      },
+      {
+       "event": "damage_reduced",
+       "by": "self"
+      },
+      {
+       "event": "condition_gained",
+       "by": "self",
+       "on": "enemy",
+       "condition": "grappled"
+      },
+      {
+       "event": "condition_gained",
+       "by": "self",
+       "on": "enemy",
+       "condition": "restrained"
+      }
+     ]
+    }
    ]
   }
  }

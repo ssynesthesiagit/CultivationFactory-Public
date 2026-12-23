@@ -101,7 +101,7 @@ def test_challenge():
 
 def test_swift_guardian():
     f = Fight([CHALLENGE, PATROL, G + "swift_guardian_focus"], cl=10, focus=1)
-    script(f.e, [1]); f.me_uses("Challenge Practice + Swift Guardian", FOE)
+    script(f.e, [1]); f.me_uses("Challenge Practice: One creature + Swift Guardian", FOE)
     assert (f.me.action_available, f.me.bonus_action_available, f.pool("focus")) == (True, True, 0)
     f.me.resources["resource:core.martial_focus"] = 1
     f.me_uses("Patrol Practice + Swift Guardian")
@@ -173,11 +173,12 @@ def test_enemies_that_come_close():
 
 
 def test_free_interpose():
-    """The Court and the Incarnation each give one Interpose a round that spends no Reaction."""
+    """The Court and the Incarnation each give one Interpose a round that spends no Reaction; the Court also covers allies in melee."""
     for power, button in ((G + "court_of_the_unbroken_gate_martial_domain", "Court of the Unbroken Gate"),
                           (G + "adamant_guardian_incarnation_sovereign_form", "Adamant Guardian Incarnation")):
         f = Fight([power, INTERPOSE], cl=15, focus=1)
         f.me_uses(button)
+        assert f.e._attack_defense(f.foe, f.ally, {"range_ft": None})[0] == (2 if "court" in power else 0)
         f.ally.current_hp = 20
         for left in (True, False):
             f.foe_hits(1, who=ALLY)

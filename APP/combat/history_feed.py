@@ -696,6 +696,8 @@ def format_history_feed(
                        f"{offered if offered is not None else 'an unrecorded amount of'} temporary HP")
             if isinstance(before, int) and isinstance(after, int) and after == before:
                 summary += f"; it did not replace their existing {before} temporary HP (temporary HP does not stack)."
+            elif payload.get("removed_by") and isinstance(before, int) and isinstance(after, int):
+                summary = f"{targets or actor} lost {before - after} temporary HP ({payload['removed_by']}); {after} left."
             elif isinstance(before, int) and isinstance(after, int):
                 summary += f"; their pool changed from {before} to {after} temporary HP (temporary HP does not stack)."
             elif isinstance(after, int):
@@ -749,7 +751,7 @@ def format_history_feed(
         elif event_type == "MATCH_CREATED":
             summary = "Battle started."
         elif event_type == "MATCH_ENDED":
-            summary = f"Match ended: {payload.get('reason', 'recorded terminal result')}."
+            summary = f"Match ended: {str(payload.get('reason', 'recorded terminal result')).rstrip('.')}."
         elif event_type == "HOLD_POSITION_COMMITTED":
             summary = f"{actor} held position."
         elif event_type == "INTENT_ACCEPTED":
@@ -821,7 +823,9 @@ def format_history_feed(
             changed = payload.get("ambient") or {}
             names = {0: "dark", 1: "dim", 2: "bright"}
             roof = names.get(changed.get("indoor_level"))
-            if changed.get("time_of_day") or changed.get("level") in names:
+            if changed.get("put_out"):
+                summary = "A light goes out." if len(changed["put_out"]) == 1 else f"{len(changed['put_out'])} lights go out."
+            elif changed.get("time_of_day") or changed.get("level") in names:
                 what = changed.get("time_of_day") or names[changed["level"]]
                 summary = f"The table owner set the light to {what}"
                 summary += f"; under a roof it is {roof}." if roof else "."

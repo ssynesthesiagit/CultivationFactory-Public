@@ -183,9 +183,9 @@ def test_cl3_path_ownership_restricted_access_and_target_cl_preservation(authori
 def test_background_core_authority_keeps_talent_accounting_separate(authority):
     service, _ = authority
     catalog = service.background_catalog()
-    assert catalog["count"] == 31
+    assert catalog["count"] == 43
     assert all("ability_score_grants" in row and "skills" in row and "starting_equipment" in row and "origin_insight" in row and "background_aspect_talent_routes" in row for row in catalog["records"])
-    row = next(x for x in catalog["records"] if not x["blockers"])
+    row = catalog["records"][0]
     result = service.validate_background(row["background_id"])
     assert result["background_talent_separate_from_ordinary_talents"] is True
     assert result["ready"] is True

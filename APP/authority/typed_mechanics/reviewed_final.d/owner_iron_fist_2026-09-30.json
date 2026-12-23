@@ -123,7 +123,8 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
   }
  }
 }

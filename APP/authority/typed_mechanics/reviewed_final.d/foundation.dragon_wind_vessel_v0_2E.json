@@ -151,7 +151,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.dragon_wind_vessel_v0_2E.momentum_drive": {
    "text_sha256": "237e820e97bd7b8b5f0c507513116bd63df57b168d11069727d7bacac28fcf1f",
@@ -266,7 +267,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.dragon_wind_vessel_v0_2E.dragon_marrow_drive": {
    "text_sha256": "d884ef3a7217f5bbecc8df27a9d5c655de28b0e147c82031efb35f6e7b000146",

@@ -157,10 +157,11 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "modifies": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -176,7 +177,10 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "f840ff3fd344b9864e5b677fb68128d7e44408cda91f810dfdc0ba9efce4a400"
+   "text_sha256": "f840ff3fd344b9864e5b677fb68128d7e44408cda91f810dfdc0ba9efce4a400",
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": null
   },
   "tianxia.talent.alchemy.refinement_foundations_refinement#sealed_dose_method": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -214,7 +218,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0"
+   "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -256,7 +261,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "622d72814e1726568fac88457f4eeb3086147f006719e735e26e128780fefc9d",
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "options": null
   },
   "tianxia.talent.barrage.spinning_shot_blitz": {
@@ -311,7 +316,7 @@
     "effects": []
    },
    "text_sha256": "68025caa1349a633e2b358a3e8160206c7f0b1f7a1cc636ceb547dd3dec50ccf",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_BEASTMASTERY_DEFENSIVE_RIDER": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -328,12 +333,21 @@
    },
    "activation": {
     "economy": "no_action",
-    "trigger": "When an attack targets your mount",
+    "trigger": "An attack targets your mount while you ride it",
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "range_ft": 5,
+     "where": {
+      "on": "mount",
+      "unless": "meat_shield"
+     }
+    }
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -343,14 +357,21 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "redirect_attack"
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "ecc4cfd0195a7a44440bf3da976dfc1981d64c48a91c081abc5380f2dc072af4",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": null,
+   "free": true
   },
   "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -367,46 +388,33 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When using Beast Tamer",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2",
-    "modifies": "Beast Tamer"
+    "source": "printed",
+    "modifies": null,
+    "trigger_kind": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
    "target": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Beast Tamer"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "e45db3117da3bffa89c93f1cdc1eea4cf496e730fa522a5c98848abc5942de8d",
    "notes": [
     "Not typed in this row: Mass Tame (authority/bible/02_aspects_of_the_dao/07_beastmastery.md:126)."
-   ]
+   ],
+   "automation_coverage": "FULL",
+   "options": null,
+   "after": null
   },
   "TAL_BEASTMASTERY_MOUNTED_MANEUVERS": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -422,17 +430,25 @@
     "text_sha256": "7daaec36d6b44e94fe6970b3f4a3cebbd22119804fe4acc001d556f194ef3c52"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "modifies": null,
+    "button": true,
+    "needs": "mount_ready"
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "enemy"
+   },
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -444,22 +460,64 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Shove"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "7daaec36d6b44e94fe6970b3f4a3cebbd22119804fe4acc001d556f194ef3c52",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Shove: Push 5 ft",
+     "effects": [
+      {
+       "type": "mount_do",
+       "do": "attack",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str_or_dex",
+         "dc": "technique_save_dc",
+         "basis": "strength",
+         "applies_to": "target",
+         "on_success": [],
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "distance_ft": 5,
+           "direction": "away",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Shove: Prone",
+     "effects": [
+      {
+       "type": "mount_do",
+       "do": "attack",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str_or_dex",
+         "dc": "technique_save_dc",
+         "basis": "strength",
+         "applies_to": "target",
+         "on_success": [],
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.beastmastery.run_down_skirmish_rider": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -475,44 +533,46 @@
     "text_sha256": "fa8d0a59a7e432fd818606687b0e567ce13e6da012368f9e1429ff6de422b60b"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "modifies": null,
+    "button": true,
+    "needs": "mounted"
    },
    "header_economy": false,
-   "cost": [],
-   "use_limit": null,
-   "range": null,
+   "cost": null,
+   "use_limit": "once_per_turn",
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "self"
+   },
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "mount_do",
+     "do": "disengage",
+     "bonus": true
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Overrun"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "fa8d0a59a7e432fd818606687b0e567ce13e6da012368f9e1429ff6de422b60b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "options": null
   },
   "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -529,10 +589,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Reeling Step",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Reeling Step"
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -551,21 +613,38 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Reeling Step"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Improvised",
-    "precondition": "",
-    "effects": []
-   },
-   "text_sha256": "b26d18c9393064fca869efc6b3a0f8f849781878814dc184b6184432933541c8"
+   "modifier": null,
+   "text_sha256": "b26d18c9393064fca869efc6b3a0f8f849781878814dc184b6184432933541c8",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DRUNKEN_STYLE_REELING_STEP"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Sleeve, Bowl, and Boot",
+       "count": 1,
+       "options": [
+        {
+         "label": "Pick up an improvised weapon",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "improvised",
+           "applies_to": "self",
+           "duration": "until_removed"
+          }
+         ]
+        }
+       ],
+       "allow_decline": true,
+       "applies_to": "self"
+      }
+     ]
+    }
+   ]
   },
   "TAL_DUAL_WIELDING_AMBIDEXTERITY": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -670,7 +749,8 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "974ace4321968c8162bddb9d0fda61d4da94a4a1875887f7f130dc6e2587c014"
+   "text_sha256": "974ace4321968c8162bddb9d0fda61d4da94a4a1875887f7f130dc6e2587c014",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -831,9 +911,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "While Focused, hitting with your Lead Weapon",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -852,7 +935,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "83882c7d706288dfbd7b919052ce6c52fde989a8565c0583f0d0495694afc4c3"
+   "text_sha256": "83882c7d706288dfbd7b919052ce6c52fde989a8565c0583f0d0495694afc4c3",
+   "automation_coverage": "FULL"
   },
   "TAL_FLOWING_RIVER_GATHER_THE_CURRENT": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -908,9 +992,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you take the Dodge Action and no hostile creature makes an attack roll against you before the start of your next turn",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -923,14 +1010,57 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "dodge",
+     "effects": [
+      {
+       "type": "state",
+       "name": "patient_water",
+       "label": "Patient Water",
+       "applies_to": "self",
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "on": "self",
+     "by": "enemy",
+     "while": "patient_water",
+     "effects": [
+      {
+       "type": "state",
+       "name": "water_disturbed",
+       "label": "Patient Water: attacked",
+       "applies_to": "self",
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "while": "patient_water",
+     "unless": "water_disturbed",
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "26011075f30438ee791a418a38395a3c7790411d5d5404efe3591ae2ad402e4e",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#two_currents_meet": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -947,10 +1077,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When Flowing Response succeeds",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Flowing Response"
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -971,21 +1103,31 @@
    "structure_source": "model_v2",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
+    "source": "reviewed",
     "targets": [
      "Flowing Response"
     ],
     "scope": "named",
     "when": "success",
-    "optional": true,
     "limit": "none",
-    "group": "Focus",
-    "precondition": "Both talents must be legal for the same triggering creature.",
-    "martial_focus": true,
-    "effects": []
+    "precondition": "",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Response",
+      "group": "Response",
+      "count": 2,
+      "result": "was turned aside",
+      "options": [],
+      "allow_decline": true,
+      "free": true
+     }
+    ],
+    "group": "Response",
+    "martial_focus": true
    },
    "text_sha256": "17b9c85e3038f41336537d8675c57515ce5b9ff93e81a4eda613a8c0f8623974",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.medicine_of_the_closed_gate_meridian_prereq_medicine_proficiency_1_min_dc_15_medicine": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1024,7 +1166,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "76dc270597952667273d968e4ca49eaf5fdb9b79ab3957f11f3eac53d5305cf8",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beastmastery.lookout_mount_training": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1043,19 +1185,17 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
    "target": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -1063,7 +1203,10 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "815e1b6058add8bda7b30d3954c9230ebbf5183f49d87a8cd8dd9b614520176e",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#courtly_grace": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1163,20 +1306,9 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_save",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "1100fe1c4b19cfcd522c2473d551d6b26e37a876c25ff752f0100250ea5cc4c4",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#shared_spotlight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1350,7 +1482,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -1363,13 +1496,53 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Forge Mark",
+       "applies_to": "self",
+       "stacking": "PB",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "extra_targets",
+       "count": "pb",
+       "who": "ally",
+       "choose": false,
+       "sight": false,
+       "range_from_user": false,
+       "exclude_self": true,
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Forge Mark",
+         "applies_to": "target",
+         "stacking": "PB",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        }
+       ]
+      }
+     ],
+     "by": "self"
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "e3e7fa2a62fbabc30b624368d20825e273540c913e7e0dc31d29d39aa52f87a1"
+   "text_sha256": "e3e7fa2a62fbabc30b624368d20825e273540c913e7e0dc31d29d39aa52f87a1",
+   "automation_coverage": "FULL"
   }
  }
 }

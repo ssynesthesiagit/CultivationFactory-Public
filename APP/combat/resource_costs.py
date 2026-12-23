@@ -173,9 +173,9 @@ def grant(ctx, spec):
             return
     else:
         # Timed grant: the printed duration decides, and it must be one the engine removes.
-        if pool not in actor.resource_maximums or type(spec['bonus']) is not int or spec['bonus'] <= 0:
-            raise ValueError('A temporary capacity grant requires an existing pool and positive integer bonus')
-        amount = int(spec['bonus'])
+        if pool not in actor.resource_maximums:
+            raise ValueError('A temporary capacity grant requires an existing pool')
+        amount = ctx.formula(spec['bonus'])
         from .typed_executor import effect_expiry
         expiry = effect_expiry(ctx, spec, actor, condition=True)
         if not expiry:

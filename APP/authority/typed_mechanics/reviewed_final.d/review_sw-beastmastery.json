@@ -5,6 +5,16 @@
    "text_sha256": "e8c4aaea843c5b9ab45c026ae24e2761674db9187933976e94e7e0fd248c8ba2",
    "effects": [
     {
+     "type": "state",
+     "name": "war_god_incarnation",
+     "label": "War-God Incarnation",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "rule": {
+      "jump_half_speed": true
+     }
+    },
+    {
      "type": "resistance",
      "applies_to": "self",
      "damage_types": [
@@ -24,12 +34,6 @@
      "duration": "one_minute"
     },
     {
-     "type": "state",
-     "name": "war_god_incarnation",
-     "label": "War-God Incarnation",
-     "duration": "one_minute"
-    },
-    {
      "type": "path_passive",
      "kind": "reach_bonus",
      "feet": 5,
@@ -45,12 +49,31 @@
     },
     {
      "type": "on_event",
-     "event": "own_hit",
+     "event": "attacked",
      "by": "self",
-     "while": "war_god_incarnation",
      "of": [
       "TAL_BERSERKER_BATTER"
      ],
+     "while": "war_god_incarnation",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Battered",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_current_turn"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "TAL_BERSERKER_BATTER"
+     ],
+     "while": "war_god_incarnation",
      "effects": [
       {
        "type": "extra_damage",
@@ -88,7 +111,191 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_BERSERKER_BERSERK"
+     ],
+     "while": "war_god_incarnation",
+     "set": {
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "adrenaline",
+        "name": "Adrenaline",
+        "second_while": "war_god_incarnation"
+       },
+       {
+        "type": "state",
+        "name": "adrenaline",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "damage_reduction",
+        "applies_to": "self",
+        "formula": "pb",
+        "before_resistance": true,
+        "duration": "until_start_of_next_turn",
+        "max_cl": 14
+       },
+       {
+        "type": "damage_reduction",
+        "applies_to": "self",
+        "formula": "double_pb",
+        "before_resistance": true,
+        "duration": "until_start_of_next_turn",
+        "min_cl": 15
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "TAL_BERSERKER_DREADNOUGHT"
+     ],
+     "while": "war_god_incarnation",
+     "set": {
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "adrenaline",
+        "name": "Adrenaline",
+        "second_while": "war_god_incarnation"
+       },
+       {
+        "type": "state",
+        "name": "adrenaline",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn",
+        "roll_target": {
+         "kind": "save",
+         "next": false,
+         "abilities": [],
+         "against": [
+          "grappled",
+          "paralyzed",
+          "petrified",
+          "prone",
+          "restrained",
+          "stunned"
+         ]
+        }
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn",
+        "roll_target": {
+         "kind": "check",
+         "next": false,
+         "abilities": [],
+         "against": [
+          "grappled",
+          "paralyzed",
+          "petrified",
+          "prone",
+          "restrained",
+          "stunned"
+         ],
+         "checks": [
+          "athletics",
+          "acrobatics"
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "TAL_BERSERKER_JUGGERNAUT"
+     ],
+     "while": "war_god_incarnation",
+     "set": {
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "adrenaline",
+        "name": "Adrenaline",
+        "second_while": "war_god_incarnation"
+       },
+       {
+        "type": "state",
+        "name": "adrenaline",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "condition",
+        "condition": "body_adrenaline_juggernaut",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn"
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "TAL_BERSERKER_MARAUDER"
+     ],
+     "while": "war_god_incarnation",
+     "set": {
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "adrenaline",
+        "name": "Adrenaline",
+        "second_while": "war_god_incarnation"
+       },
+       {
+        "type": "state",
+        "name": "adrenaline",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": 5,
+        "min_cl": 1,
+        "max_cl": 4,
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": 10,
+        "min_cl": 5,
+        "max_cl": 9,
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": 15,
+        "min_cl": 10,
+        "max_cl": 14,
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": 20,
+        "min_cl": 15,
+        "max_cl": 20,
+        "duration": "until_start_of_next_turn"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.berserker.court_of_the_unbroken_warpath_martial_domain": {
    "text_sha256": "c18b5dc8c6911e5724aec4b8f8ff54b374e2239ed1ba9efd80475edfdb029e4d",
@@ -97,21 +304,16 @@
      "type": "state",
      "name": "court_of_the_unbroken_warpath",
      "label": "Court of the Unbroken Warpath",
-     "duration": "one_minute",
-     "ends_if_incapacitated": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:94"
-    },
-    {
-     "type": "condition",
-     "condition": "ignore_difficult",
      "applies_to": "self",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:94"
+     "rule": {
+      "ignore_difficult": true
+     },
+     "ends_if_incapacitated": true
     },
     {
      "type": "advantage",
      "applies_to": "self",
-     "on": "saves against forced movement",
      "duration": "one_minute",
      "roll_target": {
       "kind": "save",
@@ -124,9 +326,62 @@
        "kind": "save",
        "group": "saves against forced movement"
       }
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:97",
-     "origin": "reviewed"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "TAL_BERSERKER_BATTER"
+     ],
+     "while": "court_of_the_unbroken_warpath",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "while": "court_of_the_unbroken_warpath",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "about": "actor",
+     "while": "court_of_the_unbroken_warpath",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "reaction_move",
+       "applies_to": "self",
+       "direction": "toward",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
     }
    ],
    "activation": {
@@ -149,11 +404,202 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_BERSERKER_BERSERK"
+     ],
+     "while": "court_of_the_unbroken_warpath",
+     "set": {
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "adrenaline",
+        "name": "Adrenaline",
+        "second_while": "war_god_incarnation"
+       },
+       {
+        "type": "state",
+        "name": "adrenaline",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "damage_reduction",
+        "applies_to": "self",
+        "formula": "pb",
+        "before_resistance": true,
+        "duration": "until_start_of_next_turn",
+        "max_cl": 14
+       },
+       {
+        "type": "damage_reduction",
+        "applies_to": "self",
+        "formula": "double_pb",
+        "before_resistance": true,
+        "duration": "until_start_of_next_turn",
+        "min_cl": 15
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "TAL_BERSERKER_DREADNOUGHT"
+     ],
+     "while": "court_of_the_unbroken_warpath",
+     "set": {
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "adrenaline",
+        "name": "Adrenaline",
+        "second_while": "war_god_incarnation"
+       },
+       {
+        "type": "state",
+        "name": "adrenaline",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn",
+        "roll_target": {
+         "kind": "save",
+         "next": false,
+         "abilities": [],
+         "against": [
+          "grappled",
+          "paralyzed",
+          "petrified",
+          "prone",
+          "restrained",
+          "stunned"
+         ]
+        }
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn",
+        "roll_target": {
+         "kind": "check",
+         "next": false,
+         "abilities": [],
+         "against": [
+          "grappled",
+          "paralyzed",
+          "petrified",
+          "prone",
+          "restrained",
+          "stunned"
+         ],
+         "checks": [
+          "athletics",
+          "acrobatics"
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "TAL_BERSERKER_JUGGERNAUT"
+     ],
+     "while": "court_of_the_unbroken_warpath",
+     "set": {
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "adrenaline",
+        "name": "Adrenaline",
+        "second_while": "war_god_incarnation"
+       },
+       {
+        "type": "state",
+        "name": "adrenaline",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "condition",
+        "condition": "body_adrenaline_juggernaut",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn"
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "TAL_BERSERKER_MARAUDER"
+     ],
+     "while": "court_of_the_unbroken_warpath",
+     "set": {
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "adrenaline",
+        "name": "Adrenaline",
+        "second_while": "war_god_incarnation"
+       },
+       {
+        "type": "state",
+        "name": "adrenaline",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": 5,
+        "min_cl": 1,
+        "max_cl": 4,
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": 10,
+        "min_cl": 5,
+        "max_cl": 9,
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": 15,
+        "min_cl": 10,
+        "max_cl": 14,
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": 20,
+        "min_cl": 15,
+        "max_cl": 20,
+        "duration": "until_start_of_next_turn"
+       }
+      ]
+     }
+    }
+   ]
   },
   "TAL_BERSERKER_WORLD_BREAKING_RAMPAGE": {
    "text_sha256": "9e4847913bb5386c46c45ede8e3725d93af282a0b797e9e9f7734e7ba89e7dda",
    "effects": [
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 60,
+     "no_opportunity_attacks": true,
+     "ignore_difficult_terrain": true
+    },
     {
      "type": "save",
      "applies_to": "creatures_in_area",
@@ -182,7 +628,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:130",
        "origin": "model_v2"
       },
       {
@@ -196,7 +641,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:130",
        "origin": "model_v2"
       }
      ],
@@ -212,7 +656,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:130",
        "origin": "model_v2"
       }
      ],
@@ -447,7 +890,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Exertion"
+   ]
   },
   "tianxia.talent.berserker.heavy_swing_exertion": {
    "text_sha256": "c68b3e0f08362ece3871827f0d281c83e86f87174427fc7a733cfd573aac5f9f",
@@ -514,21 +960,7 @@
      }
     ]
    },
-   "effects": [
-    {
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "condition": "reaction_denied",
-       "type": "condition"
-      }
-     ],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": "Batter",
@@ -542,7 +974,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.berserker.reaper_s_momentum_exertion": {
    "text_sha256": "547424d0a81ab0c412e7fffaa54f0cfeb55f22a034a3dc43915a4f18a830530b",
@@ -619,34 +1051,122 @@
    "text_sha256": "54babf58fe5530faa3633e1297d8f4d9ece4033b7b9e4e4afa9f9d0a9d508548",
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
+     "type": "if_marked",
+     "mark": "Battered",
+     "effects": [
       {
-       "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:69"
+       "type": "attack",
+       "attack_kind": "weapon",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        },
+        {
+         "type": "choose_effects",
+         "name": "Exertion",
+         "group": "Exertion",
+         "count": 1,
+         "result": "was hit",
+         "options": [],
+         "free": true
+        }
+       ],
+       "on_miss": [],
+       "strike_with": "weapon"
       }
-     ],
-     "on_miss": [],
-     "origin": "model_v2",
-     "strike_with": "weapon",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:69"
+     ]
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": -50,
+     "duration": "triggering_attack"
+    },
+    {
+     "type": "if_not_marked",
+     "mark": "Battered",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Blood owed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature targets you with a melee attack before rolling"
+    "trigger": "A creature targets you with a melee attack",
+    "trigger_reading": {
+     "kind": "attacked",
+     "melee_only": true
+    },
+    "modifies": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Bloody Counter: strike back",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "After the attack you let land",
+      "trigger_reading": {
+       "kind": "damaged",
+       "where": {
+        "by": "enemy"
+       },
+       "requires_mark": "Blood owed"
+      },
+      "modifies": null
+     },
+     "cost": [],
+     "free": true,
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Blood owed",
+       "applies_to": "target"
+      },
+      {
+       "type": "attack",
+       "attack_kind": "weapon",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        },
+        {
+         "type": "choose_effects",
+         "name": "Exertion",
+         "group": "Exertion",
+         "count": 1,
+         "result": "was hit",
+         "options": [],
+         "free": true
+        }
+       ],
+       "on_miss": [],
+       "strike_with": "weapon"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.beauty.unbearable_splendor_beauty_that_ends_war#unbearable_splendor": {
    "text_sha256": "2b482058a75e9888bdd82a32c6add2d0421e5fb66adc9eca5d4e20d4675713b6",
@@ -657,41 +1177,48 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
+       "type": "damage",
+       "dice": {
+        "count": 12,
+        "sides": 10
+       },
+       "damage_types": [
+        "psychic"
+       ]
+      },
+      {
        "type": "condition",
        "condition": "charmed",
-       "applies_to": "target",
        "duration": "one_minute",
        "condition_data": {
         "bar": {
          "attack": "source",
-         "fragile": "source_side"
+         "fragile": "repeat"
         }
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:178"
+       }
+      },
+      {
+       "type": "condition",
+       "condition": "disarmed"
       },
       {
        "type": "creature_bar",
-       "applies_to": "target",
        "bar": {
-        "one_activity": true,
-        "fragile": "source_side"
+        "one_activity": true
        },
-       "duration": "until_end_of_next_turn",
+       "duration": "until_end_of_target_next_turn",
        "label": "Overwhelmed by Splendor"
       },
       {
        "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_end_of_next_turn",
-       "condition_data": {
-        "bar": {
-         "fragile": "source_side"
-        }
-       }
+       "duration": "until_end_of_target_next_turn"
       }
      ],
-     "on_success": [],
-     "skip_if_immune": "charmed"
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ]
     }
    ],
    "activation": {
@@ -722,7 +1249,7 @@
     "text": "One creature bearing your Beauty Mark",
     "requires_mark": "Beauty Mark"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.beauty_that_judges": {
    "text_sha256": "1c48647e37284c0a34c11f7bb9fc1ee24db3144fe4ff407d5b4d4450fb7856a5",
@@ -736,32 +1263,47 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
+       "type": "damage",
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "damage_types": [
+        "psychic"
+       ]
+      },
+      {
        "type": "condition",
        "condition": "charmed",
-       "applies_to": "target",
        "duration": "one_minute",
        "condition_data": {
         "bar": {
          "attack": "source",
-         "fragile": "source",
+         "fragile": "repeat",
          "retaliate": {
           "damage_type": "PSYCHIC",
           "first": "each",
-          "flat": 0,
+          "dice": [
+           3,
+           8
+          ],
           "formula": "pb",
-          "vs": "others"
+          "vs": "others",
+          "no_reaction": true
          }
         }
        },
        "repeat_save": {
         "ability": "WIS",
         "when": "end"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:131"
+       }
       }
      ],
-     "on_success": [],
-     "skip_if_immune": "charmed"
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ]
     }
    ],
    "activation": {
@@ -789,13 +1331,24 @@
     "kind": "minutes"
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beastmastery.ten_thousand_beast_procession_tamer_sovereign_form": {
    "text_sha256": "a1a0f8ac61ae32437d4db8b5efe4530ae29644dff6708714955dc4634e802db9",
    "effects": [
     {
+     "type": "state",
+     "name": "ten_thousand_beast_procession",
+     "label": "Ten-Thousand-Beast Procession",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
      "type": "zone",
+     "duration": "one_minute",
+     "follows_owner": true,
      "triggers": [
       {
        "on": [
@@ -807,6 +1360,7 @@
          "type": "save",
          "ability": "str",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "damage",
@@ -831,37 +1385,59 @@
            "type": "half_damage",
            "applies_to": "target"
           }
-         ],
-         "applies_to": "enemies_in_area"
+         ]
         }
        ]
       }
      ],
-     "duration": "one_minute",
-     "follows_owner": true,
-     "recipient_text": "Enemies starting their turn in the aura make a Strength save"
-    },
-    {
-     "type": "if_creature_kind",
-     "applies_to": "ally",
-     "kinds": [
-      "beast"
-     ],
-     "effects": [
+     "inside": [
       {
-       "type": "speed",
-       "applies_to": "ally",
-       "flat": 20,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "one_minute",
-       "origin": "model_v2"
+       "id": "procession_beasts",
+       "who": "ally",
+       "is": "my beast_ally",
+       "name": "Ten-Thousand-Beast Procession",
+       "reading": "+20 ft Speed; Advantage on saves against being Frightened or Charmed.",
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 20
+        }
+       ],
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened",
+          "charmed"
+         ]
+        }
+       }
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "on_hit_bonus": null
+      }
+     ],
+     "by": "beast_ally",
+     "on": "enemy",
+     "limit": "once_per_turn",
+     "by_within_ft": 60,
+     "while": "ten_thousand_beast_procession"
     }
    ],
    "activation": {
@@ -890,57 +1466,194 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beastmastery.court_of_fang_and_rein_martial_domain": {
    "effects": [
     {
-     "type": "speed",
-     "applies_to": "self",
-     "flat": 15,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:106"
+     "type": "state",
+     "name": "court_of_fang_and_rein",
+     "label": "Court of Fang and Rein",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     },
     {
-     "type": "speed",
-     "applies_to": "ally",
-     "flat": 15,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 30,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:106"
+     "follows_owner": true,
+     "inside": [
+      {
+       "id": "court_pack",
+       "who": "ally",
+       "is": "my pack",
+       "name": "Court of Fang and Rein",
+       "reading": "+15 ft Speed, Advantage against forced movement, no natural Difficult Terrain.",
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 15
+        }
+       ],
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "forced_movement"
+         ]
+        },
+        "ignore_difficult": true
+       }
+      },
+      {
+       "id": "court_prey",
+       "who": "hostile",
+       "is": "beset 2 beast_ally",
+       "name": "Court of Fang and Rein: surrounded",
+       "reading": "Speed is 10 ft lower and it cannot Disengage.",
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": -10
+        }
+       ],
+       "rule": {
+        "no_disengage": true
+       }
+      }
+     ]
     },
     {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "checks against being shoved or moved",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:106"
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "on_hit_bonus": null
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "limit": "once_per_turn",
+     "once_group": "court_hit_self",
+     "by_within_ft": 30,
+     "while": "court_of_fang_and_rein"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "on_hit_bonus": null
+      }
+     ],
+     "by": "beast_ally",
+     "on": "enemy",
+     "limit": "once_per_turn",
+     "once_group": "court_hit_beast_ally",
+     "by_within_ft": 30,
+     "while": "court_of_fang_and_rein"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "One Beast Ally acts",
+       "count": 1,
+       "options": [
+        {
+         "label": "Dash",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "beast_ally",
+           "effects": [
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": "speed"
+            }
+           ],
+           "within_ft": 30
+          }
+         ]
+        },
+        {
+         "label": "Disengage",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "beast_ally",
+           "effects": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "slipping_away",
+             "duration": "until_start_of_your_next_turn",
+             "condition_data": {
+              "rule": {
+               "unprovoking": true
+              },
+              "label": "Disengaged: its movement provokes no Opportunity Attacks"
+             }
+            }
+           ],
+           "within_ft": 30
+          }
+         ]
+        },
+        {
+         "label": "Help",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "on": "the next attack roll against it",
+           "roll_target": {
+            "kind": "incoming_attack",
+            "next": true
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "limit": "once_per_round",
+     "while": "court_of_fang_and_rein",
+     "self": "with 30 beast_ally"
     }
    ],
-   "options": [],
+   "options": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
    "cost": [
     [
@@ -953,11 +1666,18 @@
    "use_limit": "once_per_short_rest",
    "duration": {
     "kind": "minutes",
-    "amount": 1,
-    "concentration": false
+    "amount": 1
    },
    "text_sha256": "3923813586bf2265b53da0fad56dd51a34e07fc30d6fbd7971002a72f7ecaecf",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": null,
+   "area": {
+    "centered_on_self": true,
+    "shape": "emanation",
+    "size_ft": 30
+   },
+   "modifier": null,
+   "target": null
   },
   "tianxia.talent.beastmastery.one_rider_one_beast_rider_bond_apex": {
    "text_sha256": "2cd9fa8483fd4defe003b5c7f40b60928870d90c0309bd4c70ae19c10708315b",
@@ -978,44 +1698,25 @@
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 2,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "origin": "model_v2"
+     "duration": "one_minute"
     },
     {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "Dexterity saving throws",
      "roll_target": {
       "kind": "save",
       "next": false,
-      "against": [],
       "abilities": [
        "DEX"
       ],
-      "preview": {
-       "kind": "save",
-       "group": "dexterity saving throws"
-      },
       "inside": {
        "saves": [
         "DEX"
        ]
       }
      },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "dex",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Dexterity saving throws",
-     "duration": "one_minute",
-     "origin": "model_v2"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -1028,6 +1729,46 @@
      "duration": "one_minute"
     },
     {
+     "type": "on_summon",
+     "summon": "mount",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 2,
+       "duration": "one_minute"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "on": "Dexterity saving throws",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [
+         "DEX"
+        ],
+        "inside": {
+         "saves": [
+          "DEX"
+         ]
+        }
+       },
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
      "type": "state",
      "name": "one_rider_one_beast",
      "label": "One Rider, One Beast"
@@ -1035,33 +1776,61 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "while": "one_rider_one_beast",
      "effects": [
       {
        "type": "extra_damage",
        "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
        "dice": {
         "count": 2,
         "sides": 10
        },
-       "damage_types": [
-        "force"
-       ],
        "on_hit_bonus": null
       },
       {
        "type": "ignore_oa_from_target",
        "applies_to": "target"
       }
-     ]
+     ],
+     "by": "self",
+     "on": "enemy",
+     "while": "one_rider_one_beast"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 10
+       },
+       "on_hit_bonus": null
+      },
+      {
+       "type": "ignore_oa_from_target",
+       "applies_to": "target"
+      }
+     ],
+     "by": "mount",
+     "on": "enemy",
+     "while": "one_rider_one_beast"
     }
    ],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "source": "printed",
+    "trigger": null,
+    "modifies": null,
+    "needs": "mounted"
    },
    "cost": [
     [
@@ -1077,40 +1846,46 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beastmastery.great_beast_charge_rider": {
    "text_sha256": "4fabc7199308444afc51afa63cec1b3b7dd8d1e6b3ea0616a45af46186d320e7",
    "effects": [
     {
-     "attack_kind": "cultivation_melee",
+     "type": "move_then_attack",
+     "distance_ft": "speed",
+     "ignore_nonmagical_difficult": true,
+     "hostile_spaces": 9,
+     "no_oa_from_target": true
+    },
+    {
+     "type": "mount_do",
+     "do": "attack",
+     "effects": []
+    },
+    {
+     "type": "attack",
+     "attack_kind": "melee weapon",
      "count": 1,
+     "on_miss": [],
      "on_hit": [
       {
-       "ability": "none",
+       "type": "damage",
        "applies_to": "target",
-       "condition": "none",
+       "weapon_damage": true
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
        "damage_types": [
         "bludgeoning",
         "piercing",
         "force"
        ],
        "dice": {
-        "bonus": null,
-        "bonus_formula": null,
         "count": 5,
-        "count_formula": null,
         "sides": 8
        },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:113",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_hit_bonus": null,
-       "origin": "model_v2",
-       "type": "extra_damage",
        "dice_by_cl": [
         [
          1,
@@ -1124,76 +1899,57 @@
          7,
          8
         ]
-       ]
+       ],
+       "on_hit_bonus": null
       },
       {
+       "type": "save",
        "ability": "str",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:113",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
+       "on_success": [],
        "on_fail": [
         {
-         "ability": "none",
+         "type": "forced_movement",
          "applies_to": "target",
-         "condition": "none",
-         "damage_types": [],
-         "direction": "away",
          "distance_ft": 15,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:113",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "forced_movement"
+         "direction": "away"
         },
         {
-         "ability": "none",
+         "type": "condition",
          "applies_to": "target",
-         "condition": "prone",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:113",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "condition"
+         "condition": "prone"
         }
-       ],
-       "on_success": [],
-       "origin": "model_v2",
-       "type": "save"
+       ]
       }
-     ],
-     "on_miss": [],
-     "origin": "model_v2",
-     "type": "attack"
-    },
-    {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:113",
-     "origin": "self-denial (build)",
-     "type": "rider"
+     ]
     }
    ],
    "activation": {
     "economy": "action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "source": "printed",
+    "trigger": null,
+    "modifies": null,
+    "needs": "mount_ready"
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "modifier": null,
+   "options": null,
+   "target": {
+    "kind": "enemy"
    }
   },
   "tianxia.talent.beastmastery.pack_attack_pack": {
@@ -1204,16 +1960,21 @@
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
+    "source": "printed",
     "trigger": null
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "options": null,
+   "target": null
   }
  }
 }

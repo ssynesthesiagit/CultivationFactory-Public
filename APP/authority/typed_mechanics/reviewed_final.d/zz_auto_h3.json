@@ -34,6 +34,24 @@
      "type": "state",
      "name": "sovereign_shield_soul_incarnation",
      "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "on": "ally",
+     "by": "enemy",
+     "watcher": "any_creature",
+     "within_ft": 15,
+     "behind": true,
+     "while": "sovereign_shield_soul_incarnation",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 2,
+       "duration": "triggering_attack"
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -57,7 +75,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "name": "Sovereign Shield-Soul Bastion *(Absolute Defense Apex — Grounded)*",
    "upgrades": [
     {
@@ -135,6 +153,13 @@
         "flat": 0,
         "on": "the triggering attack",
         "duration": "triggering_attack"
+       },
+       {
+        "type": "state",
+        "name": "greater_deflect",
+        "label": "Greater Deflect: two Deflects on this attack",
+        "applies_to": "self",
+        "duration": "until_end_of_turn"
        }
       ]
      }
@@ -392,7 +417,7 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -656,17 +681,7 @@
     {
      "type": "soul_return",
      "applies_to": "target",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:83",
-     "origin": "reviewed",
-     "hp": 1,
+     "hp_formula": "pb",
      "exhaustion": 1,
      "within_rounds": 1
     }
@@ -697,7 +712,8 @@
    },
    "target": {
     "text": "One creature that died within the last round"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.pressure_points.sovereign_meridian_techniques#return_the_broken_pulse": {
    "text_sha256": "45939b7c6a0ab7bb145cc5cc33071ae004e63599f22405a08651b81b77c3f719",
@@ -794,7 +810,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#recall_spirit": {
    "text_sha256": "6e25b1aec8e2239d170a0b25bcaefb612cd0196e31aa0637c1e7482e0ca8ef87",

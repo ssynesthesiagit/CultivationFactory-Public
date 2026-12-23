@@ -24,7 +24,7 @@ CORE = ("typed_executor", "typed_reactions", "factory_compiler", "zones", "summo
 # abilities; retain those two conventions.
 CORE_ID_DEBT = {
     "factory_compiler": Counter({
-        "resource:foundation.": 1, "tianxia.talent.": 2,
+        "resource:foundation.": 1,
         "TAL_DUAL_WIELDING_GREATER_BLADES": 2,
         "TAL_DUAL_WIELDING_AMBIDEXTERITY": 2,
         "TAL_DUAL_WIELDING_PAIRED_RHYTHM": 2,
@@ -32,8 +32,7 @@ CORE_ID_DEBT = {
         "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike": 2,
         "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE": 2,
         "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING": 2,
-        "tianxia.talent.the_piercing_needle.lunge_thrust_1_turn": 1,
-    }),
+        }),
     "summons": Counter({"tianxia.talent.death.deathless_guard_corpse_command": 2,
                          "tianxia.talent.beastmastery.lookout_mount_training": 1,
                          "BEASTMASTERY_BASE_RIDER_PACKAGE": 2}),

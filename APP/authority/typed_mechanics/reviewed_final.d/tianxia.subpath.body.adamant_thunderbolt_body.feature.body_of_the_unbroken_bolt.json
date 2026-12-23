@@ -46,7 +46,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2937",
      "origin": "model_v2"
     },
     {
@@ -54,8 +53,7 @@
      "kind": "condition_immunity",
      "conditions": [
       "deafened"
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2937"
+     ]
     },
     {
      "type": "path_passive",
@@ -63,15 +61,7 @@
      "against": [
       "paralyzed",
       "stunned"
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2937"
-    },
-    {
-     "type": "path_passive",
-     "kind": "melee_miss_charge",
-     "resource_id": "resource:named.thunder_charge",
-     "family": "thunder_charge",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2937"
+     ]
     }
    ],
    "provenance": {
@@ -80,7 +70,8 @@
    "subpath_id": "tianxia.subpath.body.adamant_thunderbolt_body",
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "db518c8a36f40acb45256d1371beee67c4785c3f428d6b802dde2d82c60928b9"
+   "text_sha256": "db518c8a36f40acb45256d1371beee67c4785c3f428d6b802dde2d82c60928b9",
+   "automation_coverage": "FULL"
   }
  }
 }

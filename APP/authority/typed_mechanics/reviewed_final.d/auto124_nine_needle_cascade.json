@@ -4,48 +4,223 @@
    "text_sha256": "7b2e88ad3344a391b818f4b2dab8587184b5fc27acdb7ce6dd01bc4c13684b8d",
    "effects": [
     {
-     "type": "extra_targets",
-     "count": 1,
-     "prefer": "hostile_or_decline",
-     "choice_name": "Nine-Needle Cascade",
-     "choice_prompt": "Nine-Needle Cascade after {actor}'s {action} touches {first}: choose one additional creature. It makes a Dexterity save; on failure, choose a Numbing Point penalty until the start of your next turn. No additional cost. You may decline.",
-     "within_ft_of_first": 10,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:102",
+     "type": "on_event",
+     "event": "mark_applied",
+     "mark": "Point",
+     "by": "self",
+     "limit": "once_per_turn",
      "effects": [
       {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "on_fail": [],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:102"
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "within_ft_of_first": 10,
+       "exclude_first": true,
+       "range_from_user": false,
+       "requires_perception": true,
+       "prefer": "hostile_or_decline",
+       "choice_name": "Nine-Needle Cascade",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_types": [
+            "force"
+           ]
+          },
+          {
+           "type": "mark",
+           "mark": "Point",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "stacking": {
+            "cap": 1,
+            "most": 3
+           }
+          },
+          {
+           "type": "choose_effects",
+           "name": "Numbing Point",
+           "result": "was touched",
+           "count": 1,
+           "options": [
+            {
+             "label": "Numb Arm",
+             "effects": [
+              {
+               "roll_target": {
+                "kind": "attack",
+                "preview": {
+                 "kind": "attack",
+                 "group": "attack"
+                }
+               },
+               "type": "disadvantage",
+               "applies_to": "target",
+               "flat": 0,
+               "formula": "none",
+               "damage_types": [],
+               "ability": "none",
+               "condition": "none",
+               "distance_ft": 0,
+               "on": "next weapon/unarmed attack",
+               "duration": "until_start_of_your_next_turn",
+               "origin": "model_options"
+              }
+             ]
+            },
+            {
+             "label": "Numb Leg",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "formula": "none",
+               "damage_types": [],
+               "ability": "none",
+               "condition": "none",
+               "distance_ft": 0,
+               "on": "",
+               "duration": "until_start_of_your_next_turn",
+               "origin": "model_options"
+              },
+              {
+               "type": "condition",
+               "condition": "no_opportunity_attacks",
+               "applies_to": "target",
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Numb Breath",
+             "effects": [
+              {
+               "type": "roll_modifier",
+               "applies_to": "target",
+               "rolls": [
+                "save",
+                "check"
+               ],
+               "amount": "-1d4",
+               "consume": "next",
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Numb Grip",
+             "effects": [
+              {
+               "type": "disadvantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "save",
+                "next": true,
+                "against": [],
+                "abilities": [
+                 "STR"
+                ],
+                "preview": {
+                 "kind": "save",
+                 "group": "the next strength save, strength [athletics] check, or d20 test to resist disarm, maintain a grapple, or keep hold of an object"
+                }
+               },
+               "on": "the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object",
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Numb Reflex",
+             "effects": [
+              {
+               "type": "disadvantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "save",
+                "next": true,
+                "against": [],
+                "abilities": [
+                 "DEX"
+                ],
+                "preview": {
+                 "kind": "save",
+                 "group": "the next dexterity save or dexterity [acrobatics] check"
+                }
+               },
+               "on": "the next Dexterity save or Dexterity [Acrobatics] check",
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "mark": "Point",
+     "by": "self",
+     "limit": "once_per_turn",
+     "once_group": "nine_needle_seal",
+     "costs": [
+      {
+       "resource_id": "resource:core.martial_focus",
+       "amount": 1
       }
      ],
-     "sight": false,
-     "requires_perception": true,
-     "range_from_user": false
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "within_ft_of_first": 10,
+       "exclude_first": true,
+       "range_from_user": false,
+       "requires_mark": "Point",
+       "prefer": "hostile_or_decline",
+       "choice_name": "Nine-Needle Cascade: the same Seal",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "riders": "Seal",
+         "name": "The same Seal",
+         "result": "bears your Point",
+         "count": 1
+        }
+       ]
+      }
+     ]
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "Point",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Touch the Point"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Touch the Point",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You apply a Pressure Point through Touch the Point"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -53,7 +228,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "offered_as": []
   }
  }
 }

@@ -4,33 +4,99 @@
   "tianxia.subpath.qi.mason_cultivator.feature.emergency_repairs": {
    "text_sha256": "42bbd0ab59be4660fe7e6353a6861c1fee0e04736ab518adca88842496bd719e",
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_plugin_menu"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "if_creature_kind",
+     "applies_to": "target",
+     "kinds": [
+      "construct"
+     ],
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "range": {
-    "feet": 5,
-    "kind": "touch"
+    "kind": "feet",
+    "feet": 5
    },
    "cost": [
     [
      {
-      "amount": 2,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "qi",
+      "amount": 2
      }
     ]
    ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "instant",
+    "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "text": "One Construct, structure or Barrier"
+   },
+   "while_active": [
+    {
+     "name": "Reinforce Position",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {
+      "text": "One structure, Barrier or Construct"
+     },
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 2,
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "allies_in_area",
+       "on": "saving throws against prone, forced movement",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "prone",
+         "forced_movement"
+        ]
+       },
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ]
   }
  }
 }

@@ -2,25 +2,46 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.flesh-reconstruction-insight": {
-   "text_sha256": "e790c2a615e90c1e550c4b368626da571bef2f4ecde9f2c42c192ab6f694d0db",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "healed",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.blood"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "requirement": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant"
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "e790c2a615e90c1e550c4b368626da571bef2f4ecde9f2c42c192ab6f694d0db",
+   "automation_coverage": "FULL"
   }
  }
 }

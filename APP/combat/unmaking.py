@@ -3,7 +3,7 @@ Vein Strain and what it costs, Overdraw, Black Trace's Mark, and "cannot take Re
 against you" (Sting, Saint-Body Rebuke).
 
 mind wave-2 additions (owned characters other than Tabik Damu who also have Unmaking): Bitter Release (bigger Overdraw
-damage against an already-hurting target), Black-Vein Step (free movement after an Overdraw), Wound That Refuses (a
+damage against an already-hurting target), Wound That Refuses (a
 healing lock on a Ruin Channel or Black Trace hit) and Last Inch Control (a save to trade a Black Vein Strain for
 self-damage).
 
@@ -19,10 +19,17 @@ STRAIN = "resource:named.black_vein_strain"
 OVERDRAW = "condition:typed.overdraw_ready"
 NO_REACTIONS_AGAINST = "condition:typed.no_reactions_against"
 TRACE_MARK = "Black Trace Mark"
+BLACK_STAR = "condition:typed.state.black_star"
 UNMAKING = "tianxia.aspect.unmaking"
 _BANDS = ((1, 4), (5, 9), (10, 14), (15, 20))
 _OVERDRAW_ADD = (3, 6, 10, 14)   # d6 of added Ruin damage by Realm
-_OVERDRAW_SELF = (1, 2, 4, 6)    # d6 of self-damage by Realm, + PB
+_OVERDRAW_SELF = (1, 2, 3, 4)    # d6 of self-damage by Realm, + PB
+# Ruin Backlash leaves one of these on its bearer until the start of its next turn.
+_BACKLASH_MARKS = [{"type": "choose_effects", "count": 1, "applies_to": "self", "name": "Ruin Backlash", "result": "is marked by the backlash", "options": [
+    {"label": "You cannot regain HP", "effects": [{"type": "healing_reduction", "amount": "none", "applies_to": "self", "duration": "until_start_of_your_next_turn"}]},
+    {"label": "You have no Reactions", "effects": [{"type": "reaction_denied", "applies_to": "self", "duration": "until_start_of_your_next_turn"}]},
+    {"label": "Disadvantage on your next roll", "effects": [{"type": "roll_modifier", "applies_to": "self", "rolls": ["attack", "check", "save"], "mode": "DISADVANTAGE",
+                                                            "consume": "next", "duration": "until_start_of_your_next_turn"}]}]}]
 # "Bloodied, Restrained, Stunned, or Reaction-less targets" (Bitter Release, Tianxia Bible
 # 02_aspects_of_the_dao/75_unmaking.md:58). Bloodied is read from hit points at the call site; Restrained and
 # Stunned are named conditions; "Reaction-less" is read at the call site through the shared condition rules
@@ -100,23 +107,23 @@ def _last_inch_wanted(ctx: Any, amount: int, source: str) -> bool:
     return (picked or ["roll"])[0] == "roll"
 
 
-def backlash(engine: Any, actor: Any, source: str) -> int:
-    """Ruin Backlash itself: 2d6 + Cultivation Level Ruin self-damage (the Strain reduction belongs to reaching 5 Strain)."""
-    from .gate2_runtime_models import DiceSpec
+def backlash(engine: Any, actor: Any, source: str) -> None:
+    """Ruin Backlash itself: 2d6 + Cultivation Level Ruin self-damage and one of its marks (the Strain reduction belongs to reaching 5 Strain)."""
+    from .typed_reactions import _run_generic_effects, on_event
 
-    roll = engine.roller.roll(DiceSpec(count=2, sides=6, modifier=cultivation_level(engine, actor)), actor_id=actor.entity_id,
-                              reason=f"RUIN_BACKLASH:{source}")
-    engine._record_roll(roll)
-    return int(roll.total)
+    self_damage(engine, actor, _roll(engine, actor, 2, 6, cultivation_level(engine, actor), f"RUIN_BACKLASH:{source}"), f"{source}.ruin_backlash")
+    if actor.active:
+        _run_generic_effects(engine, actor, actor, {"feature_id": f"{source}.ruin_backlash", "name": "Ruin Backlash"}, _BACKLASH_MARKS)
+        on_event(engine, {"kind": "ruin_backlash", "actor": actor})
 
 
 def after_strain_gained(engine: Any, actor: Any, source: str) -> None:
-    """At 5 Black Vein Strain, from any source: Ruin Backlash, then 2 less Strain."""
+    """At 5 Black Vein Strain, from any source: Ruin Backlash, then 2 less Strain (Black Star Vessel keeps it)."""
     if actor.resources.get(STRAIN, 0) < 5:
         return
-    amount = backlash(engine, actor, source)
-    engine._spend_resource(actor, STRAIN, 2, f"{source}.ruin_backlash")
-    self_damage(engine, actor, amount, f"{source}.ruin_backlash")
+    backlash(engine, actor, source)
+    if BLACK_STAR not in {c.condition_id for c in actor.conditions.values()}:
+        engine._spend_resource(actor, STRAIN, 2, f"{source}.ruin_backlash")
 
 
 def _roll(engine: Any, actor: Any, count: int, sides: int, bonus: int, reason: str) -> int:
@@ -252,6 +259,7 @@ def after_use(ctx: Any, first_event: int) -> None:
 def after_unmaking_damage(ctx: Any, target: Any) -> None:
     """After an Unmaking talent damages a creature: Black Trace's Mark (+PB, spent) and Overdraw (once a turn, if chosen)."""
     from .typed_executor import condition_rules, mark_condition_id
+    from .creature_types import matches
     from .typed_reactions import reaction_denied
 
     pb, cl = int(ctx.numbers.get("pb") or 2), int(ctx.numbers.get("cl") or 1)
@@ -272,19 +280,19 @@ def after_unmaking_damage(ctx: Any, target: Any) -> None:
         spend_cp(ctx, 2, f"{ctx.source}.execution_through_the_fault")
         added = _roll(ctx.engine, ctx.actor, 10, 8, 0, f"EXECUTION:{ctx.source}")
         ctx.engine._commit_damage(target, added, "FORCE", f"{ctx.source}.execution_through_the_fault", ctx.actor.entity_id, None, reaction_depth=0)
-        self_damage(ctx.engine, ctx.actor, backlash(ctx.engine, ctx.actor, ctx.source), f"{ctx.source}.ruin_backlash")
+        backlash(ctx.engine, ctx.actor, ctx.source)
         if not target.active and ctx.actor.resources.get(STRAIN, 0) > 0:
             ctx.engine._spend_resource(ctx.actor, STRAIN, min(2, ctx.actor.resources[STRAIN]), f"{ctx.source}.execution_through_the_fault")
         elif target.active:
             # "If it does not reduce the target to 0 HP, you cannot regain HP until the end of your next turn."
             ctx.engine._add_modifier(ctx.actor, f"{ctx.source}.execution_through_the_fault", "healing_reduction", "ADD", "none", "ALWAYS",
                                      expires_on=f"END_OF_SOURCE_TURN_AT:{ctx.actor.turns_started + 1}")
-        _devouring_dregs(ctx, target, kinds)
+        _devouring_dregs(ctx, not target.active, kinds)
         ctx.rider(f"Execution Through the Fault: +{added} Ruin damage, then Ruin Backlash.")
         return
-    overdraw_to = _overdraw_targets(ctx, target) if ready and not ctx.actor.turn_flags.get("overdrawn") else []
+    strain = _overdraw_strain(ctx, kinds, matches(target, ["construct"]))
+    overdraw_to = _overdraw_targets(ctx, target) if strain else []
     if overdraw_to:
-        ctx.actor.turn_flags["overdrawn"] = True
         index = realm_index(cl)
         added = _roll(ctx.engine, ctx.actor, _OVERDRAW_ADD[index], 6, 0, f"OVERDRAW:{ctx.source}")
         for subject in overdraw_to:
@@ -299,29 +307,62 @@ def after_unmaking_damage(ctx: Any, target: Any) -> None:
                 bonus = pb * (2 if hurting else 1)
                 ctx.rider(f"Bitter Release: +{bonus} Ruin damage to {subject.display_name} ({'2x' if hurting else '1x'} Proficiency Bonus).")
             ctx.engine._commit_damage(subject, added + bonus, "FORCE", f"{ctx.source}.overdraw", ctx.actor.entity_id, None, reaction_depth=0)
-        self_damage(ctx.engine, ctx.actor, _roll(ctx.engine, ctx.actor, _OVERDRAW_SELF[index], 6, pb, f"OVERDRAW_SELF:{ctx.source}"),
-                    f"{ctx.source}.overdraw")
-        gain_strain_checked(ctx, 1, f"{ctx.source}.overdraw")
+        _pay_overdraw(ctx, strain)
         if _overdraw_rule(ctx).get("then_backlash"):
-            self_damage(ctx.engine, ctx.actor, backlash(ctx.engine, ctx.actor, ctx.source), f"{ctx.source}.ruin_backlash")
-        if "black_vein_step" in kinds:
-            # Black-Vein Step: 10 feet of free movement after the triggering talent resolves (once per turn, since Overdraw
-            # itself is once per turn). combat/ext/unmaking_forms.py reads the turn flag: no Opportunity Attacks from the
-            # creatures the talent damaged during those 10 feet, and the extra unarmed strike for 1 more Strain.
-            damaged = sorted({target_id for event in _action_events(ctx.engine, ctx.source) if event.event_type == "DAMAGE_COMMITTED"
-                              for target_id in event.target_ids if target_id != ctx.actor.entity_id})
-            ctx.actor.movement_remaining_ft = int(ctx.actor.movement_remaining_ft) + 10
-            ctx.actor.turn_flags["black_vein_step"] = f"{int(ctx.actor.movement_remaining_ft)}|{','.join(damaged)}"
-            ctx.rider("Black-Vein Step: 10 feet of free movement that the creatures this talent damaged cannot answer with Opportunity "
-                      "Attacks; end it next to one of them to make an unarmed strike for 1 more Black Vein Strain.")
+            backlash(ctx.engine, ctx.actor, ctx.source)
         for subject in overdraw_to:
-            _devouring_dregs(ctx, subject, kinds)
+            _devouring_dregs(ctx, not subject.active, kinds)
         ctx.rider(f"Overdraw: +{added} Ruin damage, at its cost.")
+        from .typed_reactions import on_event
+
+        on_event(ctx.engine, {"kind": "overdraw", "actor": ctx.actor, "subject": overdraw_to[0], "source_id": ctx.source})
 
 
-def _devouring_dregs(ctx: Any, target: Any, kinds: set[Any]) -> None:
-    """Devouring Dregs: an Overdraw that reduces the target to 0 HP removes 1 Black Vein Strain, or with none, 1 Crack."""
-    if "devouring_dregs" not in kinds or target.active:
+def _overdraw_strain(ctx: Any, kinds: set[Any], splinters: bool) -> int:
+    """The Strain an Overdraw costs now: 1 for the turn's first, 2 for the second Splintering Trace allows against what it splinters,
+    0 when there is none to make."""
+    from .needle import CHOICE, ask, checkpoint_id
+
+    if not any(c.condition_id == OVERDRAW for c in ctx.actor.conditions.values()):
+        return 0
+    if not ctx.actor.turn_flags.get("overdrawn"):
+        return 1
+    if not splinters or "splintering_trace" not in kinds or "BLACK_TRACE" not in ctx.source or ctx.actor.turn_flags["overdrawn"] == 2:
+        return 0
+    picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "SPLINTERING_TRACE", ctx.source), ctx.actor, CHOICE + "splintering_trace", ["overdraw", "skip"],
+                 labels={"overdraw": "Overdraw a second time this turn, for 2 Black Vein Strain", "skip": "Don't Overdraw again"}, name="Splintering Trace")
+    return 2 if (picked or ["skip"])[0] == "overdraw" else 0
+
+
+def _pay_overdraw(ctx: Any, strain: int) -> None:
+    ctx.actor.turn_flags["overdrawn"] = strain
+    dice = _OVERDRAW_SELF[realm_index(int(ctx.numbers.get("cl") or 1))]
+    self_damage(ctx.engine, ctx.actor, _roll(ctx.engine, ctx.actor, dice, 6, int(ctx.numbers.get("pb") or 2), f"OVERDRAW_SELF:{ctx.source}"), f"{ctx.source}.overdraw")
+    gain_strain_checked(ctx, strain, f"{ctx.source}.overdraw")
+
+
+def overdraw_object(ctx: Any, obj: Any, dice: dict[str, int] | None = None) -> None:
+    """Overdraw against an object an Unmaking talent just damaged; ``dice`` is the talent's own Overdraw against it."""
+    from . import objects
+
+    obj = ctx.engine.state.objects.get(obj.object_id, obj)  # a section of a raised wall is its own
+    kinds = _kinds(ctx.engine, ctx.actor)
+    if obj.destroyed or not my_unmaking_source(ctx.engine, ctx.actor, ctx.source):
+        return
+    strain = _overdraw_strain(ctx, kinds, True)
+    if not strain:
+        return
+    dice = dice or {"count": _OVERDRAW_ADD[realm_index(int(ctx.numbers.get("cl") or 1))], "sides": 6}
+    bonus = int(ctx.numbers.get("pb") or 2) if "bitter_release" in kinds else 0
+    added = _roll(ctx.engine, ctx.actor, dice["count"], dice["sides"], bonus, f"OVERDRAW:{ctx.source}")
+    result = objects.deal(ctx.engine, ctx.actor, obj, [(added, "FORCE")], f"{ctx.source}.overdraw")
+    _pay_overdraw(ctx, strain)
+    _devouring_dregs(ctx, bool(result.get("destroyed")), kinds)
+
+
+def _devouring_dregs(ctx: Any, destroyed: bool, kinds: set[Any]) -> None:
+    """Devouring Dregs: an Overdraw that drops a creature to 0 HP or shatters an object removes 1 Black Vein Strain, or with none, 1 Crack."""
+    if "devouring_dregs" not in kinds or not destroyed:
         return
     from .item_uses import mend_crack
 

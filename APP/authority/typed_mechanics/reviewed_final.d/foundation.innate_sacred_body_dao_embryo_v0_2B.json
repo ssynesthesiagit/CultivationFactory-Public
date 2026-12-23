@@ -23,7 +23,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.sacred_dao_strike": {
    "text_sha256": "b9dbb165e30977f4cc41df7e5758a46c589fbb566c8b2fb51d880872d2b7815f",
@@ -138,7 +139,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_body_dao_root": {
    "text_sha256": "dc0535eb42bb72afe725b78be3143b67a3ffa2d823d259e1df73ad93444aa3aa",
@@ -163,7 +165,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_origin_bell_resonance": {
    "text_sha256": "a4ace5cc901683919bc904b8d0bdad9cbdfe95bc37ad319499899992083b35f9",

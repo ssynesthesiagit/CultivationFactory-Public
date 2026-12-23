@@ -13,11 +13,23 @@ MASK = "tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#"
 WARD = "tianxia.talent.protection."
 SPIN = "tianxia.talent.athletics.tumbling_recovery_capoeira_spin_technique#capoeira_spin"
 SCENE = "JESTER_BASE_SET_THE_SCENE"
-AIM = "Touch the Point + "
+CONTACT = ["PRESSURE_POINTS_BASE_PRECISION_CONTACT", "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"]
 
 
 def conditions(actor):
     return {c.condition_id.split("typed.")[-1] for c in actor.conditions.values()}
+
+
+def choose(monkeypatch, *words):
+    """Answer each question with the first of these words it offers."""
+    from combat import needle
+    real = needle.ask
+
+    def ask(engine, intent, cp, actor, kind, keys, **kw):
+        labels = kw.get("labels") or {}
+        offered = [key for word in words for key in keys if word in str(labels.get(key, key))]
+        return offered[:1] or real(engine, intent, cp, actor, kind, keys, **kw)
+    monkeypatch.setattr(needle, "ask", ask)
 
 
 def does(f, name, target, dice):
@@ -40,37 +52,39 @@ def healed(f, amount=20):
     return f.foe.current_hp - before
 
 
-@pytest.mark.parametrize("talent,button,shows", [
+@pytest.mark.parametrize("talent,choice,shows", [
     (PP + "eye_watering_point", "Eye-Watering Point", lambda f: "check_mode" in conditions(f.foe)),
     (PP + "stance_breaking_point", "Stance-Breaking Point", lambda f: "prone" in conditions(f.foe)),
     (PP + "weak_pulse_point", "Weak Pulse Point", lambda f: healed(f) == 14),
-    (PP + "foundation_points_seals_counterpoints#stolen_pulse_step", "Stolen Pulse Step", lambda f: f.me.position != Position(x=3, y=6)),
-    ("PRESSURE_POINTS_BASE_NUMBING_POINT", "Numbing Point: Numb Leg", lambda f: len(conditions(f.foe)) > 1),
+    (PP + "foundation_points_seals_counterpoints#stolen_pulse_step", "Stolen Pulse Step", lambda f: any(e.event_type == "MOVEMENT_GRANTED" for e in f.e.events)),
+    ("PRESSURE_POINTS_BASE_NUMBING_POINT", "Numb Leg", lambda f: len(conditions(f.foe)) > 1),
 ])
-def test_point_talents_need_a_hit(talent, button, shows, monkeypatch):
-    from combat import needle
-    real = needle.ask
-    monkeypatch.setattr(needle, "ask", lambda engine, intent, cp, actor, kind, keys, **kw:
-                        [keys[1]] if "rider_step" in kind else real(engine, intent, cp, actor, kind, keys, **kw))
-    hit, miss = Fight([talent], cl=15), Fight([talent], cl=15)
+def test_point_talents_need_a_hit(talent, choice, shows, monkeypatch):
+    choose(monkeypatch, "Apply a Point", choice)
+    hit, miss = Fight([*CONTACT, talent], cl=15), Fight([*CONTACT, talent], cl=15)
     miss.foe.armor_class = 40
     for f, die in ((hit, 15), (miss, 2)):
-        does(f, AIM + button, FOE, [die, 3, 1, 3])
-    assert shows(hit) and not conditions(miss.foe) and miss.me.position == Position(x=3, y=6)
+        does(f, "Precision Contact", FOE, [die, 3, 1, 3])
+    assert shows(hit) and "mark.point.actor:factory.h1" in conditions(hit.foe)
+    assert not conditions(miss.foe) and not any(e.event_type == "MOVEMENT_GRANTED" for e in miss.e.events)
 
 
-@pytest.mark.parametrize("talent,button,failed,damage", [
+@pytest.mark.parametrize("talent,choice,failed,damage", [
     ("seal_talents_consume_1_point_on_target#falling_gate_seal", "Falling Gate Seal", "prone", 0),
     ("sovereign_meridian_techniques#shut_the_heaven_gate", "Shut the Heaven Gate", "stunned", 12),
     ("foundation_points_seals_counterpoints#locked_breath_method", "Locked Breath Method", "silenced", 0),
 ])
-def test_seals_spend_the_point(talent, button, failed, damage):
-    f = Fight([PP + talent], cl=15)
-    assert AIM + button not in buttons(f)
-    does(f, "Touch the Point", FOE, [15, 3])
+def test_seals_spend_the_point(talent, choice, failed, damage, monkeypatch):
+    """A Seal is offered only on a creature that bears my Point, and uses that Point up."""
+    f = Fight([*CONTACT, "PRESSURE_POINTS_BASE_NUMBING_POINT", PP + talent], cl=15, focus=1)
+    point = "mark.point.actor:factory.h1"
+    choose(monkeypatch, "Close a Seal", choice, "Apply a Point", "Numb Leg")
+    does(f, "Precision Contact", FOE, [15, 3])
+    assert point in conditions(f.foe) and failed not in conditions(f.foe)
     hp = f.foe.current_hp
-    does(f, AIM + button, FOE, [15, 3, 1, 3, 3, 3, 3])
-    assert failed in conditions(f.foe) and AIM + button not in buttons(f)
+    f.next_round()
+    does(f, "Precision Contact", FOE, [15, 3, 1, 3, 3, 3, 3])
+    assert failed in conditions(f.foe) and point not in conditions(f.foe)
     assert hp - f.foe.current_hp >= damage
 
 

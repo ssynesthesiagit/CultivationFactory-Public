@@ -19,8 +19,12 @@
       "block": "object_damage",
       "on": "attack",
       "weapon": "unarmed",
-      "needs": [
-        "unattended"
+      "needs_any": [
+        "unattended",
+        "structure",
+        "temporary_barrier",
+        "formation_anchor",
+        "cart"
       ],
       "multiplier": 3,
       "reduce_threshold": 10,
@@ -33,8 +37,7 @@
         "indestructible",
         "structural_multipliers_prohibited"
       ],
-      "label": "Living Siege Engine",
-      "text_sha256": "0947631505c801ea01acc36199c31daa2429707337ef2c00dbd9a59a8637993c"
+      "label": "Living Siege Engine"
     }
   }
 }

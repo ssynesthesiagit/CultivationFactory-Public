@@ -11,12 +11,7 @@
      "duration": {
       "kind": "hours",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:28"
-    },
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:28"
+     }
     }
    ],
    "activation": {
@@ -37,7 +32,28 @@
    },
    "target": {
     "text": "One living creature"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "LIFE_BASE_MEND_THE_PULSE",
+      "LIFE_BASE_BORROWED_BREATH",
+      "LIFE_BASE_PURIFY_THE_PULSE"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Pulse Seal",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#deep_root_restoration": {
    "text_sha256": "9caabeb10863ebe52d12a762a3e80afcd6958ef09d47b9e7e87a1074d19e1e56",
@@ -141,8 +157,6 @@
   "tianxia.talent.life.restorative_mend": {
    "text_sha256": "cc9a01103f55b4ff5f938b162ccd9fa88ca3afc0f6a4da633f95c04cecc09166",
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
     "targets": [
      "Mend the Pulse",
      "Borrowed Breath"
@@ -150,41 +164,141 @@
     "scope": "named",
     "when": "use",
     "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
     "extra_cp": 1,
-    "effects": [
+    "options": [
      {
-      "type": "end_effect",
-      "applies_to": "target",
-      "conditions": [
-       "blinded",
-       "deafened",
-       "paralyzed",
-       "poisoned"
-      ],
-      "select": "any",
-      "choose_instance": true,
-      "on_success": "end",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:54"
+      "label": "Remove Blinded",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "blinded",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "blinded"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove Deafened",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "deafened",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "deafened"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove Paralyzed",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "paralyzed",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "paralyzed"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove Poisoned",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "poisoned",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "poisoned"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove a disease",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "diseased"
+       }
+      ]
      }
     ]
    },
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Purify the Pulse",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Mend the Pulse or Borrowed Breath"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

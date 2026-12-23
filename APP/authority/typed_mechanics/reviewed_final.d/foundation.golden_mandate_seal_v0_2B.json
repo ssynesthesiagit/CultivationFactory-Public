@@ -23,7 +23,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.golden_mandate_seal_v0_2B.golden_mandate_vessel": {
    "text_sha256": "42a047e6cd695ec8f333c2cb3f6059c14c5adfa7aee914ca14d5dde6f96998fe",
@@ -48,7 +49,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.golden_mandate_seal_v0_2B.refined_edict_bites_deeper": {
    "text_sha256": "6f80149b2dcf6f3575d90f535bd15035ad6dfd29f767fe85b28c62832afc8162",
@@ -109,7 +111,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.golden_mandate_seal_v0_2B.golden_seal_bearing": {
    "text_sha256": "81a1684598e647bba38c64474e05e5597b2d752ce6835e7259924522d7ca81c5",
@@ -228,9 +231,11 @@
        "type": "extra_damage",
        "applies_to": "target",
        "formula": "pb",
-       "inherit_damage_type": true
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
       }
-     ]
+     ],
+     "once_group": "golden_mandate_court"
     },
     {
      "type": "on_event",
@@ -250,9 +255,11 @@
        "inherit_damage_type": true,
        "damage_types": [
         "radiant"
-       ]
+       ],
+       "on_hit_bonus": null
       }
-     ]
+     ],
+     "once_group": "golden_mandate_court"
     }
    ],
    "range": {
@@ -374,7 +381,8 @@
    },
    "target": {
     "text": "One triggering hostile creature"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

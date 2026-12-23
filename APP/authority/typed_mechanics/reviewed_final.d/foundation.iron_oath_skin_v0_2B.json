@@ -23,7 +23,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.iron_oath_skin_v0_2B.iron_oath_guard": {
    "text_sha256": "0fb36afdddbfb30681dad6783ae0dcf14e4d5f1f01c8f928c44e04261ae9bdc3",
@@ -98,7 +99,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.iron_oath_skin_v0_2B.oath_skin_mantle": {
    "text_sha256": "c1109d49acf94381bc6d6c539c52061407c85fc12ef9d021239b746532ead4f9",
@@ -164,7 +166,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "foundation.iron_oath_skin_v0_2B.iron_interposition": {
    "text_sha256": "051f28709b5c952aef354893e57f2a5aebb0c07dabe3663f7b5a5fc5f7cfd60d",
@@ -194,13 +196,21 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "foundation.iron_oath_skin_v0_2B.iron_oath_guard"
      ],
-     "plus": "pb"
+     "plus": "pb",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "label": "Iron Interposition"
+      }
+     ]
     }
    ]
   },
@@ -232,7 +242,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

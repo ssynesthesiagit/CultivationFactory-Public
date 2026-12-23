@@ -147,6 +147,59 @@ def light_effect(ctx: Any, row: dict[str, Any]) -> None:
              effect_expiry(ctx, row, subject, condition=True))
 
 
+def put_out_lights(ctx: Any, row: dict[str, Any]) -> None:
+    """Put out the lights in the ability's area, or within ``within_ft`` of its user: lamps on the map, carried lights and glowing areas.
+
+    Only nonmagical ones; ``magical`` puts out the magical ones too, and ``check`` names the check that ends one of them, against
+    the Save DC of whoever made it. An area ends with its light."""
+    from . import area_safety, match_ambient, zones
+    from .action_geometry import point
+    from .gate2_runtime_models import Position
+    from .lighting import LIGHT, _override, _tabletop
+    from .on_hit_data import roll_aspect
+    from .source_expressions import numbers_of
+    from .typed_executor import area_cells
+
+    engine, start = ctx.engine, point(ctx.engine, ctx.actor)
+    if row.get("within_ft"):
+        lit_here = lambda x, y: engine.grid.distance_ft(start, Position(x=x, y=y)) <= int(row["within_ft"])  # noqa: E731
+    else:
+        aim = getattr(ctx.intent, "destination", None) or start
+        here = {(cell.x, cell.y) for cell in area_cells(engine, start, aim, ctx.typed["area"])}
+        lit_here = lambda x, y: (x, y) in here  # noqa: E731
+    magical = []
+    for actor in list(engine.state.actors.values()):
+        for condition in [held for held in actor.conditions.values() if held.condition_id == LIGHT and lit_here(actor.position.x, actor.position.y)]:
+            end = lambda actor=actor, condition=condition: engine._remove_condition_instance(actor, condition.instance_id, ctx.source)  # noqa: E731
+            if (condition.data or {}).get("magical") is True:
+                magical.append((condition.source_actor_id, end))
+            else:
+                end()
+    for zone in list(zones.typed_zones(engine)):
+        light = (zone.trigger_profile.get("visual") or {}).get("light")
+        if zone.zone_id in engine.state.zones and isinstance(light, dict) and any(lit_here(cell.x, cell.y) for cell in zone.affected_cells):
+            end = lambda zone=zone: area_safety._dispel(engine, zone)  # noqa: E731
+            if light.get("magical") is True:
+                magical.append((zone.owner_id, end))
+            else:
+                end()
+    for maker, end in magical:
+        if row.get("magical"):
+            end()
+        elif row.get("check"):
+            dc = int(numbers_of(engine, engine.state.actors[maker]).get("save_dc") or 10)
+            if roll_aspect(ctx, row["check"], dc).total >= dc:
+                end()
+            break
+    out = [str(lamp.get("id") or f"light:{index}") for index, lamp in enumerate(_tabletop(engine).get("lights") or ())
+           if lamp.get("lit") is not False and (row.get("magical") or lamp.get("magical") is not True)
+           and any(lit_here(int(x), int(y)) for x, y in ([(lamp["x"], lamp["y"])] if lamp.get("x") is not None else lamp.get("cells") or ()))]
+    out = [name for name in out if name not in (_override(engine).get("put_out") or ())]
+    if out:
+        engine.state.ambient_override = match_ambient.merge_ambient(dict(engine.state.ambient_override), {"put_out": out})
+        engine._append_event(match_ambient.AMBIENT_EVENT, ctx.source, actor_id=ctx.actor.entity_id, payload={"ambient": {"put_out": out}})
+
+
 def state_light_actions(info: dict[str, Any]) -> list[Any] | None:
     """Offer each owned, resource-gated light's free switch to all seats."""
     from .gate2_runtime_models import ActionDefinition, EconomyKind

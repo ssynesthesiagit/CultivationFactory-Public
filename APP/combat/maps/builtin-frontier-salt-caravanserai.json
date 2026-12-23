@@ -5,6 +5,7 @@
  "description": "The broken stone shell of a roadside caravanserai on pale salt flats. Its standing walls block sight and movement (enter the gates); the wrecked walls and salt crust give +2 AC cover. Salt crust and the shallow brine channels cost twice the movement, while the stone crossing stays quick. No water or drowning rules.",
  "picker_order": 61,
  "natural_haze": false,
+ "places": ["settlement"],
  "width_squares": 48,
  "height_squares": 32,
  "square_size_ft": 5,

@@ -39,7 +39,7 @@
           "mode": "climb",
           "basis": "walk",
           "numerator": 1,
-          "denominator": 2
+          "denominator": 1
         }
       ]
     }

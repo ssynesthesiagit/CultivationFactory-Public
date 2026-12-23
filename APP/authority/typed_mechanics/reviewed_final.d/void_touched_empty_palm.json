@@ -22,16 +22,15 @@
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "force",
+          "void"
+         ],
          "dice": {
           "count": 4,
           "sides": 8
          },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "force"
-         ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+         "formula": "key_ability_modifier"
         },
         {
          "type": "mark",
@@ -40,11 +39,18 @@
          "duration": {
           "kind": "until_removed"
          },
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+         "stacking": 5
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "on_success": "suppress",
+         "until": "actor_start",
+         "choose_instance": true,
+         "defensive_only": true
         }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+       ]
       }
      ]
     },
@@ -59,16 +65,15 @@
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "force",
+          "void"
+         ],
          "dice": {
           "count": 4,
           "sides": 8
          },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "force"
-         ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+         "formula": "key_ability_modifier"
         },
         {
          "type": "mark",
@@ -77,19 +82,38 @@
          "duration": {
           "kind": "until_removed"
          },
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+         "stacking": 5
         },
         {
          "type": "save",
-         "applies_to": "target",
          "ability": "con",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796",
-         "on_fail": [],
-         "on_success": []
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "spend_resource",
+           "applies_to": "target",
+           "resource_id": "cp",
+           "formula": "pb"
+          },
+          {
+           "type": "condition",
+           "condition": "no_cp_regain",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "spend_resource",
+           "applies_to": "target",
+           "resource_id": "cp",
+           "flat": 1
+          }
+         ]
         }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+       ]
       }
      ]
     },
@@ -104,16 +128,15 @@
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "force",
+          "void"
+         ],
          "dice": {
           "count": 4,
           "sides": 8
          },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "force"
-         ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+         "formula": "key_ability_modifier"
         },
         {
          "type": "mark",
@@ -122,19 +145,26 @@
          "duration": {
           "kind": "until_removed"
          },
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+         "stacking": 5
         },
         {
          "type": "save",
-         "applies_to": "target",
          "ability": "cha",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796",
-         "on_fail": [],
-         "on_success": []
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "on_success": "suppress",
+           "until": "actor_start",
+           "choose_instance": true,
+           "defensive_only": true
+          }
+         ]
         }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
+       ]
       }
      ]
     }

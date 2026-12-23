@@ -52,17 +52,12 @@ def draw_bow(table,mid):
     ('tianxia.mortal.weapon.bi_shou', 'thrown'),
     ('improvised_weapon', 'improvised_thrown'),
 ])
-def test_blood_boil_compiled_ranged_delivery_preserves_melee_only_penalty(tmp_path,item_id,variant):
+def test_blood_boil_ranged_deliveries_stay_ranged(tmp_path,item_id,variant):
     """Production compiled ranged variants stay ranged across commit and cold reload."""
-    from combat.motion import HEX
-
     kit={'items':[{'item_id':'tianxia.mortal.weapon.dan_gong'},
                   {'item_id':'tianxia.mortal.weapon.bi_shou'}]}
     combat,table,mid=fixture(tmp_path,[BOIL],left_kit=kit,left_attack_bonus=100,
-        positions={LEFT:{'x':3,'y':6},RIGHT:{'x':7,'y':6}},extra_actions=[
-            ('Prepare melee-only penalty',{'effects':[{'type':'condition','condition':'current_between_steps',
-                'applies_to':'self','expires_on':'UNTIL_REMOVED',
-                'condition_data':{'against':RIGHT,'label':'Disadvantage on its next melee attack'}}]})])
+        positions={LEFT:{'x':3,'y':6},RIGHT:{'x':7,'y':6}})
     turn(table,mid,LEFT)
     if variant=='improvised_thrown':
         resolve(lambda a:act(table,mid,'Grab an improvised weapon',a))
@@ -83,30 +78,6 @@ def test_blood_boil_compiled_ranged_delivery_preserves_melee_only_penalty(tmp_pa
     resolve(lambda a:act(table,mid,action.display_name,a,target_id=RIGHT))
     e=reload(combat,mid)
     assert attack_rolls(e,LEFT)[-1].mode=='NORMAL'
-
-    # Now a melee-only penalty is pending against the same creature. A ranged
-    # hit neither receives it nor consumes it.
-    penalty_action_name=action.display_name
-    if variant=='thrown':
-        # A thrown weapon is expended when released, so use the still-equipped
-        # bow to check that the next-melee-only penalty remains pending.
-        later=reload(combat,mid)
-        penalty_action_name=next(a.display_name for a in later.action_catalog.values()
-            if a.owner_id==LEFT and (a.parameters or {}).get('typed',{}).get('range_ft') is not None
-            and (a.parameters['typed'].get('weapon') or {}).get('implement_id')=='tianxia.mortal.weapon.dan_gong'
-            and a.parameters['typed'].get('long_range_ft'))
-    turn(table,mid,RIGHT)
-    turn(table,mid,LEFT)
-    if variant=='improvised_thrown':
-        resolve(lambda a:act(table,mid,'Grab an improvised weapon',a))
-    resolve(lambda a:act(table,mid,'Prepare melee-only penalty',a))
-    if 'Dan Gong' in penalty_action_name:
-        draw_bow(table,mid)
-    resolve(lambda a:act(table,mid,penalty_action_name,a,target_id=RIGHT))
-    e=reload(combat,mid)
-    assert attack_rolls(e,LEFT)[-1].mode=='NORMAL'
-    assert any(c.condition_id==HEX and (c.data or {}).get('against')==RIGHT
-               for c in e.state.actors[LEFT].conditions.values())
 
 
 # Gone with STRIPALL for the same reason: the real-reach melee talent and

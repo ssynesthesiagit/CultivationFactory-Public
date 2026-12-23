@@ -433,7 +433,6 @@ _MOMENTS: dict[str, tuple] = {
     "TECHNIQUE_USED": ("who", "was targeted by a technique"),
     "TECHNIQUE_TARGETS": ("who", "was targeted by a technique"),
     # an attack that has finished
-    "ATTACK_RESOLVED": ("who", "finished an attack"),
 }
 
 
@@ -846,8 +845,11 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
     result = {**prompt, "reaction": metadata.get("name") or metadata.get("display_name") or prompt["reaction"],
               "trigger": described_trigger,
               "summary": metadata.get("summary") or metadata.get("display_summary") or summary or "No printed rule summary is available for this decision.",
-              "cost": str(cost), "limits": metadata.get("limits") or limits,
-              "rules": printed, "table_note": note}
+              "cost": str(cost), "table_note": note}
+    # The summary comes first in every dialog: limits and full rules add only what it has not said yet.
+    said = set(result["summary"].splitlines())
+    result["limits"] = "\n".join(line for line in (metadata.get("limits") or limits).splitlines() if line not in said)
+    result["rules"] = printed if set(filter(None, printed.splitlines())) - said else ""
     # Reaction transport also carries free triggers and choices within an action.
     # The compiled economy (or Ready's explicit current cost) identifies a real Reaction.
     uses_reaction = bool(row and not row.get("free") and row.get("reaction", True)

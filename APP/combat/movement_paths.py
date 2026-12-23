@@ -26,15 +26,13 @@ def resolve(engine, actor, path, source, *, kind='willing', feet=None, intent=No
 def _resolve(engine, actor, path, source, *, kind, feet, intent, provokes, ignore_oa_from, source_actor_id, ctx=None):
     if kind not in {'willing', 'granted', 'forced'} or not isinstance(source, str) or not source:
         raise ValueError('A movement path needs its source and a supported movement kind')
-    from .granted_movement import Route
+    from .granted_movement import Route, moving_intent
     selected_mode = path.mode if isinstance(path, Route) else None
     path = tuple(path)
     if (not path or any(not isinstance(p, Position) for p in path) or path[0] != actor.position
             or any(max(abs(a.x-b.x), abs(a.y-b.y), abs(a.z-b.z)) != 1 for a, b in zip(path, path[1:]))):
         raise ValueError('A movement path must start here and use adjacent spaces')
-    intent = intent or getattr(engine, '_active_intent', None)
-    if intent is None:
-        raise ValueError('A movement path requires an active action')
+    intent = intent or moving_intent(engine, actor, source)
     if kind != 'forced':
         from .granted_movement import resolve_path, movement_mode
         if kind == 'willing':
@@ -154,4 +152,7 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
         **({'interruptions': interruptions} if interruptions else {})})
     if len(path) > 1 and actor.active:
         zones.on_moved(engine, actor, path[0], actor.position, forced=True, triggers=False)
+        from .typed_reactions import on_event
+        on_event(engine, {'kind': 'forced_moved', 'actor': engine.state.actors.get(source_actor_id), 'subject': actor,
+                          'source_id': source, 'amount': (len(path)-1)*engine.grid.square_size_ft})
     return path, blocked

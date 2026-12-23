@@ -1,0 +1,254 @@
+"""Body subpath powers fire on their printed condition with the printed number. One table per shared rule."""
+import pytest
+
+from combat import needle
+from tests.foundation_fight import *
+from tests.h1_support import ready
+from tests.test_powers_fists_shields import buttons, fist
+from tests.test_powers_subpaths import _conditions
+
+BODY = "tianxia.subpath.body."
+STAMINA = "resource:core.stamina"
+HELD = "condition:typed.grappled"
+
+
+def owns(sub, *names, cl=18, stamina=12):
+    """A fighter with the named features of one subpath, or with all of them."""
+    f = Fight([f"{BODY}{sub}.feature.{name}" for name in names] or [k for k in mechanics() if k.startswith(f"{BODY}{sub}.feature.")],
+              cl=cl, stamina=stamina)
+    f.me.resource_maximums = {**f.me.resource_maximums, STAMINA: 30}
+    f.me.resources = {**f.me.resources, STAMINA: stamina}
+    f.foe.saving_throws = {k: -40 for k in f.foe.saving_throws}
+    return f
+
+
+@pytest.fixture
+def pick(monkeypatch):
+    """Answers each menu with the first option that holds one of the wanted words."""
+    wanted, real = [], needle.ask
+
+    def ask(engine, intent, checkpoint, chooser, kind, options, **more):
+        found = [o for w in wanted for o in options if w.lower() in str(o).lower()]
+        return found[:more.get("maximum") or 1] or real(engine, intent, checkpoint, chooser, kind, options, **more)
+
+    monkeypatch.setattr(needle, "ask", ask)
+    return lambda *words: wanted.__setitem__(slice(None), words)
+
+
+def press(f, name, target=FOE):
+    """Uses the first button of that name (aimed at the foe when it can be); returns the foe's lost Hit Points."""
+    ready(f.e)
+    f.e.state.current_actor_id = ME
+    label = next(c.display_name for c in f.e.legal_candidates() if c.display_name.startswith(name))
+    before = f.foe.current_hp
+    try:
+        f.me_uses(label, target)
+    except (AssertionError, StopIteration, IndexError):
+        f.me_uses(label)
+    return before - f.foe.current_hp
+
+
+def hit(f):
+    before = f.foe.current_hp
+    f.me_hits()
+    return before - f.foe.current_hp
+
+
+def lost(f, damage, kind="SLASHING", **attack):
+    before = f.me.current_hp + f.me.temporary_hp
+    f.foe_hits(damage, kind, **attack)
+    return before - f.me.current_hp - f.me.temporary_hp
+
+
+def my_turn(f):
+    f.e._append_event("TURN_ENDED", "test", actor_id=ME, payload={})
+    f.next_round()
+    f.e.state.current_actor_id = ME
+    f.e._system_start_turn()
+
+
+def happens(f, kind, who, **more):
+    typed_reactions.on_event(f.e, {"kind": kind, "actor": who, "subject": who, **more})
+
+
+def give(f, who, condition, by=ME):
+    f.e._apply_condition(who, condition, "test", by, expires_on="UNTIL_REMOVED", data={})
+
+
+def test_no_feature_is_dropped_when_the_character_is_built():
+    """A standing block beside a record used to hide the record's own reaction or button (Phase Flesh)."""
+    for sub in ("kukishin", "ten_thousand_parasite_vessel", "thousand_eyed_calamity_body"):
+        f = owns(sub)
+        rows = str(f.e.typed_reaction_rows[ME])
+        for key, mechanic in mechanics().items():
+            if key.startswith(f"{BODY}{sub}.feature.") and mechanic["activation"]["economy"] == "reaction":
+                assert key in rows, key
+
+
+@pytest.mark.parametrize("sub, button, stamina, condition", [
+    ("still_water_draw_body", "Heaven Divided", 7, "heaven_divided_stopped"),
+    ("sun_piercing_bow_body", "Sky-Pinning", 3, "sky_pinned"),
+    ("white_heron_crescent_body", "Moon over", 7, "reaction_denied"),
+])
+def test_area_and_strike_buttons_cost_and_land(sub, button, stamina, condition):
+    """The printed cost is paid, the foe is hurt and the failed save leaves its condition."""
+    f = owns(sub)
+    assert press(f, button) > 0
+    assert condition in _conditions(f.foe) and f.me.resources[STAMINA] == 12 - stamina
+
+
+def test_an_active_form_offers_its_own_buttons():
+    """Buttons printed inside a form exist only while the form holds."""
+    for sub, form, inner in (("thousand_eyed_calamity_body", "Thousand-Eyed", "Calamity Gaze"),
+                             ("white_elephant_sovereign_body", "World-Bearing", "Sovereign Trampling Advance"),
+                             ("ten_thousand_parasite_vessel", "Ten", "Brood Tide")):
+        f = owns(sub)
+        if "resource:named.brood" in f.me.resources:
+            f.me.resources["resource:named.brood"] = 5
+        assert not any(inner in name for name in buttons(f)), inner
+        press(f, form)
+        ready(f.e)
+        assert any(inner in name for name in buttons(f)), inner
+
+
+def test_coils_are_chosen_and_kept_by_paying(pick):
+    """Speed follows the open coils; the end of the turn takes the price or closes them."""
+    f = owns("seven_coiled_serpent_spine")
+    for words, speed, coils, left in ((("Seven Coil", "Spend"), 80, 7, 12), (("Four Coil", "Spend"), 40, 4, 10), (("Three Coil",), 40, 3, 9), (("Four Coil", "Spend"), 40, 4, 9)):
+        pick(*words)
+        my_turn(f)
+        assert f.e._effective_speed(f.me) == speed and f.me.resources[STAMINA] == left  # the turn before was paid for
+        assert f"coil_{coils}" in _conditions(f.me) and f"coil_{coils + 1}" not in _conditions(f.me)
+    f.me.resources[STAMINA] = 0
+    happens(f, "turn_end", f.me)
+    assert "coil_1" not in _conditions(f.me)
+
+
+def test_a_held_creature_is_crushed_by_the_coils(pick):
+    """The state "held" is a creature this fighter grapples, and nobody else."""
+    f = owns("seven_coiled_serpent_spine")
+    pick("Seven Coil", "Spend")
+    my_turn(f)
+    before = f.foe.current_hp
+    happens(f, "creature_turn_start", f.foe)
+    assert f.foe.current_hp == before
+    give(f, f.foe, HELD)
+    happens(f, "creature_turn_start", f.foe)
+    assert f.foe.current_hp < before
+
+
+def test_a_grip_is_paid_for_only_while_somebody_is_held(pick):
+    f = owns("flesh_crucible", "crushing_grip")
+    pick("spend", "pay", "use")
+    for held in (False, True):
+        if held:
+            give(f, f.foe, HELD)
+        before, stamina = f.foe.current_hp, f.me.resources[STAMINA]
+        my_turn(f)
+        assert (f.foe.current_hp < before) == held == (f.me.resources[STAMINA] < stamina)
+
+
+@pytest.mark.parametrize("sub, mode", [("thousand_eyed_calamity_body", "NORMAL"), ("white_elephant_sovereign_body", "NORMAL"), ("sumo", "ADVANTAGE")])
+def test_an_unseen_attacker_gains_nothing(sub, mode):
+    """Eyes that are open, and a remembered attacker, take away the Advantage of being unseen; other bodies do not."""
+    f = owns(sub)
+    typed_reactions.on_own_event(f.e, f.me, None, "initiative")
+    f.foe_hits(5)
+    give(f, f.foe, "condition:typed.invisible", FOE)
+    assert f.e._attack_mode(f.foe, f.me) == mode
+
+
+def test_a_summoning_ability_keeps_what_it_does_to_its_user():
+    """Vanishing Flesh calls the Afterimage and also makes its user Invisible until a hit."""
+    f = owns("shinobi")
+    press(f, "Vanishing Flesh")
+    assert {"invisible", "creature_passage", "vanishing_flesh"} <= set(_conditions(f.me))
+    hit(f)
+    assert "invisible" not in _conditions(f.me)
+    happens(f, "turn_end", f.me)
+    assert "invisible" in _conditions(f.me)
+
+
+def test_reactions_that_answer_damage(pick):
+    """Each pays, lowers the damage as printed and leaves its state."""
+    f = owns("kukishin", "phase_flesh", cl=5)
+    assert lost(f, 20) == 10 and f.me.resources[STAMINA] == 10 and "phase_flesh" in _conditions(f.me)
+    f = owns("ten_thousand_parasite_vessel", "brood_substitution", "internal_brood")
+    f.me.resources["resource:named.brood"] = 4
+    pick("Brood Sub", "Use")
+    start = f.me.position
+    assert lost(f, 30) < 30 and f.me.position != start and any("swarm_shell" in key for key in f.e.state.actors)
+
+
+def test_armor_class_that_lasts_until_a_save(pick):
+    """Break the Guard lowers the real Armor Class that attacks are rolled against."""
+    f = owns("stone_fist")
+    pick("Break the Guard")
+    before = f.e._ac_modifier(f.foe)
+    hit(f)
+    assert f.e._ac_modifier(f.foe) == before - 2
+
+
+def test_infested_creatures_feed_the_vessel(pick):
+    """Paying for a technique wakes the infestation: damage, no healing, and Parasite Sovereignty's gift."""
+    f = owns("ten_thousand_parasite_vessel")
+    f.me.resources["resource:named.brood"], f.me.current_hp = 4, 30
+    pick("Infesting", "Use", "Regain")
+    hit(f)
+    assert "infested" in _conditions(f.foe)
+    mine, theirs = f.me.current_hp, f.foe.current_hp
+    happens(f, "technique_paid", f.foe)
+    assert f.foe.current_hp < theirs and f.me.current_hp == mine + 4
+    assert "gnawed" in _conditions(f.foe) and "infested" not in _conditions(f.foe)
+
+
+@pytest.mark.parametrize("cl, form, more", [(5, "Edge", True), (5, "Spine", False)])
+def test_tempering_form_decides_the_strike(pick, cl, form, more):
+    """Only the Edge adds damage, and only the Spine takes some off a hit."""
+    f = owns("thousand_fold_steel_body", "body_forged_in_three_forms", cl=cl)
+    pick(form)
+    my_turn(f)
+    assert hit(f) == (7 if more else 3)
+    assert (lost(f, 20) < 20) != more
+
+
+def test_a_returned_step_strikes_harder_once():
+    """Hollow Step's return gives one harder strike, then nothing."""
+    f = owns("kukishin", "hollow_step")
+    plain = hit(owns("kukishin", "hollow_step"))
+    press(f, "Hollow Step")
+    my_turn(f)
+    if "hollow_return" not in _conditions(f.me):
+        press(f, "Hollow Step")
+        my_turn(f)
+    assert hit(f) > plain
+
+
+def test_a_swap_and_a_mark():
+    """Shadow Exchange trades places for 1 Stamina; Eye of the Mantis helps the first attack only."""
+    f = owns("shinobi")
+    press(f, "Shadow Afterimage")
+    my_turn(f)
+    start, stamina = f.me.position, f.me.resources[STAMINA]
+    press(f, "Shadow Exchange")
+    assert f.me.position != start and f.me.resources[STAMINA] == stamina - 1
+    f = owns("mantis_style")
+    press(f, "Eye of")
+    f.me_hits(), f.me_hits()
+    assert [e.payload["mode"] for e in f.e.events if e.event_type == "ATTACK_ROLLED"] == ["ADVANTAGE", "NORMAL", "NORMAL"]  # the second is Rapid Pincer's
+
+
+def test_an_elephant_king_strikes_with_a_larger_die():
+    """A state may carry a larger unarmed die."""
+    f = owns("white_elephant_sovereign_body", "world_bearing_elephant_king")
+    plain = hit(owns("white_elephant_sovereign_body", "world_bearing_elephant_king"))
+    press(f, "World-Bearing")
+    assert hit(f) >= plain + 5
+
+
+def test_a_guard_against_shots_ignores_a_blade(pick):
+    """A trigger printed for effects from afar does not answer a melee hit."""
+    for far in (True, False):
+        f = owns("heaven_devouring_maw_body", "swallow_the_technique")
+        pick("Swallow the Tech", "Use")
+        assert (lost(f, 12, "FIRE", **({} if far else {"source": fist(f)})) < 12) == far

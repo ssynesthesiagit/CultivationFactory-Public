@@ -58,7 +58,8 @@
     "amount": null,
     "concentration": false,
     "kind": "until_end_of_turn"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sniper.shift_position_bonus_action": {
    "text_sha256": "16c385c457ab88ade23136df309e92c6a80476cf55aaf512f9daaffe28a2b210",
@@ -146,8 +147,6 @@
     {
      "type": "resistance",
      "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
      "damage_types": [
       "acid",
       "bludgeoning",
@@ -161,12 +160,9 @@
       "psychic",
       "radiant",
       "slashing",
-      "thunder"
+      "thunder",
+      "untyped"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
      "duration": "until_start_of_next_turn"
     },
     {
@@ -188,7 +184,13 @@
     "feet": 5
    },
    "target": {
-    "requires_condition": "unconscious"
+    "requires_condition": [
+     "unconscious",
+     "incapacitated",
+     "stunned",
+     "paralyzed",
+     "petrified"
+    ]
    },
    "activation": {
     "economy": "action",
@@ -202,7 +204,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.iron_cloth_cultivator.feature.silken_whip": {
    "text_sha256": "1994439da3a2652757e0d342c3e2db7380f1af8792d29260ac43f4383584711a",

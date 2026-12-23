@@ -12,6 +12,7 @@ transient replay enrichment. Replay does not invoke these subscribers.
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from types import SimpleNamespace
 from typing import Any
 
@@ -761,6 +762,9 @@ def turn_started(engine: Any, actor: Any) -> None:
 
 
 def turn_ended(engine: Any, actor: Any) -> None:
+    from . import zones
+
+    zones.on_moment(engine, actor, "end")
     sweep(engine, actor, "END_OF_TURN", ending_id=actor.entity_id)
     _end_owned_zones(engine, actor, "end")
 
@@ -906,11 +910,11 @@ BENEFIT_FIELDS = ("armor_class", "armor_class_vs_melee", "armor_class_vs_ranged"
 DEFENSE_FIELDS = tuple(field for field in BENEFIT_FIELDS if field != "speed_ft")
 _BOOKKEEPING = ("mark.", "suppressed.", "concentration_held")
 _TAKES_AWAY = ("speed_zero", "no_actions", "no_reactions", "no_cp_regain", "save_mode", "cant_hear", "no_dash", "no_teleport", "teleport_save", "flight_disabled",
-               "no_invisible", "hiding_denied", "immunity_as_resistance", "no_advantage_against_source")
+               "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "no_advantage_against_source")
 
 # The reviewed eligibility filters an end_effect row can declare. Each answers True (this instance may be
 # ended), False (it may not) or None (the table cannot tell, so the caller keeps it a GM decision).
-_FILTERS = ("provenance", "bodily_only", "source_cl_at_most_mine")
+_FILTERS = ("provenance", "bodily_only", "source_cl_at_most_mine", "of")
 _FILTER_KEYS = frozenset(_FILTERS)
 _ELIGIBILITY_QUESTIONS = {
     "provenance": "comes from a wound, tendon injury, pressure disruption, or meridian constriction",
@@ -1000,13 +1004,18 @@ def _has_ongoing_harm(value: Any) -> bool:
 
 def of_kind(engine: Any, holder: Any, item: Any, kind: str) -> bool:
     """What an effect is by where it came from: its technique's printed tag ("curse", "prison", "ward", "barrier") or its
-    Aspect ("illusion"), or "any" technique. An area's own effect on those inside it is not theirs to lose; a curse or
-    prison is a foe's doing."""
-    if (getattr(item, "data", None) or {}).get("zone_id"):
-        return False
+    Aspect ("illusion"), its own state's kind ("transformation": everything a changed shape gave goes with it), or "any"
+    technique. An area's own effect on those inside it is not theirs to lose; a curse or prison is a foe's doing."""
+    from .effect_eligibility import contains_denied
+
+    if (getattr(item, "data", None) or {}).get("zone_id") \
+            or str(getattr(item, "condition_id", "")).removeprefix(CONDITION_PREFIX).startswith(("suppressed.", "concentration", "augments", "shaping")):
+        return False  # (or it is only the engine's own note)
     typed = (getattr(catalog_action(engine, item.source_definition_id), "parameters", None) or {}).get("typed") or {}
     if kind.title() in (typed.get("tags") or ()):
         return kind not in ("curse", "prison") or _hostile(engine, holder, item)
+    if kind == "transformation":
+        return contains_denied(typed.get("effects"), {kind})
     return bool(typed) if kind == "any" else str(typed.get("aspect") or "").endswith("." + kind)
 
 
@@ -1022,13 +1031,13 @@ def found(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str,
     ongoing_harm = "ongoing_damage_or_forced_movement" in categories
     select = str(eff.get("select") or "hostile")
     of_kinds = eff.get("kinds") or ()
-    every = select == "beneficial" and not conditions and not fields and not ongoing_harm and not of_kinds
+    every = not categories and not conditions and not fields and not of_kinds  # "all effects" of whoever ``select`` allows
     out = []
     for key, condition in holder.conditions.items():
         grouped_match = grouped_speed and grouped_speed_penalty(engine, holder, condition) > 0
         ongoing_match = (ongoing_harm and is_active_typed_condition(condition)
                          and _has_ongoing_harm((condition.data or {}).get("ongoing_effects")))
-        if (every or condition.condition_id in conditions or grouped_match or ongoing_match
+        if (every and not (condition.data or {}).get("zone_id") or condition.condition_id in conditions or grouped_match or ongoing_match
                 or any(of_kind(engine, holder, condition, kind) for kind in of_kinds)) \
                 and _sources_ok(engine, holder, condition, select) \
                 and (select != "beneficial" or helpful(condition, "condition", defensive_only=bool(eff.get("defensive_only")))):
@@ -1040,6 +1049,8 @@ def found(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str,
             out.append(("modifier", key, modifier))
     if not _FILTER_KEYS.isdisjoint(eff):
         out = [row for row in out if eligibility(engine, row[2], eff) is True]
+    if eff.get("of_technique"):  # only what the technique being answered gave
+        out = [row for row in out if row[2].source_definition_id == engine._active_action_source_id]
     if eff.get("spares_secret"):
         out = [row for row in out if not is_secret_inheritance(catalog_action(engine, row[2].source_definition_id))]
     if eff.get("magical_only"):
@@ -1102,6 +1113,9 @@ def eligibility(engine: Any, item: Any, eff: dict[str, Any]) -> bool | None:
         verdict = bodily_effect(engine, item)
         if verdict is not True:
             return verdict
+    if eff.get("of"):  # the abilities that put it there
+        typed = (getattr(engine.action_catalog.get(item.source_definition_id), "parameters", None) or {}).get("typed") or {}
+        return (typed.get("option_of") or typed.get("source")) in eff["of"]
     if eff.get("max_source_cl") is not None:  # set by end_effect from "source_cl_at_most_mine"
         return (known_source_cl(SimpleNamespace(engine=engine), item) or 0) <= eff["max_source_cl"]
     return True
@@ -1131,12 +1145,46 @@ def cultivation_dc(engine: Any, creature: Any) -> int:
 def _dc(ctx: Any, item: Any, check: dict[str, Any]) -> int:
     """The effect's save DC: its technique's own; else the check's printed fallback (Silence-Breaking Note's 15); else the
     Cultivation Save DC of whoever put it there."""
+    if check.get("pattern"):
+        return pattern_dc(ctx.engine, _source_action(ctx, item), source_cl(ctx, item), _dc(ctx, item, {}))
     action = _source_action(ctx, item)
     numbers = (((getattr(action, "parameters", None) or {}).get("typed") or {}).get("numbers") or {}) if action is not None else {}
     if numbers.get("save_dc") or check.get("default_dc"):
         return int(numbers.get("save_dc") or check["default_dc"])
     source = ctx.engine.state.actors.get(str(getattr(item, "source_actor_id", "") or ""))
     return cultivation_dc(ctx.engine, source) if source is not None else 15
+
+
+_CP = {"resource:core.qi", "resource:core.stamina", "resource:core.resonance"}
+
+
+def pattern_dc(engine: Any, action: Any, cl: int, save_dc: int) -> int:
+    """The DC to unravel a working: 10 + its Pattern Rank (the CP paid for it, else half its maker's Cultivation Level,
+    at least 1); a Domain, Sovereign Form or Secret Inheritance is held by its maker's Save DC."""
+    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
+    source = f"{getattr(action, 'display_name', '')} {typed.get('source') or ''}".lower().replace("_", " ")
+    if "domain" in source or "sovereign" in source or is_secret_inheritance(action):
+        return save_dc
+    spent = sum(int(amount) for resource, amount in getattr(action, "costs", None) or () if resource in _CP)
+    return 10 + max(1, spent or cl // 2)
+
+
+def beats_pattern(ctx: Any, check: dict[str, Any], dc: int, against: Any = None) -> bool:
+    """A pattern of Rank half the user's Proficiency Bonus or less comes apart without a roll."""
+    from .on_hit_data import roll_aspect
+
+    if check.get("pattern") and dc <= 10 + int(ctx.numbers.get("pb") or 0) // 2:
+        return True
+    return roll_aspect(ctx, check.get("name") or "Cultivation Check", dc, check, against).total >= dc
+
+
+def unwoven(ctx: Any, bearer: Any, maker: Any, kind: str = "pattern_unwoven") -> None:
+    """Tell the talents that answer it: the user unraveled a pattern. It is about the foe who bears it, else its maker."""
+    from .typed_reactions import on_event
+
+    subject = bearer if bearer is not None and bearer.team_id != ctx.actor.team_id else maker
+    if subject is not None and subject.team_id != ctx.actor.team_id:
+        on_event(ctx.engine, {"kind": kind, "actor": ctx.actor, "subject": subject, "source_id": ctx.source})
 
 
 def known_source_cl(ctx: Any, item: Any) -> int | None:
@@ -1244,8 +1292,10 @@ def record_instance(engine: Any, holder: Any, kind: str, item: Any) -> None:
 
 
 def name(item: Any, kind: str) -> str:
-    raw = str(item.condition_id if kind == "condition" else item.target_field)
-    return raw.replace(CONDITION_PREFIX, "").replace("_", " ")
+    if kind == "condition":
+        from .condition_names import condition_label
+        return condition_label(item.condition_id)
+    return str(item.target_field).replace("_", " ")
 
 
 def describe(engine: Any, kind: str, item: Any) -> str:
@@ -1359,21 +1409,7 @@ def _check(ctx: Any, holder: Any, item: Any, check: dict[str, Any]) -> bool:
         return True  # an ordinary effect of a lower source needs no roll
     if check.get("only_secret") and not is_secret_inheritance(catalog_action(ctx.engine, item.source_definition_id)):
         return True  # "non-Secret ... automatically; Secret effects contested by Cultivation Check"
-    dc = _dc(ctx, item, check)
-    from .typed_executor import _exhaustion_check_penalty
-
-    modifier = int(ctx.numbers.get("pb") or 2) + int(ctx.numbers.get("key_mod") or 0) + sum(value for value in (_exhaustion_check_penalty(ctx, ctx.actor),) if value is not None)
-    if check.get("double_pb_from_cl") and int(ctx.numbers.get("cl") or 0) >= int(check["double_pb_from_cl"]):
-        modifier += 2 * int(ctx.numbers.get("pb") or 2)
-    from .support_values import condition_purpose_from
-    purpose = condition_purpose_from(ctx.engine, ctx.actor, holder, ctx.source, item)
-    roll = ctx.engine.roll_check(modifier=modifier, actor_id=ctx.actor.entity_id, reason=f'CHECK:{ctx.source}')
-    ctx.engine._record_roll(roll)
-    success = roll.total >= dc
-    ctx.engine._append_event("CHECK_ROLLED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(holder.entity_id,),
-                             payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": success,
-                                      "skill": check.get("name") or "Cultivation Check"})
-    return success
+    return beats_pattern(ctx, check, _dc(ctx, item, check), holder)
 
 
 def _when(eff: dict[str, Any], ctx: Any, holder: Any, rounds: Any) -> tuple[int, Any, str]:
@@ -1387,6 +1423,30 @@ def _when(eff: dict[str, Any], ctx: Any, holder: Any, rounds: Any) -> tuple[int,
     return count, by, wording
 
 
+def end_pattern(ctx: Any, holder: Any, eff: dict[str, Any], item: Any, ended: bool = True) -> None:
+    """Every piece the same use put on this creature comes off (or is held quiet) together."""
+    for kind, key, piece in found(ctx.engine, holder, eff):
+        if (piece.source_definition_id, piece.source_actor_id) != (item.source_definition_id, item.source_actor_id):
+            continue
+        label = name(piece, kind)
+        if ended:
+            _remove(ctx, holder, kind, key, piece)
+        else:
+            suppress(holder, kind, key, piece, engine=ctx.engine, rounds=1, by=None)
+        note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} {'unravels' if ended else 'suppresses'} "
+             f"{holder.display_name}'s {label}{'' if ended else ' for 1 round'}.", (holder,))
+
+
+def _unweave(ctx: Any, holder: Any, eff: dict[str, Any], check: dict[str, Any], eligible: list[tuple[str, str, Any]]) -> None:
+    for item in {(row[2].source_definition_id, row[2].source_actor_id): row[2] for row in eligible}.values():
+        if _check(ctx, holder, item, check):
+            maker = ctx.engine.state.actors.get(str(item.source_actor_id))
+            end_pattern(ctx, holder, eff, item)
+            unwoven(ctx, holder, maker)
+        else:
+            note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name}'s check fails to unravel it.", (holder,))
+
+
 def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     from . import typed_executor
 
@@ -1394,14 +1454,20 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         eff = {**eff, "max_source_cl": int(ctx.numbers.get("cl") or 1)}
     check = eff.get("check")
     all_instances = eff.get("count") == "all"
-    for holder in typed_executor._default_subject(ctx, eff, harmful=False):
+    holders = list(ctx.engine.state.actors.values()) if eff.get("of_technique") else typed_executor._default_subject(ctx, eff, harmful=False)
+    for holder in holders:
         if holder is None or not holder.active:
             continue
         eligible = found(ctx.engine, holder, eff)
+        if (check or {}).get("pattern"):  # one row for each pattern, however many pieces it has
+            eligible = list({(row[2].source_definition_id, row[2].source_actor_id): row for row in reversed(eligible)}.values())[::-1]
         for kind, _, unknown in _undecided(ctx.engine, holder, eff):
             ctx.rider(f"{ctx.action.display_name}: GM decides whether {holder.display_name}'s {name(unknown, kind)} "
                       f"{_eligibility_question(eff)}; it remains in place.")
         if not eligible:
+            if eff.get("otherwise"):  # what the creature gets when there is nothing to end
+                typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]), eff["otherwise"])
+                continue
             if all_instances:
                 continue
             # A row that declares an eligibility filter explains itself: the player is told what it needed,
@@ -1444,6 +1510,9 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             eligible = [row for row in eligible if row[1] == selected[0]]
         elif not all_instances:
             eligible = eligible[:1]
+        if check is not None and check.get("pattern"):
+            _unweave(ctx, holder, eff, check, eligible)
+            continue
         for kind, key, item in eligible:
             label = name(item, kind)
             success = _check(ctx, holder, item, check) if check is not None else True
@@ -1489,28 +1558,6 @@ def _steady(ctx: Any, holder: Any, name: str, rule: dict[str, Any]) -> None:
                                       "label": f"Advantage on saving throws against {', '.join(against) or name} until the start of {ctx.actor.display_name}'s next turn"})
     note(ctx.engine, ctx.source, ctx.actor, f"{holder.display_name} has Advantage on saving throws against {name} until the start of "
          f"{ctx.actor.display_name}'s next turn.", (holder,))
-
-
-def offered_only_against_something_to_end(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    typed = ((getattr(action, "parameters", None) or {}).get("typed") or {}) if action is not None else {}
-    printed = [row for group in (typed, *(typed.get("options") or [])) for row in group.get("effects") or []
-               if isinstance(row, dict) and row.get("type") != "origin_choice"]  # that row only says where the action starts
-    rows = _end_rows(printed)
-    if not rows or len(rows) < len(printed):  # an action that also heals, harms or stands is worth taking with nothing to end
-        return None
-    holders = [engine.state.actors[t] for t in candidate.target_ids or () if t in engine.state.actors] or [actor]
-    for row in rows:
-        for holder in [actor] if row.get("applies_to") == "self" else holders:
-            instances = found(engine, holder, {k: v for k, v in row.items() if k not in _FILTER_KEYS})
-            # An unclassifiable instance remains reachable as a GM decision; known
-            # ineligible ones cannot justify spending an Action.
-            if any(eligibility(engine, item, row) is not False for _, _, item in instances):
-                return None
-    return False
-
-
-def _end_rows(effects: list[Any]) -> list[dict[str, Any]]:
-    return [row for row in effects if isinstance(row, dict) and row.get("type") == "end_effect"]
 
 
 def restore_suppressed(engine: Any, holder: Any, row: dict[str, Any]) -> None:
@@ -1630,6 +1677,23 @@ def alive(engine: Any, clock: dict[str, Any]) -> bool:
         return any(c.source_definition_id == clock.get("source") and int(c.started_sequence) == int(clock.get("cast") or 0)
                    for c in casts)
     return not due(engine, expiry, skipped=int(clock.get("skipped", 0)))
+
+
+def fades(ctx: Any, row: dict[str, Any]) -> None:
+    """What this ability does to its target now ends after ``duration`` instead."""
+    from .state_events import record_instance_update
+    from .typed_executor import _default_subject, effect_expiry
+
+    def ability(source: str) -> str:
+        typed = (getattr(catalog_action(ctx.engine, source), "parameters", None) or {}).get("typed") or {}
+        return str(typed.get("option_of") or typed.get("source") or source)
+
+    for holder in _default_subject(ctx, row, harmful=False):
+        for kind, instances in (("condition", holder.conditions), ("modifier", holder.modifiers)):
+            for key, model in list(instances.items()):
+                if ability(model.source_definition_id) == ability(ctx.source) and model.source_actor_id == ctx.actor.entity_id:
+                    model.expires_on = effect_expiry(ctx, row, holder, condition=kind == "condition")
+                    record_instance_update(ctx.engine, holder, kind, key, model)
 
 
 def restore(engine: Any, holder: Any, document: dict[str, Any], clock: dict[str, Any], *, modifier: bool = False) -> None:

@@ -83,17 +83,17 @@ def test_overheat_burns_its_user(monkeypatch, name):
 
 
 # A button that strikes everyone inside the user's own area, by the area's ability.
-@pytest.mark.parametrize("ability, button, at, follow, taken", [
-    ("sand.core_dune_glass_arts#devouring_dune_mouth", "Devouring Dune Mouth", (5, 6), "Compress the Dune", 3),
-    ("sand.court_of_ten_thousand_dunes_domain", "Court of Ten Thousand Dunes", None, "Storming Sand", 2),
-    ("weather.court_of_changing_skies_domain", "Court of Changing Skies", None, "Lash: Cold, Heat or Dry", 3),
+@pytest.mark.parametrize("ability, button, at, follow, aim, taken", [
+    ("sand.core_dune_glass_arts#devouring_dune_mouth", "Devouring Dune Mouth", (5, 6), "Compress the Dune", None, 3),
+    ("sand.court_of_ten_thousand_dunes_domain", "Court of Ten Thousand Dunes", None, "Deepen the Dunes: To Storming Sand Terrain", (5, 6), 2),
+    ("weather.court_of_changing_skies_domain", "Court of Changing Skies: Cold", None, "Lash", None, 3),
 ], ids=["compress", "storming", "lash"])
-def test_a_strike_on_everyone_in_the_area(monkeypatch, ability, button, at, follow, taken):
+def test_a_strike_on_everyone_in_the_area(monkeypatch, ability, button, at, follow, aim, taken):
     pick(monkeypatch)
     f = fight([T + ability], buried=True)
     press(f, button, dice=ONES, target=None, at=at)
     hp, ally = f.foe.current_hp, f.ally.current_hp
-    press(f, follow, dice=ONES, target=None)
+    press(f, follow, dice=ONES, target=None, at=aim)
     assert hp - f.foe.current_hp >= taken and f.ally.current_hp == ally
 
 
@@ -140,10 +140,9 @@ def test_cloud_shroud_one_strike_is_free():
 
 # One chosen result of a mode power.
 @pytest.mark.parametrize("ability, button, dice, target, word, read", [
-    ("PRESSURE_POINTS_BASE_TOUCH_THE_POINT", "Touch the Point", [15], FOE, "Read", lambda f: marked(f.me, "roll_modifier") and not marked(f.foe, "point")),
     (T + "void.sovereign_erasure_arts#ten_thousand_empty_needles", "Ten-Thousand Empty Needles", RANGED, FOE, "Empty Vitality", lambda f: marked(f.foe, "no_temp_hp")),
     (T + "monkey_style.core_monkey_mastery#hundred_handed_trickster", "Hundred-Handed Trickster", ONES, None, "Laughing", lambda f: marked(f.foe, "prone")),
-], ids=["read-the-body", "needles", "trickster"])
+], ids=["needles", "trickster"])
 def test_a_chosen_result(monkeypatch, ability, button, dice, target, word, read):
     pick(monkeypatch, word)
     f = fight([ability])

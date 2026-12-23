@@ -134,6 +134,7 @@ def defeats(ctx: Any, spec: dict[str, Any]) -> None:
 
 def targets(ctx: Any, spec: dict[str, Any]) -> None:
     from . import stealth, typed_executor as te
+    from .target_selection import _bears_mark
     from . import needle
 
     if spec.get("range_from_weapon"):
@@ -154,12 +155,16 @@ def targets(ctx: Any, spec: dict[str, Any]) -> None:
         ctx = replace(ctx, action=action, typed=typed)
         spec = {**spec, "range_ft": reach}
     pool = ctx.targets if spec.get("area_only") else list(ctx.engine.state.actors.values())
+    if spec.get("below_cl"):  # only those of a lower Cultivation Level than the user's
+        from .source_expressions import numbers_of
+        pool = [row for row in pool if numbers_of(ctx.engine, row).get("cl", 0) < ctx.numbers["cl"]]
     # The validated area roster can include its user. Visibility to oneself
     # is not a perception query; do not drop a printed or chosen self recipient.
     candidates = sorted((row for row in pool if row.active and (spec.get("requires_visibility") is False
                          or ((spec.get("area_only") or spec.get("range_from_weapon")) and row.entity_id == ctx.actor.entity_id)
                          or stealth.sees(ctx.engine, ctx.actor, row))
                          and (not spec.get("hostile_only") or row.team_id != ctx.actor.team_id)
+                         and (not spec.get("requires_mark") or _bears_mark(ctx.actor, row, spec["requires_mark"]))
                          and (not spec.get("condition") or any(c.condition_id == te.CONDITION_PREFIX + spec["condition"]
                                                                  for c in row.conditions.values()))
                          and (not spec.get("range_from_weapon") or line_of_effect(ctx.engine, ctx.actor, target=row))
@@ -192,7 +197,9 @@ def targets(ctx: Any, spec: dict[str, Any]) -> None:
     if spec.get("area_only") and not spec.get("count") and ctx.typed.get("_area_recipients_preselected"):
         te.run_effects(replace(ctx, targets=candidates, target=None), spec.get("effects") or [])
         return
-    preferred = [row.entity_id for row in candidates if row.team_id != ctx.actor.team_id][:maximum]
+    helps = side in {"allies", "allies_and_self"}
+    preferred = [row.entity_id for row in candidates if (row.team_id == ctx.actor.team_id) == helps
+                 and (side != "allies" or row.entity_id != ctx.actor.entity_id)][:maximum]
     if spec.get("minimum") and not preferred:
         preferred = [row.entity_id for row in candidates[:maximum]]
     chosen = needle.ask(ctx.engine, ctx.intent, needle.checkpoint_id(ctx.engine, "rider_targets", ctx.source), ctx.actor,
@@ -331,6 +338,28 @@ def replacing(ctx: Any, spec: dict[str, Any]) -> None:
                                           "modifiers": sorted(set(subject.modifiers) - before_m), "label": spec["name"]})
 
 
+def _spare(ctx: Any, spec: dict[str, Any]) -> None:
+    """``spare``: up to this many allies the area leaves alone; a standing area for as long as it stands (zones.subject_allowed).
+    As a Reaction's effect it reads the technique that is being answered."""
+    from . import needle
+    from .target_selection import target_count
+
+    used = (getattr(ctx.engine, "_typed_pending_technique", None) or {}).get("context") or ctx
+    lasting = any(row.get("type") == "zone" for row in used.typed.get("effects") or []) or used.typed.get("zone_spec")
+    allies = {row.entity_id: row.display_name for row in (ctx.engine.state.actors.values() if lasting else used.targets)
+              if row.active and row.team_id == ctx.actor.team_id and row is not ctx.actor}
+    most = min(max(1, target_count(ctx, {"count": spec["spare"]})), len(allies))
+    if not most:
+        return
+    chosen = needle.ask(ctx.engine, ctx.intent, needle.checkpoint_id(ctx.engine, "spared_allies", ctx.source), ctx.actor,
+                        needle.CHOICE + "spared_allies", list(allies), labels=allies, minimum=0, maximum=most, default="all",
+                        preferred=list(allies)[:most], name=ctx.action.display_name,
+                        prompt=f"{ctx.action.display_name}: choose up to {most} allies it leaves alone.")
+    used.typed["_spared_ids"] = list(chosen)
+    ctx.typed["_area_recipients_preselected"] = True
+    used.targets[:] = [row for row in used.targets if row.entity_id not in chosen]
+
+
 def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
     """Restrict a printed area effect to recipients selected from the full area roster.
 
@@ -342,6 +371,10 @@ def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
     if ctx.typed.get("_area_recipients_preselected"):
         return
     from . import needle
+
+    if spec.get("spare"):
+        _spare(ctx, spec)
+        return
 
     area = ctx.typed.get("area") or {}
     if not area.get("size_ft"):

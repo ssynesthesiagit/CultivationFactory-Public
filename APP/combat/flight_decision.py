@@ -569,17 +569,19 @@ def _geometric(view, actor, position, foes, own_attacks, enemy_attacks,
                         for foe in foes}
     in_reach = any(limit is None or distance <= limit
                    for distance in distances.values() for limit in own_limits)
-    threats = sum(any(limit is None or distances[foe.entity_id] <= limit
-                      for limit in enemy_limits[foe.entity_id])
-                  for foe in foes)
+    # Named here, not only counted: a square past the exact assessment's limit keeps
+    # these, so stepping beside an enemy never reads as getting away from it.
+    threats = sorted(foe.entity_id for foe in foes
+                     if any(limit is None or distances[foe.entity_id] <= limit
+                            for limit in enemy_limits[foe.entity_id]))
     return {'altitude_ft': position.z * view.grid.square_size_ft,
             'supported': supported(view, actor, position),
             'evaluated': False,
             'nearest_hostile_ft': min(distances.values(), default=None),
             'distances_ft': distances,
-            'attack_target_ids': [], 'ranged_target_ids': [], 'melee_threat_ids': [],
+            'attack_target_ids': [], 'ranged_target_ids': [], 'melee_threat_ids': threats,
             'safe_attack': False,
-            '_in_reach': in_reach, '_threats': threats}
+            '_in_reach': in_reach, '_threats': len(threats)}
 
 
 def _unassessed_geometry(view, position, foes):

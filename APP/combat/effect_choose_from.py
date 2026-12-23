@@ -7,6 +7,7 @@ choice (needle.ask), and the options come from the static rows or from the affec
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from typing import Any
 
 
@@ -14,6 +15,10 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
     """Ask (picked_options), then run what was picked."""
     from .typed_executor import run_effects
 
+    if ctx.target is None and ctx.targets and spec.get("applies_to") != "self":  # an effect on several creatures: one choice for each
+        for subject in ctx.targets:
+            choose_from(replace(ctx, targets=[subject], target=subject), spec)
+        return
     for row in picked_options(ctx, spec):
         if row.get("_instance") is not None:
             from .effect_removal import remove_instance
@@ -30,25 +35,42 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     effect landed on). A chooser that is not the actor is asked through the same choice transport as its own
     choices: its controller answers for a player, or its AI decides, exactly as for any other choice.
     ``options``: static labeled effect bundles, unchanged from choose_effects. One with ``costs`` is offered only while the
-    chooser can pay, and pays when picked; ``riders`` options are filled in by factory_compiler.offer_riders.
+    chooser can pay, and pays when picked; ``while``: only in that state of the user's; ``riders`` options are filled in by factory_compiler.offer_riders.
     ``options_from``: ``{"conditions": [...], "select": "any"}`` builds the menu from the affected creature's
     live state: end_effect.found selects the stored effects it names, and each selected instance is ended. ``count``, ``name``, ``result`` and ``preference_menu`` mean what they did before.
+    ``rolled``: nobody chooses; a die of that many sides falls evenly over the options ("roll 1d6: 1-2 ..., 3-4 ...").
+    ``added_to``: the options are what the user's talents add to that ability (factory_compiler.with_added); ``of_menu`` keeps
+    those of the talent picked in that menu, and ``same_for_all`` asks once for every target of the use.
+    ``applies_to: "self"``: the choice is about the user, whoever else the ability touches (an area has no single target).
     ``allow_decline``: the printed "may" -- the chooser can pass and take nothing.
     A static option with nothing to act on is not offered. A chooser that is down (inactive or at 0 HP) is not asked at all.
     """
     from .needle import CHOICE, ask, checkpoint_id
     from .effect_eligibility import picks
+    from .event_filters import _holds_state, _in_state
 
     # A generic reaction's context (typed_reactions.triggered_context) has no typed source: its own feature id stands in
     # (rider lane C14: Smothering Mandate on Smother the Breath, Flaw Within the Golden Technique).
-    if not (ctx.typed.get("source") or (ctx.typed.get("reaction_attack") and ctx.source)) or ctx.target is None:
+    if not (ctx.typed.get("source") or (ctx.typed.get("reaction_attack") and ctx.source)):
         return []
-    subject = ctx.target
+    subject = ctx.actor if spec.get("applies_to") == "self" else ctx.target or (None if ctx.typed.get("area") else ctx.actor)
+    if subject is None:
+        return []  # an area that caught nobody; a button aimed at nobody has its user as the subject
     chooser = subject if spec.get("chooser", "actor") == "target" else ctx.actor
     if not chooser.active or chooser.current_hp <= 0:
         return []  # a down creature cannot be asked to choose
     entries: dict[str, dict[str, Any]] = {}
-    for row in spec.get("options") or []:
+    offered = spec.get("options") or []
+    if spec.get("of_menu"):  # only what the user's standing pick names ("from that family")
+        named = picks(ctx.engine, ctx.actor, str(spec["of_menu"]))
+        offered = [row for row in offered if row.get("family") in named]
+    if spec.get("same_for_all"):  # one choice for every target of this use
+        made = ctx.damage_cache.get(f"_picked:{spec.get('name')}")
+        if made is not None:
+            return [row for row in offered if row["label"] in made]
+    for row in offered:
+        if row.get("while") and not _in_state(ctx.engine, ctx.actor, ctx.actor, row["while"]):
+            continue
         if nothing_to_act_on(ctx, subject, row.get("effects") or []):
             continue
         entries[str(row["label"])] = dict(row)
@@ -58,7 +80,13 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
             entries[label] = {"label": label, "display_label": display, "effects": effects, "_instance": instance}
     if not entries:
         return []
-    count = min(len(entries), max(1, int(spec.get("count") or 1)))
+    if spec.get("rolled"):
+        die = ctx.engine.roller.roll(ctx.dice({"count": 1, "sides": spec["rolled"]}), actor_id=ctx.actor.entity_id, reason="ROLLED_OPTION")
+        ctx.engine._record_roll(die)
+        return [list(entries.values())[(die.total - 1) * len(entries) // spec["rolled"]]]
+    # ``more_while``: one more while the user is in this state ("applies two Exploits on the same hit")
+    count = int(spec.get("count") or 1) + bool(spec.get("more_while") and _holds_state(ctx.engine, ctx.actor, spec["more_while"]))
+    count = min(len(entries), max(1, count))
     name = str(spec.get("name") or ctx.action.display_name)
     preferred = picks(ctx.engine, chooser, str(spec["preference_menu"])) if spec.get("preference_menu") else None
     # The question names the ability, the creature it landed on and what the printed moment was. A
@@ -83,29 +111,77 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
             continue  # the same talent paid another way, or the first pick spent what this one costs
         used.add(row.get("rider", label))
         for resource, amount in row.get("costs") or ():
-            ctx.engine._spend_resource(chooser, resource, amount, row["rider"])
+            ctx.engine._spend_resource(chooser, resource, amount, row.get("rider") or name)
         rows.append(row)
+    if spec.get("same_for_all"):
+        ctx.damage_cache[f"_picked:{spec.get('name')}"] = [row["label"] for row in rows]
     return rows
 
 
 def nothing_to_act_on(ctx: Any, subject: Any, effects: list[dict[str, Any]]) -> bool:
-    """Whether every effect of a menu option ends something the subject does not bear, disarms a creature with no weapon in hand,
-    comes before a strike that is already made, fills a pool of its user that is full, or needs a Reaction that is spent."""
-    from .effect_endings import found
-    from .typed_executor import resolve_disarm_weapon
+    """Whether every effect of a menu option does nothing (:func:`idle`), comes before a strike that is already made, or lands on a fallen enemy."""
+    fallen = not subject.active and subject.team_id != ctx.actor.team_id
+    return bool(effects) and all(fallen and row.get("applies_to") == "target" or ctx.target is not ctx.actor and row.get("when") == "before"
+                                 or idle(ctx.engine, ctx.actor, subject, row) for row in effects)
 
-    def idle(effect: dict[str, Any]) -> bool:
-        if effect.get("type") == "end_effect":
-            return not found(ctx.engine, subject, effect)
-        if ctx.target is not ctx.actor and effect.get("when") == "before":
+
+def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
+    """Whether this effect of ``actor`` on ``subject`` can change nothing now: it ends something the subject does not bear, takes
+    a weapon from an empty hand, moves a summoned creature that is not there, changes places with oneself, gives one's own Hit
+    Dice to oneself, fills a pool that is full, asks for a state its user is not in or a mark the subject does not bear, takes an object from one that carries none, opens an empty choice, refunds what cost less than 2, strips Temporary Hit Points it has none of, uses ground its user has none of, or needs a Reaction that is spent. A save counts with what it leads to."""
+    from .effect_endings import _FILTER_KEYS, eligibility, found
+    from .paid_relocation import paid
+    from .summons import nearest
+    from .theft import reachable
+    from .typed_executor import active, bears_mark, pool_of, resolve_disarm_weapon
+    from .zones import owned
+
+    kind = effect.get("type")
+    if kind == "save":
+        then = [*(effect.get("on_fail") or []), *(effect.get("on_success") or [])]
+        return bool(then) and all(idle(engine, actor, subject, row) for row in then)
+    if kind == "end_effect":
+        holder = actor if effect.get("applies_to") == "self" else subject
+        # An unclassifiable instance remains reachable as a GM decision; known ineligible ones cannot justify the cost.
+        return all(eligibility(engine, item, effect) is False
+                   for _, _, item in found(engine, holder, {k: v for k, v in effect.items() if k not in _FILTER_KEYS}))
+    if kind in {"with_reaction", "release"}:
+        return not getattr(actor, effect.get("economy", "reaction") + "_available") or all(idle(engine, actor, subject, row) for row in effect["effects"])
+    if kind == "gain_resource" and effect.get("applies_to") == "self":
+        pool = pool_of(actor, effect["resource_id"])
+        if effect.get("refund") and paid(engine, actor).get(pool, 0) < 2:
             return True
-        if effect.get("type") == "with_reaction":
-            return not ctx.actor.reaction_available or all(map(idle, effect["effects"]))
-        if effect.get("type") == "gain_resource" and effect.get("applies_to") == "self":
-            pool = effect["resource_id"]
-            return ctx.actor.resources.get(pool, 0) >= ctx.actor.resource_maximums.get(pool, 0)
-        return effect.get("condition") == "disarmed" and resolve_disarm_weapon(ctx.engine, ctx.actor, subject)[1] is None
-    return bool(effects) and all(map(idle, effects))
+        return actor.resources.get(pool, 0) >= actor.resource_maximums.get(pool, 0)
+    if kind == "if_marked" and effect.get("applies_to", "target") == "target":
+        return not bears_mark(subject, actor.entity_id, effect["mark"]) or all(idle(engine, actor, subject, row) for row in effect["effects"])
+    if kind == "choose_effects":
+        return effect.get("options") == []
+    if kind == "strip_temp_hp":
+        return not subject.temporary_hp
+    if kind in ("move_ground", "change_ground"):
+        return not owned(engine, actor, effect["from"])
+    if kind == "take_object":
+        return not reachable(engine, subject, effect)
+    if kind == "if_state":
+        return not active(engine, actor, *effect["names"]) or all(idle(engine, actor, subject, row) for row in effect["effects"])
+    if effect.get("summon") and kind in {"on_summon", "swap_places"}:
+        return nearest(engine, actor, effect["summon"], actor, effect.get("within_ft")) is None
+    if kind == "swap_places" or kind == "temp_hp" and effect.get("hit_dice"):
+        return subject is actor
+    return kind == "condition" and effect.get("condition") == "disarmed" and resolve_disarm_weapon(engine, actor, subject)[1] is None
+
+
+def offered_when_it_does_something(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """No button whose every effect would do nothing to the creature it is aimed at."""
+    typed = ((getattr(action, "parameters", None) or {}).get("typed") or {}) if action is not None else {}
+    rows = [row for group in (typed, *(typed.get("options") or [])) for row in group.get("effects") or []
+            if isinstance(row, dict) and row.get("type") != "origin_choice"]  # that row only says where the action starts
+    if not rows:
+        return None
+    paid = {resource for resource, _ in action.costs}
+    subjects = [engine.state.actors[t] for t in candidate.target_ids or () if t in engine.state.actors] or [actor]
+    return False if all(row.get("resource_id") not in paid and all(idle(engine, actor, subject, row) for subject in subjects)
+                        for row in rows) else None
 
 
 def _affords(chooser: Any, option: dict[str, Any]) -> bool:

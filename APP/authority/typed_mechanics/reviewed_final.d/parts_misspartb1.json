@@ -130,14 +130,13 @@
                     "damage_types": [],
                     "ability": "none",
                     "condition": "none",
+                    "direction": "away_ally",
                     "distance_ft": 10,
                     "on": "",
                     "duration": "instant",
-                    "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
                     "origin": "reviewed"
                   }
                 ],
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
                 "origin": "reviewed"
               }
             ],
@@ -150,21 +149,20 @@
                 "damage_types": [],
                 "ability": "none",
                 "condition": "none",
+                "direction": "away_ally",
                 "distance_ft": 10,
                 "on": "",
                 "duration": "instant",
-                "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
                 "origin": "reviewed"
               }
             ],
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
             "origin": "reviewed"
           }
         ]
       },
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
       "origin": "reviewed",
-      "automation_coverage": "CORE_WITH_RIDERS"
+      "automation_coverage": "FULL"
     },
     "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#unfinished_bloom": {
       "text_sha256": "df412e02c4ed3b4204f742a004ea18c9c44338a995da5ee426d658008d924be7",
@@ -297,14 +295,11 @@
       "text_sha256": "1f9f7578f66e99a81ce9cfa34edeefeab90061509ae96a5f6babfa6b4d5ebd03",
       "activation": {
         "economy": "no_action",
-        "trigger": "Overexpose",
+        "trigger": null,
         "requirement": null,
         "source": "printed_action_type"
       },
-      "range": {
-        "kind": "feet",
-        "feet": 300
-      },
+      "range": null,
       "area": null,
       "cost": [
         [
@@ -325,7 +320,25 @@
       "effects": [],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:76",
       "origin": "reviewed",
-      "automation_coverage": "RIDERS_ONLY"
+      "automation_coverage": "FULL",
+      "modifier": {
+        "targets": [
+          "Overexpose"
+        ],
+        "scope": "named",
+        "when": "use",
+        "optional": true,
+        "extra_cp": 2,
+        "effects": [
+          {
+            "type": "exposed",
+            "applies_to": "target",
+            "against": "self",
+            "range_ft": 300,
+            "expires_on": "END_OF_SOURCE_NEXT_TURN"
+          }
+        ]
+      }
     },
     "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#completing_flame_mantle": {
       "text_sha256": "4c959f9a317283c590a8f61a8acd24dc8a35a9a20b3b188e250903c92619a184",
@@ -355,6 +368,12 @@
       "target": null,
       "effects": [
         {
+          "type": "state",
+          "name": "flame_mantle",
+          "label": "Completing Flame Mantle",
+          "duration": "concentration"
+        },
+        {
           "type": "zone",
           "profile": {
             "grappling_owner": 1
@@ -376,50 +395,90 @@
                   "type": "damage",
                   "applies_to": "attacker",
                   "flat": 0,
-                  "formula": "text:your Proficiency Bonus + your key ability modifier",
+                  "formula": "pb+key",
                   "damage_types": [
                     "fire",
                     "radiant"
                   ],
                   "duration": "concentration",
-                  "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:77",
                   "origin": "reviewed"
                 }
               ]
             }
-          ],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:77"
+          ]
+        },
+        {
+          "type": "on_event",
+          "event": "mark_applied",
+          "by": "self",
+          "on": "self",
+          "mark": "Kindled Mark",
+          "while": "flame_mantle",
+          "effects": [
+            {
+              "type": "extra_targets",
+              "count": 1,
+              "who": "ally",
+              "range_ft": 10,
+              "exclude_self": true,
+              "effects": [
+                {
+                  "type": "mark",
+                  "mark": "Kindled Mark",
+                  "applies_to": "target",
+                  "duration": {
+                    "kind": "until_end_of_your_next_turn"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "on_event",
+          "event": "hit",
+          "by": "enemy",
+          "on": "self",
+          "melee": true,
+          "while": "flame_mantle",
+          "effects": [
+            {
+              "type": "damage",
+              "applies_to": "attacker",
+              "damage_types": [
+                "fire",
+                "radiant"
+              ],
+              "formula": "pb+key"
+            }
+          ]
         }
       ],
-      "modifier": {
-        "schema": "TianxiaFoundry.TypedModifier.v1",
-        "source": "reviewed",
-        "targets": [
-          "Complete Force"
-        ],
-        "scope": "named",
-        "when": "use",
-        "optional": true,
-        "limit": "none",
-        "group": "",
-        "precondition": "",
-        "effects": [
-          {
-            "type": "declare_damage_type",
-            "applies_to": "self",
-            "damage_types": [
-              "fire",
-              "radiant",
-              "force"
-            ],
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:77",
-            "origin": "reviewed"
-          }
-        ]
-      },
+      "modifier": null,
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:77",
       "origin": "reviewed",
-      "automation_coverage": "CORE_WITH_RIDERS"
+      "automation_coverage": "FULL",
+      "upgrades": [
+        {
+          "of": [
+            "TAL_YANG_KINDLED_RESPONSES#complete_force"
+          ],
+          "while": "flame_mantle",
+          "strike": {
+            "effects": [
+              {
+                "type": "declare_damage_type",
+                "applies_to": "self",
+                "damage_types": [
+                  "fire",
+                  "radiant",
+                  "force"
+                ]
+              }
+            ]
+          }
+        }
+      ]
     }
   }
 }

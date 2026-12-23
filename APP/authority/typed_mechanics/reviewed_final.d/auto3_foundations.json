@@ -47,7 +47,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.body_refining.feature.body_tempering": {
    "text_sha256": "1d32a8c99d507d77ff6ce76ed461d88ab6d465989187c0d584a8bb91bce480f4",
@@ -63,7 +64,6 @@
      ],
      "distance_ft": 0,
      "duration": "special",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:75",
      "flat": 0,
      "formula": "none",
      "on": "",
@@ -77,13 +77,25 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "special",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:75",
      "flat": 0,
      "formula": "none",
      "on": "saving throws against extreme heat, extreme cold, high altitude, forced marches, starvation, dehydration, and suffocation",
      "origin": "model_v2",
      "roll_target": null,
      "type": "advantage"
+    },
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "environmental_heat",
+      "environmental_cold",
+      "hunger",
+      "thirst",
+      "bad_air",
+      "suffocation",
+      "exhaustion"
+     ]
     }
    ],
    "activation": {
@@ -98,7 +110,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.body_refining.feature.stamina_guard": {
    "text_sha256": "30e35783255b059fadeaa697a5dba82e87570fb3748b79a2ec2403630f94d607",
@@ -162,7 +175,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.qi_cultivation.feature.nascent_soul": {
    "text_sha256": "08a1d7604293f78d0686f963d97b8a2625c13deb257feaa10884d3f077332323",
@@ -297,7 +311,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.path.body_refining.feature.tempered_response": {
    "text_sha256": "040e0707cbf0b32cec014a1efb379540c28b29c486e91bc39f494cf30271d16c",
@@ -476,7 +491,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

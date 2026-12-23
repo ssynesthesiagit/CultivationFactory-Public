@@ -2497,9 +2497,9 @@
     "14": {
       "line_start": 14,
       "line_end": 18,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "d5ffd90c67cebb77922394ff60b147f8fe36611f0c701f7286b2f8e9d6b815fd",
-      "text": "### 1. Abandoned Orphan *(Destitute ×0.25)*\n- **Abilities:** DEX, WIS, CHA | **Skills:** Deception, Sleight of Hand | **Tools/Languages:** Thieves' Tools, 1 language\n- **Aspect & Talent (choose 1):** Scoundrel (*Grifter's Hands* or *Hidden Tool Cache*) · Armaments (*Hidden Plates*)\n- **Equipment:** Worn common clothes, Bi Shou (small knife), Thieves' Tools, bedroll, hidden pouch, 3 days poor rations, 1 keepsake\n- **Suggested Origins:** Street-Hardened, Hunger Memory, No One Saves You, Quick Hands",
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "dc76a59d03499b25301e10f23b85dc7291607b5767854a31cff4dffe38e426f9",
+      "text": "### 1. Abandoned Orphan *(Destitute ×0.25)*\n- **Abilities:** DEX, WIS, CHA | **Skills:** Deception, Sleight of Hand | **Tools/Languages:** Thieves' Tools, 1 language\n- **Aspect & Talent (choose 1):** Scoundrel (*Grifter's Hands* or *Hidden Tool Cache*) · Armaments (*Hidden Plates*)\n- **Equipment:** Worn common clothes, Bi Shou (small knife), Thieves' Tools, bedroll, hidden pouch, 3 days poor rations, 1 keepsake\n- **Suggested Origins:** Street-Hardened, Hunger Memory, No One Saves You, Quick Hands, Nothing Left to Take",
       "c1a_record_ids": [
         "tianxia.background.abandoned_orphan"
       ]
@@ -2507,345 +2507,429 @@
     "32": {
       "line_start": 32,
       "line_end": 36,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "26bc2f27b837c4aec0607eace9e41a3834227ac96af2347c50978a983a75f061",
-      "text": "### 4. Forest Hermit *(Poor ×0.5)*\n- **Abilities:** CON, WIS, DEX | **Skills:** Nature, Survival | **Tools/Languages:** Herbalism Kit\n- **Aspect & Talent (choose 1):** Harvest (*Common Herbcraft* or *Camp Gatherer*) · Athletics (*Strong Lungs*)\n- **Equipment:** Weathered travel clothes, staff or simple weapon, Herbalism Kit, waterskin, bedroll, 5 days rations, herb pouch\n- **Suggested Origins:** Beast Sign, Bitter Root Wisdom, Weather Ear, Quiet Footsteps"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "ed1c54289c7f1ce7f01988dd28dfd494976874fc231380d87dd2a0280c92fab6",
+      "text": "### 4. Forest Hermit *(Poor ×0.5)*\n- **Abilities:** CON, WIS, DEX | **Skills:** Nature, Survival | **Tools/Languages:** Herbalism Kit\n- **Aspect & Talent (choose 1):** Harvest (*Common Herbcraft* or *Camp Gatherer*) · Athletics (*Strong Lungs*)\n- **Equipment:** Weathered travel clothes, staff or simple weapon, Herbalism Kit, waterskin, bedroll, 5 days rations, herb pouch\n- **Suggested Origins:** Beast Sign, Bitter Root Wisdom, Weather Ear, Quiet Footsteps, Keep the Flame, Hair on End"
     },
     "38": {
       "line_start": 38,
       "line_end": 42,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
       "section_sha256": "d4164efd7285f45e985d34b29cfb83d6316a94c7ee24e65dc3dc40d501690ff8",
       "text": "### 5. Imperial Scholar *(Comfortable ×2)*\n- **Abilities:** INT, WIS, CHA | **Skills:** History, Investigation | **Tools/Languages:** Calligrapher's Supplies, Classical + 1 language\n- **Aspect & Talent (choose 1):** Ink (*Wet Ink Warning* or *Revealing Script*) · Armaments (*Reinforced Robes*)\n- **Equipment:** Scholar's robes, Calligrapher's Supplies, brush & ink, school seal/token, law/history copybook, travel papers\n- **Suggested Origins:** Bureaucratic Eye, Scripture Memory, Paper Trail, Courtly Caution"
     },
     "44": {
       "line_start": 44,
       "line_end": 48,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "86188cc21c0ebca76fbc31864faa659f6c0017dcdd533209c68f6079ee6da08e",
-      "text": "### 6. Jambudvipan Mystic *(Poor ×0.5)*\n- **Abilities:** WIS, INT, CON | **Skills:** Arcana, Medicine | **Tools/Languages:** Herbalism Kit, 1 sacred/scholarly/regional language\n- **Aspect & Talent (choose 1):** Alchemy (*Calming Heart Pill* or *Antidote Pill*) · Flowing River (*Reed in Storm*) · Athletics (*Strong Lungs*)\n- **Equipment:** Travel robes, prayer beads or meditation cord, Herbalism Kit, incense, ritual text, satchel of medicinal roots\n- **Suggested Origins:** Breath Before Thought, Body Is a Shrine, Formation Curiosity, Patient Mind"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "dafb9903f9118bebd64a18230d5345e122b6f35abc3d2185c7fd3b4cbbeb4cd4",
+      "text": "### 6. Jambudvipan Mystic *(Poor ×0.5)*\n- **Abilities:** WIS, INT, CON | **Skills:** Arcana, Medicine | **Tools/Languages:** Herbalism Kit, 1 sacred/scholarly/regional language\n- **Aspect & Talent (choose 1):** Alchemy (*Calming Heart Pill* or *Antidote Pill*) · Flowing River (*Reed in Storm*) · Athletics (*Strong Lungs*)\n- **Equipment:** Travel robes, prayer beads or meditation cord, Herbalism Kit, incense, ritual text, satchel of medicinal roots\n- **Suggested Origins:** Breath Before Thought, Body Is a Shrine, Formation Curiosity, Patient Mind, One Long Breath"
     },
     "50": {
       "line_start": 50,
       "line_end": 54,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "da88af57985913ae4ae96a6cb4c82160671a92e4d05b77fcc135e72c44c9f6a5",
-      "text": "### 7. Merchant Clan Scion *(Rich ×4)*\n- **Abilities:** CHA, INT, WIS | **Skills:** Persuasion, Investigation | **Tools/Languages:** Navigator's Tools, Merchant's Tools, or 1 Artisan's Tool; Trade Pidgin or 1 trade language\n- **Aspect & Talent (choose 1):** Sect Stewardship (*Clean Ledger Hand*) · Armaments (*Hidden Plates*) · Ink (*Binding Script*)\n- **Equipment:** Fine travel clothes, ledger, ink & pen, merchant token, purse of mixed coin (`1d20 GT`), trade sample, letter of introduction\n- **Suggested Origins:** Everything Has a Price, Read the Buyer, Family Ledger, Courtly Caution"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "7a051fb19b4542fc388f1fe385856ca341e283fc30a9b4e103fa9f4ff5254af6",
+      "text": "### 7. Merchant Clan Scion *(Rich ×4)*\n- **Abilities:** CHA, INT, WIS | **Skills:** Persuasion, Investigation | **Tools/Languages:** Navigator's Tools, Merchant's Tools, or 1 Artisan's Tool; Trade Pidgin or 1 trade language\n- **Aspect & Talent (choose 1):** Sect Stewardship (*Clean Ledger Hand*) · Armaments (*Hidden Plates*) · Ink (*Binding Script*)\n- **Equipment:** Fine travel clothes, ledger, ink & pen, merchant token, purse of mixed coin (`1d20 GT`), trade sample, letter of introduction\n- **Suggested Origins:** Everything Has a Price, Read the Buyer, Family Ledger, Courtly Caution, Pearl Eye"
     },
     "56": {
       "line_start": 56,
       "line_end": 60,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "a21f40a58ceaea84c5a78cd9613553ea424713bef2380b6603ddcdf6a64f78e5",
-      "text": "### 8. Military Brat *(Modest ×1)*\n- **Abilities:** STR, CON, CHA | **Skills:** Athletics, Intimidation | **Tools/Languages:** Land Vehicles, Military Sign\n- **Aspect & Talent (choose 1):** Armaments (*Armor Training* or *Shield Training*) · Spear (*Rooted Spear Stance*) · Warleader (*Battlefield Coordination*)\n- **Equipment:** Sturdy clothes, simple weapon, bedroll, whetstone, unit insignia, field rations\n- **Suggested Origins:** Drill Instinct, Hold the Line, Pain Familiarity, Open Sky Nerve"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "0d42cfb0ca37dadffcb12a8fe01fd112659e91d74cd072650862bad6b899fd7a",
+      "text": "### 8. Military Brat *(Modest ×1)*\n- **Abilities:** STR, CON, CHA | **Skills:** Athletics, Intimidation | **Tools/Languages:** Land Vehicles, Military Sign\n- **Aspect & Talent (choose 1):** Armaments (*Armor Training* or *Shield Training*) · Spear (*Rooted Spear Stance*) · Warleader (*Battlefield Coordination*)\n- **Equipment:** Sturdy clothes, simple weapon, bedroll, whetstone, unit insignia, field rations\n- **Suggested Origins:** Drill Instinct, Hold the Line, Pain Familiarity, Open Sky Nerve, Where the Blade Goes, Hold Their Eye"
     },
     "62": {
       "line_start": 62,
       "line_end": 66,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "1a111e87fa96b48388ae0b48b0fb1fdc0edd6d372abfb619569295f6e5f532d8",
-      "text": "### 9. Northern Steppe Rider *(Poor ×0.5)*\n- **Abilities:** DEX, CON, CHA | **Skills:** Animal Handling, Intimidation | **Tools/Languages:** Land Vehicles, 1 northern tribal language\n- **Aspect & Talent (choose 1):** Beastmastery (*Mount Training*) · Spear (*Pursuit Spear*) · Barrage (*Mobile Barrage*) · Warleader (*Rallying Speech*)\n- **Equipment:** Riding clothes, shortbow or simple weapon, riding kit, weather cloak, clan token, dried meat, horsehair charm\n- **Suggested Origins:** Born in the Saddle, Open Sky Nerve, Beast Sign, Weather Ear"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "384a527ed2171a0b7a96535225d09ca8581e7cbd19da1bd0f05e1c09b01e5d8c",
+      "text": "### 9. Northern Steppe Rider *(Poor ×0.5)*\n- **Abilities:** DEX, CON, CHA | **Skills:** Animal Handling, Intimidation | **Tools/Languages:** Land Vehicles, 1 northern tribal language\n- **Aspect & Talent (choose 1):** Beastmastery (*Mount Training*) · Spear (*Pursuit Spear*) · Barrage (*Mobile Barrage*) · Warleader (*Rallying Speech*)\n- **Equipment:** Riding clothes, shortbow or simple weapon, riding kit, weather cloak, clan token, dried meat, horsehair charm\n- **Suggested Origins:** Born in the Saddle, Open Sky Nerve, Beast Sign, Weather Ear, Walk Beside Giants, Broken Arrow, Hair on End"
     },
     "68": {
       "line_start": 68,
       "line_end": 72,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
       "section_sha256": "760a2e0ae5c68bac7c974ac6d05f733f443ab4d258ee8c4acc853b7f2e3ffd6b",
       "text": "### 10. Puppeteer's Child *(Modest ×1)*\n- **Abilities:** DEX, INT, CHA | **Skills:** Performance, Sleight of Hand | **Tools/Languages:** Woodcarver's Tools\n- **Aspect & Talent (choose 1):** Puppetry (*Little Servant's Errand* or *Hidden Thread*) · Armaments (*Field Maintenance*)\n- **Equipment:** Performer's clothes, Woodcarver's Tools, carving knives, paint, string, small puppet/doll, repair kit\n- **Suggested Origins:** Painted Face, Still Hands, Quick Hands, Patient Mind"
     },
     "74": {
       "line_start": 74,
       "line_end": 78,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "f0f8aa62dd3b2480e677c5bc5e89e8c7a7090fdf15e91a4ba3a5e391724cc487",
-      "text": "### 11. Shinobi Apprentice *(Modest ×1)*\n- **Abilities:** DEX, WIS, INT | **Skills:** Acrobatics, Stealth | **Tools/Languages:** Poisoner's Kit, Thieves' Tools\n- **Aspect & Talent (choose 1):** Scoundrel (*Cut and Run*) · Traps (*Warning Trigger*) · Armaments (*Hidden Plates*) · Poison (*Poison Sense*)\n- **Equipment:** Dark travel clothes, simple weapon, climbing cord, Poisoner's Kit, Thieves' Tools, mundane smoke pellets, coded training notes\n- **Suggested Origins:** Vanishing Step, Patient Shadow, Poison Familiarity, No One Saves You"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "8f9fff31cffdfae4f73250a194553adf7f8a71f373852e94d66ebd347c99f355",
+      "text": "### 11. Shinobi Apprentice *(Modest ×1)*\n- **Abilities:** DEX, WIS, INT | **Skills:** Acrobatics, Stealth | **Tools/Languages:** Poisoner's Kit, Thieves' Tools\n- **Aspect & Talent (choose 1):** Scoundrel (*Cut and Run*) · Traps (*Warning Trigger*) · Armaments (*Hidden Plates*) · Poison (*Poison Sense*)\n- **Equipment:** Dark travel clothes, simple weapon, climbing cord, Poisoner's Kit, Thieves' Tools, mundane smoke pellets, coded training notes\n- **Suggested Origins:** Vanishing Step, Patient Shadow, Poison Familiarity, No One Saves You, Third Row Stone"
     },
     "80": {
       "line_start": 80,
       "line_end": 84,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "b5fa542d2695c89db0d1871375fcd59df88cacfb275bc605bb3d0da7514a5040",
-      "text": "### 12. Temple Initiate *(Modest ×1)*\n- **Abilities:** WIS, INT, CHA | **Skills:** Religion, Insight | **Tools/Languages:** Calligrapher's Supplies, Classical or 1 sacred language\n- **Aspect & Talent (choose 1):** Talismans (*Warding Talisman*) · Protection (*Protected Health*) · Radiance (*Consecrated Lantern*) · Spirit Companions (*Minor Spirit Agreements*)\n- **Equipment:** Simple robes, prayer beads, Calligrapher's Supplies, incense, temple token, ritual text, ward charm\n- **Suggested Origins:** Shrine Child, Sincere Offering, Scripture Memory, Breath Before Thought"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "aff17e11851554275b5d2eb95f6351f010f735a706d4fd6bf66af223020f990c",
+      "text": "### 12. Temple Initiate *(Modest ×1)*\n- **Abilities:** WIS, INT, CHA | **Skills:** Religion, Insight | **Tools/Languages:** Calligrapher's Supplies, Classical or 1 sacred language\n- **Aspect & Talent (choose 1):** Talismans (*Warding Talisman*) · Protection (*Protected Health*) · Radiance (*Consecrated Lantern*) · Spirit Companions (*Minor Spirit Agreements*)\n- **Equipment:** Simple robes, prayer beads, Calligrapher's Supplies, incense, temple token, ritual text, ward charm\n- **Suggested Origins:** Shrine Child, Sincere Offering, Scripture Memory, Breath Before Thought, Festival Road, Night Watch"
     },
     "86": {
       "line_start": 86,
       "line_end": 90,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "8efdeb5be376f03c5f4b860226a2abf85026c4a8edff9a3e011301147b234f77",
-      "text": "### 13. Beast Hunter *(Poor ×0.5)*\n- **Abilities:** STR, DEX, WIS | **Skills:** Survival, Nature | **Tools/Languages:** Leatherworker's Tools, Trapper's Tools, or 1 hunting trade\n- **Aspect & Talent (choose 1):** Spear (*Rooted Spear Stance*) · Barrage (*Distracting Shot*) · Traps (*Noose*) · Beastmastery (*Lookout*)\n- **Equipment:** Travel clothes, hunting knife, simple ranged weapon or spear, Leatherworker's/Trapper's Tools, cord, rations, beast trophy\n- **Suggested Origins:** Beast Sign, Quiet Footsteps, Pain Familiarity, Weather Ear"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "b887620528d20118e66ad02dfce29381e54c03807e5a1bcb35e359facf94ceb6",
+      "text": "### 13. Beast Hunter *(Poor ×0.5)*\n- **Abilities:** STR, DEX, WIS | **Skills:** Survival, Nature | **Tools/Languages:** Leatherworker's Tools, Trapper's Tools, or 1 hunting trade\n- **Aspect & Talent (choose 1):** Spear (*Rooted Spear Stance*) · Barrage (*Distracting Shot*) · Traps (*Noose*) · Beastmastery (*Lookout*)\n- **Equipment:** Travel clothes, hunting knife, simple ranged weapon or spear, Leatherworker's/Trapper's Tools, cord, rations, beast trophy\n- **Suggested Origins:** Beast Sign, Quiet Footsteps, Pain Familiarity, Weather Ear, Where the Blade Goes, Walk Beside Giants"
     },
     "92": {
       "line_start": 92,
       "line_end": 96,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "e86df5ac285e03b3cc0e50cff707762f0a046b2e90c9f2b64b6aa326f32e19ad",
-      "text": "### 14. Clan Heir *(Rich ×4)*\n- **Abilities:** CHA, INT, WIS | **Skills:** Persuasion, History | **Tools/Languages:** 1 language; Calligrapher's Supplies or 1 clan Artisan's Tool\n- **Aspect & Talent (choose 1):** Sect Stewardship (*Sect Token Etiquette*) · Armaments (*Reinforced Robes*) · Ink (*Binding Script*) · Sword (*Sword Guard*)\n- **Equipment:** Fine clothes, clan token, ink & pen, family letter, signet seal, inherited keepsake\n- **Suggested Origins:** Bureaucratic Eye, Family Ledger, Courtly Caution, Family Name"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "caea8aef292727ef72e54278a69c5893adc468c486d9a1410aec307646eb3941",
+      "text": "### 14. Clan Heir *(Rich ×4)*\n- **Abilities:** CHA, INT, WIS | **Skills:** Persuasion, History | **Tools/Languages:** 1 language; Calligrapher's Supplies or 1 clan Artisan's Tool\n- **Aspect & Talent (choose 1):** Sect Stewardship (*Sect Token Etiquette*) · Armaments (*Reinforced Robes*) · Ink (*Binding Script*) · Sword (*Sword Guard*)\n- **Equipment:** Fine clothes, clan token, ink & pen, family letter, signet seal, inherited keepsake\n- **Suggested Origins:** Bureaucratic Eye, Family Ledger, Courtly Caution, Family Name, Read the Scabbard, Guest of the Enemy"
     },
     "104": {
       "line_start": 104,
       "line_end": 108,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "0cdc68d8af621903f1809aea402da3f598eb5f534d44b04815482746d585317e",
-      "text": "### 16. Furnace Laborer *(Poor ×0.5)*\n- **Abilities:** STR, CON, WIS | **Skills:** Athletics, Survival | **Tools/Languages:** Smith's Tools, Mason's Tools, Miner's Tools, Carpenter's Tools, or 1 labor tool\n- **Aspect & Talent (choose 1):** Brute (*Focused Might*) · Blacksmith (*Field Repair*) · Armaments (*Field Maintenance*) · Athletics (*Mighty Conditioning*)\n- **Equipment:** Work clothes, heavy gloves, trade tool, waterskin, whetstone or chalk line, work scar\n- **Suggested Origins:** Drill Instinct, Hold the Line, Pain Familiarity, Tool Memory"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "4486dbfdc88d3b382fd5e290788a2d6d7d216ca79aba64cec4081b66103832f0",
+      "text": "### 16. Furnace Laborer *(Poor ×0.5)*\n- **Abilities:** STR, CON, WIS | **Skills:** Athletics, Survival | **Tools/Languages:** Smith's Tools, Mason's Tools, Miner's Tools, Carpenter's Tools, or 1 labor tool\n- **Aspect & Talent (choose 1):** Brute (*Focused Might*) · Blacksmith (*Field Repair*) · Armaments (*Field Maintenance*) · Athletics (*Mighty Conditioning*)\n- **Equipment:** Work clothes, heavy gloves, trade tool, waterskin, whetstone or chalk line, work scar\n- **Suggested Origins:** Drill Instinct, Hold the Line, Pain Familiarity, Tool Memory, Rope and Shoulder, Low Center, Keep the Flame"
     },
     "110": {
       "line_start": 110,
       "line_end": 114,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "648f98841f880961fa2d754cc1d65cff761e1affac53ccd5c3b5ee2d0a425960",
-      "text": "### 17. Herb-Gatherer *(Poor ×0.5)*\n- **Abilities:** WIS, DEX, INT | **Skills:** Medicine, Nature | **Tools/Languages:** Herbalism Kit\n- **Aspect & Talent (choose 1):** Harvest (*Common Herbcraft* or *Farmer's Eye*) · Alchemy (*Antidote Pill*) · Poison (*Poison Sense*)\n- **Equipment:** Travel clothes, Herbalism Kit, drying paper, small jars, gathering knife, field pouch, common medicinal herbs\n- **Suggested Origins:** Bitter Root Wisdom, Triage Mind, Poison Familiarity, Steady Hands"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "fe366d3d98053a54883b0a3d2864d701bbaa7aef8108206472053fdfaf30e83d",
+      "text": "### 17. Herb-Gatherer *(Poor ×0.5)*\n- **Abilities:** WIS, DEX, INT | **Skills:** Medicine, Nature | **Tools/Languages:** Herbalism Kit\n- **Aspect & Talent (choose 1):** Harvest (*Common Herbcraft* or *Farmer's Eye*) · Alchemy (*Antidote Pill*) · Poison (*Poison Sense*)\n- **Equipment:** Travel clothes, Herbalism Kit, drying paper, small jars, gathering knife, field pouch, common medicinal herbs\n- **Suggested Origins:** Bitter Root Wisdom, Triage Mind, Poison Familiarity, Steady Hands, Pearl Eye"
     },
     "116": {
       "line_start": 116,
       "line_end": 120,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "5bfb0b2760c3e66913a08a9a28f42fea5b73fdfdc6f42cc86ea26d608bb97b53",
-      "text": "### 18. Monastery Novice *(Poor ×0.5)*\n- **Abilities:** WIS, DEX, CON | **Skills:** Religion, Acrobatics | **Tools/Languages:** Calligrapher's Supplies, Cook's Utensils, or 1 temple instrument\n- **Aspect & Talent (choose 1):** Iron Fist (*Focusing Breath* or *Merciful Hand*) · Flowing River (*Empty Step*) · Spear (*Long-Shaft Discipline*)\n- **Equipment:** Simple robes, Gun (staff), prayer/training beads, begging bowl, sandals, copied verse\n- **Suggested Origins:** Perfect the Stroke, Courtly Caution, Breath Before Thought, Body Is a Shrine"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "d8edeb0c25d085ac1a01f23ad49ae1bc124689b000a8e3c087419107474235b4",
+      "text": "### 18. Monastery Novice *(Poor ×0.5)*\n- **Abilities:** WIS, DEX, CON | **Skills:** Religion, Acrobatics | **Tools/Languages:** Calligrapher's Supplies, Cook's Utensils, or 1 temple instrument\n- **Aspect & Talent (choose 1):** Iron Fist (*Focusing Breath* or *Merciful Hand*) · Flowing River (*Empty Step*) · Spear (*Long-Shaft Discipline*)\n- **Equipment:** Simple robes, Gun (staff), prayer/training beads, begging bowl, sandals, copied verse\n- **Suggested Origins:** Perfect the Stroke, Courtly Caution, Breath Before Thought, Body Is a Shrine, Low Center"
     },
     "122": {
       "line_start": 122,
       "line_end": 126,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "cb3a7993ea3ae8415ae0049c0e30981b160b508547beff52b9d20f5404a4d288",
-      "text": "### 19. River Child *(Destitute ×0.25)*\n- **Abilities:** DEX, WIS, CON | **Skills:** Athletics, Perception | **Tools/Languages:** Water Vehicles, Fisher's Tools, or 1 river trade\n- **Aspect & Talent (choose 1):** Flowing River (*Patient Water* or *Empty Step*) · Athletics (*Strong Lungs* or *Sure Grip*)\n- **Equipment:** Practical clothes, fishing line or net, river knife, waterproof wrapping, crossing charm, coil of rope\n- **Suggested Origins:** Weather Ear, Breath Before Thought, Patient Mind, Quiet Footsteps"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "b8e21b4d25ddda4be304e0c3a5040f6f834f388af485a81814ecbcf6357a999a",
+      "text": "### 19. River Child *(Destitute ×0.25)*\n- **Abilities:** DEX, WIS, CON | **Skills:** Athletics, Perception | **Tools/Languages:** Water Vehicles, Fisher's Tools, or 1 river trade\n- **Aspect & Talent (choose 1):** Flowing River (*Patient Water* or *Empty Step*) · Athletics (*Strong Lungs* or *Sure Grip*)\n- **Equipment:** Practical clothes, fishing line or net, river knife, waterproof wrapping, crossing charm, coil of rope\n- **Suggested Origins:** Weather Ear, Breath Before Thought, Patient Mind, Quiet Footsteps, Rope and Shoulder, One Long Breath"
     },
     "128": {
       "line_start": 128,
       "line_end": 132,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "94ccb587c56a32ed55fe81755575bb4d937321c480a0afecaa9db30ffb3f70ab",
-      "text": "### 20. Sect Servant *(Destitute ×0.25)*\n- **Abilities:** WIS, DEX, CHA | **Skills:** Insight, Stealth | **Tools/Languages:** Cook's Utensils, Calligrapher's Supplies, or 1 service trade (such as Cleaning Tools)\n- **Aspect & Talent (choose 1):** Armaments (*Field Maintenance* or *Hidden Plates*) · Sect Stewardship (*Senior Brother's Errand*) · Ink (*Wet Ink Warning*)\n- **Equipment:** Plain sect clothes, work knife, cleaning/cooking kit, copied schedule, overheard instruction scrap, servant token\n- **Suggested Origins:** Invisible in Plain Sight, Listen While Serving, Street-Hardened, Patient Mind"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "db2981ca36c0f18d3af4060b2dcdf7e9dc7fa62236ee2c5fccdce2dfc990aad4",
+      "text": "### 20. Sect Servant *(Destitute ×0.25)*\n- **Abilities:** WIS, DEX, CHA | **Skills:** Insight, Stealth | **Tools/Languages:** Cook's Utensils, Calligrapher's Supplies, or 1 service trade (such as Cleaning Tools)\n- **Aspect & Talent (choose 1):** Armaments (*Field Maintenance* or *Hidden Plates*) · Sect Stewardship (*Senior Brother's Errand*) · Ink (*Wet Ink Warning*)\n- **Equipment:** Plain sect clothes, work knife, cleaning/cooking kit, copied schedule, overheard instruction scrap, servant token\n- **Suggested Origins:** Invisible in Plain Sight, Listen While Serving, Street-Hardened, Patient Mind, Used to the Collar, The Big Pot"
     },
     "140": {
       "line_start": 140,
       "line_end": 144,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "66deabf88d1cce84e3b90e5a8ba197f03ba8f6c01513bb93b284258cc6bff29b",
-      "text": "### 22. Talisman Apprentice *(Modest ×1)*\n- **Abilities:** INT, DEX, WIS | **Skills:** Arcana, Investigation | **Tools/Languages:** Calligrapher's Supplies\n- **Aspect & Talent (choose 1):** Talismans (*Talisman Master's Ink* or *Hidden Sleeve Preparation*) · Ink (*Vermilion Correction*) · Armaments (*Reinforced Robes*)\n- **Equipment:** Work robes, Calligrapher's Supplies, blank paper, practice scraps, ink, straightedge, sealed unreadable lesson\n- **Suggested Origins:** Formation Curiosity, Scripture Memory, Paper Trail, Still Hands"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "b90fa5a78f5c86563953e9380cf8f46c8b2baa3ebb4b8ea7f24008af5056f3cd",
+      "text": "### 22. Talisman Apprentice *(Modest ×1)*\n- **Abilities:** INT, DEX, WIS | **Skills:** Arcana, Investigation | **Tools/Languages:** Calligrapher's Supplies\n- **Aspect & Talent (choose 1):** Talismans (*Talisman Master's Ink* or *Hidden Sleeve Preparation*) · Ink (*Vermilion Correction*) · Armaments (*Reinforced Robes*)\n- **Equipment:** Work robes, Calligrapher's Supplies, blank paper, practice scraps, ink, straightedge, sealed unreadable lesson\n- **Suggested Origins:** Formation Curiosity, Scripture Memory, Paper Trail, Still Hands, Count the Paces"
     },
     "146": {
       "line_start": 146,
       "line_end": 150,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "24a41e5fc15fe189d3388a6a5c744ee0523001624549413bb08c09012ae35a41",
-      "text": "### 23. Wandering Healer *(Poor ×0.5)*\n- **Abilities:** WIS, INT, CHA | **Skills:** Medicine, Insight | **Tools/Languages:** Herbalism Kit or Healer's Kit\n- **Aspect & Talent (choose 1):** Alchemy (*Healing Pill* or *Calming Heart Pill*) · Life (*Clear Physician's Eye*) · Armaments (*Field Maintenance*)\n- **Equipment:** Plain travel clothes, Healer's or Herbalism Kit, bandages, needle & thread, small knife, medicine pouch, list of lost patients\n- **Suggested Origins:** Triage Mind, Steady Hands, Bitter Root Wisdom, Body Is a Shrine"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "b36a84545d1a214f7966894d2551ff9b0ba4ae99942a93595dc060d8068ae435",
+      "text": "### 23. Wandering Healer *(Poor ×0.5)*\n- **Abilities:** WIS, INT, CHA | **Skills:** Medicine, Insight | **Tools/Languages:** Herbalism Kit or Healer's Kit\n- **Aspect & Talent (choose 1):** Alchemy (*Healing Pill* or *Calming Heart Pill*) · Life (*Clear Physician's Eye*) · Armaments (*Field Maintenance*)\n- **Equipment:** Plain travel clothes, Healer's or Herbalism Kit, bandages, needle & thread, small knife, medicine pouch, list of lost patients\n- **Suggested Origins:** Triage Mind, Steady Hands, Bitter Root Wisdom, Body Is a Shrine, Strong Stomach"
     },
     "164": {
       "line_start": 164,
       "line_end": 168,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "2905ce01235e24555a03de0708e77792b9fd8c47f61ccedcbde4a89a6dee70d8",
-      "text": "### 26. Village Child *(Poor ×0.5)*\n- **Abilities:** CON, WIS, STR | **Skills:** Animal Handling, Survival | **Tools/Languages:** 1 Artisan's Tool, Farmer's Tools, or Land Vehicles\n- **Aspect & Talent (choose 1):** Harvest (*Drying Shed Method*) · Athletics (*Mighty Conditioning*) · Armaments (*Padded Layers*)\n- **Equipment:** Plain work clothes, farming tool or staff, blanket, waterskin, 5 days food, village charm, parting gift\n- **Suggested Origins:** Hunger Memory, Weather Ear, Patient Mind, Tool Memory"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "84cdb6528925a1799e5ab2581586e9a4dded7fd0e69092ba8e73ca8fec85a83e",
+      "text": "### 26. Village Child *(Poor ×0.5)*\n- **Abilities:** CON, WIS, STR | **Skills:** Animal Handling, Survival | **Tools/Languages:** 1 Artisan's Tool, Farmer's Tools, or Land Vehicles\n- **Aspect & Talent (choose 1):** Harvest (*Drying Shed Method*) · Athletics (*Mighty Conditioning*) · Armaments (*Padded Layers*)\n- **Equipment:** Plain work clothes, farming tool or staff, blanket, waterskin, 5 days food, village charm, parting gift\n- **Suggested Origins:** Hunger Memory, Weather Ear, Patient Mind, Tool Memory, Work Song, The Big Pot"
     },
     "170": {
       "line_start": 170,
       "line_end": 174,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "4bfe93a127e4506e8b6d9af4a0917e173d3e282186805fbc992c53fe81cf907b",
-      "text": "### 27. Criminal Runner *(Poor ×0.5)*\n- **Abilities:** DEX, CHA, WIS | **Skills:** Stealth, Deception | **Tools/Languages:** Thieves' Tools, 1 gang cant/coded street argot\n- **Aspect & Talent (choose 1):** Scoundrel (*Hidden Tool Cache* or *Switcheroo*) · Armaments (*Hidden Plates*)\n- **Equipment:** Practical dark clothes, Thieves' Tools, Bi Shou (small knife), coded token, concealed pouch, cheap travel papers, 1 sealed unread message\n- **Suggested Origins:** Street-Hardened, Quick Hands, Vanishing Step, Paper Trail"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "149a1a1540d57224939457500a4af49fa8d02ff8f7c27cee6ff6d78ad6478816",
+      "text": "### 27. Criminal Runner *(Poor ×0.5)*\n- **Abilities:** DEX, CHA, WIS | **Skills:** Stealth, Deception | **Tools/Languages:** Thieves' Tools, 1 gang cant/coded street argot\n- **Aspect & Talent (choose 1):** Scoundrel (*Hidden Tool Cache* or *Switcheroo*) · Armaments (*Hidden Plates*)\n- **Equipment:** Practical dark clothes, Thieves' Tools, Bi Shou (small knife), coded token, concealed pouch, cheap travel papers, 1 sealed unread message\n- **Suggested Origins:** Street-Hardened, Quick Hands, Vanishing Step, Paper Trail, Used to the Collar"
     },
     "182": {
       "line_start": 182,
       "line_end": 186,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "0bc7c473fbbf82bc67e2fd971ffe22f57fb2362d5ea6674a7ba89e723db6c306",
-      "text": "### 29. Border Scout *(Modest ×1)*\n- **Abilities:** DEX, WIS, CON | **Skills:** Perception, Survival | **Tools/Languages:** Cartographer's Tools or Land Vehicles; 1 border/tribal language or Military Sign\n- **Aspect & Talent (choose 1):** Athletics (*Swift Movement*) · Traps (*Warning Trigger*) · Sniper (*Still-Scope Posture*)\n- **Equipment:** Travel clothes, shortbow or simple ranged weapon, map case, chalk/trail markers, weather cloak, 5 days rations, border warning token\n- **Suggested Origins:** Weather Ear, Beast Sign, Open Sky Nerve, Sleep Light"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "6879f20ffac249d2983b27651d17583574a92b20408f2dfe59734430ace39b08",
+      "text": "### 29. Border Scout *(Modest ×1)*\n- **Abilities:** DEX, WIS, CON | **Skills:** Perception, Survival | **Tools/Languages:** Cartographer's Tools or Land Vehicles; 1 border/tribal language or Military Sign\n- **Aspect & Talent (choose 1):** Athletics (*Swift Movement*) · Traps (*Warning Trigger*) · Sniper (*Still-Scope Posture*)\n- **Equipment:** Travel clothes, shortbow or simple ranged weapon, map case, chalk/trail markers, weather cloak, 5 days rations, border warning token\n- **Suggested Origins:** Weather Ear, Beast Sign, Open Sky Nerve, Sleep Light, Count the Paces, Night Watch"
     },
     "188": {
       "line_start": 188,
       "line_end": 192,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "ab8429b2b4f40f5f5ec4cd749f2a8240c210422b0ba53916612fd201aa844dff",
-      "text": "### 30. Ancestral Shrine Keeper *(Modest ×1)*\n- **Abilities:** WIS, CHA, INT | **Skills:** Religion, History | **Tools/Languages:** Calligrapher's Supplies, Classical or 1 ancestral language\n- **Aspect & Talent (choose 1):** Spirit Companions *(Preparatory — Iron Courtesy)* · Karma *(Dormant — Witness Seal)* · Talismans (*Warding Talisman*)\n- **Equipment:** Plain ritual clothes, incense, Calligrapher's Supplies, shrine token, small bell, offering pouch, copied list of names\n- **Suggested Origins:** Shrine Child, Sincere Offering, Family Ledger, Grave Courtesy"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "987b7ebedd44678625b1f9e6df5225bb53a0e778e44e5bf8aedf308ab3447c6c",
+      "text": "### 30. Ancestral Shrine Keeper *(Modest ×1)*\n- **Abilities:** WIS, CHA, INT | **Skills:** Religion, History | **Tools/Languages:** Calligrapher's Supplies, Classical or 1 ancestral language\n- **Aspect & Talent (choose 1):** Spirit Companions *(Preparatory — Iron Courtesy)* · Karma *(Dormant — Witness Seal)* · Talismans (*Warding Talisman*)\n- **Equipment:** Plain ritual clothes, incense, Calligrapher's Supplies, shrine token, small bell, offering pouch, copied list of names\n- **Suggested Origins:** Shrine Child, Sincere Offering, Family Ledger, Grave Courtesy, Walk the Dead Home, Broken Arrow"
     },
     "194": {
       "line_start": 194,
       "line_end": 198,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "674b788c21a8e0fb4ded73b35417b69ec5869a8bb43cc2d6f9bd19e8b21553ce",
-      "text": "### 31. Traveling Performer *(Poor ×0.5)*\n- **Abilities:** CHA, DEX, WIS | **Skills:** Performance, Acrobatics | **Tools/Languages:** 1 Musical Instrument, Disguise Kit, or Performer's Tools\n- **Aspect & Talent (choose 1):** Music (*Captivating Melody*) · Jester (*False Opening*) · Puppetry (*Little Servant's Errand*) · Armaments (*Hidden Plates*)\n- **Equipment:** Performer's clothes, costume piece or mask, 1 musical instrument or performer's kit, travel papers, small blade, collection bowl, overheard rumor\n- **Suggested Origins:** Painted Face, Courtly Caution, Read the Buyer, Vanishing Step"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "d624183641cb276e36ee54db87f82287e74cfe95881135b6b18329bc161f8b5a",
+      "text": "### 31. Traveling Performer *(Poor ×0.5)*\n- **Abilities:** CHA, DEX, WIS | **Skills:** Performance, Acrobatics | **Tools/Languages:** 1 Musical Instrument, Disguise Kit, or Performer's Tools\n- **Aspect & Talent (choose 1):** Music (*Captivating Melody*) · Jester (*False Opening*) · Puppetry (*Little Servant's Errand*) · Armaments (*Hidden Plates*)\n- **Equipment:** Performer's clothes, costume piece or mask, 1 musical instrument or performer's kit, travel papers, small blade, collection bowl, overheard rumor\n- **Suggested Origins:** Painted Face, Courtly Caution, Read the Buyer, Vanishing Step, Work Song, Festival Road"
     },
     "20": {
       "line_start": 20,
       "line_end": 24,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "69d160eb03cfe1a20ce5dfb4a3e79c97fa62a621744b4fea461514310ed0ce15",
-      "text": "### 2. Cursed Bloodline *(Poor ×0.5)*\n- **Abilities:** CON, WIS, CHA | **Skills:** Deception, Intimidation | **Tools/Languages:** 1 language, 1 ritual/clan/occult practice\n- **Aspect & Talent:** **Darkness *(Dormant)*** — choose 1 talent: *Blindfold*, *Hide in Darkness*, or *Shadowed Mien*\n- **Equipment:** Travel clothes, hooded cloak, family token, mark-hiding charm, ink & paper, small weapon\n- **Suggested Origins:** Unsettling Blood, Hide the Stain, Marked by Something, Born Under Suspicion"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "31a4e0844115cf1c6e5bfe62d62f5875624c163ca12988ead59abb35314761fa",
+      "text": "### 2. Cursed Bloodline *(Poor ×0.5)*\n- **Abilities:** CON, WIS, CHA | **Skills:** Deception, Intimidation | **Tools/Languages:** 1 language, 1 ritual/clan/occult practice\n- **Aspect & Talent:** **Darkness *(Dormant)*** — choose 1 talent: *Blindfold*, *Hide in Darkness*, or *Shadowed Mien*\n- **Equipment:** Travel clothes, hooded cloak, family token, mark-hiding charm, ink & paper, small weapon\n- **Suggested Origins:** Unsettling Blood, Hide the Stain, Marked by Something, Born Under Suspicion, Hold Their Eye, Should Be Dead"
     },
     "26": {
       "line_start": 26,
       "line_end": 30,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
       "section_sha256": "9f4ffecbbffc4d5b97920fc841611c82a8a1b5ba21a99b1b116511fdf52b9e89",
       "text": "### 3. Dream-Touched *(Poor ×0.5)*\n- **Abilities:** WIS, CHA, INT | **Skills:** Insight, Perception | **Tools/Languages:** 1 language or dream/divination practice\n- **Aspect & Talent:** **Dreams *(Dormant)*** — choose 1 talent: *Dream Whisper*, *Dream Ward*, or *Shared Dream*\n- **Equipment:** Soft travel clothes, dream journal, ink, sleeping mat, incense, anti-nightmare charm, 1 unexplained object\n- **Suggested Origins:** Dream Listener, Old Dream, Omen Sense, Half-Awake"
     },
     "98": {
       "line_start": 98,
       "line_end": 102,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "f48bede2f187e68b379c541b898167cbdd521f55a07ab8e7574ec93e99f4663a",
-      "text": "### 15. Exiled Noble *(Wealthy ×3)*\n- **Abilities:** CHA, DEX, WIS | **Skills:** Deception, Insight | **Tools/Languages:** 1 language; 1 Gaming Set, Musical Instrument, or courtly tool\n- **Aspect & Talent (choose 1):** Sword (*Sword Drawing Stance*) · Scoundrel (*Distracting Trickery*) · Armaments (*Hidden Plates*) · Sect Stewardship (*Quiet Apology Method*)\n- **Equipment:** Worn fine clothes, concealed family token, small weapon, an undestroyed letter, purse (`1d20 GT`)\n- **Suggested Origins:** Fallen House, Hide the Stain, Courtly Caution, Paper Trail"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "40226082112f1ce175312d7266b774aac7cefb7dfd3181e417c34f00fd39be4b",
+      "text": "### 15. Exiled Noble *(Wealthy ×3)*\n- **Abilities:** CHA, DEX, WIS | **Skills:** Deception, Insight | **Tools/Languages:** 1 language; 1 Gaming Set, Musical Instrument, or courtly tool\n- **Aspect & Talent (choose 1):** Sword (*Sword Drawing Stance*) · Scoundrel (*Distracting Trickery*) · Armaments (*Hidden Plates*) · Sect Stewardship (*Quiet Apology Method*)\n- **Equipment:** Worn fine clothes, concealed family token, small weapon, an undestroyed letter, purse (`1d20 GT`)\n- **Suggested Origins:** Fallen House, Hide the Stain, Courtly Caution, Paper Trail, Read the Scabbard, Guest of the Enemy"
     },
     "134": {
       "line_start": 134,
       "line_end": 138,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "afcf4828178b8961a6f04fdb01477f0d63b615109b25fba820f13a24114c16da",
-      "text": "### 21. Spirit Medium *(Modest ×1)*\n- **Abilities:** WIS, CHA, CON | **Skills:** Insight, Religion | **Tools/Languages:** 1 ritual, divination, funerary, or shrine practice\n- **Aspect & Talent:** **Spirit Companions *(Preparatory)*** — choose 1 talent: *Iron Courtesy*, *Gentle Offering Method*, *Ancestral Ear*, or *Vessel Mark*\n- **Equipment:** Ritual clothes, incense, bell or spirit token, chalk/ash, offering pouch, charm from a believer\n- **Suggested Origins:** Spirit Pressure, Grave Courtesy, Sincere Offering, Marked by Something"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "4df1ac1418dcdf8d2c21cd8474d64db15cfac5325e217236a5ae356774b77804",
+      "text": "### 21. Spirit Medium *(Modest ×1)*\n- **Abilities:** WIS, CHA, CON | **Skills:** Insight, Religion | **Tools/Languages:** 1 ritual, divination, funerary, or shrine practice\n- **Aspect & Talent:** **Spirit Companions *(Preparatory)*** — choose 1 talent: *Iron Courtesy*, *Gentle Offering Method*, *Ancestral Ear*, or *Vessel Mark*\n- **Equipment:** Ritual clothes, incense, bell or spirit token, chalk/ash, offering pouch, charm from a believer\n- **Suggested Origins:** Spirit Pressure, Grave Courtesy, Sincere Offering, Marked by Something, Walk the Dead Home"
     },
     "152": {
       "line_start": 152,
       "line_end": 156,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "fbeb71a7c97cfa94d061938bb4d48c5d0a5ea905ae819bbe7009838fb836fd63",
-      "text": "### 24. War Refugee *(Destitute ×0.25)*\n- **Abilities:** CON, DEX, WIS | **Skills:** Survival, Perception | **Tools/Languages:** 1 language, Vehicle, or practical trade\n- **Aspect & Talent (choose 1):** Armaments (*Sleep in Armor* or *Padded Layers*) · Scoundrel (*Cut and Run*) · Athletics (*Swift Movement*)\n- **Equipment:** Patched clothes, blanket, small weapon, family keepsake, rations, waterskin, 1 sentimental burden from home\n- **Suggested Origins:** Sleep Light, No One Saves You, Hunger Memory, Hold the Line"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "2aefe4e9a115fa6b0ad7cf160d33d22af5fa6a0f4fb08c2a8d7962094282fc5e",
+      "text": "### 24. War Refugee *(Destitute ×0.25)*\n- **Abilities:** CON, DEX, WIS | **Skills:** Survival, Perception | **Tools/Languages:** 1 language, Vehicle, or practical trade\n- **Aspect & Talent (choose 1):** Armaments (*Sleep in Armor* or *Padded Layers*) · Scoundrel (*Cut and Run*) · Athletics (*Swift Movement*)\n- **Equipment:** Patched clothes, blanket, small weapon, family keepsake, rations, waterskin, 1 sentimental burden from home\n- **Suggested Origins:** Sleep Light, No One Saves You, Hunger Memory, Hold the Line, Nothing Left to Take, Strong Stomach, Should Be Dead"
     },
     "158": {
       "line_start": 158,
       "line_end": 162,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "dd392fd99d4fc85a5032fd3b51679b615a4a57e17109351ee8acf1ca314cac2b",
-      "text": "### 25. Workshop Apprentice *(Modest ×1)*\n- **Abilities:** DEX, INT, CON | **Skills:** Investigation, Sleight of Hand | **Tools/Languages:** 1 Artisan's Tool\n- **Aspect & Talent (choose 1):** Blacksmith (*Field Repair* or *Workman's Eye*) · Armaments (*Field Maintenance*) · Ink (*Revealing Script*)\n- **Equipment:** Work clothes, 1 Artisan's Tool, chalk/measuring string, repair kit, half-finished project, debt/promise to teacher\n- **Suggested Origins:** Tool Memory, Still Hands, Patient Mind, Scripture Memory"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "6a2bc4b63f69cd373acc212a88b5325048e09d0f72f5a3d53a662f5e8a682815",
+      "text": "### 25. Workshop Apprentice *(Modest ×1)*\n- **Abilities:** DEX, INT, CON | **Skills:** Investigation, Sleight of Hand | **Tools/Languages:** 1 Artisan's Tool\n- **Aspect & Talent (choose 1):** Blacksmith (*Field Repair* or *Workman's Eye*) · Armaments (*Field Maintenance*) · Ink (*Revealing Script*)\n- **Equipment:** Work clothes, 1 Artisan's Tool, chalk/measuring string, repair kit, half-finished project, debt/promise to teacher\n- **Suggested Origins:** Tool Memory, Still Hands, Patient Mind, Scripture Memory, Umbrella Money, Third Row Stone"
     },
     "176": {
       "line_start": 176,
       "line_end": 180,
-      "source_file_sha256": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc",
-      "section_sha256": "11776133f312f43a283c3496028e811eafb52e7125a716364a4bcb79cbf4e950",
-      "text": "### 28. Artisan's Child *(Modest ×1)*\n- **Abilities:** DEX, INT, WIS | **Skills:** Investigation, Insight | **Tools/Languages:** 1 Artisan's Tool\n- **Aspect & Talent (choose 1):** Blacksmith (*Field Repair*) · Armaments (*Field Maintenance*) · Ink (*Concealing Script*)\n- **Equipment:** Work clothes, 1 Artisan's Tool, measuring cord, chalk/charcoal, repair scraps, half-finished object, teacher's promise\n- **Suggested Origins:** Still Hands, Perfect the Stroke, Tool Memory, Patient Mind"
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "a846c79ebab6ad34f96c5694220edfadc97af66a425f0fc4d99419e65fd8eefb",
+      "text": "### 28. Artisan's Child *(Modest ×1)*\n- **Abilities:** DEX, INT, WIS | **Skills:** Investigation, Insight | **Tools/Languages:** 1 Artisan's Tool\n- **Aspect & Talent (choose 1):** Blacksmith (*Field Repair*) · Armaments (*Field Maintenance*) · Ink (*Concealing Script*)\n- **Equipment:** Work clothes, 1 Artisan's Tool, measuring cord, chalk/charcoal, repair scraps, half-finished object, teacher's promise\n- **Suggested Origins:** Still Hands, Perfect the Stroke, Tool Memory, Patient Mind, Umbrella Money"
+    },
+    "200": {
+      "line_start": 200,
+      "line_end": 204,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "5ecc4955a62fd93d4fadc6bce0425b1fc41fed65c0af7c4cff2fde86785dd720",
+      "text": "### 32. Canal Hauler *(Destitute ×0.25)*\n- **Abilities:** STR, CON, CHA | **Skills:** Athletics, Persuasion | **Tools/Languages:** Water Vehicles, lock-gang cant\n- **Aspect & Talent (choose 1):** Chains (*Pulling Chain* or *Chain Bridge*) · Water (*Flowing Step*) · Athletics (*Sure Grip*)\n- **Equipment:** Patched work clothes, hauling strap, 50 feet of rope, Gun (staff), straw sandals, wage tally, 2 days poor rations\n- **Suggested Origins:** Rope and Shoulder, Work Song, Pain Familiarity, Hunger Memory"
+    },
+    "206": {
+      "line_start": 206,
+      "line_end": 210,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "af1edc977cc6cdbb7a554cbaaef64113bbe05307b50c4e63d86d2401983a6b49",
+      "text": "### 33. Registry Debtor *(Destitute ×0.25)*\n- **Abilities:** STR, CON, INT | **Skills:** Athletics, Investigation | **Tools/Languages:** Calligrapher's Supplies or 1 labor tool, 1 language\n- **Aspect & Talent (choose 1):** Karma *(Dormant — Clean Hands)* · Chains (*Manacle Method* or *Chain-Breaker's Lesson*) · Ink (*Vermilion Correction*)\n- **Equipment:** Grey debtor's clothes, opened iron collar, copy of the debt with three seals, brush & ink, worn work knife, 2 days poor rations\n- **Suggested Origins:** Nothing Left to Take, Used to the Collar, Paper Trail, Bureaucratic Eye"
+    },
+    "212": {
+      "line_start": 212,
+      "line_end": 216,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "b1879b8d003f5819aebe7fab35e932f123ae86a2c71b72d48e314e291dd5e1f5",
+      "text": "### 34. Executioner's Child *(Modest ×1)*\n- **Abilities:** STR, INT, CHA | **Skills:** Intimidation, Medicine | **Tools/Languages:** Smith's Tools, 1 language\n- **Aspect & Talent (choose 1):** Axe (*Headsman's Calm* or *Work-Axe Eye*) · Saber (*Hard Draw Cut*) · Death *(Dormant — Last Breath Witness)*\n- **Equipment:** Dark plain clothes, hood, Fu (short axe) or Duan Dao (short saber), whetstone & oil, office token, small book of names\n- **Suggested Origins:** Where the Blade Goes, Hold Their Eye, Grave Courtesy, Hide the Stain"
+    },
+    "218": {
+      "line_start": 218,
+      "line_end": 222,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "f20365397d82cae4f327fef84018255218f3b0aaa477ba589f3c549d77a614d7",
+      "text": "### 35. Corpse Carrier *(Poor ×0.5)*\n- **Abilities:** STR, CON, WIS | **Skills:** Medicine, Religion | **Tools/Languages:** Carpenter's Tools or 1 funerary practice, 1 language\n- **Aspect & Talent (choose 1):** Death *(Dormant — Quiet Burial or Funerary Preservation)* · Earth (*Load-Bearing Back*) · Yin (*Moonlit Preservation*)\n- **Equipment:** Undyed hemp clothes, face cloth, shoulder pole, spade, burial cloth, incense, paper money, small bell\n- **Suggested Origins:** Walk the Dead Home, Strong Stomach, Grave Courtesy, Spirit Pressure"
+    },
+    "224": {
+      "line_start": 224,
+      "line_end": 228,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "0fcfa9f99f8e10d5321189da66a977054d96fdf2477a1f65ca3b51a884c565ae",
+      "text": "### 36. Sumo Stable Novice *(Modest ×1)*\n- **Abilities:** STR, CON, CHA | **Skills:** Athletics, Performance | **Tools/Languages:** Cook's Utensils, 1 Yamato language\n- **Aspect & Talent (choose 1):** Wrestling (*Iron Clinch* or *Hard Whip*) · Brute (*Break Defenses*) · Earth (*Deep Root Stance*)\n- **Equipment:** Mawashi belt, cotton robe, wooden clogs, stew pot, pouch of purifying salt, stable token, 5 days rations\n- **Suggested Origins:** Low Center, The Big Pot, Hold the Line, Body Is a Shrine"
+    },
+    "230": {
+      "line_start": 230,
+      "line_end": 234,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "9e1b7f8bbc6a26056063f84479991279fc20f3bc6bc0f406a82e073d6be12083",
+      "text": "### 37. Ronin's Child *(Poor ×0.5)*\n- **Abilities:** STR, DEX, CHA | **Skills:** History, Intimidation | **Tools/Languages:** 1 Artisan's Tool, 1 Yamato language\n- **Aspect & Talent (choose 1):** Sword (*Edge Against Edge* or *Flowing Water Slash*) · Twin Weapons (*Greater Blades*) · Retribution (*Tight Guard*)\n- **Equipment:** Faded house robe with the crest cut out, Duan Jian (short sword) in a worn scabbard, whetstone, paper umbrella, letter of dismissal\n- **Suggested Origins:** Read the Scabbard, Umbrella Money, Fallen House, Perfect the Stroke"
+    },
+    "236": {
+      "line_start": 236,
+      "line_end": 240,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "1356fe995714a036ed048c3dac6a780f67be1798548ad9a4fe230af37de37243",
+      "text": "### 38. Tide Diver *(Poor ×0.5)*\n- **Abilities:** STR, DEX, CON | **Skills:** Athletics, Nature | **Tools/Languages:** Water Vehicles, Fisher's Tools\n- **Aspect & Talent (choose 1):** Water (*Water Breathing* or *Pull of the River*) · Spear (*Coiling Soft Spear*) · Athletics (*Strong Lungs*)\n- **Equipment:** White diving wrap, headcloth, weighted rope, Duan Cha (short trident), shell knife, net bag, 1 flawed pearl (`1 GT`)\n- **Suggested Origins:** One Long Breath, Pearl Eye, Breath Before Thought, Weather Ear"
+    },
+    "242": {
+      "line_start": 242,
+      "line_end": 246,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "95da7f471a9640d2ada1e3786f5afc53a72b8e1230987795f23649127cc02849",
+      "text": "### 39. Elephant Keeper *(Modest ×1)*\n- **Abilities:** STR, WIS, CHA | **Skills:** Animal Handling, Persuasion | **Tools/Languages:** Land Vehicles, 1 Jambudvipan language\n- **Aspect & Talent (choose 1):** Beastmastery (*Steady Handler* or *Trainer*) · Guardian (*Shield Companion*) · Brute (*Muscular Surge*)\n- **Equipment:** Cotton wrap, hooked goad, simple weapon, brass bell, grooming brush, lamp oil, festival paint, flower garland\n- **Suggested Origins:** Walk Beside Giants, Festival Road, Beast Sign, Shrine Child"
+    },
+    "248": {
+      "line_start": 248,
+      "line_end": 252,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "b2c1f55f1f8e2850bf14c86a6fcb0d61431136cffa4b88d3f834af0e0cf0ec5a",
+      "text": "### 40. Formation Mason *(Modest ×1)*\n- **Abilities:** STR, CON, INT | **Skills:** Arcana, Athletics | **Tools/Languages:** Mason's Tools, 1 Jambudvipan language\n- **Aspect & Talent (choose 1):** Formations (*Reinforced Nodes* or *Line Array*) · Earth (*Humble Wall* or *Weight-Seal Strike*) · Metal (*Ring the Flaw*)\n- **Equipment:** Dusty work wrap, Shou Chui (light hammer) & chisel, measuring cord, chalk, plumb bob, rubbing of a temple floor, chip of a broken stone\n- **Suggested Origins:** Third Row Stone, Count the Paces, Formation Curiosity, Tool Memory"
+    },
+    "254": {
+      "line_start": 254,
+      "line_end": 258,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "44418f8356d4b46a45d9df7fbd9a0d8652b05eb0de3babfef2d6144e43364612",
+      "text": "### 41. Fire-Temple Tender *(Modest ×1)*\n- **Abilities:** CON, INT, CHA | **Skills:** Religion, Arcana | **Tools/Languages:** Alchemist's Supplies or Cook's Utensils, 1 sacred language\n- **Aspect & Talent (choose 1):** Fire (*Banked Ember* or *Fire Ward*) · Radiance (*Gentle Dawn*) · Ash (*Funeral Ash*)\n- **Equipment:** Scorched robe, long iron tongs, covered ember pot, tinder, lamp oil, sandalwood, prayer cord\n- **Suggested Origins:** Keep the Flame, Night Watch, Shrine Child, Sincere Offering"
+    },
+    "260": {
+      "line_start": 260,
+      "line_end": 264,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "a6d5d5b7d797a57491cece9e39428bffd28b91de708ab3727ca48c8cdb2cb76e",
+      "text": "### 42. Blood-Debt Hostage *(Modest ×1)*\n- **Abilities:** STR, INT, CHA | **Skills:** Deception, Animal Handling | **Tools/Languages:** Land Vehicles, 2 northern tribal languages\n- **Aspect & Talent (choose 1):** Karma *(Dormant — Minor Oath)* · Retribution (*Raging Bull* or *Set Up*) · Wrestling (*Slip and Strike*)\n- **Equipment:** Riding clothes in another clan's colors, half of a broken oath arrow, simple weapon, riding kit, weather cloak, dried meat\n- **Suggested Origins:** Guest of the Enemy, Broken Arrow, Read the Buyer, Family Name"
+    },
+    "266": {
+      "line_start": 266,
+      "line_end": 270,
+      "source_file_sha256": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2",
+      "section_sha256": "8993074584c874029b2746f0436bbebe60ba53a66a511ad884d0339e540d772f",
+      "text": "### 43. Storm-Struck *(Poor ×0.5)*\n- **Abilities:** STR, CON, CHA | **Skills:** Survival, Intimidation | **Tools/Languages:** 1 language, 1 ritual practice\n- **Aspect & Talent (choose 1):** Lightning *(Dormant — Conductive Strike, Static Guard or Grounding Breath)* · Weather (*Barometric Disciple*)\n- **Equipment:** Weather cloak with a burned hole, travel clothes, charred Gun (staff), lump of melted buckle, storm charm, 3 days rations\n- **Suggested Origins:** Hair on End, Should Be Dead, Marked by Something, Open Sky Nerve"
     }
   },
   "authority/bible/01_cultivators_handbook/14_origin_insights.md": {
     "18": {
       "line_start": 18,
       "line_end": 20,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "35dedbde73640a168bafcd2bd1334ee501401f7da8cf6a04cc2a679d87964c48",
       "text": "### 3. No One Saves You\n**Proficiency:** Acrobatics, Athletics, or Thieves' Tools.\n**1/Long Rest:** Reroll a failed d20 test to escape restraints, break a grapple, dodge a trap, flee pursuit, or avoid capture. Advantage on checks to spot weak locks, loose bindings, or careless guards."
     },
     "22": {
       "line_start": 22,
       "line_end": 24,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "a9bfdf13fe4f0b006b5b705739821a878cef6a23cb5f92fb546f51f7c41fc84a",
       "text": "### 4. Quick Hands\n**Proficiency:** Sleight of Hand or Thieves' Tools.\nPalm, draw, pass, or conceal hand-sized items cleanly without fumbling, with Advantage on checks to hide small tools, notes, charms, blades, pills, or coins on your body."
     },
     "34": {
       "line_start": 34,
       "line_end": 36,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "c278b895247b485b12ed3a70d2a00d0ffd86f134e71fedee9acac91e913c30c8",
       "text": "### 7. Hide the Stain\n**Proficiency:** Deception or Disguise Kit.\nAdvantage on checks to conceal lineage marks, curses, injuries, stigma, or forbidden contact. When someone scrutinizes you, you can tell which sign they are watching (body, clothing, accent, documents, aura, blood, or rumor)."
     },
     "74": {
       "line_start": 74,
       "line_end": 76,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "fc091182ee5659a18e1f491bd87b62312e4c50f55adf5eec5a966716c895cae0",
       "text": "### 17. Bitter Root Wisdom\n**Proficiency:** Nature, Survival, Herbalism Kit, or Medicine.\nAdvantage on checks to identify herbs, roots, fungi, poultices, spoiled medicine, and plant toxins. During a Short Rest in nature or with supplies, brew bitter remedies: one ally who spends Hit Dice ignores Disadvantage on one Constitution check/save from ordinary sickness, bad food, or exposure before its next Long Rest."
     },
     "78": {
       "line_start": 78,
       "line_end": 80,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "a5814f8cfb82c253d55e67f120fb6df8e0cb8d5f22746c1169549491ce88b716",
       "text": "### 18. Bureaucratic Eye\n**Proficiency:** Investigation, History, or Calligrapher's Supplies.\nAdvantage on checks to navigate permits, seals, rosters, tax lists, court documents, and sect ledgers. After 1 minute studying a gate, office, or document, identify the key person, seal, bribe point, missing form, or next procedural step."
     },
     "82": {
       "line_start": 82,
       "line_end": 84,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "fec6a69fd5e59c8da57ea9456650e66a3567910b5db0a4bedb62cc44b2ec069a",
       "text": "### 19. Scripture Memory\n**Proficiency:** History, Religion, or Calligrapher's Supplies.\nPerfectly recall any ordinary text, law, poem, oath, map, or formula studied for at least 10 minutes. Advantage on checks to spot altered wording, forged doctrine, or missing lines."
     },
     "86": {
       "line_start": 86,
       "line_end": 88,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "6442322c7debbe72f75da23a3a780d2a96de52b7ec9df4ab2ab364f98e893dc4",
       "text": "### 20. Paper Trail\n**Proficiency:** Investigation, Insight, or Forgery Kit.\nAdvantage on checks to compare handwriting, detect forged seals, trace transactions, or find contradictions in ledgers and letters. After 10 minutes reviewing mundane records, uncover one real inconsistency, missing page, or suspicious signature if present."
     },
     "94": {
       "line_start": 94,
       "line_end": 96,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "8bdc4dbf8501a3fcece160c724a004444d6beac94fb2218891d11589780ba2e7",
       "text": "### 22. Breath Before Thought\n**Proficiency:** Insight, Perception, or Meditation/Breath Practice.\n**1/Long Rest:** Reroll a failed Wisdom save or check caused by fear, anger, panic, temptation, or provocation. Advantage on checks to stay still, keep silent, or refuse bait."
     },
     "102": {
       "line_start": 102,
       "line_end": 104,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "0911a2c518505bfe2059034a436570fd7fa18088010b37415a0cae183111444f",
       "text": "### 24. Formation Curiosity\n**Proficiency:** Arcana, Investigation, or Calligrapher's Supplies.\nAdvantage on checks to study diagrams, floor patterns, ward marks, and talisman grids. After 1 minute inspecting a visible pattern, identify whether it is decorative, instructional, ritual, defensive, or deliberately misleading."
     },
     "134": {
       "line_start": 134,
       "line_end": 136,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "1762982a13f80552aeb2f2c758114a4dd01f1710a045da88d2e5934653e23836",
       "text": "### 32. Born in the Saddle\n**Proficiency:** Animal Handling or Land Vehicles.\nAdvantage on checks to ride, calm, evaluate, or care for mounts. Immediately identify the freshest lead animal, the most exhausted mount, and early signs of lameness or bad footing."
     },
     "142": {
       "line_start": 142,
       "line_end": 144,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "da4328f02f608dd9f709c017af37096a3028a87f1430083a915aba3e2347521e",
       "text": "### 34. Painted Face\n**Proficiency:** Performance, Deception, or Disguise Kit.\nAdvantage on checks to play a role, mask emotion behind costume, or deliver safe satire. While performing, read whether the crowd is amused, offended, nervous, restless, or waiting on a leader's cue."
     },
     "146": {
       "line_start": 146,
       "line_end": 148,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "0dc712a3a3d3a3ff5e8f0bdc0fa4466fdeb6d2d08cccc127850c6ebc195db181",
       "text": "### 35. Still Hands\n**Proficiency:** Sleight of Hand, Calligrapher's Supplies, or one Artisan's Tool.\nAdvantage on unhurried precision checks (brushwork, lockwork, fine repair, inscription copying, needlework). Ordinary fear, insults, or social pressure never impose Disadvantage on your precision tool checks while your hands are free."
     },
     "158": {
       "line_start": 158,
       "line_end": 160,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "a86ab82efdf3ea34e015da4b4455815df8707feb17bc61c96092e684f0ef89d2",
       "text": "### 38. Poison Familiarity\n**Proficiency:** Poisoner's Kit, Medicine, or Nature.\nAdvantage on checks to identify ordinary poisons, venoms, bad antidotes, and tainted food. **1/Long Rest:** Reroll a failed save against an ordinary poison or tainted meal (not Secret/higher-Realm toxins)."
     },
     "174": {
       "line_start": 174,
       "line_end": 176,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "ac36a74a07f7c2b80c8809628bb7a06d9834c20c385efd3d38617fbd0020473c",
       "text": "### 42. Steady Hands\n**Proficiency:** Medicine, Herbalism Kit, or one Artisan's Tool.\nAdvantage on checks to stabilize the dying, bind wounds, or work cleanly amid panic. **1/Long Rest:** Reroll a failed Medicine or tool check made to keep immediate harm from worsening."
     },
     "178": {
       "line_start": 178,
       "line_end": 180,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "e5d87184365ea3f738bbf56fbdb7a8dbe2164eefae2ddbfb839a1c44dd9f66bd",
       "text": "### 43. Tool Memory\n**Proficiency:** Smith's Tools, Carpenter's Tools, Tinker's Tools, or one Artisan's Tool.\nAdvantage on checks to spot shoddy materials, hidden faults, or bad repairs. Handling any mundane weapon, lock, harness, or mechanism for 1 minute reveals its main weak point (or confirms it is sound)."
     },
     "190": {
       "line_start": 190,
       "line_end": 192,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "8498abf9d7c59caf851063d99f3ef771e599100f119ae0cfc3104af7fea9e966",
       "text": "### 46. Invisible in Plain Sight\n**Proficiency:** Stealth, Insight, or one Service Trade.\nIn kitchens, halls, courtyards, stables, and servant quarters, gain Advantage on checks to blend in and overhear routine talk while dressed and acting the part (does not fool active searches)."
     },
     "194": {
       "line_start": 194,
       "line_end": 196,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "eb52c113ba341eed0adef3436c1a42415434c6ff252b79b97f898e5a0c208983",
       "text": "### 47. Listen While Serving\n**Proficiency:** Insight, Perception, or one Service Trade.\nAdvantage on checks to read household politics and overhear orders while performing a believable service task. After 10 minutes serving, identify one person whose real influence exceeds their official rank."
     },
     "206": {
       "line_start": 206,
       "line_end": 208,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "97771863d58e0651c3769da7249c20304377af712f434ac2bc57442cd10a97d8",
       "text": "### 50. Perfect the Stroke\n**Proficiency:** Calligrapher's Supplies, Painter's Supplies, or one Artisan's Tool.\nAdvantage on checks to copy symbols, match handwriting, trace seals, or judge whether a mark was drawn carefully, hurriedly, or under duress. After 1 minute studying a mundane script, seal, or diagram, reproduce its visible shape faithfully (copies appearance only, not magical power)."
     },
     "10": {
       "line_start": 10,
       "line_end": 12,
-      "source_file_sha256": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19",
+      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "1f65ea045dc7245a6d3329cddafa7a0261df824e34aa8db2cd432fff47c9d4e3",
       "text": "### 1. Street-Hardened\n**Proficiency:** Deception or Perception.\nWhile in a settlement, market, alley, dock, slum, ruin, or crowd, you have **Advantage on Initiative rolls** and Wisdom (Perception) checks against ordinary ambushes, pickpockets, tailing, and street violence, and cannot be surprised by ordinary ambushes there while awake and mobile. You also immediately spot the fastest obvious exit, crowd cover, guard post, or shelter.",
       "c1a_record_ids": [

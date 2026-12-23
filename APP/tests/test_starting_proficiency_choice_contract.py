@@ -66,8 +66,7 @@ def _choices() -> tuple[dict, dict]:
                     "choice_id": ORIGIN_ID,
                     "name": "Born Under Suspicion",
                     "summary": (
-                        "You gain proficiency in Deception or Insight. "
-                        "If you already have proficiency in the chosen skill, gain expertise in it."
+                        "**Proficiency:** Deception or Insight."
                     ),
                     "source_evidence": [{
                         "source_path": "rules/origins/born-under-suspicion.md",

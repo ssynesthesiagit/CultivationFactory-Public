@@ -20,26 +20,27 @@ from __future__ import annotations
 from typing import Any, Callable
 
 from . import (
-    ability_checks, action_availability, action_text as escape_options, area_safety, armour, attack_completion, attack_declaration,
-    carry, concentration, condition_text, creature_passage, creature_types,
+    ability_checks, blessings, action_availability, action_text as escape_options, area_safety, armour, attack_completion, attack_declaration,
+    carry, concentration, condition_text, creature_attachment, creature_passage, creature_types,
     critical_attacks as attack_modifiers, defense_conversion, dynamic_size, effect_cover,
     effect_choose_from, effect_cover as docket_walls, effect_eligibility, effect_eligibility as menus, effect_endings, falling,
     equipment_properties as ammunition, extra_targets, flight, gate2_engine, gate4_engine, granted_movement, information_results, life_state,
     light_sources, motion, mounts, movement_costs, movement_history, movement_steps, native_reactions,
     object_interaction, object_placement, objects, observer_information, on_hit_data, paid_relocation,
-    path_numbers, penalty_instances, posture, prepared_actions, prepared_attack, recipient_choices as rider_outcomes, recipients,
+    path_numbers, penalty_instances, portals, posture, prepared_actions, prepared_attack, recipient_choices as rider_outcomes, recipients,
     recovery_admission, relation_link, relations, resource_costs, roll_checkpoints, roll_modifiers, save_adjustments,
     save_context, senses, source_authority, spatial_areas, speech, stealth, targeting, technique_interception,
     technique_interception as pending_technique, terrain_materials, terrain_patches, treasure_equipment,
-    turn_uses, typed_executor, typed_executor as damage_declaration, typed_executor as flowers_aspect,
+    theft, traps, turn_uses, typed_executor, typed_executor as damage_declaration, typed_executor as flowers_aspect,
     typed_executor as restraint_riders, typed_executor as spatial_absence, voluntary_movement, zones,
-    zones as lingering_areas,
+    zones as lingering_areas, unmaking,
 )
 
 
 # ---- folded from combat/ext/after_technique.py ----
 
 import copy
+import re
 
 PREFIX = "condition:typed.after_technique."
 
@@ -187,6 +188,15 @@ def if_failed_by(ctx: Any, row: dict[str, Any]) -> None:
         _run(ctx, subject, row.get("effects"))
 
 
+def if_lower_cl(ctx: Any, row: dict[str, Any]) -> None:
+    """The creature is ``by`` or more Cultivation Levels below the user (``unless``: it is not)."""
+    from .typed_executor import levels_below
+
+    subject = ctx.target or (ctx.targets[0] if ctx.targets else None)
+    if subject is not None and subject.active and (levels_below(ctx, subject) >= row["by"]) != bool(row.get("unless")):
+        _run(ctx, subject, row["effects"])
+
+
 def if_size_at_most(ctx: Any, row: dict[str, Any]) -> None:
     subject = ctx.target or (ctx.targets[0] if ctx.targets else None)
     if subject is None or not subject.active:
@@ -253,7 +263,8 @@ def piercing_area(ctx, row):
     from .object_geometry import target_cells
     from .space import position
     from .target_knowledge import can_see
-    from .objects import deal, area_reaches
+    from .effect_cover import WallSection
+    from .objects import deal, area_reaches, walls_struck
     from .needle import ask, checkpoint_id
 
     engine, actor = ctx.engine, ctx.actor
@@ -299,14 +310,16 @@ def piercing_area(ctx, row):
             cells = [p for p in target_cells(engine, obj) if te.in_area(engine, origin, aim, p, shape)]
             if cells:
                 entries.append((min(engine.grid.distance_ft(origin, p) for p in cells), 0, obj.object_id, obj))
+    for wall in walls_struck(engine, origin, aim, area, {}):
+        entries.append((engine.grid.distance_ft(origin, wall.section), 0, wall.object_id, wall))
     ctx.damage_cache['_ordered_objects'] = True
     for _, kind, _, target in sorted(entries, key=lambda e: e[:3]):
         if kind == 0:
-            if not area_reaches(engine, origin, aim, target, area):
+            if target.destroyed or not isinstance(target, WallSection) and not area_reaches(engine, origin, aim, target, area):
                 continue
             amount, damage_type = te._damage_roll(ctx, damage)
             deal(engine, actor, target, [(amount, damage_type)], ctx.source,
-                 multiplier=int(row.get('object_multiplier') or 1))
+                 multiplier=int(row.get('object_multiplier') or 1), ignore_threshold=bool(row.get('ignore_threshold')))
         elif target.active and any(te.in_area(engine, origin, aim, position(p), area) for p in engine._actor_volume(target)):
             # A singleton Context bounds recipient selection, not save scope.
             # Keep the row's explicit area recipient: defenses must see the
@@ -486,7 +499,7 @@ def end_persisted(engine: Any, actor: Any, record_iid: str, source: str, reason:
 
 def chosen_weapon(ctx: Any, eff: dict[str, Any]) -> None:
     """Run the row's effects for ONE weapon of the subject: its roll_modifier rows answer only rolls made with
-    that weapon, and its lasting on-hit bonuses spend only on that weapon's hits. Asks when there are several.
+    that weapon, a condition row carries it as ``weapon``, and its lasting on-hit bonuses spend only on that weapon's hits. Asks when there are several.
     A row may name weapon_words (the motion rows' field) to limit the choice to weapons whose names contain one."""
     from .typed_executor import run_effects
     from .needle import CHOICE, ask, checkpoint_id
@@ -505,6 +518,8 @@ def chosen_weapon(ctx: Any, eff: dict[str, Any]) -> None:
         prompt=f"{ctx.action.display_name}: choose the weapon of {bearer.display_name}.")
     weapon = (picked or ids[:1])[0]
     rows = [{**row, "scope": {**(row.get("scope") or {}), "weapon": weapon}} if row.get("type") == "roll_modifier"
+            else {**row, "condition_data": {**(row.get("condition_data") or {}), "weapon": weapon}} if row.get("type") == "condition"
+            else {**row, "weapon": weapon} if row.get("type") == "ongoing"
             else dict(row) for row in eff.get("effects") or []]
     ctx.damage_cache["_on_hit_weapon_id"] = weapon  # read by typed_executor._register_on_hit
     try:
@@ -540,7 +555,8 @@ def target_reaction(ctx: Any, eff: dict[str, Any]) -> None:
     (``"prone"``, ``"held"``, ``"weapon_target"`` or ``"can_move"``: the option is offered only
     if it can do something right now) and
     ``effects``. The target picks one offered option or none; a pick spends its Reaction and runs
-    that option's rows with the target as the acting creature and no numbers from the user's row.
+    that option's rows with the target as the acting creature and no numbers from the user's row; an
+    option with ``of_user`` is the user's own effect on it instead (banked healing). ``free``: no Reaction is spent.
     The subject defaults to the target, as the printed words name it.
     """
     from .typed_executor import default_subjects, run_effects
@@ -554,19 +570,49 @@ def target_reaction(ctx: Any, eff: dict[str, Any]) -> None:
             if when is not None and not _WHEN[when](ctx.engine, subject):
                 continue
             options[str(row["label"])] = row
-        if not options or not can_react(ctx.engine, subject):
+        if not options or not (eff.get("free") or can_react(ctx.engine, subject)):
             continue
         picked = ask(ctx.engine, ctx.intent,
                      checkpoint_id(ctx.engine, "target_reaction", ctx.source, subject.entity_id),
                      subject, CHOICE + "target_reaction", list(options), allow_decline=True,
                      target_id=subject.entity_id,
                      labels={label: str(row.get("display_label") or label) for label, row in options.items()},
-                     prompt=f"{ctx.action.display_name}: {subject.display_name} may use its Reaction to do one of these.")
+                     prompt=f"{ctx.action.display_name}: {subject.display_name} may {'do one of these' if eff.get('free') else 'use its Reaction to do one of these'}.")
         for label in picked or ():
-            subject.reaction_available = False
+            if not eff.get("free"):
+                subject.reaction_available = False
+            if options[label].get("of_user"):
+                run_effects(replace(ctx, targets=[subject], target=subject), [dict(row) for row in options[label]["effects"]])
+                continue
             run_effects(replace(ctx, actor=subject, targets=[subject], target=subject,
                                 typed={**ctx.typed, "numbers": {}}),
                         [dict(row) for row in options[label]["effects"]])
+
+
+def basic_action(ctx: Any, eff: dict[str, Any]) -> None:
+    """The creature takes this basic action at once and pays nothing for it: ``action`` dodge, dash, disengage, hide, search or
+    help (it distracts the nearest enemy beside it). ``inside`` eases where it may hide (combat/stealth.py can_hide)."""
+    from .save_context import help_advantage
+    from .typed_executor import default_subjects, run_effects
+
+    engine, wanted = ctx.engine, eff["action"]
+    for subject in default_subjects(ctx, {**eff, "applies_to": eff.get("applies_to") or "self"}, harmful=False):
+        mine = replace(ctx, actor=subject, targets=[subject], target=subject)
+        if wanted == "help":
+            foes = [who for who in engine.state.actors.values() if who.active and who.team_id != subject.team_id
+                    and engine._distance_actor_to_actor(subject, who) <= 5]
+            if foes:
+                help_advantage(replace(mine, target=foes[0], targets=[foes[0]]), {})
+        elif wanted == "dodge":
+            engine._apply_condition(subject, "condition:core.dodge", ctx.source, subject.entity_id, expires_on="START_OF_SELF_NEXT_TURN")
+        elif wanted == "dash":
+            subject.movement_remaining_ft += engine._effective_speed(subject)
+        elif wanted == "disengage":
+            subject.turn_flags["disengaged"] = True
+        else:
+            for action in engine.action_catalog.values():
+                if action.owner_id == subject.entity_id and (action.parameters or {}).get("stealth") == wanted and action.parameters.get("basic"):
+                    run_effects(mine, [{**row, **({"inside": eff["inside"]} if eff.get("inside") else {})} for row in action.parameters["typed"]["effects"]])
 
 
 def stand_up(ctx: Any, eff: dict[str, Any]) -> None:
@@ -588,17 +634,21 @@ def _weapon_refused(engine: Any, actor: Any, weapon: Any) -> bool:
             or weapon_allowed(engine, actor, weapon, effect=attack) is False)
 
 
-def _weapon_targets(engine: Any, actor: Any) -> dict[str, tuple[Any, Any]]:
-    """Every (ready weapon, enemy it reaches and sees) pair the creature could attack with right now."""
-    from .weapon_delivery import ready_weapons
+def _weapon_targets(engine: Any, actor: Any, only: Any = None, *, melee: bool = False, unarmed: bool = False) -> dict[str, tuple[Any, Any]]:
+    """Every (ready weapon, enemy it reaches and sees) pair the creature could attack with right now ("only": this enemy
+    alone; "melee": no weapon that shoots or is thrown past its reach; "unarmed": with its Unarmed Strike)."""
+    from .weapon_delivery import ready_weapons, triggered_melee_weapon
     from .attack_reach import current_reach
     pairs = {}
-    for key, weapon in ready_weapons(engine, actor).items():
+    strike = triggered_melee_weapon(engine, actor, unarmed=True) if unarmed else None
+    for key, weapon in ({"unarmed": strike} if strike else {} if unarmed else ready_weapons(engine, actor)).items():
         if _weapon_refused(engine, actor, weapon):
             continue
-        reach = current_reach(engine, actor, weapon)
+        reach = weapon.reach_ft or 5 if melee else current_reach(engine, actor, weapon)
+        if melee and "ranged" in str(next((row.get("attack_kind") for row in weapon.parameters["typed"]["effects"] if row.get("type") == "attack"), "")):
+            continue
         for other in engine.state.actors.values():
-            if (other.active and other.team_id != actor.team_id
+            if (other.active and other.team_id != actor.team_id and only in (None, other)
                     and engine._distance_actor_to_actor(actor, other) <= reach
                     and engine._line_of_sight_actor_to_actor(actor, other)):
                 pairs[f"{key}|{other.entity_id}"] = (weapon, other)
@@ -606,36 +656,42 @@ def _weapon_targets(engine: Any, actor: Any) -> dict[str, tuple[Any, Any]]:
 
 
 def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
-    """"Make one weapon attack" granted outside the creature's own action.
+    """"Make one weapon attack" granted outside the creature's own action; with "summon" the user's own nearest creature
+    of that group makes it.
 
     The acting creature picks a ready weapon and a creature it reaches; the ordinary attack
     interpreter resolves one attack with that weapon's own profile. The weapon's typed range
     and Disadvantage ride along, so a ranged attack past its normal range rolls with
-    Disadvantage exactly as it would on the creature's own turn.
+    Disadvantage exactly as it would on the creature's own turn. "at": "target" keeps it to the effect's own
+    target, "melee" to a melee attack, and "on_hit" is what a hit adds.
     """
     from .typed_executor import block_attack
     from .needle import CHOICE, ask, checkpoint_id
     from .motion import attack_action
 
-    engine, actor = ctx.engine, ctx.actor
-    pairs = _weapon_targets(engine, actor)
+    from .summons import nearest
+
+    engine, unarmed = ctx.engine, bool(eff.get("unarmed"))
+    actor = nearest(engine, ctx.actor, eff["summon"], ctx.actor) if eff.get("summon") else ctx.actor
+    pairs = _weapon_targets(engine, actor, ctx.target if eff.get("at") == "target" else None, melee=bool(eff.get("melee")), unarmed=unarmed) if actor else {}
     if not pairs:
         return
     chosen = list(pairs) if len(pairs) == 1 else ask(
         engine, ctx.intent, checkpoint_id(engine, "granted_weapon_attack", ctx.source, actor.entity_id), actor,
         CHOICE + "granted_weapon_attack", list(pairs),
         labels={key: f"{weapon.display_name} at {other.display_name}" for key, (weapon, other) in pairs.items()},
-        prompt=f"{ctx.action.display_name}: {actor.display_name} makes one weapon attack. Choose the weapon and the creature.",
+        prompt=f"{ctx.action.display_name}: {actor.display_name} makes one {'Unarmed Strike' if unarmed else 'weapon attack'}. Choose the weapon and the creature.",
         maximum=1, allow_decline=False)
     if not chosen:
         return
     weapon, enemy = pairs[chosen[0]]
-    attack = {'type': 'attack', 'attack_kind': 'weapon', 'count': 1, 'on_hit': []}
+    attack = {'type': 'attack', 'attack_kind': 'unarmed' if unarmed else 'weapon', 'count': 1,
+              'on_hit': [{'type': 'damage', 'weapon_damage': True}, *eff['on_hit']] if eff.get('on_hit') else []}
     typed = {key: value for key, value in ((weapon.parameters or {}).get("typed") or {}).items() if key in (
         'weapon', 'numbers', 'source', 'duration', 'mundane', 'proficient', 'magic_bonus', 'aspect',
         'range_ft', 'long_range_ft', 'disadvantage')}
     typed['effects'] = [attack]
-    block_attack(replace(ctx, action=attack_action(engine, actor, weapon, weapon), targets=[enemy], target=enemy,
+    block_attack(replace(ctx, actor=actor, action=attack_action(engine, actor, weapon, weapon), targets=[enemy], target=enemy,
                          typed=typed, damage_cache={}), attack)
 
 
@@ -795,12 +851,22 @@ def rolled_burn(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
-    """The user changes places with its target, or with its own nearest creature of the "summon" group."""
+    """The user changes places with its target, or with its own nearest creature of the "summon" group. ``with``: "ally":
+    the target does, with a teammate within ``within_ft`` of it that the user picks."""
     from .summons import nearest
     from .typed_executor import _default_subject, teleport_subject
 
     me = ctx.actor
-    other = nearest(ctx.engine, me, eff["summon"], me, eff.get("within_ft")) if eff.get("summon") \
+    if eff.get("with") == "ally":
+        from .needle import ask
+        me = ctx.target
+        beside = {who.entity_id: who for who in ctx.engine.state.actors.values() if who.active and who is not me and who.team_id == me.team_id
+                  and ctx.engine._distance_actor_to_actor(who, me) <= eff["within_ft"]}
+        other = beside[ask(ctx.engine, ctx.intent, f"swap:{ctx.source}", ctx.actor, "choice:swap", list(beside),
+                           labels={key: who.display_name for key, who in beside.items()}, name=ctx.action.display_name,
+                           prompt=f"Who changes places with {me.display_name}?")[0]] if beside else None
+    else:
+        other = nearest(ctx.engine, me, eff["summon"], me, eff.get("within_ft")) if eff.get("summon") \
         else next((who for who in _default_subject(ctx, eff, harmful=False) if who is not me), None)
     if other is None:
         return
@@ -811,33 +877,53 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
-    """Runs the effects on the user's own nearest creature of the "summon" group ("your vessel absorbs PB damage")."""
-    from .summons import nearest
+    """Runs the effects on the user's own nearest creature of the "summon" group ("your vessel absorbs PB damage"), or on "all"
+    of them; ``ends``: that creature is spent and leaves the map."""
+    from .summons import dismiss, nearest, owned_by
     from .typed_executor import run_effects
 
-    creature = nearest(ctx.engine, ctx.actor, eff["summon"], ctx.actor, eff.get("within_ft"))
-    if creature:
-        run_effects(ctx.on_hit_context(creature), eff["effects"])
+    one = nearest(ctx.engine, ctx.actor, eff["summon"], ctx.actor, eff.get("within_ft"))
+    for creature in [row for row in owned_by(ctx.engine, ctx.actor.entity_id, eff["summon"]) if row.active] if eff.get("all") else [one] if one else []:
+        run_effects(ctx.on_hit_context(creature), eff.get("effects") or [])
+        if eff.get("ends"):
+            dismiss(ctx.engine, creature, "SPENT")
 
 
 def origin_choice(ctx: Any, row: dict[str, Any]) -> None:
-    """Read by action_geometry.origins when the menu is built. An area that strikes ("moves_ft") goes to its target now."""
-    from .action_geometry import travel
+    """Read by action_geometry.origins when the menu is built. An area that strikes ("moves_ft") goes to its target now;
+    a mark that is spent on it ("uses_up": a Blossom that blooms) is gone."""
+    from .action_geometry import travel, use_up
+
+    if row.get("uses_up"):
+        use_up(ctx.engine, ctx.actor, ctx.source, row["mark"])
 
     if ctx.target is not None:
         travel(ctx.engine, ctx.actor, ctx.target, ctx.source)
 
 
+def maximize(ctx: Any, row: dict[str, Any]) -> None:
+    """The dice this ability just rolled for damage count as their highest: what they fell short of is dealt too."""
+    from .typed_executor import _deal
+
+    roll = next(event.payload for event in reversed(ctx.engine.events) if event.event_type == "DAMAGE_ROLLED"
+                and event.actor_id == ctx.actor.entity_id and event.source_definition_id == ctx.damage_source)
+    short = len(roll["dice"]) * int(re.search(r"d(\d+)", roll["expression"])[1]) - sum(roll["dice"])
+    if short:
+        _deal(ctx, ctx.target, short, row["damage_types"][0].upper())
+
+
 def use_now(ctx: Any, row: dict[str, Any]) -> None:
-    """One of the user's own abilities ("of") uses itself, with no action: its cost and its use are paid as ever."""
+    """One of the user's own abilities ("of") uses itself, with no action: its cost and its use are paid as ever, or
+    neither ("free")."""
     from .typed_executor import run_effects
 
     engine, actor = ctx.engine, ctx.actor
     action = next(engine.action_catalog[key] for key in actor.action_ids
                   if ((engine.action_catalog[key].parameters or {}).get("typed") or {}).get("source") == row["of"])
-    if not engine._can_pay(actor, action.costs, source_id=action.source_definition_id):
+    costs = () if row.get("free") else action.costs
+    if not engine._can_pay(actor, costs, source_id=action.source_definition_id):
         return
-    for resource, amount in action.costs:
+    for resource, amount in costs:
         engine._spend_resource(actor, resource, amount, action.source_definition_id)
     run_effects(replace(ctx, action=action, typed=action.parameters["typed"]), action.parameters["typed"]["effects"])
 
@@ -916,9 +1002,85 @@ def move_zone(ctx: Any, eff: dict[str, Any]) -> None:
     republish(engine, zone, ctx.source)
 
 
+def free_feet(ctx: Any, eff: dict[str, Any]) -> None:
+    """How much of this turn's movement provokes no Opportunity Attacks (``quiet``) or ignores difficult terrain (``smooth``)."""
+    flags = (ctx.target or ctx.actor).turn_flags
+    for key, flag in (("quiet", "oa_free_ft"), ("smooth", "ignore_difficult_ft")):
+        if eff.get(key):
+            flags[flag] = int(flags.get(flag) or 0) + eff[key]
+
+
+def anchor_area(ctx: Any, eff: dict[str, Any]) -> None:
+    """One of the user's own areas of this name now rides with the user."""
+    from . import zones
+    from .needle import CHOICE, ask, checkpoint_id
+
+    engine, actor = ctx.engine, ctx.actor
+    rows = {zone.zone_id: zone for zone in zones.owned(engine, actor, eff["area"]) if zone.trigger_profile.get("anchor_id") != actor.entity_id}
+    picked = ask(engine, ctx.intent, checkpoint_id(engine, "anchor_area", actor.entity_id), actor, CHOICE + "anchor_area", sorted(rows),
+                 labels={key: f"{zone.trigger_profile.get('name')} at ({zone.center.x}, {zone.center.y})" for key, zone in rows.items()},
+                 prompt=f"{ctx.action.display_name}: choose the area that moves with you") if len(rows) > 1 else list(rows)
+    if not picked:
+        ctx.rider(f"No {eff['area']} of yours to carry.")
+        return
+    zone = rows[picked[0]]
+    zone.trigger_profile["anchor_id"] = actor.entity_id
+    _recenter(engine, zone, actor.position)
+    republish(engine, zone, ctx.source)
+
+
+def _spaces(ctx: Any, eff: dict[str, Any]) -> list[Any]:
+    """The user's own small areas of this name (its Lattice Spaces, never the Domain that counts as them)."""
+    from . import zones
+
+    return [zone for zone in zones.owned(ctx.engine, ctx.actor, eff["area"]) if int(zone.trigger_profile.get("size_ft") or 5) <= 5]
+
+
+def end_space(ctx: Any, eff: dict[str, Any]) -> None:
+    """The user's own area of this name nearest to the target, in or beside its space, ends."""
+    from . import zones
+
+    from .event_filters import touches
+
+    who = ctx.target or ctx.actor
+    near = [zone for zone in _spaces(ctx, eff) if touches(ctx.engine, who, [zone])]
+    if near:
+        zones.remove(ctx.engine, min(near, key=lambda zone: ctx.engine.grid.distance_ft(zone.center, who.position)), "SHATTERED")
+
+
+def slide_spaces(ctx: Any, eff: dict[str, Any]) -> None:
+    """The user's own small areas of this name in range all slide the way that takes the nearest one to the aimed square;
+    ``effects`` meet each foe one slides onto."""
+    from dataclasses import replace
+    from . import zones
+    from .typed_executor import run_effects
+
+    engine, aim, met = ctx.engine, getattr(ctx.intent, "destination", None), {}
+    mine = [zone for zone in _spaces(ctx, eff) if engine.grid.distance_ft(ctx.actor.position, zone.center) <= int(ctx.action.range_ft or 0)]
+    if aim is None or not mine:
+        return
+    first = min(mine, key=lambda zone: engine.grid.distance_ft(zone.center, aim)).center
+    way = [(there > here) - (there < here) for here, there in ((first.x, aim.x), (first.y, aim.y))]
+    for zone in mine:
+        before, cell = set(zone.affected_cells), zone.center
+        for _ in range(int(eff["distance_ft"]) // engine.grid.square_size_ft):
+            nxt = cell.model_copy(update={"x": cell.x + way[0], "y": cell.y + way[1]})
+            if not engine.grid.in_bounds((nxt.x, nxt.y)):
+                break
+            cell = nxt
+        zone.center = cell
+        zone.affected_cells = zones._cells(engine, cell, zone.trigger_profile)
+        republish(engine, zone, ctx.source)
+        for other in engine.state.actors.values():
+            if other.active and other.team_id != ctx.actor.team_id and (set(engine._actor_cells(other)) & {(c.x, c.y) for c in set(zone.affected_cells) - before}):
+                met.setdefault(other.entity_id, other)
+    for other in met.values():
+        run_effects(replace(ctx, targets=[other], target=other), eff.get("effects") or [])
+
+
 def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
     """The creature's ability check with a skill against the area maker's Cultivation Save DC (Shadow Slick: "a Dexterity
-    (Acrobatics) check"); ``on_fail`` runs on it when it fails. Every actual
+    (Acrobatics) check"); ``on_fail`` or ``on_success`` runs on it. Every actual
     check publishes its ability/skill in the native d20 scope, even without a
     tool, so finalized next-check riders can consume the roll they modify."""
     from dataclasses import replace
@@ -953,7 +1115,8 @@ def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
     scope = ctx.engine.d20_scope({'kind': 'check', 'actor_id': creature.entity_id,
             'target_id': creature.entity_id, 'source_id': ctx.source,
             'reason': reason, 'skill': skill_name, 'ability': ability, 'dc': dc,
-            'used_tool': used_tool})
+            'used_tool': used_tool,
+            'named': [row['condition'] for row in eff.get('on_fail') or [] if row.get('type') == 'condition']})
     with scope:
         roll = ctx.engine.roller.d20(modifier=bonus, actor_id=creature.entity_id, reason=reason,
                                      mode=mode)
@@ -965,13 +1128,23 @@ def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
     ctx.engine._append_event("CHECK_ROLLED", ctx.source, actor_id=creature.entity_id, target_ids=(creature.entity_id,),
                              payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": not failed, "skill": eff.get("skill"),
                                       **({"check_metadata": ctx.check_metadata} if ctx.check_metadata else {})})
-    if failed:
-        from . import typed_executor
+    from . import typed_executor
 
-        typed_executor.run_effects(ctx, [dict(row) for row in eff.get("on_fail") or []])
+    typed_executor.run_effects(ctx, [dict(row) for row in eff.get("on_fail" if failed else "on_success") or []])
+
+
+def damage_cut(ctx: Any, eff: dict[str, Any]) -> None:
+    """A "damage_modifier" inside an answer to damage ("make an attack; on a hit, reduce the damage by ..."): that much
+    comes off the damage being answered. One that stands on its own is read before the answer runs (typed_reactions)."""
+    from .typed_reactions import _generic_amount
+
+    ctx.engine._damage_cut = getattr(ctx.engine, "_damage_cut", 0) + _generic_amount(ctx.engine, ctx.actor, ctx.typed, eff)
 
 
 EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
+    "open_far_end": portals.open_far_end,
+    "through_portal": portals.through,
+    "damage_modifier": damage_cut,
     "prepare_attack": prepared_attack.prepare,
     "prepared_riders": prepared_attack.run_held,
     "regain_reaction": prepared_attack.regain_reaction,
@@ -987,7 +1160,11 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "if_approached": movement_history.if_approached,
     "held_at_distance": movement_steps.held_at_distance,
     "suppress_area": area_safety.suppress_area,
+    "unweave_patterns": area_safety.unweave_patterns,
     "suppress_area_apply": area_safety.suppress_area_apply,
+    "suppress_area_damage": area_safety.suppress_area_damage,
+    "overdraw_rule": lambda ctx, effect: None,  # read by unmaking when the owner Overdraws
+    "ruin_backlash": lambda ctx, effect: unmaking.backlash(ctx.engine, ctx.actor, ctx.source),
     "end_areas": area_safety.end_areas,
     "periodic_damage_state": gate2_engine.periodic_damage_state,
     "move_typed_area": gate2_engine.move_typed_area,
@@ -1013,6 +1190,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "contest_against": ability_checks.contest_against,
     "if_creature_kind": creature_types.if_creature_kind,
     "creature_passage": creature_passage.start,
+    "cling": creature_attachment.cling,
     "cultivation_limit": technique_interception.apply_limit,
     "d20_floor": roll_checkpoints.grant,
     "declare_damage_type": damage_declaration.declare,
@@ -1025,6 +1203,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "wall_point": docket_walls.wall_point,
     "wall_clear": docket_walls.wall_clear,
     "wall_attack": docket_walls.wall_attack,
+    "interpose": docket_walls.interpose,
     "choose_effects": effect_choose_from.choose_from,
     "chosen_weapon": chosen_weapon,
     "deny_effects": effect_eligibility.apply,
@@ -1073,17 +1252,22 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "held_defense": roll_modifiers.hold_defense,
     "damage_reduction": roll_modifiers.hold_defense,
     "prepare_next_jump": flight.grant,
+    "anchor_area": anchor_area,
+    "end_space": end_space,
+    "slide_spaces": slide_spaces,
+    "free_feet": free_feet,
     "displace_object": object_placement.displace_object,
     "inspect_object": object_interaction.inspect,
+    "read_creature": information_results.read_creature,
     "remove_object_affliction": object_interaction.cleanse,
     "object_mark": objects.object_mark,
-    "object_damage_bonus": objects.object_damage_bonus,
     "object_attack": objects.object_attack,
     "object_damage": objects.object_damage,
     "ongoing": save_context.apply_ongoing,
     "if_missed_by": if_missed_by,
     "if_failed_by": if_failed_by,
     "if_size_at_most": if_size_at_most,
+    "if_lower_cl": if_lower_cl,
     "if_size_larger": if_size_larger,
     "if_on_difficult_ground": if_on_difficult_ground,
     "if_dropped_by_attack": if_dropped_by_attack,
@@ -1095,16 +1279,26 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "path_next_unarmed_damage": path_numbers.next_unarmed_damage,
     "path_results": path_numbers.choose_results,
     "pending_technique_result": pending_technique.apply,
+    "lessen_technique": pending_technique.lessen,
+    "end_concentration": lambda ctx, effect: ctx.engine._end_concentration(ctx.actor, "ENDED"),  # its own, let go on purpose
     "persist_without_concentration": persist,
     "piercing_area": piercing_area,
     "shatter_barriers": zones.shatter_barriers,
     "origin_choice": origin_choice,
+    "maximize": maximize,
     "use_now": use_now,
     "soft_fall": falling.soft_fall,
     "swap_places": swap_places,
+    "bearer_action": lambda ctx, row: None,  # a button on whoever bears the blessing: combat/blessings.py
+    "release": blessings.release,
+    "spring_trap": traps.spring,
+    "rig_trap": traps.rig,
+    "set_traps": traps.set_several,
+    "copy_trap": traps.copy_beside,
     "on_summon": on_summon,
     "spend_pool_scaled": resource_costs.spend_pool_scaled,
     "light": light_sources.light_effect,
+    "put_out_lights": light_sources.put_out_lights,
     "printed_light_toggle": light_sources.state_light_toggle,
     "cannot_stand": posture.cannot_stand,
     "if_near_protected": typed_executor.if_near_protected,
@@ -1137,6 +1331,9 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "singleton_benefit": on_hit_data.singleton_benefit,
     "replace_owned_zones": on_hit_data.replace_owned_zones,
     "veil_zone": terrain_patches.veil_zone,
+    "change_ground": terrain_patches.change_ground,
+    "ground_trail": terrain_patches.ground_trail,
+    "move_ground": terrain_patches.move_ground,
     "rename_zone": on_hit_data.rename_zone,
     "expose": on_hit_data.expose,
     "aspect_check": on_hit_data.aspect_check,
@@ -1155,6 +1352,10 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "check_against": ability_checks.check_against,
     "contextual_check": ability_checks.contextual_check,
     "transfer_object": carry.transfer_object,
+    "pick_object": theft.pick_object,
+    "take_object": theft.take_object,
+    "drop_object": theft.drop_object,
+    "plant_object": theft.plant_object,
     "second_attack": second_attack,
     "pull_self": granted_movement.pull_self,
     "shield_equip": armour.equip,
@@ -1166,10 +1367,13 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "lose_concentration": speech.lose_concentration,
     "concentration_save": speech.concentration_save,
     "state": typed_executor.state,
+    "prolong": typed_executor.prolong,
     "if_state": typed_executor.if_state,
     "if_moved": typed_executor.if_moved,
     "if_aspect": typed_executor.if_aspect,
+    "fades": effect_endings.fades,
     "stop_movement": movement_steps.stop_movement,
+    "loop_back": movement_steps.loop_back,
     "surface_translation": spatial_areas.move_surface,
     "move_zone": move_zone,
     "skill_check": skill_check,
@@ -1183,6 +1387,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "choose_willing": targeting.choose_willing,
     "optional_recipient": targeting.optional_recipient,
     "target_reaction": target_reaction,
+    "basic_action": basic_action,
     "stand_up": stand_up,
     "granted_weapon_attack": granted_weapon_attack,
     "recovery_bonus": recovery_admission.bonus,
@@ -1190,13 +1395,18 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
 }
 
 HARMFUL: dict[str, bool] = {
+    "open_far_end": False,
+    "through_portal": False,
     "soft_fall": False,
+    "anchor_area": False,
+    "end_space": False,
+    "slide_spaces": True,
+    "free_feet": False,
     "cultivation_limit": True,
     "declare_damage_type": False,
     "essence_profile": False,
     "restore_essence": False,
     "object_mark": True,
-    "object_damage_bonus": True,
     "contextual_check": False,
     "help_advantage": False,
     "surface_translation": False,

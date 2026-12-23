@@ -229,8 +229,10 @@ def opportunity_attack_mode_against_target(ctx: Any, target: Any) -> str | None:
     """Read-only: the mode a "target" condition on the attacked creature gives the Opportunity Attack made against it."""
     if target is None or not _in_opportunity_attack_window(ctx.engine, ctx.actor.entity_id):
         return None
-    return next((rule["mode"] for _held, rule in _held_rules(target, TARGET)
-                 if rule.get("mode") in ("ADVANTAGE", "DISADVANTAGE")), None)
+    from .event_filters import walked_ft
+
+    return next((rule["mode"] for _held, rule in _held_rules(target, TARGET) if rule.get("mode") in ("ADVANTAGE", "DISADVANTAGE")
+                 and (not rule.get("after_moving_ft") or walked_ft(ctx.engine, target) >= rule["after_moving_ft"])), None)
 
 
 def _spend(creature: Any, engine: Any, side: str) -> None:

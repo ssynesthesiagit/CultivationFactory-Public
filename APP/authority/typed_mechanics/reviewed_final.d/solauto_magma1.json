@@ -29,7 +29,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:110",
        "origin": "model_v2"
       },
       {
@@ -51,11 +50,15 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:110",
        "origin": "model_v2"
       }
      ],
      "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "until_cleared": true
     }
    ],
    "activation": {
@@ -70,23 +73,26 @@
    },
    "area": {
     "centered_on_self": false,
+    "shape": "sphere",
+    "size_ft": 30,
     "printed_recipient_seal": {
-     "chosen": false,
-     "cues": {
-      "allies": false,
-      "choice": false,
-      "enemy": false,
-      "in_area": true,
-      "self": false
-     },
      "inclusive": false,
      "other_creatures": false,
+     "chosen": false,
      "payload_scopes": {
-      "0c34f0d0ffc2c7f4488b1cba48cd59b3716c16794c0000e60d675db334333d6d": "hostile"
+      "0db3495cc3619b0fe6ead94c5525a715fe82663080c2c10bc5066d431cdd73cf": "hostile"
+     },
+     "cues": {
+      "enemy": false,
+      "allies": false,
+      "choice": false,
+      "in_area": false,
+      "self": false
      }
     },
-    "shape": "sphere",
-    "size_ft": 30
+    "terrain": [
+     "molten terrain"
+    ]
    },
    "cost": [
     [
@@ -102,7 +108,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.magma.volcanic_smoke_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
    "text_sha256": "45dbc057fd8b77f25ec6405a4a1f3f664ecdd0779b0385b4abc24f67f932fbda",
@@ -182,7 +189,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

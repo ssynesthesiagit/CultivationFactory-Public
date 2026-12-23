@@ -15,7 +15,12 @@
     "group": "Modulation",
     "precondition": "",
     "extra_cp": 1,
-    "effects": [],
+    "effects": [
+     {
+      "type": "rider_choose_area_recipients",
+      "spare": "key"
+     }
+    ],
     "any_aspect": true,
     "target_requires": {
      "has_area": true
@@ -42,7 +47,25 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.qiweaving.foundation_weave_arts#borrowed_modulation"
+     ],
+     "options": [
+      {
+       "label": "Gentle Modulation",
+       "effects": [
+        {
+         "type": "rider_choose_area_recipients",
+         "spare": "key"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

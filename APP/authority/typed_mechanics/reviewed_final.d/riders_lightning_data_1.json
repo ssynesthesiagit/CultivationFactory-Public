@@ -90,23 +90,15 @@
    "text_sha256": "b38405db6a8ce8786859942fca3f3c30cdaa3788a85019d0442138d98766309a",
    "effects": [],
    "activation": {
-    "economy": "reaction",
+    "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "Initiative or hostile ambush",
-    "trigger_events": [
-     {
-      "kind": "initiative"
-     }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
+    "trigger": "You roll Initiative",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "initiative"
     }
    },
    "cost": [
@@ -123,11 +115,595 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Lightning Lash: Charge",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "this Lightning Lash",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_removed"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 60,
+       "choice_name": "Lightning Lash: whom",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "object_target": "unattended",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "flat": 0,
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "lightning"
+           ],
+           "duration": "instant",
+           "origin": "structure",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             20,
+             4,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "choose_effects",
+           "name": "Lightning Lash",
+           "result": "hit",
+           "count": 1,
+           "options": [
+            {
+             "label": "Gain 1 Charge",
+             "effects": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "flat": 1,
+               "resource_id": "resource:named.thunder_charge",
+               "duration": "instant"
+              }
+             ]
+            },
+            {
+             "label": "Conductive until the end of your next turn",
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Conductive",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_end_of_your_next_turn"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "choose_effects",
+           "name": "Arc",
+           "result": "hit",
+           "count": 1,
+           "allow_decline": true,
+           "options": [
+            {
+             "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+             "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+             "costs": [
+              [
+               "resource:named.thunder_charge",
+               1
+              ]
+             ],
+             "effects": [
+              {
+               "type": "extra_targets",
+               "count": 1,
+               "who": "hostile",
+               "exclude_first": true,
+               "range_from_user": false,
+               "within_ft_of_first": 10,
+               "within_ft_of_first_by_cl": [
+                [
+                 1,
+                 4,
+                 10
+                ],
+                [
+                 5,
+                 9,
+                 15
+                ],
+                [
+                 10,
+                 14,
+                 20
+                ],
+                [
+                 15,
+                 20,
+                 30
+                ]
+               ],
+               "prefer": "all_hostile",
+               "effects": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "damage_types": [
+                  "lightning"
+                 ],
+                 "formula": "pb"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_miss": [],
+         "origin": "structure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Lightning Lash: Jolt",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "this Lightning Lash",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_removed"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 60,
+       "choice_name": "Lightning Lash: whom",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "object_target": "unattended",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "flat": 0,
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "lightning"
+           ],
+           "duration": "instant",
+           "origin": "structure",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             20,
+             4,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "choose_effects",
+           "name": "Arc",
+           "result": "hit",
+           "count": 1,
+           "allow_decline": true,
+           "options": [
+            {
+             "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+             "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+             "costs": [
+              [
+               "resource:named.thunder_charge",
+               1
+              ]
+             ],
+             "effects": [
+              {
+               "type": "extra_targets",
+               "count": 1,
+               "who": "hostile",
+               "exclude_first": true,
+               "range_from_user": false,
+               "within_ft_of_first": 10,
+               "within_ft_of_first_by_cl": [
+                [
+                 1,
+                 4,
+                 10
+                ],
+                [
+                 5,
+                 9,
+                 15
+                ],
+                [
+                 10,
+                 14,
+                 20
+                ],
+                [
+                 15,
+                 20,
+                 30
+                ]
+               ],
+               "prefer": "all_hostile",
+               "effects": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "damage_types": [
+                  "lightning"
+                 ],
+                 "formula": "pb"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_miss": [],
+         "origin": "structure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Lightning Lash: Flash",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "this Lightning Lash",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_removed"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 60,
+       "choice_name": "Lightning Lash: whom",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "object_target": "unattended",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "flat": 0,
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "lightning"
+           ],
+           "duration": "instant",
+           "origin": "structure",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             20,
+             4,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "choose_effects",
+           "name": "Arc",
+           "result": "hit",
+           "count": 1,
+           "allow_decline": true,
+           "options": [
+            {
+             "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+             "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+             "costs": [
+              [
+               "resource:named.thunder_charge",
+               1
+              ]
+             ],
+             "effects": [
+              {
+               "type": "extra_targets",
+               "count": 1,
+               "who": "hostile",
+               "exclude_first": true,
+               "range_from_user": false,
+               "within_ft_of_first": 10,
+               "within_ft_of_first_by_cl": [
+                [
+                 1,
+                 4,
+                 10
+                ],
+                [
+                 5,
+                 9,
+                 15
+                ],
+                [
+                 10,
+                 14,
+                 20
+                ],
+                [
+                 15,
+                 20,
+                 30
+                ]
+               ],
+               "prefer": "all_hostile",
+               "effects": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "damage_types": [
+                  "lightning"
+                 ],
+                 "formula": "pb"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_miss": [],
+         "origin": "structure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Lightning Lash: Arc",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "this Lightning Lash",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_removed"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 60,
+       "choice_name": "Lightning Lash: whom",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "object_target": "unattended",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "flat": 0,
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "lightning"
+           ],
+           "duration": "instant",
+           "origin": "structure",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             20,
+             4,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "choose_effects",
+           "name": "Arc",
+           "result": "hit",
+           "count": 1,
+           "allow_decline": true,
+           "options": [
+            {
+             "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+             "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+             "costs": [
+              [
+               "resource:named.thunder_charge",
+               1
+              ]
+             ],
+             "effects": [
+              {
+               "type": "extra_targets",
+               "count": 1,
+               "who": "hostile",
+               "exclude_first": true,
+               "range_from_user": false,
+               "within_ft_of_first": 10,
+               "within_ft_of_first_by_cl": [
+                [
+                 1,
+                 4,
+                 10
+                ],
+                [
+                 5,
+                 9,
+                 15
+                ],
+                [
+                 10,
+                 14,
+                 20
+                ],
+                [
+                 15,
+                 20,
+                 30
+                ]
+               ],
+               "prefer": "all_hostile",
+               "effects": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "damage_types": [
+                  "lightning"
+                 ],
+                 "formula": "pb"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_miss": [],
+         "origin": "structure"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#formation_splitting_bolt": {
    "text_sha256": "f86fcd9c3ba404612f1eb816438589c90c4dee05dc6a026a56a502d4aa271edf",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "effects": [
     {
      "type": "save",
@@ -201,6 +777,17 @@
        "formation_anchor"
       ]
      ]
+    },
+    {
+     "type": "end_areas",
+     "kinds": [
+      "any"
+     ],
+     "hostile": true,
+     "spares_secret": true,
+     "check": {
+      "name": "Cultivation Check"
+     }
     }
    ],
    "activation": {

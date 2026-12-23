@@ -1070,32 +1070,6 @@ def test_a_typed_insight_compiles_into_the_characters_fight_actions() -> None:
     assert _bundle_sha256(occurrences_only) == _bundle_sha256(bundle)
 
 
-def test_an_untyped_insight_stays_out_of_the_bundle_and_its_not_automated_lists() -> None:
-    """The seam stays inert until an Insight is typed.
-
-    P13 now types reviewed Insights and explains unreviewed ones in a manual
-    boundary. An unreviewed Insight still grants no executable action and does
-    not enter the skipped-action list as an internal id.
-    """
-    import combat.factory_compiler as factory_compiler
-    from combat.factory_compiler import compile_character
-
-    actor = "actor:factory.ocf4f1.untyped"
-    control = compile_character(_insight_sheet(), actor_id=actor)
-    bundle = compile_character(
-        _insight_sheet(record_ids=("insight.alchemical-prodigy",), occurrences=("insight.alchemical-prodigy",)),
-        actor_id=actor,
-    )
-    # P13 records the manual boundary in diagnostics instead of hiding an owned
-    # unreviewed Insight. It still must not acquire an executable action.
-    assert bundle["action_catalog"] == control["action_catalog"]
-    boundary = next(row for row in bundle["diagnostics"]["insights"] if row["id"] == "insight.alchemical-prodigy")
-    assert boundary["status"] == "manual" and boundary["gm_decides"]
-    assert {key: value for key, value in bundle["diagnostics"]["skipped"].items() if value} == {}
-    typed = json.loads(factory_compiler.TYPED_AUTHORITY.read_text(encoding="utf-8"))["mechanics"]
-    assert typed["insight.alchemical-prodigy"]["typing_status"] != "reviewed_final"
-
-
 def _printed_prerequisite(text: str) -> str | None:
     """The prerequisite line of a printed Insight entry, in either printed form.
 

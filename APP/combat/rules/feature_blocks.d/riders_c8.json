@@ -7,7 +7,8 @@
      "kind": "speed_bonus",
      "ft": 10
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.sacral_soul_gate": {
    "block": "d20_rewrite",
@@ -29,9 +30,22 @@
       }
      ],
      "reaction": true,
-     "limit": "round"
+     "limit": "round",
+     "then": {
+      "success": [
+       {
+        "type": "mark",
+        "mark": "Resonance",
+        "applies_to": "self",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     }
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.solar_soul_gate": {
    "block": "defense",

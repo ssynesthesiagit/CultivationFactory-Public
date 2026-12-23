@@ -117,7 +117,7 @@ def test_myriad_venom_sovereign_spends_ten_qi_when_it_is_actually_used():
     assert engine.state.actors[ME].resources[RESOURCE_IDS["qi"]] == 0
     assert [(e.payload.get("resource_id"), e.payload.get("amount")) for e in events
             if e.event_type == "RESOURCE_SPENT"] == [
-                (RESOURCE_IDS["qi"], 10), (f"resource:uses.{button.source_definition_id}", 1)]
+                (RESOURCE_IDS["qi"], 10), (f"resource:uses.{button.source_definition_id.split('#')[0]}", 1)]
     assert not engine.state.actors[ME].action_available, "using the action should spend the action itself"
 
 

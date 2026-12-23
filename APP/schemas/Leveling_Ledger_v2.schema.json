@@ -1183,6 +1183,7 @@
                 "method_delta",
                 "foundation_delta",
                 "equipment_delta",
+                "insight_delta",
                 "maximum",
                 "current_before",
                 "current_after",
@@ -1204,6 +1205,9 @@
                   "type": "integer"
                 },
                 "equipment_delta": {
+                  "type": "integer"
+                },
+                "insight_delta": {
                   "type": "integer"
                 },
                 "maximum": {

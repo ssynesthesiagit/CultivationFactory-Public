@@ -26,6 +26,7 @@ from character_builder.service import CharacterBuilderService, POINT_BUY_BUDGET,
 from stage2 import ability_changes
 from stage2.ability_changes import ability_change_rule, published_path_records, published_records
 from stage2.formulas import evaluate_formula
+from stage2.insight_authority import insight_resources
 from projector import path_feature_statistics
 
 from .ability_scores import ABILITIES, base_scores as current_scores, score_modifier as ability_modifier
@@ -208,6 +209,7 @@ def _published_formulas() -> dict[str, dict[str, Any]]:
                 visit(child)
     visit(published_records())
     visit(published_path_records())
+    visit(insight_resources())
     return found
 
 

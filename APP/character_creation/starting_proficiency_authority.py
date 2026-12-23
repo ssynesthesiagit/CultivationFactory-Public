@@ -182,7 +182,7 @@ def _load_tool_registry() -> dict[str, Any] | None:
             or not isinstance(spec, dict)
             or not isinstance(spec.get("offered_display_names"), list)
             or not spec["offered_display_names"]
-            or any(not _nonempty_string(name) or name not in _LANGUAGE_DISPLAYS for name in spec["offered_display_names"])
+            or any(not _nonempty_string(name) for name in spec["offered_display_names"])
             or len(set(spec["offered_display_names"])) != len(spec["offered_display_names"])
             or not isinstance(spec.get("printed_in"), list)
             or not spec["printed_in"]
@@ -508,7 +508,7 @@ def background_starting_proficiency_unresolved_reason(
         or len(set(fixed_tools)) != len(fixed_tools)
     ):
         return "fixed_tools_invalid"
-    if type(language_count) is not int or language_count < 0 or language_count > 1:
+    if type(language_count) is not int or language_count < 0:
         return "language_choice_count_unsupported"
     source = background.get("source")
     if not isinstance(source, dict) or not _nonempty_string(source.get("path")):
@@ -623,30 +623,14 @@ def _origin_entry(origin_id: str, row: Any) -> dict[str, Any] | None:
     ]
     if identities and any(value != origin_id for value in identities):
         return None
-    # Printed Origin grammar: "You gain proficiency in A, B, or C. If you
-    # already have proficiency in the chosen skill, gain expertise in it."
-    # Variants in the source: an Oxford comma before "or" (which leaves an
-    # empty item after splitting), "the chosen option" instead of "the chosen
-    # skill", and a single fixed skill that names itself in the second
-    # sentence ("... proficiency in Intimidation, gain expertise in it").
-    # Every option must be a skill or a registry tool ("the chosen tool" is
-    # the printed wording of tool-only Origins); language and trade options
-    # are left unresolved until the campaign publishes those lists.
-    grammar = re.compile(
-        r"^You gain proficiency in (.+?)\. "
-        r"If you already have proficiency in (the chosen skill|the chosen option|the chosen tool|.+?), gain expertise in it\.$"
-    )
+    # Printed line: "**Proficiency:** A, B, or C." A pick the character already has becomes expertise (the chapter's
+    # Skill / Tool Rule). Every option is a skill, a registry tool or trade, or a language.
     matches: list[tuple[str, list[str], dict[str, str], dict[str, list[str]]]] = []
     for text in _origin_texts(row):
-        match = grammar.fullmatch(text)
-        if match is None:
+        printed = re.match(r"\*\*Proficiency:\*\* (.+?)\.(?: |$)", text)
+        if printed is None:
             continue
-        values = _split_origin_options(match.group(1))
-        repeated = match.group(2)
-        if repeated not in ("the chosen skill", "the chosen option", "the chosen tool") and (len(values) != 1 or repeated != values[0]):
-            continue
-        if not values or len(set(values)) != len(values):
-            continue
+        text, values = printed.group(0).strip(), _split_origin_options(printed.group(1))
         resolved = _resolve_origin_options(values)
         if resolved is None:
             continue
@@ -970,7 +954,6 @@ def _validate_contract_entry(
             or not _safe_string_list(fixed_tools)
             or type(language_count) is not int
             or language_count < 0
-            or language_count > 1
             or not isinstance(entry.get("source"), dict)
             or not _nonempty_string(entry["source"].get("path"))
         ):
@@ -1177,7 +1160,7 @@ def _valid_origin_tool_typing(entry: dict[str, Any], allowed: list[str]) -> bool
         if (
             not _nonempty_string(phrase)
             or not _safe_string_list(names, allow_empty=False)
-            or any(name not in _LANGUAGE_DISPLAYS or kinds.get(name) != "language" for name in names)
+            or any(kinds.get(name) != "language" for name in names)
         ):
             return False
         if same_registry:

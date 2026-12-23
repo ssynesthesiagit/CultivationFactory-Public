@@ -23,7 +23,6 @@
      "distance_ft": 60,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:232",
      "origin": "model_v2",
      "triggers": [
       {
@@ -61,7 +60,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:232",
            "origin": "model_v2"
           },
           {
@@ -75,7 +73,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:232",
            "origin": "model_v2"
           }
          ],
@@ -91,12 +88,10 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:232",
            "origin": "model_v2"
           }
          ],
-         "origin": "model_v2",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:232"
+         "origin": "model_v2"
         }
        ]
       }
@@ -129,7 +124,7 @@
         "no_dash": true,
         "temp_hp_denied": true,
         "concentration_mode": "DISADVANTAGE",
-        "healing_minus_source_pb": true
+        "healing_minus_source_pb": 2
        }
       }
      ],
@@ -343,6 +338,61 @@
    "effects": [
     {
      "type": "summon"
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "watcher": "any_creature",
+     "own_summon": "ash_clone",
+     "effects": [
+      {
+       "type": "terrain_patch",
+       "applies_to": "target",
+       "name": "Final Collapse",
+       "terrain": "ash terrain",
+       "radius_ft": 15,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "extra_targets",
+       "who": "any",
+       "count": "any",
+       "within_ft_of_first": 15,
+       "exclude_first": true,
+       "sight": false,
+       "choose": false,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "damage_types": [
+            "fire",
+            "necrotic"
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -370,7 +420,7 @@
     "kind": "minutes"
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ash.ash_form": {
    "text_sha256": "4147c415f5143db993c0edc08ccdecb7beac55c7a312689696fee1370cdd30b3",
@@ -404,8 +454,53 @@
        ]
       },
       "label": "Fly 40 feet and Hover; Resistance to Bludgeoning, Piercing, Slashing, Fire and Necrotic damage"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:143"
+     }
+    },
+    {
+     "type": "creature_passage",
+     "applies_to": "self",
+     "no_oa": false,
+     "duration": "concentration"
+    },
+    {
+     "type": "state",
+     "name": "ash_form",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "on_event",
+     "event": "passed_through",
+     "by": "self",
+     "on": "enemy",
+     "limit": "once_per_turn",
+     "while": "ash_form",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "damage_types": [
+        "fire",
+        "necrotic"
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Ashen Brand",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       },
+       "rule": {
+        "temp_hp_denied": true,
+        "suppress_hide": true
+       }
+      }
+     ]
     }
    ],
    "activation": {
@@ -428,7 +523,8 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "min_cl": 5
+   "min_cl": 5,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ash.ash_sovereign_incarnation": {
    "text_sha256": "4e9aceb68a3477c5a359135056810ffbc5f4c778a7255ddd6d64d8b582e48970",
@@ -536,59 +632,15 @@
       "thunder"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "creature_passage",
+     "applies_to": "self",
+     "no_oa": false,
+     "duration": "one_minute"
     }
    ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "dice": {
-       "bonus": null,
-       "bonus_formula": null,
-       "count": 6,
-       "count_formula": null,
-       "sides": 10
-      },
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "damage"
-     },
-     {
-      "ability": "none",
-      "applies_to": "self",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 60,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:223",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "origin": "model_v2",
-      "type": "teleport"
-     }
-    ],
-    "group": "",
-    "limit": "once_per_turn",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Cinder Brand",
-     "Ashen Step"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,

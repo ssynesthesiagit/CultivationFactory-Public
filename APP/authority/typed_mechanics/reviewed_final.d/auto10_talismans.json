@@ -4,13 +4,20 @@
  "mechanics": {
   "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#featherfall_talisman": {
    "text_sha256": "878268e6e2c37f5e3755afbbdfcaa82f6e936beb189844ff5e27d4deeed35e81",
-   "effects": [],
+   "effects": [
+    {
+     "type": "soft_fall",
+     "duration": {
+      "kind": "until_end_of_turn"
+     }
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "when the bearer or a creature within 30 feet begins falling",
+    "trigger": "When the bearer or a creature within 30 feet begins falling",
     "trigger_events": [],
     "trigger_qualifiers": {
      "includes_self": false,
@@ -20,19 +27,40 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
+    },
+    "trigger_reading": {
+     "kind": "starts_falling",
+     "includes_self": true,
+     "range_ft": 30
     }
    },
    "range": {
     "feet": 30,
     "kind": "feet"
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "prepared_talisman",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "sketched_talisman",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "target": {
+    "kind": "any_creature"
+   }
   },
   "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#talisman_recall": {
    "text_sha256": "4406de7758f768afe214649e5f5c6857739aae56ffb414f11e63f3eab40ed3f7",
@@ -61,7 +89,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman": {
    "text_sha256": "8a0b50095bcaee7870b7a7d35dc13631ea1a6c6747286807e95a01afce2f0b81",
@@ -121,7 +149,20 @@
     "feet": 5,
     "kind": "touch"
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "prepared_talisman",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "sketched_talisman",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
@@ -132,20 +173,7 @@
   "tianxia.talent.talismans.elemental_talisman_repeatable": {
    "text_sha256": "5463febe2f2bd1c2e9337f25d700269c93706b2ec4169d9f5be8283c042cdaeb",
    "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "compatible Attack formula"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -159,7 +187,75 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "count_formula": null,
+           "sides": 10,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "key_ability_modifier+pb",
+          "damage_types": [
+           "$pick"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "origin": "model_v2",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            10
+           ],
+           [
+            5,
+            10,
+            2,
+            10
+           ],
+           [
+            11,
+            16,
+            3,
+            10
+           ],
+           [
+            17,
+            99,
+            4,
+            10
+           ]
+          ]
+         }
+        ],
+        "on_miss": [],
+        "origin": "model_v2"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#remote_activation": {
    "text_sha256": "718a6a90ee39ced4ae9b6d07bfdd428e4d75ce0d2feaa4ce352986903d107f99",
@@ -177,7 +273,47 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+      "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman",
+      "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+      "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+      "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 60
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#featherfall_talisman"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 60
+      },
+      "activation": {
+       "economy": "reaction",
+       "modifies": null,
+       "trigger": "When the bearer or a creature within 30 feet begins falling",
+       "trigger_reading": {
+        "kind": "starts_falling",
+        "includes_self": true,
+        "range_ft": 60
+       }
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.talismans.talisman_god_body_heavenly_seals#living_scripture_servitor": {
    "text_sha256": "75a2a5d74d25e39542f50430ee158edb1a201d5c2e6dfdd03dac5ee27c077cb0",
@@ -208,34 +344,13 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb": {
    "text_sha256": "1f4106824d4c1f52601db2ce5a64f9e6b7b5a20e3a1dce7fb825272675db8186",
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 6
-     }
-    ]
-   ],
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "creatures_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 20,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:92",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "zone"
-    }
-   ],
+   "cost": null,
+   "effects": [],
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -244,11 +359,10 @@
     "trigger": null
    },
    "range": {
-    "feet": 60,
-    "kind": "feet"
+    "kind": "feet",
+    "feet": 60
    },
    "area": {
-    "centered_on_self": false,
     "shape": "sphere",
     "size_ft": 20
    },
@@ -258,7 +372,123 @@
     "kind": "instant"
    },
    "preparation_time": "10 minutes",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "target": {},
+   "options": [
+    {
+     "label": "Focused: Ember, one more die per extra tag",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 6
+       },
+       {
+        "resource": "prepared_talisman",
+        "amount": 1,
+        "amount_max_formula": "pb",
+        "per_unit": {
+         "count": 1,
+         "sides": 10
+        }
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "fire"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           10,
+           2,
+           10
+          ],
+          [
+           11,
+           16,
+           3,
+           10
+          ],
+          [
+           17,
+           99,
+           4,
+           10
+          ]
+         ]
+        }
+       ],
+       "on_miss": [],
+       "origin": "model_v2",
+       "applies_to": "creatures_in_area"
+      }
+     ]
+    },
+    {
+     "label": "Layered: up to three formulae",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 6
+       },
+       {
+        "resource": "prepared_talisman",
+        "amount": 3
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Layered Bomb",
+       "owned": [
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+        "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+        "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+        "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+       ],
+       "count": 3,
+       "same_for_all": true,
+       "result": "is caught by the bomb",
+       "applies_to": "creatures_in_area"
+      }
+     ]
+    }
+   ]
   },
   "TALISMANS_BASE_READ_THE_SCRIPT": {
    "text_sha256": "960435d7437e430522393a1d3e56adfd9a94d6f8471540c8d088fd35b7708903",

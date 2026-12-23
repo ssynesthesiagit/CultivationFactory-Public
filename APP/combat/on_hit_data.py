@@ -99,7 +99,7 @@ SINGLETON_HP = "singleton_temp_hp:"
 
 
 def resistance_next(ctx: Any, eff: dict[str, Any]) -> None:
-    """Grant self Resistance to one next qualifying damage packet, then consume all types.
+    """Grant the user (or the target) Resistance to one next qualifying damage packet, then consume all types.
 
     Iron-Bone uses this reusable self-buff; other typed self-buffs may use the
     same schema: damage_types plus the ordinary duration/expiry fields, and "from": "target" for only what
@@ -108,17 +108,18 @@ def resistance_next(ctx: Any, eff: dict[str, Any]) -> None:
     typed_reactions weighs them without mutation and consumes the group only
     when a positive matching packet reaches defend, even if Resistance is ignored
     or Immunity prevents damage. Nonmatching/zero packets do not consume it.
-    No owned typed action or non-self effect means no operation. Persistent state
+    No owned typed action means no operation. Persistent state
     contains ordinary string modifiers; no new expiry or hook is introduced.
     """
     from .typed_executor import effect_expiry
 
-    if not ctx.typed.get("source") or eff.get("applies_to") != "self":
+    subject = ctx.actor if eff.get("applies_to") == "self" else ctx.target
+    if not ctx.typed.get("source"):
         return
     for kind in dict.fromkeys(str(k).upper() for k in eff.get("damage_types") or []):
-        ctx.engine._add_modifier(ctx.actor, ctx.source, "damage_resistance_next", "SET", kind,
+        ctx.engine._add_modifier(subject, ctx.source, "damage_resistance_next", "SET", kind,
                                  ctx.target.entity_id if eff.get("from") == "target" else "ALWAYS",
-                                 expires_on=effect_expiry(ctx, eff, ctx.actor))
+                                 expires_on=effect_expiry(ctx, eff, subject))
 
 
 def remove_benefit_condition(engine: Any, actor: Any, condition: Any, reason: str) -> None:
@@ -281,11 +282,17 @@ def renamable_zones(engine: Any, actor: Any, eff: dict[str, Any]) -> list[Any]:
 
 def rename_zone(ctx: Any, eff: dict[str, Any]) -> None:
     """Turn the actor's standing area from the listed abilities into another printed kind of itself: same squares,
-    same remaining duration and Concentration, new name."""
+    same remaining duration and Concentration, new name. ``replaces``: the kinds it counted as and no longer does."""
+    from .zones import _kinds, sync_inside
+
     for zone in renamable_zones(ctx.engine, ctx.actor, eff):
         zone.trigger_profile["name"] = eff["name"]
+        if eff.get("replaces"):
+            zone.trigger_profile["profile"] = {**(zone.trigger_profile.get("profile") or {}), "counts_as": [
+                kind for kind in _kinds(zone.trigger_profile) if kind not in eff["replaces"]]}
         ctx.engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id,
                                  payload={"zone": zone.model_dump(mode="json")})
+    sync_inside(ctx.engine, ctx.source)
 
 
 # ------------------------------------------------------------------------------------------------ the attack's target
@@ -329,17 +336,49 @@ def exposed_bonus(ctx: Any, actor: Any) -> int | None:
 
 
 # ------------------------------------------------------------------------------------------------ aspect_check
-def roll_aspect(ctx: Any, name: str, dc: int) -> Any:
-    """The user's Aspect check (d20 + PB + key modifier), rolled and written to the log; ``total`` decides."""
-    from .roll_checkpoints import floored
-    from .typed_executor import _exhaustion_check_penalty
+def _check_boost(ctx: Any, name: str, boost: dict[str, Any]) -> int:
+    """``boost``: {"plus": 2, "max_formula": "pb"}: each further CP adds this much to the check, up to the most."""
+    from .needle import CHOICE, ask, checkpoint_id
+    from .resource_costs import of
 
-    engine, actor, numbers = ctx.engine, ctx.actor, ctx.numbers or {}
-    bonus = int(numbers.get("pb") or 0) + int(numbers.get("key_mod") or 0) + sum(int(x) for x in (_exhaustion_check_penalty(ctx, actor),) if isinstance(x, int))
-    roll = engine.roll_check(modifier=bonus, actor_id=actor.entity_id, reason=f"CHECK:{ctx.source}:{name}")
+    engine, actor, plus = ctx.engine, ctx.actor, int(boost["plus"])
+    most, pool = int(ctx.numbers.get(boost["max_formula"]) or 0), of(actor, at_least=1)
+    steps = min(-(-most // plus), int(actor.resources.get(pool, 0))) if pool else 0
+    if steps <= 0:
+        return 0
+    labels = {str(cp): f"{cp} CP: +{min(plus * cp, most)}" if cp else "No CP" for cp in range(steps + 1)}
+    paid = int(ask(engine, ctx.intent, checkpoint_id(engine, "check_boost", ctx.source), actor, CHOICE + "check_boost", list(labels),
+                   labels=labels, preferred=["0"], name=ctx.action.display_name, prompt=f"{name}: spend CP to add to the roll?")[0])
+    if paid:
+        engine._spend_resource(actor, pool, paid, ctx.source)
+    return min(plus * paid, most)
+
+
+def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = None, against: Any = None) -> Any:
+    """The user's Aspect check (d20 + PB + key modifier), rolled and written to the log; ``total`` decides. ``check`` adds
+    "advantage", a flat "bonus", "double_pb_from_cl" and "boost"; a condition rule's check_mode and check_bonus name the
+    check they change ({"Qiweaving Check": "pb"})."""
+    from .roll_checkpoints import floored
+    from .typed_executor import _exhaustion_check_penalty, condition_rules
+
+    engine, actor, numbers, check = ctx.engine, ctx.actor, ctx.numbers or {}, check or {}
+    pb = int(numbers.get("pb") or 0)
+    bonus = pb + int(numbers.get("key_mod") or 0) + sum(int(x) for x in (_exhaustion_check_penalty(ctx, actor),) if isinstance(x, int))
+    bonus += int(check.get("bonus") or 0)
+    if check.get("double_pb_from_cl") and int(numbers.get("cl") or 0) >= int(check["double_pb_from_cl"]):
+        bonus += 2 * pb
+    named = [(rule.get("check_bonus") or {}).get(name) for rule in condition_rules(actor, engine=engine)]
+    bonus += sum(pb if value == "pb" else int(value) for value in named if value)
+    if check.get("boost"):
+        bonus += _check_boost(ctx, name, check["boost"])
+    reason = f"CHECK:{ctx.source}:{name}"
+    with engine.d20_scope({"kind": "check", "actor_id": actor.entity_id, "target_id": ctx.target.entity_id if ctx.target else None,
+                           "source_id": ctx.source, "dc": dc, "reason": reason}):
+        roll = engine.roll_check(modifier=bonus, actor_id=actor.entity_id, reason=reason, skill=name,
+                                 modes=("ADVANTAGE",) if check.get("advantage") else ())
     engine._record_roll(roll)
     roll = floored(engine, actor, roll, dc)
-    engine._append_event("CHECK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
+    engine._append_event("CHECK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=((against or actor).entity_id,),
                          payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": roll.total >= dc, "skill": name})
     return roll
 
@@ -365,18 +404,18 @@ def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
                       " has no Cultivation Save DC on the table, so the GM makes this check by hand.")
             return
         dc = int(target_dc)
-    elif eff.get("dc_of") == "gm":
-        # A DC from a number the table does not hold (a creature's Challenge Rating): the GM enters it.
-        from .ability_checks import select_gm_dc
+    elif eff.get("dc_of") == "maker":  # the Save DC of whoever put the named "condition" on the target
+        from .source_expressions import numbers_of
 
-        entered = select_gm_dc(ctx, str(eff.get("dc_text") or eff.get("name") or "Check"))
-        if entered is None:
-            ctx.rider(f"{eff.get('dc_text') or eff.get('name') or 'Check'}: the GM makes this check by hand.")
-            return
-        dc = entered
+        held = next(held for held in ctx.target.conditions.values() if held.condition_id == f"condition:typed.{eff['condition']}")
+        dc = int(numbers_of(engine, engine.state.actors[held.source_actor_id])["save_dc"])
+    elif eff.get("dc_of") == "cr" and ctx.target is not None:  # "DC = 10 + 1/2 CR": a creature built by level has its level as its CR
+        from .source_expressions import numbers_of
+
+        dc = 10 + int(numbers_of(engine, ctx.target).get("cl") or 0) // 2
     else:
         dc = int(eff.get("dc") or 10)
-    roll = roll_aspect(ctx, str(eff.get("name") or "Check"), dc)
+    roll = roll_aspect(ctx, str(eff.get("name") or "Check"), dc, eff.get("check"))
     success = roll.total >= dc
     rows = list(eff.get("on_success" if success else "on_failure") or [])
     if success and roll.total - dc >= 5:

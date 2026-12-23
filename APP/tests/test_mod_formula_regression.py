@@ -3,6 +3,7 @@ hid it by reading every mod: as the key modifier.
 """
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -27,6 +28,6 @@ def test_catalog_damage_dice_keep_key_modifier(row, count, sides, key_mod):
     mechanics = json.loads(path.read_text())["mechanics"]
     dice = mechanics[row]["effects"][0]["on_hit"][0]["dice"]
     assert dice["bonus_formula"] == "key_ability_modifier"
-    ctx = Context(None, None, None, None, {"numbers": {"key_mod": key_mod}}, [])
+    ctx = Context(None, SimpleNamespace(conditions={}), None, None, {"numbers": {"key_mod": key_mod}}, [])
     result = ctx.dice(dice)
     assert (result.count, result.sides, result.modifier) == (count, sides, key_mod)

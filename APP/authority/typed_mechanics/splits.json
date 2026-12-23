@@ -118,6 +118,81 @@
           0,
           1
         ]
+      },
+      {
+        "key": "diminish_aim",
+        "name": "Diminish Aim",
+        "free": true,
+        "once": "round",
+        "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "a72ee94e09b14eaa8146df6b187ef2aaec61674ab4722f3fa63e5ab98213d0a0",
+        "text_lines": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "diminish_step",
+        "name": "Diminish Step",
+        "free": true,
+        "once": "round",
+        "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "31f80b2eee83adfdb7783a95b4286a993081a7d4277d8444f5df398b72985947",
+        "text_lines": [
+          0,
+          3
+        ]
+      },
+      {
+        "key": "diminish_power",
+        "name": "Diminish Power",
+        "free": true,
+        "once": "round",
+        "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "3e6090a853595ea32c3fde2153dfa27cda7d84b6209a19286c0eaddd54f119b4",
+        "text_lines": [
+          0,
+          4
+        ]
+      },
+      {
+        "key": "diminish_recovery",
+        "name": "Diminish Recovery",
+        "free": true,
+        "once": "round",
+        "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "2f9f7ab2d2b500a84dad117e954177295ca058b1b5264c18b3c8a8e329be77ed",
+        "text_lines": [
+          0,
+          5
+        ]
+      },
+      {
+        "key": "diminish_readiness",
+        "name": "Diminish Readiness",
+        "free": true,
+        "once": "round",
+        "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "904b05dfce9e0cbc5a2a6d31ed877e44e36ea2c027512d73a3f4e1731dee49d4",
+        "text_lines": [
+          0,
+          6
+        ]
       }
     ]
   },
@@ -25779,6 +25854,363 @@
           4,
           8
         ]
+      }
+    ]
+  },
+  "tianxia.tradition.spirit.seraphic_molter.feature.first_molt": {
+    "text_sha256": "0abd6e67cd75114a9af89d3393146e36a637478c7388993456063747fbcd55b3",
+    "abilities": [
+      {
+        "key": "glass-eye",
+        "name": "Glass-Eye Sign",
+        "text_lines": [
+          0,
+          4,
+          6
+        ],
+        "text_sha256": "5a0143d79aa73d243200526faabcd7a7577e98775042d99fa381b355c113f288"
+      },
+      {
+        "key": "feather-scar",
+        "name": "Feather-Scar Sign",
+        "text_lines": [
+          0,
+          8,
+          10
+        ],
+        "text_sha256": "03d188ffa77280ac979ddf259adc13e20453a404a3676c1d8cff804bccdbf952"
+      },
+      {
+        "key": "halo-bruise",
+        "name": "Halo-Bruise Sign",
+        "text_lines": [
+          0,
+          12,
+          14
+        ],
+        "text_sha256": "7d179347717bc6d2f8c17e13f031c5ee8c2522c9389e28f66355e4930dd31285"
+      },
+      {
+        "key": "second-voice",
+        "name": "Second-Voice Sign",
+        "text_lines": [
+          0,
+          16,
+          18
+        ],
+        "text_sha256": "3e09312ba45e708fb2f949d2b19898e9eab2ca3ca7a17b5bbf183fe00d21bfe7"
+      },
+      {
+        "key": "many-shadow",
+        "name": "Many-Shadow Sign",
+        "text_lines": [
+          0,
+          20,
+          22
+        ],
+        "text_sha256": "501c34317c68269d0ab853148a1d441907898d44c57e480a9ad861a13ebd8d8c"
+      }
+    ]
+  },
+  "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask": {
+    "text_sha256": "1e868cd7c1685e3e69c314f0d8cd792ca409d301c2a1a750c28b00dc327f7c0f",
+    "abilities": [
+      {
+        "key": "kitsune",
+        "name": "Yokai Mask: Kitsune",
+        "text_lines": [
+          0,
+          14
+        ],
+        "text_sha256": "cf830e321c2018f2442095850fa05e49fa608c4ff7634e0c24d56a2ce0609f55"
+      },
+      {
+        "key": "tengu",
+        "name": "Yokai Mask: Tengu",
+        "text_lines": [
+          0,
+          15
+        ],
+        "text_sha256": "a55238a560e79d6662090dd152437427116c9b6946eaaf293853ab41847951f4"
+      },
+      {
+        "key": "kappa",
+        "name": "Yokai Mask: Kappa",
+        "text_lines": [
+          0,
+          16
+        ],
+        "text_sha256": "19d049b8eb78beaeda84641773c1a68ef3093e84785bbc8f649c87176d1a219a"
+      },
+      {
+        "key": "jorogumo",
+        "name": "Yokai Mask: Jorogumo",
+        "text_lines": [
+          0,
+          17
+        ],
+        "text_sha256": "e8e2cc572ff8fc2eabf9f060bc413ced22c1e84704f4e1c762815715237ccea1"
+      }
+    ]
+  },
+  "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness": {
+    "text_sha256": "9328e44c315cbdbef618ceeeed387421360fad2497c6d5b521d76db7c857cb7d",
+    "reviewer": "claude",
+    "reviewed_on": "2026-12-23",
+    "abilities": [
+      {
+        "key": "creeping_lethargy",
+        "name": "Creeping Lethargy",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "8e357af909b48f3b2839cd7c413e6112fe90604fa11f08eade54db648499c236",
+        "text_lines": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "key": "disorienting_darkness",
+        "name": "Disorienting Darkness",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "829532e65dc6f32921ec659ce7d625849fda675f5fca945f5574d600a3b8ed21",
+        "text_lines": [
+          0,
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  "tianxia.talent.dark.eclipse_of_the_black_sun_midnight": {
+    "text_sha256": "b6315e9dc37276cd426661e7120ac295993ba6c1d1d35f94fa439952148672c3",
+    "reviewer": "claude",
+    "reviewed_on": "2026-12-23",
+    "abilities": [
+      {
+        "key": "eclipse_of_the_black_sun",
+        "name": "Eclipse of the Black Sun",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "a951366e74bf9029856e600e3226d3a297635e3d9827e7ade6df0fe944a888a6",
+        "text_lines": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "key": "midnight",
+        "name": "Midnight",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "963b5a9000816503bba6c03612905ebe6f7eb9da3775959439ab8c6075437016",
+        "text_lines": [
+          0,
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  "tianxia.talent.dark.court_of_endless_night_darkness_domain": {
+    "text_sha256": "144f782220348ba3d7719116e115ca634c19900118b8b5ea6ee556e77441b47b",
+    "reviewer": "claude",
+    "reviewed_on": "2026-12-23",
+    "abilities": [
+      {
+        "key": "domain",
+        "name": "Court of Endless Night",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "5ea671de60055dd07d67fbf40135cba4e086b894a924a595406dd5782c382a7f",
+        "text_lines": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "key": "shadow_step",
+        "name": "Court of Endless Night: shadow step",
+        "effects": [],
+        "riders": [],
+        "automation_coverage": "CORE_WITH_RIDERS",
+        "text_sha256": "212345a2cdcdd083ba8bd1ebc36d0c5d81ec4eabd6a330834ede3714ab76f3f2",
+        "text_lines": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "EARTH_BASE_CORE_EARTH_RESPONSES": {
+    "text_sha256": "16e404992a6c907d5a2a1aa4fb602aa67d24fe2400dc9401a3d06b2b4666f150",
+    "reviewer": "claude",
+    "reviewed_on": "2026-12-23",
+    "abilities": [
+      {
+        "key": "anchor_step",
+        "name": "Anchor Step",
+        "core_rule": "- **Anchor Step**",
+        "text_sha256": "e2a18140b8488b791e33f7cdcf6093c014a389f59db9276d58bcce20ad94fdd4"
+      },
+      {
+        "key": "drag_down",
+        "name": "Drag Down",
+        "core_rule": "- **Drag Down**",
+        "text_sha256": "08a107c43da831e52740081374c7a2bdf1375283d92d8743ccaa1682ac311dd2"
+      },
+      {
+        "key": "raise_the_ridge",
+        "name": "Raise the Ridge",
+        "core_rule": "- **Raise the Ridge**",
+        "text_sha256": "174c7165c9e2342ef336b845526a9c64aa3acfda6526235317378e23612cbe8a"
+      },
+      {
+        "key": "bear_the_blow",
+        "name": "Bear the Blow",
+        "core_rule": "- **Bear the Blow**",
+        "text_sha256": "adc614403244427c095913aa80b90183bcfe415ca47151dbce35b432318dd28f"
+      }
+    ]
+  },
+  "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden": {
+    "text_sha256": "a16a48997537c05507653876ad5d368469d5c8116113a7a65d05964224587251",
+    "reviewer": "claude",
+    "reviewed_on": "2026-12-23",
+    "abilities": [
+      {
+        "key": "landslide_argument",
+        "name": "Landslide Argument",
+        "core_rule": "- **Landslide Argument",
+        "text_sha256": "d9e8a3a0849e0ec60a9acd361978fd62b1fc59abe44990a88e6703640153b5b2"
+      },
+      {
+        "key": "burden_the_flying_thing",
+        "name": "Burden the Flying Thing",
+        "core_rule": "- **Burden the Flying Thing",
+        "text_sha256": "6f16a433c6dcaf730329d94922570c6b50ffb3ffcae4c1612a5801c81688acf7"
+      }
+    ]
+  },
+  "tianxia.talent.earth.burden_the_blade_the_ground_keeps_score_burden": {
+    "text_sha256": "74676996b4291f6c369477749550a10328e46ed1d0d212923d52e987f5f5b396",
+    "reviewer": "claude",
+    "reviewed_on": "2026-12-23",
+    "abilities": [
+      {
+        "key": "burden_the_blade",
+        "name": "Burden the Blade",
+        "core_rule": "- **Burden the Blade",
+        "text_sha256": "737eb3707e74108d629215f34e59facdcad9157774d4a56b74cf509faf24eeb3"
+      },
+      {
+        "key": "the_ground_keeps_score",
+        "name": "The Ground Keeps Score",
+        "core_rule": "- **The Ground Keeps Score",
+        "text_sha256": "db64fd8376998e63f6cf2bd980aea0c32bb23aead037f5a59202cb67d7743724"
+      }
+    ]
+  },
+  "tianxia.talent.metal.forbidden_metal_iron_stain_gm_permission_required": {
+    "text_sha256": "8e35f6cb939ac6e8a228e4bae7521dcb3ec767cb7d89e96d249ab67781c96bb3",
+    "reviewer": "claude",
+    "reviewed_on": "2026-12-23",
+    "abilities": [
+      {
+        "key": "living_meridian_nail",
+        "name": "Living Meridian Nail",
+        "core_rule": "- **Living Meridian Nail",
+        "text_sha256": "8ce319c9caf2842da08635629db1bbd262e28fb5d1b26b6fe855e8f7dcb43a27"
+      },
+      {
+        "key": "dantian_iron_seal",
+        "name": "Dantian Iron Seal",
+        "core_rule": "- **Dantian Iron Seal",
+        "text_sha256": "bf64750aa04726484c8f056a727ce26d97da2530b15045ae68b98740f736a776"
+      },
+      {
+        "key": "soul_cage_bell",
+        "name": "Soul-Cage Bell",
+        "core_rule": "- **Soul-Cage Bell",
+        "text_sha256": "530c851f396b44d773fd2f977d120813eb173e51ac84494dc04244d53fcf3c92"
+      },
+      {
+        "key": "corpse_iron_tracking_nail",
+        "name": "Corpse-Iron Tracking Nail",
+        "core_rule": "- **Corpse-Iron Tracking Nail",
+        "text_sha256": "d9e23b6762ae5e42dd6101ef10f97ebf106718d074d544f829f84a1db2ee59f6"
+      }
+    ]
+  },
+  "SMOKE_BASE_SMOKE_RESPONSES": {
+    "text_sha256": "c77834b1a6d7339acefee7b9fc9f379753ce492543e2803b6e5c89fa6bb93e7d",
+    "reviewer": "claude",
+    "reviewed_on": "2026-12-23",
+    "abilities": [
+      {
+        "key": "blind_the_line",
+        "name": "Blind the Line",
+        "core_rule": "- **Blind the Line *(",
+        "text_sha256": "a8e6d59e5d374925845bfa05099bdf48422601e4f1e9571d0bb9ce9bd86e8dd1"
+      },
+      {
+        "key": "follow_the_soot",
+        "name": "Follow the Soot",
+        "core_rule": "- **Follow the Soot *(",
+        "text_sha256": "4369c76136feabd6cb619d89c6e0345ef66fdd1113b269624ca67fdec67a7b76"
+      },
+      {
+        "key": "slip_the_chimney_path",
+        "name": "Slip the Chimney Path",
+        "core_rule": "- **Slip the Chimney Path *(",
+        "text_sha256": "de4c18df18ce13371b8f1d754b54bdaf04f39bd7acd5b035615ecd907ab0a911"
+      }
+    ]
+  },
+  "GLASS_BASE_CORE_REFRACTION_RESPONSES": {
+    "text_sha256": "cd01e1c925870078e3708c4a527cda28bcdb3f802af358fe320c6f8dea3709ec",
+    "reviewer": "claude",
+    "reviewed_on": "2026-12-23",
+    "abilities": [
+      {
+        "key": "turn_the_angle",
+        "name": "Turn the Angle",
+        "core_rule": "- **Turn the Angle**",
+        "text_sha256": "eb0bd5cd6d761749ee1d71650dec6af2a1994e15d310771f31c852ef40758c8d"
+      },
+      {
+        "key": "refracted_step",
+        "name": "Refracted Step",
+        "core_rule": "- **Refracted Step**",
+        "text_sha256": "a4f3a4503f1e6ff91d56f9d430895193380a3cfd83aac1fadc7ec770ac222fd6"
+      },
+      {
+        "key": "shatter_the_seam",
+        "name": "Shatter the Seam",
+        "core_rule": "- **Shatter the Seam",
+        "text_sha256": "44361cb877cd9b8c853453ddba017f1b202a5244eb9c7de823a75210b2d502ec"
+      },
+      {
+        "key": "bitter_edge",
+        "name": "Bitter Edge",
+        "core_rule": "- **Bitter Edge**",
+        "text_sha256": "9d5edcfa53b5887cb60a1c90de1063a55c3b8250db96ed618179db3adc4c5269"
+      },
+      {
+        "key": "break_the_line",
+        "name": "Break the Line",
+        "core_rule": "- **Break the Line**",
+        "text_sha256": "689ab13517d0816f8dc0189ee95680527ae1d4065549db3f59d64a4efd423780"
       }
     ]
   }

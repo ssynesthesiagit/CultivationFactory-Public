@@ -7,13 +7,39 @@
      "type": "zone",
      "applies_to": "creatures_in_area",
      "duration": "concentration",
+     "inside": [
+      {
+       "id": "stillness",
+       "who": "hostile",
+       "name": "Meridian Stillness Field",
+       "rule": {
+        "no_reactions": true,
+        "healing_to_half": true,
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "against": [
+          "category:seal"
+         ]
+        }
+       },
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": -15
+        }
+       ],
+       "reading": "-15 ft Speed, no Reactions, no healing above half its Hit Points, Disadvantage on saves against your Seals.",
+       "is": "marked point"
+      }
+     ],
      "triggers": [
       {
        "on": [
         "technique"
        ],
        "who": "hostile",
-       "requires_mark": "Pressure Point",
+       "requires_mark": "Point",
        "per_round": true,
        "effects": [
         {
@@ -51,38 +77,21 @@
         "start"
        ],
        "who": "hostile",
+       "requires_mark": "Point",
        "effects": [
         {
          "type": "damage",
          "applies_to": "target",
          "dice": {
           "count": 2,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
+          "sides": 8
          },
-         "flat": 0,
-         "formula": "none",
          "damage_types": [
           "force"
          ],
-         "duration": "instant",
-         "origin": "reviewed"
-        },
-        {
-         "type": "speed",
-         "flat": -15,
-         "applies_to": "target",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
-        },
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "duration": "instant"
         }
-       ],
-       "requires_mark": "Pressure Point"
+       ]
       }
      ]
     }
@@ -132,7 +141,7 @@
    },
    "target": null,
    "text_sha256": "984a54713632b667ed982890d9110402242aedcdf75c4eb92331bd9195ac9103",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.protection.bulwark_succor": {
    "effects": [
@@ -155,14 +164,13 @@
       "thunder",
       "untyped"
      ],
-     "duration": "this_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:63",
-     "origin": "reviewed"
+     "duration": "triggering_attack"
     },
     {
      "type": "spend_mark",
      "mark": "Persistent Aegis",
-     "applies_to": "ally"
+     "applies_to": "ally",
+     "whole": true
     }
    ],
    "options": null,
@@ -171,9 +179,18 @@
     "economy": "reaction",
     "trigger": "A protected ally is targeted by an attack roll",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "requires_mark": "Persistent Aegis",
+     "mark_on": "subject",
+     "range_ft": 300
+    }
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 300
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -184,7 +201,7 @@
    },
    "target": null,
    "text_sha256": "a6a3eeeaae3ef877a01ba08599ac6f2f3225616110353039f8919fff65413b20",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "name": "Bulwark *(Succor — Trigger: Protected ally targeted by attack)*"
   },
   "tianxia.talent.protection.buttress_action_300_ft_1_cp": {
@@ -244,7 +261,10 @@
      "type": "condition",
      "condition": "heaven_sheltering_aegis",
      "applies_to": "ally",
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "condition_data": {
+      "label": "Heaven-Sheltering Aegis"
+     }
     },
     {
      "type": "ac_becomes",
@@ -332,7 +352,7 @@
    },
    "target": null,
    "text_sha256": "44ac6261830c7d288b87c3a1c6efb03b831aeecab4dc0e98d5dc107291c86459",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "use_limit": "once_per_long_rest",
@@ -348,6 +368,14 @@
        "type": "temp_hp",
        "applies_to": "ally",
        "flat": 25
+      },
+      {
+       "type": "fades",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       }
       }
      ],
      "activation": {
@@ -370,20 +398,139 @@
   "tianxia.talent.protection.the_wall_that_remains_after_heaven_breaks": {
    "effects": [
     {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:114",
-     "origin": "reviewed",
      "type": "immunity",
      "applies_to": "ally",
-     "duration": "instant"
+     "duration": "instant",
+     "higher_realm": "contest"
+    },
+    {
+     "type": "interpose",
+     "bearing": "Aegis",
+     "on_fail": [
+      {
+       "type": "resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "force",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "psychic",
+        "radiant",
+        "slashing",
+        "thunder",
+        "untyped"
+       ],
+       "duration": "until_end_of_turn"
+      }
+     ]
+    },
+    {
+     "type": "zone",
+     "applies_to": "target",
+     "zone_spec": {
+      "name": "Sealed Dome",
+      "shape": "sphere",
+      "size_ft": 60,
+      "center": "protected",
+      "triggers": [
+       {
+        "on": [
+         "created"
+        ],
+        "who": "ally",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "flat": 50
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "frightened"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "stunned"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "restrained"
+         }
+        ]
+       }
+      ],
+      "inside": [
+       {
+        "id": "held",
+        "who": "ally",
+        "name": "Sealed Dome",
+        "rule": {
+         "forced_movement_ft": -1000
+        }
+       },
+       {
+        "id": "sealed",
+        "who": "hostile",
+        "name": "Sealed Dome",
+        "rule": {
+         "no_arrival": true
+        }
+       }
+      ],
+      "wall": {
+       "ring": true,
+       "blocks_movement": true,
+       "see_through": true,
+       "height_ft": 60,
+       "material": "glass"
+      },
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      },
+      "visual": {
+       "material": "glass"
+      }
+     }
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "You or an Aegis-bearing ally would drop to 0 HP, OR your Barrier Ward would shatter, OR an area attack would hit your protected allies",
+    "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_events": null,
+    "trigger_reading": [
+     {
+      "kind": "drop_to_zero"
+     },
+     {
+      "kind": "ally_drop_to_zero",
+      "requires_mark": "Aegis",
+      "mark_on": "subject",
+      "range_ft": 120
+     },
+     {
+      "kind": "technique_used",
+      "where": {
+       "on": "team",
+       "by": "enemy",
+       "area": true,
+       "subject": "marked aegis",
+       "within_ft": 120
+      }
+     }
+    ]
    },
    "range": {
     "kind": "feet",
@@ -437,7 +584,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:44",
        "origin": "model_v2",
        "dice_by_cl": [
         [
@@ -471,49 +617,13 @@
        "mark": "Tension Mark",
        "applies_to": "target",
        "duration": {
-        "kind": "until_removed"
+        "kind": "until_end_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:44",
        "origin": "structure"
       }
      ],
      "on_miss": [],
      "origin": "model_v2"
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
     },
     {
      "type": "origin_choice",
@@ -545,24 +655,169 @@
     "text": "One creature within 5 feet of your active puppet vessel"
    },
    "text_sha256": "d3868f0660d9bb1ebedbd5d7398e3c1ef998a5ccecff88083f752b333d8150a7",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Tug the Joint",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "target": {
+      "kind": "enemy",
+      "requires_mark": "Tension Mark",
+      "text": "A creature bearing your Tension Mark"
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "tension_response",
+       "name": "Tension Response",
+       "per": "turn",
+       "second_while": "puppet_theater"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Tension Mark",
+       "count": 1,
+       "within_ft": 60
+      },
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "harmful": true,
+       "on_fail": [
+        {
+         "type": "choose_effects",
+         "name": "Tug the Joint",
+         "count": 1,
+         "options": [
+          {
+           "label": "Pull 5 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "toward"
+            }
+           ]
+          },
+          {
+           "label": "Push 5 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "name": "Cross the Limb",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "target": {
+      "kind": "enemy",
+      "requires_mark": "Tension Mark",
+      "text": "A creature bearing your Tension Mark"
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "tension_response",
+       "name": "Tension Response",
+       "per": "turn",
+       "second_while": "puppet_theater"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Tension Mark",
+       "count": 1,
+       "within_ft": 60
+      },
+      {
+       "type": "disadvantage",
+       "harmful": true,
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_end_of_its_next_turn"
+      }
+     ]
+    },
+    {
+     "name": "False Hand",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "target": {
+      "kind": "enemy",
+      "requires_mark": "Tension Mark",
+      "text": "A creature bearing your Tension Mark"
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "tension_response",
+       "name": "Tension Response",
+       "per": "turn",
+       "second_while": "puppet_theater"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Tension Mark",
+       "count": 1,
+       "within_ft": 60
+      },
+      {
+       "type": "help_advantage",
+       "harmful": true
+      },
+      {
+       "type": "origin_choice",
+       "summon": "puppet_vessel",
+       "only": true
+      }
+     ]
+    }
+   ]
   },
   "PUPPETRY_BASE_THREAD_THE_OBJECT": {
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
+     "type": "displace_object",
+     "name": "Thread the Object",
      "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:38",
-     "origin": "model_v2",
-     "deferred": true
+     "within_ft": 30,
+     "size": "tiny"
     }
    ],
    "options": null,
@@ -574,19 +829,19 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "feet",
-    "feet": 30
+    "kind": "self"
    },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "until_end_of_turn",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
-   "target": null,
-   "text_sha256": "7d304a808de98400f5989828f424d29ae815fb8c1930a57af0d5764a796261c9"
+   "target": {
+    "kind": "self"
+   },
+   "text_sha256": "7d304a808de98400f5989828f424d29ae815fb8c1930a57af0d5764a796261c9",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#borrowed_body_performance": {
    "effects": [
@@ -728,34 +983,190 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "78fa052ff9c75bf502e492123ebc117a499cf90ba1600e51a54f8d8f62cb0d1a"
+   "text_sha256": "78fa052ff9c75bf502e492123ebc117a499cf90ba1600e51a54f8d8f62cb0d1a",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.puppetry.sovereign_marionette_arts#forbidden_corpse_puppet_method": {
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Soldier's Arm",
-     "effects": []
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "of": [
+      "PUPPETRY_BASE_RAISE_THE_VESSEL"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Body Memory",
+       "count": 1,
+       "result": "rises",
+       "options": [
+        {
+         "label": "No corpse",
+         "effects": []
+        },
+        {
+         "label": "Soldier's Arm",
+         "effects": [
+          {
+           "type": "state",
+           "name": "soldiers_arm",
+           "applies_to": "self",
+           "duration": "one_minute"
+          }
+         ]
+        },
+        {
+         "label": "Runner's Feet",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "puppet_vessel",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": 15,
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Guard's Spine",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "puppet_vessel",
+           "effects": [
+            {
+             "type": "ac_bonus",
+             "applies_to": "target",
+             "flat": 2,
+             "duration": "until_removed"
+            },
+            {
+             "type": "damage_reduction",
+             "applies_to": "target",
+             "formula": "pb",
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Laborer's Grip",
+         "effects": []
+        },
+        {
+         "label": "Scholar's Posture",
+         "effects": []
+        },
+        {
+         "label": "Speaker's Jaw",
+         "effects": []
+        }
+       ]
+      }
+     ]
     },
     {
-     "label": "Runner's Feet",
-     "effects": []
-    },
-    {
-     "label": "Guard's Spine",
-     "effects": []
-    },
-    {
-     "label": "Scholar's Posture",
-     "effects": []
+     "type": "on_event",
+     "event": "technique_free",
+     "by": "self",
+     "of": [
+      "PUPPETRY_BASE_RAISE_THE_VESSEL"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Body Memory",
+       "count": 1,
+       "result": "rises",
+       "options": [
+        {
+         "label": "No corpse",
+         "effects": []
+        },
+        {
+         "label": "Soldier's Arm",
+         "effects": [
+          {
+           "type": "state",
+           "name": "soldiers_arm",
+           "applies_to": "self",
+           "duration": "one_minute"
+          }
+         ]
+        },
+        {
+         "label": "Runner's Feet",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "puppet_vessel",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": 15,
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Guard's Spine",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "puppet_vessel",
+           "effects": [
+            {
+             "type": "ac_bonus",
+             "applies_to": "target",
+             "flat": 2,
+             "duration": "until_removed"
+            },
+            {
+             "type": "damage_reduction",
+             "applies_to": "target",
+             "formula": "pb",
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Laborer's Grip",
+         "effects": []
+        },
+        {
+         "label": "Scholar's Posture",
+         "effects": []
+        },
+        {
+         "label": "Speaker's Jaw",
+         "effects": []
+        }
+       ]
+      }
+     ]
     }
    ],
+   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -768,7 +1179,92 @@
    },
    "target": null,
    "text_sha256": "b265c2243962208ab2bbd9324d912098a417cd93aa700f24858bb3df73a11ca6",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "PUPPETRY_BASE_PUPPET_STRIKE"
+     ],
+     "while": "soldiers_arm",
+     "set": {
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "count_formula": null,
+           "sides": 10,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "bludgeoning",
+           "piercing",
+           "slashing"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "origin": "model_v2",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            10
+           ],
+           [
+            5,
+            9,
+            2,
+            10
+           ],
+           [
+            10,
+            14,
+            3,
+            10
+           ],
+           [
+            15,
+            20,
+            4,
+            10
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Tension Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          },
+          "origin": "structure"
+         }
+        ],
+        "on_miss": [],
+        "origin": "model_v2"
+       },
+       {
+        "type": "origin_choice",
+        "summon": "puppet_vessel",
+        "only": true
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.puppetry.control_grapple_swarms#grasping_marionette": {
    "effects": [
@@ -788,7 +1284,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:83",
        "origin": "model_v2"
       }
      ],
@@ -798,48 +1293,12 @@
        "mark": "Tension Mark",
        "applies_to": "target",
        "duration": {
-        "kind": "until_removed"
+        "kind": "until_end_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:83",
        "origin": "structure"
       }
      ],
      "origin": "model_v2"
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
-    },
-    {
-     "type": "origin_choice",
-     "summon": "puppet_vessel",
-     "only": true
     },
     {
      "type": "origin_choice",
@@ -872,22 +1331,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#iron_coffin_puppet_shell": {
-   "effects": [
-    {
-     "type": "condition",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "restrained",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:104",
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -907,7 +1351,8 @@
    },
    "target": null,
    "text_sha256": "53cc06cdeaf43924a88d510dc1b5ce24b8c8fddc849a8c1deb6be29e26d96249",
-   "prerequisite": "CL 10+"
+   "prerequisite": "CL 10+",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.puppetry.control_grapple_swarms#knot_the_knee": {
    "effects": [
@@ -964,7 +1409,9 @@
     "requirement": null,
     "source": "model_v2",
     "trigger_reading": {
-     "kind": "moved"
+     "kind": "moved",
+     "requires_mark": "Tension Mark",
+     "min_move_ft": 10
     }
    },
    "range": null,
@@ -987,10 +1434,8 @@
      "mark": "Tension Mark",
      "applies_to": "target",
      "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:76",
-     "origin": "structure"
+      "kind": "until_end_of_your_next_turn"
+     }
     }
    ],
    "options": null,
@@ -1049,7 +1494,8 @@
      "on": "",
      "duration": "one_minute",
      "origin": "model_v2",
-     "follows_owner": true
+     "follows_owner": true,
+     "name": "Puppet Theater"
     },
     {
      "type": "state",
@@ -1059,6 +1505,42 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "enemy",
+     "own_summon": "puppet_vessel",
+     "to": "actor",
+     "while": "puppet_theater",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Tension Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "subject": "inside Puppet Theater",
+     "while": "puppet_theater",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Tension Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -1169,7 +1651,7 @@
          "mark": "Tension Mark",
          "applies_to": "target",
          "duration": {
-          "kind": "until_removed"
+          "kind": "until_end_of_your_next_turn"
          },
          "origin": "structure"
         }
@@ -1189,60 +1671,22 @@
   "tianxia.talent.puppetry.self_marionette_method_vessel_body_refining": {
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "without provoking Opportunity Attacks from the marked creature",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:67",
-     "origin": "model",
-     "no_opportunity_attacks": true
-    },
-    {
-     "type": "spend_mark",
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
      "mark": "Tension Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:67",
-     "origin": "structure"
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Raise the Vessel",
-     "Puppet Strike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "flat": 5,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 5,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:67",
-      "origin": "model_v2",
-      "deferred": true
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -1259,7 +1703,138 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "b87725377ed3b935fbb4de7ea762f425e82a0771936dc72321539ebdb5af59ac"
+   "text_sha256": "b87725377ed3b935fbb4de7ea762f425e82a0771936dc72321539ebdb5af59ac",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "PUPPETRY_BASE_PUPPET_STRIKE"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "bludgeoning",
+           "piercing",
+           "slashing"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "origin": "model_v2",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            20,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Tension Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          },
+          "origin": "structure"
+         }
+        ],
+        "on_miss": [],
+        "origin": "model_v2"
+       },
+       {
+        "type": "origin_choice",
+        "summon": "puppet_vessel",
+        "only": false
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.puppetry.control_grapple_swarms#grasping_marionette"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str_or_dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "grappled",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_end_of_your_next_turn",
+          "origin": "model_v2"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "mark",
+          "mark": "Tension Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          },
+          "origin": "structure"
+         }
+        ],
+        "origin": "model_v2"
+       },
+       {
+        "type": "origin_choice",
+        "summon": "puppet_vessel",
+        "only": false
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.puppetry.thousand_puppet_incarnation_sovereign_form": {
    "effects": [
@@ -1271,6 +1846,204 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "on_summon",
+     "summon": "puppet_vessel",
+     "all": true,
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 3,
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "golden_threads",
+       "duration": "one_minute",
+       "condition_data": {
+        "rule": {
+         "unprovoking": true
+        },
+        "passive_traits": [
+         {
+          "kind": "movement_speed_grant",
+          "mode": "climb",
+          "basis": "walk",
+          "numerator": 1,
+          "denominator": 1
+         }
+        ],
+        "label": "Golden threads: climbs at its Speed, provokes no Opportunity Attacks"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "of": [
+      "PUPPETRY_BASE_RAISE_THE_VESSEL"
+     ],
+     "while": "thousand_puppets",
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "puppet_vessel",
+       "all": true,
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": 3,
+         "duration": "one_minute"
+        },
+        {
+         "type": "resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "golden_threads",
+         "duration": "one_minute",
+         "condition_data": {
+          "rule": {
+           "unprovoking": true
+          },
+          "passive_traits": [
+           {
+            "kind": "movement_speed_grant",
+            "mode": "climb",
+            "basis": "walk",
+            "numerator": 1,
+            "denominator": 1
+           }
+          ],
+          "label": "Golden threads: climbs at its Speed, provokes no Opportunity Attacks"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_free",
+     "by": "self",
+     "of": [
+      "PUPPETRY_BASE_RAISE_THE_VESSEL"
+     ],
+     "while": "thousand_puppets",
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "puppet_vessel",
+       "all": true,
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": 3,
+         "duration": "one_minute"
+        },
+        {
+         "type": "resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "golden_threads",
+         "duration": "one_minute",
+         "condition_data": {
+          "rule": {
+           "unprovoking": true
+          },
+          "passive_traits": [
+           {
+            "kind": "movement_speed_grant",
+            "mode": "climb",
+            "basis": "walk",
+            "numerator": 1,
+            "denominator": 1
+           }
+          ],
+          "label": "Golden threads: climbs at its Speed, provokes no Opportunity Attacks"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "by": "any",
+     "own_summon": "puppet_vessel",
+     "while": "thousand_puppets",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "within_ft_of_first": 5,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Tension Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          },
+          {
+           "type": "damage",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "piercing",
+            "force"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -1336,7 +2109,7 @@
          "mark": "Tension Mark",
          "applies_to": "target",
          "duration": {
-          "kind": "until_removed"
+          "kind": "until_end_of_your_next_turn"
          }
         }
        ],
@@ -1352,14 +2125,45 @@
    ]
   },
   "tianxia.talent.puppetry.sovereign_marionette_arts#soul_thread_warning": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_summon",
+     "summon": "puppet_vessel",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 15
+      }
+     ]
+    },
+    {
+     "type": "mark",
+     "mark": "Tension Mark",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     }
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "trigger": "before an enemy acts",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "creature_turn_start",
+     "range_ft": 60,
+     "where": {
+      "near_summon": {
+       "summon": "puppet_vessel",
+       "within_ft": 20
+      }
+     }
+    }
    },
    "range": null,
    "area": null,
@@ -1372,7 +2176,7 @@
    },
    "target": null,
    "text_sha256": "b99b7e627995cf0850e410d7b86a308364139f4c6035837ca92b3d868b95b849",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.control_grapple_swarms#thread_the_weapon": {
    "effects": [
@@ -1407,7 +2211,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:81",
            "origin": "model_v2"
           }
          ]
@@ -1417,29 +2220,52 @@
          "effects": [
           {
            "type": "ac_bonus",
-           "applies_to": "target",
+           "applies_to": "self",
            "flat": 2,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:81",
-           "origin": "model_v2"
+           "duration": "triggering_attack"
+          },
+          {
+           "type": "ac_bonus",
+           "applies_to": "ally",
+           "flat": 2,
+           "duration": "triggering_attack"
           }
          ]
         },
         {
          "label": "Shift the attacker 5 feet on a miss",
-         "effects": []
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "arm_threaded",
+           "applies_to": "attacker",
+           "rule": {},
+           "duration": "end_of_current_turn"
+          }
+         ]
         }
        ]
       }
      ],
      "on_success": [],
      "origin": "model_v2"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "enemy",
+     "on": "team",
+     "actor": "arm_threaded",
+     "to": "actor",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction": "away"
+      }
+     ]
     }
    ],
    "options": null,
@@ -1448,7 +2274,26 @@
     "economy": "reaction",
     "trigger": "When a marked foe makes a melee attack",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_events": [
+     {
+      "kind": "attacked",
+      "requires_mark": "Tension Mark",
+      "where": {
+       "melee": true
+      }
+     },
+     {
+      "kind": "ally_attacked",
+      "range_ft": 500,
+      "any_subject": true,
+      "requires_mark": "Tension Mark",
+      "where": {
+       "melee": true
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -1461,7 +2306,7 @@
    },
    "target": null,
    "text_sha256": "041127c2ab8e706c9ac7d30c4b54f2358fa8394f2a424e07ddeaa6710b690241",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

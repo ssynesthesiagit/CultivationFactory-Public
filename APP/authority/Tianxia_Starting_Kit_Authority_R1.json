@@ -253,7 +253,7 @@
       "wealth_tier": "modest"
     },
     "tianxia.background.artisan_s_child": {
-      "display_name": "Artisan’s Child",
+      "display_name": "Artisan's Child",
       "entries": [
         {
           "printed": "work clothes",
@@ -364,6 +364,48 @@
       ],
       "wealth_tier": "poor"
     },
+    "tianxia.background.blood_debt_hostage": {
+      "display_name": "Blood-Debt Hostage",
+      "entries": [
+        {
+          "printed": "riding clothes in another clan's colors",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.clothes_traveler_s",
+          "quantity": 1
+        },
+        {
+          "printed": "half of a broken oath arrow",
+          "kind": "trinket"
+        },
+        {
+          "printed": "simple weapon",
+          "kind": "choice",
+          "options": [
+            {
+              "kind": "category",
+              "menu": "simple_weapon"
+            }
+          ],
+          "fallback_index": 0
+        },
+        {
+          "printed": "riding kit",
+          "kind": "trinket"
+        },
+        {
+          "printed": "weather cloak",
+          "kind": "trinket"
+        },
+        {
+          "printed": "dried meat",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.rations",
+          "quantity": 1,
+          "quantity_printed": false
+        }
+      ],
+      "wealth_tier": "modest"
+    },
     "tianxia.background.border_scout": {
       "display_name": "Border Scout",
       "entries": [
@@ -416,6 +458,48 @@
       ],
       "wealth_tier": "modest"
     },
+    "tianxia.background.canal_hauler": {
+      "display_name": "Canal Hauler",
+      "entries": [
+        {
+          "printed": "patched work clothes",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.clothes_traveler_s",
+          "quantity": 1
+        },
+        {
+          "printed": "hauling strap",
+          "kind": "trinket"
+        },
+        {
+          "printed": "50 feet of rope",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.rope",
+          "quantity": 1
+        },
+        {
+          "printed": "Gun (staff)",
+          "kind": "item",
+          "item_id": "tianxia.mortal.weapon.gun",
+          "quantity": 1
+        },
+        {
+          "printed": "straw sandals",
+          "kind": "trinket"
+        },
+        {
+          "printed": "wage tally",
+          "kind": "trinket"
+        },
+        {
+          "printed": "2 days poor rations",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.rations",
+          "quantity": 2
+        }
+      ],
+      "wealth_tier": "destitute"
+    },
     "tianxia.background.clan_heir": {
       "display_name": "Clan Heir",
       "entries": [
@@ -459,6 +543,52 @@
         }
       ],
       "wealth_tier": "rich"
+    },
+    "tianxia.background.corpse_carrier": {
+      "display_name": "Corpse Carrier",
+      "entries": [
+        {
+          "printed": "undyed hemp clothes",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.clothes_traveler_s",
+          "quantity": 1
+        },
+        {
+          "printed": "face cloth",
+          "kind": "trinket"
+        },
+        {
+          "printed": "shoulder pole",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.pole",
+          "quantity": 1
+        },
+        {
+          "printed": "spade",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.shovel",
+          "quantity": 1
+        },
+        {
+          "printed": "burial cloth",
+          "kind": "trinket"
+        },
+        {
+          "printed": "incense",
+          "kind": "trinket"
+        },
+        {
+          "printed": "paper money",
+          "kind": "trinket"
+        },
+        {
+          "printed": "small bell",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.bell",
+          "quantity": 1
+        }
+      ],
+      "wealth_tier": "poor"
     },
     "tianxia.background.criminal_runner": {
       "display_name": "Criminal Runner",
@@ -595,6 +725,113 @@
       ],
       "wealth_tier": "poor"
     },
+    "tianxia.background.elephant_keeper": {
+      "display_name": "Elephant Keeper",
+      "entries": [
+        {
+          "printed": "cotton wrap",
+          "kind": "trinket"
+        },
+        {
+          "printed": "hooked goad",
+          "kind": "trinket"
+        },
+        {
+          "printed": "simple weapon",
+          "kind": "choice",
+          "options": [
+            {
+              "kind": "category",
+              "menu": "simple_weapon"
+            }
+          ],
+          "fallback_index": 0
+        },
+        {
+          "printed": "brass bell",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.bell",
+          "quantity": 1
+        },
+        {
+          "printed": "grooming brush",
+          "kind": "trinket"
+        },
+        {
+          "printed": "lamp oil",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.oil",
+          "quantity": 1
+        },
+        {
+          "printed": "festival paint",
+          "kind": "trinket"
+        },
+        {
+          "printed": "flower garland",
+          "kind": "trinket"
+        }
+      ],
+      "wealth_tier": "modest"
+    },
+    "tianxia.background.executioner_s_child": {
+      "display_name": "Executioner's Child",
+      "entries": [
+        {
+          "printed": "dark plain clothes",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.clothes_traveler_s",
+          "quantity": 1
+        },
+        {
+          "printed": "hood",
+          "kind": "trinket"
+        },
+        {
+          "printed": "Fu (short axe) or Duan Dao (short saber)",
+          "kind": "choice",
+          "options": [
+            {
+              "kind": "item",
+              "item_id": "tianxia.mortal.weapon.fu",
+              "quantity": 1
+            },
+            {
+              "kind": "item",
+              "item_id": "tianxia.mortal.weapon.duan_dao",
+              "quantity": 1
+            }
+          ],
+          "fallback_index": 0
+        },
+        {
+          "printed": "whetstone & oil",
+          "kind": "bundle",
+          "items": [
+            {
+              "kind": "trinket",
+              "text": "whetstone"
+            },
+            {
+              "kind": "item",
+              "item_id": "tianxia.mortal.gear.oil",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "printed": "office token",
+          "kind": "trinket"
+        },
+        {
+          "printed": "small book of names",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.book",
+          "quantity": 1
+        }
+      ],
+      "wealth_tier": "modest"
+    },
     "tianxia.background.exiled_noble": {
       "display_name": "Exiled Noble",
       "entries": [
@@ -635,6 +872,46 @@
         }
       ],
       "wealth_tier": "wealthy"
+    },
+    "tianxia.background.fire_temple_tender": {
+      "display_name": "Fire-Temple Tender",
+      "entries": [
+        {
+          "printed": "scorched robe",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.robe",
+          "quantity": 1
+        },
+        {
+          "printed": "long iron tongs",
+          "kind": "trinket"
+        },
+        {
+          "printed": "covered ember pot",
+          "kind": "trinket"
+        },
+        {
+          "printed": "tinder",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.tinderbox",
+          "quantity": 1
+        },
+        {
+          "printed": "lamp oil",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.oil",
+          "quantity": 1
+        },
+        {
+          "printed": "sandalwood",
+          "kind": "trinket"
+        },
+        {
+          "printed": "prayer cord",
+          "kind": "trinket"
+        }
+      ],
+      "wealth_tier": "modest"
     },
     "tianxia.background.forest_hermit": {
       "display_name": "Forest Hermit",
@@ -693,6 +970,53 @@
         }
       ],
       "wealth_tier": "poor"
+    },
+    "tianxia.background.formation_mason": {
+      "display_name": "Formation Mason",
+      "entries": [
+        {
+          "printed": "dusty work wrap",
+          "kind": "trinket"
+        },
+        {
+          "printed": "Shou Chui (light hammer) & chisel",
+          "kind": "bundle",
+          "items": [
+            {
+              "kind": "item",
+              "item_id": "tianxia.mortal.weapon.shou_chui",
+              "quantity": 1
+            },
+            {
+              "kind": "trinket",
+              "text": "chisel"
+            }
+          ]
+        },
+        {
+          "printed": "measuring cord",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.string",
+          "quantity": 1
+        },
+        {
+          "printed": "chalk",
+          "kind": "trinket"
+        },
+        {
+          "printed": "plumb bob",
+          "kind": "trinket"
+        },
+        {
+          "printed": "rubbing of a temple floor",
+          "kind": "trinket"
+        },
+        {
+          "printed": "chip of a broken stone",
+          "kind": "trinket"
+        }
+      ],
+      "wealth_tier": "modest"
     },
     "tianxia.background.furnace_laborer": {
       "display_name": "Furnace Laborer",
@@ -1051,7 +1375,7 @@
       "wealth_tier": "poor"
     },
     "tianxia.background.puppeteer_s_child": {
-      "display_name": "Puppeteer’s Child",
+      "display_name": "Puppeteer's Child",
       "entries": [
         {
           "printed": "performer’s clothes",
@@ -1089,6 +1413,54 @@
         }
       ],
       "wealth_tier": "modest"
+    },
+    "tianxia.background.registry_debtor": {
+      "display_name": "Registry Debtor",
+      "entries": [
+        {
+          "printed": "grey debtor's clothes",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.clothes_traveler_s",
+          "quantity": 1
+        },
+        {
+          "printed": "opened iron collar",
+          "kind": "trinket"
+        },
+        {
+          "printed": "copy of the debt with three seals",
+          "kind": "trinket"
+        },
+        {
+          "printed": "brush & ink",
+          "kind": "bundle",
+          "items": [
+            {
+              "kind": "item",
+              "item_id": "tianxia.mortal.gear.ink_pen",
+              "quantity": 1
+            },
+            {
+              "kind": "item",
+              "item_id": "tianxia.mortal.gear.ink",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "printed": "worn work knife",
+          "kind": "item",
+          "item_id": "tianxia.mortal.weapon.bi_shou",
+          "quantity": 1
+        },
+        {
+          "printed": "2 days poor rations",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.rations",
+          "quantity": 2
+        }
+      ],
+      "wealth_tier": "destitute"
     },
     "tianxia.background.river_child": {
       "display_name": "River Child",
@@ -1137,6 +1509,36 @@
         }
       ],
       "wealth_tier": "destitute"
+    },
+    "tianxia.background.ronin_s_child": {
+      "display_name": "Ronin's Child",
+      "entries": [
+        {
+          "printed": "faded house robe with the crest cut out",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.robe",
+          "quantity": 1
+        },
+        {
+          "printed": "Duan Jian (short sword) in a worn scabbard",
+          "kind": "item",
+          "item_id": "tianxia.mortal.weapon.duan_jian",
+          "quantity": 1
+        },
+        {
+          "printed": "whetstone",
+          "kind": "trinket"
+        },
+        {
+          "printed": "paper umbrella",
+          "kind": "trinket"
+        },
+        {
+          "printed": "letter of dismissal",
+          "kind": "trinket"
+        }
+      ],
+      "wealth_tier": "poor"
     },
     "tianxia.background.sect_servant": {
       "display_name": "Sect Servant",
@@ -1279,6 +1681,84 @@
       ],
       "wealth_tier": "modest"
     },
+    "tianxia.background.storm_struck": {
+      "display_name": "Storm-Struck",
+      "entries": [
+        {
+          "printed": "weather cloak with a burned hole",
+          "kind": "trinket"
+        },
+        {
+          "printed": "travel clothes",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.clothes_traveler_s",
+          "quantity": 1
+        },
+        {
+          "printed": "charred Gun (staff)",
+          "kind": "item",
+          "item_id": "tianxia.mortal.weapon.gun",
+          "quantity": 1
+        },
+        {
+          "printed": "lump of melted buckle",
+          "kind": "trinket"
+        },
+        {
+          "printed": "storm charm",
+          "kind": "trinket"
+        },
+        {
+          "printed": "3 days rations",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.rations",
+          "quantity": 3
+        }
+      ],
+      "wealth_tier": "poor"
+    },
+    "tianxia.background.sumo_stable_novice": {
+      "display_name": "Sumo Stable Novice",
+      "entries": [
+        {
+          "printed": "mawashi belt",
+          "kind": "trinket"
+        },
+        {
+          "printed": "cotton robe",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.robe",
+          "quantity": 1
+        },
+        {
+          "printed": "wooden clogs",
+          "kind": "trinket"
+        },
+        {
+          "printed": "stew pot",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.pot_iron",
+          "quantity": 1
+        },
+        {
+          "printed": "pouch of purifying salt",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.pouch",
+          "quantity": 1
+        },
+        {
+          "printed": "stable token",
+          "kind": "trinket"
+        },
+        {
+          "printed": "5 days rations",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.rations",
+          "quantity": 5
+        }
+      ],
+      "wealth_tier": "modest"
+    },
     "tianxia.background.talisman_apprentice": {
       "display_name": "Talisman Apprentice",
       "entries": [
@@ -1360,6 +1840,46 @@
         }
       ],
       "wealth_tier": "modest"
+    },
+    "tianxia.background.tide_diver": {
+      "display_name": "Tide Diver",
+      "entries": [
+        {
+          "printed": "white diving wrap",
+          "kind": "trinket"
+        },
+        {
+          "printed": "headcloth",
+          "kind": "trinket"
+        },
+        {
+          "printed": "weighted rope",
+          "kind": "item",
+          "item_id": "tianxia.mortal.gear.rope",
+          "quantity": 1
+        },
+        {
+          "printed": "Duan Cha (short trident)",
+          "kind": "item",
+          "item_id": "tianxia.mortal.weapon.duan_cha",
+          "quantity": 1
+        },
+        {
+          "printed": "shell knife",
+          "kind": "item",
+          "item_id": "tianxia.mortal.weapon.bi_shou",
+          "quantity": 1
+        },
+        {
+          "printed": "net bag",
+          "kind": "trinket"
+        },
+        {
+          "printed": "1 flawed pearl (1 GT)",
+          "kind": "trinket"
+        }
+      ],
+      "wealth_tier": "poor"
     },
     "tianxia.background.traveling_performer": {
       "display_name": "Traveling Performer",

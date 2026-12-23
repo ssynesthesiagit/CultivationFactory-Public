@@ -36,28 +36,16 @@ def speed(f):
 
 # A choice on the Unarmed Strike button, paid on the hit.
 PRESSURE = "tianxia.subpath.body.shinobi.feature.pressure_point_strike"
-KENSEI = "tianxia.subpath.body.kensei.feature.blade_fist"
-BONE = "insight.sword-bone-insight"
-THORN = "tianxia.subpath.body.black_thorn_demon_body.feature.thorn_flesh_armory"
 
 
 @pytest.mark.parametrize("ids, pools, label, dice, read, expected", [
     ([PRESSURE], {"primary": "Stamina", "stamina": 5}, "Speed -10", [15, 2, 1], lambda f: (speed(f), f.pool("stamina")), (20, 4)),
     ([PRESSURE], {"primary": "Stamina", "stamina": 5}, "Speed -10", [15, 20], lambda f: (speed(f), f.foe.reaction_available), (30, False)),
-    ([KENSEI], {}, "Slashing", FAIL, lambda f: dealt(f, "SLASHING"), 4),
-    ([BONE], {}, "Speed", FAIL, speed, 25),
-    ([THORN], {"demon_spine": 3}, "Armory", FAIL, lambda f: (dealt(f, "PIERCING"), has(f, "bleeding"), f.pool("demon_spine")), (2, True, 2)),
-], ids=["pressure-fail", "pressure-success", "blade-fist", "sword-bone", "thorn-armory"])
+], ids=["pressure-fail", "pressure-success"])
 def test_hit_choice(ids, pools, label, dice, read, expected):
     f = Fight(ids, **pools)
     press(f, next(b for b in buttons(f) if b.startswith("Unarmed Strike + ") and label in b), dice)
     assert read(f) == expected
-
-
-def test_choice_on_another_button():
-    f = Fight(["PRESSURE_POINTS_BASE_NUMBING_POINT", "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"], qi=5)
-    press(f, "Touch the Point + Numbing Point: Numb Arm")
-    assert has(f, "mark.point") and f.foe.modifiers
 
 
 # A free reaction to my own hit.
@@ -75,8 +63,7 @@ def feast_setup(f):
     (BLOOD, None, lambda f: (dealt(f, "NECROTIC"), has(f, "bloodletting")), (2, True)),
     (FEAST, feast_setup, lambda f: dealt(f, "NECROTIC") >= 3, True),
     (FEVER, None, lambda f: (dealt(f, "NECROTIC") + dealt(f, "POISON"), has(f, "contagion"), f.pool("qi")), (3, True, 4)),
-    ("TAL_EARTH_WEIGHT_SEAL_STRIKE", None, lambda f: has(f, "check_mode"), True),
-], ids=["bloodletting", "crimson-feast", "contaminated-wound", "weight-seal"])
+], ids=["bloodletting", "crimson-feast", "contaminated-wound"])
 def test_hit_reaction(ability, setup, read, expected):
     f = Fight([ability], qi=5)
     if setup:

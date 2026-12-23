@@ -805,7 +805,7 @@ def type_mechanic(record_id: str, name: str, text: str, *, kind: str, aspect_id:
         "schema": SCHEMA,
         "mechanic_id": record_id,
         "kind": kind,
-        "name": name,
+        "name": name.rstrip(":"),
         "aspect_id": aspect_id,
         "source": source,
         **header_mechanics(header, text),

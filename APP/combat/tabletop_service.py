@@ -1192,9 +1192,10 @@ class TabletopService:
         self._menu_descriptions(menu, engine)
         with self._area_previews_lock:
             self._round_areas(menu, engine, self._area_previews)
+        refusal = None if candidates else self._source_refusal(engine, actor, engine.action_catalog.get(source))
         result = {'decision_id': decision_id, 'state_version': state_version,
                   'source_definition_id': source, 'actions': menu['actions'],
-                  'message': '' if candidates else 'This action has no legal targets or options right now.'}
+                  'message': '' if candidates else refusal or 'This action has no legal targets or options right now.'}
         if key is not None:
             self.combat._derived_put(key, name, json.dumps(result, ensure_ascii=False))
         return result
@@ -1554,22 +1555,31 @@ class TabletopService:
         return out
 
     @staticmethod
+    def _source_refusal(engine: Any, actor: Any, action: Any) -> str | None:
+        """Why this action as a whole cannot be used now (grip, hands, Martial Focus regain, scene check, rest left)."""
+        from .carry import explain_grip_choice, explain_weapon_hands
+        from .prepared_actions import regain_header_refused
+        from .ability_checks import scene_check_unavailable
+        from .action_variants import rest_left_source_unavailable
+        return next((text for text in (explain_grip_choice(engine, actor, action),
+                                       explain_weapon_hands(engine, actor, None, action),
+                                       regain_header_refused(engine, actor, action),
+                                       scene_check_unavailable(engine, actor, action),
+                                       rest_left_source_unavailable(engine, actor, action))
+                     if isinstance(text, str) and text.strip()), None)
+
+    @staticmethod
     def _unavailable_reasons(engine: Any, menu: dict[str, Any] | None, *, presentation=None) -> dict[str, str]:
         """Shared read-only button explanations; legality still comes from the engine."""
         if menu and menu.get('lazy'):
             # Every row a compact menu offers is a header: an offer to inspect an
             # action, not an issued choice. Nothing here may enumerate targets or
             # run candidate vetoes (menuspeed7/6): a source-wide refusal comes from
-            # the engine's own pure source checks (grip, Martial Focus regain, scene
-            # check, rest left), and an action whose requirement the engine can name
+            # the engine's own pure source checks (_source_refusal), and an action whose requirement the engine can name
             # never becomes a header at all (the candidate pass refuses it before the header is offered),
             # and that refusal is already in the frame. A header's own frame answer
             # is a menu projection, not availability, so it is never used here.
             from . import loadout
-            from .carry import explain_grip_choice
-            from .prepared_actions import regain_header_refused
-            from .ability_checks import scene_check_unavailable
-            from .action_variants import rest_left_source_unavailable
             actor = engine.state.actors.get(menu.get('actor_id')) if engine is not None else None
             frame = getattr(engine, '_cf_availability', None)
             source_reasons = {}
@@ -1587,11 +1597,7 @@ class TabletopService:
                     action = engine.action_catalog.get(source)
                     if action is None:
                         continue
-                    reply = next((text for text in (explain_grip_choice(engine, actor, action),
-                                                    regain_header_refused(engine, actor, action),
-                                                    scene_check_unavailable(engine, actor, action),
-                                                    rest_left_source_unavailable(engine, actor, action))
-                                  if isinstance(text, str) and text.strip()), None)
+                    reply = TabletopService._source_refusal(engine, actor, action)
                     if reply:
                         source_reasons[source] = reply
             selected = loadout.button_action_sources(engine, actor) if actor is not None else {}
@@ -2358,7 +2364,7 @@ class TabletopService:
                 "terminal": state.terminal_result is not None}
 
     _ASK_MOMENTS = {"FOUNDATION_SPEND": "may spend its Foundation resource", "ATTACK_DECLARED": "is attacked", "ATTACK_HIT_BEFORE_DAMAGE": "is hit", "DAMAGE_APPLICATION": "takes damage",
-                    "ATTACK_MISSED": "is missed", "ATTACK_RESOLVED": "after the attack", "SAVE_RESULT_BEFORE_DECLARED": "fails a save",
+                    "ATTACK_MISSED": "is missed", "SAVE_RESULT_BEFORE_DECLARED": "fails a save",
                     "LEAVE_REACH": "a foe leaves its reach", "TECHNIQUE_DECLARED": "a technique is used on it",
                     "BENEFIT_GAINED": "gained a temporary benefit",
                     "CONDITION_ABOUT_TO_APPLY": "a condition is about to land", "FORCED_MOVEMENT": "someone is pushed or pulled",
@@ -3210,7 +3216,7 @@ class TabletopService:
         base = self.combat._factory_owner_sheet(project_id, apply_table=False)
         sheet = self.combat._factory_owner_sheet(project_id)
         pending = table_levelup.pending_feature_choices(sheet)
-        # The distinctness rule ("a different Defensive Discipline for each choice") lives in the resolver only, so the
+        # The distinctness rule (a different option for each choice from one list) lives in the resolver only, so the
         # sheet's recorded picks are passed in: a second choice may not repeat one already recorded.
         recorded = (sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {}
         resolve_feature_choices([{"canonical_id": row["feature_id"], "display_name": row["name"]} for row in pending],
@@ -3636,6 +3642,7 @@ def _combat_preview(mechanic: dict[str, Any] | None) -> dict[str, Any] | None:
     """How a Forged Technique plays in combat (combat/forged.py), in words for the Forge panel."""
     if not mechanic:
         return None
+    from .display_values import type_choice
 
     def says(effects: list[Any], depth: int = 0) -> list[str]:
         out: list[str] = []
@@ -3653,7 +3660,7 @@ def _combat_preview(mechanic: dict[str, Any] | None) -> dict[str, Any] | None:
                 dice = effect.get("dice") or {}
                 amount = f"{dice.get('count')}d{dice.get('sides')}" if dice.get("count") else str(effect.get("formula") or effect.get("flat") or "")
                 who = " to you" if effect.get("applies_to") == "self" else ""
-                out.append(f"{amount} {'/'.join(effect.get('damage_types') or [])} damage{who}".strip())
+                out.append(f"{amount} {type_choice(effect.get('damage_types'))} damage{who}".strip())
             elif kind == "half_damage":
                 out.append("half damage")
             elif kind == "condition":
@@ -3665,7 +3672,7 @@ def _combat_preview(mechanic: dict[str, Any] | None) -> dict[str, Any] | None:
             elif kind == "temp_hp":
                 out.append(f"temporary HP ({effect.get('formula')})")
             elif kind == "resistance":
-                out.append(f"Resistance to {'/'.join(effect.get('damage_types') or [])}")
+                out.append(f"Resistance to {' and '.join(effect.get('damage_types') or [])}")
             elif kind == "speed":
                 out.append(f"Speed {effect.get('flat')} ft")
             elif kind in ("suppress_resistance", "ignore_resistance"):

@@ -12,115 +12,16 @@
     ],
     "scope": "named",
     "when": "success",
-    "optional": false,
     "limit": "none",
-    "group": "",
     "precondition": "",
     "effects": [
      {
-      "type": "contest_against",
-      "applies_to": "target",
-      "harmful": true,
-      "actor_check": {
-       "kind": "check",
-       "ability": "STR",
-       "skill": "Athletics",
-       "label": "Strength (Athletics)"
-      },
-      "target_check": {
-       "options": [
-        {
-         "kind": "check",
-         "ability": "STR",
-         "skill": "Athletics",
-         "label": "Strength (Athletics)"
-        },
-        {
-         "kind": "check",
-         "ability": "DEX",
-         "skill": "Acrobatics",
-         "label": "Dexterity (Acrobatics)"
-        }
-       ]
-      },
-      "on_success": [
-       {
-        "type": "menu",
-        "id": "perpetual_motion_shove_choice",
-        "name": "Perpetual Motion",
-        "label": "Choose the additional Brutal Shove outcome",
-        "count": 1,
-        "options": [
-         "Push the target 5 feet away",
-         "Knock the target Prone"
-        ],
-        "default": [
-         "Push the target 5 feet away"
-        ],
-        "cast_only": true,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:45",
-        "origin": "reviewed"
-       },
-       {
-        "type": "forced_movement",
-        "applies_to": "target",
-        "distance_ft": 5,
-        "direction": "away",
-        "menu": "perpetual_motion_shove_choice",
-        "option": "Push the target 5 feet away",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:45",
-        "origin": "reviewed"
-       },
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "condition": "prone",
-        "menu": "perpetual_motion_shove_choice",
-        "option": "Knock the target Prone",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:45",
-        "origin": "reviewed"
-       },
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "dice": {
-         "count": 1,
-         "sides": 6
-        },
-        "dice_by_cl": [
-         [
-          5,
-          9,
-          2,
-          6
-         ],
-         [
-          10,
-          14,
-          3,
-          6
-         ],
-         [
-          15,
-          20,
-          4,
-          6
-         ]
-        ],
-        "flat": 0,
-        "formula": "attack_ability_modifier",
-        "damage_types": [
-         "bludgeoning"
-        ],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:45",
-        "origin": "reviewed"
-       }
-      ],
-      "on_fail": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:45",
-      "origin": "reviewed"
+      "type": "same_effects",
+      "of": "BRUTE_BASE_BRUTAL_SHOVE"
      }
-    ]
+    ],
+    "group": "Manhandle",
+    "optional": true
    },
    "activation": {
     "economy": "passive",
@@ -135,7 +36,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Manhandle"
+   ]
   },
   "TAL_DARK_THICK_DARKNESS": {
    "text_sha256": "9fc25548ed8e9860e106b683cec8dca1bef50d0fe00d39a73e105ce8d96300f6",
@@ -240,7 +144,8 @@
      {
       "kind": "drop_to_zero"
      }
-    ]
+    ],
+    "requires_armor": true
    },
    "cost": [],
    "duration": {
@@ -248,7 +153,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method": {
    "text_sha256": "3a9fd562b0fc409773904b3c1019f7d4da846b1b5cb0ba5ba842e3cd1f4f3611",
@@ -297,20 +202,7 @@
   "tianxia.talent.blacksmith.edge_before_blood_armor_knows_its_owner_temper#edge_before_blood": {
    "text_sha256": "3a8338af1680bcc03c4683086ae07187a0cd7b975d60ec136e91bb2634025adf",
    "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "choose one damage type the weapon already deals",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Set Edge"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": "Set Edge",
@@ -323,7 +215,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis": {
    "text_sha256": "9c65581b8f9869846c68726080c7a2a198db669248ccc9ca07f6a9b538074715",
@@ -343,7 +236,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -354,6 +247,74 @@
        "economy": "bonus_action"
       }
      }
+    },
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "answers": [
+      {
+       "name": "Rapid Analysis",
+       "activation": {
+        "economy": "no_action",
+        "trigger": "When you roll Initiative",
+        "trigger_reading": {
+         "kind": "initiative"
+        }
+       },
+       "cost": null,
+       "use_limit": null,
+       "free": true,
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_ft": 60,
+         "effects": [
+          {
+           "type": "contest_against",
+           "applies_to": "target",
+           "harmful": true,
+           "actor_check": {
+            "best": true,
+            "options": [
+             {
+              "kind": "check",
+              "ability": "INT",
+              "skill": "Investigation",
+              "label": "Intelligence (Investigation)"
+             },
+             {
+              "kind": "check",
+              "ability": "WIS",
+              "skill": "Perception",
+              "label": "Wisdom (Perception)"
+             }
+            ]
+           },
+           "target_check": {
+            "kind": "dc",
+            "basis": "ten_plus_pb",
+            "label": "10 + its Proficiency Bonus"
+           },
+           "on_success": [
+            {
+             "type": "mark",
+             "mark": "Analyzed",
+             "applies_to": "target",
+             "duration": {
+              "kind": "hours",
+              "amount": 24
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -478,26 +439,52 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.guard_thrust_arts#needle_catching_reversal": {
    "text_sha256": "422c7704e467c1d95cfde7296d6ecbf9cfd7a1ee02964df7db1158f7649f3bd9",
    "effects": [
     {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "resource_id": "resource:core.martial_focus",
-     "flat": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:91"
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "answered_with": "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "on": "self",
+     "by": "enemy",
+     "answered_with": "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ],
+     "to_zero": true
     }
    ],
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Parry and Riposte",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When Parry and Riposte causes the triggering attack to miss or deal 0 damage"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -505,7 +492,23 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction"
+     ],
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1,
+       "only_if_zero": true
+      }
+     ]
+    }
+   ]
   }
  }
 }

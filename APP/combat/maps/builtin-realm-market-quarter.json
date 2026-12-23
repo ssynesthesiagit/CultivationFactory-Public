@@ -5,6 +5,7 @@
  "description": "Imperial city streets around a market square. Brick building blocks are solid walls that block sight and movement; each has a one-square service alley cutting straight through it, besides the open north and south avenues around it and the square itself. Market-stall rows and the plaza well give cover (+2 AC) without blocking movement. A collapsed stall row near the south-west block is difficult ground, costing double movement. Both camps start in a walled courtyard with a north and a south gate onto the side streets.",
  "picker_order": 51,
  "natural_haze": false,
+ "places": ["settlement"],
  "width_squares": 52,
  "height_squares": 34,
  "square_size_ft": 5,

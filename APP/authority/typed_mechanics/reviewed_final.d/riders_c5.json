@@ -16,9 +16,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you Overdraw",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -31,59 +32,15 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:58",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Overdraw"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Overdraw",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "damage_modifier",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "pb",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:58",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "095add193fad18285f1b4a96ccb498c075620a8b71da4d5ba70808899cb2c1dd",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.sovereign_ruin_arts#black_star_vessel": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -100,9 +57,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you would suffer Ruin Backlash",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -117,44 +75,118 @@
    },
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 8,
-      "count_formula": null,
-      "sides": 10
-     },
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:113",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model_v2",
-     "type": "extra_damage"
+     "type": "on_event",
+     "event": "ruin_backlash",
+     "by": "self",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "count": 1,
+       "allow_decline": true,
+       "name": "Black Star Vessel",
+       "result": "suffers Ruin Backlash",
+       "options": [
+        {
+         "label": "Embrace the black star until the end of your next turn",
+         "effects": [
+          {
+           "type": "state",
+           "name": "black_star",
+           "label": "Black Star Vessel",
+           "applies_to": "self",
+           "duration": "until_end_of_your_next_turn"
+          },
+          {
+           "type": "state",
+           "name": "black_star_burst",
+           "label": "Black Star: +8d10 on your next Ruin damage",
+           "applies_to": "self",
+           "duration": "until_end_of_your_next_turn"
+          },
+          {
+           "type": "healing_reduction",
+           "amount": "none",
+           "applies_to": "self",
+           "duration": "until_end_of_your_next_turn"
+          },
+          {
+           "type": "disadvantage",
+           "applies_to": "self",
+           "on": "all saving throws",
+           "roll_target": {
+            "kind": "save",
+            "preview": {
+             "kind": "save",
+             "group": "all saving throws"
+            }
+           },
+           "duration": "until_end_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     },
     {
-     "type": "disadvantage",
-     "applies_to": "self",
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "all saving throws"
+     "type": "on_event",
+     "by": "self",
+     "self": [
+      "state.black_star_burst"
+     ],
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.black_star_burst"
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ]
       }
-     },
-     "on": "all saving throws",
-     "duration": "until_end_of_your_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:113",
-     "origin": "reviewed"
+     ],
+     "event": "damaged",
+     "aspects": [
+      "tianxia.aspect.unmaking"
+     ]
+    },
+    {
+     "type": "on_event",
+     "by": "self",
+     "self": [
+      "state.black_star_burst"
+     ],
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.black_star_burst"
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "event": "hit",
+     "while": "ruin_channel",
+     "of": [
+      "unarmed",
+      "weapon"
+     ]
     }
    ],
    "provenance": {
@@ -162,22 +194,9 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Ruin Backlash"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "dc9d67509474895956db13dcbd018dd029aa5e099b467be1ebff2bf91845ce96",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.last_inch_control_black_vein_1_turn": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -258,9 +277,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you Overdraw",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -275,12 +295,47 @@
    },
    "effects": [
     {
-     "type": "movement",
-     "mode": "move",
-     "distance_ft": 10,
-     "no_opportunity_attacks": false,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:80",
-     "origin": "parser"
+     "type": "on_event",
+     "event": "overdraw",
+     "by": "self",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Black-Vein Step"
+      },
+      {
+       "type": "if_adjacent",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "count": 1,
+         "allow_decline": true,
+         "name": "Black-Vein Step",
+         "result": "is beside you",
+         "options": [
+          {
+           "label": "Take 1 Black Vein Strain for a free Unarmed Strike",
+           "effects": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.black_vein_strain",
+             "flat": 1
+            },
+            {
+             "type": "granted_weapon_attack",
+             "unarmed": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "provenance": {
@@ -288,38 +343,10 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Overdraw"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "Black Vein",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 10,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:80",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "76ee3607464aa60b53ec0010f004ed69ab40774b3dc242f4073accb8996b63f1",
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#meridian_ruin_shock": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -620,9 +647,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you damage a creature with Ruin Channel or Black Trace",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -641,30 +669,9 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Ruin Channel",
-     "Black Trace"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "healing_reduction",
-      "amount": "none",
-      "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:59"
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "f6ebd69e9a03445de5a7c7a15be032dfd839b59ca65c32e7cf2a1448480e0171",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.paired_mandate_families#clarify_and_cloud": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1530,7 +1537,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c66fb95beef64ff11589b012cb10821d3a4e2b6909f49dcaafb7780e75ff6c87",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -1745,7 +1752,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "f8c1288d4fe89dde7d4e350099f5ba586af28143bcae028c0163a5adaa11abec",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1784,6 +1791,23 @@
            "applies_to": "target",
            "amount": "pb",
            "once_per_turn": "sharpen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Sharpen: counts as silvered, jade or cold iron",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "ongoing",
+           "applies_to": "ally",
+           "condition": "counts_as_metal",
+           "condition_label": "Its weapon counts as silvered, jade or cold iron",
+           "duration": "concentration"
           }
          ]
         }
@@ -1995,7 +2019,57 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c670a6a16f7034eacb88f51bf676ff896310fad424ea66d7fddbedce7e959fc6",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Pursuant Shot",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "ongoing",
+           "applies_to": "ally",
+           "condition": "pursuant_shot",
+           "condition_label": "Pursuant Shot",
+           "duration": "concentration",
+           "rule": {
+            "cover_steps": 1
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Treacherous Shot",
+       "effects": [
+        {
+         "type": "ongoing",
+         "condition": "treacherous_shot",
+         "condition_label": "Treacherous Shot",
+         "duration": "concentration",
+         "rule": {
+          "ranged_attacks_have": "DISADVANTAGE"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.paired_mandate_families#reflex_edict": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2035,8 +2109,36 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "dcbcc60e24f3949442986e29efe6f5490b741570046f5ea0e49eed3d5f1f46f7",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Ready Reflex",
+       "effects": [
+        {
+         "type": "ongoing",
+         "applies_to": "ally",
+         "condition": "ready_reflex",
+         "condition_label": "Ready Reflex",
+         "duration": "concentration",
+         "rule": {
+          "reaction_grant": {
+           "grant": "free",
+           "name": "Ready Reflex",
+           "covers": {
+            "kind": "opportunity_attack"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
     {
      "of": [
       "IMBUEMENT_BASE_FRAY_MANDATE"
@@ -2094,7 +2196,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "3b1a69e3b8619daf2d6c187cd10916a96c0e7bbc99f48cf6f31adae8f141c2d4",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2147,6 +2249,14 @@
          "applies_to": "target",
          "on": "Dexterity (Stealth) checks",
          "duration": "concentration"
+        },
+        {
+         "type": "mark",
+         "mark": "Resounding",
+         "applies_to": "target",
+         "duration": {
+          "kind": "concentration"
+         }
         }
        ]
       }
@@ -2381,9 +2491,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you Imbue a weapon, armor, shield, or tool with Tempered Equipment",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -2404,7 +2515,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "4e6e1c3063e5ce2337476dac67977942977bc94146fb7546a1740ad3627fadb2",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2463,6 +2574,17 @@
          "duration": "concentration"
         }
        ]
+      },
+      {
+       "label": "Temper a tool: Steady Tool",
+       "effects": [
+        {
+         "type": "d20_floor",
+         "applies_to": "ally",
+         "floor": 10,
+         "duration": "concentration"
+        }
+       ]
       }
      ]
     }
@@ -2509,7 +2631,16 @@
     "amount": 10,
     "concentration": true
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Imbued",
+     "applies_to": "ally",
+     "duration": {
+      "kind": "concentration"
+     }
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2533,9 +2664,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "when you apply Place Mandate to a willing target",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -2556,7 +2688,36 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "4af57fcd1f6db973655a420804d3769842893d7802f48831d67f9a1a78d383fe",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Layered: two Imbue options",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Layered Mandate",
+         "result": "takes the Mandate",
+         "added_to": "IMBUEMENT_BASE_PLACE_MANDATE",
+         "count": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.qi_written_mandate_automatic_realm_evolution_at_cl_5": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2608,7 +2769,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "4c35e8d5021da721dfc9911a559bfc1c31307d020a8474f633e54720878a33be",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.touch_carried_mandate_1_cp_on_weapon_unarmed_spell_hit": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2624,13 +2785,23 @@
     "text_sha256": "3a597ff9f063eff0d7562a2fd22b12b0d405aa90c2fca36320e8f6fe68e9a17b"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "When you hit a creature with a weapon attack, unarmed strike, natural weapon, or spell attack",
+    "economy": "no_action",
+    "trigger": "You hit with a weapon, Unarmed Strike or spell attack",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "own_hit"
+    }
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "range": null,
    "area": null,
@@ -2640,7 +2811,78 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "duration": "instant"
+      },
+      {
+       "type": "mark",
+       "mark": "Frayed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "concentration"
+       }
+      },
+      {
+       "type": "choose_effects",
+       "name": "Touch-Carried Mandate",
+       "result": "takes the Mandate",
+       "added_to": "IMBUEMENT_BASE_FRAY_MANDATE",
+       "count": 1
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "duration": "instant"
+      }
+     ],
+     "disadvantage_if_user_marked": "Imbued"
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -2648,7 +2890,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "3a597ff9f063eff0d7562a2fd22b12b0d405aa90c2fca36320e8f6fe68e9a17b",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "IMBUEMENT_BASE_COUNTER_MANDATE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2704,7 +2946,8 @@
       "name": "Imbuement Check"
      },
      "on_success": "suppress",
-     "on_failure": "none"
+     "on_failure": "none",
+     "until": "actor"
     }
    ],
    "provenance": {
@@ -2713,7 +2956,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "1d900a33efc92de9a3bb62f9393d60e62f42e508272e0b3b5ac24a3f3212c6de",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null
   },
   "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#heavy_light_field": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2845,7 +3089,7 @@
     }
    ],
    "text_sha256": "a7fa892e4f6f285ba526e9f02a9b9c31260734f93d402c2b6c3f6a34884aed74",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sabers.saber_scare_execution": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2864,9 +3108,17 @@
     "economy": "passive",
     "requirement": null,
     "source": "model_v2",
-    "trigger_reading": {
-     "kind": "own_kill"
-    }
+    "trigger_reading": [
+     {
+      "kind": "own_kill"
+     },
+     {
+      "kind": "own_hit",
+      "where": {
+       "critical": true
+      }
+     }
+    ]
    },
    "header_economy": false,
    "cost": [],
@@ -2983,7 +3235,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "8f0c26dba1723e55bf5ec4f2f04074e022a48ecacedc58e323c9124ff1718ad2",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "free": true
   },
   "tianxia.talent.blood.bloodletting_strike_thread_augment": {
@@ -3142,7 +3394,6 @@
      "type": "save",
      "ability": "con",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:92",
      "on_fail": [
       {
        "type": "rider_repeat_group",
@@ -3160,13 +3411,60 @@
          },
          "condition_data": {
           "label": "Blood Puppet: at the start of each of its turns its puppeteer chooses one command"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:92"
+         }
+        },
+        {
+         "type": "mark",
+         "mark": "Blood Puppet",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1,
+          "concentration": true
+         }
         }
        ]
       }
      ],
      "on_success": []
+    },
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "watcher": "any_creature",
+     "by": "enemy",
+     "mark": "Blood Puppet",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Blood Puppet",
+       "chooser": "self",
+       "result": "starts its turn as your puppet",
+       "count": 1,
+       "options": [
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Drop a held item",
+         "effects": [
+          {
+           "type": "drop_item",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "provenance": {
@@ -3175,7 +3473,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "options": null,
-   "text_sha256": "718ad5a23e49bf250a652e7507479fde8b5c30803a14d92427ecfcd39a687a85"
+   "text_sha256": "718ad5a23e49bf250a652e7507479fde8b5c30803a14d92427ecfcd39a687a85",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.blood.scarlet_mist_form_blood_river_passage#blood_river_passage": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3222,16 +3521,8 @@
     {
      "type": "teleport",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 60,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:119",
-     "origin": "model_v2"
+     "where": "next_to:marked blood thread,marked shared veins"
     }
    ],
    "provenance": {
@@ -3240,7 +3531,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "16f85b221b2d52326a865adf175e659f8cf91a7720cdb0f4a7eaba1462a5a867",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "min_cl": 12
   },
   "tianxia.talent.blood.crimson_feast_thread": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3318,6 +3610,11 @@
        6
       ]
      ]
+    },
+    {
+     "type": "regain_half_dealt",
+     "applies_to": "self",
+     "own": true
     }
    ],
    "provenance": {
@@ -3326,7 +3623,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "275bb1843c6f4ec97b23454ba1c2f08a1ffecd85739b2d9aca418366f69a3b6b",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark": {
@@ -3366,77 +3663,43 @@
     "amount": 1,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "mark",
-       "mark": "Blood Thread",
-       "applies_to": "target",
-       "duration": {
-        "kind": "hours",
-        "amount": 1
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:66",
-       "origin": "structure"
-      }
-     ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:66",
-     "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:66",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
     "targets": [
      "Blood Thread"
     ],
     "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
+    "when": "hit",
+    "optional": true,
     "group": "Thread Augment",
-    "precondition": "",
     "extra_cp": 1,
     "effects": [
      {
-      "type": "save",
+      "type": "mark",
+      "mark": "Blood Thread",
       "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "con",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:66",
-      "origin": "model_v2",
-      "on_fail": [],
-      "on_success": []
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     },
+     {
+      "type": "deny_invisible",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
      }
     ]
    },
    "text_sha256": "17d1f686f7c4f7c652110529230a62b7ea8d4d5fbf6d12abb27c7389f1e4b4a0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.blood.heart_seizing_grip_forbidden_thread": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3863,7 +4126,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "An enemy that enters your Dreamscape or starts its turn inside",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -3888,38 +4151,70 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "drowsy",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "condition_data": {
-        "speed_delta": -10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:58"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:58",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2"
+     "type": "zone",
+     "shape_spec": {
+      "zone": "DREAMS_BASE_DREAMSCAPE",
+      "triggers": [
+       {
+        "id": "tianxia.talent.dreams.half_waking_haze_1_cp",
+        "name": "Half-Waking Haze",
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "drowsy",
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "condition_data": {
+             "speed_delta": -10
+            }
+           },
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "until_start_of_next_turn",
+            "origin": "model_v2"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "until_start_of_next_turn",
+            "origin": "model_v2"
+           }
+          ],
+          "origin": "model_v2",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "inside": []
+     }
     }
    ],
    "provenance": {
@@ -4008,7 +4303,6 @@
             "distance_ft": 0,
             "on": "",
             "duration": "instant",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:89",
             "origin": "model_v2"
            },
            {
@@ -4018,8 +4312,7 @@
             "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "condition_data": {
              "speed_delta": -10
-            },
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:89"
+            }
            }
           ],
           "on_success": [],
@@ -4039,17 +4332,17 @@
           "against": [
            "charmed",
            "frightened",
-           "dream_sleep"
+           "dream_sleep",
+           "illusion"
           ],
           "abilities": [],
           "next": false
          }
         },
-        "reading": "Allies inside gain Advantage on saving throws against Charmed, Frightened, and Dream Sleep."
+        "reading": "Allies inside gain Advantage on saves against Charmed, Frightened, Dream Sleep and Illusions."
        }
       ]
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:89",
      "origin": "model_v2"
     }
    ],
@@ -4059,7 +4352,8 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "8fb30ef8fca25017d2eacbfeee4fba917be5e70b62d2e24069a713919e927448",
-   "min_cl": 7
+   "min_cl": 7,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dreams.symbolic_shelter_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4111,12 +4405,19 @@
         "name": "Symbolic Shelter",
         "who": "ally",
         "rule": {
-         "dream_nightmare_resistance": 1
-        }
+         "dream_nightmare_resistance": 1,
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "frightened",
+           "dream_sleep"
+          ]
+         }
+        },
+        "reading": "Allies inside gain Advantage on saves against Frightened and Dream Sleep, and Resistance to Psychic damage from Nightmare effects."
        }
       ]
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:59"
+     }
     }
    ],
    "provenance": {
@@ -4125,7 +4426,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "c82e8f65069a1aa42d6057fd3dc1f2df6da270ec708b4fdc5b93e6894bc441cc",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dreams.court_of_the_half_waking_moon_dreams_domain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4255,6 +4556,29 @@
         }
        ]
       }
+     ],
+     "inside": [
+      {
+       "id": "dreams:court_allies",
+       "name": "Court of the Half-Waking Moon",
+       "who": "ally",
+       "rule": {
+        "damage_resistances": [
+         "PSYCHIC"
+        ],
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "charmed",
+          "frightened",
+          "dream_sleep"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Allies inside have Resistance to Psychic damage and Advantage on saves against Charmed, Frightened and Dream Sleep."
+      }
      ]
     },
     {
@@ -4264,32 +4588,6 @@
      "duration": {
       "kind": "until_start_of_your_next_turn"
      }
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "against": [
-       "charmed",
-       "frightened",
-       "dream_sleep"
-      ],
-      "preview": {
-       "kind": "save",
-       "group": "saving throws against charmed, frightened, and dream sleep"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "ally",
-     "on": "saving throws against Charmed, Frightened, and Dream Sleep",
-     "duration": "concentration"
-    },
-    {
-     "type": "resistance",
-     "applies_to": "ally",
-     "damage_types": [
-      "psychic"
-     ],
-     "duration": "concentration"
     }
    ],
    "provenance": {
@@ -4351,7 +4649,6 @@
      "dc": "technique_save_dc",
      "applies_to": "target",
      "skip_if_immune": "unconscious",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:70",
      "on_fail": [
       {
        "type": "condition",
@@ -4375,14 +4672,12 @@
         },
         "label": "Dream Sleep: Unconscious; damage or another creature’s Action within reach awakens you.",
         "awaken_action": 1
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:70"
+       }
       },
       {
        "type": "condition",
        "condition": "prone",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:70"
+       "applies_to": "target"
       }
      ],
      "on_success": [
@@ -4406,7 +4701,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:70",
        "origin": "model_v2"
       },
       {
@@ -4416,10 +4710,11 @@
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "condition_data": {
         "speed_delta": -10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:70"
+       }
       }
-     ]
+     ],
+     "forced_while": "dream_sovereign_incarnation",
+     "advantage_if_immune": "unconscious"
     }
    ],
    "provenance": {
@@ -4475,16 +4770,28 @@
     {
      "type": "teleport",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 60,
-     "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:115",
-     "origin": "model_v2"
+     "where": [
+      "dreamscape",
+      "court of the half-waking moon",
+      "world of dreams",
+      {
+       "beside": "ally",
+       "state": [
+        "dream_sleep"
+       ]
+      },
+      {
+       "beside": "enemy",
+       "within_ft": 10,
+       "state": [
+        "marked Dream Seed",
+        "drowsy"
+       ],
+       "while": "dream_sovereign_incarnation"
+      }
+     ]
     }
    ],
    "provenance": {
@@ -4494,7 +4801,7 @@
    "structure_source": "model_v2",
    "text_sha256": "5680026a5457061b6e4e31e12563a2d69046842564391f0bca569ef687c7b9d9",
    "min_cl": 12,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Lucid Escape (Reaction, 5 CP, 1/SR) (authority/bible/02_aspects_of_the_dao/19_dreams.md:114)."
    ]
@@ -4567,8 +4874,7 @@
         {
          "type": "remove_condition",
          "condition": "dream_sleep",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:63"
+         "applies_to": "target"
         }
        ]
       },
@@ -4578,13 +4884,31 @@
         {
          "type": "remove_condition",
          "condition": "drowsy",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:63"
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "label": "End Frightened",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "frightened",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "label": "End Nightmare Chain",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "nightmare_chain",
+         "applies_to": "target"
         }
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:63"
+     ]
     }
    ],
    "provenance": {
@@ -4592,7 +4916,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "f1fd5b660df56e0478c99227f4d229665c80839f8e1211c3b41027d35447f235"
+   "text_sha256": "f1fd5b660df56e0478c99227f4d229665c80839f8e1211c3b41027d35447f235",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.words_action_30_ft_unique#three_coins_in_the_sleeve": {
    "text_sha256": "103c9aed37c691c3f19f0fdf91d1eaaaa2ad4304af67197a062ba96b5facc641",
@@ -4644,6 +4969,16 @@
        "result": "failed its Wisdom save",
        "options": [
         {
+         "label": "The effect fails against you",
+         "effects": [
+          {
+           "type": "fail_act",
+           "of": "technique",
+           "spares": "self"
+          }
+         ]
+        },
+        {
          "label": "4d8 Psychic damage",
          "effects": [
           {
@@ -4655,8 +4990,7 @@
            "dice": {
             "count": 4,
             "sides": 8
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:84"
+           }
           }
          ]
         },
@@ -4670,8 +5004,7 @@
            "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "condition_data": {
             "speed_delta": -10
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:84"
+           }
           }
          ]
         },
@@ -4690,28 +5023,37 @@
            "type": "disadvantage",
            "applies_to": "target",
            "on": "its next attack roll",
-           "duration": "until_removed",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:84"
+           "duration": "until_removed"
           }
          ]
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:84"
+       ]
       }
      ],
      "on_success": [],
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:84"
+     "applies_to": "target"
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A foe targets you with Charmed, Frightened, Psychic damage, Dream Sleep, or mental intrusion",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": []
+    "trigger_events": null,
+    "trigger_reading": {
+     "kind": "technique_targets",
+     "where": {
+      "by": "enemy",
+      "against": [
+       "charmed",
+       "frightened",
+       "damage:psychic",
+       "dream_sleep"
+      ]
+     }
+    }
    },
    "range": {
     "kind": "feet",
@@ -4735,7 +5077,7 @@
    },
    "target": null,
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dreams.dream_mirror_false_awakening#false_awakening": {
    "text_sha256": "97050873cbfe3f7fecb23bd78e31901ad645907f360a85e4c5c799cc4cade6e7",
@@ -4771,16 +5113,21 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A Seeded foe within 60 feet passes a save against your Dreams talent",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
-     {
-      "kind": "creature_save_succeeded",
-      "range_ft": 60,
-      "requires_mark": "Dream Seed"
+    "trigger_events": null,
+    "trigger_reading": {
+     "kind": "creature_save_succeeded",
+     "range_ft": 60,
+     "requires_mark": "Dream Seed",
+     "where": {
+      "by": "self",
+      "aspects": [
+       "tianxia.aspect.dreams"
+      ]
      }
-    ]
+    }
    },
    "range": {
     "kind": "feet",
@@ -4804,7 +5151,7 @@
    },
    "target": null,
    "min_cl": 7,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#resonance_mirror": {
    "text_sha256": "b48e67c1fa9aadd4c250bb12e444793e8a6451e5152abd018d9b44943074ea64",
@@ -4813,25 +5160,33 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
+     "applies_to": "attacker",
      "on_fail": [
       {
-       "type": "negate_attack",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:95"
+       "type": "negate_attack"
       }
      ],
-     "on_success": [],
-     "applies_to": "attacker",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:95"
+     "on_success": []
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A sound-tracking enemy within 60 feet of you or your decoy makes an attack",
+    "trigger": "An enemy within 60 feet attacks you or an ally",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": []
+    "trigger_events": [],
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "range_ft": 60
+     },
+     {
+      "kind": "ally_attacked",
+      "range_ft": 60
+     }
+    ]
    },
    "range": {
     "kind": "feet",
@@ -4854,7 +5209,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

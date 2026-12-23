@@ -5,17 +5,20 @@
    "text_sha256": "8622e5aa6ad3c0b0900720ae304cdf84002d9be7c8efb20df1b9e90224a7492b",
    "effects": [
     {
+     "type": "spend_mark",
+     "mark": "Point",
+     "applies_to": "target"
+    },
+    {
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:57",
      "on_fail": [
       {
        "type": "condition",
        "condition": "silenced",
        "applies_to": "target",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:57"
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
       },
       {
        "roll_target": {
@@ -29,8 +32,7 @@
        "type": "disadvantage",
        "applies_to": "target",
        "on": "Concentration saving throws",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:57"
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
       }
      ],
      "on_success": [
@@ -38,10 +40,13 @@
        "type": "condition",
        "condition": "no_opportunity_attacks",
        "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:57"
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
-     ]
+     ],
+     "save_categories": [
+      "seal"
+     ],
+     "applies_to": "target"
     }
    ],
    "modifier": null,
@@ -50,106 +55,50 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You close a Seal through Touch the Point"
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "special",
     "text": "Until the end of the target's next turn"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Seal"
+   ]
   },
   "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#locked_breath_method": {
    "text_sha256": "ff2417051869a48b608da5f3c5a36a949bd0341f7df762f82e6df3378a59af83",
    "effects": [
     {
+     "type": "spend_mark",
+     "mark": "Point",
+     "applies_to": "target"
+    },
+    {
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:80",
      "on_fail": [
       {
        "type": "condition",
        "condition": "silenced",
        "applies_to": "target",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:80"
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
       },
       {
        "type": "concentration_save",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:80"
+       "applies_to": "target"
       }
      ],
-     "on_success": []
-    }
-   ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Touch the Point"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Seal",
-    "precondition": "",
-    "_choice": true,
-    "effects": [
-     {
-      "type": "spend_mark",
-      "mark": "Point",
-      "applies_to": "target"
-     },
-     {
-      "type": "save",
-      "ability": "con",
-      "dc": "technique_save_dc",
-      "on_fail": [
-       {
-        "type": "condition",
-        "condition": "silenced",
-        "applies_to": "target",
-        "expires_on": "END_OF_HOLDER_NEXT_TURN"
-       },
-       {
-        "type": "concentration_save",
-        "applies_to": "target"
-       }
-      ],
-      "on_success": []
-     }
-    ],
-    "target_requires_mark": "Point",
-    "replaces_effect_slot": "point"
-   },
-   "activation": {
-    "economy": "passive",
-    "modifies": "Touch the Point",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "You close a Seal through Touch the Point"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "special",
-    "text": "Until the end of the target's next turn"
-   },
-   "automation_coverage": "FULL"
-  },
-  "tianxia.talent.pressure_points.speech_knot_point": {
-   "text_sha256": "b51c68f182cdfaee2ba148fc427505a717bcae8419b7edbbd96ec16204bbbd72",
-   "effects": [
-    {
-     "type": "speech_knot",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:51"
+     "on_success": [],
+     "save_categories": [
+      "seal"
+     ],
+     "applies_to": "target"
     }
    ],
    "modifier": null,
@@ -158,15 +107,103 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You apply a Pressure Point through Touch the Point"
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": null,
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "special",
+    "text": "Until the end of the target's next turn"
+   },
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Seal"
+   ]
+  },
+  "tianxia.talent.pressure_points.speech_knot_point": {
+   "text_sha256": "b51c68f182cdfaee2ba148fc427505a717bcae8419b7edbbd96ec16204bbbd72",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Speech-Knot",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null,
+    "trigger_reading": null
+   },
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Point"
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+     ],
+     "answers": [
+      {
+       "name": "Speech-Knot Point",
+       "activation": {
+        "economy": "no_action",
+        "trigger": "A creature you gave a Speech-Knot starts an ability that needs its voice",
+        "trigger_reading": {
+         "kind": "creature_acts",
+         "economies": [
+          "ACTION",
+          "BONUS_ACTION",
+          "REACTION"
+         ],
+         "mark_on": "source",
+         "requires_mark": "Speech-Knot",
+         "where": {
+          "voice": true
+         }
+        }
+       },
+       "free": true,
+       "cost": null,
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Speech-Knot",
+         "applies_to": "target"
+        },
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "fail_act",
+           "kept": true
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.pressure_points.the_point_between_heartbeats": {
    "text_sha256": "7f925a92381ccda09ec1fc8e384b05b61808be0feeb10f93006896fead5cca1d",
@@ -218,6 +255,18 @@
        "count": "all",
        "on_success": "suppress",
        "until": "holder"
+      },
+      {
+       "type": "mark",
+       "mark": "Heart-Stilled",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_target_next_turn"
+       },
+       "rule": {
+        "critical_hit_within_ft": 500,
+        "no_bonus_actions": true
+       }
       }
      ],
      "on_success": [
@@ -264,6 +313,32 @@
        "duration": "until_start_of_your_next_turn"
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "any",
+     "on": "enemy",
+     "mark": "Heart-Stilled",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Heart-Stilled",
+       "applies_to": "target"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 10
+       },
+       "damage_types": [
+        "force",
+        "psychic"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -295,7 +370,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

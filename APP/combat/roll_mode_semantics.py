@@ -66,7 +66,7 @@ def roll_words(effect):
     subject = ", ".join(names.get(row, row) for row in roll.get("abilities") or roll.get("checks") or [])
     roll_name = {"check": "check", "death_save": "death saving throw", "concentration": "Concentration saving throw",
                  "opportunity_attack": "Opportunity Attack"}.get(roll["kind"], "saving throw")
-    against = ", ".join(plain.get(row, row.title()) for row in roll.get("against") or [])
+    against = ", ".join(plain.get(row, row.removeprefix("damage:").title()) for row in roll.get("against") or [])
     return " ".join(filter(None, ["the next" if once else "", subject, roll_name if once else f"{roll_name}s", against and f"against {against}"]))
 
 

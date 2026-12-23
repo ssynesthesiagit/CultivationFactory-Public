@@ -17,6 +17,9 @@ from typing import Any
 
 
 INSIGHT_KIND = "cultivation_insight"
+ORIGIN_KIND = "origin_insight"
+MANUAL_KINDS = (INSIGHT_KIND, ORIGIN_KIND)  # typed only by a review, never guessed from their prose
+ORIGIN_PREFIX = "tianxia.origin_insight."
 CATALOG_PATH = "catalog_authority/cat3/generated/catalog_authority.v1.json"
 SOURCE_PATH = CATALOG_PATH
 

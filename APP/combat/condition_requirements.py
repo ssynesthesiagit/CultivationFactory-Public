@@ -95,8 +95,9 @@ def condition_defenses(engine, target, damage_type, typed, source_actor_id):
 
 
 def critical_condition(engine, attacker, target, spec, roll, intent):
-    distances = [rule.get('critical_hit_within_ft') for rule in condition_rules(target)]
-    return any(type(distance) is int and distance >= 0 and
+    rules = condition_rules(target)
+    distances = [rule.get('critical_hit_within_ft') for rule in rules]
+    return any(rule.get('laid_open') for rule in rules) or any(type(distance) is int and distance >= 0 and
                engine._distance_actor_to_actor(attacker, target) <= distance for distance in distances)
 
 

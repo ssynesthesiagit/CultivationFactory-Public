@@ -5,10 +5,12 @@
    "text_sha256": "9a15522e0a755a25ce8e3968b8a592e7f77578f4344b96474cc76d2e6b66b5a9",
    "effects": [],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -16,7 +18,74 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   },
+   "options": [
+    {
+     "label": "Stand and strike",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "stand_up",
+       "applies_to": "self"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 5,
+       "choice_name": "Capoeira Spin: whom to strike",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "unarmed",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "weapon_damage": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Drop Prone",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "prone",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ]
+    },
+    {
+     "label": "Roll 15 ft",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 15
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.athletics.scale_foe_close_quarters_technique#close_quarters_training": {
    "text_sha256": "b5f6e61e4a824837df5e8f441cab5088f74df944a2a55fe8e43fa861e6920603",
@@ -73,35 +142,37 @@
    "notes": [
     "Not typed in this row: Close Quarters Training (authority/bible/02_aspects_of_the_dao/04_athletics.md:66)."
    ],
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.wall_stunt_sure_grip_technique": {
    "text_sha256": "bb146659f1757a3eddf81425c4c8bf7bb83c859700164f1272e4b605f13dcab8",
    "effects": [
     {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Athletics",
-       "Acrobatics"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "climb/fall checks"
-      },
-      "inside": {
-       "exclude": true
-      }
+     "type": "soft_fall",
+     "applies_to": "target",
+     "feet_per_round": 60,
+     "count": "1",
+     "range_ft": 5,
+     "each": {
+      "resource_id": "resource:core.martial_focus",
+      "amount": 1,
+      "name": "Martial Focus"
      },
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "climb/fall checks",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:62"
+     "duration": "until_end_of_turn"
     }
    ],
    "activation": {
-    "economy": "passive",
-    "trigger": null
+    "economy": "reaction",
+    "trigger": "You or an adjacent ally starts falling",
+    "trigger_events": [
+     {
+      "kind": "starts_falling",
+      "includes_self": true,
+      "range_ft": 5
+     }
+    ],
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -111,7 +182,12 @@
    },
    "notes": [
     "Not typed in this row: Wall Stunt (authority/bible/02_aspects_of_the_dao/04_athletics.md:61)."
-   ]
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   }
   },
   "TAL_ATHLETICS_THE_STEP_TAKEN_BEFORE_INTENTION": {
    "text_sha256": "3d727f8f9a00d2724f48ea86b9d0aa54cceeeb87b2e49c04c54cec70223f408e",
@@ -125,25 +201,181 @@
    ],
    "effects": [
     {
-     "type": "movement",
+     "type": "negate_attack"
+    },
+    {
+     "type": "choose_effects",
+     "name": "The Step Taken Before Intention",
+     "options": [
+      {
+       "label": "Move up to twice your Speed",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "self",
+         "distance_ft": "2*speed",
+         "no_opportunity_attacks": true
+        }
+       ]
+      },
+      {
+       "label": "Teleport up to 60 feet",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "self",
+         "distance_ft": 60,
+         "no_opportunity_attacks": true,
+         "mode": "teleport"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "advantage",
      "applies_to": "self",
-     "distance_ft": "2*speed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:160"
+     "roll_target": {
+      "kind": "attack",
+      "next": true,
+      "vs": true
+     },
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "granted_weapon_attack",
+     "melee": true,
+     "at": "target",
+     "on_hit": [
+      {
+       "type": "damage",
+       "dice": {
+        "count": 6,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "attack",
+      "next": true,
+      "vs": true
+     },
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "granted_weapon_attack",
+     "melee": true,
+     "at": "target",
+     "on_hit": [
+      {
+       "type": "damage",
+       "dice": {
+        "count": 6,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger": "An attack targets you",
+    "trigger_reading": {
+     "kind": "attacked",
+     "self_only": true
+    }
    },
-   "use_limit": "text:once per week",
+   "use_limit": "once_per_long_rest",
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
    "min_cl": 17,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "The Step Taken Before Intention: out of the area",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You make a Dexterity save",
+      "trigger_reading": {
+       "kind": "creature_d20",
+       "rolls": [
+        "save"
+       ],
+       "save_abilities": [
+        "DEX"
+       ],
+       "self_only": true,
+       "includes_self": true
+      }
+     },
+     "effects": [
+      {
+       "type": "set_outcome",
+       "outcome": "success",
+       "applies_to": "self"
+      },
+      {
+       "type": "save_damage_scale",
+       "on_success": "none",
+       "on_failure": "none"
+      },
+      {
+       "type": "choose_effects",
+       "name": "The Step Taken Before Intention",
+       "options": [
+        {
+         "label": "Move up to twice your Speed",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": "2*speed",
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Teleport up to 60 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 60,
+           "no_opportunity_attacks": true,
+           "mode": "teleport"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "cost": [
+      [
+       {
+        "resource": "martial_focus",
+        "amount": 1
+       }
+      ]
+     ],
+     "use_limit": "once_per_long_rest"
+    }
+   ]
   },
   "tianxia.talent.athletics.unbroken_pursuit_motion": {
    "text_sha256": "d66a5486688fb30b8e0552283d319a020a124c6884fdedd5e0e168820c4c8392",
@@ -171,8 +403,20 @@
      "applies_to": "self",
      "direction": "toward",
      "distance_ft": "speed",
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:128"
+     "no_opportunity_attacks": true
+    },
+    {
+     "type": "granted_weapon_attack",
+     "melee": true,
+     "at": "target",
+     "on_hit": [
+      {
+       "type": "speed",
+       "becomes": 0,
+       "applies_to": "target",
+       "duration": "until_end_of_turn"
+      }
+     ]
     }
    ],
    "duration": {
@@ -180,7 +424,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 10
+   "min_cl": 10,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique#unwilling_boost": {
    "text_sha256": "5fed51a21b8d609c2d8dc7e6abd800eb9811bc30f3b9c97b185038db1d643103",
@@ -198,13 +443,14 @@
        "applies_to": "self",
        "distance_ft": 15
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:78"
+     ]
     }
    ],
    "activation": {
     "economy": "passive",
-    "trigger": null
+    "trigger": null,
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -212,17 +458,43 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "name": "Unwilling Boost",
+     "activation": {
+      "economy": "bonus_action",
+      "trigger": "An Opportunity Attack misses you",
+      "trigger_reading": {
+       "kind": "missed",
+       "opportunity": true
+      }
+     },
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 15
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.athletics.multiple_motions_whirlwind_flip_focus#whirlwind_flip": {
    "text_sha256": "bc138ac5dc7383ad19bf4506f89b5d0ec78522d90103eee1032a98d93f1ec807",
    "modifier": null,
    "effects": [
     {
-     "type": "regain_focus",
-     "applies_to": "self",
-     "on": "successful Tumble check against a hostile creature",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:74"
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "mark": "Tumbled",
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
     }
    ],
    "activation": {
@@ -230,7 +502,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Whenever you succeed on a Tumble check against a hostile creature"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -238,26 +511,44 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#sudden_flank": {
    "text_sha256": "0fdb4ce47b60ded7f31a7a65a7b4abb5e4f5b92ee058bdc0b55594e8f97f2aea",
    "modifier": null,
    "effects": [
     {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "next attack against the hostile creature you successfully Tumble through",
-     "expires_on": "END_OF_CURRENT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:53"
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "mark": "Tumbled",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack",
+        "next": true,
+        "vs": true
+       },
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "next_attack_damage",
+       "applies_to": "target",
+       "amount": "pb",
+       "duration": "until_end_of_turn"
+      }
+     ]
     }
    ],
    "activation": {
     "economy": "passive",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you successfully Tumble through a hostile creature's space"
+    "trigger": null,
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -265,46 +556,61 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#circular_throw": {
    "text_sha256": "82aa858415f3f980068519114d8593067b8c5b71afa8c53d4f5d6851edd1a847",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "bodyb 2026-09-29",
+    "source": "reviewed",
     "targets": [
      "Flowing Response"
     ],
     "scope": "named",
     "when": "success",
-    "optional": false,
     "limit": "none",
-    "group": "Response",
-    "precondition": "against a creature within reach",
+    "precondition": "",
     "effects": [
      {
       "type": "save",
-      "applies_to": "target",
       "ability": "str",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:68",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
       "on_fail": [
        {
-        "type": "forced_movement",
+        "type": "directed_forced_movement",
         "applies_to": "target",
         "distance_ft": 15,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:68"
+        "on_collision": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
        }
       ],
       "on_success": [
        {
-        "type": "forced_movement",
+        "type": "directed_forced_movement",
         "applies_to": "target",
-        "distance_ft": 5,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:68"
+        "distance_ft": 5
        }
       ]
      }
-    ]
+    ],
+    "group": "Response"
    },
    "effects": [],
    "activation": {
@@ -320,7 +626,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.draw_past_redirection": {
    "text_sha256": "cd1067a9bd746e94f4f994205996eb705bf160689c4b69d4a2c75659d52a77e9",
@@ -341,14 +647,24 @@
       "type": "save",
       "applies_to": "target",
       "ability": "str",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:45",
       "on_fail": [
        {
         "type": "forced_movement",
         "applies_to": "target",
         "distance_ft": 5,
         "direction": "toward",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:45"
+        "distance_by_cl": [
+         [
+          1,
+          9,
+          5
+         ],
+         [
+          10,
+          20,
+          10
+         ]
+        ]
        }
       ],
       "on_success": []
@@ -373,20 +689,7 @@
   },
   "TAL_FLOWING_RIVER_LOW_RIVER_STANCE": {
    "text_sha256": "10ee23b5d28b404bb07cbba68deaee86fd2fa0488cdfa931cf3e81e22ad1a00e",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "bodyb 2026-09-29",
-    "targets": [
-     "Flowing Response"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "While Prone",
-    "effects": []
-   },
+   "modifier": null,
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -400,7 +703,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#river_crossing_step": {
    "text_sha256": "ddf42eb19f206f8392619aee10d9e8778136eaa1104e189d6efe42a856976a7f",
@@ -431,7 +735,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_FLOWING_RIVER_WATER_WEARS_STONE": {
    "text_sha256": "fdfd54e1bca609b8d95bfacad41b54f54f046b4ec87560c85ad0b52559ee3297",
@@ -456,7 +761,6 @@
       "damage_types": [
        "bludgeoning"
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:50",
       "dice": {
        "count": 1,
        "sides": 6
@@ -487,11 +791,32 @@
         6
        ]
       ]
+     },
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "names": [
+       "no_center_under_heaven"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 10
+        },
+        "damage_types": [
+         "force",
+         "bludgeoning"
+        ]
+       }
+      ]
      }
     ]
    },
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -504,32 +829,14 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "tags": [
+    "Response"
+   ]
   },
   "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response#wave_breaker": {
    "text_sha256": "981d0c7c55fc327eff3f5c4539ea424397b58a8559aa81c5537f6b77ec92da5b",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "bodyb 2026-09-29",
-    "targets": [
-     "Flowing Response",
-     "Yield Against an Attack"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Response",
-    "precondition": "a creature you can see makes a ranged weapon attack against you",
-    "effects": [
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "distance_ft": 5,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:73"
-     }
-    ]
-   },
+   "modifier": null,
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -544,7 +851,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -585,12 +892,57 @@
    ]
   },
   "TAL_FLOWING_RIVER_TURNING_GUARD": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "dodge",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 120,
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Turning Guard",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ],
+       "sight": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "to": "actor",
+     "melee": true,
+     "mark": "Turning Guard",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Turning Guard"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -601,7 +953,7 @@
    "text_sha256": "8cd922cc823b171e218c27d74da6e337841b46ea36b27944a2598fceddccfd1d",
    "modifier": null,
    "options": [],
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip": {
    "text_sha256": "c4703bdde872987e3e9712da689b0a8b08f7fe820008890ff8f6fda34d6ee212",
@@ -610,7 +962,6 @@
      {
       "ability": "STR_OR_DEX",
       "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:69",
       "on_fail": [
        {
         "count": 1,
@@ -623,7 +974,6 @@
             "applies_to": "target",
             "direction": "away",
             "distance_ft": 10,
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:69",
             "type": "forced_movement"
            }
           ],
@@ -635,7 +985,6 @@
            {
             "applies_to": "target",
             "condition": "prone",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:69",
             "type": "condition"
            }
           ],
@@ -647,10 +996,9 @@
            {
             "applies_to": "target",
             "condition": "grappled",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:69",
-            "expires_on": "START_OF_SELF_NEXT_TURN",
             "grappling_part": true,
-            "type": "condition"
+            "type": "condition",
+            "until_escape": true
            }
           ],
           "id": "grapple",
@@ -787,63 +1135,58 @@
   "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#soft_body_hard_floor": {
    "effects": [
     {
-     "type": "rider_menu",
-     "id": "soft_floor",
-     "count": 1,
-     "options": [
+     "type": "on_event",
+     "applies_to": "self",
+     "event": "creature_save_failed",
+     "by": "self",
+     "of": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "effects": [
       {
-       "id": "speed",
-       "label": "Speed becomes 0",
-       "effects": [
+       "type": "choose_effects",
+       "name": "Soft Body, Hard Floor",
+       "count": 1,
+       "options": [
         {
-         "type": "speed",
-         "applies_to": "target",
-         "becomes": 0,
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "id": "dash",
-       "label": "Cannot take Dash",
-       "effects": [
+         "label": "Speed becomes 0",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "becomes": 0,
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
         {
-         "type": "condition",
-         "condition": "no_dash",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "id": "stand",
-       "label": "Cannot stand from Prone",
-       "effects": [
+         "label": "Cannot take Dash",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "no_dash",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
         {
-         "type": "cannot_stand",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "label": "Soft Body, Hard Floor: cannot stand until your next turn starts"
+         "label": "Cannot stand from Prone",
+         "effects": [
+          {
+           "type": "cannot_stand",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "label": "Soft Body, Hard Floor: cannot stand until your next turn starts"
+          }
+         ]
         }
        ]
       }
-     ],
-     "label": "Soft Body, Hard Floor after a failed Response saving throw",
-     "final_save": true
+     ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_save",
-    "when": "failed_save",
-    "optional": false,
-    "limit": "none",
-    "group": "Response",
-    "precondition": "When a foe fails any Response save",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "requirement": null,
@@ -859,57 +1202,53 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.music.battle_cadence_while_keeping_the_measure_0_cp": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "keep_the_measure",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": "any",
+       "choose": false,
+       "in_my_zone": true,
+       "sight": false,
+       "range_ft": 120,
+       "exclude_self": false,
+       "include_first": true,
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "deferred": true,
+         "duration": "until_start_of_your_next_turn",
+         "on_hit_bonus": {
+          "attach_to_attack": true,
+          "bound": false,
+          "clause": "",
+          "limit": "next",
+          "named": false,
+          "trigger": "hit"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "options": null,
-   "modifier": {
-    "effects": [
-     {
-      "applies_to": "self",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:46",
-      "flat": 10,
-      "type": "speed"
-     },
-     {
-      "applies_to": "self",
-      "deferred": true,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:46",
-      "formula": "pb",
-      "on_hit_bonus": {
-       "attach_to_attack": true,
-       "bound": false,
-       "clause": "",
-       "limit": "once_per_turn",
-       "named": false,
-       "trigger": "hit"
-      },
-      "once_per_turn": "tianxia.talent.music.battle_cadence_while_keeping_the_measure_0_cp",
-      "type": "extra_damage"
-     },
-     {
-      "applies_to": "ally",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:46",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "flat": 10,
-      "type": "speed"
-     }
-    ],
-    "group": "Cadence",
-    "limit": "none",
-    "optional": true,
-    "precondition": "While Keeping the Measure",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "bodyb 2026-09-29",
-    "targets": [
-     "Keep the Measure"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "range": null,
    "area": null,
@@ -921,7 +1260,146 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "06311c1380c7243c7ea728327a4d7e44c12005441b59d2cacc83aa55ea3619d6"
+   "text_sha256": "06311c1380c7243c7ea728327a4d7e44c12005441b59d2cacc83aa55ea3619d6",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "MUSIC_BASE_KEEP_THE_MEASURE"
+     ],
+     "set": {
+      "options": [
+       {
+        "label": "March",
+        "effects": [
+         {
+          "type": "state",
+          "name": "keep_the_measure",
+          "applies_to": "self",
+          "duration": "one_minute",
+          "ends_if_incapacitated": true
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "follows_owner": true,
+          "duration": "one_minute",
+          "triggers": [
+           {
+            "on": [
+             "start"
+            ],
+            "who": "ally",
+            "name": "March",
+            "effects": [
+             {
+              "type": "roll_modifier",
+              "applies_to": "target",
+              "roll": "attack",
+              "amount": 1,
+              "consume": "next",
+              "duration": "until_end_of_current_turn"
+             }
+            ]
+           }
+          ],
+          "inside": [
+           {
+            "id": "march",
+            "who": "ally",
+            "name": "Keep the Measure: March",
+            "reading": "Allies gain +15 ft Speed and +1 to hit on their first attack each turn.",
+            "modifiers": [
+             {
+              "field": "speed_ft",
+              "operation": "ADD",
+              "value": 15
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Calm",
+        "effects": [
+         {
+          "type": "state",
+          "name": "keep_the_measure",
+          "applies_to": "self",
+          "duration": "one_minute",
+          "ends_if_incapacitated": true
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "follows_owner": true,
+          "duration": "one_minute",
+          "triggers": [],
+          "inside": [
+           {
+            "id": "calm",
+            "who": "ally",
+            "name": "Keep the Measure: Calm",
+            "reading": "Allies gain +1 to saving throws against Frightened and Charmed, and to keep Concentration.",
+            "rule": {
+             "save_bonus": {
+              "bonus": 1,
+              "abilities": [],
+              "against": [
+               "frightened",
+               "charmed",
+               "concentration"
+              ]
+             }
+            },
+            "modifiers": [
+             {
+              "field": "speed_ft",
+              "operation": "ADD",
+              "value": 10
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": "any",
+       "choose": false,
+       "in_my_zone": true,
+       "sight": false,
+       "range_ft": 120,
+       "exclude_self": false,
+       "include_first": true,
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "deferred": true,
+         "duration": "until_start_of_your_next_turn",
+         "on_hit_bonus": {
+          "attach_to_attack": true,
+          "bound": false,
+          "clause": "",
+          "limit": "next",
+          "named": false,
+          "trigger": "hit"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.music.bell_of_warning": {
    "text_sha256": "5d990e12fc5094b57589fe1c4c70f7a72b090ff195a4b61d3da5cb50cbd715ec",
@@ -929,10 +1407,10 @@
    "effects": [],
    "options": null,
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "When Initiative is rolled",
+    "trigger": null,
     "trigger_events": [
      {
       "kind": "initiative"
@@ -946,14 +1424,17 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "modifies": null,
+    "trigger_reading": null
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "requires_hearing": false
+   "requires_hearing": false,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#bell_that_reveals_false_notes": {
    "text_sha256": "afd250b379c4ed913f877e5d2975c74437319bb9dfa931657c8e7e607ee1f7ae",
@@ -1330,49 +1811,63 @@
    "effects": [
     {
      "type": "save",
-     "ability": "con",
+     "ability": "CON_OR_WIS",
+     "target_choice": true,
+     "dc": "technique_save_dc",
      "applies_to": "target",
      "on_fail": [
       {
-       "roll_target": {
-        "kind": "concentration",
-        "next": true,
-        "preview": {
-         "kind": "save",
-         "group": "its next concentration saving throw"
-        }
-       },
-       "type": "disadvantage",
+       "type": "damage",
        "applies_to": "target",
-       "on": "its attack/Concentration roll",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "damage_types": [
+        "psychic",
+        "thunder"
+       ]
       },
       {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
        "type": "disadvantage",
        "applies_to": "target",
-       "on": "its attack/Concentration roll",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "on": "its next attack",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "concentration",
+        "next": true
+       },
+       "on": "its next concentration",
        "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:69"
+     "on_success": []
     }
    ],
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger": "An enemy within 60 feet uses a technique",
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 60
+    }
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "cost": [
     [
@@ -1390,7 +1885,7 @@
    },
    "target": null,
    "text_sha256": "05ab29927438ed96ecc0c899a8a8541662510b7be3675869a5b60dc1867576a6",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.dissonant_note_action_60_ft_1_cp": {
    "text_sha256": "0f8c2275946c53a073d72439631f69994ab568a062787fc5b7392309ecd17c2c",
@@ -1430,56 +1925,32 @@
         ]
        ],
        "damage_types": [
-        "psychic"
+        "psychic",
+        "thunder"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48",
        "dice": {
         "count": 2,
         "sides": 8
        }
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "direction": "away"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ],
      "on_success": [
       {
        "type": "half_damage",
-       "applies_to": "target",
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         2,
-         8
-        ],
-        [
-         5,
-         10,
-         4,
-         8
-        ],
-        [
-         11,
-         14,
-         5,
-         8
-        ],
-        [
-         15,
-         20,
-         6,
-         8
-        ]
-       ],
-       "damage_types": [
-        "psychic"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48",
-       "dice": {
-        "count": 2,
-        "sides": 8
-       }
+       "applies_to": "target"
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:48"
+     ]
     }
    ],
    "cost": [
@@ -1533,7 +2004,22 @@
     "feet": 60,
     "kind": "feet"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "MUSIC_BASE_RESONANT_NOTE",
+      "tianxia.talent.music.dissonant_note_action_60_ft_1_cp",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#shattering_chorus"
+     ],
+     "effects": [
+      {
+       "type": "origin_choice",
+       "summon": "echo_performer"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.music.harmonizing_breath_action_or_short_rest": {
    "text_sha256": "ec7ed59e9ab4bfdceff9129478b082c5f18e0deb321a147466109596da75a26d",
@@ -1610,9 +2096,21 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": null,
+    "trigger": "An enemy within 60 feet misses an attack or fails a check",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "creature_d20",
+      "rolls": [
+       "attack",
+       "check"
+      ],
+      "outcome": "fail",
+      "range_ft": 60
+     }
+    ]
    },
    "range": {
     "feet": 60,
@@ -1622,7 +2120,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "MUSIC_BASE_OPENING_PHRASE": {
    "text_sha256": "14dc7ec2033b49184b2f9bb65ce0d0530aa0ee84be0acee4a221cd833d94dbf6",
@@ -1632,23 +2131,44 @@
      "applies_to": "ally",
      "formula": "pb+key",
      "flat": 0,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31",
      "origin": "reviewed"
     },
     {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "its next attack roll or saving throw before the start of your next turn",
-     "duration": "until_start_of_your_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:31",
-     "origin": "reviewed"
+     "type": "choose_effects",
+     "name": "Opening Phrase",
+     "count": 1,
+     "options": [
+      {
+       "label": "Advantage on the next attack roll",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "ally",
+         "on": "its next attack roll",
+         "roll_target": {
+          "kind": "attack",
+          "next": true
+         },
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "Advantage on the next saving throw",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "ally",
+         "on": "its next saving throw",
+         "roll_target": {
+          "kind": "save",
+          "next": true
+         },
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -1762,19 +2282,45 @@
   "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune": {
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "applies_to": "target",
-     "on_fail": [
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": "any",
+     "choose": false,
+     "range_ft": 60,
+     "sight": false,
+     "include_first": true,
+     "effects": [
       {
-       "type": "deny_invisible",
+       "type": "save",
+       "ability": "WIS",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "condition": "invisible",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
+       "on_fail": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "hidden"
+        },
+        {
+         "type": "deny_invisible",
+         "applies_to": "target",
+         "condition": "invisible",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        },
+        {
+         "type": "vulnerability",
+         "applies_to": "target",
+         "damage_types": [
+          "thunder",
+          "psychic"
+         ],
+         "next_only": true,
+         "duration": "until_end_of_your_next_turn"
+        }
+       ],
+       "on_success": []
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:72"
+     ]
     }
    ],
    "modifier": null,
@@ -1785,8 +2331,7 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "feet",
-    "feet": 60
+    "kind": "self"
    },
    "area": null,
    "cost": [
@@ -1805,7 +2350,7 @@
    },
    "target": null,
    "text_sha256": "95bbc24f57d137e274997d1864cfb46a1f1762e7ebf9d386bdd67e7cf3a56144",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex": {
    "effects": [
@@ -2037,26 +2582,15 @@
   "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#wall_of_smoke": {
    "text_sha256": "ea90add858c2c180d4b07cd04537e14b2af5ae9c62830e96eb0d4ae32c55ec08",
    "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "Veil",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Smoke Veil"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Smoke Veil",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you create Smoke Veil"
+    "trigger": "When you create Smoke Veil",
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -2064,7 +2598,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_FLOWING_RIVER_FLOWING_RIVER_TRAINING": {
    "text_sha256": "a1c9c07048e005edd0b654b39040d627f795f8ac4235255784357c9471da134e",

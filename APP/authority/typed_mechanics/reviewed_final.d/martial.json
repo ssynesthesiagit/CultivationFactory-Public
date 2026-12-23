@@ -190,8 +190,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:42"
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
        "on_miss": []
@@ -212,8 +211,7 @@
          "applies_to": "target",
          "duration": {
           "kind": "until_removed"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:42"
+         }
         }
        ],
        "on_miss": []
@@ -232,8 +230,7 @@
          "type": "speed",
          "applies_to": "target",
          "flat": -10,
-         "expires_on": "START_OF_TARGET_NEXT_TURN",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:42"
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
        "on_miss": []
@@ -265,8 +262,7 @@
                "type": "forced_movement",
                "direction": "away",
                "distance_ft": 5,
-               "applies_to": "target",
-               "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:49"
+               "applies_to": "target"
               }
              ]
             },
@@ -277,19 +273,29 @@
                "type": "speed",
                "flat": -5,
                "applies_to": "target",
-               "duration": "until_start_of_your_next_turn",
-               "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:49"
+               "duration": "until_start_of_your_next_turn"
               }
              ]
             }
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:49"
+           ]
           }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:49"
+         ]
         }
        ],
        "on_miss": []
+      }
+     ]
+    },
+    {
+     "label": "Splinter Cast",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_thrown",
+       "count": 1,
+       "on_hit": [],
+       "on_miss": [],
+       "object_target": "any"
       }
      ]
     }
@@ -329,7 +335,7 @@
     "kind": "thrown",
     "special_attack": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew#close_haft_strike": {
    "text_sha256": "62fd1420ec1ee0e4610aa29bce4319ef907af2608d0ce71a12374c253d6ead8b",
@@ -627,7 +633,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.axes.axe_and_shield_press_bearded_hook_method#axe_and_shield_press": {
    "text_sha256": "40abe0a72476c4c58f0476166fb235f321ff69f8d7a7a2298b97d3cef89187a1",
@@ -709,7 +715,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.axes.bearded_hook_shield_catching_beard_hook_split": {
    "text_sha256": "fd48d0a0b6d41f2191118bd825ca38fa828d207d81d9cca40f32c5ba3fb279fc",
@@ -787,7 +793,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "notes": [
     "Not typed in this row: Bearded Hook (authority/bible/02_aspects_of_the_dao/05_axes.md:56)."
    ]
@@ -913,22 +919,7 @@
     ],
     "when": "hit"
    },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:97",
-     "flat": 1,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "spend_resource"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -953,14 +944,30 @@
     ],
     "scope": "named",
     "when": "hit",
-    "optional": true,
+    "optional": false,
     "limit": "none",
     "group": "",
     "precondition": "Wielding an axe two-handed",
     "effects": [
      {
-      "type": "rider",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:64"
+      "type": "if_marked",
+      "mark": "Bite",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "next": true,
+         "kind": "check",
+         "checks": [
+          "Athletics"
+         ],
+         "vs": true
+        },
+        "on": "your next Athletics check against it",
+        "duration": "until_start_of_next_turn"
+       }
+      ]
      }
     ]
    },
@@ -980,7 +987,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "SPEAR_BASE_SPEAR_THRUST": {
    "text_sha256": "c8b94f0b2cb89c9a3c9487efd04d8485fa0c57183f9151b9d3e98fcc19db2873",
@@ -993,16 +1001,10 @@
        "count": 1,
        "on_hit": [
         {
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
-         "type": "damage",
-         "weapon_damage": true
-        },
-        {
          "applies_to": "target",
          "duration": {
           "kind": "until_start_of_next_turn"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
          "mark": "Spear Intent",
          "type": "mark",
          "modifier_once": "SPEAR_BASE_SPEAR_THRUST:spear_intent",
@@ -1012,7 +1014,6 @@
          "applies_to": "target",
          "direction": "away",
          "distance_ft": 5,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
          "type": "forced_movement",
          "modifier_once": "SPEAR_BASE_SPEAR_THRUST:choice",
          "modifier_once_period": "turn"
@@ -1031,16 +1032,10 @@
        "count": 1,
        "on_hit": [
         {
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
-         "type": "damage",
-         "weapon_damage": true
-        },
-        {
          "applies_to": "target",
          "duration": {
           "kind": "until_start_of_next_turn"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
          "mark": "Spear Intent",
          "type": "mark",
          "modifier_once": "SPEAR_BASE_SPEAR_THRUST:spear_intent",
@@ -1049,7 +1044,6 @@
         {
          "applies_to": "self",
          "distance_ft": 5,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
          "type": "movement",
          "modifier_once": "SPEAR_BASE_SPEAR_THRUST:choice",
          "modifier_once_period": "turn"
@@ -1068,16 +1062,10 @@
        "count": 1,
        "on_hit": [
         {
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
-         "type": "damage",
-         "weapon_damage": true
-        },
-        {
          "applies_to": "target",
          "duration": {
           "kind": "until_start_of_next_turn"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
          "mark": "Spear Intent",
          "type": "mark",
          "modifier_once": "SPEAR_BASE_SPEAR_THRUST:spear_intent",
@@ -1086,7 +1074,6 @@
         {
          "applies_to": "target",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
          "flat": -5,
          "type": "speed",
          "modifier_once": "SPEAR_BASE_SPEAR_THRUST:choice",
@@ -1106,16 +1093,10 @@
        "count": 1,
        "on_hit": [
         {
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
-         "type": "damage",
-         "weapon_damage": true
-        },
-        {
          "applies_to": "target",
          "duration": {
           "kind": "until_start_of_next_turn"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
          "mark": "Spear Intent",
          "type": "mark",
          "modifier_once": "SPEAR_BASE_SPEAR_THRUST:spear_intent",
@@ -1124,7 +1105,6 @@
         {
          "applies_to": "self",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:31",
          "flat": 1,
          "type": "ac_bonus",
          "modifier_once": "SPEAR_BASE_SPEAR_THRUST:choice",
@@ -1148,7 +1128,12 @@
    "range": {
     "feet": null,
     "kind": "special",
-    "text": "Spear Line"
+    "text": "Spear Line",
+    "weapon_delivery": {
+     "kind": "melee",
+     "family": "spear",
+     "special_attack": true
+    }
    },
    "duration": {
     "amount": null,
@@ -1202,11 +1187,16 @@
       "label": "Push 10 Feet",
       "effects": [
        {
-        "type": "forced_movement",
-        "applies_to": "target",
-        "distance_ft": 10,
-        "direction": "away",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:66"
+        "type": "if_marked",
+        "mark": "Spear Intent",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 10,
+          "direction": "away"
+         }
+        ]
        }
       ]
      },
@@ -1214,20 +1204,24 @@
       "label": "Knock Prone",
       "effects": [
        {
-        "type": "save",
-        "ability": "str",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
+        "type": "if_marked",
+        "mark": "Spear Intent",
+        "effects": [
          {
-          "type": "condition",
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
           "applies_to": "target",
-          "condition": "prone",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:66"
+          "on_fail": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone"
+           }
+          ],
+          "on_success": []
          }
-        ],
-        "on_success": [],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:66"
+        ]
        }
       ]
      },
@@ -1235,10 +1229,15 @@
       "label": "Prevent Reactions",
       "effects": [
        {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:66"
+        "type": "if_marked",
+        "mark": "Spear Intent",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
        }
       ]
      },
@@ -1246,17 +1245,23 @@
       "label": "Additional Force Damage",
       "effects": [
        {
-        "type": "extra_damage",
-        "applies_to": "target",
-        "dice": {
-         "count": 1,
-         "sides": 8
-        },
-        "formula": "pb",
-        "damage_types": [
-         "force"
-        ],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:66"
+        "type": "if_marked",
+        "mark": "Spear Intent",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "formula": "pb",
+          "damage_types": [
+           "force"
+          ],
+          "on_hit_bonus": null
+         }
+        ]
        }
       ]
      },
@@ -1264,18 +1269,23 @@
       "label": "Concentration Disadvantage",
       "effects": [
        {
-        "type": "disadvantage",
-        "applies_to": "target",
-        "on": "the resulting Concentration saving throw",
-        "roll_target": {
-         "kind": "concentration",
-         "next": false,
-         "preview": {
-          "kind": "save",
-          "group": "the resulting concentration saving throw"
+        "type": "if_marked",
+        "mark": "Spear Intent",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "the resulting Concentration saving throw",
+          "roll_target": {
+           "kind": "concentration",
+           "next": false,
+           "preview": {
+            "kind": "save",
+            "group": "the resulting concentration saving throw"
+           }
+          }
          }
-        },
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:66"
+        ]
        }
       ]
      }
@@ -1305,52 +1315,90 @@
   },
   "TAL_SPEAR_COILING_SOFT_SPEAR": {
    "text_sha256": "6b26d55a06680cd001cf7d11632a5aa164b928ecc208be1069c0cde821d60d90",
-   "effects": [
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "checks against Disarm",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:47"
-    },
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:47"
-    }
-   ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "martial",
-    "targets": [
-     "Shaft Reversal"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "rider",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:47"
-     }
-    ]
-   },
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Shaft Reversal",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.spear.shaft_reversal_1_turn_on_spear_hit"
+     ],
+     "set": {
+      "modifier": {
+       "schema": "TianxiaFoundry.TypedModifier.v1",
+       "source": "martial",
+       "targets": [],
+       "scope": "any_attack",
+       "when": "hit",
+       "optional": true,
+       "limit": "once_per_turn",
+       "group": "",
+       "precondition": "",
+       "options": [
+        {
+         "label": "Slide it 5 feet any way",
+         "effects": [
+          {
+           "type": "directed_forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5
+          }
+         ]
+        },
+        {
+         "label": "Disarm Object",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "rider"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "Circle 5 ft around it freely",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5
+          }
+         ]
+        },
+        {
+         "label": "Shove Attempt",
+         "effects": [
+          {
+           "type": "rider"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.spear.charges_nets_spear_light#dragon_spear_charge": {
    "text_sha256": "65f6389ba58e5727ba61cf13be53e531df17013da4915abae55ace23959c317c",
@@ -1834,7 +1882,7 @@
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "martial",
     "targets": [],
-    "scope": "any_attack",
+    "scope": "attack_or_aspect_technique",
     "when": "hit",
     "optional": true,
     "limit": "once_per_turn",
@@ -1842,133 +1890,58 @@
     "precondition": "",
     "options": [
      {
-      "label": "Move Target 5 Feet",
+      "label": "Slide it 5 feet",
       "effects": [
        {
-        "type": "forced_movement",
+        "type": "directed_forced_movement",
         "applies_to": "target",
         "distance_ft": 5,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:44"
+        "direction_axis": "sideways",
+        "duration": "instant"
        }
       ]
      },
      {
-      "label": "Disarm Object",
+      "label": "Disarm: Strength save",
       "effects": [
        {
         "type": "save",
         "ability": "str",
         "dc": "technique_save_dc",
+        "applies_to": "target",
         "on_fail": [
          {
-          "type": "rider",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:44"
+          "type": "condition",
+          "condition": "disarmed",
+          "applies_to": "target"
          }
         ],
-        "on_success": [],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:44"
+        "on_success": []
        }
       ]
      },
      {
-      "label": "Circle 5 ft around it freely",
+      "label": "Circle 5 feet around it",
       "effects": [
        {
-        "type": "movement",
+        "type": "rider_step",
         "applies_to": "self",
         "distance_ft": 5,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:44"
-       }
-      ]
-     },
-     {
-      "label": "Shove Attempt",
-      "effects": [
-       {
-        "type": "rider",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:44"
+        "label": "Shaft Reversal",
+        "no_oa_from_target": true
        }
       ]
      }
-    ]
-   },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 5,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:44",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "forced_movement"
-    },
-    {
-     "ability": "str",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:44",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_fail": [
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 5,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:44",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model",
-       "type": "forced_movement"
-      }
+    ],
+    "scope_filter": {
+     "weapon_groups": [
+      "spear"
      ],
-     "on_success": [],
-     "origin": "model",
-     "type": "save"
+     "attacks_only": true
     },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 5,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:44",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "movement"
-    },
-    {
-     "ability": "str",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:44",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model",
-     "type": "save"
-    }
-   ],
+    "effects": []
+   },
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -1982,7 +1955,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spear.spear_guard_reaction_when_you_adjacent_ally_takes_damage_from_a_foe_in_your_spear_line_1_resource_or_focus": {
    "text_sha256": "4604b2fb4ef6505a3282c07f571a40c05f66bc16b023908b45c1402afb9b64c5",
@@ -1990,14 +1964,26 @@
     "economy": "reaction",
     "trigger": "when you or an adjacent ally takes damage from a foe in your Spear Line",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": [
+     {
+      "kind": "ally_damaged",
+      "includes_self": true,
+      "range_ft": 5
+     }
+    ]
    },
    "cost": [
     [
      {
       "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
      }
     ],
     [
@@ -2013,24 +1999,26 @@
      "applies_to": "ally",
      "dice": {
       "count": 1,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
+      "sides": 8
      },
-     "flat": 0,
      "formula": "key_ability_modifier",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:42",
-     "origin": "model_v2"
+     "duration": "instant"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb",
+     "protected_if": {
+      "source": "marked Spear Intent"
+     },
+     "duration": "instant"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "reach",
+    "feet": 5
+   }
   },
   "tianxia.talent.spear.charges_nets_spear_light#spear_light_infusion": {
    "text_sha256": "3f998e6ab8217045519c30c4a81100e4ea6a7d26f2022aa7e73d12f4160f717b",
@@ -2125,40 +2113,56 @@
   },
   "tianxia.talent.weapons.foundation_arsenal_mastery#binding_line": {
    "text_sha256": "5393ce0a7b602cffd2bb078084c8f53b860a2789028bfc7a70fcc5637c1c8d1e",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "martial",
-    "targets": [
-     "Hooking Method",
-     "Pinning Method"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "rider",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:70"
-     }
-    ]
-   },
-   "effects": [],
+   "modifier": null,
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "method_landed",
+     "by": "self",
+     "method": [
+      "Hooking",
+      "Pinning"
+     ],
+     "effects": [
+      {
+       "type": "held_at_distance",
+       "applies_to": "target",
+       "mode": "farther",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "escape_option",
+       "guards": [
+        "held_at_distance"
+       ],
+       "kind": "check",
+       "abilities": [
+        "STR"
+       ],
+       "skills": {
+        "STR": "Athletics"
+       },
+       "name": "Binding Line"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Hooking or Pinning Method holds the foe tethered"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dual_wielding.dual_opportunity_guard_1_round": {
    "text_sha256": "eeeb7787d0b402507fcf0796575749789b4f211faed2f708b87cb6cd1cfdec90",
@@ -2166,12 +2170,11 @@
     {
      "type": "attack",
      "attack_kind": "cultivation_melee",
-     "count": 2,
+     "count": 1,
      "on_hit": [
       {
        "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:57"
+       "weapon_damage": true
       }
      ],
      "on_miss": []
@@ -2192,7 +2195,7 @@
     "when": "use"
    },
    "activation": {
-    "economy": "reaction",
+    "economy": "no_action",
     "modifies": "Opportunity Attack",
     "requirement": null,
     "source": "model_v2",
@@ -2219,7 +2222,9 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#black_claw_manifestation": {
    "effects": [
@@ -2300,7 +2305,7 @@
     "kind": "self"
    },
    "text_sha256": "58043f27d857559b37832b823ddf87e95b6d3fe4386d8c285a28fd1811dfd938",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#bloodless_devouring": {
    "text_sha256": "5ad8a5fd8ccb7f21273f5dc928780a28725735f65189006fe827436040f3d2b6",
@@ -2310,7 +2315,10 @@
     "requirement": null,
     "source": "printed_trigger",
     "trigger_reading": {
-     "kind": "own_hit"
+     "kind": "own_hit",
+     "where": {
+      "subject": "bloodied"
+     }
     }
    },
    "cost": [
@@ -2333,8 +2341,7 @@
        "dice": {
         "bonus_formula": "pb"
        },
-       "flat": 0,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:74"
+       "flat": 0
       }
      ]
     },
@@ -2345,7 +2352,7 @@
        "type": "gain_resource",
        "applies_to": "self",
        "flat": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:74"
+       "resource_id": "cp"
       }
      ]
     },
@@ -2359,8 +2366,7 @@
        "dice": {
         "bonus_formula": "pb"
        },
-       "flat": 0,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:74"
+       "flat": 0
       }
      ]
     },
@@ -2380,8 +2386,7 @@
          "type": "spend_resource",
          "resource_id": "resource:named.corruption",
          "applies_to": "self",
-         "flat": 1,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:74"
+         "flat": 1
         }
        ]
       }
@@ -2484,68 +2489,168 @@
    ],
    "effects": [
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:103"
+     "type": "state",
+     "name": "demon_echo",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Demonic echo: one Bonus Action"
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "on 0-HP kill",
+    "trigger": "You drop a creature to 0 Hit Points",
     "trigger_reading": {
      "kind": "own_kill"
-    }
+    },
+    "trigger_events": null
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "prerequisite": "CL 5+"
+   "prerequisite": "CL 5+",
+   "automation_coverage": "FULL",
+   "free": true,
+   "while_active": [
+    {
+     "state": "demon_echo",
+     "name": "Demon Court Retainer: Help",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "ally",
+       "on": "the next attack roll or check it helps with",
+       "duration": "until_start_of_your_next_turn",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       }
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.demon_echo"
+      }
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "ally",
+      "count": 1
+     }
+    },
+    {
+     "state": "demon_echo",
+     "name": "Demon Court Retainer: menace",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "frightened",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.demon_echo"
+      }
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "creature",
+      "count": 1
+     }
+    },
+    {
+     "state": "demon_echo",
+     "name": "Demon Court Retainer: strike",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 6
+       }
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.demon_echo"
+      }
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "creature",
+      "count": 1
+     }
+    }
+   ]
   },
   "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#demon_shadow_step": {
    "effects": [
     {
-     "ability": "none",
+     "type": "teleport",
      "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
      "distance_ft": 30,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:96",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "teleport"
+     "where": "next_to:marked Demon Mark,frightened,bloodied"
     },
     {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [
-      "necrotic",
-      "psychic"
-     ],
-     "deferred": true,
-     "distance_ft": 0,
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:96",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_hit_bonus": {
-      "attach_to_attack": true,
-      "bound": false,
-      "clause": " with a melee attack before the end of the turn",
-      "limit": "next",
-      "named": false,
-      "trigger": "hit"
-     },
-     "origin": "model_v2",
-     "type": "extra_damage"
+     "type": "state",
+     "name": "shadow_step",
+     "applies_to": "self",
+     "duration": "until_end_of_current_turn",
+     "label": "Demon-Shadow Step: next melee hit"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "melee": true,
+     "while": "shadow_step",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.shadow_step"
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic",
+        "psychic"
+       ],
+       "formula": "pb"
+      }
+     ]
     }
    ],
    "activation": {
@@ -2583,60 +2688,22 @@
    },
    "target": null,
    "text_sha256": "c0409b6fda587ef3b07bfdc57e78cae820d40f53dec0dbec6ec6f4a37e99a337",
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "necrotic",
-       "psychic"
-      ],
-      "distance_ft": 0,
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:96",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_attack",
-    "source": "model_v2",
-    "targets": [],
-    "when": "hit"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "modifier": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#consume_fear_refine_command": {
    "text_sha256": "bcce18127d90f818f006a44107c28ad271ba568844c370fc3ea41755426f9423",
    "min_cl": 5,
    "effects": [],
-   "modifier": {
-    "source": "reviewed_final",
-    "targets": [
-     "Dread Appetite"
-    ],
-    "scope": "named",
-    "when": "failed_save",
-    "optional": false,
-    "precondition": "If the creature was already Frightened, choose one additional effect after the save resolves.",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Dread Appetite",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature fails a saving throw against your Dread Appetite"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -2644,7 +2711,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2657,6 +2724,7 @@
         "effects": [
          {
           "type": "save",
+          "applies_to": "target",
           "ability": "wis",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -2691,6 +2759,7 @@
         "effects": [
          {
           "type": "save",
+          "applies_to": "target",
           "ability": "wis",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -2713,6 +2782,7 @@
              {
               "type": "choose_effects",
               "name": "Consume Fear",
+              "count": 1,
               "options": [
                {
                 "label": "Strip its Reactions",
@@ -2729,16 +2799,26 @@
                 "effects": [
                  {
                   "type": "save",
+                  "applies_to": "target",
                   "ability": "str",
                   "dc": "technique_save_dc",
-                  "applies_to": "target",
                   "on_fail": [
                    {
                     "type": "drop_item",
                     "applies_to": "target"
                    }
-                  ],
-                  "on_success": []
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "Bar it from an ally",
+                "effects": [
+                 {
+                  "type": "movement_bar",
+                  "applies_to": "target",
+                  "avoid": "ally",
+                  "duration": "until_end_of_your_next_turn"
                  }
                 ]
                },
@@ -2925,7 +3005,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.daemonic_cultivation.demonic_technique_theft_parasite": {
    "text_sha256": "e7642a7c21dca27c690f492204b9f01ea7aa96ac0cf8802debf24d58c1f606b3",
@@ -2944,10 +3024,698 @@
      },
      "on_success": [
       {
-       "type": "reaction_move",
-       "applies_to": "self",
-       "direction": "away",
-       "distance_ft": 15
+       "type": "choose_effects",
+       "name": "Demonic Technique Theft",
+       "count": 1,
+       "options": [
+        {
+         "label": "Resistance to its damage type",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Resistance to the technique's damage type",
+           "count": 1,
+           "options": [
+            {
+             "label": "Acid",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "acid"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Bludgeoning",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "bludgeoning"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Cold",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "cold"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Fire",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "fire"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Force",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "force"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Lightning",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "lightning"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Necrotic",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "necrotic"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Piercing",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "piercing"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Poison",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "poison"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Psychic",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "psychic"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Radiant",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "radiant"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Slashing",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "slashing"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Thunder",
+             "effects": [
+              {
+               "type": "resistance",
+               "applies_to": "self",
+               "damage_types": [
+                "thunder"
+               ],
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            }
+           ],
+           "applies_to": "self"
+          }
+         ]
+        },
+        {
+         "label": "Add 1d8 of its element to your next hit",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "The technique's element",
+           "count": 1,
+           "options": [
+            {
+             "label": "Acid",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "acid"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Bludgeoning",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "bludgeoning"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Cold",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "cold"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Fire",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "fire"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Force",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "force"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Lightning",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "lightning"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Necrotic",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "necrotic"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Piercing",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "piercing"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Poison",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "poison"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Psychic",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "psychic"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Radiant",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "radiant"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Slashing",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "slashing"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Thunder",
+             "effects": [
+              {
+               "type": "stance",
+               "name": "Stolen Echo",
+               "rounds": 2,
+               "hit_riders": [
+                {
+                 "attack_kinds": [
+                  "any"
+                 ],
+                 "once_per_turn": true,
+                 "label": "Demonic Technique Theft",
+                 "effects": [
+                  {
+                   "type": "extra_damage",
+                   "applies_to": "target",
+                   "damage_types": [
+                    "thunder"
+                   ],
+                   "dice": {
+                    "count": 1,
+                    "sides": 8
+                   }
+                  },
+                  {
+                   "type": "remove_condition",
+                   "applies_to": "self",
+                   "condition": "stance.stolen_echo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "applies_to": "self"
+          }
+         ]
+        },
+        {
+         "label": "Step 15 feet",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 15
+          }
+         ]
+        }
+       ],
+       "applies_to": "self"
       }
      ]
     }
@@ -2994,57 +3762,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#corrupt_the_righteous_law": {
    "text_sha256": "a6a6a7812e8fa28e0712ee3823b7b6417acadff310e6e2105654095835d77342",
-   "options": [
-    {
-     "label": "Reduce Healing",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "cha",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "healing_reduction",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "2d8+pb",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:125"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "rider",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:125"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:125"
-      }
-     ]
-    },
-    {
-     "label": "Reduce Temporary HP",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "cha",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "rider",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:125"
-        }
-       ],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:125"
-      }
-     ]
-    }
-   ],
+   "options": null,
    "cost": [
     [
      {
@@ -3063,61 +3785,47 @@
    ],
    "effects": [
     {
+     "type": "save",
+     "applies_to": "target",
      "ability": "cha",
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "ability": "none",
+       "type": "healing_reduction",
        "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
        "dice": {
-        "bonus": null,
-        "bonus_formula": null,
         "count": 2,
-        "count_formula": null,
         "sides": 8
        },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:125",
-       "flat": 0,
        "formula": "pb",
-       "on": "",
-       "origin": "model_v2",
-       "type": "damage"
-      },
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 2,
-        "count_formula": null,
-        "sides": 8
-       },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:125",
-       "flat": 0,
-       "formula": "pb",
-       "on": "",
-       "origin": "model_v2",
-       "type": "damage"
+       "pending_gain": true
       }
-     ],
-     "on_success": [],
-     "origin": "model_v2",
-     "type": "save"
+     ]
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger": "A foe regains Hit Points or gains Temporary Hit Points",
+    "trigger_events": null,
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "healed",
+      "range_ft": 60,
+      "where": {
+       "on": "enemy"
+      }
+     },
+     {
+      "kind": "temp_hp_gained",
+      "range_ft": 60,
+      "where": {
+       "on": "enemy"
+      }
+     }
+    ]
    },
    "duration": {
     "amount": null,
@@ -3127,7 +3835,8 @@
    "range": {
     "kind": "feet",
     "feet": 60
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.daemonic_cultivation.hunger_refining_breath_hunger": {
    "effects": [
@@ -3177,28 +3886,27 @@
          "damage_types": [
           "necrotic",
           "poison"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:53"
+         ]
         },
         {
-         "roll_target": null,
+         "roll_target": {
+          "kind": "save",
+          "next": true
+         },
          "type": "disadvantage",
          "applies_to": "target",
          "on": "the next saving throw made before the end of your next turn",
-         "duration": "until_end_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:53"
+         "duration": "until_end_of_your_next_turn"
         }
        ],
        "on_success": [
         {
          "type": "half_damage",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:53"
+         "applies_to": "target"
         }
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:53"
+     ]
     }
    ],
    "activation": {
@@ -3255,7 +3963,6 @@
        "applies_to": "target",
        "deferred": true,
        "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:71",
        "formula": "pb",
        "on_hit_bonus": {
         "attach_to_attack": false,
@@ -3280,13 +3987,13 @@
        "applies_to": "target",
        "distance_ft": 60,
        "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:71",
        "on": "Hide within 60 ft",
        "roll_target": {
-        "inside": {
-         "exclude": true
-        },
-        "kind": null
+        "kind": "check",
+        "next": false,
+        "checks": [
+         "Stealth"
+        ]
        },
        "type": "disadvantage"
       },
@@ -3295,7 +4002,6 @@
        "duration": {
         "kind": "one_minute"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:71",
        "mark": "Demon Mark",
        "type": "mark"
       }
@@ -3339,46 +4045,14 @@
   },
   "tianxia.talent.daemonic_cultivation.parasite_meridian_needle_parasite": {
    "text_sha256": "56acde78e7ac900743f937572d9a4b6a37c3a26cb169b2b6cb28c91d30b21139",
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:59"
-      },
-      {
-       "type": "save",
-       "applies_to": "target",
-       "ability": "con",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "rider",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:59"
-        }
-       ],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:59"
-      }
-     ],
-     "on_miss": []
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
     "source": "printed_action_type",
     "trigger": null
    },
-   "range": {
-    "feet": null,
-    "kind": "special",
-    "text": "Melee reach or 30 feet through a visible daemonic thread, claw, needle, smoke, or mark"
-   },
+   "range": null,
    "cost": [
     [
      {
@@ -3407,29 +4081,350 @@
     "concentration": false,
     "kind": "instant"
    },
-   "weapon_delivery": {
-    "family": null,
-    "kind": "melee",
-    "special_attack": false
-   }
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Unarmed Strike",
+     "range": {
+      "kind": "reach",
+      "feet": 5
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "unarmed",
+       "strike_with": "unarmed",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        },
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "rider_menu",
+           "id": "needle_parasite",
+           "count": 1,
+           "label": "Meridian Needle: choose one effect",
+           "options": [
+            {
+             "id": "healing",
+             "label": "It cannot regain Hit Points",
+             "effects": [
+              {
+               "type": "ongoing",
+               "condition": "needle_healing",
+               "condition_label": "Meridian Needle: no healing",
+               "applies_to": "target",
+               "duration": "until_start_of_your_next_turn",
+               "rule": {
+                "healing_denied": true
+               }
+              }
+             ]
+            },
+            {
+             "id": "focus",
+             "label": "Disadvantage on its next Concentration save",
+             "effects": [
+              {
+               "type": "ongoing",
+               "condition": "needle_focus",
+               "condition_label": "Meridian Needle: Concentration",
+               "applies_to": "target",
+               "duration": "until_start_of_your_next_turn",
+               "rule": {
+                "save_against": {
+                 "mode": "DISADVANTAGE",
+                 "against": [
+                  "concentration"
+                 ],
+                 "abilities": [],
+                 "next": true
+                }
+               }
+              }
+             ]
+            },
+            {
+             "id": "speed",
+             "label": "Its Speed drops by 10 feet",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Cultivation Attack",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           19,
+           4,
+           8
+          ],
+          [
+           20,
+           20,
+           5,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "necrotic"
+         ]
+        },
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "rider_menu",
+           "id": "needle_parasite",
+           "count": 1,
+           "label": "Meridian Needle: choose one effect",
+           "options": [
+            {
+             "id": "healing",
+             "label": "It cannot regain Hit Points",
+             "effects": [
+              {
+               "type": "ongoing",
+               "condition": "needle_healing",
+               "condition_label": "Meridian Needle: no healing",
+               "applies_to": "target",
+               "duration": "until_start_of_your_next_turn",
+               "rule": {
+                "healing_denied": true
+               }
+              }
+             ]
+            },
+            {
+             "id": "focus",
+             "label": "Disadvantage on its next Concentration save",
+             "effects": [
+              {
+               "type": "ongoing",
+               "condition": "needle_focus",
+               "condition_label": "Meridian Needle: Concentration",
+               "applies_to": "target",
+               "duration": "until_start_of_your_next_turn",
+               "rule": {
+                "save_against": {
+                 "mode": "DISADVANTAGE",
+                 "against": [
+                  "concentration"
+                 ],
+                 "abilities": [],
+                 "next": true
+                }
+               }
+              }
+             ]
+            },
+            {
+             "id": "speed",
+             "label": "Its Speed drops by 10 feet",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#thousand_hunger_adaptation": {
    "text_sha256": "6864bbb6af62010dd8cedf6ef17eceb09f9f4d262407161b471dbf505596cc8b",
-   "effects": [],
+   "effects": [
+    {
+     "type": "resistance",
+     "applies_to": "self",
+     "damage_types": [
+      "$triggering_type"
+     ],
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you take Acid, Cold, Fire, Lightning, Necrotic, Poison, Psychic, Radiant, Thunder, or Force damage while Demon Seed is active"
+    "trigger": "You take Acid, Cold, Fire, Lightning, Necrotic, Poison, Psychic, Radiant, Thunder, or Force damage",
+    "trigger_events": null,
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "types": [
+       "acid",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "poison",
+       "psychic",
+       "radiant",
+       "thunder"
+      ]
+     }
+    }
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "devoured_essence",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "free": true,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#thousand_hunger_adaptation"
+     ],
+     "from_cl": 11,
+     "set": {
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "self",
+        "damage_types": [
+         "$triggering_type"
+        ],
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#thousand_hunger_adaptation"
+     ],
+     "from_cl": 17,
+     "set": {
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "self",
+        "damage_types": [
+         "$triggering_type"
+        ],
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "stance",
+        "name": "Thousand-Hunger Adaptation",
+        "rounds": 10,
+        "hit_riders": [
+         {
+          "attack_kinds": [
+           "any"
+          ],
+          "once_per_turn": true,
+          "label": "Thousand-Hunger Adaptation",
+          "effects": [
+           {
+            "type": "extra_damage",
+            "applies_to": "target",
+            "damage_types": [
+             "$triggering_type"
+            ],
+            "dice": {
+             "count": 2,
+             "sides": 6
+            }
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "stance.thousand_hunger_adaptation"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#hell_opens_beneath_the_sect_gate": {
    "text_sha256": "e3fd638245ae0773abb352f8b478bcc8dce3a938807d6a4bc88ae5f4d7f1e6f2",
@@ -3475,7 +4470,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:146",
            "origin": "model_v2"
           },
           {
@@ -3489,7 +4483,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:146",
            "origin": "model_v2"
           },
           {
@@ -3677,19 +4670,38 @@
            "applies_to": "enemies_in_area",
            "flat": 0,
            "formula": "pb",
-           "damage_types": [],
+           "damage_types": [
+            "psychic",
+            "necrotic",
+            "fire",
+            "force"
+           ],
            "ability": "none",
            "condition": "none",
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:146",
            "origin": "model_v2"
           }
          ],
          "origin": "model_v2"
         }
        ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "watcher": "any_creature",
+     "on": "enemy",
+     "subject": "inside hell opens beneath the sect gate",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.devoured_essence"
       }
      ]
     }
@@ -3745,7 +4757,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.shield.reactive_defense_counter": {
    "text_sha256": "839bd6814a51c5366e85745c5ca683e34da3f33c7b14564a8db74cd5d97e5923",
@@ -3850,7 +4863,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true,
    "use_limit": "once_per_long_rest"
   },
@@ -3901,63 +4914,113 @@
   "tianxia.talent.shield.greater_deflect_focus": {
    "text_sha256": "1d492fd6bd841ae4f414fe3d0bd6d16916bf71c33a5ecfc3808a5fbeb405ab44",
    "activation": {
-    "economy": "passive",
-    "trigger": "When using Active Defense",
+    "economy": "no_action",
+    "trigger": "After you use Active Defense",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "own_ability",
+     "source_name": "Active Defense"
+    },
+    "modifies": null
    },
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "martial",
-    "targets": [
-     "Active Defense"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "martial_focus": true,
-    "effects": [
+   "modifier": null,
+   "automation_coverage": "FULL",
+   "name": "Greater Deflect",
+   "cost": [
+    [
      {
-      "type": "rider",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:49"
+      "resource": "martial_focus",
+      "amount": 1
      }
     ]
-   },
-   "automation_coverage": "FULL"
+   ],
+   "free": true,
+   "use_limit": null,
+   "effects": [
+    {
+     "type": "state",
+     "name": "greater_deflect",
+     "label": "Greater Deflect: two Deflects on this attack",
+     "applies_to": "self",
+     "duration": "until_end_of_turn"
+    }
+   ]
   },
   "tianxia.talent.warleader.coordinated_aid": {
    "text_sha256": "d2fb6429d346d73c67c8541f36df67c9747650f53e004d8838d7359aecf4a5c0",
    "effects": [
     {
-     "type": "mark",
-     "mark": "Momentum Mark",
-     "applies_to": "self",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:50"
-    },
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:50"
+     "type": "target_reaction",
+     "applies_to": "target",
+     "options": [
+      {
+       "label": "Help",
+       "effects": [
+        {
+         "type": "basic_action",
+         "action": "help",
+         "applies_to": "self"
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Ally using Help"
+    "trigger": null,
+    "trigger_reading": null,
+    "button": true
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "resource:named.momentum_mark",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "target": {
+    "text": "One ally"
+   },
+   "upgrades": [
+    {
+     "of": [
+      "WARLEADER_BASE_MOMENTUM_MARKS#momentum_marks"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "own_action",
+       "by": "ally",
+       "action": "help",
+       "to": "actor",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.momentum_mark",
+         "flat": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry": {
    "text_sha256": "8ec50d4ef7e563cc01fe5f2cba4923e440e63af10f0593e2202cca6ec7c61faf",
@@ -4034,13 +5097,22 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "modifies": null,
+    "trigger_reading": null
    },
    "effects": [
     {
      "type": "state",
-     "name": "warleader_standard",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:45"
+     "name": "standard_fortifying_phalanx",
+     "label": "Fortifying Phalanx",
+     "duration": "until_start_of_your_next_turn",
+     "lasts_while": [
+      [
+       "court_of_moving_banners",
+       "one_minute"
+      ]
+     ]
     }
    ],
    "cost": [],
@@ -4049,7 +5121,16 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Standard"
+   ],
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "modifier": null,
+   "options": null
   },
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#soul_hook": {
    "modifier": null,
@@ -4169,8 +5250,7 @@
      "applies_to": "target",
      "duration": {
       "kind": "one_minute"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:58"
+     }
     },
     {
      "roll_target": {
@@ -4180,11 +5260,31 @@
      "type": "disadvantage",
      "applies_to": "target",
      "on": "death saving throws",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:58"
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "retinue",
+     "on": "enemy",
+     "mark": "Grave Mark",
+     "types": [
+      "necrotic"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic"
+       ],
+       "formula": "pb"
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#harvest_the_fallen": {
    "text_sha256": "0c844ecf5179628f69deff908056d1fc8a157da965081bdd84176a808953437e",
@@ -4210,8 +5310,8 @@
        "type": "gain_resource",
        "applies_to": "self",
        "formula": "pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:122",
-       "origin": "model_options"
+       "origin": "model_options",
+       "resource_id": "cp"
       }
      ]
     },
@@ -4219,11 +5319,19 @@
      "label": "Heal a Servant 2 × CL HP",
      "effects": [
       {
-       "type": "healing",
-       "applies_to": "ally",
-       "formula": "2*cl",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:122",
-       "origin": "model_options"
+       "type": "extra_targets",
+       "count": 1,
+       "who": "ally",
+       "exclude_self": true,
+       "range_ft": 60,
+       "sight": false,
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "2*cl"
+        }
+       ]
       }
      ]
     },
@@ -4231,11 +5339,19 @@
      "label": "Move a Servant its Speed",
      "effects": [
       {
-       "type": "movement",
-       "applies_to": "ally",
-       "distance_ft": "speed",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:122",
-       "origin": "model_options"
+       "type": "extra_targets",
+       "count": 1,
+       "who": "ally",
+       "exclude_self": true,
+       "range_ft": 60,
+       "sight": false,
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "ally",
+         "distance_ft": 30
+        }
+       ]
       }
      ]
     },
@@ -4246,7 +5362,6 @@
        "type": "mark",
        "mark": "Grave Mark",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:122",
        "origin": "model_options"
       }
      ]
@@ -4260,16 +5375,12 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.bone_ward_last_breath_witness#last_breath_witness": {
    "text_sha256": "96310b350aafacd1d8edb371624371a7a805e33b11760bb97647b99c7c8ba9ee",
-   "effects": [
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:63"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -4289,7 +5400,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.disease.epidemic_surge_symptom_cascade_plague_eruption#epidemic_surge": {
    "modifier": null,
@@ -4528,7 +5640,8 @@
     "source": "printed_action_type"
    },
    "text_sha256": "f1365f36c66e39585ef96d3332bd7b145ab58e1255b970c86c826589cf908379",
-   "effects": []
+   "effects": [],
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.disease.plague_bearing_body_bonus_action_1_min_3_cp": {
    "modifier": null,
@@ -4566,26 +5679,90 @@
       "poison",
       "necrotic"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:83"
-    },
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:83"
+     "duration": "one_minute"
     },
     {
      "type": "ongoing",
      "condition": "plague_body_immunity",
+     "condition_label": "Plague-Bearing Body",
      "applies_to": "self",
      "duration": "one_minute",
      "rule": {
       "condition_immunities": [
-       "sickened"
+       "sickened",
+       "diseased"
       ]
      }
+    },
+    {
+     "type": "state",
+     "name": "plague_bearing_body",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Plague-Bearing Body"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "enemy",
+     "on": "self",
+     "melee": true,
+     "by_within_ft": 5,
+     "to": "actor",
+     "while": "plague_bearing_body",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Contagion Token",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "stacking": "PB"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "by": "enemy",
+     "on": "self",
+     "condition": "grappled",
+     "to": "actor",
+     "while": "plague_bearing_body",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Contagion Token",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "stacking": "PB"
+        }
+       ]
+      }
+     ]
     }
    ],
-   "min_cl": 5
+   "min_cl": 5,
+   "automation_coverage": "FULL"
   },
   "DISEASE_BASE_RAISE_THE_QUARANTINE_VEIL": {
    "modifier": null,
@@ -4638,71 +5815,66 @@
    "text_sha256": "20b5b5aec89b2bf70aa5852f1a337d0dac6ff401019bed0fc5c91f0ac903a22f",
    "options": [
     {
+     "label": "Containment Mode",
      "area": {
       "shape": "sphere",
       "size_ft": 10
      },
      "effects": [
       {
+       "type": "zone",
+       "name": "Containment Mode",
        "applies_to": "creatures_in_area",
        "distance_ft": 10,
        "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:38",
-       "type": "zone"
-      },
-      {
-       "applies_to": "ally",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:38",
-       "on": "saves against Disease/Poison",
-       "roll_target": {
-        "kind": "save",
-        "against": [
-         "disease",
-         "poisoned",
-         "damage:poison"
-        ],
-        "preview": {
-         "kind": "save",
-         "group": "saves against disease/poison"
+       "inside": [
+        {
+         "id": "containment",
+         "who": "ally",
+         "name": "Containment Mode",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "disease",
+            "diseased",
+            "poison",
+            "poisoned",
+            "damage:poison"
+           ]
+          }
+         },
+         "reading": "Allies inside have Advantage on saves against disease and poison."
         }
-       },
-       "type": "advantage"
+       ]
       }
-     ],
-     "label": "Containment Mode"
+     ]
     },
     {
+     "label": "Outbreak Mode",
      "area": {
-      "printed_recipient_seal": {
-       "chosen": false,
-       "cues": {
-        "allies": false,
-        "choice": true,
-        "enemy": true,
-        "in_area": true,
-        "self": false
-       },
-       "inclusive": false,
-       "other_creatures": false,
-       "payload_scopes": {
-        "7f7b544b2a09aecd9407b696c7abc66413ebe085afce135c341c757d9ec854e6": "hostile"
-       }
-      },
       "shape": "sphere",
       "size_ft": 10
      },
      "effects": [
       {
+       "type": "zone",
+       "name": "Outbreak Mode",
        "triggers": [
         {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
          "effects": [
           {
+           "type": "save",
            "ability": "con",
            "applies_to": "enemies_in_area",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:38",
            "on_fail": [
             {
+             "type": "damage",
              "applies_to": "target",
              "damage_types": [
               "necrotic",
@@ -4732,39 +5904,27 @@
                4,
                8
               ]
-             ],
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:38",
-             "type": "damage"
+             ]
             },
             {
+             "type": "condition",
              "applies_to": "target",
              "condition": "sickened",
-             "duration": "until_start_of_next_turn",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:38",
-             "type": "condition"
+             "duration": "until_start_of_next_turn"
             }
            ],
            "on_success": [
             {
-             "applies_to": "target",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:38",
-             "type": "half_damage"
+             "type": "half_damage",
+             "applies_to": "target"
             }
-           ],
-           "type": "save"
+           ]
           }
-         ],
-         "on": [
-          "enter",
-          "start"
-         ],
-         "who": "hostile"
+         ]
         }
-       ],
-       "type": "zone"
+       ]
       }
-     ],
-     "label": "Outbreak Mode"
+     ]
     }
    ],
    "automation_coverage": "FULL"
@@ -4807,6 +5967,28 @@
    "effects": [
     {
      "type": "zone",
+     "name": "World of Pestilence",
+     "inside": [
+      {
+       "id": "pestilence_allies",
+       "who": "ally",
+       "name": "World of Pestilence",
+       "rule": {
+        "damage_resistances": [
+         "POISON",
+         "NECROTIC"
+        ],
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "disease",
+          "diseased"
+         ]
+        }
+       },
+       "reading": "Allies inside have Resistance to Poison and Necrotic damage and Advantage on saves against disease."
+      }
+     ],
      "triggers": [
       {
        "on": [
@@ -4817,76 +5999,49 @@
        "effects": [
         {
          "type": "save",
-         "applies_to": "enemies_in_area",
+         "applies_to": "target",
          "ability": "con",
          "dc": "technique_save_dc",
          "on_fail": [
           {
            "type": "damage",
-           "applies_to": "creatures_in_area",
-           "dice": {
-            "count": 8,
-            "sides": 8
-           },
+           "applies_to": "target",
            "damage_types": [
             "necrotic",
             "poison",
             "psychic"
            ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:121"
+           "dice": {
+            "count": 8,
+            "sides": 8
+           }
           },
           {
            "type": "mark",
            "mark": "Contagion Token",
-           "stacking": "PB",
            "applies_to": "target",
            "duration": {
             "kind": "minutes",
             "amount": 1
-           }
+           },
+           "stacking": "PB"
           },
           {
            "type": "condition",
-           "applies_to": "enemies_in_area",
+           "applies_to": "target",
            "condition": "sickened",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:121"
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
           {
-           "type": "half_damage",
-           "applies_to": "creatures_in_area",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:121"
+           "type": "half_damage"
           }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:121"
+         ]
         }
        ]
       }
      ]
-    },
-    {
-     "type": "resistance",
-     "applies_to": "ally",
-     "damage_types": [
-      "poison",
-      "necrotic"
-     ],
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:121"
-    },
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "ally",
-     "on": "saving throws against Disease",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:121"
-    },
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:121"
     }
    ],
    "min_cl": 15,
@@ -4896,16 +6051,24 @@
    "text_sha256": "d4de60f49da6a324b612c5fdea94b52efc9643916e44b52deb9dc8615844e99d",
    "effects": [
     {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "saving throws against ordinary disease",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:62"
-    },
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:62"
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "by": "self",
+     "against": [
+      "disease",
+      "diseased"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "harmless_token",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "label": "Harmless Contagion Token"
+      }
+     ]
     }
    ],
    "activation": {
@@ -4920,30 +6083,55 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Shed the Harmless Token",
+     "state": "harmless_token",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.harmless_token"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.disease.plague_cloud_2_cp_on_outbreak_mode": {
    "text_sha256": "e3c4d2d8e93ffec0294129eafc22264cce22914093033ffc55773d7d8d8f3989",
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
     "targets": [
      "Raise the Quarantine Veil: Outbreak Mode"
     ],
     "scope": "named",
     "when": "use",
     "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "_choice": true,
     "extra_cp": 2,
     "effects": [
      {
       "type": "state",
       "name": "plague_cloud",
       "applies_to": "self",
-      "duration": "one_minute"
+      "duration": "one_minute",
+      "label": "Plague Cloud"
+     },
+     {
+      "type": "zone",
+      "obscured": "light",
+      "visual": {
+       "obscured": "light"
+      }
      }
     ]
    },
@@ -4952,25 +6140,32 @@
      "type": "on_event",
      "event": "creature_save_failed",
      "by": "self",
-     "while": "plague_cloud",
      "of": [
       "DISEASE_BASE_RAISE_THE_QUARANTINE_VEIL"
      ],
+     "while": "plague_cloud",
      "effects": [
       {
        "type": "mark",
        "mark": "Contagion Token",
-       "stacking": "PB",
        "applies_to": "target",
        "duration": {
         "kind": "minutes",
         "amount": 1
-       }
+       },
+       "stacking": "PB"
+      },
+      {
+       "type": "healing_reduction",
+       "amount": "half",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "min_cl": 10
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "trigger": "When you Raise the Quarantine Veil in Outbreak Mode",
@@ -5341,31 +6536,7 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "effects": [
-    {
-     "type": "speed",
-     "amount": -5,
-     "halved": false,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:66",
-     "origin": "parser"
-    },
-    {
-     "type": "healing_reduction",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_removed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:66",
-     "origin": "model",
-     "was": "healing",
-     "next": true
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "martial",
@@ -5385,8 +6556,26 @@
         "type": "speed",
         "applies_to": "target",
         "flat": -5,
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:66"
+        "duration": "until_start_of_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Disadvantage on its next Athletics or Acrobatics check",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Athletics",
+          "Acrobatics"
+         ]
+        },
+        "on": "its next Athletics or Acrobatics check",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
       ]
      },
@@ -5399,14 +6588,14 @@
         "flat": 0,
         "formula": "pb",
         "duration": "until_removed",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:66",
         "next": true
        }
       ]
      }
-    ]
+    ],
+    "effects": []
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sabers.battleline_arcs_execution_presence#crescent_through_the_shield_wall": {
    "text_sha256": "fc9007abf0787d9b4687d1eb2bc49cbee72bcc19cd7b24aebac02f67d1efe773",
@@ -5417,9 +6606,44 @@
     "source": "printed_action_type"
    },
    "cost": [],
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "hits": {
+      "least": 2,
+      "anyone": true
+     },
+     "limit": "once_per_turn",
+     "weapon": true,
+     "with": [
+      "saber"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "defensive_only": true,
+         "choose_instance": true,
+         "on_success": "suppress",
+         "until": "holder"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "duration": {
     "kind": "until_start_of_your_next_turn",
     "amount": null,
@@ -5429,7 +6653,7 @@
   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#cruel_draw_cut": {
    "text_sha256": "851f2b7ca349032f07521654cc83532ed100c8dcb7adbfd736ea5a90af557a12",
    "activation": {
-    "economy": "bonus_action",
+    "economy": "passive",
     "trigger": "You hit with a saber attack",
     "requirement": null,
     "source": "printed_action_type"
@@ -5446,22 +6670,59 @@
    "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "martial",
+    "economy": "bonus_action",
     "targets": [],
-    "scope": "any_attack",
+    "scope": "attack_or_aspect_technique",
+    "scope_filter": {
+     "weapon_groups": [
+      "saber"
+     ],
+     "attacks_only": true
+    },
     "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "extra_cp": 1,
+    "optional": true,
+    "limit": "once_per_turn",
+    "group": "Cruel",
+    "precondition": "",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ],
+     [
+      {
+       "resource": "stamina",
+       "amount": 1
+      }
+     ]
+    ],
     "effects": [
      {
-      "type": "rider",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:63"
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "weapon": true
+      },
+      "damage_types": [
+       "slashing"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "mark",
+      "mark": "Saber Wound",
+      "applies_to": "target",
+      "stacking": "2",
+      "duration": {
+       "kind": "until_end_of_scene"
+      }
      }
     ]
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sabers.battleline_arcs_execution_presence#execution_platform_presence": {
    "text_sha256": "474333ad6ef6f3924f47477a66441d3ce02ef3fc485472d9adfbb2285088c3f3",
@@ -5579,18 +6840,38 @@
       "dc": "technique_save_dc",
       "on_fail": [
        {
-        "type": "end_effect",
-        "applies_to": "target",
-        "select": "beneficial",
-        "on_success": "suppress",
-        "until": "actor_start",
-        "choose_instance": true,
-        "defensive_only": true,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:52"
+        "type": "choose_effects",
+        "name": "Shield-Hacking Rhythm",
+        "count": 1,
+        "options": [
+         {
+          "label": "Its Shield AC bonus",
+          "effects": [
+           {
+            "type": "break_guard",
+            "applies_to": "target",
+            "shield": true
+           }
+          ]
+         },
+         {
+          "label": "A Parry or temporary guard",
+          "effects": [
+           {
+            "type": "end_effect",
+            "applies_to": "target",
+            "select": "beneficial",
+            "on_success": "suppress",
+            "until": "actor_start",
+            "choose_instance": true,
+            "defensive_only": true
+           }
+          ]
+         }
+        ]
        }
       ],
-      "on_success": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:52"
+      "on_success": []
      }
     ]
    },
@@ -5618,44 +6899,35 @@
      "type": "condition",
      "applies_to": "self",
      "condition": "ignore_difficult",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:67"
+     "duration": "until_end_of_turn"
     },
     {
-     "type": "gain_resource",
+     "type": "state",
+     "name": "banner_cleaving",
+     "label": "Banner-Cleaving Advance: a saber hit gives 1 Edge Momentum",
      "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:67",
-     "origin": "model_v2",
-     "deferred": true
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.edge_momentum",
+       "flat": 1
+      }
+     ],
+     "by": "self",
+     "with": [
+      "slashing"
+     ],
+     "while": "banner_cleaving"
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "martial",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "effects": [
-     {
-      "type": "gain_resource",
-      "applies_to": "self",
-      "flat": 1,
-      "formula": "none",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:67"
-     }
-    ]
-   }
+   "modifier": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#leg_slash": {
    "text_sha256": "fb4ca2568156aaefa98bc6e3f44d896904c93109f18239b00057485ffc62122d",
@@ -5691,17 +6963,14 @@
   },
   "tianxia.talent.the_piercing_needle.lunge_thrust_1_turn": {
    "text_sha256": "8c53290b3ce6c76be72e2891d514ebb9dcfb7f089f413818b18d351193c5502f",
-   "effects": [
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:71"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -5709,48 +6978,156 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "modifier": {
+    "targets": [
+     "Unarmed Strike",
+     "melee weapon attack"
+    ],
+    "scope": "attack_or_aspect_technique",
+    "precondition": "once on your turn",
+    "scope_filter": {
+     "attack_flags": [
+      "unarmed"
+     ],
+     "weapon_groups": [
+      "piercing",
+      "finesse",
+      "light",
+      "heavy",
+      "versatile",
+      "melee"
+     ],
+     "delivery": "melee"
+    },
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_turn",
+    "add_range_ft": 5,
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 5
+     }
+    ]
+   }
   },
   "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction": {
    "text_sha256": "77f4764f6821a4c240937189bdfe1200d0d361123229014708852cd9cf06b9c8",
    "activation": {
     "economy": "reaction",
-    "trigger": "Hit by a melee attack while holding a Needle weapon",
+    "trigger": "An attack hits you while you hold a Needle weapon",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "hit",
+     "melee_only": true
+    }
    },
    "cost": [],
-   "options": [
+   "options": null,
+   "automation_coverage": "FULL",
+   "effects": [
     {
-     "label": "Add +PB to AC",
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "formula": "pb",
+     "duration": "triggering_attack"
+    },
+    {
+     "type": "if_state",
+     "names": [
+      "sovereign_needle_incarnation"
+     ],
      "effects": [
       {
        "type": "ac_bonus",
        "applies_to": "self",
-       "formula": "pb",
-       "duration": "triggering_attack",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:66"
+       "flat": 2,
+       "duration": "triggering_attack"
       }
      ]
     },
     {
-     "label": "Reduce Damage",
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 1,
+      "sides": 10
+     },
+     "formula": "dex+pb"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "strike_with": "weapon",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "weapon_damage": true
+      }
+     ],
+     "on_miss": [],
+     "only_if_zero": true
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "answered_with": [
+      "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction"
+     ],
+     "by_within_ft": 5,
      "effects": [
       {
-       "type": "damage_modifier",
-       "applies_to": "self",
-       "dice": {
-        "count": 1,
-        "sides": 10
-       },
-       "formula": "dex+pb",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:66"
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "strike_with": "weapon",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "weapon_damage": true
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "answered_with": [
+      "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction"
+     ],
+     "by_within_ft": 5,
+     "while": "sovereign_needle_incarnation",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "strike_with": "weapon",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "weapon_damage": true
+        }
+       ],
+       "on_miss": []
       }
      ]
     }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "effects": []
+   ]
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#arm_strike": {
    "text_sha256": "d2b3efbd46d05883ae50793bd6232ab74007c987dac6930df2697d6841a7ef7a",
@@ -5770,7 +7147,7 @@
      "on_success": []
     }
    ],
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "passive",
     "trigger_reading": null
@@ -5826,32 +7203,49 @@
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": null
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "RIDERS_ONLY"
+   "cost": null,
+   "duration": null,
+   "automation_coverage": "FULL",
+   "options": null,
+   "modifier": null,
+   "range": null,
+   "area": null,
+   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null
   },
   "tianxia.talent.the_piercing_needle.bind_weapon_guard": {
    "text_sha256": "27a43a8135563c61dae878c7065e4b0e3b32adbf0de2715044c945d639228242",
    "activation": {
     "economy": "passive",
-    "trigger": "When you win a Disarm attempt",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null
    },
    "effects": [
     {
-     "type": "condition",
-     "condition": "grappled",
-     "applies_to": "target",
-     "until_escape": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:67"
+     "type": "on_event",
+     "event": "condition_gained",
+     "condition": "disarmed",
+     "by": "self",
+     "on": "enemy",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "until_escape": true
+      }
+     ]
     }
    ],
    "modifier": null,

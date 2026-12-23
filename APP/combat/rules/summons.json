@@ -103,6 +103,23 @@
       "range_ft": 15,
       "duration_rounds": 10
     },
+    "tianxia.subpath.body.shinobi.feature.vanishing_flesh": {
+      "creature": "shadow_afterimage",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 15,
+      "duration_rounds": 10
+    },
+    "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.brood_substitution": {
+      "creature": "swarm_shell",
+      "arrives": "action",
+      "count": 1,
+      "command": "none",
+      "range_ft": 15,
+      "duration_rounds": 1
+    },
     "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#echo_decoy": {
       "creature": "echo_decoy",
       "arrives": "action",
@@ -158,6 +175,7 @@
     },
     "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations": {
       "creature": "bonded_spirit",
+      "kin": "spirit",
       "arrives": "start",
       "count": 1,
       "command": "bonus_action",
@@ -168,6 +186,7 @@
     },
     "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#second_major_bond": {
       "creature": "bonded_spirit",
+      "kin": "spirit",
       "group": "second_bonded_spirit",
       "name": "Second Bonded Spirit",
       "arrives": "start",
@@ -181,6 +200,7 @@
     },
     "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#ninefold_spirit_court": {
       "creature": "bonded_spirit",
+      "kin": "spirit",
       "group": "third_bonded_spirit",
       "name": "Third Bonded Spirit",
       "arrives": "start",
@@ -218,7 +238,16 @@
       "command": "bonus_action",
       "command_range_ft": 1000,
       "range_ft": 60,
-      "concentration": true
+      "concentration": true,
+      "appearance_traits": {
+        "label": "Lava Beast: leaves Molten Terrain behind it",
+        "trail": {
+          "terrain": "molten terrain",
+          "duration": {
+            "kind": "until_end_of_your_next_turn"
+          }
+        }
+      }
     },
     "tianxia.tradition.spirit.soul_warden_necromancer.feature.raise_specter": {
       "choose_visible_space": true,
@@ -229,11 +258,34 @@
       "command_range_ft": 1000,
       "range_ft": 30
     },
+    "tianxia.talent.beastmastery.spirit_beast_covenant_bond": {
+      "creature": "covenant_beast",
+      "kin": "beast_ally",
+      "arrives": "start",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120
+    },
+    "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#pill_spirit_creation": {
+      "creature": "pill_spirit",
+      "arrives": "start",
+      "count": 1,
+      "command": "free",
+      "command_range_ft": 60
+    },
     "tamer": {
+      "kin": "beast_ally",
+      "room": [
+        {
+          "ability": "tianxia.talent.beastmastery.swarm_master_tamer_pack",
+          "plus": "cl"
+        }
+      ],
       "arrives": "start",
       "command": "free"
     },
     "rider": {
+      "kin": "beast_ally",
       "arrives": "start",
       "command": "mount",
       "command_range_ft": 1000,
@@ -351,6 +403,15 @@
       "range_ft": 30,
       "concentration": true
     },
+    "tianxia.talent.flowers.spirit_lotus_blossom": {
+      "creature": "spirit_lotus",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "command_range_ft": 1000,
+      "range_ft": 60,
+      "concentration": true
+    },
     "tianxia.talent.water.core_oceanic_arts#water_clone": {
       "creature": "water_clone",
       "arrives": "action",
@@ -398,7 +459,20 @@
     "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation": {
       "creature": "formation_flying_sword",
       "arrives": "action",
-      "count": [[1, 2], [9, 3], [17, 4]],
+      "count": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          17,
+          4
+        ]
+      ],
       "commands": 2,
       "orbit_ac": 1,
       "command": "bonus_action",
@@ -419,6 +493,7 @@
     "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp": {
       "creature": "raised_pane",
       "choose_visible_space": true,
+      "counts_as": "glass surface",
       "arrives": "action",
       "count": 1,
       "command": "bonus_action",
@@ -454,6 +529,10 @@
           "ability": "tianxia.talent.puppetry.thousand_puppet_incarnation_sovereign_form",
           "count": 5,
           "while": "thousand_puppets"
+        },
+        {
+          "ability": "tianxia.talent.puppetry.core_stagecraft_substitutions#red_thread_command_seat",
+          "plus": 1
         }
       ]
     },
@@ -561,6 +640,316 @@
       "command": "free",
       "range_ft": 30,
       "concentration": true
+    },
+    "tianxia.talent.death.the_grave_emperor_opens_the_ninth_gate#orthodox": {
+      "ability": "tianxia.talent.death.the_grave_emperor_opens_the_ninth_gate",
+      "creature": "grave_formation",
+      "group": "ninth_gate_orthodox",
+      "arrives": "action",
+      "count": 2,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "command_group": "death",
+      "command_group_name": "Death servants",
+      "range_ft": 120,
+      "duration_rounds": 10
+    },
+    "tianxia.talent.death.the_grave_emperor_opens_the_ninth_gate#forbidden": {
+      "ability": "tianxia.talent.death.the_grave_emperor_opens_the_ninth_gate",
+      "creature": "grave_formation",
+      "group": "ninth_gate_forbidden",
+      "arrives": "action",
+      "count": 3,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "command_group": "death",
+      "command_group_name": "Death servants",
+      "range_ft": 120,
+      "duration_rounds": 10
+    },
+    "tianxia.talent.puppetry.the_body_that_heaven_forgot_was_mine": {
+      "creature": "sovereign_spirit_puppet",
+      "arrives": "action",
+      "count": 3,
+      "command": "free",
+      "command_range_ft": 1000,
+      "range_ft": 60,
+      "duration_rounds": 10
+    },
+    "tianxia.subpath.qi.kite_cultivator.feature.spirit_kite": {
+      "creature": "spirit_kite",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "range_ft": 60,
+      "command_range_ft": 120
+    },
+    "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.divide_the_immortal_embryo": {
+      "creature": "quicksilver_body",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "range_ft": 15,
+      "command_range_ft": 1000,
+      "limit": [
+        {
+          "count": 1
+        },
+        {
+          "count": 2,
+          "ability": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.assimilate_the_pattern"
+        },
+        {
+          "count": 3,
+          "ability": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.undying_prima_materia"
+        }
+      ]
+    },
+    "tianxia.subpath.qi.mirror_cultivator.feature.true_reflection": {
+      "creature": "true_doppelganger",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 60,
+      "command_range_ft": 1000,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.mountain_core_cultivator.feature.mountain_s_aegis+stone_guardian": {
+      "creature": "stone_guardian",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 30,
+      "command_range_ft": 1000,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.onmyoji.feature.shikigami_companion": {
+      "creature": "guardian_dog",
+      "arrives": "start",
+      "count": 1,
+      "command": "free",
+      "range_ft": 30,
+      "command_range_ft": 1000,
+      "family": "shikigami",
+      "family_name": "Shikigami"
+    },
+    "tianxia.subpath.qi.onmyoji.feature.kami_invitation#guardian": {
+      "creature": "guardian_vessel",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 5,
+      "command_range_ft": 1000,
+      "concentration": true,
+      "family": "kami_vessel",
+      "family_name": "Kami Vessel",
+      "ability": "tianxia.subpath.qi.onmyoji.feature.kami_invitation"
+    },
+    "tianxia.subpath.qi.onmyoji.feature.kami_invitation#swift": {
+      "creature": "swift_vessel",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 5,
+      "command_range_ft": 1000,
+      "concentration": true,
+      "family": "kami_vessel",
+      "family_name": "Kami Vessel",
+      "ability": "tianxia.subpath.qi.onmyoji.feature.kami_invitation"
+    },
+    "tianxia.subpath.qi.onmyoji.feature.kami_invitation#binding": {
+      "creature": "binding_vessel",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 5,
+      "command_range_ft": 1000,
+      "concentration": true,
+      "family": "kami_vessel",
+      "family_name": "Kami Vessel",
+      "ability": "tianxia.subpath.qi.onmyoji.feature.kami_invitation"
+    },
+    "tianxia.subpath.qi.painting_cultivator.feature.masterpiece_scroll#tiger": {
+      "creature": "masterpiece_tiger",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 90,
+      "ability": "tianxia.subpath.qi.painting_cultivator.feature.masterpiece_scroll",
+      "family": "masterpiece",
+      "family_name": "Masterpiece Guardian",
+      "command_range_ft": 300,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.painting_cultivator.feature.masterpiece_scroll#crane": {
+      "creature": "masterpiece_crane",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 90,
+      "ability": "tianxia.subpath.qi.painting_cultivator.feature.masterpiece_scroll",
+      "family": "masterpiece",
+      "family_name": "Masterpiece Guardian",
+      "command_range_ft": 300,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.painting_cultivator.feature.masterpiece_scroll#tortoise": {
+      "creature": "masterpiece_tortoise",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 90,
+      "ability": "tianxia.subpath.qi.painting_cultivator.feature.masterpiece_scroll",
+      "family": "masterpiece",
+      "family_name": "Masterpiece Guardian",
+      "command_range_ft": 300,
+      "concentration": true
+    },
+    "tianxia.subpath.qi.painting_cultivator.feature.masterpiece_scroll#serpent": {
+      "creature": "masterpiece_serpent",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "range_ft": 90,
+      "ability": "tianxia.subpath.qi.painting_cultivator.feature.masterpiece_scroll",
+      "family": "masterpiece",
+      "family_name": "Masterpiece Guardian",
+      "command_range_ft": 300,
+      "concentration": true
+    },
+    "tianxia.tradition.spirit.ancestral_channeler.feature.ancestral_legion": {
+      "creature": "ancestral_legion",
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 30,
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1
+    },
+    "tianxia.tradition.spirit.sovereign_will.feature.retainer_of_the_empty_throne": {
+      "creature": "empty_throne_retainer",
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 30,
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1
+    },
+    "tianxia.tradition.spirit.thrum_of_the_grave.feature.call_the_unquiet": {
+      "creature": "unquiet_echo",
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 30,
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1
+    },
+    "tianxia.tradition.spirit.miko.feature.kami_s_messenger": {
+      "creature": "kami_messenger",
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 30,
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1
+    },
+    "tianxia.tradition.spirit.mirror_speaker.feature.borrowed_reflection": {
+      "creature": "reflection_double",
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 30,
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1
+    },
+    "tianxia.tradition.spirit.candlemaker.feature.wick_of_the_self": {
+      "creature": "soul_candle",
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 30,
+      "choose_visible_space": true,
+      "arrives": "start",
+      "count": 1
+    },
+    "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast#tiger": {
+      "creature": "living_illustration",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true,
+      "ability": "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast",
+      "requires": [
+        "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration"
+      ],
+      "family": "painted_beast",
+      "family_name": "Painted Beast",
+      "group": "illustration_tiger"
+    },
+    "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast#crane": {
+      "creature": "illustration_crane",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true,
+      "ability": "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast",
+      "requires": [
+        "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration"
+      ],
+      "family": "painted_beast",
+      "family_name": "Painted Beast",
+      "group": "illustration_crane"
+    },
+    "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast#serpent": {
+      "creature": "illustration_serpent",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true,
+      "ability": "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast",
+      "requires": [
+        "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration"
+      ],
+      "family": "painted_beast",
+      "family_name": "Painted Beast",
+      "group": "illustration_serpent"
+    },
+    "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast#spider": {
+      "creature": "illustration_spider",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true,
+      "ability": "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast",
+      "requires": [
+        "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration"
+      ],
+      "family": "painted_beast",
+      "family_name": "Painted Beast",
+      "group": "illustration_spider"
+    },
+    "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast#tortoise": {
+      "creature": "illustration_tortoise",
+      "arrives": "action",
+      "count": 1,
+      "command": "bonus_action",
+      "command_range_ft": 120,
+      "range_ft": 30,
+      "concentration": true,
+      "ability": "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast",
+      "requires": [
+        "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration"
+      ],
+      "family": "painted_beast",
+      "family_name": "Painted Beast",
+      "group": "illustration_tortoise"
     }
   },
   "control_limits": {
@@ -625,12 +1014,6 @@
       "hp": "5*pb",
       "evidence": "Upgrades Talisman Spirit to `10 × PB` HP"
     },
-    "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration": {
-      "creature": "painted_beast",
-      "ac": 2,
-      "hp": "cl",
-      "evidence": "Upgrade *Painted Beast* (**AC `14 + PB`**, **HP `6 × CL`**) with a signature form"
-    },
     "insight.living-illustration-adept": {
       "creature": "painted_beast",
       "ac": 2,
@@ -658,6 +1041,29 @@
           120
         ]
       ]
+    },
+    "tianxia.talent.puppetry.core_stagecraft_substitutions#red_thread_command_seat": {
+      "creature": "puppet_vessel",
+      "command_range_ft": 120
+    },
+    "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#ghostly_retinue": {
+      "creature": "ghost_lantern",
+      "immune_damage": [
+        "ACID",
+        "COLD",
+        "FIRE",
+        "FORCE",
+        "LIGHTNING",
+        "NECROTIC",
+        "POISON",
+        "PSYCHIC",
+        "RADIANT",
+        "THUNDER",
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "evidence": "indestructible *Ghost Lantern*"
     }
   },
   "creatures": {
@@ -1005,7 +1411,11 @@
             "SLASHING",
             "NECROTIC"
           ],
-          "reach_ft": 10
+          "reach_ft": 10,
+          "count_by_cl": {
+            "1": 1,
+            "15": 2
+          }
         }
       ]
     },
@@ -1061,6 +1471,21 @@
         "color": "#bfe8ff"
       }
     },
+    "swarm_shell": {
+      "name": "Swarm-Shell",
+      "ac": "dc",
+      "hp": "2*cl",
+      "speed": 0,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "vulnerable_damage": [
+        "FIRE",
+        "RADIANT"
+      ],
+      "attacks": []
+    },
     "shadow_afterimage": {
       "name": "Shadow Afterimage",
       "ac": "13+pb",
@@ -1085,8 +1510,24 @@
       "ac": "14+pb",
       "hp": "6*cl",
       "speed": 40,
-      "immune_damage": ["POISON", "PSYCHIC"],
-      "attacks": [{"name": "Tiger Strike", "attack_bonus": "atk", "dice": "3d8", "bonus": "key", "damage_type": "SLASHING", "damage_types": ["SLASHING", "PSYCHIC"], "reach_ft": 5}]
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "attacks": [
+        {
+          "name": "Tiger Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "PSYCHIC"
+          ],
+          "reach_ft": 5
+        }
+      ]
     },
     "painted_beast": {
       "name": "Painted Beast",
@@ -1136,7 +1577,21 @@
             "NECROTIC",
             "PSYCHIC"
           ],
-          "reach_ft": 5
+          "reach_ft": 5,
+          "on_hit_effects": [
+            {
+              "type": "mark",
+              "mark": "Ashen Brand",
+              "applies_to": "target",
+              "duration": {
+                "kind": "until_start_of_your_next_turn"
+              },
+              "rule": {
+                "temp_hp_denied": true,
+                "suppress_hide": true
+              }
+            }
+          ]
         },
         {
           "name": "Cinder Strike (Ranged)",
@@ -1149,7 +1604,21 @@
             "NECROTIC",
             "PSYCHIC"
           ],
-          "reach_ft": 30
+          "reach_ft": 30,
+          "on_hit_effects": [
+            {
+              "type": "mark",
+              "mark": "Ashen Brand",
+              "applies_to": "target",
+              "duration": {
+                "kind": "until_start_of_your_next_turn"
+              },
+              "rule": {
+                "temp_hp_denied": true,
+                "suppress_hide": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -1459,6 +1928,52 @@
         }
       ]
     },
+    "covenant_beast": {
+      "name": "Covenant Beast",
+      "ac": "14+pb",
+      "hp": "10+9*cl",
+      "speed": 35,
+      "scores": {
+        "STR": 16,
+        "DEX": 12,
+        "CON": 16,
+        "INT": 6,
+        "WIS": 12,
+        "CHA": 10
+      },
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "attacks": [
+        {
+          "name": "Companion Strike",
+          "attack_bonus": "pb+3",
+          "dice": "companion",
+          "bonus": 3,
+          "damage_type": "BLUDGEONING",
+          "reach_ft": 5
+        }
+      ]
+    },
+    "pill_spirit": {
+      "name": "Pill Spirit",
+      "ac": 15,
+      "hp": "4*cl",
+      "speed": 10,
+      "fly_speed_ft": 30,
+      "scores": {
+        "STR": 4,
+        "DEX": 16,
+        "CON": 10,
+        "INT": 10,
+        "WIS": 12,
+        "CHA": 10
+      },
+      "attacks": []
+    },
     "living_painting_tiger": {
       "name": "Living Painting (Tiger)",
       "ac": "13+pb",
@@ -1761,7 +2276,68 @@
             "FIRE",
             "BLUDGEONING"
           ],
-          "reach_ft": 5
+          "reach_ft": 5,
+          "on_hit_effects": [
+            {
+              "type": "mark",
+              "mark": "Impressed",
+              "applies_to": "target",
+              "duration": {
+                "kind": "one_minute"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "spirit_lotus": {
+      "name": "Spirit Lotus",
+      "ac": "13+pb",
+      "hp": "6*cl",
+      "speed": 0,
+      "fly_speed_ft": 30,
+      "hover": true,
+      "attacks": [
+        {
+          "name": "Petal Lash",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "POISON"
+          ],
+          "range_ft": 30
+        }
+      ],
+      "specials": [
+        {
+          "id": "restoration",
+          "name": "Restoration",
+          "range_ft": 30,
+          "target_kind": "ALLY_OR_SELF",
+          "effects": [
+            {
+              "type": "healing",
+              "applies_to": "target",
+              "dice": {
+                "count": 3,
+                "sides": 8
+              },
+              "formula": "key_ability_modifier"
+            },
+            {
+              "type": "remove_condition",
+              "applies_to": "target",
+              "condition": "poisoned"
+            },
+            {
+              "type": "remove_condition",
+              "applies_to": "target",
+              "condition": "bleeding"
+            }
+          ]
         }
       ]
     },
@@ -1884,6 +2460,56 @@
             "PIERCING"
           ],
           "reach_ft": 5
+        }
+      ],
+      "specials": [
+        {
+          "id": "breath",
+          "name": "Molten Breath",
+          "range_ft": 60,
+          "target_kind": "CELL",
+          "area": {
+            "shape": "cone",
+            "size_ft": 60
+          },
+          "effects": [
+            {
+              "type": "save",
+              "ability": "dex",
+              "dc": "technique_save_dc",
+              "applies_to": "creatures_in_area",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 8,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "fire",
+                    "bludgeoning"
+                  ]
+                },
+                {
+                  "type": "condition",
+                  "condition": "prone",
+                  "applies_to": "target"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage"
+                }
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "dc"
+          },
+          "parameters": {
+            "player_only": false
+          }
         }
       ]
     },
@@ -2577,6 +3203,883 @@
       "hp": "4*cl",
       "speed": 40,
       "moves_only": true
+    },
+    "sovereign_spirit_puppet": {
+      "name": "Sovereign Spirit-Puppet",
+      "ac": "15+pb",
+      "hp": "8*cl",
+      "speed": 40,
+      "attacks": [
+        {
+          "name": "Spirit-Puppet Strike",
+          "attack_bonus": "atk",
+          "dice": "5d12",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "reach_ft": 5
+        }
+      ]
+    },
+    "spirit_kite": {
+      "name": "Spirit Kite",
+      "size": "tiny",
+      "ac": "13+pb",
+      "hp": "2*cl",
+      "speed": 0,
+      "fly_speed_ft": 40,
+      "hover": true,
+      "saves_from_owner": true,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "attacks": []
+    },
+    "quicksilver_body": {
+      "name": "Quicksilver Body",
+      "size": "medium",
+      "ac": "owner",
+      "hp": "2*cl",
+      "speed": 30,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "POISON",
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": []
+    },
+    "true_doppelganger": {
+      "name": "True Doppelganger",
+      "size": "medium",
+      "ac": "15+pb",
+      "hp": "6*cl",
+      "speed": 40,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING",
+        "FORCE",
+        "PSYCHIC"
+      ],
+      "immune_damage": [
+        "POISON"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": [
+        {
+          "name": "Mirror Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "PSYCHIC"
+          ],
+          "reach_ft": 10
+        },
+        {
+          "name": "Mirror Strike (Ranged)",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "PSYCHIC"
+          ],
+          "reach_ft": 60
+        }
+      ],
+      "innate_reaction": {
+        "name": "Mirrored Intercession",
+        "kind": "ally_attacked",
+        "range_ft": 10,
+        "evidence": "The Doppelganger imposes `-2` on the triggering attack roll, potentially causing it to miss.",
+        "effects": [
+          {
+            "type": "ac_bonus",
+            "applies_to": "ally",
+            "flat": 2,
+            "duration": "triggering_attack"
+          }
+        ]
+      }
+    },
+    "stone_guardian": {
+      "name": "Stone Guardian",
+      "size": "medium",
+      "creature_type": "Construct",
+      "ac": "15+pb",
+      "hp": "5*cl",
+      "speed": 25,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": [
+        {
+          "name": "Stone Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "FORCE"
+          ],
+          "reach_ft": 5
+        }
+      ],
+      "innate_reaction": {
+        "name": "Guard",
+        "kind": "ally_attacked",
+        "range_ft": 5,
+        "evidence": "Until your next turn, the Guardian may use its Reaction to impose Disadvantage on one attack against it.",
+        "effects": [
+          {
+            "type": "disadvantage",
+            "applies_to": "attacker",
+            "on": "the triggering attack roll",
+            "duration": "triggering_attack",
+            "roll_target": {
+              "kind": "attack",
+              "preview": {
+                "kind": "attack",
+                "group": "attack"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "guardian_vessel": {
+      "name": "Guardian Vessel",
+      "creature_type": "Construct",
+      "ac": "14+pb",
+      "hp": "4*cl",
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "speed": 30,
+      "attacks": [
+        {
+          "name": "Guardian Strike",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE",
+            "RADIANT"
+          ],
+          "reach_ft": 5
+        }
+      ],
+      "innate_reaction": {
+        "name": "Guardian Intercession",
+        "kind": "ally_damaged",
+        "range_ft": 5,
+        "evidence": "When an ally within 5 feet takes damage, reduce by PB.",
+        "effects": [
+          {
+            "type": "damage_modifier",
+            "formula": "pb",
+            "applies_to": "target"
+          }
+        ]
+      }
+    },
+    "swift_vessel": {
+      "name": "Swift Vessel",
+      "creature_type": "Construct",
+      "ac": "14+pb",
+      "hp": "4*cl",
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "speed": 40,
+      "fly_speed_ft": 60,
+      "hover": true,
+      "attacks": []
+    },
+    "binding_vessel": {
+      "name": "Binding Vessel",
+      "creature_type": "Construct",
+      "ac": "14+pb",
+      "hp": "4*cl",
+      "saves_from_owner": true,
+      "resist_damage": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "speed": 20,
+      "attacks": [
+        {
+          "name": "Binding Cords",
+          "attack_bonus": "atk",
+          "dice": "2d8",
+          "bonus": "key",
+          "damage_type": "FORCE",
+          "damage_types": [
+            "FORCE"
+          ],
+          "reach_ft": 30,
+          "on_hit_effects": [
+            {
+              "type": "if_creature_kind",
+              "applies_to": "target",
+              "kinds": [
+                "spirit",
+                "daemonic",
+                "undead"
+              ],
+              "effects": [
+                {
+                  "type": "save",
+                  "ability": "cha",
+                  "dc": "technique_save_dc",
+                  "applies_to": "target",
+                  "on_fail": [
+                    {
+                      "type": "condition",
+                      "condition": "restrained",
+                      "applies_to": "target",
+                      "duration": "until_end_of_your_next_turn",
+                      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                    }
+                  ],
+                  "on_success": [
+                    {
+                      "type": "speed",
+                      "applies_to": "target",
+                      "flat": -10,
+                      "duration": "until_start_of_next_turn",
+                      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "innate_reaction": {
+        "name": "Guard",
+        "kind": "ally_attacked",
+        "range_ft": 5,
+        "evidence": "Choose one adjacent willing creature; the Vessel may impose Disadvantage on one attack against it before your next turn.",
+        "effects": [
+          {
+            "type": "disadvantage",
+            "applies_to": "attacker",
+            "on": "the triggering attack roll",
+            "duration": "triggering_attack",
+            "roll_target": {
+              "kind": "attack",
+              "preview": {
+                "kind": "attack",
+                "group": "attack"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "guardian_dog": {
+      "name": "Guardian Dog",
+      "ac": "13+pb",
+      "hp": "2*cl",
+      "saves_from_owner": true,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": [],
+      "size": "small",
+      "speed": 40,
+      "innate_reaction": {
+        "name": "Guardian Bark",
+        "kind": "ally_attacked",
+        "range_ft": 5,
+        "evidence": "When an adjacent creature is targeted by an attack from a perceived attacker, impose Disadvantage.",
+        "effects": [
+          {
+            "type": "disadvantage",
+            "applies_to": "attacker",
+            "on": "the triggering attack roll",
+            "duration": "triggering_attack",
+            "roll_target": {
+              "kind": "attack",
+              "preview": {
+                "kind": "attack",
+                "group": "attack"
+              }
+            }
+          }
+        ]
+      },
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ]
+    },
+    "masterpiece_tiger": {
+      "name": "Imperial Tiger",
+      "size_category": "huge",
+      "ac": "15+pb",
+      "hp": "7*cl",
+      "speed": 70,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "ACID",
+        "BLUDGEONING",
+        "COLD",
+        "FIRE",
+        "LIGHTNING",
+        "NECROTIC",
+        "PIERCING",
+        "RADIANT",
+        "SLASHING",
+        "THUNDER"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": [
+        {
+          "name": "Masterpiece Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "PIERCING",
+            "SLASHING",
+            "FORCE",
+            "PSYCHIC"
+          ],
+          "reach_ft": 15
+        }
+      ]
+    },
+    "masterpiece_crane": {
+      "name": "Heaven Crane",
+      "size_category": "huge",
+      "ac": "15+pb",
+      "hp": "7*cl",
+      "speed": 50,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "ACID",
+        "BLUDGEONING",
+        "COLD",
+        "FIRE",
+        "LIGHTNING",
+        "NECROTIC",
+        "PIERCING",
+        "RADIANT",
+        "SLASHING",
+        "THUNDER"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "fly_speed_ft": 100,
+      "hover": true,
+      "attacks": [
+        {
+          "name": "Masterpiece Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "PIERCING",
+            "SLASHING",
+            "FORCE",
+            "PSYCHIC"
+          ],
+          "reach_ft": 15
+        }
+      ]
+    },
+    "masterpiece_tortoise": {
+      "name": "World Tortoise",
+      "size_category": "huge",
+      "ac": "17+pb",
+      "hp": "7*cl",
+      "speed": 30,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "ACID",
+        "BLUDGEONING",
+        "COLD",
+        "FIRE",
+        "LIGHTNING",
+        "NECROTIC",
+        "PIERCING",
+        "RADIANT",
+        "SLASHING",
+        "THUNDER"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": [
+        {
+          "name": "Masterpiece Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "PIERCING",
+            "SLASHING",
+            "FORCE",
+            "PSYCHIC"
+          ],
+          "reach_ft": 15
+        }
+      ],
+      "innate_reaction": {
+        "name": "Unbroken Shell",
+        "kind": "ally_damaged",
+        "range_ft": 20,
+        "evidence": "One ally within 20 feet takes damage.",
+        "effects": [
+          {
+            "type": "damage_modifier",
+            "dice": {
+              "count": 3,
+              "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "applies_to": "target"
+          }
+        ]
+      }
+    },
+    "masterpiece_serpent": {
+      "name": "River Serpent",
+      "size_category": "huge",
+      "ac": "15+pb",
+      "hp": "7*cl",
+      "speed": 60,
+      "saves_from_owner": true,
+      "resist_damage": [
+        "ACID",
+        "BLUDGEONING",
+        "COLD",
+        "FIRE",
+        "LIGHTNING",
+        "NECROTIC",
+        "PIERCING",
+        "RADIANT",
+        "SLASHING",
+        "THUNDER"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": [
+        {
+          "name": "Masterpiece Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "PIERCING",
+            "SLASHING",
+            "FORCE",
+            "PSYCHIC"
+          ],
+          "reach_ft": 20
+        }
+      ],
+      "specials": [
+        {
+          "id": "coil",
+          "name": "Coil the Horizon",
+          "range_ft": 20,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "str",
+              "dc": "technique_save_dc",
+              "applies_to": "target",
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "restrained",
+                  "applies_to": "target",
+                  "duration": "until_end_of_next_turn",
+                  "expires_on": "END_OF_TARGET_NEXT_TURN"
+                }
+              ],
+              "on_success": []
+            }
+          ]
+        }
+      ]
+    },
+    "ancestral_legion": {
+      "name": "Ancestral Legion",
+      "ac": "dc",
+      "hp": "10*pb",
+      "speed": 0,
+      "fly_speed_ft": 30,
+      "hover": true,
+      "resist_damage": [
+        "PSYCHIC",
+        "NECROTIC"
+      ],
+      "immune_damage": [
+        "POISON"
+      ],
+      "immune_conditions": [
+        "poisoned",
+        "diseased",
+        "prone",
+        "grappled",
+        "restrained"
+      ],
+      "saves_from_owner": [
+        "INT",
+        "WIS",
+        "CHA"
+      ]
+    },
+    "empty_throne_retainer": {
+      "name": "Retainer of the Empty Throne",
+      "ac": "dc",
+      "hp": "6*pb",
+      "speed": 0,
+      "fly_speed_ft": 30,
+      "hover": true,
+      "resist_damage": [
+        "PSYCHIC",
+        "NECROTIC"
+      ],
+      "immune_damage": [
+        "POISON"
+      ],
+      "immune_conditions": [
+        "poisoned",
+        "diseased",
+        "prone",
+        "grappled",
+        "restrained"
+      ],
+      "saves_from_owner": [
+        "INT",
+        "WIS",
+        "CHA"
+      ]
+    },
+    "unquiet_echo": {
+      "name": "Unquiet Echo",
+      "ac": "dc",
+      "hp": "6*pb",
+      "speed": 30,
+      "resist_damage": [
+        "PSYCHIC",
+        "NECROTIC"
+      ],
+      "immune_conditions": [
+        "poisoned",
+        "diseased"
+      ],
+      "saves_from_owner": [
+        "INT",
+        "WIS",
+        "CHA"
+      ]
+    },
+    "kami_messenger": {
+      "name": "Kami's Messenger",
+      "ac": "dc",
+      "hp": "4*pb",
+      "size": "small",
+      "size_category": "small",
+      "speed": 0,
+      "fly_speed_ft": 40,
+      "hover": true,
+      "resist_damage": [
+        "PSYCHIC"
+      ]
+    },
+    "reflection_double": {
+      "name": "Reflection Double",
+      "ac": "dc",
+      "hp": "4*pb",
+      "speed": 30,
+      "resist_damage": [
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "poisoned",
+        "diseased"
+      ],
+      "saves_from_owner": [
+        "INT",
+        "WIS",
+        "CHA"
+      ]
+    },
+    "soul_candle": {
+      "name": "Soul Candle",
+      "ac": "12+pb",
+      "hp": "5*pb",
+      "size": "tiny",
+      "size_category": "tiny",
+      "speed": 0,
+      "resist_damage": [
+        "PSYCHIC",
+        "FIRE"
+      ],
+      "immune_conditions": [
+        "poisoned",
+        "diseased"
+      ],
+      "saves_from_owner": [
+        "INT",
+        "WIS",
+        "CHA"
+      ]
+    },
+    "illustration_crane": {
+      "name": "Living Illustration (Crane)",
+      "creature_type": "Construct",
+      "ac": "14+pb",
+      "hp": "6*cl",
+      "speed": 40,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "fly_speed_ft": 50,
+      "hover": true,
+      "attacks": [
+        {
+          "name": "Ink Fang",
+          "attack_bonus": "atk",
+          "dice": "2d6",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "PSYCHIC"
+          ],
+          "reach_ft": 5
+        }
+      ]
+    },
+    "illustration_serpent": {
+      "name": "Living Illustration (Serpent)",
+      "creature_type": "Construct",
+      "ac": "14+pb",
+      "hp": "6*cl",
+      "speed": 40,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "attacks": [
+        {
+          "name": "Ink Fang",
+          "attack_bonus": "atk",
+          "dice": "2d6",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "PSYCHIC"
+          ],
+          "reach_ft": 5,
+          "save_dc": "dc",
+          "on_hit_effects": [
+            {
+              "type": "condition",
+              "condition": "poisoned",
+              "applies_to": "target",
+              "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+              "evidence": "Poisoned on hit"
+            }
+          ]
+        }
+      ]
+    },
+    "illustration_spider": {
+      "name": "Living Illustration (Spider)",
+      "creature_type": "Construct",
+      "ac": "14+pb",
+      "hp": "6*cl",
+      "speed": 40,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "climb_speed_ft": 40,
+      "attacks": [
+        {
+          "name": "Ink Fang",
+          "attack_bonus": "atk",
+          "dice": "2d6",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "PSYCHIC"
+          ],
+          "reach_ft": 5,
+          "save_dc": "dc",
+          "on_hit_effects": [
+            {
+              "type": "save",
+              "ability": "DEX",
+              "applies_to": "target",
+              "evidence": "Restrain web",
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "restrained",
+                  "applies_to": "target",
+                  "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+                  "evidence": "Restrain web"
+                }
+              ],
+              "on_success": []
+            }
+          ]
+        }
+      ]
+    },
+    "illustration_tortoise": {
+      "name": "Living Illustration (Tortoise)",
+      "creature_type": "Construct",
+      "ac": "17+pb",
+      "hp": "6*cl",
+      "speed": 40,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "attacks": [
+        {
+          "name": "Ink Fang",
+          "attack_bonus": "atk",
+          "dice": "2d6",
+          "bonus": "key",
+          "damage_type": "SLASHING",
+          "damage_types": [
+            "SLASHING",
+            "PSYCHIC"
+          ],
+          "reach_ft": 5
+        }
+      ]
     }
   },
   "companion_dice_by_cl": {

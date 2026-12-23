@@ -35,34 +35,56 @@ def foes(engine: Any, actor: ActorState) -> list[ActorState]:
     return [other for other in engine.state.actors.values() if other.active and other.team_id != actor.team_id]
 
 
-def in_own_area(engine: Any, actor: ActorState, name: str | None) -> bool:
-    """Whether it stands inside an area of its own of that kind (Hide in Darkness: "inside an area of your Darkness")."""
-    from . import senses, zones
-
-    if name and not senses.meld_active(engine, actor, "TAL_DARK_HIDE_IN_DARKNESS"):
-        return False  # Hide in Darkness is a Meld: only while this fighter has Hide in Darkness's own Meld active. Several Melds may
-                      # be active at once (owner 2026-09-29 struck the one-Meld rule); this asks only about this one (combat/senses.py).
-    return bool(name) and any(zone.owner_id == actor.entity_id and str(zone.trigger_profile.get("name") or "").lower() == str(name).lower()
-                              and zones._inside(engine, actor, zone) for zone in zones.typed_zones(engine))
-
-
 def concealment_permission(engine: Any, actor: ActorState, inside: str | None = None) -> bool:
     """Live, ability-defined permission to Hide in lesser concealment.
 
     The same permission prevents movement from revealing an already hidden creature
     while the qualifying concealment remains. It does not bypass Search or senses.
     """
+    from . import motion
     from .zones import lesser_concealment
 
-    return in_own_area(engine, actor, inside) or bool(lesser_concealment(engine, actor))
+    return inside == "obscured" and motion.obscured(engine, actor) or bool(lesser_concealment(engine, actor))
+
+
+def in_cover(engine: Any, actor: ActorState) -> bool:
+    """Every enemy that sees it sees it past cover."""
+    return all(engine._cover_bonus_actor_to_actor(foe, actor) for foe in foes(engine, actor) if sees(engine, foe, actor))
+
+
+def stalks(engine: Any, actor: ActorState) -> bool:
+    """Whether its Stalker talents work: it is Hidden, or a "hidden_also" rule counts what conceals it."""
+    from . import motion
+    from .zones import _heavy, _inside
+
+    if hidden(actor) is not None:
+        return True
+    if not motion._rows(engine, actor, "hidden_also"):
+        return False
+    return (any(c.condition_id == INVISIBLE for c in actor.conditions.values())
+            or any(_inside(engine, actor, zone) for zone in _heavy(engine))
+            or bool(actor.resources.get(motion.FOCUS, 0)) and motion.obscured(engine, actor))
+
+
+def watched(engine: Any, actor: ActorState) -> bool:
+    """A condition keeps it from hiding within so many feet of whoever set it (rule ``no_hide_near_source_ft``) without Total Cover."""
+    for condition in actor.conditions.values():
+        feet = ((condition.data or {}).get("rule") or {}).get("no_hide_near_source_ft")
+        source = engine.state.actors.get(condition.source_actor_id) if feet else None
+        if source and engine._distance_actor_to_actor(source, actor) <= feet and engine._line_of_sight_actor_to_actor(source, actor):
+            return True
+    return False
 
 
 def can_hide(engine: Any, actor: ActorState, inside: str | None = None) -> bool:
     """No enemy can see it -- or, with Hide in Darkness, it stands in its own Darkness ("even while clearly visible") --
-    and it is not hidden already."""
-    if not actor.active or hidden(actor) is not None or hiding_denied(actor, ("visual_concealment", "sound_reliance")):
+    and it is not hidden already. An ability may lower the bar with ``inside``: "obscured" (any lightly obscured or dim
+    square), "covered" (that, or cover from every enemy that sees it), "anywhere"."""
+    if not actor.active or hidden(actor) is not None or hiding_denied(actor, ("visual_concealment", "sound_reliance")) or watched(engine, actor):
         return False
-    return concealment_permission(engine, actor, inside) or not any(sees(engine, foe, actor) for foe in foes(engine, actor))
+    if inside == "anywhere" or inside == "covered" and in_cover(engine, actor):
+        return True
+    return concealment_permission(engine, actor, "obscured" if inside == "covered" else inside) or not any(sees(engine, foe, actor) for foe in foes(engine, actor))
 
 
 def can_search(engine: Any, actor: ActorState) -> bool:
@@ -88,10 +110,35 @@ def after_move(engine: Any, mover: ActorState) -> None:
         reveal(engine, mover, "move", "seen")
 
 
-def _check(engine: Any, actor: ActorState, bonus: int, mode: str, source: str, skill: str, dc: int | None = None):
+def after_attack(engine: Any, actor: ActorState, target: ActorState, hit: bool, source: str) -> None:
+    """An attack gives a hidden attacker away, unless a "hide_kept" rule holds: a miss ("on": "miss", once a turn), or a
+    target it dropped ("on": "drop") when no other enemy's passive Perception reaches its Stealth."""
+    from . import motion
+    from .ability_checks import ordinary_check_bonus, passive_score
+
+    iid = hidden(actor)
+    if iid is None:
+        return
+    for row in motion._active(engine, actor, "hide_kept"):
+        if row["on"] == "drop" and hit and target.current_hp <= 0:
+            total = int((actor.conditions[iid].data or {}).get("stealth_total") or HIDE_DC)
+            if all(passive_score(ordinary_check_bonus(engine, foe, "WIS", "Perception") or 0) < total
+                   for foe in foes(engine, actor) if foe is not target):
+                return
+        if row["on"] == "miss" and not hit and not actor.turn_flags.get("typed_once_turn:hide_kept"):
+            actor.turn_flags["typed_once_turn:hide_kept"] = True
+            return
+    reveal(engine, actor, source, "attacked")
+
+
+def _check(engine: Any, actor: ActorState, bonus: int, mode: str, source: str, skill: str, dc: int | None = None,
+           target: ActorState | None = None):
     from .roll_checkpoints import floored  # a d20 floor on skill checks (Complete Mandala Auspice)
 
-    roll = engine.roller.d20(modifier=bonus, actor_id=actor.entity_id, reason=f"CHECK:{source}:{skill}", mode=mode)
+    reason = f"CHECK:{source}:{skill}"
+    with engine.d20_scope({"kind": "check", "actor_id": actor.entity_id, "target_id": (target or actor).entity_id, "source_id": source,
+                           "reason": reason, "ability": "DEX" if skill == "Stealth" else "WIS", "skill": skill, "dc": dc}):
+        roll = engine.roller.d20(modifier=bonus, actor_id=actor.entity_id, reason=reason, mode=mode)
     engine._record_roll(roll)
     return floored(engine, actor, roll, dc)
 
@@ -141,18 +188,23 @@ def hide(engine: Any, actor: ActorState, bonus: int, source: str, mode: str = "N
     if success:
         data = {"stealth_total": total,
                 **({"hiding_basis": ",".join(basis)} if basis != ("visual_concealment", "sound_reliance") else {}),
-                **({"inside": inside} if in_own_area(engine, actor, inside) else {})}
+                **({"inside": "obscured"} if inside in ("obscured", "covered") else {})}
         engine._apply_condition(actor, HIDDEN, source, actor.entity_id, expires_on="UNTIL_REMOVED", data=data)
+        for row in motion._active(engine, actor, "hide_shared"):
+            near = [ally for ally in engine.state.actors.values() if ally is not actor and ally.team_id == actor.team_id
+                    and engine._distance_actor_to_actor(actor, ally) <= row["range_ft"] and can_hide(engine, ally, inside)]
+            for ally in near[:actor.proficiency_bonus]:
+                engine._apply_condition(ally, HIDDEN, source, actor.entity_id, expires_on="UNTIL_REMOVED", data=dict(data))
     return success
 
 
 def search_modes(engine: Any, actor: ActorState, target: ActorState | None = None) -> set[str]:
     """Shared by ordinary Search and single-check Sweep; resolve only after all sources."""
-    from . import zones
+    from . import motion, zones
     from .ability_checks import SOUND_RELIANCE
     from .relations import notice
     from .lighting import dim_search
-    from .typed_executor import check_modes
+    from .typed_executor import bears_mark, check_modes, condition_rules
 
     # The engine's Perception check is made by sight and hearing: muffled
     # sound (Pure Darkness) already gives it Disadvantage, so it carries the
@@ -165,9 +217,15 @@ def search_modes(engine: Any, actor: ActorState, target: ActorState | None = Non
     if zones.muffled(engine, actor) or (target is not None and zones.muffled(engine, target)):
         modes.add("DISADVANTAGE")
     if target is not None:
+        if zones.veiled_from_outside(engine, actor, target) or any(
+                bears_mark(actor, target.entity_id, row["mark"]) for row in motion._active(engine, target, "found_worse")):
+            modes.add("DISADVANTAGE")
         noticed = notice(engine, actor, target)  # a captivated searcher, against anyone but its charmer
         if noticed in ("ADVANTAGE", "DISADVANTAGE"):
             modes.add(noticed)
+        far = {rule["searched_beyond"]["mode"] for rule in condition_rules(target) if rule.get("searched_beyond")
+               and engine._distance_actor_to_actor(actor, target) >= rule["searched_beyond"]["feet"]}
+        modes |= far  # "Perception checks from 30+ ft away have Disadvantage"
     return modes
 
 
@@ -224,7 +282,7 @@ def search(engine: Any, actor: ActorState, bonus: int, source: str) -> list[str]
             found.append(foe.entity_id)
             continue
         modes = pending_search_modes(engine, actor, foe, source)
-        roll = _check(engine, actor, bonus, next(iter(modes)) if len(modes) == 1 else "NORMAL", source, "Perception", dc)
+        roll = _check(engine, actor, bonus, next(iter(modes)) if len(modes) == 1 else "NORMAL", source, "Perception", dc, foe)
         success = roll.total >= dc
         engine._append_event("CHECK_ROLLED", source, actor_id=actor.entity_id, target_ids=(foe.entity_id,),
                              payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": success, "check": "Perception"})

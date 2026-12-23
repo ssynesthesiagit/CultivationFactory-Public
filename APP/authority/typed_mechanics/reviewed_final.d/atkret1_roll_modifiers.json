@@ -6,36 +6,34 @@
    "text_sha256": "2ac6ed9504419bf3a39338811e80331b2c82d611dfffea82ce7dfb150088c6fb",
    "effects": [
     {
-     "type": "roll_modifier",
-     "applies_to": "attacker",
-     "roll": "attack",
-     "amount": -2,
-     "consume": "held",
-     "once_per_turn": "palace_lens_array",
-     "duration": "one_round",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:107"
+     "type": "on_event",
+     "event": "attacked",
+     "by": "team",
+     "actor": "near raised pane",
+     "to": "actor",
+     "while": "lens_clear",
+     "effects": [
+      {
+       "type": "state",
+       "name": "lens_sight",
+       "label": "The lens looks past Half Cover",
+       "expires_on": "END_OF_CURRENT_TURN",
+       "rule": {
+        "half_cover_ignored": true
+       }
+      }
+     ]
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "projected Glass Panes"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you arrange panes as lenses"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -43,26 +41,197 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp"
+     ],
+     "options": [
+      {
+       "label": "Raised Pane",
+       "effects": []
+      },
+      {
+       "label": "Lens that looks past Half Cover",
+       "effects": [
+        {
+         "type": "state",
+         "name": "lens_clear",
+         "label": "Clear lens",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Lens that dazzles attackers",
+       "effects": [
+        {
+         "type": "state",
+         "name": "lens_dazzling",
+         "label": "Dazzling lens",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Lens that catches teleporters",
+       "effects": [
+        {
+         "type": "state",
+         "name": "lens_catching",
+         "label": "Catching lens",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Dazzling Lens",
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_qualifiers": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "attacked",
+        "requires_zone_los": "Raised Pane",
+        "range_ft": 1000,
+        "where": {
+         "while": "lens_dazzling"
+        }
+       },
+       {
+        "kind": "ally_attacked",
+        "requires_zone_los": "Raised Pane",
+        "range_ft": 1000,
+        "where": {
+         "while": "lens_dazzling"
+        }
+       }
+      ]
+     },
+     "free": true,
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "attack_modifier",
+       "applies_to": "attacker",
+       "flat": 2,
+       "on": "the triggering attack roll",
+       "duration": "instant",
+       "roll_target": {
+        "kind": "attack"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Catching Lens",
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_qualifiers": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "teleported",
+        "range_ft": 1000,
+        "where": {
+         "by": "enemy",
+         "actor": "near raised pane",
+         "while": "lens_catching"
+        }
+       }
+      ]
+     },
+     "free": true,
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Faultline Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "damage_types": [
+        "slashing"
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#frozen_trajectory_seal": {
    "text_sha256": "2bb033f477bc59249204f16f2179bffa58b9bdb9779150b9a3713d1b2f993c05",
    "effects": [
     {
-     "type": "roll_modifier",
-     "applies_to": "attacker",
-     "roll": "attack",
-     "amount": "-1d10",
-     "consume": "next",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:119"
+     "type": "on_event",
+     "event": "missed",
+     "by": "enemy",
+     "actor": "frozen_shot",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "damage_types": [
+        "cold"
+       ]
+      },
+      {
+       "type": "state",
+       "name": "shattered_shot",
+       "label": "Its shot froze and shattered",
+       "duration": "turn",
+       "applies_to": "target",
+       "ends": [
+        "frozen_shot"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A ranged attack, line effect, thrown object, or visible projectile passes through or within 5 feet of one of your Lattice Spaces",
+    "trigger": null,
     "trigger_events": [],
     "trigger_qualifiers": {
      "includes_self": false,
@@ -72,23 +241,120 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "modifies": null
    },
-   "cost": [
-    [
-     {
-      "amount": 4,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": null,
+   "answers": [
+    {
+     "name": "Frozen Trajectory Seal",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 4
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A ranged attack against you or an ally passes within 5 feet of your Lattice",
+      "trigger_reading": {
+       "kind": "ally_attacked",
+       "includes_self": true,
+       "ranged_only": true,
+       "range_ft": 120,
+       "where": {
+        "path_near": {
+         "feet": 5,
+         "area": "frost lattice"
+        }
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "attack_modifier",
+       "applies_to": "attacker",
+       "dice": {
+        "count": 1,
+        "sides": 10
+       },
+       "roll_target": {
+        "kind": "attack"
+       },
+       "on": "the triggering attack"
+      },
+      {
+       "type": "state",
+       "name": "frozen_shot",
+       "label": "Frozen Trajectory: 4d8 Cold damage if this shot misses",
+       "duration": "turn",
+       "applies_to": "attacker"
+      }
+     ]
+    },
+    {
+     "name": "Frozen Trajectory Seal: a save",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 4
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You or an ally beside your Lattice makes a Dexterity save",
+      "trigger_reading": {
+       "kind": "creature_d20",
+       "rolls": [
+        "save"
+       ],
+       "abilities": [
+        "DEX"
+       ],
+       "allies_only": true,
+       "includes_self": true,
+       "range_ft": 120,
+       "where": {
+        "subject": "near frost lattice"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "attack_modifier",
+       "applies_to": "ally",
+       "dice": {
+        "count": 1,
+        "sides": 10
+       },
+       "roll_target": {
+        "kind": "save"
+       },
+       "on": "the triggering save",
+       "stance": "helpful"
+      }
+     ]
+    }
+   ]
   }
  }
 }

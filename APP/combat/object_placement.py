@@ -70,20 +70,20 @@ def displace_object(ctx: Any, row: dict[str, Any]) -> None:
     from .senses import perceives_cell
     engine, owner = ctx.engine, ctx.actor
     target = ctx.target or engine.state.objects.get(str(row.get('recipient_object_id') or ''))
-    if target is None:
-        return
+    near = target.position if target else getattr(ctx.intent, 'destination', None) or owner.position  # the square aimed at
     name = str(row['name'])
-    target_id = getattr(target, 'entity_id', None) or target.object_id
-    target_name = getattr(target, 'display_name', None) or object_rules.label(target)
+    target_id = getattr(target, 'entity_id', None) or getattr(target, 'object_id', None) or owner.entity_id
+    where = getattr(target, 'display_name', None) or (object_rules.label(target) if target else 'the chosen square')
+    sizes = [row['size']] if isinstance(row['size'], str) else row['size']
     feet, radius = int(row['distance_ft']), int(row['within_ft'])
     eligible = {o.object_id: o for o in sorted(engine.state.objects.values(), key=lambda o: o.object_id)
-                if not o.destroyed and o.unattended and (o.component or {}).get('size') == row['size']
-                and engine.grid.distance_ft(target.position, o.position) <= radius}
+                if not o.destroyed and o.unattended and (o.component or {}).get('size') in sizes
+                and engine.grid.distance_ft(near, o.position) <= radius}
     selected = needle.ask(engine, ctx.intent,
         needle.checkpoint_id(engine, 'displace_object_subject', ctx.source, target_id), owner,
         'choice:needle.displace_object_subject', list(eligible),
         labels={key: object_rules.label(obj) for key, obj in eligible.items()}, name=name,
-        prompt=f'{name}: the attack hits {target_name}. Choose one {row["size"]} unattended object within {radius} feet to move up to {feet} feet, at no additional cost.',
+        prompt=f'{name}: choose one {" or ".join(sizes)} unattended object within {radius} feet of {where} to move up to {feet} feet, at no additional cost.',
         target_id=target_id, allow_decline=True,
         automatic_options=[key for key, obj in eligible.items() if perceives_cell(engine, owner, obj.position)])
     if not selected:

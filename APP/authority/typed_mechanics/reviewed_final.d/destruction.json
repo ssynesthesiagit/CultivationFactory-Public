@@ -22,7 +22,7 @@
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "cultivation",
+     "attack_kind": "cultivation_ranged",
      "count": 1,
      "object_target": "any",
      "on_hit": [
@@ -73,8 +73,6 @@
   "tianxia.talent.destruction.blast_types#crushing_break": {
    "text_sha256": "b3405d8b818360209f1bdff4fc3ecfdb11888d7ffc01c9f5981ab2721de97511",
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
     "targets": [
      "Destructive Blast",
      "Heaven-Piercing Ray",
@@ -84,12 +82,16 @@
      "Ruin-Crossing Step",
      "Ruin-Binding Tether",
      "Wandering Calamity",
-     "Calamity Curtain"
+     "Calamity Curtain",
+     "Release the Mantle",
+     "Ram with the Calamity",
+     "Ruin-Tempered Armament"
     ],
     "scope": "named",
     "when": "hit",
     "optional": true,
     "limit": "none",
+    "group": "augment",
     "damage_type": "bludgeoning",
     "effects": [
      {
@@ -107,7 +109,15 @@
       ],
       "on_success": []
      }
-    ]
+    ],
+    "excludes": [
+     "tianxia.talent.destruction.blast_types#fracturing_break",
+     "tianxia.talent.destruction.blast_types#scouring_break",
+     "tianxia.talent.destruction.blast_types#staggering_break",
+     "tianxia.talent.destruction.blast_types#withering_break",
+     "tianxia.talent.destruction.unmaking_pressure_blast_type"
+    ],
+    "exclude_reason": "A blast has one Blast Type."
    },
    "effects": [],
    "activation": {
@@ -123,13 +133,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.destruction.blast_types#fracturing_break": {
    "text_sha256": "c0fea2b50f6c89060b0e9c4819a56638902d74978f8202aa40922d2a5b8316dd",
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
     "targets": [
      "Destructive Blast",
      "Heaven-Piercing Ray",
@@ -139,12 +147,16 @@
      "Ruin-Crossing Step",
      "Ruin-Binding Tether",
      "Wandering Calamity",
-     "Calamity Curtain"
+     "Calamity Curtain",
+     "Release the Mantle",
+     "Ram with the Calamity",
+     "Ruin-Tempered Armament"
     ],
     "scope": "named",
     "when": "hit",
     "optional": true,
     "limit": "none",
+    "group": "augment",
     "damage_type": "force",
     "effects": [
      {
@@ -181,7 +193,15 @@
       ],
       "expires_on": "START_OF_SOURCE_NEXT_TURN"
      }
-    ]
+    ],
+    "excludes": [
+     "tianxia.talent.destruction.blast_types#crushing_break",
+     "tianxia.talent.destruction.blast_types#scouring_break",
+     "tianxia.talent.destruction.blast_types#staggering_break",
+     "tianxia.talent.destruction.blast_types#withering_break",
+     "tianxia.talent.destruction.unmaking_pressure_blast_type"
+    ],
+    "exclude_reason": "A blast has one Blast Type."
    },
    "effects": [],
    "activation": {
@@ -197,7 +217,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.destruction.blast_types#staggering_break": {
    "text_sha256": "4077424636974245791099a80038eaccb4995141a8219b4d3ef993fb4324c445",
@@ -226,19 +246,23 @@
      "Ruin-Crossing Step",
      "Ruin-Binding Tether",
      "Wandering Calamity",
-     "Calamity Curtain"
+     "Calamity Curtain",
+     "Release the Mantle",
+     "Ram with the Calamity",
+     "Ruin-Tempered Armament"
     ],
     "scope": "named",
     "when": "hit",
     "optional": true,
     "limit": "none",
+    "group": "augment",
+    "damage_type": "thunder",
     "effects": [
      {
       "type": "save",
       "applies_to": "target",
       "ability": "con",
       "dc": "technique_save_dc",
-      "on_success": [],
       "on_fail": [
        {
         "type": "disadvantage",
@@ -254,10 +278,18 @@
          }
         }
        }
-      ]
+      ],
+      "on_success": []
      }
     ],
-    "damage_type": "thunder",
+    "excludes": [
+     "tianxia.talent.destruction.blast_types#crushing_break",
+     "tianxia.talent.destruction.blast_types#fracturing_break",
+     "tianxia.talent.destruction.blast_types#scouring_break",
+     "tianxia.talent.destruction.blast_types#withering_break",
+     "tianxia.talent.destruction.unmaking_pressure_blast_type"
+    ],
+    "exclude_reason": "A blast has one Blast Type.",
     "damage_die_steps": {
      "8": "6"
     }
@@ -279,10 +311,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
     "targets": [
      "Destructive Blast",
      "Heaven-Piercing Ray",
@@ -292,16 +322,17 @@
      "Ruin-Crossing Step",
      "Ruin-Binding Tether",
      "Wandering Calamity",
-     "Calamity Curtain"
+     "Calamity Curtain",
+     "Release the Mantle",
+     "Ram with the Calamity",
+     "Ruin-Tempered Armament"
     ],
     "scope": "named",
     "when": "hit",
     "optional": true,
     "limit": "none",
+    "group": "augment",
     "damage_type": "slashing",
-    "damage_die_steps": {
-     "8": "6"
-    },
     "effects": [
      {
       "type": "save",
@@ -312,12 +343,32 @@
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "duration": "until_start_of_next_turn"
+        "duration": "until_start_of_your_next_turn"
        }
       ],
       "on_success": []
+     },
+     {
+      "type": "zone",
+      "name": "Sharp Rubble",
+      "lands": "use",
+      "needs_area": true,
+      "applies_to": "creatures_in_area",
+      "difficult": true,
+      "duration": "until_start_of_your_next_turn"
      }
-    ]
+    ],
+    "excludes": [
+     "tianxia.talent.destruction.blast_types#crushing_break",
+     "tianxia.talent.destruction.blast_types#fracturing_break",
+     "tianxia.talent.destruction.blast_types#staggering_break",
+     "tianxia.talent.destruction.blast_types#withering_break",
+     "tianxia.talent.destruction.unmaking_pressure_blast_type"
+    ],
+    "exclude_reason": "A blast has one Blast Type.",
+    "damage_die_steps": {
+     "8": "6"
+    }
    }
   },
   "tianxia.talent.destruction.blast_type_refinements#hammer_through_the_line": {
@@ -345,8 +396,6 @@
      ],
      "set": {
       "modifier": {
-       "schema": "TianxiaFoundry.TypedModifier.v1",
-       "source": "reviewed",
        "targets": [
         "Destructive Blast",
         "Heaven-Piercing Ray",
@@ -356,12 +405,16 @@
         "Ruin-Crossing Step",
         "Ruin-Binding Tether",
         "Wandering Calamity",
-        "Calamity Curtain"
+        "Calamity Curtain",
+        "Release the Mantle",
+        "Ram with the Calamity",
+        "Ruin-Tempered Armament"
        ],
        "scope": "named",
        "when": "hit",
        "optional": true,
        "limit": "none",
+       "group": "augment",
        "damage_type": "bludgeoning",
        "effects": [
         {
@@ -412,7 +465,15 @@
          ],
          "on_success": []
         }
-       ]
+       ],
+       "excludes": [
+        "tianxia.talent.destruction.blast_types#fracturing_break",
+        "tianxia.talent.destruction.blast_types#scouring_break",
+        "tianxia.talent.destruction.blast_types#staggering_break",
+        "tianxia.talent.destruction.blast_types#withering_break",
+        "tianxia.talent.destruction.unmaking_pressure_blast_type"
+       ],
+       "exclude_reason": "A blast has one Blast Type."
       }
      }
     }
@@ -425,7 +486,7 @@
    "activation": {
     "economy": "passive",
     "modifies": null,
-    "requirement": "Staggering Break, Foundation Realm",
+    "requirement": null,
     "source": "model_v2",
     "trigger": null,
     "trigger_reading": null
@@ -436,7 +497,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -453,19 +514,23 @@
         "Ruin-Crossing Step",
         "Ruin-Binding Tether",
         "Wandering Calamity",
-        "Calamity Curtain"
+        "Calamity Curtain",
+        "Release the Mantle",
+        "Ram with the Calamity",
+        "Ruin-Tempered Armament"
        ],
        "scope": "named",
        "when": "hit",
        "optional": true,
        "limit": "none",
+       "group": "augment",
+       "damage_type": "thunder",
        "effects": [
         {
          "type": "save",
          "applies_to": "target",
          "ability": "con",
          "dc": "technique_save_dc",
-         "on_success": [],
          "on_fail": [
           {
            "type": "disadvantage",
@@ -484,12 +549,21 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_your_next_turn"
           }
-         ]
+         ],
+         "on_success": [],
+         "lands": "before_damage"
         }
        ],
-       "damage_type": "thunder",
+       "excludes": [
+        "tianxia.talent.destruction.blast_types#crushing_break",
+        "tianxia.talent.destruction.blast_types#fracturing_break",
+        "tianxia.talent.destruction.blast_types#scouring_break",
+        "tianxia.talent.destruction.blast_types#withering_break",
+        "tianxia.talent.destruction.unmaking_pressure_blast_type"
+       ],
+       "exclude_reason": "A blast has one Blast Type.",
        "damage_die_steps": {
         "8": "6"
        }
@@ -501,20 +575,14 @@
   "tianxia.talent.destruction.blast_type_refinements#breaching_proof": {
    "text_sha256": "be88c416605e821f28e12caeb86d944827b7a00094e29c76b64736d61eb92dac",
    "modifier": null,
-   "effects": [
-    {
-     "type": "object_damage_bonus",
-     "applies_to": "object",
-     "count": 2,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:75"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Unadorned Ruin",
-    "requirement": "Unadorned Ruin, Foundation Realm",
+    "modifies": null,
+    "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -530,10 +598,11 @@
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Fracturing Break or Scouring Break",
-    "requirement": "Fracturing Break or Scouring Break, Foundation Realm",
+    "modifies": null,
+    "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature fails its saving throw against Fracturing Break or Scouring Break"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -541,7 +610,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -549,8 +618,6 @@
      ],
      "set": {
       "modifier": {
-       "schema": "TianxiaFoundry.TypedModifier.v1",
-       "source": "reviewed",
        "targets": [
         "Destructive Blast",
         "Heaven-Piercing Ray",
@@ -560,12 +627,16 @@
         "Ruin-Crossing Step",
         "Ruin-Binding Tether",
         "Wandering Calamity",
-        "Calamity Curtain"
+        "Calamity Curtain",
+        "Release the Mantle",
+        "Ram with the Calamity",
+        "Ruin-Tempered Armament"
        ],
        "scope": "named",
        "when": "hit",
        "optional": true,
        "limit": "none",
+       "group": "augment",
        "damage_type": "force",
        "effects": [
         {
@@ -621,6 +692,19 @@
                "on": "the next attack roll against it"
               }
              ]
+            },
+            {
+             "label": "No Half Cover",
+             "effects": [
+              {
+               "type": "break_guard",
+               "applies_to": "target",
+               "shield": false,
+               "cover": true,
+               "by": "anyone",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              }
+             ]
             }
            ]
           }
@@ -639,7 +723,15 @@
          ],
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
-       ]
+       ],
+       "excludes": [
+        "tianxia.talent.destruction.blast_types#crushing_break",
+        "tianxia.talent.destruction.blast_types#scouring_break",
+        "tianxia.talent.destruction.blast_types#staggering_break",
+        "tianxia.talent.destruction.blast_types#withering_break",
+        "tianxia.talent.destruction.unmaking_pressure_blast_type"
+       ],
+       "exclude_reason": "A blast has one Blast Type."
       }
      }
     },
@@ -649,8 +741,6 @@
      ],
      "set": {
       "modifier": {
-       "schema": "TianxiaFoundry.TypedModifier.v1",
-       "source": "reviewed",
        "targets": [
         "Destructive Blast",
         "Heaven-Piercing Ray",
@@ -660,16 +750,17 @@
         "Ruin-Crossing Step",
         "Ruin-Binding Tether",
         "Wandering Calamity",
-        "Calamity Curtain"
+        "Calamity Curtain",
+        "Release the Mantle",
+        "Ram with the Calamity",
+        "Ruin-Tempered Armament"
        ],
        "scope": "named",
        "when": "hit",
        "optional": true,
        "limit": "none",
+       "group": "augment",
        "damage_type": "slashing",
-       "damage_die_steps": {
-        "8": "6"
-       },
        "effects": [
         {
          "type": "save",
@@ -680,7 +771,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_your_next_turn"
           },
           {
            "type": "choose_effects",
@@ -716,13 +807,46 @@
                "on": "the next attack roll against it"
               }
              ]
+            },
+            {
+             "label": "No Half Cover",
+             "effects": [
+              {
+               "type": "break_guard",
+               "applies_to": "target",
+               "shield": false,
+               "cover": true,
+               "by": "anyone",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              }
+             ]
             }
            ]
           }
          ],
          "on_success": []
+        },
+        {
+         "type": "zone",
+         "name": "Sharp Rubble",
+         "lands": "use",
+         "needs_area": true,
+         "applies_to": "creatures_in_area",
+         "difficult": true,
+         "duration": "until_start_of_your_next_turn"
         }
-       ]
+       ],
+       "excludes": [
+        "tianxia.talent.destruction.blast_types#crushing_break",
+        "tianxia.talent.destruction.blast_types#fracturing_break",
+        "tianxia.talent.destruction.blast_types#staggering_break",
+        "tianxia.talent.destruction.blast_types#withering_break",
+        "tianxia.talent.destruction.unmaking_pressure_blast_type"
+       ],
+       "exclude_reason": "A blast has one Blast Type.",
+       "damage_die_steps": {
+        "8": "6"
+       }
       }
      }
     }
@@ -730,7 +854,20 @@
   },
   "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray": {
    "text_sha256": "f01f42148302b43eaa0afc7b879fb6dc734ffad0c0e16e43faa7b9414b7849d2",
-   "modifier": null,
+   "modifier": {
+    "targets": [
+     "Heaven-Piercing Ray"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "augment",
+    "extra_cp": 1,
+    "extra_attacks": 1,
+    "effects": [],
+    "name": "Multiple rays"
+   },
    "activation": {
     "economy": "action"
    },
@@ -739,64 +876,298 @@
     "feet": 30
    },
    "area": null,
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "cultivation",
-     "count": 1,
-     "object_target": "any",
-     "on_hit": [
-      {
-       "type": "damage",
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         8
-        ],
-        [
-         5,
-         9,
-         2,
-         8
-        ],
-        [
-         10,
-         14,
-         3,
-         8
-        ],
-        [
-         15,
-         20,
-         4,
-         8
-        ]
-       ],
-       "formula": "key_ability_modifier",
-       "damage_types": [
-        "force"
-       ]
-      }
-     ],
-     "on_miss": [],
-     "object_on_hit_effects": [
-      "object_mark"
-     ]
-    }
-   ],
+   "effects": [],
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "One ray",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation",
+       "count": 1,
+       "object_target": "any",
+       "on_hit": [
+        {
+         "type": "damage",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_miss": [],
+       "object_on_hit_effects": [
+        "object_mark"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Several rays (1 CP)",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation",
+       "count": 2,
+       "object_target": "any",
+       "on_hit": [
+        {
+         "type": "damage",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_miss": [],
+       "object_on_hit_effects": [
+        "object_mark"
+       ],
+       "count_by_cl": [
+        [
+         1,
+         4,
+         2
+        ],
+        [
+         5,
+         9,
+         3
+        ],
+        [
+         10,
+         14,
+         4
+        ],
+        [
+         15,
+         20,
+         5
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray"
+     ],
+     "from_cl": 5,
+     "set": {
+      "modifier": {
+       "targets": [
+        "Heaven-Piercing Ray"
+       ],
+       "scope": "named",
+       "when": "use",
+       "optional": true,
+       "limit": "none",
+       "group": "augment",
+       "extra_cp": 1,
+       "extra_attacks": 2,
+       "effects": [],
+       "name": "Multiple rays"
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray"
+     ],
+     "from_cl": 10,
+     "set": {
+      "modifier": {
+       "targets": [
+        "Heaven-Piercing Ray"
+       ],
+       "scope": "named",
+       "when": "use",
+       "optional": true,
+       "limit": "none",
+       "group": "augment",
+       "extra_cp": 1,
+       "extra_attacks": 3,
+       "effects": [],
+       "name": "Multiple rays"
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray"
+     ],
+     "from_cl": 15,
+     "set": {
+      "modifier": {
+       "targets": [
+        "Heaven-Piercing Ray"
+       ],
+       "scope": "named",
+       "when": "use",
+       "optional": true,
+       "limit": "none",
+       "group": "augment",
+       "extra_cp": 1,
+       "extra_attacks": 4,
+       "effects": [],
+       "name": "Multiple rays"
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.destruction.blast_shapes#leaping_ruin": {
    "text_sha256": "9e1f611ca75d51c6994d2a420778f412cb04f5d7cf2f56f0c5bc1e44816b02f5",
-   "modifier": null,
+   "modifier": {
+    "targets": [
+     "Leaping Ruin"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": true,
+    "limit": "none",
+    "group": "augment",
+    "extra_cp": 1,
+    "name": "Leap onward",
+    "effects": [
+     {
+      "type": "with_reaction",
+      "economy": "bonus_action",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "chain": true,
+        "who": "any",
+        "exclude_self": true,
+        "count": "pb-1",
+        "range_from_user": false,
+        "sight": false,
+        "within_ft_of_first": 30,
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              8
+             ],
+             [
+              5,
+              9,
+              2,
+              8
+             ],
+             [
+              10,
+              14,
+              3,
+              8
+             ],
+             [
+              15,
+              40,
+              4,
+              8
+             ]
+            ],
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "force"
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target",
+            "paid_cp": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
    "activation": {
     "economy": "action"
    },
@@ -808,11 +1179,13 @@
    "effects": [
     {
      "type": "save",
+     "applies_to": "target",
      "ability": "dex",
      "dc": "technique_save_dc",
      "on_fail": [
       {
        "type": "damage",
+       "applies_to": "target",
        "dice_by_cl": [
         [
          1,
@@ -834,7 +1207,7 @@
         ],
         [
          15,
-         20,
+         40,
          4,
          8
         ]
@@ -842,12 +1215,16 @@
        "formula": "key_ability_modifier",
        "damage_types": [
         "force"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:60"
+       ]
       }
      ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:60"
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "paid_cp": true
+      }
+     ]
     }
    ],
    "cost": [],
@@ -855,11 +1232,26 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.destruction.blast_shapes#ruin_crossing_step": {
    "text_sha256": "3d3f4df4c916ea147be5269dbaa55ae74ae7e698dfcca38c053a2fac7c658cb9",
-   "modifier": null,
+   "modifier": {
+    "targets": [
+     "Ruin-Crossing Step"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "augment",
+    "extra_cp": 1,
+    "add_range_ft": 20,
+    "add_area_ft": 20,
+    "effects": [],
+    "name": "Longer step"
+   },
    "activation": {
     "economy": "action"
    },
@@ -885,6 +1277,7 @@
      "on_fail": [
       {
        "type": "damage",
+       "applies_to": "target",
        "dice_by_cl": [
         [
          1,
@@ -906,7 +1299,7 @@
         ],
         [
          15,
-         20,
+         40,
          4,
          8
         ]
@@ -914,19 +1307,23 @@
        "formula": "key_ability_modifier",
        "damage_types": [
         "force"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:64"
+       ]
       }
      ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:64"
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "paid_cp": true
+      }
+     ]
     },
     {
      "type": "teleport",
      "applies_to": "self",
+     "to": "far_end",
      "distance_ft": 10,
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:64"
+     "no_opportunity_attacks": true
     }
    ],
    "cost": [],
@@ -934,113 +1331,473 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "10-foot line",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": []
+      },
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "label": "30-foot line (1 CP)",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "area": {
+      "shape": "line",
+      "size_ft": 30,
+      "width_ft": 5,
+      "recipients": "all",
+      "exclude_self": true,
+      "include_self": false,
+      "harmful_recipients": "all",
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "41425113217060133e2ae7721652cf25fc23193692d3e176dc5711496918f483": "hostile"
+       },
+       "cues": {
+        "enemy": false,
+        "allies": false,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 30,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.destruction.blast_shapes#calamity_form": {
    "text_sha256": "712d7b12a60beec3b021a57b4ee1642426770b7df20e78ac4be159fe48d169a0",
-   "modifier": null,
+   "modifier": {
+    "targets": [
+     "Calamity Form"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "augment",
+    "extra_cp": 2,
+    "effects": [],
+    "name": "Calamity Form",
+    "options": [
+     {
+      "label": "30-foot cone",
+      "effects": [],
+      "modifier": {
+       "area_shape": "cone",
+       "area_size_ft": 30,
+       "range_ft_by_cl": [
+        [
+         1,
+         40,
+         30
+        ]
+       ]
+      }
+     },
+     {
+      "label": "120-foot line",
+      "effects": [],
+      "modifier": {
+       "area_shape": "line",
+       "area_size_ft": 120,
+       "area_width_ft": 5,
+       "range_ft_by_cl": [
+        [
+         1,
+         40,
+         120
+        ]
+       ]
+      }
+     }
+    ]
+   },
    "effects": [
     {
      "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
-     "origin": "parser",
-     "release_rules": true
-    },
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
-     "origin": "parser"
-    },
-    {
-     "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "30-foot cone",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
-     "origin": "model"
-    },
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 120,
-     "on": "120-foot-long, 5-foot-wide line",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
-     "origin": "model"
-    },
-    {
-     "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
-     "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
-     "origin": "parser"
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         40,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "paid_cp": true
+      }
+     ]
     }
    ],
    "activation": {
-    "economy": "passive",
-    "modifies": "Destructive Blast",
+    "economy": "action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
    },
    "area": {
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:59",
-    "printed_recipient_seal": {
-     "chosen": false,
-     "cues": {
-      "allies": false,
-      "choice": false,
-      "enemy": false,
-      "in_area": false,
-      "self": false
-     },
-     "inclusive": false,
-     "other_creatures": false,
-     "payload_scopes": {
-      "45b1934b9a39f6a7067be8b8e29a56198b1cc7dc1c3f9b0d5d297447aebd3ec6": "hostile",
-      "e082db5dafb2f11caa1c9b5ed5f6758b4d704acb3e6fabab9ae0a514a5d3c191": "hostile"
-     }
-    },
-    "shape": "cone",
-    "size_ft": 30,
-    "source": "text"
+    "shape": "sphere",
+    "size_ft": 5,
+    "exclude_self": false
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "options": [
+    {
+     "label": "5-foot-radius burst",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "30-foot cone (2 CP)",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self",
+      "feet": 0
+     },
+     "area": {
+      "shape": "cone",
+      "size_ft": 30,
+      "recipients": "all",
+      "harmful_recipients": "all"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "120-foot line (2 CP)",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self",
+      "feet": 0
+     },
+     "area": {
+      "shape": "line",
+      "size_ft": 120,
+      "width_ft": 5,
+      "recipients": "all",
+      "harmful_recipients": "all"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.destruction.blast_shapes#calamity_pearl": {
    "text_sha256": "e89df16b9ee9b257d1ce4d3a19b16c1eca32145432003db1b68d380dcdb48eea",
@@ -1054,7 +1811,24 @@
    },
    "area": {
     "shape": "cube",
-    "size_ft": 5
+    "size_ft": 5,
+    "printed_recipient_seal": {
+     "inclusive": false,
+     "other_creatures": false,
+     "chosen": false,
+     "payload_scopes": {
+      "4f9bb35d0b2f000338b8dce64e6c99e30a1d7fe48ec3a8e752324b3440542947": "hostile"
+     },
+     "cues": {
+      "enemy": false,
+      "allies": false,
+      "choice": false,
+      "in_area": false,
+      "self": false
+     }
+    },
+    "recipients": "all",
+    "harmful_recipients": "all"
    },
    "effects": [
     {
@@ -1062,9 +1836,49 @@
      "applies_to": "creatures_in_area",
      "ability": "dex",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:61"
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         40,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "paid_cp": true
+      }
+     ]
     }
    ],
    "cost": [],
@@ -1072,7 +1886,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.destruction.persistent_blast_shapes#calamity_curtain": {
    "options": null,
@@ -1094,12 +1909,22 @@
     "feet": 30
    },
    "area": {
-    "shape": "cube",
-    "size_ft": 5
+    "shape": "line",
+    "size_ft": 10,
+    "width_ft": 5
    },
    "effects": [
     {
      "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Calamity Curtain",
+     "wall": {
+      "see_through": true,
+      "height_ft": 10,
+      "thick_ft": 5,
+      "length_formula": "pb*5",
+      "material": "force"
+     },
      "triggers": [
       {
        "on": [
@@ -1115,6 +1940,7 @@
          "on_fail": [
           {
            "type": "damage",
+           "applies_to": "target",
            "dice_by_cl": [
             [
              1,
@@ -1136,7 +1962,7 @@
             ],
             [
              15,
-             20,
+             40,
              4,
              8
             ]
@@ -1144,19 +1970,17 @@
            "formula": "key_ability_modifier",
            "damage_types": [
             "force"
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:86"
+           ]
           }
          ],
-         "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:86"
+         "on_success": []
         }
        ]
       }
-     ],
-     "recipient_text": "### Persistent Blast Shapes"
+     ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.destruction.persistent_blast_shapes#wandering_calamity": {
    "options": null,
@@ -1192,6 +2016,8 @@
    "effects": [
     {
      "type": "zone",
+     "applies_to": "area",
+     "name": "Wandering Calamity",
      "triggers": [
       {
        "on": [
@@ -1207,6 +2033,7 @@
          "on_fail": [
           {
            "type": "damage",
+           "applies_to": "target",
            "dice_by_cl": [
             [
              1,
@@ -1228,7 +2055,7 @@
             ],
             [
              15,
-             20,
+             40,
              4,
              8
             ]
@@ -1236,17 +2063,87 @@
            "formula": "key_ability_modifier",
            "damage_types": [
             "force"
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:84"
+           ]
           }
          ],
-         "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:84"
+         "on_success": []
         }
        ]
       }
-     ],
-     "recipient_text": "Bonus Action moves it 30 feet and rams a target (Dexterity save"
+     ]
+    },
+    {
+     "type": "state",
+     "name": "wandering_calamity",
+     "applies_to": "self",
+     "duration": "concentration"
+    }
+   ],
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "state": "wandering_calamity",
+     "name": "Ram with the Calamity",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "text": "One creature the sphere reaches"
+     },
+     "modifier": null,
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.talent.destruction.persistent_blast_shapes#wandering_calamity",
+       "only": true,
+       "moves_ft": 30
+      },
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
     }
    ]
   },
@@ -1273,8 +2170,8 @@
     }
    ],
    "activation": {
-    "economy": "passive",
-    "modifies": "Destructive Blast",
+    "economy": "action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
@@ -1288,7 +2185,75 @@
      }
     ]
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "state": "calamity_mantle",
+     "name": "Release the Mantle",
+     "economy": "bonus_action",
+     "area": {
+      "shape": "sphere",
+      "size_ft": 10,
+      "centered_on_self": true,
+      "recipients": "all",
+      "exclude_self": true
+     },
+     "range": {
+      "kind": "self"
+     },
+     "modifier": null,
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.destruction.persistent_blast_shapes#ruin_binding_tether": {
    "text_sha256": "97490b4290d3b19cfb7056f736ac796d2a440631f5af97658a6dc52d4301db89",
@@ -1338,8 +2303,7 @@
        "formula": "key_ability_modifier",
        "damage_types": [
         "force"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:85"
+       ]
       },
       {
        "type": "condition",
@@ -1347,13 +2311,18 @@
        "applies_to": "target",
        "duration": "concentration",
        "condition_data": {
-        "tether_ft": 30
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:85"
+        "label": "Ruin tether: it cannot willingly move farther away",
+        "tether_ft": "no_farther"
+       }
+      },
+      {
+       "type": "state",
+       "name": "holds_ruin_tether",
+       "applies_to": "self",
+       "duration": "concentration"
       }
      ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:85"
+     "on_miss": []
     }
    ],
    "cost": [
@@ -1369,7 +2338,37 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "state": "holds_ruin_tether",
+     "name": "Pull the Ruin Tether",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "feet",
+      "feet": 300
+     },
+     "target": {
+      "text": "The creature on your tether",
+      "requires_condition": "ruin_tether"
+     },
+     "modifier": null,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.destruction.blast_discipline#controlled_ruin": {
    "text_sha256": "3fa9f84753d0e2f75146b8d65477e968d32c47f660f0a375475cc22044738e36",
@@ -1385,22 +2384,7 @@
     "limit": "none",
     "add_range_ft": 30
    },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 60,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:67",
-     "flat": 0,
-     "formula": "none",
-     "on": "unshaped Destructive Blast range",
-     "origin": "model",
-     "type": "zone"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": "Destructive Blast",
@@ -1412,7 +2396,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament": {
    "text_sha256": "075e7d1027f4d6ac36619ff72d898a82c9a25174277195c86f2633a66495ab32",
@@ -1433,10 +2418,13 @@
       ],
       [
        10,
-       20,
+       40,
        2,
        8
       ]
+     ],
+     "damage_types": [
+      "force"
      ],
      "deferred": true,
      "duration": "concentration",
@@ -1448,6 +2436,58 @@
       "named": false,
       "trigger": "hit"
      }
+    },
+    {
+     "type": "state",
+     "name": "ruin_tempered_armament",
+     "label": "Ruin-Tempered Armament",
+     "applies_to": "self"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "of": [
+      "weapon",
+      "unarmed"
+     ],
+     "critical": true,
+     "while": "ruin_tempered_armament",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         10,
+         2,
+         6
+        ],
+        [
+         11,
+         16,
+         3,
+         6
+        ],
+        [
+         17,
+         40,
+         4,
+         6
+        ]
+       ],
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -1552,7 +2592,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

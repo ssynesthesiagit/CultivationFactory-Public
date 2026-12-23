@@ -5,26 +5,47 @@
    "min_cl": 17,
    "activation": {
     "economy": "passive",
-    "trigger": "a creature misses you with a melee attack while you are benefiting from Dodge",
+    "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "effects": [
     {
-     "type": "save",
-     "applies_to": "target",
-     "ability": "wis",
-     "basis": "cultivation",
-     "advantage_if_immune": "frightened",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117",
-     "on_fail": [],
-     "on_success": [
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "to": "actor",
+     "melee": true,
+     "self": "dodging",
+     "effects": [
       {
-       "type": "attack_bar",
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "avoid": "source",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117"
+       "on_fail": [
+        {
+         "type": "creature_bar",
+         "applies_to": "target",
+         "bar": {
+          "attack": "source"
+         },
+         "label": "Drown the Killing Intent: cannot attack its marker",
+         "expires_on": "START_OF_HOLDER_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "attack_bar",
+         "applies_to": "target",
+         "avoid": "source",
+         "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        }
+       ]
       }
      ]
     }
@@ -37,7 +58,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

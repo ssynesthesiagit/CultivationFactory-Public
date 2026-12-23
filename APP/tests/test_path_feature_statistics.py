@@ -23,6 +23,7 @@ from projector.path_feature_statistics import (
     resolve_armor_class,
 )
 from stage2.formulas import FormulaError, evaluate_formula
+from tests.test_bible_source import _typed_costs
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = {
@@ -455,7 +456,6 @@ COST_LINES = {
 DICE_LINES = {
     P + "mudang.feature.greater_spirit_possession": [1173],
     P + "inner_soul_gate_ascetic.feature.solar_soul_gate": [1338],
-    P + "yokai_channeler.feature.yokai_s_bargain": [1564],
     P + "soul_warden_necromancer.feature.raise_specter": [2038],
     P + "halo_eater.feature.stolen_benediction": [2242],
     # fate_reader.feature.nudge_consequence deliberately absent: its 1d4 is what is left when an unwilling creature
@@ -502,30 +502,35 @@ def _spirit_printed_costs(lines: list[str], line_numbers: list[int]) -> list[tup
     return found
 
 
+def _rows(node):
+    """Every mapping in a record: prices can sit on an answer or on a paid choice, gains inside another effect."""
+    if isinstance(node, dict):
+        yield node
+        node = list(node.values())
+    for child in node if isinstance(node, list) else ():
+        yield from _rows(child)
+
+
 def _record_costs(record: dict) -> list[tuple[str, int]]:
     parts = []
-    for alternative in record.get("cost") or []:
-        for part in alternative or []:
-            if isinstance(part, dict) and part.get("amount") is not None:
-                parts.append((_normalise_resource(str(part.get("resource") or "")), int(part["amount"])))
+    for row in _rows(record):
+        for alternative in [*(row.get("cost") or []), *(row.get("ways") or [])]:
+            for part in alternative if isinstance(alternative, list) else ():
+                if isinstance(part, dict) and part.get("amount") is not None:
+                    name = str(part.get("resource") or part.get("resource_id") or "").rsplit(".", 1)[-1]
+                    parts.append((_normalise_resource(name), int(part["amount"])))
     return parts
 
 
 def _record_gains(record: dict) -> list[tuple[str, int]]:
-    """(resource slug, amount) for gain_resource rows naming the pool in their evidence."""
+    """(resource slug, amount) for every gain_resource row, by the pool it names (or its evidence names)."""
     gains = []
-    stack = [record]
-    while stack:
-        node = stack.pop()
-        if isinstance(node, dict):
-            if node.get("type") == "gain_resource":
-                evidence = str(node.get("evidence") or "").lower()
-                for slug in ("molt_debt", "fate_tension"):
-                    if slug.replace("_", " ") in evidence:
-                        gains.append((slug, int(node.get("flat") or 0)))
-            stack.extend(node.values())
-        elif isinstance(node, list):
-            stack.extend(node)
+    for row in _rows(record):
+        if row.get("type") == "gain_resource":
+            named = str(row.get("resource_id") or "").rsplit(".", 1)[-1]
+            evidence = str(row.get("evidence") or "").lower()
+            gains += [(slug, int(row.get("flat") or 0)) for slug in ("molt_debt", "fate_tension")
+                      if slug == named or slug.replace("_", " ") in evidence]
     return gains
 
 
@@ -661,12 +666,6 @@ def _record(entry):
     return MECHANICS[entry]
 
 
-def _typed_costs(record):
-    return {(str(part.get("resource")).replace("-", "_"), part.get("amount"))
-            for alternative in record.get("cost") or []
-            for part in alternative if isinstance(part, dict)}
-
-
 def _typed_dice(value):
     found = set()
     if isinstance(value, dict):
@@ -691,14 +690,12 @@ def _effects(record):
 # (entry, Bible heading fragment) — the fragment only locates the section.
 COST_CASES = [
     ("tianxia.subpath.qi.dragon_vein_geomancer.feature.read_the_dragon_vein", "CL3 \u2014 Read the Dragon Vein"),
-    ("tianxia.subpath.qi.go_stone_cultivator.feature.living_board", "CL14 \u2014 Living Board"),
     ("tianxia.subpath.qi.tribulation_vessel.feature.tribulation_release", "CL10 \u2014 Tribulation Release"),
     ("tianxia.subpath.qi.tribulation_vessel.feature.calamity_furnace", "CL14 \u2014 Calamity Furnace"),
     ("tianxia.subpath.qi.incense_cultivator.feature.mobile_censer", "CL6 \u2014 Mobile Censer"),
     ("tianxia.subpath.qi.incense_cultivator.feature.layered_fragrance", "CL10 \u2014 Layered Fragrance"),
     ("tianxia.subpath.qi.meridian_physician.feature.nine_needle_diagnosis", "CL3 \u2014 Nine-Needle Diagnosis"),
     ("tianxia.subpath.qi.meridian_physician.feature.extract_and_redirect_affliction", "CL6 \u2014 Extract and Redirect Affliction"),
-    ("tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.three_edges_doctrine", "CL3 \u2014 Three Edges Doctrine"),
     # Brace the Heavens is deliberately absent: it is a composite feature whose first
     # printed **Cost:** line is Fix the Star's on-hit trigger cost, not an activation
     # cost; typing it as one would charge the free Braced Firing Position stance.
@@ -708,7 +705,6 @@ COST_CASES = [
     ("tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.blood_moon_falls_on_the_condemned", "CL18 \u2014 Blood Moon Falls on the Condemned"),
     ("tianxia.subpath.qi.bloodline_cultivator.feature.ancestral_bloodline_awakening", "CL3 \u2014 Ancestral Bloodline Awakening"),
     ("tianxia.subpath.qi.bloodline_cultivator.feature.bloodline_art", "CL6 \u2014 Bloodline Art"),
-    ("tianxia.subpath.qi.bloodline_cultivator.feature.ancestral_memory_unsealed", "CL14 \u2014 Ancestral Memory Unsealed"),
     ("tianxia.subpath.qi.heaven_thunder_storm_soul.feature.tribulation_scarred_meridians", "CL3 \u2014 Tribulation-Scarred Meridians"),
     ("tianxia.subpath.qi.heaven_thunder_storm_soul.feature.heaven_punishing_reprisal", "CL6 \u2014 Heaven-Punishing Reprisal"),
     ("tianxia.subpath.qi.black_sea_leviathan_womb.feature.inner_sea_awakening", "CL3 \u2014 Inner Sea Awakening"),

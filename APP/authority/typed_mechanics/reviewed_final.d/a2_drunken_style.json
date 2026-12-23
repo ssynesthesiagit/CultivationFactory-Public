@@ -46,21 +46,7 @@
   },
   "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum": {
    "text_sha256": "8b5b5b5fc89a4783b6f68c52cc6895c2310ef9ac716bcb2975dbc7e9e15b87f3",
-   "effects": [
-    {
-     "type": "on_event",
-     "event": "hit",
-     "mark": "Off-Rhythm",
-     "effects": [
-      {
-       "type": "rider_step",
-       "distance_ft": 5,
-       "no_oa_from_target": true
-      }
-     ],
-     "by": "self"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
@@ -72,9 +58,59 @@
     "when": "hit",
     "optional": true,
     "limit": "none",
-    "group": "",
+    "group": "Rhythm",
     "precondition": "",
-    "effects": [],
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Off-Rhythm",
+      "at": "hit",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Borrowed Momentum",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Shift yourself 5 feet",
+          "effects": [
+           {
+            "type": "rider_step",
+            "applies_to": "self",
+            "distance_ft": 5,
+            "no_oa": true,
+            "label": "Borrowed Momentum"
+           }
+          ]
+         },
+         {
+          "label": "Push it 5 feet away",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "away"
+           }
+          ]
+         },
+         {
+          "label": "Pull it 5 feet closer",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "toward"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
     "scope_filter": {
      "attack_flags": [
       "weapon",

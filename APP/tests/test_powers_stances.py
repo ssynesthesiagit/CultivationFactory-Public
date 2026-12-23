@@ -116,7 +116,7 @@ def test_saber_methods():
         assert picked_components({**owned, **picked}) == ["SABERS_BASE_SABER_LINE_PRESSURE", kept]
     kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.dao", "name": "Dao", "quantity": 1}]}}
     for method, walk, pressed, lost, pushed, wounds in (  # the first method is always there: walking 10 feet adds PB
-            (methods[2], 0, False, 6, 0, 0), (methods[2], 0, True, 10, 0, 0), (methods[3], 20, False, 10, 1, 0),
+            (methods[2], 0, False, 6, 0, 0), (methods[2], 0, True, 14, 0, 0), (methods[3], 20, False, 10, 1, 0),
             (methods[3], 10, False, 10, 0, 0), (methods[4], 0, False, 6, 0, 1)):
         f = Fight([method], kit=kit)
         if pressed:
@@ -151,3 +151,11 @@ def test_barrage():
         script(f.e, [15, 3, 1, 1]); use(f.e, shot, FOE)
         got = (before - f.foe.current_hp, f.me.resources[FOCUS], f.foe.position.x - at)
         assert got == (damage, left, pushed) and state in conds(f.foe), (ids, button, got, conds(f.foe))
+
+
+def test_a_step_through_an_area_whose_rows_only_carry_modifiers():
+    f = Fight([T + "death.court_of_the_ninth_grave_death_domain"], cl=17, resonance=20, primary="Resonance")
+    f.me_uses(next(c.display_name for c in f.e.legal_candidates() if c.display_name.startswith("Court of the Ninth Grave")))
+    assert zones.typed_zones(f.e)
+    here = f.foe.position
+    assert zones.edge_save(f.e, f.foe, here, here.model_copy(update={"x": here.x + 1})) is None

@@ -63,20 +63,46 @@
        "duration": "until_start_of_your_next_turn"
       }
      ]
+    },
+    {
+     "label": "Cannot Jump",
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "no_jump",
+       "duration": "until_start_of_your_next_turn",
+       "condition_data": {
+        "rule": {
+         "no_jumping": true
+        },
+        "label": "Cannot Jump"
+       }
+      }
+     ]
     }
    ]
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#mule_shoulder_method": {
    "text_sha256": "ddbb1af2d412430f7559d2ae5d0ab3cb909d9635d8614667a1011a32b39eff14",
    "activation": {
-    "economy": "passive",
-    "source": "reviewed_final"
+    "economy": "no_action",
+    "source": "reviewed_final",
+    "button": true
    },
    "modifier": null,
    "effects": [
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:82"
+     "type": "condition",
+     "condition": "mule_shoulder",
+     "applies_to": "self",
+     "duration": "until_start_of_your_next_turn",
+     "condition_data": {
+      "label": "Mule-Shoulder: ignores difficult terrain",
+      "rule": {
+       "ignore_difficult": true
+      }
+     }
     }
    ],
    "cost": [],
@@ -84,27 +110,88 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "use_limit": "once_per_short_rest"
   },
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#buried_foundation_remembers": {
    "text_sha256": "d751d15b3c09e971d95ac87e4b7fce1be79344a77175e6a3a52e533db68ba710",
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "modifier": null,
-   "effects": [
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:112"
-    }
-   ],
+   "effects": [],
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "EARTH_BASE_SET_FOUNDATION",
+      "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line",
+      "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#sink_the_wheel_rut",
+      "tianxia.talent.earth.earth_domain_court_of_bearing_ground_earth_domain"
+     ],
+     "from_cl": 12,
+     "effects": [
+      {
+       "type": "zone",
+       "keep_inferred_triggers": true,
+       "triggers": [
+        {
+         "on": [
+          "enter"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "if_condition",
+           "condition": "known_to_the_ground",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Burden Mark",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "known_to_the_ground",
+           "applies_to": "target",
+           "expires_on": "END_OF_SCENE",
+           "condition_data": {
+            "label": "Has stood on this Foundation: coming back to it brings a Burden Mark"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

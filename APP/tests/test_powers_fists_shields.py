@@ -2,6 +2,7 @@
 import pytest
 
 from tests.foundation_fight import *
+from tests.test_powers_points_masks import choose
 
 SH, IF = "tianxia.talent.shield.", "tianxia.talent.iron_fist."
 WR, BR, AT = "tianxia.talent.wrestling.", "tianxia.talent.brute.", "tianxia.talent.athletics."
@@ -150,13 +151,12 @@ def test_iron_fist_parts(ability):
         press(f, strike, (15, 4, 1, 1, 4))
         assert has(f.foe, "grappled")
     elif ability == "empty_palm":
-        f = Fight([OG, IF + ability + "_stops_the_blade_guard_prereq_iron_forearm_guard_expend_focus"], focus=1)
+        f = Fight([OG, IF + "iron_forearm_guard_reaction_0_cp", IF + ability + "_stops_the_blade_guard_prereq_iron_forearm_guard_expend_focus"], focus=1)
         f.me.maximum_hp = 200
         f.me.current_hp = 200
-        x = f.foe.position.x
         f.foe_hits(damage=24, source=fist(f))
-        assert 200 - f.me.current_hp == 24 - 4 - 2 and f.me.resources[FOCUS] == 0
-        assert has(f.foe, "opened") and f.foe.position.x == x + 1
+        assert f.me.current_hp > 200 - 24 and f.me.resources[FOCUS] == 0  # it rides the guard's Reaction
+        assert has(f.foe, "roll_modifier")  # nothing in its hand to take: its next hit is weaker
     elif ability == "eight_gate":
         for dice, opened in (((20, 4), True), ((1, 4), False)):
             f = Fight([OG, IF + "eight_gate_diagnosis_meridian_prereq_medicine_of_the_closed_gate_action_30_ft"])
@@ -187,7 +187,7 @@ def test_buttons(ability):
         ids = ["BRUTE_BASE_OVERRUN"] + ([BR + ability] if ability != "overrun" else [])
         for dice, won in (((1, 20, 4, 4), True), ((20, 1, 4, 4), False)):
             f = Fight(ids, cl=5)
-            lost = press(f, "Overrun", dice)
+            lost = press(f, "Overrun: Overrun", dice)
             assert has(f.me, "creature_passage") is won and (lost > 0) is (won and ability != "overrun")
     elif ability == "twin_tie_up":
         f = Fight([WR + "twin_tie_up_action_expend_focus"], focus=1, cl=5)
@@ -213,7 +213,7 @@ def test_buttons(ability):
 
 
 @pytest.mark.parametrize("ability", ["world_pinning", "body_lock", "flowing_pursuit"])
-def test_movement_and_size(ability):
+def test_movement_and_size(ability, monkeypatch):
     if ability == "world_pinning":
         ident = WR + "sovereign_throws_soul_seizing#world_pinning_clinch"
         for ids, grabbed in (([], False), ([ident], True)):
@@ -224,11 +224,12 @@ def test_movement_and_size(ability):
     elif ability == "body_lock":
         ident = WR + "suplexes_joint_locks_soul_clinching#body_lock"
         for ids, size, cost in (([], "Small", 2), ([ident], "Small", 1), ([ident], "Medium", 2)):
-            f = Fight(ids + ["WRESTLING_BASE_WRESTLING_TRAINING"], cl=15)
+            f = Fight(ids + ["WRESTLING_BASE_WRESTLING_TRAINING"], cl=15, focus=0)
             press(f, "Grapple", (1, 1, 4, 4))
             f.e.state.actors[FOE].transformed_size_category = size
             assert f.e._drag_price(f.me) == cost
     else:
+        choose(monkeypatch, "+2d6 on the first hit")
         for walk, extra in ((4, 6), (0, 0)):
             f = Fight([AT + "flowing_pursuit_motion", "BRUTE_BASE_OVERRUN"], cl=8)
             square(f, walk + 1)

@@ -49,7 +49,9 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
         if rule.get("of_source") and (condition.source_actor_id != forced_by or rule.get("aspect") not in (
                 None, _typed(engine, source_id).get("aspect"))):
             continue
-        if (not against and not abilities and not rule.get("of_source")) or (abilities and code not in abilities) or (against and not against & wanted):
+        if rule.get("while_held") and not any(f"condition:typed.{name}" == c.condition_id for name in against for c in subject.conditions.values()):
+            continue  # "saves to escape": not the save that would first hold the creature
+        if not rule or (abilities and code not in abilities) or (against and not against & wanted):
             continue
         mode = str(rule.get("mode") or "ADVANTAGE")
         if wanted_mode is not None and mode != wanted_mode:
@@ -113,7 +115,7 @@ def _label(amount: int, abilities: list[str], against: list[str]) -> str:
 def save_bonus(ctx: Any, eff: dict[str, Any]) -> None:
     from . import typed_executor
 
-    amount = int(eff.get("flat") or eff.get("amount") or 0)
+    amount = int(eff.get("flat") or eff.get("amount") or (eff.get("allies_within_ft") and ctx.numbers["pb"]) or 0)
     if not amount:
         return
     abilities = [str(value).upper()[:3] for value in eff.get("abilities") or [] if str(value).strip()]
@@ -130,7 +132,8 @@ def save_bonus(ctx: Any, eff: dict[str, Any]) -> None:
         ctx.engine._apply_condition(
             subject, SAVE_BONUS_CONDITION, ctx.source, ctx.actor.entity_id,
             expires_on=typed_executor.effect_expiry(ctx, eff, subject, condition=True) or "END_OF_HOLDER_NEXT_TURN",
-            data={"rule": {"save_bonus": {"bonus": amount, "abilities": abilities, "against": against, "family": family}},
+            data={"rule": {"save_bonus": {"bonus": amount, "abilities": abilities, "against": against, "family": family,
+                                          **({"allies_within_ft": eff["allies_within_ft"]} if eff.get("allies_within_ft") else {})}},
                   "label": _label(amount, abilities, against)})
 
 
@@ -177,7 +180,15 @@ def _bonus(engine: Any, subject: Any, ability: str, named: Any) -> int:
         abilities, against = list(rule.get("abilities") or []), {str(v).lower() for v in rule.get("against") or []}
         if (abilities and code not in abilities) or (against and not against & wanted):
             continue
-        total += int(rule.get("bonus") or 0)
+        bonus = int(rule.get("bonus") or 0)
+        if rule.get("allies_within_ft"):  # +1 for each conscious ally that near, up to the bonus
+            bonus = min(bonus, sum(other.active and other.current_hp > 0 and other is not subject and other.team_id == subject.team_id
+                                   and engine._distance_actor_to_actor(subject, other) <= rule["allies_within_ft"]
+                                   for other in engine.state.actors.values()))
+        if rule.get("per_mark"):  # so much for each of that mark its maker has on this creature
+            from .mark_limits import count
+            bonus *= count(engine, engine.state.actors[condition.source_actor_id], subject, rule["per_mark"])
+        total += bonus
     return total + proficiency_bonus
 
 

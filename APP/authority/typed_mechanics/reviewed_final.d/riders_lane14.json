@@ -50,6 +50,16 @@
        "feet": 120
       }
      }
+    },
+    {
+     "of": [
+      "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze"
+     ],
+     "set": {
+      "area": {
+       "size_ft": 120
+      }
+     }
     }
    ]
   },
@@ -68,7 +78,9 @@
    },
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "modifies": null,
+    "trigger": null
    },
    "header_economy": false,
    "cost": [],
@@ -89,7 +101,17 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a79af3008944fa3ded094741341f85fa876667abaeca448a890fb1c8238e91e7",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "set": {
+      "use_limit": null
+     }
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#greater_stalker": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -106,7 +128,10 @@
    },
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger": null,
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -127,7 +152,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "e5f71b6e2f853078d6f56e74e4ac1b5abd4b13f09e3d1a74aa4c4783888894aa",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#assault_analysis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -229,7 +254,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "6a03e8aed79ca413768eb6319ae5c92d2329a1c27c4824e14ddbeea23909f253",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#prognosis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -293,7 +318,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "42d9adca130b19aba153a82b7b394636e779fa705bcddadd592760a4aaa81166",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": false
   },
   "tianxia.talent.the_hidden_eye.shifty_poisoner_120_ft": {
@@ -375,7 +400,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "d73df8b8e7c12ef4a40e78b825c5efc76426b783ba8cd5a566690fe10a7e3244",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#worthy_opponent": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -412,7 +437,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "09bbebb033a3baa3471c11750296888936a6e607dc4be072238223614fbdaa56",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#folklorist": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -454,7 +479,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "b462b72aeef1673d1ebd4103348d7965e437c9686c4de77b662be331731406f9",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -510,7 +535,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "835ca56b7b00b26f242a11f500571b1afd386d8da6ca8a574d7f0a25b4b101ff",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -578,7 +603,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "161304b9346ba85b8984808205daa3082b457b9498a87edc6feb481ae204ef35",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -633,7 +658,7 @@
    "structure_source": "model_v2",
    "text_sha256": "222a5b68d53e85f80036e51a964eaa51cc74ca845f2e913a01cef8770bba1dbf",
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#detect_surface_thoughts": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -845,6 +870,12 @@
        "type": "rider_step",
        "applies_to": "self",
        "distance_ft": 10
+      },
+      {
+       "type": "basic_action",
+       "action": "hide",
+       "applies_to": "self",
+       "inside": "covered"
       }
      ]
     }
@@ -864,17 +895,11 @@
     "text_sha256": "51021fc79afdcf367221eb6b49457bd84646e7767beb25e357ee8c017bc551c8"
    },
    "activation": {
-    "economy": "reaction",
-    "trigger": "When a creature Analyzed by you is reduced to 0 Hit Points",
+    "economy": "bonus_action",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger_reading": {
-     "kind": "any_drop_to_zero",
-     "where": {
-      "on": "enemy"
-     },
-     "requires_mark": "Analyzed"
-    }
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -889,10 +914,32 @@
    },
    "effects": [
     {
-     "type": "gain_resource",
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "watcher": "any_creature",
+     "on": "enemy",
+     "mark": "Analyzed",
+     "effects": [
+      {
+       "type": "state",
+       "name": "adroit_focus",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "if_state",
+     "names": [
+      "adroit_focus"
+     ],
      "applies_to": "self",
-     "resource_id": "resource:core.martial_focus",
-     "flat": 1
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
     }
    ],
    "provenance": {
@@ -902,7 +949,33 @@
    "structure_source": "model_v2",
    "text_sha256": "51021fc79afdcf367221eb6b49457bd84646e7767beb25e357ee8c017bc551c8",
    "modifier": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Adroit Focus",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When a creature Analyzed by you is reduced to 0 Hit Points",
+      "requirement": null,
+      "source": "model_v2",
+      "trigger_reading": {
+       "kind": "any_drop_to_zero",
+       "where": {
+        "on": "enemy"
+       },
+       "requires_mark": "Analyzed"
+      }
+     },
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    }
+   ]
   },
   "TAL_THE_HIDDEN_EYE_DEADLY_STRIKE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -940,13 +1013,14 @@
      "type": "on_event",
      "event": "own_hit",
      "by": "self",
-     "self": "hidden",
+     "self": "stalking",
      "effects": [
       {
        "type": "extra_damage",
        "applies_to": "target",
        "formula": "pb",
-       "inherit_damage_type": true
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
       }
      ]
     },
@@ -954,7 +1028,7 @@
      "type": "on_event",
      "event": "own_hit",
      "by": "self",
-     "self": "hidden",
+     "self": "stalking",
      "limit": "once_per_turn",
      "effects": [
       {
@@ -978,7 +1052,8 @@
           "count": null,
           "count_formula": "pb",
           "sides": 6
-         }
+         },
+         "on_hit_bonus": null
         }
        ]
       }
@@ -1049,7 +1124,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "5b2ac402ca6a81a386abe8a5af935b11f80b2603d1bd4c497fc87ba82848fb2d",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Away",
@@ -1059,6 +1134,12 @@
        "applies_to": "self",
        "direction": "away",
        "distance_ft": "half_speed"
+      },
+      {
+       "type": "basic_action",
+       "action": "hide",
+       "applies_to": "self",
+       "inside": "obscured"
       }
      ]
     },
@@ -1070,6 +1151,12 @@
        "applies_to": "self",
        "direction": "toward",
        "distance_ft": "half_speed"
+      },
+      {
+       "type": "basic_action",
+       "action": "hide",
+       "applies_to": "self",
+       "inside": "obscured"
       }
      ]
     }
@@ -1092,7 +1179,9 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -1113,7 +1202,20 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "006532f552bb77548d68e8ef1927e14988fc06b925ae882ad3750e1de1366c40",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "while": "hidden",
+     "set": {
+      "activation": {
+       "economy": "bonus_action"
+      }
+     }
+    }
+   ]
   },
   "TAL_THE_HIDDEN_EYE_FAST_STEALTH": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1154,7 +1256,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c6767cd56ccf5f3de9948c89ec41b53d3b0385c035bf7f2b1be44734a0ce598d",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.keen_observation_sudden_acuity": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1201,7 +1303,7 @@
    "structure_source": "model_v2",
    "text_sha256": "7407341efa4769e724d8b64c6f888157710adfd346c0feac07a5ec519eab68ab",
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#modify_characteristics": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1217,19 +1319,33 @@
     "text_sha256": "2f25216aee04b029879c4f082a3fe38a28c813fbca91814f8bf198b7621707b1"
    },
    "activation": {
-    "economy": "passive",
-    "source": "reviewed_final"
+    "economy": "no_action",
+    "source": "reviewed_final",
+    "trigger": "On a Critical Hit against an Analyzed foe",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "requires_mark": "Analyzed",
+     "where": {
+      "critical": true
+     }
+    }
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "range": null,
    "area": null,
    "target": null,
    "duration": {
     "kind": "hours",
-    "amount": 1,
-    "concentration": false
+    "amount": 1
    },
    "effects": [],
    "provenance": {
@@ -1239,7 +1355,176 @@
    "structure_source": "model_v2",
    "text_sha256": "2f25216aee04b029879c4f082a3fe38a28c813fbca91814f8bf198b7621707b1",
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true,
+   "options": [
+    {
+     "label": "Halve its Speed",
+     "effects": [
+      {
+       "type": "speed",
+       "halved": true,
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Bludgeoning",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Piercing",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "piercing"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Slashing",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "slashing"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Fire",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "fire"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Cold",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "cold"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Lightning",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "lightning"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Thunder",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "thunder"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Acid",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "acid"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Poison",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "poison"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Necrotic",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "necrotic"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Radiant",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "radiant"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Psychic",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "psychic"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    },
+    {
+     "label": "Suppress its Resistance to Force",
+     "effects": [
+      {
+       "type": "suppress_resistance",
+       "damage_types": [
+        "force"
+       ],
+       "duration": "one_hour"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#thorough_analysis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1277,7 +1562,7 @@
    "structure_source": "model_v2",
    "text_sha256": "94b1e935c98edf5114a1c0f4bac58559041b8b9f1a79ba26ce1c97b0968c3b73",
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#thousand_lantern_sweep": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1320,14 +1605,18 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "search"
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "809831f989da867cdaa8d5d6443d15e25903f4599836e908e6c9f05e52bf3c00",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.the_hidden_eye.cooperative_perception_expend_focus_60_ft_1_hour": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

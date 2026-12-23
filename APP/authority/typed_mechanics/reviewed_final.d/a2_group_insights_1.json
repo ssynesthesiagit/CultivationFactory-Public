@@ -2,15 +2,38 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.bell-skin-discipline": {
-   "text_sha256": "4f371059f394c8090dde5a2b0558fbf88800a3cde9b61378846f44af5859415b",
    "effects": [
     {
-     "type": "path_passive",
-     "kind": "insight_defense",
-     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:10"
+     "type": "on_event",
+     "event": "damage_reduced",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "cause": "stamina_guard",
+     "to_zero": true
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.stamina",
+       "flat": 1
+      }
+     ],
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "once_group": "bell_skin"
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -29,11 +52,12 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
+   "text_sha256": "4f371059f394c8090dde5a2b0558fbf88800a3cde9b61378846f44af5859415b",
    "automation_coverage": "FULL"
   },
   "insight.body-like-water": {
-   "text_sha256": "a6ea4636197c21c6fa1c738a991027e0ba40703e988c736a496e91d238c52491",
    "effects": [
     {
      "type": "path_passive",
@@ -41,7 +65,6 @@
      "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1156"
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -60,8 +83,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "text_sha256": "a6ea4636197c21c6fa1c738a991027e0ba40703e988c736a496e91d238c52491",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

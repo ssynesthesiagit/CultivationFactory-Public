@@ -3,7 +3,12 @@
     "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#meridian_of_impact": {
       "block": "object_damage",
       "on": "technique",
-      "extra_die": true,
+      "double": true,
+      "double_for": [
+        "structure",
+        "barrier",
+        "temporary_barrier"
+      ],
       "label": "Meridian of Impact"
     },
     "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff": {
@@ -14,16 +19,24 @@
       "double_for": [
         "structure",
         "unattended",
-        "temporary_barrier"
+        "temporary_barrier",
+        "barrier"
       ],
       "label": "Heaven-Uprooting Staff"
     },
     "tianxia.talent.music.choruses_echoes_counter_harmonies#shattering_chorus": {
       "block": "object_damage",
       "on": "technique",
-      "needs": [
-        "unattended",
+      "double": true,
+      "double_for": [
+        "glass",
+        "crystal",
         "fragile"
+      ],
+      "needs_any": [
+        "fragile",
+        "glass",
+        "crystal"
       ],
       "label": "Shattering Chorus"
     }

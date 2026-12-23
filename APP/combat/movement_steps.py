@@ -112,6 +112,8 @@ def checkpoint(engine, mover, previous, nxt, intent, *, travelled_ft, remaining_
             # spends; ordinary movement after the grant is spent pays for difficult ground again.
             from .motion import spend_terrain_free
             spend_terrain_free(mover, engine.grid.distance_ft(previous, nxt))
+            from .typed_reactions import on_passed
+            on_passed(engine, mover, nxt)
         for reply in _step_replies(point, engine, mover, previous, nxt, intent):
             if reply is None:
                 if not valid():
@@ -191,17 +193,25 @@ def answer_at_step(engine, mover, previous, nxt, intent) -> None:
         return any(_feet(engine, previous, a.position) > radius_ft >= _feet(engine, nxt, a.position) for a in anchors)
 
     def reached(row: dict, watcher) -> bool:
+        radius_ft, need = radius(row, watcher), int(row.get("min_move_ft") or 0)
         if row.get("crosses"):
             from . import zones
 
-            return any(zones._inside(engine, mover, zone, previous) or zones._inside(engine, mover, zone, nxt)
-                       for zone in zones.owned(engine, watcher, row["crosses"]))
-        radius_ft, need = radius(row, watcher), int(row.get("min_move_ft") or 0)
+            areas = zones.owned(engine, watcher, row["crosses"])
+
+            def feet(steps: list) -> int:
+                return sum(_feet(engine, a, b) for a, b in zip(steps, steps[1:])
+                           if any(zones._inside(engine, mover, zone, cell) for zone in areas for cell in (a, b)))
+            if not need:
+                return bool(feet([previous, nxt]))
+        else:
+            def feet(steps: list) -> int:
+                return inside(watcher, radius_ft, steps)
         if need <= 0:
             return False
         key = f"step_reaction_distance:{row.get('feature_id')}:{watcher.entity_id}"
         prior = int(mover.turn_flags.get(key, 0) or 0)
-        before, now = inside(watcher, radius_ft, walked[:-1]), inside(watcher, radius_ft, walked)
+        before, now = feet(walked[:-1]), feet(walked)
         # ``prior`` already counts the feet walked inside the range on the earlier steps of this route and on the routes
         # committed before it, so this step adds only what it walked itself (``now - before``). The threshold is met on a step
         # when the running total passes it, not when the route's own earlier feet are counted a second time.
@@ -224,6 +234,21 @@ def stop_movement(ctx, row: dict) -> None:
         target.turn_flags["movement_interrupted_sequence"] = ctx.engine.state.event_sequence + 1
         ctx.engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(target.entity_id,),
                                  payload={"log": f"{target.display_name}'s movement ends here."})
+
+
+def loop_back(ctx, row: dict) -> None:
+    """The creature's current move ends, and it stands again where that move began."""
+    from . import zones
+
+    engine, target = ctx.engine, ctx.target
+    route = getattr(engine, "_movement_route_context", None)
+    if target is None or not target.active or not context(engine, target) or route is None:
+        return
+    stop_movement(ctx, row)
+    here, start = target.position, route["path"][0]
+    target.position = start
+    zones.note(engine, ctx.source, target, f"The way loops {target.display_name} back to where it started.")
+    zones.on_moved(engine, target, here, start, forced=True)
 
 
 def spend(engine, actor, feet):
@@ -283,7 +308,7 @@ def _locked(record: dict[str, Any], engine: Any, mover: Any, previous: Any, nxt:
         return False
     was = engine.grid.distance_ft(previous, anchor.position)
     now = engine.grid.distance_ft(nxt, anchor.position)
-    if now == was:
+    if now == was or now <= int(record.get("within_ft") or 0):
         return False
     mode = str(record.get("mode") or "closer")
     if mode not in MODES:
@@ -312,6 +337,7 @@ def held_at_distance(ctx: Any, effect_row: dict[str, Any]) -> None:
         from .status_text import until_words
         until = until_words(ctx.engine, expires, actor=ctx.actor, holder=subject)
         data = {"anchor_id": ctx.actor.entity_id, "mode": mode, "label": label, "until": until,
+                **({"within_ft": effect_row["within_ft"]} if effect_row.get("within_ft") else {}),  # free to move this near
                 "reading": _sentence(mode, who, subject.display_name, until)}
         ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id, expires_on=expires, data=data)
 

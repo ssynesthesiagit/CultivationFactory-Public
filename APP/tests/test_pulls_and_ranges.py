@@ -453,6 +453,11 @@ def _bible_range_rows() -> list[tuple[str, str, tuple[str, int], dict]]:
 # the same change. Compound printed values (Touch or 30 ft) are skipped in _bible_range_rows.
 _KNOWN_BIBLE_RANGE_MISMATCHES = {
     "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
+    "tianxia.talent.equipment.mirror_bright_armor_guard",  # itself first; the ally within 30 feet is its extra target
+    "tianxia.subpath.qi.mercurial_cultivator.feature.quicksilver_step",  # its own 60-foot teleport: aimed at a square, not at a target
+    "tianxia.tradition.spirit.law_of_near_and_far.feature.collapse_the_interval",  # its own 120-foot teleport
+    "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_seed",  # prints Touch for binding a real sword only
+    "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.heaven_weight_descent",  # printed Self: it aims at the creature it lands on
 }
 
 

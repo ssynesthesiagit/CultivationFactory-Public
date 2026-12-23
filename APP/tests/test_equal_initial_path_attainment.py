@@ -126,7 +126,7 @@ def test_stage2_resource_entry_point_uses_both_native_paths_without_refilling(mo
         }
     monkeypatch.setattr(service, '_validated_initial_creation_delegated_path_ids', lambda *args: frozenset(records))
     monkeypatch.setattr(service, '_resolve_record_after_proof', lambda conn, project, rid: records[rid])
-    state = {'paths': [body, spirit], 'record_event_ids': {}, 'ability_scores': {}, 'ability_modifiers': {}, 'path_key_abilities': {}}
+    state = {'paths': [body, spirit], 'record_event_ids': {}, 'ability_scores': {}, 'ability_modifiers': {}, 'path_key_abilities': {}, 'cultivation_insight_occurrences': []}
     token = _INITIAL_CREATION_EXECUTION.set(SimpleNamespace(project_id='resource-test', run_id='resource-run', request_sha256=request['request_sha256']))
     try:
         for level in (15, 18):

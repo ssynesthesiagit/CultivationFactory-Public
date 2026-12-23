@@ -2,13 +2,6 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.comet-adept": {
-   "text_sha256": "0c259bb995142c76adc17a8ff6955c581045b272999d7aecab084a0a5d96577e",
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed_final"
-   },
    "effects": [
     {
      "type": "on_event",
@@ -44,8 +37,13 @@
      "limit": "once_per_turn"
     }
    ],
-   "options": null,
    "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
    "range": null,
    "area": null,
    "cost": [],
@@ -57,21 +55,22 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "0c259bb995142c76adc17a8ff6955c581045b272999d7aecab084a0a5d96577e",
+   "automation_coverage": "FULL"
   },
   "insight.seven-star-battle-rhythm": {
-   "text_sha256": "d3d1df1c242f7152071dacedc0cd2d242593630ad88d55f9cc8761a44796198d",
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed_final"
-   },
    "effects": [
     {
      "type": "on_event",
      "event": "technique_paid",
+     "by": "self",
+     "watcher": "self",
+     "of": [
+      "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp",
+      "tianxia.talent.stars.comets_anchors_seven_star_steps#seven_star_step"
+     ],
      "effects": [
       {
        "type": "roll_modifier",
@@ -80,18 +79,40 @@
        "amount": 1,
        "consume": "next",
        "duration": "until_end_of_turn"
+      },
+      {
+       "type": "state",
+       "name": "seven_star_rhythm",
+       "label": "Seven Star Rhythm",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
       }
-     ],
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
      "by": "self",
-     "watcher": "self",
-     "of": [
-      "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp",
-      "tianxia.talent.stars.comets_anchors_seven_star_steps#seven_star_step"
+     "mark": "Stellar Mark",
+     "limit": "once_per_turn",
+     "while": "seven_star_rhythm",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
      ]
     }
    ],
-   "options": null,
    "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
    "range": null,
    "area": null,
    "cost": [],
@@ -103,8 +124,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "d3d1df1c242f7152071dacedc0cd2d242593630ad88d55f9cc8761a44796198d",
+   "automation_coverage": "FULL"
   }
  }
 }

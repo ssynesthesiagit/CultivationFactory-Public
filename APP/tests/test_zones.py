@@ -40,7 +40,7 @@ def _cast(engine: Gate2Engine, suffix: str, at: Position) -> None:
 
 def test_ashfall_leaves_ash_terrain_that_ends_with_its_concentration():
     engine = _engine()
-    _cast(engine, "Ashfall", Position(x=13, y=6))  # carries Soot in the Lungs by default (its only talent)
+    _cast(engine, "Ashfall", Position(x=13, y=6))
     [zone] = zones.typed_zones(engine)
     profile = zone.trigger_profile
     assert profile["name"] == "Ashfall" and profile["terrain"] == ["ash terrain"] and profile["visual"]["material"] == "ash"
@@ -53,12 +53,14 @@ def test_ashfall_leaves_ash_terrain_that_ends_with_its_concentration():
 
 def test_a_foe_entering_or_starting_its_turn_inside_meets_soot_in_the_lungs_once_a_turn():
     engine = _engine()
-    _cast(engine, "Ashfall", Position(x=13, y=6))  # carries Soot in the Lungs by default (its only talent)
+    _cast(engine, "Ashfall + Soot in the Lungs", Position(x=13, y=6))
     foe = engine.state.actors[FOE]
+    foe.maximum_hp = 100
+    foe.current_hp = 100
     [zone] = zones.typed_zones(engine)
     start, foe.position = Position(x=20, y=6), Position(x=13, y=6)
-    soot = lambda: [e for e in engine.events if e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("trigger") == "Soot in the Lungs"]  # noqa: E731
-    ash = lambda: [e for e in engine.events if e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("trigger") != "Soot in the Lungs"]  # noqa: E731
+    soot = lambda: [e for e in engine.events if e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("trigger") == "Ashfall"]  # noqa: E731
+    ash = lambda: [e for e in engine.events if e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("trigger") == "Ash Terrain"]  # noqa: E731
     zones.on_moved(engine, foe, start, foe.position)  # entering: Soot's CON save against DC 30, and Ash Terrain's own
     assert len(soot()) == 1 and len(ash()) == 1
     zones.on_moved(engine, foe, Position(x=20, y=6), foe.position)  # again this turn: nothing more
@@ -70,7 +72,7 @@ def test_a_foe_entering_or_starting_its_turn_inside_meets_soot_in_the_lungs_once
 def test_deferred_entry_is_opt_in_and_does_not_move_the_creature_back():
     """A delayed entry can use its endpoint while ordinary callers still check the live square."""
     engine = _engine()
-    _cast(engine, "Ashfall", Position(x=13, y=6))
+    _cast(engine, "Ashfall + Soot in the Lungs", Position(x=13, y=6))
     foe = engine.state.actors[FOE]
     start, endpoint = Position(x=20, y=6), Position(x=13, y=6)
     foe.position = Position(x=20, y=5)  # a later effect has already placed it outside
@@ -81,7 +83,7 @@ def test_deferred_entry_is_opt_in_and_does_not_move_the_creature_back():
     def entries():
         return [e for e in engine.events if e.sequence > sequence
                 and e.event_type == "PASSIVE_TRIGGERED" and e.payload.get("moment") == "enter"
-                and e.payload.get("trigger") == "Soot in the Lungs"]
+                and e.payload.get("trigger") == "Ashfall"]
 
     assert not entries(), "omitted entry_at must retain the existing live-position check"
     zones.on_moved(engine, foe, start, endpoint, forced=True, entry_at=endpoint)
@@ -244,10 +246,20 @@ def _zone_specs(aspect: str, talents: list[str]) -> dict[str, dict]:
 
 
 def test_a_strike_that_breaks_the_ground_leaves_a_crater_for_the_scene():
-    # Falling Star is instant; "The impact area becomes difficult terrain until cleared".
-    spec = _zone_specs("tianxia.aspect.stars", ["tianxia.talent.stars.core_stellar_arts#falling_star"])["Falling Star"]
-    assert spec["visual"]["material"] == "crater" and spec["difficult"] == "all" and spec["duration"]["kind"] == "scene"
-    assert zones._duration_rounds(spec["duration"]) is None  # the whole fight
+    # Falling Star is instant; its Aligned line (open sky) leaves the impact area difficult terrain until cleared.
+    from tests.foundation_fight import Fight
+
+    def craters(under_open_sky):
+        f = Fight(["tianxia.talent.stars.core_stellar_arts#falling_star"], cl=11)
+        if not under_open_sky:
+            f.e.battlefield_document = {**(f.e.battlefield_document or {}), "places": ["indoors"]}
+        f.me_uses("Falling Star at 5,2")
+        return [z for z in f.e.state.zones.values() if z.trigger_profile["name"] == "Falling Star Crater"]
+
+    assert not craters(False)
+    [crater] = craters(True)
+    assert crater.trigger_profile["visual"]["material"] == "crater" and crater.trigger_profile["difficult"] == "all"
+    assert crater.duration_rounds is None  # the whole fight
 
 
 def test_shatter_earth_options_leave_difficult_ground_that_can_be_cleared():

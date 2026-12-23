@@ -37,7 +37,8 @@
      "formula": "pb+key",
      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2098"
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "foundation.dream_mirror_soul_anchor_v0_2B.reflection_cut": {
    "text_sha256": "6fc7a2fc866e077dd2b568b03ca144cb5a87a5d9fd35c974da14ad10d94c9f35",

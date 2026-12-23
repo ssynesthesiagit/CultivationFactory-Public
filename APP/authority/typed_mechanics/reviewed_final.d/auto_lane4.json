@@ -5,15 +5,13 @@
    "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "auto_lane4",
+    "source": "reviewed",
     "targets": [
      "Brutal Shove"
     ],
     "scope": "named",
-    "when": "hit",
-    "optional": true,
+    "when": "success",
     "limit": "none",
-    "group": "",
     "precondition": "",
     "effects": [
      {
@@ -26,16 +24,14 @@
         "type": "condition",
         "condition": "grappled",
         "applies_to": "target",
-        "until_escape": true,
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:47",
-        "origin": "auto_lane4"
+        "until_escape": true
        }
       ],
-      "on_success": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:47",
-      "origin": "auto_lane4"
+      "on_success": []
      }
-    ]
+    ],
+    "group": "Manhandle",
+    "optional": true
    },
    "activation": {
     "economy": "passive",
@@ -49,7 +45,10 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Manhandle"
+   ]
   },
   "tianxia.talent.the_piercing_needle.guard_thrust_arts#parry_anything": {
    "text_sha256": "b3343ea8c379447e0c76b3d9d5f9be68285f4808ae569c7babdeb4213c2717e5",

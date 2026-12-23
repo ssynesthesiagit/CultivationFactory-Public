@@ -81,16 +81,6 @@
   "condition:typed.blinded"
  ],
  "grants": {
-  "TAL_DARK_DARKVISION": {
-   "when": "meld",
-   "senses": [
-    {
-     "sense": "darkvision",
-     "range_ft": 60,
-     "or_add_ft": 30
-    }
-   ]
-  },
   "BLOOD_BASE_BLOODSENSE": {
    "when": "always",
    "senses": [
@@ -366,14 +356,5 @@
   "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster": "The shikigami's senses, not its summoner's.",
   "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_sovereign": "Truesight 60 feet only against Dream, Illusion and emotional concealment.",
   "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": "Truesight 60 feet only to read oaths, curses and blood-debts."
- },
- "melds": {
-  "aspect": "tianxia.aspect.dark",
-  "talents": [
-   "TAL_DARK_DARKVISION",
-   "TAL_DARK_CLEARSIGHT",
-   "TAL_DARK_DARK_SLAUGHTER",
-   "TAL_DARK_HIDE_IN_DARKNESS"
-  ]
  }
 }

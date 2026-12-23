@@ -67,6 +67,24 @@ def voiceless(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | No
     return None
 
 
+def stifled(engine: Any, actor: Any, typed: dict[str, Any]) -> bool:
+    """"Verbal techniques fail unless the caster passes a save" (rule ``voice_save``, the ability, on a condition or an area's inside row)."""
+    from .history_feed import note
+    from .source_expressions import numbers_of
+    from .typed_executor import condition_rule_instances
+    from .typed_reactions import _spoken
+
+    for held, rule in condition_rule_instances(actor, engine=engine):
+        owner = engine.state.actors.get(held.source_actor_id)
+        if not rule.get("voice_save") or owner is actor or not _spoken(typed):
+            continue
+        dc = numbers_of(engine, owner)["save_dc"]
+        if engine._roll_save(actor, rule["voice_save"], dc, held.source_definition_id).total < dc:
+            note(engine, held.source_definition_id, owner, f"{actor.display_name}'s voice dies and the technique fails.", (actor,))
+            return True
+    return False
+
+
 def lose_concentration(ctx: Any, eff: dict[str, Any]) -> None:
     """"It loses Concentration" (The Point Between Heartbeats): every Concentration technique it holds ends."""
     from . import concentration, typed_executor

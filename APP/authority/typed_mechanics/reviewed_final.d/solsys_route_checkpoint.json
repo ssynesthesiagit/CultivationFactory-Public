@@ -22,12 +22,26 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:12553",
      "flat": 0,
      "formula": "none",
      "on": "",
      "origin": "model_v2",
      "type": "half_damage"
+    },
+    {
+     "type": "repeat_save",
+     "applies_to": "self",
+     "conditions": [
+      "grappled",
+      "restrained"
+     ],
+     "count": 1
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 5,
+     "no_opportunity_attacks": true
     }
    ],
    "cost": [
@@ -45,7 +59,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

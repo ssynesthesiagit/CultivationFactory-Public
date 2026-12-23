@@ -5,6 +5,7 @@
     {"class": "ranged", "abilities": ["DEX"]}
   ],
   "grants": [
+    {"owner": "MONKEY_STYLE_BASE_LAUGHING_STAFF", "attack_kind": "weapon", "weapon_group": "staff", "abilities": ["STR", "DEX"]},
     {
       "owner": "TAL_IRON_FIST_IRON_FIST_TRAINING",
       "scope": "tianxia.aspect.iron_fist",
@@ -13,6 +14,12 @@
       "abilities": ["STR", "DEX", "CON"]
     },
     {"owner": "insight.internal-weapon-scripture", "attack_kind": "weapon", "key_of": "tianxia.path.body_refining"},
-    {"owner": "insight.spear-body-adept", "attack_kind": "weapon", "weapon_group": "spear", "key_of": "tianxia.path.body_refining"}
+    {"owner": "insight.spear-body-adept", "attack_kind": "weapon", "weapon_group": "spear", "key_of": "tianxia.path.body_refining"},
+    {
+      "owner": "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#qi_conduit_method_armament_conduit_initiate_casting_hand_weapon_method",
+      "attack_kind": "weapon",
+      "weapon_group": "any",
+      "key_of": "own"
+    }
   ]
 }

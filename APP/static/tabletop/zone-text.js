@@ -31,6 +31,7 @@ export function durationText(duration) {
   const kind = typeof duration === "string" ? duration : duration?.kind;
   const text = {until_start_of_next_turn: "until the start of its creator's next turn",
     until_start_of_your_next_turn: "until the start of its creator's next turn",
+    until_start_of_its_next_turn: "until the start of the affected creature's next turn",
     until_end_of_your_next_turn: "until the end of its creator's next turn",
     until_end_of_next_turn: "until the end of the affected creature's next turn",
     target_next_turn: "until the end of the affected creature's next turn",

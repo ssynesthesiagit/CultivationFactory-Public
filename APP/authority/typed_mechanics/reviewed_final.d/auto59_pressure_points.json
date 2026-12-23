@@ -21,64 +21,30 @@
      },
      "type": "disadvantage",
      "applies_to": "target",
-     "on": "its next Constitution save",
-     "duration": "until_start_of_your_next_turn"
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "con",
+     "condition": "none",
+     "distance_ft": 0,
+     "duration": "until_start_of_your_next_turn",
+     "origin": "model_v2",
+     "on": "its next Constitution save"
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Touch the Point"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "roll_target": {
-       "kind": "save",
-       "next": true,
-       "abilities": [
-        "CON"
-       ],
-       "preview": {
-        "kind": "save",
-        "group": "its next Constitution save"
-       },
-       "inside": {
-        "saves": [
-         "CON"
-        ]
-       }
-      },
-      "type": "disadvantage",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "con",
-      "condition": "none",
-      "distance_ft": 0,
-      "duration": "until_start_of_your_next_turn",
-      "origin": "model_v2",
-      "on": "its next Constitution save"
-     }
-    ],
-    "_choice": true
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger": null,
+    "modifies": null,
+    "trigger_reading": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "duration": {
     "kind": "until_start_of_next_turn",
@@ -87,43 +53,73 @@
    },
    "target": null,
    "text_sha256": "0683cec59979ceebde82dfcb1f95ab29f31f3b63a10cf1d66566363295069cad",
-   "automation_coverage": null
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Point"
+   ]
   },
   "tianxia.talent.pressure_points.counterpoints_diagnostics#patient_hand": {
    "effects": [
     {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Medicine",
-       "Sleight of Hand"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "your next Pressure Points check"
+     "type": "on_event",
+     "event": "own_action",
+     "action": "dodge",
+     "by": "self",
+     "foe_within_ft": 30,
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "on": "your next Pressure Points attack",
+       "duration": "until_end_of_your_next_turn"
       }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "your next Pressure Points check/attack",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:64",
-     "origin": "model_v2"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "search",
+     "by": "self",
+     "foe_within_ft": 30,
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "on": "your next Pressure Points attack",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "Taking Dodge, Search, or Study while perceiving an enemy within 30 feet",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "range": null,
    "area": null,
@@ -136,158 +132,143 @@
    },
    "target": null,
    "text_sha256": "c56228a3291ac16d8b1dfb7f5b771828a8832e3782977aeead1700a66c3c62a0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "PRESSURE_POINTS_BASE_NUMBING_POINT": {
    "effects": [
     {
-     "type": "mark",
-     "mark": "Pressure Point",
-     "applies_to": "target",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:39",
-     "origin": "reviewed"
+     "type": "choose_effects",
+     "name": "Numbing Point",
+     "result": "was touched",
+     "count": 1,
+     "options": [
+      {
+       "label": "Numb Arm",
+       "effects": [
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "next weapon/unarmed attack",
+         "duration": "until_start_of_your_next_turn",
+         "origin": "model_options"
+        }
+       ]
+      },
+      {
+       "label": "Numb Leg",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "until_start_of_your_next_turn",
+         "origin": "model_options"
+        },
+        {
+         "type": "condition",
+         "condition": "no_opportunity_attacks",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "Numb Breath",
+       "effects": [
+        {
+         "type": "roll_modifier",
+         "applies_to": "target",
+         "rolls": [
+          "save",
+          "check"
+         ],
+         "amount": "-1d4",
+         "consume": "next",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "Numb Grip",
+       "effects": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [],
+          "abilities": [
+           "STR"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "the next strength save, strength [athletics] check, or d20 test to resist disarm, maintain a grapple, or keep hold of an object"
+          }
+         },
+         "on": "the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "Numb Reflex",
+       "effects": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [],
+          "abilities": [
+           "DEX"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "the next dexterity save or dexterity [acrobatics] check"
+          }
+         },
+         "on": "the next Dexterity save or Dexterity [Acrobatics] check",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Touch the Point"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [],
-    "options": [
-     {
-      "label": "Numb Arm",
-      "effects": [
-       {
-        "roll_target": {
-         "kind": "attack",
-         "preview": {
-          "kind": "attack",
-          "group": "attack"
-         }
-        },
-        "type": "disadvantage",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "next weapon/unarmed attack",
-        "duration": "until_start_of_your_next_turn",
-        "origin": "model_options"
-       }
-      ]
-     },
-     {
-      "label": "Numb Leg",
-      "effects": [
-       {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": -10,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "until_start_of_your_next_turn",
-        "origin": "model_options"
-       },
-       {
-        "type": "condition",
-        "condition": "no_opportunity_attacks",
-        "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
-     },
-     {
-      "label": "Numb Breath",
-      "effects": [
-       {
-        "type": "roll_modifier",
-        "applies_to": "target",
-        "rolls": [
-         "save",
-         "check"
-        ],
-        "amount": "-1d4",
-        "consume": "next",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
-     },
-     {
-      "label": "Numb Grip",
-      "effects": [
-       {
-        "type": "disadvantage",
-        "applies_to": "target",
-        "roll_target": {
-         "kind": "save",
-         "next": true,
-         "against": [],
-         "abilities": [
-          "STR"
-         ],
-         "preview": {
-          "kind": "save",
-          "group": "the next strength save, strength [athletics] check, or d20 test to resist disarm, maintain a grapple, or keep hold of an object"
-         }
-        },
-        "on": "the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
-     },
-     {
-      "label": "Numb Reflex",
-      "effects": [
-       {
-        "type": "disadvantage",
-        "applies_to": "target",
-        "roll_target": {
-         "kind": "save",
-         "next": true,
-         "against": [],
-         "abilities": [
-          "DEX"
-         ],
-         "preview": {
-          "kind": "save",
-          "group": "the next dexterity save or dexterity [acrobatics] check"
-         }
-        },
-        "on": "the next Dexterity save or Dexterity [Acrobatics] check",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "Touch the Point",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "duration": {
     "kind": "until_start_of_your_next_turn",
@@ -296,7 +277,10 @@
    },
    "target": null,
    "text_sha256": "56932f51651106be20532f1f1c0d2ec0e6292c6c4c36273cb7832d33ac83e552",
-   "automation_coverage": null
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Point"
+   ]
   }
  }
 }

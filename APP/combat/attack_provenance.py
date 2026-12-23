@@ -231,13 +231,13 @@ def end_native_declaration(engine, context):
             _DECLARATIONS.set(tuple(f for f in frames if f is not frame))
 
 
-def grant_resistance(spec, recipient, source):
-    """Grant all-damage Resistance to this recipient for this declared attack only.
+def grant_resistance(spec, recipient, source, kinds=()):
+    """Grant Resistance to this recipient for this declared attack only: to these damage types, or to all of them.
 
     Bodyguard uses this public API. Other rescuing/defensive abilities may use it
     without changing the engine: the transient spec, never a turn flag, owns it.
     """
-    spec.setdefault("attack_only_resistance", []).append((recipient.entity_id, source))
+    spec.setdefault("attack_only_resistance", []).append((recipient.entity_id, source, tuple(str(kind).upper() for kind in kinds)))
 
 
 @contextmanager
@@ -260,6 +260,10 @@ def packet_resistances(engine, target, damage_type, typed, source_actor_id):
     provenance = engine.damage_context()
     if provenance is None or provenance.target_id != target.entity_id or provenance.attacker_id != source_actor_id:
         return None
+    kind = str(damage_type or "").upper()
+
+    def resisted(spec):
+        return any(who == target.entity_id and (not kinds or kind in kinds) for who, _source, kinds in spec.get("attack_only_resistance", []))
     # The public native d20 query intentionally exposes only scalar metadata.
     # Typed resolver scopes own the full spec; native declarations bind an
     # actual roll event and require the independently confirmed packet below.
@@ -274,16 +278,16 @@ def packet_resistances(engine, target, damage_type, typed, source_actor_id):
         # label must not discard its attack-only defense. Separate sources,
         # targets, rolls and nested attacks still cannot inherit the benefit.
         if (resolved is not None and replace(provenance, component=resolved.component) == resolved
-                and any(who == target.entity_id for who, _source in spec.get("attack_only_resistance", []))):
-            return [{"kind": "resistance", "damage_types": [str(damage_type or "").upper()]}]
+                and resisted(spec)):
+            return [{"kind": "resistance", "damage_types": [kind]}]
     frames = [f for f in _DECLARATIONS.get() if f[0] is engine]
     if frames:
         _, actor, source, index, _depth, spec, _native = frames[-1]
         if (actor == provenance.attacker_id and source == provenance.source_id and index == provenance.attack_index
                 and spec.get("attack_roll_id") == provenance.roll_id
                 and spec.get("attack_target_ids") == (provenance.target_id,)
-                and any(who == target.entity_id for who, _source in spec.get("attack_only_resistance", []))):
-            return [{"kind": "resistance", "damage_types": [str(damage_type or "").upper()]}]
+                and resisted(spec)):
+            return [{"kind": "resistance", "damage_types": [kind]}]
     return None
 
 
