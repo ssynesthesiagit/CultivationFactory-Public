@@ -38,6 +38,11 @@ def _xyz(position):
     return (where.x, where.y, where.z)
 
 
+def _ends_this_turn(row):
+    duration = row.get("duration")
+    return (duration.get("kind") if isinstance(duration, dict) else duration) == "until_end_of_turn"
+
+
 def _effects(rows):
     """Every effect row, nested ones included. A nested key holds a list of effect rows; a bare value such as the
     end_effect's own `on_success: "suppress"` is a setting, not a row, so it is not descended into."""
@@ -243,6 +248,12 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                         for c in conditions))}
                    if tier == "MASTERMIND" else {}),
             }
+    # What helps only the rest of this turn (a Feint's Advantage) belongs before a strike, and is worth nothing after the last.
+    strikes = {info["economy"] for aid, info in actions.items() if aid in offered and info["attack"]}
+    for aid, info in actions.items():
+        rows = (engine.action_catalog[aid].parameters.get("typed") or {}).get("effects")
+        if info["control"] and rows and all(_ends_this_turn(row) for row in rows):
+            info.update({"setup": True} if strikes - {info["economy"]} else {"control": 0, "too_late": True})
     active = {c.source_definition_id for c in actor.conditions.values()}
     active.update(m.source_definition_id for m in actor.modifiers.values() if not m.consumed)
     if actor.concentration:
@@ -741,13 +752,13 @@ class TurnPlan:
                     value += 6 * self.weights.get("survival", 1)
                 reason = "Protect yourself until your next turn; no useful attack is offered here."
             if info and (info["damage"] or info["control"] or info.get("area_control")
-                         or info.get("setup") or candidate.metadata.get("useful_recovery") is not None):
+                         or info.get("setup") or info.get("too_late") or candidate.metadata.get("useful_recovery") is not None):
                 # Unknown native effects keep their existing estimate; a zero
                 # own-sheet hint must not erase a supported control/area value.
                 # Native option/placement receipts refine the owned ability's
                 # estimate (e.g. number of perceived creatures in an area).
                 info = {**info, "damage": int(candidate.metadata.get("expected_damage", info["damage"]) or 0),
-                        "control": max(int(candidate.metadata.get("rider_utility", info["control"]) or 0),
+                        "control": max(info["control"],
                                        info.get("area_control", 0) if candidate.metadata.get("hostiles_in_area") else 0)}
                 remove = {"immediate_effect", "resource_use", "rider_utility"}
                 target = next((a for a in self.foes if a.entity_id in candidate.target_ids), None)
@@ -779,6 +790,9 @@ class TurnPlan:
                             remove |= {"character_policy", "policy_sequence"}
                         elif self.actor.action_available and self.has_strike and candidate.kind == "BONUS_ACTION":
                             value += max(0, self.best_attack_value) + self.context.policy.tactic_weights.get("setup", self.weights.get("character_policy", 1))
+                    if info.get("too_late"):
+                        value = -1000
+                        remove |= {"character_policy", "policy_sequence"}
                     support = candidate.metadata.get("useful_recovery") or ()
                     if support:
                         remove.add("ally_support")
