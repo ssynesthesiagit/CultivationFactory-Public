@@ -24,7 +24,7 @@ import path_keys
 from rule_files import rule_json
 
 from . import ground_text
-from . import fight_stream, journal_feed
+from . import busy, fight_stream, journal_feed
 from .history_feed import format_history_feed, concealed_condition_instances
 from .status_text import printed_rules as _rules_texts
 from .tabletop import (
@@ -354,6 +354,7 @@ class TabletopService:
     def activity(self) -> list[dict[str, Any]]:
         """Read recent-request matches without loading, recovering or changing a fight.
 
+        A design or a painting under way adds one row without a match: an update waits for it too.
         The published manifest uses the engine's terminal_result for fight end.
         Deleted matches have no manifest and are no longer deploy blockers.
         Reading this endpoint must not itself refresh request activity.
@@ -378,7 +379,7 @@ class TabletopService:
                          "seconds_since_command": since_command, "seconds_since_event": event,
                          "seconds_since_change": event if since_command is None else min(event, since_command),
                          "finished": manifest.get("terminal_result") is not None})
-        return rows
+        return rows + busy.rows()
 
     def _schedule_menu(self, match_id, result):
         """Queue the exact committed boundary for the background menu worker.

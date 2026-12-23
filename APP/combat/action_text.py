@@ -414,7 +414,10 @@ def _when(effect: dict[str, Any], *, who: str = "it") -> str:
         name = str(value.get("kind") if isinstance(value, dict) else value or "").strip().lower()
         if name and name != "instant":
             if isinstance(value, dict) and name in ("rounds", "minutes"):
-                amount = int(value.get("amount") or 1)
+                amount = value.get("amount") or 1
+                if amount in _FORMULAS:
+                    return f"for a number of {name} equal to {_FORMULAS[amount]}"
+                amount = int(amount)
                 return f"for {amount} {name.rstrip('s')}{'s' if amount != 1 else ''}"
             if isinstance(value, dict) and value.get("text"):
                 return str(value["text"]).strip().rstrip(".")
@@ -467,12 +470,23 @@ def _amount(effect: dict[str, Any], typed: dict[str, Any]) -> str:
 # A formula-only row (a Self-Damage Drawback: "damage equal to your Proficiency Bonus") carries
 # no dice and no flat number, so the shared damage reader has nothing to print for it.
 _FORMULAS = {"pb": "your Proficiency Bonus",
+             "2*pb": "twice your Proficiency Bonus",
+             "half_pb": "half your Proficiency Bonus",
+             "half_pb_up": "half your Proficiency Bonus, rounded up",
              "key_ability_modifier": "your Path key ability modifier",
-             "level": "your Cultivation Level"}
+             "2*key": "twice your Path key ability modifier",
+             "level": "your Cultivation Level",
+             "2*cl": "twice your Cultivation Level"}
 # "you gains" is not a word: the second person takes the plain verb.
 _SECOND_PERSON = (("gains ", "gain "), ("takes ", "take "), ("becomes ", "become "),
                   ("regains ", "regain "), ("moves ", "move "), ("is pushed ", "are pushed "),
                   ("'s ", "r "))
+
+
+def _distance(value: Any) -> str:
+    """A printed distance in words: a number of feet, or a share of the mover's own Speed."""
+    words = {"speed": "its Speed", "half_speed": "half its Speed", "2*speed": "twice its Speed", "rest_of_move": "the rest of its movement"}
+    return words.get(value) or (f"{int(value)} feet" if value else "")
 
 
 def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") -> str:
@@ -594,7 +608,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         # restrictions. Do not turn a pull (or a perpendicular push) into a generic push.
         if effect.get("evidence"):
             return f"Printed movement rule: {effect['evidence']}"
-        distance = int(effect.get("distance_ft") or effect.get("flat") or 0)
+        distance = _distance(effect.get("distance_ft") or effect.get("flat"))
         direction = effect.get("direction")
         reference = {None: "away from you", "": "away from you", "away": "away from you",
                      "toward": "toward you", "toward_center": "toward the area's center",
@@ -602,13 +616,13 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         if reference is None:
             return ""  # Unknown direction has no faithful generated description.
         verb = "pulled" if direction in ("toward", "toward_center", "down") else "pushed"
-        return f"{who} is {verb} {distance} feet {reference}{_tail(when)}" if distance else ""
+        return f"{who} is {verb} {distance} {reference}{_tail(when)}" if distance else ""
     if kind == "movement":
-        distance = int(effect.get("distance_ft") or 0)
+        distance = _distance(effect.get("distance_ft"))
         if not distance:
             return ""
         quiet = " without provoking Opportunity Attacks" if effect.get("no_opportunity_attacks") else ""
-        return f"{who} moves up to {distance} feet{quiet}"
+        return f"{who} moves up to {distance}{quiet}"
     if kind == "half_damage":
         return f"{who} takes half that damage"
     # An effect kind this plug-in does not name: fall back to the owner's own evidence line for

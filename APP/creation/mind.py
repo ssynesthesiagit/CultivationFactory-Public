@@ -20,6 +20,7 @@ from threading import Thread
 from time import monotonic
 from typing import Any, Callable, Iterator
 
+from combat.busy import busy
 from combat.table_advance import base_ability_index
 from factory_authoring import names
 from factory_authoring.starting_kits import background_kit, item_definition, kit_places
@@ -541,8 +542,9 @@ def stream(rules: Any, draft: dict, *, done: Callable[[dict], Any], **how: Any) 
 
     def work() -> None:
         try:
-            made = imagine(rules, draft, events.put, **how)
-            done(made)
+            with busy():
+                made = imagine(rules, draft, events.put, **how)
+                done(made)
             events.put({"draft": made})
         except OSError:
             events.put({"error": "The local AI does not answer. The dice still work."})

@@ -161,5 +161,6 @@ test('a matching or missing build never reloads the table', async () => {
 test('every table request feeds the served build to the client check', () => {
   const api = readFileSync(new URL('../static/tabletop/api.js', import.meta.url), 'utf8');
   assert.match(api, /import \{checkBuild\} from '\.\/build-check\.js'/);
-  assert.match(api, /checkBuild\(response\.headers\.get\("X-Factory-Build"\)\)/);
+  assert.match(api, /if \(leaving \|\| /, 'a page that is about to load again does not send a change twice');
+  assert.match(api, /leaving = checkBuild\(response\.headers\.get\("X-Factory-Build"\)\)/);
 });

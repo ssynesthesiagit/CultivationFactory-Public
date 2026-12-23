@@ -28,6 +28,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
+from .busy import busy
 from .tabletop import TabletopError, _atomic_write
 
 ANIMA_URL = os.environ.get("TIANXIA_ANIMA_URL", "http://127.0.0.1:8189")
@@ -198,6 +199,7 @@ def _brief_studio(on_card: bool) -> Iterator[str]:
             subprocess.run(["systemctl", "--user", "stop", BRIEF_UNIT], check=False)
 
 
+@busy()
 def anima_generate(prompt: str, seed: int, *, framing: str = "portrait") -> bytes:
     """One picture: from Anima Studio while it is open, otherwise from a copy that starts for it and stops again."""
     _, width, height = FRAMINGS.get(framing, FRAMINGS["portrait"])
