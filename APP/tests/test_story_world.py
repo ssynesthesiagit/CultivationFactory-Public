@@ -26,7 +26,7 @@ def play(tmp_path, monkeypatch):
 
     class Play:
         game = table.Table(tmp_path)
-        asked = prompts
+        asked, left = prompts, script
 
         def born(self, *answers, party=None):
             return self._run(answers or ("A gate.", "TIME | 5 minutes"), lambda: self.game.begin(mortal.draw("empire"), party))
@@ -117,3 +117,25 @@ def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(pla
     prompt = gm.Scene(again.world, who["party"], who["player"]).records("Is the Emperor on the Dragon Throne still alive?", None)
     assert f"Secret: {truth}" in prompt and not [one for block in book.mysteries()[page] for one in block if one in prompt.replace(truth, "")]
     assert truth not in str(again.view(who["party"], who["player"]))
+
+
+def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play):
+    who = play.born("A gate. A bunk is 2 CC.", "CHOICE | I knock.\nCHOICE | I climb the wall.\nTIME | 5 minutes\nCOIN | you | -2 CC | a bunk")
+    seen = play.game.view(who["party"], who["player"])
+    assert seen["lines"][0]["data"] == {"who": who["player"], "choices": ["I knock.", "I climb the wall."]}
+    assert "COIN" not in str(seen["lines"]) and not [line for line in seen["lines"] if line["kind"] == "mark"]  # a price is not yet a payment
+    fixed = play.act(who, "I did charge you twice.\nCOIN | you | +2 CC | charged twice", kind="ask")
+    assert fixed["you"]["coin"] == seen["you"]["coin"] + 2 and fixed["lines"][-2]["text"] == "I did charge you twice."
+
+
+def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_path):
+    who = play.born()
+    with play.game.world.saving():
+        play.game.world.set("playing", {str(who["party"]): [who["player"], "I ring the bell.", "you"]})
+    play.left.extend(("It rings.", "TIME | 1 minute"))
+    again = table.Table(tmp_path)
+    while play.left or again.live[who["party"]]["busy"]:
+        again.wait(who["party"], again.live[who["party"]]["turn"], 0.05)
+    with again.world.turn:
+        assert [line["text"] for line in again.view(who["party"], who["player"])["lines"]][-2:] == ["I ring the bell.", "It rings."]
+    assert not again.world.setting("playing")

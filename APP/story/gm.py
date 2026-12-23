@@ -37,8 +37,13 @@ Difficulty: 10 easy, 13 fair, 16 hard, 19 very hard. Harm is dice or none: 1d4 a
 EXAMPLE of a passage
 The ferryman bites the coin, looks at it, and bites it again. "This one's been to a funeral." He hands it back wet. Out on the river the rope has started to hum, and the two goats tied in the bow turn their heads toward the far bank together. "You want to cross now," he says, "or you want to cross tomorrow with whoever that is?\""""
 
-RECORDS = """Now keep the records. Write one line for each thing in that passage that is new or has changed, and nothing else. Whatever is not recorded never happened; what the RECORDS already say needs no new line. Record only what the passage itself shows, and never guess at losses. Use the names in the RECORDS.
-TIME | how long the passage took, such as 10 minutes, 2 hours, until dawn (always the first line)
+RECORDS = """The passage is told and the player is reading it. Add nothing to it. Answer with lines only, each beginning with one of the capital words below.
+
+First, four things the character could do next:
+CHOICE | I ... (4 to 12 words, concrete to this moment: someone to speak to, a thing to touch, a way to go. Make the four differ in kind, such as careful, bold, kind, greedy or strange. Never hint which is wise, and never offer what was just done)
+
+Then the records, one line for each thing in that passage that is new or has changed. Whatever is not recorded never happened; what the RECORDS already say needs no new line. Record only what the passage itself shows, and never guess at losses. Use the names in the RECORDS.
+TIME | how long the passage took, such as 10 minutes, 2 hours, until dawn (always the first record)
 COIN | character | -2 CC | what for (when coins change hands in the passage: minus when the character pays, plus when they gain; a price, an offer or a debt is no payment, and what the story already shows as paid is not paid again)
 GO | place name | what a visitor sees there | the town or place it lies in (only if the characters moved)
 PERSON | name | who they are, age, look, manner | what they want or hide | here, or where they are (everyone new who has a name or matters, also those only spoken of)
@@ -56,10 +61,15 @@ REST | short or long
 EVENT | one sentence with names: a deed people would talk about | how far word of it will travel: town, region, world, or unseen if nobody saw
 HEARD | the number of the news someone mentioned"""
 
-ASIDE = """The player is speaking to you outside the story. Answer them directly in one to three sentences, as a fair game master. If they point out a mistake, own it and say how it stands now. Plain talk, no story."""
+ASIDE = """The player is speaking to you outside the story. Answer them directly in one to three sentences, as a fair game master. Plain talk, no story. If they point out a real mistake, own it, say how it stands now, and put it right with a record line below your answer:
+COIN | character | +2 CC | charged twice
+ITEM | name | what it is | who has it
+GONE | person or item | what became of it
+HEAL | who | 1d4 | how
+FACT | name | what is true"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. Use the names. No commentary."""
 
-KEYS = "TIME GO PERSON NAME LEAVES ITEM GONE FACT SECRET FEELS PROMISE DONE COIN HEAL REST EVENT HEARD CHECK".split()
+KEYS = "TIME GO PERSON NAME LEAVES ITEM GONE FACT SECRET FEELS PROMISE DONE COIN HEAL REST EVENT HEARD CHECK CHOICE".split()
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join(KEYS)})\s*\|(.*)$")
 KEEP, ENOUGH = 12, 24  # lines kept word for word; summarise once this many are waiting
 PAGES = 6  # pages of the world book handed over each turn
@@ -285,13 +295,18 @@ class Scene:
             return self.actor
         return next((one for one in self.players if words & set(plain(one["name"]).split())), None)
 
-    def save(self, records: list[list[str]]) -> list[dict]:
+    def write(self, records: list[list[str]]) -> list[dict]:
         """Write the records into the world. Returns what the player should be told."""
         marks: list[dict] = []
         order = {"GO": 0, "TIME": 1, "NAME": 2, "PERSON": 3, "ITEM": 4}
         for key, *parts in sorted(records, key=lambda row: order.get(row[0], 5)):
-            if any(parts) and key != "CHECK":
+            if any(parts) and key not in ("CHECK", "CHOICE"):
                 getattr(self, "on_" + key.lower())(marks, *(parts + ["", "", ""])[:4])
+        return marks
+
+    def save(self, records: list[list[str]]) -> list[dict]:
+        """Write a passage's records, and let its time pass."""
+        marks = self.write(records)
         if not any(row[0] in ("TIME", "REST") for row in records):
             self.on_time(marks, "10 minutes")
         self.party["data"]["last"] = self.world.now

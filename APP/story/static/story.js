@@ -3,7 +3,7 @@ const HOURS = [["卯", "Rabbit", 5], ["辰", "Dragon", 7], ["巳", "Snake", 9], 
   ["酉", "Rooster", 17], ["戌", "Dog", 19], ["亥", "Pig", 21], ["子", "Rat", 23], ["丑", "Ox", 1], ["寅", "Tiger", 3]];
 const TITLES = new Set("auntie uncle clerk sergeant steward old young master mister madam lady lord captain elder brother sister inspector doctor the and house hall".split(" "));
 const wide = matchMedia("(min-width: 861px)");
-let token, home, view, tab = "you", card = null, older = [], playing = 0, atEnd = true;
+let token, home, view, tab = "you", card = null, older = [], playing = 0, held = 0, follows = true;
 
 // Small tools
 
@@ -25,9 +25,12 @@ const icon = name => {
 };
 const button = (text, onclick, className = "") => el("button", { type: "button", className, onclick }, text);
 
+async function session() { token = (await (await fetch("/api/session")).json()).token; }
+
 async function call(path, body, method = "POST") {
-  const options = body === undefined ? {} : { method, headers: { "content-type": "application/json", "x-foundry-token": token }, body: JSON.stringify(body) };
-  const answer = await fetch(`/api/story${path}`, options);
+  const ask = () => fetch(`/api/story${path}`, body === undefined ? {} : { method, headers: { "content-type": "application/json", "x-foundry-token": token }, body: JSON.stringify(body) });
+  let answer = await ask();
+  if (answer.status === 403) { await session(); answer = await ask(); } // the game was restarted after this page loaded
   const data = await answer.json().catch(() => ({}));
   if (!answer.ok) throw new Error(typeof data.detail === "string" ? data.detail : data.detail?.message || "The Factory did not accept that. Reload the page and try again.");
   return data;
@@ -121,19 +124,19 @@ async function play(player) {
   const box = el("textarea", { id: "say", rows: 1, placeholder: "What do you do?", ariaLabel: "What you do or say", enterKeyHint: "send", oninput: grow,
     onkeydown: event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); send("you"); } } });
   page.replaceChildren(
-    el("section", { className: "story", id: "story" }, el("div", { className: "scroll", id: "scroll" }, el("div", { className: "lines", id: "lines" }), el("div", { className: "now", id: "now" })),
+    el("section", { className: "story", id: "story" }, el("div", { className: "scroll", id: "scroll" }, el("div", { className: "lines", id: "lines" }), el("div", { className: "now", id: "now" }), el("div", { className: "choices", id: "choices" }), el("div", { id: "rest" })),
       el("div", { className: "act", id: "act" }, el("p", { className: "wrong", id: "wrong", role: "alert" }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
         el("div", { className: "act-row" }, button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Climb at the bell"), el("button", { className: "primary" }, "Act"))), el("div", { id: "instead", hidden: true }))),
     el("aside", { className: "side", id: "side", ariaLabel: "Character, place and journal" }));
-  const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (atEnd) scroll.scrollTop = scroll.scrollHeight; });
-  scroll.addEventListener("scroll", () => { atEnd = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 140; });
+  const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (follows) follow(); });
+  scroll.addEventListener("scroll", () => { follows = Math.abs(scroll.scrollTop - held) < 8; });
   for (const each of [scroll, ...scroll.children]) keep.observe(each);
-  show(); bottom();
+  show(); follow();
   if (wide.matches) box.focus();
   let seen = -1;
   while (mine === playing) {
     let live;
-    try { live = await call(`/lives/${player}/live?seen=${seen}`); } catch { await new Promise(done => setTimeout(done, 3000)); continue; }
+    try { live = await call(`/lives/${player}/live?seen=${seen}`); } catch { await new Promise(done => setTimeout(done, 1000)); continue; }
     if (mine !== playing) return;
     if (live.turn === seen) continue;
     const settled = seen >= 0 && !live.busy;
@@ -146,7 +149,17 @@ async function play(player) {
 
 function grow() { const box = document.querySelector("#say"); box.style.height = "auto"; box.style.height = `${box.scrollHeight + 2}px`; }
 function wrong(text) { document.querySelector("#wrong").textContent = text; }
-function bottom() { const box = document.querySelector("#scroll"); atEnd = true; box.scrollTop = box.scrollHeight; }
+
+/** Put the newest turn at the top of the view. Its text then stays still while the rest of it comes in below. */
+function follow() {
+  const box = document.querySelector("#scroll"), rest = document.querySelector("#rest"), y = one => one.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+  let start = document.querySelector("#now").firstElementChild || [...document.querySelectorAll("#lines > :is(.passage, .aside-answer)")].at(-1);
+  if (!start) return;
+  while (start.previousElementSibling?.matches(".said, .roll")) start = start.previousElementSibling;
+  rest.style.height = `${Math.max(0, y(start) - 16 + box.clientHeight - y(rest))}px`;
+  box.scrollTop = y(start) - 16;
+  held = box.scrollTop; follows = true;
+}
 
 async function send(kind, text = document.querySelector("#say").value.trim()) {
   const box = document.querySelector("#say");
@@ -155,7 +168,7 @@ async function send(kind, text = document.querySelector("#say").value.trim()) {
   if (!wide.matches) { box.blur(); lower(); } // the answer needs the room the keyboard or the sheet takes
   try {
     await call(`/lives/${view.you.id}/turn`, { text, kind });
-    box.value = ""; grow(); bottom();
+    box.value = ""; grow(); follow();
   } catch (problem) { wrong(problem.message); }
 }
 
@@ -168,7 +181,15 @@ function suggest(text) {
 
 function show() {
   document.querySelector("#lines").replaceChildren(...(view.more && !older.done ? [button("Show what came before", before, "quiet")] : []), ...drawn([...older, ...view.lines]));
-  rail(); composer(); side();
+  rail(); composer(); choices(); side();
+}
+
+/** What the game master offers after the last passage. Typing something else always works. */
+function choices() {
+  const last = view.lines.findLast(line => line.kind === "gm")?.data;
+  const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [];
+  document.querySelector("#choices").replaceChildren(...offered.map(text => button(text, () => send("you", text), "choice")));
+  document.querySelector("#say").placeholder = offered.length ? "Or do something else" : "What do you do?";
 }
 
 async function before() {
@@ -225,7 +246,7 @@ function known() {
   for (const one of view.known) {
     if (one.kind === "item" && !one.name.includes(" ")) continue; // a "blanket" in the prose is rarely that blanket
     names.set(one.name, one.id);
-    if (one.kind === "person") for (const part of one.name.split(" ")) if (part.length > 2 && !TITLES.has(part.toLowerCase())) parts.set(part, parts.has(part) ? 0 : one.id);
+    if (one.kind === "person" && !/(^| )\p{Ll}/u.test(one.name)) for (const part of one.name.split(" ")) if (part.length > 2 && !TITLES.has(part.toLowerCase())) parts.set(part, parts.has(part) ? 0 : one.id);
   }
   for (const [part, id] of parts) if (id && !names.has(part)) names.set(part, id);
   return view.names = names;
@@ -238,7 +259,10 @@ function now(live) {
     inside.push(...live.rolls.map(rolled));
     inside.push(live.text ? passage(live.text) : el("p", { className: "thinking" }, live.kind === "open" ? "The game master is setting the scene" : live.rolls.length ? "The game master is seeing it through" : "The game master is deciding"));
   }
-  document.querySelector("#now").replaceChildren(...inside);
+  const box = document.querySelector("#scroll"), turn = document.querySelector("#now");
+  if (live.busy && !turn.firstElementChild && box.scrollHeight - box.scrollTop - box.clientHeight < 140) follows = true; // a new turn, and nobody is reading further up
+  turn.replaceChildren(...inside);
+  document.querySelector("#choices").hidden = Boolean(live.busy);
   for (const each of document.querySelectorAll("#composer button, #instead button")) each.disabled = Boolean(live.busy);
 }
 
@@ -359,7 +383,7 @@ async function route() {
   home = await call("");
   threshold();
 }
-token = (await (await fetch("/api/session")).json()).token;
+await session();
 addEventListener("popstate", () => document.body.classList.remove("side-open"));
 addEventListener("hashchange", route);
 showMasters();
