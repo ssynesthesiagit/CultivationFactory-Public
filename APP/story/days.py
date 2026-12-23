@@ -12,7 +12,7 @@ from pathlib import Path
 import random
 import re
 
-from . import book, mind, mortal, spirits
+from . import book, mind, mortal, spirits, treasures
 from .world import DAY, HOUR, World, plain
 
 SEASON = 15  # days
@@ -64,6 +64,7 @@ def go_on(world: World, land: dict, embed) -> None:
     with world.saving():
         for one in new:
             world.change(one["id"], data=one["data"])
+            treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], mind.level(one), one["id"], one["region"])
         signs = world.things("kind='player'")  # what is secretly true waits for somebody to see it
         for day in since:
             if signs:

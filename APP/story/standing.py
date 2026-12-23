@@ -8,10 +8,11 @@ settled. The game master gets one line of that at a time and writes what happens
 from __future__ import annotations
 
 from functools import lru_cache
+import json
 import random
 import re
 
-from . import arts, dao, mind, mortal, realm, trial
+from . import arts, dao, mind, mortal, realm, treasures, trial
 from .world import DAY, HOUR, clock_label
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -21,15 +22,15 @@ TOP = 9  # the next level is the Core Formation Realm, and nobody has written do
 HUNTED = 60  # one in so many free turns, for every point of heat, brings somebody who hunts those without papers
 
 KINDS = {
-    "disciple": {"unit": "merit", "pay": {1: 3, 2: 5, 3: 9}, "costs": {"pill": 12, "reading": 4, "chamber": 8},
+    "disciple": {"offers": "ON THE DUTY BOARD at the {at}, and there are no other duties today", "unit": "merit", "pay": {1: 3, 2: 5, 3: 9}, "costs": {"pill": 12, "reading": 4, "chamber": 8},
                  "took": "has taken a duty from the board", "along": "is sent along",
                  "won": "the way back to the {at}, where {clerk} asks one dry question and writes down {pay}. If {name} left it undone, {clerk} writes nothing",
                  "lost": "the way back to the {at}, where {clerk} asks one dry question and writes nothing"},
-    "sectless": {"unit": "GT", "pay": {1: 8, 2: 20, 3: 45}, "costs": {"pill": 50, "reading": 5, "chamber": 20},
+    "sectless": {"offers": "JOBS THAT {clerk} HAS at {at}, and there are no others today", "unit": "GT", "pay": {1: 8, 2: 20, 3: 45}, "costs": {"pill": 50, "reading": 5, "chamber": 20},
                  "took": "has taken a job from {clerk}", "along": "comes along for a share of their own",
                  "won": "the way back to {at}, where {clerk} asks one dry question and counts out {pay}. If {name} left it undone, {clerk} pays nothing",
                  "lost": "the way back to {at}, where {clerk} asks one dry question and pays nothing"},
-    "refused": {"took": "will try this way to qi, now that the sect has turned them away", "along": "is the one who knows it",
+    "refused": {"offers": "OTHER WAYS TO QI THAT PEOPLE AT {at} KNOW OF, and nobody there has heard of any more", "took": "will try this way to qi, now that the sect has turned them away", "along": "is the one who knows it",
                 "won": "the body opens. For the first time a heat in {name} moves when told; it hurts, and nobody could mistake it. If {name} left it undone, the body stays shut instead, and this way closes for good",
                 "lost": "the body stays shut, and this way closes for {name} for good"},
 }
@@ -38,8 +39,19 @@ PARTS = (
     "This passage lets it come out, close and concrete, and it wants something of {name} that costs them whichever way they go.",
     "This passage brings it to a head. {mate} has a will of their own, and they {how}. Stop at the moment before {name} decides.",
     "This passage settles it: what comes of what {name} does now, for whoever is in it. Stop there; you will be asked for the rest.")
+FIND = " In the middle of it something comes to light that nobody has written down yet, and {mate} sees it too. Show it up close and call it by its name: {what}"
 THEN = "Now the end of it, 60 words at most: {end}."
 SCHOOL = " From now on they belong to a school, {name}: {about} Show who or what brought them to it. {comes}"
+TAKES = """You read what a player says their character does and answer one question: which of these things does the character take on or buy by it? NOTHING if they only ask about it, look at it, think about it, steal it, or do something else.
+
+""" + "\n\n".join(f"The things: {things}\nWhat they do: {does}\nAnswer: {answer}" for things, does, answer in (
+    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I tell the clerk I'll count the lamps", "Count the lamps on Reed Street"),
+    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I ask what happened to the widow", "NOTHING"),
+    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I put the money down and take the vane", "Copper Weather Vane"),
+    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I sign for the night with the widow", "Sit with the widow until morning"),
+    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I walk to Reed Street to look at the lamps", "NOTHING"),
+    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I ask who bought the last weather vane", "NOTHING"),
+    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I slip the vane up my sleeve while nobody looks", "NOTHING")))
 RECORDS = """{name} was in the middle of this: {title}. Only if {name} gave it up, ran off from it or betrayed it, one more line:
 LEFT | why"""
 
@@ -76,6 +88,31 @@ def board(scene) -> list[dict]:
     return [one for one in every if one["title"] not in data.get("served", []) and (not one["who"] or not world.named(one["who"], "person")["state"])][:3]
 
 
+def offers(scene) -> str:
+    """What is given out and sold where the character is, for the game master, whose people speak of these and of no others."""
+    if not (kind := of(scene)) or not home(scene) or scene.actor["data"].get("errand"):
+        return ""
+    rows = [f"- {one['title']} ({one['place']}{', ' * ('pay' in kind) + _worth(kind, one)}): {one['about']}" for one in board(scene)]
+    if "unit" in kind:
+        rows.append("For sale there this week: " + ", ".join(f"{one['name']} ({one['cost']} {kind['unit']})" for one in shelf(scene)))
+    return kind["offers"].format(**kind) + "\n" + "\n".join(rows)
+
+
+def meant(scene, words: str, ask) -> tuple[str, str] | None:
+    """The errand that the player's own words take on, or what they buy: the kind of turn it is, and its name. Told as a story alone, nothing would come of it."""
+    kind = of(scene)
+    if not kind or not home(scene) or scene.actor["data"].get("errand"):
+        return None
+    every = {one["title"]: ("errand", f"{one['title']} {one['place']} duty job errand") for one in board(scene)}
+    if "unit" in kind:
+        every |= {one["name"]: ("buy", f"{one['name']} buy") for one in shelf(scene) if one["cost"] <= _has(scene)}
+    said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and"}
+    if not any(said & set(re.findall(r"\w+", names.lower())) for _, names in every.values()):
+        return None
+    name = ask(TAKES, f"The things: {'; '.join(every)}\nWhat they do: {words}\nAnswer:", "root ::= " + " | ".join(json.dumps(one, ensure_ascii=False) for one in ("NOTHING", *every)))
+    return (every[name][0], name) if name in every else None
+
+
 # An errand
 
 def take(scene, marks: list[dict], title: str) -> str:
@@ -93,6 +130,7 @@ def take(scene, marks: list[dict], title: str) -> str:
     one["data"]["served"] = [*one["data"].get("served", []), title][-len(every) // (2 if "pay" in kind else 1):]
     scene.on_go(marks, errand["place"])
     world.change(mate["id"], place=scene.place["id"])
+    one["data"]["errand"]["find"] = treasures.perhaps(world, treasures.FOUND[errand["danger"]], one["body"]["level"], scene.place["id"], scene.land["key"])
     pay = f" It pays {_worth(kind, errand)}." if "pay" in kind else ""
     return (f"({one['name']} {kind['took'].format(**kind)}: {title}. {errand['about']} {mate['name']} {kind['along']}.{pay} It is {clock_label(world.now)}. Write how the two of them come to "
             f"{errand['place']} and begin, what it is like, and at the end the first small sign that something is wrong. What is wrong, known to you alone: {wrong})")
@@ -105,7 +143,11 @@ def now(scene) -> str:
         return _hunted(scene)
     mate = world.thing(on["mate"])
     how = mind.HOW[mind.does(mate, mortal.chance.choice(mind.PRESSED), world.bond(mate["id"], one["id"]))]
-    return "(" + (FRAME + PARTS[on["part"] - 1]).format(**on | {"name": one["name"], "mate": mate["name"], "about": _open(scene)[on["title"]]["about"], "how": how}) + ")"
+    find = FIND if on["part"] == 2 and on.get("find") and treasures.unknown(scene, [there := world.thing(on["find"])]) else ""
+    if find:  # it is where they are by now
+        with world.saving():
+            world.change(there["id"], holder=scene.place["id"])
+    return "(" + (FRAME + PARTS[on["part"] - 1] + find).format(**on | {"name": one["name"], "mate": mate["name"], "about": _open(scene)[on["title"]]["about"], "how": how, "what": find and treasures.told([there])}) + ")"
 
 
 def then(scene, rolls: list[dict]) -> str:
@@ -146,10 +188,11 @@ def after(scene, called: list[list[str]], stumbles: int) -> list[dict]:
     data, on = one["data"], one["data"]["errand"]
     on["part"] += 1
     on["failed"] += stumbles
+    errand = _open(scene)[on["title"]]
+    world.set("clock", max(world.now, on["until"] - errand["hours"] * HOUR * (PASSAGES - on["part"]) // PASSAGES))  # a quarter of its time for each
     left = any(row[0] == "LEFT" for row in called)
     if on["part"] < PASSAGES and not left and one["state"] != "dead":
         return marks
-    errand = _open(scene)[on["title"]]
     del data["errand"]
     world.change(on["mate"], place=on["from"])
     if one["state"] == "dead":
@@ -175,6 +218,12 @@ def after(scene, called: list[list[str]], stumbles: int) -> list[dict]:
 
 # What merit and money buy
 
+def _has(scene) -> int:
+    """What the character can pay with here."""
+    data, unit = scene.actor["data"], of(scene).get("unit")
+    return 0 if not unit else data.get("merit", 0) if unit == "merit" else data["coin"] // mortal.COINS[unit]
+
+
 def pay(scene, marks: list[dict], amount: int, what: str) -> None:
     """Merit for a disciple, coin for anybody else; what they pay is below 0."""
     kind = of(scene)
@@ -189,6 +238,36 @@ def swallow(scene, marks: list[dict]) -> str:
     scene.on_time(marks, "2 hours")
     return (f"({one['name']} bought a cultivation pill at {kind['at']} for {kind['costs']['pill']} {kind['unit']}, found a quiet corner, swallowed it and sat with it for two hours. It is {clock_label(scene.world.now)}. "
             f"Write what it tastes of, what it does in the body, in the image of {way['nature']}, and who has been watching.)")
+
+
+def shelf(scene) -> list[dict]:
+    """What else is for sale this week: something to use up, a wonder and a weapon, each until it is sold. Gold taels are the price, and a merit is worth four."""
+    kind, world, unit = of(scene), scene.world, 4 if of(scene)["unit"] == "merit" else 1
+    week = random.Random(f"{world.reign} {kind['at']} {world.now // DAY // 7}")
+    every, there = [treasures.draw(week, scene.actor["body"]["level"], each) for each in treasures.KINDS], treasures.there(world)
+    every[0]["data"]["uses"] = 1  # sold one by one
+    return [{**each, "cost": each["worth"] // unit} for each in every if "uses" in each["data"] or each["name"] not in there]
+
+
+def shelved(scene, name: str) -> dict | None:
+    """What stands on the shelf where the character is, by its name, for whoever takes it without paying."""
+    kind = of(scene)
+    return next((one for one in shelf(scene) if one["name"].lower() == name.lower()), None) if kind and "unit" in kind and home(scene) else None
+
+
+def buy(scene, marks: list[dict], name: str) -> str:
+    """One of the things on the shelf."""
+    world, one, kind = scene.world, scene.actor, of(scene)
+    this = next(each for each in shelf(scene) if each["name"] == name)
+    pay(scene, marks, -this["cost"], name)
+    if held := next((item for item in scene.items(one["id"]) if item["name"] == name), None):
+        world.change(held["id"], data={**held["data"], "uses": held["data"]["uses"] + 1})
+    else:
+        world.learns([one["id"]], treasures.lay(world, this, one["id"], scene.land["key"]))
+    marks.append({"type": "got", "text": f"{one['name']} now carries: {name}"})
+    scene.on_time(marks, "20 minutes")
+    return (f"({one['name']} has bought this at {kind['at']} for {this['cost']} {kind['unit']}, and has it now: {name}. {this['about']} It is {clock_label(world.now)}. "
+            f"Write how it changes hands, whose it was before, what it looks like up close, and who has seen that {one['name']} can pay for such a thing.)")
 
 
 def study(scene, marks: list[dict], question: str, meaning) -> str:
@@ -304,8 +383,10 @@ def view(scene) -> dict | None:
     one, data, level = scene.actor, scene.actor["data"], scene.actor["body"]["level"]
     on, here, unit, able = data.get("errand"), home(scene), kind.get("unit"), ripe(one)
     shown = lambda errand: {key: errand[key] for key in ("title", "about", "place", "hours", "danger", "who")} | {"pay": _worth(kind, errand)}
+    has = _has(scene)
     return {"kind": data["trial"], "at": kind["at"], "home": here, "merit": data.get("merit", 0), "heat": data.get("heat", 0), "light": data.get("light", []), "ripe": able and ({"gate": mortal.REALMS[(level + 1) // 5]} if mortal.gate(level) and "open" not in data else scene.world.bodies.ahead(one)),
             "attained": data.get("attained", 0), "needed": thresholds()[level] if 0 < level < TOP else 0,
             "errand": on and {"title": on["title"], "about": _open(scene)[on["title"]]["about"], "mate": scene.world.thing(on["mate"])["name"]},
             "board": [shown(errand) for errand in board(scene)] if here and not on else [], "books": kind.get("books"), "chamber": kind.get("chamber"),
-            "costs": {what: {"text": f"{cost} {unit}", "can": (data.get("merit", 0) if unit == "merit" else data["coin"] // mortal.COINS[unit]) >= cost} for what, cost in kind.get("costs", {}).items()}}
+            "costs": {what: {"text": f"{cost} {unit}", "can": has >= cost} for what, cost in kind.get("costs", {}).items()},
+            "shelf": [{"name": each["name"], "text": treasures.text(each), "cost": {"text": f"{each['cost']} {unit}", "can": has >= each["cost"]}} for each in shelf(scene)] if here and unit else []}

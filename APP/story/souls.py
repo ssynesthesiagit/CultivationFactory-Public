@@ -83,7 +83,7 @@ def page(scene) -> str:
     rest = [told and "How it went toward the end: " + told["text"],
             "What it is remembered for: " + " ".join(event["text"] for event in world.remembers(old, 5)),
             close and "Who mattered in it: " + "; ".join(f"{one['name']} ({one['state'] or 'at ' + (one['at'] or 'a place nobody knows')}), {mortal.signed(one['score'])}: {one['why']}" for one in close) + ".",
-            "".join(f" Hidden for this life in {left['place']}, {left['about']}: {left['things']}." for left in hidden(scene))]
+            "".join(f" Hidden for this life in {left['place']}, {left['about']}: {left['things']}.{'' if left['here'] else ' That is somewhere else, and none of it can be found where they are now.'}" for left in hidden(scene))]
     return ABOUT.format(**words(scene), rest=" ".join(each for each in rest if each))
 
 
@@ -122,9 +122,9 @@ def hide(scene, marks: list[dict], chosen: str) -> str:
     return f"({one['name']} hides this in {place['name']}, {where}, for a life that has not begun yet: {put}. It takes an hour, and nobody sees it. Write how it is done, what the hands remember of each thing, and how the place looks as if nothing had happened.)"
 
 
-def reached(scene, does: str, ask) -> dict | None:
-    """What was hidden here, if the player's own words reach for it. Told as a story alone, the things would be found and stay hidden as well."""
-    return next((left for left in hidden(scene) if left["here"] and "YES" in ask(JUDGE, f"The spot: {left['about']}\nWhat they do: {does}\nAnswer:", SHAPE)), None)
+def reached(scene, does: str, ask) -> tuple[str, str] | None:
+    """What was hidden here, as the kind of turn that takes it back, if the player's own words reach for it. Told as a story alone, the things would be found and stay hidden as well."""
+    return next((("unearth", left["id"]) for left in hidden(scene) if left["here"] and "YES" in ask(JUDGE, f"The spot: {left['about']}\nWhat they do: {does}\nAnswer:", SHAPE)), None)
 
 
 def unearth(scene, marks: list[dict], which: str) -> str:

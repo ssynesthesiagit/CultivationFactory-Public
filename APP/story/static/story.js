@@ -494,7 +494,7 @@ const STANDING = {
     with: mate => `${mate} knows the way. Walk away from it or fail two rolls, and it is closed to you for good.` } };
 const HEAT = [[0, "Nobody is looking for you."], [1, "There is talk about you."], [6, "People are asking for you by name."], [14, "You are hunted."]];
 function standing() {
-  const { kind, merit, heat, attained, needed, ripe, home, errand, board, costs, light, books, chamber } = view.standing, { level, purse } = view.you, words = STANDING[kind];
+  const { kind, merit, heat, attained, needed, ripe, home, errand, board, costs, shelf, light, books, chamber } = view.standing, { level, purse } = view.you, words = STANDING[kind];
   const free = home && !errand && !view.you.storm && !document.querySelector("#composer").hidden;
   const bought = (text, { can, text: price }, act) => { const one = button(`${text}, ${price}`, act); one.disabled = !can; return one; };
   const reach = ripe && free && !ripe.gate && reaching(ripe), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
@@ -514,7 +514,8 @@ function standing() {
   free && costs.pill ? el("section", { className: "group" }, el("h3", {}, words.buys),
     el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("study", question.value.trim()); } }, el("label", { htmlFor: "question" }, `Two hours in ${books.replace(/^(The )?/, "the ")}, to find out`), question,
       el("button", { disabled: !costs.reading.can }, `Read, ${costs.reading.text}`)),
-    needed ? el("div", { className: "entry" }, el("p", {}, "A cultivation pill, for 50 attainment"), bought("Swallow one", costs.pill, () => send("pill", ""))) : null) : null];
+    needed ? el("div", { className: "entry" }, el("p", {}, "A cultivation pill, for 50 attainment"), bought("Swallow one", costs.pill, () => send("pill", ""))) : null) : null,
+  free && shelf.length ? group("On the shelf this week", shelf.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), ...lines(one.text), bought("Buy it", one.cost, () => send("buy", one.name))))) : null];
 }
 
 /** What the next level lets the character choose: an art, and at some levels a school of their path, or an insight or a higher score. */
@@ -526,8 +527,11 @@ function reaching({ arts, schools, scores, insights }) {
   return { all: [art, school, more, which], text: () => [art.chosen, school.chosen, ...which.chosen ? [more.chosen, which.chosen] : ["", more.chosen]].join(" | ") };
 }
 
+const lines = text => text.split("\n").filter(Boolean).map(line => el("p", {}, line));
 /** What the character can do with qi, and what they can practise. */
 const art = (one, ...acts) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name), one.cost ? ` ${one.cost} ${view.arts.pool.name}` : ""), el("p", {}, one.text), ...acts));
+const treasure = (one, idle) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure),
+  el("div", { className: "act-row" }, idle || view.standing?.errand ? button("Use it", () => suggest(`I use the ${one.name} `)) : null, button("More", () => open(one.id)))));
 function arts(idle) {
   const { known, practice, open, insights, method, foundation } = view.arts;
   return [group("What you can do", known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),
@@ -562,7 +566,8 @@ function you() {
   idle ? el("div", { className: "act-row" }, button("Rest an hour", () => send("rest", "")), button("Sleep", () => send("sleep", ""))) : null,
   ...view.arts ? arts(idle) : [],
   el("p", {}, el("strong", {}, one.purse), " in the purse"),
-  group("Carrying", one.items.map(item => row(item)), "Nothing."),
+  group("Treasures", one.items.filter(item => item.treasure).map(item => treasure(item, idle))),
+  group("Carrying", one.items.filter(item => !item.treasure).map(item => row(item)), "Nothing."),
   ...idle && view.standing?.needed > view.standing?.attained ? view.soul.tablets.map(tablet => el("section", { className: "group" }, el("h3", {}, tablet.name),
     el("p", {}, `Reading ${tablet.part} takes ten hours and brings ${tablet.dice} attainment. What goes beyond your next level is lost.`), button("Read it", () => send("tablet", String(tablet.id))))) : [],
   ...idle && view.soul.leaves ? [leaving()] : [],
@@ -609,7 +614,7 @@ function about(one) {
   const mine = view.you.items.some(item => item.id === one.id);
   const list = (title, rows) => rows.length ? el("section", { className: "group" }, el("h3", {}, title), el("ul", { className: "plain" }, rows.map(text => el("li", {}, text)))) : null;
   return [el("button", { type: "button", className: "quiet back", onclick: () => { card = null; side(); } }, icon("back"), "Back"),
-    el("h2", {}, one.name), el("p", {}, one.about || "You know little of this yet."),
+    el("h2", {}, one.label || one.name), ...lines(one.treasure || one.about || "You know little of this yet."),
     el("p", { className: "muted" }, one.state ? `${one.state[0].toUpperCase()}${one.state.slice(1)}.` : mine ? "You carry it." : where(one) && `${where(one)}.`),
     one.bond && toward(one.bond) ? el("p", {}, `${toward(one.bond)}: ${one.bond.why}.`) : null,
     el("div", { className: "act-row" },

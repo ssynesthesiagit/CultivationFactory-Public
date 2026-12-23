@@ -12,6 +12,7 @@ import re
 from combat import table_advance, table_foundation, table_levelup
 from combat.gate5_service import FACTORY_ACTOR_PREFIX
 from factory_authoring import path_access
+from factory_authoring.owner_items import OwnerItemStore
 from non_aspect_authority import foundation_mechanics
 from path_keys import sheet_key
 from . import arts, dao, fight, mortal, standing
@@ -31,7 +32,7 @@ def _foundation(key: str) -> dict:
 
 class Bodies:
     def __init__(self, state, tabletop):
-        self.state, self.table = state, tabletop
+        self.state, self.table, self.owned = state, tabletop, OwnerItemStore(tabletop.combat.userdata_root / "owner_items")
 
     def _sheet(self, project: str) -> dict:
         return self.state.combat._factory_owner_sheet(project)
@@ -111,6 +112,15 @@ class Bodies:
         if project := one["data"].get("project"):
             self.state.character_library_archives.archive(project)
             self.state.project_deletion_queue.request(project, requested_by="story", confirmation=project)
+
+    def bears(self, one: dict, treasures: list[dict]) -> None:
+        """The weapons and wonders that they carry are on their sheet, and those they no longer have are off it."""
+        project, on = one["data"]["project"], one["data"].setdefault("bears", {})
+        has = {str(item["id"]): item["data"]["treasure"] for item in treasures if "uses" not in item["data"]}
+        for item in on.keys() - has.keys():
+            self.owned.remove(project, on.pop(item))
+        for item in has.keys() - on.keys():
+            on[item] = self.owned.give(project, has[item])["item_uid"]
 
     # Growing
 

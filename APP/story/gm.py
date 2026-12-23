@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, book, days, fight, mind, mortal, souls
+from . import arts, book, days, fight, mind, mortal, souls, standing, treasures
 from .world import DAY, HOUR, World, clock_label, named, plain
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -266,15 +266,17 @@ class Scene:
         return "\n\n".join([*parts, "THE STORY SO FAR", *(recent or ["(This is the opening.)"])])
 
     def sheet(self, one: dict) -> str:
-        data, has = one["data"], one["body"]
+        data, has, things = one["data"], one["body"], self.items(one["id"])
         scores = " ".join(f"{key} {mortal.signed(mortal.mod(score))}" for key, score in has["scores"].items())
         belongs = f"woken without a sect ({data['way']}), an untaxed root with no papers for it" if "way" in data else f"{data.get('merit', 0)} merit in the sect's ledger"
-        standing = (f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}; {belongs}" if has["level"] else "a mortal without qi")
-        lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, {standing}. "
+        stands = (f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}; {belongs}" if has["level"] else "a mortal without qi")
+        lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, {stands}. "
                  f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
                  f"From {data['home']}. {data['reason']}",
                  f"Insight, {data['insight']['name']}: {data['insight']['text']}",
-                 f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in self.items(one["id"]))]
+                 f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
+        if rare := treasures.among(things):
+            lines.append("Treasures, which do what is said here and nothing more; if one gives Advantage on something, a CHECK for that is at advantage: " + treasures.told(rare))
         if has["pool"]:
             lines += arts.sheet(one)
         if data.get("dao"):
@@ -299,7 +301,7 @@ class Scene:
         for bond in world.rows("SELECT b.*, t.name FROM bond b JOIN thing t ON t.id=b.toward WHERE person=? AND (t.kind='person' OR t.id IN (SELECT value FROM json_each(?))) ORDER BY t.kind='player' DESC, abs(score) DESC LIMIT 4", one["id"], str(self.ids)):
             text += f" Toward {bond['name']} {mortal.signed(bond['score'])}: {bond['why']}."
         if held := self.items(one["id"]):
-            text += " Has " + ", ".join(item["name"] for item in held) + "."
+            text += " Has " + ", ".join(item["name"] + (f" (a treasure: {item['about']})" if "treasure" in item["data"] else "") for item in held) + "."
         if older := one["data"].get("older"):
             text += " Their life so far, which only you know: " + " ".join(older)
         if past := world.remembers(one["id"]):
@@ -342,9 +344,11 @@ class Scene:
         people.sort(key=lambda one: not named(one["name"], spoken))
         talked = [one["name"] for one in people if named(one["name"], spoken)]
         lying = self.world.things("kind='item' AND holder=? AND state='' ORDER BY id DESC LIMIT 12", place["id"])
+        hidden = treasures.unknown(self, treasures.among(lying))
         shown = {one["id"] for one in people} | {place["id"], *self.ids}
         out.append("HERE\n" + ("\n".join(self.person(one, number < 5) for number, one in enumerate(people[:12])) or "- nobody known by name")
-                   + (("\nLying here: " + ", ".join(item["name"] for item in lying)) if lying else ""))
+                   + (("\nLying here: " + ", ".join(item["name"] for item in lying if item not in hidden)) if len(lying) > len(hidden) else "")
+                   + ("\nHidden here, and known to you alone until you are told that it is found: " + treasures.told(hidden) if hidden else ""))
         if dead := [one for one in world.things("kind='person' AND state='dead'") if named(one["name"], spoken)]:
             shown |= {one["id"] for one in dead}
             out.append("DEAD, and nobody meets them any more\n" + "\n".join(f"- {one['name']}: {one['about']} {' '.join(world.notes(one['id'], 'change', 1))}" for one in dead))
@@ -353,6 +357,8 @@ class Scene:
         out.append("NEARBY\n" + "\n".join(
             f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in found)})" if (found := world.things(
                 "kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in near))
+        if offers := standing.offers(self):
+            out.append(offers)
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -364,8 +370,8 @@ class Scene:
         if news := world.news(self.actor):
             out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits, and record HEARD with its number.\n"
                        + "\n".join(f"- {row['id']}: {row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
-        standing = self.land["standing"].get(self.actor["data"]["trial"], {}).get("page")
-        sure = [book.ref(self.books[-1], name) for name in (place["name"], *talked[:2], standing) if name] + [book.ref("everywhere", "Reincarnation")] * reborn
+        life = self.land["standing"].get(self.actor["data"]["trial"], {}).get("page")
+        sure = [book.ref(self.books[-1], name) for name in (place["name"], *talked[:2], life) if name] + [book.ref("everywhere", "Reincarnation")] * reborn
         self.shown = shown, self.pages([*sure, *world.recall(self.last, meaning, self.books)], PAGES)
         out.append("FROM THE WORLD BOOK: what is true in this land. The records above outrank it. Use what the moment calls for, in your own words. "
                    "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows.\n" + "\n".join(self.shown[1].values()))
@@ -469,6 +475,9 @@ class Scene:
 
     def keep(self) -> None:
         """Write the characters and the party back as they stand now."""
+        for one in self.players:
+            if "project" in one["data"]:
+                self.world.bodies.bears(one, treasures.among(self.items(one["id"])))
         for one in (*self.players, self.party):
             self.world.change(one["id"], data=one["data"], place=self.place["id"])
 
@@ -492,6 +501,7 @@ class Scene:
                 parent = world.thing(world.add("place", inside, region=self.party["region"]))
             parent_id = parent["id"] if parent else world.town(self.place["id"])
             found = world.thing(world.add("place", name, about, place=parent_id, region=self.party["region"]))
+            treasures.perhaps(world, treasures.LIES, self.actor["body"]["level"], found["id"], self.party["region"])
         elif about and not found["about"]:
             world.change(found["id"], about=about)
         if found["id"] != self.place["id"]:
@@ -566,7 +576,8 @@ class Scene:
         world, holder = self.world, self._holder(who)
         found = self._item(name)
         if not found:
-            found = world.thing(world.add("item", name, about, holder=holder["id"], region=self.party["region"]))
+            real = standing.shelved(self, name)
+            found = world.thing(treasures.lay(world, real, holder["id"], self.party["region"]) if real else world.add("item", name, about, holder=holder["id"], region=self.party["region"]))
         elif found["holder"] == holder["id"]:
             return
         else:
@@ -582,13 +593,15 @@ class Scene:
         if self._who(name):
             return  # a player character dies only by the dice
         found = world.named(name, "person", near=self.place["id"]) or self._item(name)
-        if found:
+        if found and "uses" not in found["data"]:  # those the game counts by itself
             dead = found["kind"] == "person" and re.search(r"dead|died|kill|slain|drown|execut", why.lower())
             world.change(found["id"], why or "gone", state="dead" if dead else "gone")
             if dead or found["holder"] in self.ids:
                 marks.append({"type": "gone", "text": f"{found['name']}: {why or 'gone'}"})
             if dead:
                 world.bodies.end(found)
+                for item in self.items(found["id"]):  # what they had is there for whoever takes it
+                    world.change(item["id"], f"{found['name']} died with it", holder=self.place["id"])
 
     def on_fight(self, marks, who, kind="", *_) -> None:
         if kind:

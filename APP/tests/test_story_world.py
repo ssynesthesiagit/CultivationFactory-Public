@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, mind, models, mortal, realm, routes, souls, standing, table, trial
+from story import arts, book, dao, days, fight, gm, mind, models, mortal, realm, routes, souls, standing, table, treasures, trial
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -17,7 +17,7 @@ class Sheets:
     HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "", "art": "AIR_BASE_WIND_LASH", "arts": dict.fromkeys(dao.PATHS, ARTS)}
 
     def __init__(self):
-        self.kept, self.rose, self.fights = {}, [], []
+        self.kept, self.rose, self.fights, self.borne = {}, [], [], {}
 
     def offer(self, background, ways):
         return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "homes": ["HOME"]} for path in dao.aspects()[way]["paths"]} for way in ways}}
@@ -47,6 +47,9 @@ class Sheets:
 
     def end(self, one):
         self.kept.pop(one["data"].get("project"), None)
+
+    def bears(self, one, items):
+        self.borne[one["name"]] = [item["name"] for item in items if "uses" not in item["data"]]
 
     # Fights: how the next one goes is set by the test
 
@@ -80,9 +83,13 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal")):
+        for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"),
+                                       (treasures.SEARCHES, "YES", "NO"), (treasures.USED, "YES", "NO"), (treasures.WHOSE, "YOU", "NOBODY")):
             if system == judge and coming != said:
                 return otherwise
+        if system == standing.TAKES:  # whoever names it takes it
+            things, does = talk[-1].split("\n")[:2]
+            return next((one for one in things.removeprefix("The things: ").split("; ") if one in does), "NOTHING")
         if "\nFACES |" in talk[-1] and coming not in ("BEGAN", "PAST", "FACES"):
             raise OSError
         prompts.append("\n".join(talk))
@@ -390,7 +397,8 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     assert (seen["standing"]["merit"], seen["standing"]["attained"], seen["standing"]["errand"]) == (merit, 20, None) and duty["title"] not in str(seen["standing"]["board"])
     seen = play.act(who, "Gu smiles.", "TIME | 1 minute\nMERIT | you | -2 | what Gu calls a lesson")
     assert seen["standing"]["merit"] == merit - 2
-    play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=seen["standing"]["board"][0]["title"])
+    assert (duty := seen["standing"]["board"][0]["title"]) in play.asked[-2]  # the game master knows what is on the board
+    assert play.act(who, "The way there.", "TIME | 1 hour", text=f"I sign for this one: {duty}.")["standing"]["errand"]["title"] == duty
     seen = play.act(who, "You turn back.", "TIME | 1 hour\nLEFT | went home")
     assert seen["standing"]["merit"] == merit - 2 and not seen["standing"]["errand"]
 
@@ -579,6 +587,32 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert sheets.fights[-1] == ("Kuang Ren", 2, "YARD", False) and "is gone with it" in play.asked[-2]
     me = world.thing(who["player"])["data"]
     assert me["coin"] == 0 and me["dying"] == {"good": 0, "bad": 0}
+
+
+def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    who, world = disciple(play, merit=60, hurt=5)
+    pill = {"name": "Nine-Breath Recovery Pill", "about": "It closes wounds.", "data": {"treasure": {"kind": "consumable", "item_name": "Nine-Breath Recovery Pill"}, "uses": 2}}
+    has = lambda seen: [one["label"] for one in seen["you"]["items"] if "treasure" in one]
+    with world.saving():
+        treasures.lay(world, pill, world.thing(who["player"])["place"], "empire")
+    seen = play.act(who, "A mat.", "TIME | 1 minute")
+    assert "Hidden here" in play.asked[-2] and pill["name"] not in str(seen)
+    seen = play.act(who, "YES", "Under the third mat lies a Nine-Breath Recovery Pill.", "TIME | 1 minute", "YOU", text="I look under the mats.")
+    assert "searches and finds it" in play.asked[-3] and has(seen) == ["Nine-Breath Recovery Pill (2 left)"]
+    swallow = lambda: play.act(who, "YES", "It is bitter.", "TIME | 1 minute\nHEAL | you | 1d1 | the pill\nGONE | recovery pill | swallowed", text="I swallow one of the pills.")
+    seen = swallow()
+    assert has(seen) == ["Nine-Breath Recovery Pill (1 left)"] and "It gives back" in play.asked[-2] and seen["you"]["hurt"] <= 1  # the game counts both, and once
+    assert not has(swallow())
+    wonder, blade = seen["standing"]["shelf"][1:]
+    seen = play.act(who, "It is cold.", "TIME | 1 minute\nMERIT | you | -50 | a blade", text=f"I pay for the {blade['name']}.")
+    assert blade["cost"] == {"text": "50 merit", "can": True} and seen["standing"]["merit"] == 10
+    assert world.bodies.borne[seen["you"]["name"]] == has(seen) == [blade["name"]] and blade["name"] not in str(seen["standing"]["shelf"])
+    seen = play.act(who, "He has it.", "TIME | 1 minute\nPERSON | Old Hu | a porter, sixty | | here\nITEM | " + blade["name"] + " | | Old Hu", text="I give Old Hu the blade.")  # what is given away is off the sheet
+    assert world.bodies.borne[seen["you"]["name"]] == has(seen) == []
+    assert has(play.act(who, "Nobody saw.", f"TIME | 1 minute\nITEM | {wonder['name']} | from the shelf | you", text="I slip it up my sleeve.")) == [wonder["name"]]
+    seen = play.act(who, "He drops.", "TIME | 1 minute\nGONE | Old Hu | killed by a falling beam")
+    assert next(one["at"] for one in seen["known"] if one["name"] == blade["name"]) == seen["place"]["name"]
 
 
 def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch):
