@@ -12,6 +12,8 @@ def play(tmp_path, monkeypatch):
     def ask(model, system, talk, on_text=None, **_):
         prompts.append(talk[-1] if len(talk) == 1 else talk[0])
         answer = script.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
         if on_text:
             on_text(answer)
         return answer
@@ -69,6 +71,8 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
     who = play.born()
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 1 if high == 20 else high)
     call = "CHECK | Athletics | 13 | the jump | plain | 2d6"
+    seen = play.act(who, call.replace("2d6", "9d6"), OSError())  # the game master falls silent after a killing roll
+    assert seen["you"]["state"] != "dead" and seen["you"]["hp"] == seen["you"]["max_hp"]
     seen = play.act(who, call, f"{call}\n\nYou fall.", "TIME | 1 minute")
     assert seen["you"]["hp"] == 0 and "You fall." in [line["text"] for line in seen["lines"]]
     if seen["you"]["state"] != "dead":  # a tough mortal bleeds first: two rolls of 1 are four failures

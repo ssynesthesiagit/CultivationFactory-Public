@@ -113,6 +113,8 @@ class Table:
                         self._line(party_id, kind, player_id, text)
                     for roll in rolls:
                         self._line(party_id, "roll", player_id, roll["text"], roll)
+                        if roll["left"] == "dead":
+                            scene.dies(scene.actor, roll["stake"])
                     line = self._line(party_id, "aside" if kind == "ask" else "gm", None, passage)
                     self._meet(scene, passage)
                     if kind != "ask":
@@ -176,10 +178,10 @@ class Table:
                 raise ValueError("the game master lost the thread. Send it again.")
             _, skill, difficulty, stake, edge, harm = (called[0] + [""] * 6)[:6]
             roll = mortal.check(one["data"], skill, difficulty, edge)
-            roll["left"] = ""
+            roll["left"], roll["stake"] = "", stake
             roll["text"] = f"{roll['skill']} {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: {stake}"
             if not roll["passed"] and "d" in harm:
-                roll["left"], told = scene.wound(one, harm, stake)
+                roll["left"], told = scene.wound(one, harm)
                 roll["text"] += ". " + told
             rolls.append(roll)
             self._show(party_id, rolls=list(rolls), text="")

@@ -307,7 +307,7 @@ function you() {
 function here() {
   const all = view.known.filter(one => one.here);
   return [el("h2", {}, view.place.name), el("p", {}, view.place.about),
-    group("People", all.filter(one => one.kind === "person").map(one => row(one, [one.about, toward(one.bond)].filter(Boolean).join(" "))), "Nobody you know by name."),
+    group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
     group("Lying here", view.known.filter(one => one.kind === "item" && one.at === view.place.name && !one.state).map(one => row(one, one.about))),
     group("Nearby", view.known.filter(one => one.kind === "place" && one.id !== view.place.id && (one.at === view.place.in || one.at === view.place.name)).map(one => row(one)))];
 }

@@ -289,12 +289,10 @@ class Scene:
         for one in (*self.players, self.party):
             self.world.change(one["id"], data=one["data"], place=self.place["id"])
 
-    def wound(self, one: dict, dice: str, what: str) -> tuple[str, str]:
-        """Hurt a character. Returns how it left them, in a word and in a sentence."""
+    def wound(self, one: dict, dice: str) -> tuple[str, str]:
+        """Hurt a character. Returns how it left them, in a word and in a sentence. It counts once the turn is saved."""
         amount, _ = mortal.roll(dice)
         end = mortal.hurt(one["data"], amount)
-        if end == "dead":
-            self.dies(one, what)
         return end, f"{one['name']} takes {amount} damage and " + {
             "": f"has {one['data']['hp']} of {one['data']['max_hp']} HP left", "dying": "is down, dying", "dead": "is killed"}[end]
 
