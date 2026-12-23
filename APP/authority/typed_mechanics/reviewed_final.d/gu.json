@@ -23,32 +23,104 @@
      "label": "Willing: Body Lightening",
      "effects": [
       {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": 10,
-       "formula": "none",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
+       "type": "if_size_at_most",
+       "max_size": "Large",
+       "max_cl": 4,
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": 10,
+         "formula": "none",
+         "duration": "concentration"
+        },
+        {
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Acrobatics"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "acrobatics to escape grapple or cross narrow footing"
+          },
+          "inside": {
+           "exclude": true
+          }
+         },
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Acrobatics to escape Grapple or cross narrow footing",
+         "duration": "concentration"
+        }
+       ]
       },
       {
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "Acrobatics"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "acrobatics to escape grapple or cross narrow footing"
+       "type": "if_size_at_most",
+       "max_size": "Huge",
+       "min_cl": 5,
+       "max_cl": 10,
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": 10,
+         "formula": "none",
+         "duration": "concentration"
         },
-        "inside": {
-         "exclude": true
+        {
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Acrobatics"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "acrobatics to escape grapple or cross narrow footing"
+          },
+          "inside": {
+           "exclude": true
+          }
+         },
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Acrobatics to escape Grapple or cross narrow footing",
+         "duration": "concentration"
         }
-       },
-       "type": "advantage",
-       "applies_to": "target",
-       "on": "Acrobatics to escape Grapple or cross narrow footing",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
+       ]
+      },
+      {
+       "type": "if_size_at_most",
+       "max_size": "Gargantuan",
+       "min_cl": 11,
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": 10,
+         "formula": "none",
+         "duration": "concentration"
+        },
+        {
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Acrobatics"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "acrobatics to escape grapple or cross narrow footing"
+          },
+          "inside": {
+           "exclude": true
+          }
+         },
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Acrobatics to escape Grapple or cross narrow footing",
+         "duration": "concentration"
+        }
+       ]
       }
      ]
     },
@@ -56,34 +128,110 @@
      "label": "Willing: Body Heavying",
      "effects": [
       {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -5,
-       "formula": "none",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
+       "type": "if_size_at_most",
+       "max_size": "Large",
+       "max_cl": 4,
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -5,
+         "formula": "none",
+         "duration": "concentration"
+        },
+        {
+         "roll_target": {
+          "kind": "save",
+          "next": false,
+          "against": [
+           "forced_movement",
+           "prone"
+          ],
+          "abilities": [
+           "STR"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "strength checks/saves vs forced movement and prone"
+          }
+         },
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Strength checks/saves vs forced movement and Prone",
+         "duration": "concentration"
+        }
+       ]
       },
       {
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "forced_movement",
-         "prone"
-        ],
-        "abilities": [
-         "STR"
-        ],
-        "preview": {
-         "kind": "save",
-         "group": "strength checks/saves vs forced movement and prone"
+       "type": "if_size_at_most",
+       "max_size": "Huge",
+       "min_cl": 5,
+       "max_cl": 10,
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -5,
+         "formula": "none",
+         "duration": "concentration"
+        },
+        {
+         "roll_target": {
+          "kind": "save",
+          "next": false,
+          "against": [
+           "forced_movement",
+           "prone"
+          ],
+          "abilities": [
+           "STR"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "strength checks/saves vs forced movement and prone"
+          }
+         },
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Strength checks/saves vs forced movement and Prone",
+         "duration": "concentration"
         }
-       },
-       "type": "advantage",
-       "applies_to": "target",
-       "on": "Strength checks/saves vs forced movement and Prone",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
+       ]
+      },
+      {
+       "type": "if_size_at_most",
+       "max_size": "Gargantuan",
+       "min_cl": 11,
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -5,
+         "formula": "none",
+         "duration": "concentration"
+        },
+        {
+         "roll_target": {
+          "kind": "save",
+          "next": false,
+          "against": [
+           "forced_movement",
+           "prone"
+          ],
+          "abilities": [
+           "STR"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "strength checks/saves vs forced movement and prone"
+          }
+         },
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Strength checks/saves vs forced movement and Prone",
+         "duration": "concentration"
+        }
+       ]
       }
      ]
     },
@@ -91,52 +239,179 @@
      "label": "Unwilling: Burden",
      "effects": [
       {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "on_fail": [
+       "type": "if_size_at_most",
+       "max_size": "Large",
+       "max_cl": 4,
+       "effects": [
         {
-         "type": "rider_repeat_group",
-         "name": "Burden",
-         "duration": "concentration",
-         "effects": [
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
           {
-           "type": "condition",
-           "condition": "burdened",
-           "applies_to": "target",
+           "type": "rider_repeat_group",
+           "name": "Burden",
            "duration": "concentration",
-           "repeat_save": {
-            "ability": "STR",
-            "when": "end"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -10,
-           "formula": "none",
-           "duration": "concentration",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
-          },
-          {
-           "roll_target": {
-            "kind": "check",
-            "checks": [
-             "Acrobatics"
-            ]
-           },
-           "type": "disadvantage",
-           "applies_to": "target",
-           "on": "Acrobatics/jump checks",
-           "duration": "concentration",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "burdened",
+             "applies_to": "target",
+             "duration": "concentration",
+             "repeat_save": {
+              "ability": "STR",
+              "when": "end"
+             }
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "formula": "none",
+             "duration": "concentration"
+            },
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "Acrobatics"
+              ]
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "Acrobatics/jump checks",
+             "duration": "concentration"
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "movement_mode": "fly",
+             "halved": true,
+             "duration": "concentration"
+            }
+           ]
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:39"
+         "on_success": []
         }
-       ],
-       "on_success": []
+       ]
+      },
+      {
+       "type": "if_size_at_most",
+       "max_size": "Huge",
+       "min_cl": 5,
+       "max_cl": 10,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "rider_repeat_group",
+           "name": "Burden",
+           "duration": "concentration",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "burdened",
+             "applies_to": "target",
+             "duration": "concentration",
+             "repeat_save": {
+              "ability": "STR",
+              "when": "end"
+             }
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "formula": "none",
+             "duration": "concentration"
+            },
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "Acrobatics"
+              ]
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "Acrobatics/jump checks",
+             "duration": "concentration"
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "movement_mode": "fly",
+             "halved": true,
+             "duration": "concentration"
+            }
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      },
+      {
+       "type": "if_size_at_most",
+       "max_size": "Gargantuan",
+       "min_cl": 11,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "rider_repeat_group",
+           "name": "Burden",
+           "duration": "concentration",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "burdened",
+             "applies_to": "target",
+             "duration": "concentration",
+             "repeat_save": {
+              "ability": "STR",
+              "when": "end"
+             }
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "formula": "none",
+             "duration": "concentration"
+            },
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "Acrobatics"
+              ]
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "Acrobatics/jump checks",
+             "duration": "concentration"
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "movement_mode": "fly",
+             "halved": true,
+             "duration": "concentration"
+            }
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
       }
      ]
     },
@@ -144,41 +419,137 @@
      "label": "Unwilling: Uplift",
      "effects": [
       {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "on_fail": [
+       "type": "if_size_at_most",
+       "max_size": "Large",
+       "max_cl": 4,
+       "effects": [
         {
-         "type": "rider_repeat_group",
-         "name": "Uplift",
-         "duration": "concentration",
-         "effects": [
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
           {
-           "type": "condition",
-           "condition": "uplifted",
-           "applies_to": "target",
+           "type": "rider_repeat_group",
+           "name": "Uplift",
            "duration": "concentration",
-           "repeat_save": {
-            "ability": "STR",
-            "when": "end"
-           }
-          },
-          {
-           "roll_target": {
-            "kind": "check",
-            "checks": [
-             "STR"
-            ]
-           },
-           "type": "disadvantage",
-           "applies_to": "target",
-           "on": "STR checks/melee leverage",
-           "duration": "concentration"
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "uplifted",
+             "applies_to": "target",
+             "duration": "concentration",
+             "repeat_save": {
+              "ability": "STR",
+              "when": "end"
+             }
+            },
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "STR"
+              ]
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "STR checks/melee leverage",
+             "duration": "concentration"
+            }
+           ]
           }
-         ]
+         ],
+         "on_success": []
         }
-       ],
-       "on_success": []
+       ]
+      },
+      {
+       "type": "if_size_at_most",
+       "max_size": "Huge",
+       "min_cl": 5,
+       "max_cl": 10,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "rider_repeat_group",
+           "name": "Uplift",
+           "duration": "concentration",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "uplifted",
+             "applies_to": "target",
+             "duration": "concentration",
+             "repeat_save": {
+              "ability": "STR",
+              "when": "end"
+             }
+            },
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "STR"
+              ]
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "STR checks/melee leverage",
+             "duration": "concentration"
+            }
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      },
+      {
+       "type": "if_size_at_most",
+       "max_size": "Gargantuan",
+       "min_cl": 11,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "rider_repeat_group",
+           "name": "Uplift",
+           "duration": "concentration",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "uplifted",
+             "applies_to": "target",
+             "duration": "concentration",
+             "repeat_save": {
+              "ability": "STR",
+              "when": "end"
+             }
+            },
+            {
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "STR"
+              ]
+             },
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "STR checks/melee leverage",
+             "duration": "concentration"
+            }
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
       }
      ]
     }
@@ -208,8 +579,7 @@
      "name": "muscular_surge",
      "applies_to": "self",
      "duration": "one_minute",
-     "label": "Muscular Surge (1 minute): you count as one size larger for the creatures you may Shove (Brutal Shove)",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:62"
+     "label": "Muscular Surge (1 minute): you count as one size larger for the creatures you may Shove (Brutal Shove)"
     },
     {
      "type": "condition",
@@ -219,8 +589,7 @@
       "brute_grapple_steps": 1,
       "brute_surge_gate": 1,
       "label": "Muscular Surge: counts 1 size larger for Grapple while this ability lasts"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:62"
+     }
     }
    ],
    "activation": {
@@ -243,7 +612,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.sand_shell_bonus_action_1_min_1_cp": {
    "text_sha256": "d78d91ec0ba8bc86d4e6c24bf5c9730ac5c01c2e62c311e9cc6d61f0f4edfe81",
@@ -251,61 +621,36 @@
     {
      "type": "temp_hp",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:50",
-     "origin": "model_v2"
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:50",
-     "origin": "model_v2"
-    },
-    {
-     "type": "damage",
-     "applies_to": "attacker",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "slashing"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:50",
-     "origin": "model_v2"
-    },
-    {
-     "type": "temp_hp",
-     "dice": null,
-     "formula": "text:your proficiency bonus + your key ability modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:50",
-     "origin": "parser"
+     "formula": "pb+key",
+     "duration": "one_minute"
     },
     {
      "type": "state",
      "name": "sand_shell",
      "applies_to": "self",
      "duration": "one_minute",
-     "label": "Sand Shell: while its Temporary HP last, the first creature to hit it in melee each round takes Slashing damage",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:50"
+     "label": "Sand Shell: melee attackers are cut while its Temporary HP last"
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "self",
+     "melee": true,
+     "to": "actor",
+     "limit": "once_per_round",
+     "self": "temp_hp",
+     "while": "sand_shell",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "slashing"
+       ]
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -335,7 +680,8 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#sand_coffin": {
    "text_sha256": "aee95285e5d5723df72c5a0e46ff20c9459964b4fa4a04eb99a3a524984080af",
@@ -711,40 +1057,158 @@
    },
    "target": {
     "text": "One creature no more than one size larger than you"
-   }
+   },
+   "automation_coverage": "FULL",
+   "tags": [
+    "Shove"
+   ]
   },
   "HUNGER_BASE_REFINE_THE_MEAL": {
    "text_sha256": "e9e38376304aa58ac431b13c92ad5373a9dd2f32ebbffd802f4b34342dd36490",
    "effects": [],
    "activation": {
-    "economy": "special",
+    "economy": "ritual",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "range": {
-    "kind": "touch",
-    "feet": 5
+    "kind": "self"
    },
    "area": null,
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "1 CP + 1 Essence Portion"
+      "resource": "cp",
+      "amount": 1
      }
     ]
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "until_long_rest"
    },
    "target": {
-    "text": "One Essence Portion, prepared meal, spiritual ingredient, or suitable corpse portion"
+    "kind": "self",
+    "text": "You, with one Essence Portion"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Common portion (DC 12)",
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "self",
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Hunger Check"
+       },
+       "target_check": {
+        "kind": "dc",
+        "dc": 12,
+        "label": "DC 12"
+       },
+       "on_success": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.satiety",
+         "flat": 1
+        }
+       ],
+       "success_by": [
+        {
+         "margin": 5,
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.satiety",
+           "flat": 1
+          }
+         ]
+        }
+       ],
+       "fail_by": [
+        {
+         "margin": 5,
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.impurity",
+           "flat": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Demon-beast portion (Corrupted, DC 14)",
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "self",
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Hunger Check"
+       },
+       "target_check": {
+        "kind": "dc",
+        "dc": 14,
+        "label": "DC 14"
+       },
+       "on_success": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.satiety",
+         "flat": 1
+        },
+        {
+         "type": "state",
+         "name": "demon_beast_satiety",
+         "applies_to": "self",
+         "duration": "until_long_rest",
+         "label": "Demon-Beast Satiety"
+        }
+       ],
+       "success_by": [
+        {
+         "margin": 5,
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.satiety",
+           "flat": 1
+          }
+         ]
+        }
+       ],
+       "fail_by": [
+        {
+         "margin": 5,
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.impurity",
+           "flat": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "HUNGER_BASE_TASTE_THE_QI": {
    "text_sha256": "6d36a66c4b04193ae7149a45a2ada1ad52eacbd76f9c446b86660b66d9687de6",
@@ -768,9 +1232,10 @@
     "concentration": false
    },
    "target": {
+    "kind": "any_creature",
     "text": "One creature, corpse, meal, ingredient, beast core, spiritual dish, visible residue, or container you can perceive"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "SAND_BASE_GATHER_SAND": {
    "text_sha256": "c79eb785ad254e807bc9b711556431958af080f6aecc850bc6e06488a56140b9",
@@ -851,16 +1316,22 @@
      "of": [
       "SAND_BASE_GATHER_SAND"
      ],
-     "from_cl": 5,
      "options": [
       {
        "label": "Action",
-       "effects": []
+       "effects": [],
+       "cost": [],
+       "drawn_from": {
+        "of": [
+         "sand",
+         "rubble"
+        ],
+        "there": true
+       }
       },
       {
-       "label": "Bonus Action (1 CP)",
+       "label": "Action, conjured",
        "effects": [],
-       "economy": "bonus_action",
        "cost": [
         [
          {
@@ -868,7 +1339,62 @@
           "amount": 1
          }
         ]
-       ]
+       ],
+       "drawn_from": {
+        "of": [
+         "sand",
+         "rubble"
+        ],
+        "there": false
+       }
+      }
+     ]
+    },
+    {
+     "of": [
+      "SAND_BASE_GATHER_SAND"
+     ],
+     "from_cl": 5,
+     "options": [
+      {
+       "label": "Bonus Action",
+       "effects": [],
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "drawn_from": {
+        "of": [
+         "sand",
+         "rubble"
+        ],
+        "there": true
+       },
+       "economy": "bonus_action"
+      },
+      {
+       "label": "Bonus Action, conjured",
+       "effects": [],
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "drawn_from": {
+        "of": [
+         "sand",
+         "rubble"
+        ],
+        "there": false
+       },
+       "economy": "bonus_action"
       }
      ]
     }
@@ -881,10 +1407,18 @@
      "type": "zone",
      "spreads": true,
      "obscured": "light",
+     "owner_sees": true,
+     "at_once": 1,
      "profile": {
       "dust_family": "cloud"
-     },
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1212"
+     }
+    },
+    {
+     "type": "state",
+     "name": "dust_cloud",
+     "applies_to": "self",
+     "duration": "concentration",
+     "label": "Dust Cloud"
     }
    ],
    "activation": {
@@ -921,7 +1455,28 @@
    "options": null,
    "modifier": null,
    "min_cl": 3,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Move Dust Cloud",
+     "state": "dust_cloud",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.subpath.qi.dust_cultivator.feature.dust_cloud",
+       "distance_ft": 20,
+       "choice": "dust_cloud",
+       "label": "Move your Dust Cloud"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.dust_cultivator.feature.choking_dust": {
    "text_sha256": "15ff8f949fcf17cbc88bfa013599d2efae5749937edf72792a907845f7177fba",
@@ -931,11 +1486,27 @@
      "label": "Choking Mode",
      "effects": [
       {
+       "type": "if_target_state",
+       "states": [
+        "inside Dust Cloud"
+       ],
+       "effects": [
+        {
+         "type": "roll_modifier",
+         "applies_to": "target",
+         "roll": "save",
+         "amount": "-1d4",
+         "consume": "next",
+         "duration": "until_end_of_turn",
+         "harmful": true
+        }
+       ]
+      },
+      {
        "type": "save",
-       "mode": "breathing",
        "ability": "con",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "harmful": true,
        "on_fail": [
         {
          "type": "damage",
@@ -943,10 +1514,6 @@
          "damage_types": [
           "poison"
          ],
-         "dice": {
-          "count": 3,
-          "sides": 6
-         },
          "dice_by_cl": [
           [
            6,
@@ -966,12 +1533,17 @@
            5,
            6
           ]
-         ]
+         ],
+         "dice": {
+          "count": 3,
+          "sides": 6
+         }
         },
         {
          "type": "condition",
          "condition": "poisoned",
          "applies_to": "target",
+         "duration": "until_start_of_your_next_turn",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
@@ -979,7 +1551,9 @@
         {
          "type": "half_damage"
         }
-       ]
+       ],
+       "mode": "breathing",
+       "harmful": true
       }
      ]
     },
@@ -987,11 +1561,27 @@
      "label": "Eroding Mode",
      "effects": [
       {
+       "type": "if_target_state",
+       "states": [
+        "inside Dust Cloud"
+       ],
+       "effects": [
+        {
+         "type": "roll_modifier",
+         "applies_to": "target",
+         "roll": "save",
+         "amount": "-1d4",
+         "consume": "next",
+         "duration": "until_end_of_turn",
+         "harmful": true
+        }
+       ]
+      },
+      {
        "type": "save",
-       "mode": "corporeal",
        "ability": "con",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "harmful": true,
        "on_fail": [
         {
          "type": "damage",
@@ -999,10 +1589,6 @@
          "damage_types": [
           "necrotic"
          ],
-         "dice": {
-          "count": 3,
-          "sides": 6
-         },
          "dice_by_cl": [
           [
            6,
@@ -1022,21 +1608,27 @@
            5,
            6
           ]
-         ]
+         ],
+         "dice": {
+          "count": 3,
+          "sides": 6
+         }
         },
         {
          "type": "ac_bonus",
-         "amount": -1,
          "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1234"
+         "flat": -1,
+         "duration": "until_start_of_your_next_turn",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
        "on_success": [
         {
          "type": "half_damage"
         }
-       ]
+       ],
+       "mode": "corporeal",
+       "harmful": true
       }
      ]
     }
@@ -1072,7 +1664,7 @@
     "kind": "any_creature"
    },
    "min_cl": 6,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.berserker.shatter_earth_ruin": {
    "text_sha256": "e02d048da7b1139b1573dd5cead8bc91756eb16bf1784bdf71a9ccd25e36b66b",
@@ -1250,22 +1842,65 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "HUNGER_BASE_DIGESTIVE_MANTLE": {
    "text_sha256": "948b0b546a10abe2110a1fca78b7355433794ad9888f5012b1949d17678a0fc7",
    "effects": [
     {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "dice": {
-      "count": 0,
-      "sides": 0,
-      "bonus_formula": "key_ability_modifier"
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "by": "self",
+     "while": "iron_stomach",
+     "against": [
+      "poisoned",
+      "diseased",
+      "disease"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "of": [
+      "HUNGER_BASE_DIGESTIVE_MANTLE"
+     ],
+     "pool_from": {
+      "resource_id": "resource:named.impurity",
+      "than": "pb"
      },
-     "formula": "double_pb",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "self",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "poisoned",
+         "duration": "until_end_of_your_next_turn"
+        },
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "damage_types": [
+          "necrotic"
+         ],
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": [
@@ -1276,23 +1911,92 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "advantage",
        "applies_to": "self",
+       "on": "Athletics and Strength checks",
+       "duration": "one_minute",
        "roll_target": {
         "kind": "check",
         "checks": [
@@ -1301,12 +2005,9 @@
         ],
         "preview": {
          "kind": "check",
-         "group": "athletics and strength checks"
+         "group": "Athletics and Strength checks"
         }
-       },
-       "on": "Athletics and Strength checks",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:45"
+       }
       },
       {
        "type": "stance",
@@ -1325,10 +2026,6 @@
           {
            "type": "extra_damage",
            "applies_to": "target",
-           "damage_types": [],
-           "on_hit_bonus": null,
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:45",
            "dice": {
             "count": 1,
             "sides": 6
@@ -1352,12 +2049,137 @@
              3,
              6
             ]
+           ],
+           "inherit_damage_type": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Thick Hide",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "dice": {
+        "bonus_formula": "key_ability_modifier"
+       },
+       "formula": "double_pb",
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "digestive_mantle",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
            ]
           }
          ]
         }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "bone_satiety"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:45"
+       "effects": [
+        {
+         "type": "damage_reduction",
+         "applies_to": "self",
+         "formula": "double_pb",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "duration": "one_minute",
+         "once_per_round": true
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "damage_reduction",
+         "applies_to": "self",
+         "formula": "pb",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "duration": "one_minute",
+         "once_per_round": true
+        }
+       ]
       }
      ]
     },
@@ -1368,33 +2190,105 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "predator_step",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "label": "Predator Step"
       },
       {
        "type": "speed",
        "applies_to": "self",
        "flat": 10,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:47"
+       "duration": "one_minute"
       },
       {
        "type": "condition",
-       "condition": "ignore_difficult",
        "applies_to": "self",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:47"
+       "condition": "ignore_difficult",
+       "duration": "one_minute"
       },
       {
        "type": "stance",
@@ -1415,98 +2309,14 @@
             {
              "type": "extra_damage",
              "applies_to": "target",
-             "damage_types": [],
-             "on_hit_bonus": null,
-             "duration": "instant",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:47",
-             "formula": "pb"
+             "formula": "pb",
+             "inherit_damage_type": true
             }
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:47"
+           ]
           }
          ]
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:47"
-      }
-     ]
-    },
-    {
-     "label": "Iron Stomach",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "state",
-       "name": "digestive_mantle",
-       "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "poisoned"
-        ],
-        "abilities": [],
-        "preview": {
-         "kind": "save",
-         "group": "saving throws against poison"
-        }
-       },
-       "on": "saving throws against poison",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:50"
-      }
-     ]
-    },
-    {
-     "label": "Thick Hide",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "state",
-       "name": "digestive_mantle",
-       "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "damage_reduction",
-       "applies_to": "self",
-       "flat": 0,
-       "formula": "pb",
-       "damage_types": [
-        "bludgeoning",
-        "piercing",
-        "slashing"
-       ],
-       "once_per_round": true,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:46"
+       ]
       }
      ]
     },
@@ -1517,38 +2327,104 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "advantage",
        "applies_to": "self",
+       "on": "saving throws against poison and disease",
+       "duration": "one_minute",
        "roll_target": {
         "kind": "save",
-        "next": false,
         "against": [
-         "poisoned"
+         "poisoned",
+         "diseased",
+         "disease"
         ],
-        "abilities": [],
         "preview": {
          "kind": "save",
-         "group": "saving throws against poison"
+         "group": "saving throws against poison and disease"
         }
-       },
-       "on": "saving throws against poison",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:48"
+       }
       },
       {
        "type": "stance",
@@ -1569,20 +2445,14 @@
             "poison",
             "acid"
            ],
-           "on_hit_bonus": null,
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:48",
-           "formula": "pb",
            "dice": {
-            "count": 0,
-            "sides": 0,
             "bonus_formula": "key_ability_modifier"
-           }
+           },
+           "formula": "pb"
           }
          ]
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:48"
+       ]
       }
      ]
     },
@@ -1593,19 +2463,93 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "furnace_belly",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "label": "Furnace Belly"
       },
       {
        "type": "stance",
@@ -1626,20 +2570,129 @@
             "fire",
             "acid"
            ],
-           "on_hit_bonus": null,
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:49",
-           "formula": "pb",
            "dice": {
-            "count": 0,
-            "sides": 0,
             "bonus_formula": "key_ability_modifier"
-           }
+           },
+           "formula": "pb"
           }
          ]
         }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Iron Stomach",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "dice": {
+        "bonus_formula": "key_ability_modifier"
+       },
+       "formula": "double_pb",
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "digestive_mantle",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:49"
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "iron_stomach",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "label": "Iron Stomach"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "saving throws against poison and disease",
+       "duration": "one_minute",
+       "roll_target": {
+        "kind": "save",
+        "against": [
+         "poisoned",
+         "diseased",
+         "disease"
+        ],
+        "preview": {
+         "kind": "save",
+         "group": "saving throws against poison and disease"
+        }
+       }
       }
      ]
     },
@@ -1650,19 +2703,86 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "resistance",
@@ -1670,8 +2790,7 @@
        "damage_types": [
         "acid"
        ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1682,19 +2801,86 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "resistance",
@@ -1702,8 +2888,7 @@
        "damage_types": [
         "cold"
        ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1714,19 +2899,86 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "resistance",
@@ -1734,8 +2986,7 @@
        "damage_types": [
         "fire"
        ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1746,19 +2997,86 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "resistance",
@@ -1766,8 +3084,7 @@
        "damage_types": [
         "lightning"
        ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1778,19 +3095,86 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "resistance",
@@ -1798,8 +3182,7 @@
        "damage_types": [
         "necrotic"
        ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1810,19 +3193,86 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "resistance",
@@ -1830,8 +3280,7 @@
        "damage_types": [
         "poison"
        ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1842,19 +3291,86 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "resistance",
@@ -1862,8 +3378,7 @@
        "damage_types": [
         "thunder"
        ],
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:51"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1874,26 +3389,94 @@
        "type": "temp_hp",
        "applies_to": "self",
        "dice": {
-        "count": 0,
-        "sides": 0,
         "bonus_formula": "key_ability_modifier"
        },
        "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute"
       },
       {
        "type": "state",
        "name": "digestive_mantle",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       "duration": "one_minute",
+       "label": "Digestive Mantle"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety",
+        "dragon_marrow_satiety",
+        "golden_core_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "second_course",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Second Mantle benefit ready"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_beast_satiety",
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_course",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-Beast Course",
+         "on_expire": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "demon_beast_digestion"
+           ],
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "self",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "gain_resource",
+               "applies_to": "self",
+               "resource_id": "resource:named.impurity",
+               "flat": 1
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "advantage",
        "applies_to": "self",
+       "on": "Constitution saving throws against exhaustion",
+       "duration": "one_minute",
        "roll_target": {
         "kind": "save",
-        "next": false,
         "against": [
          "exhaustion"
         ],
@@ -1904,33 +3487,7 @@
          "kind": "save",
          "group": "Constitution saving throws against exhaustion"
         }
-       },
-       "on": "Constitution saving throws against exhaustion",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:52"
-      }
-     ]
-    },
-    {
-     "label": "Demon-Beast Course",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "formula": "double_pb",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
-      },
-      {
-       "type": "state",
-       "name": "digestive_mantle",
-       "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:42"
+       }
       }
      ]
     }
@@ -1948,8 +3505,12 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "1 CP and 1 Satiety"
+      "resource": "cp",
+      "amount": 1
+     },
+     {
+      "resource": "resource:named.satiety",
+      "amount": 1
      }
     ]
    ],
@@ -1961,7 +3522,607 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "state": "second_course",
+     "name": "Second Mantle benefit",
+     "economy": "no_action",
+     "options": [
+      {
+       "label": "Beast Strength",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "Athletics and Strength checks",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Athletics",
+           "STR"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "Athletics and Strength checks"
+          }
+         }
+        },
+        {
+         "type": "stance",
+         "name": "Beast Strength",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "weapon",
+            "unarmed"
+           ],
+           "melee_only": true,
+           "once_per_turn": true,
+           "label": "the first melee or unarmed hit each turn deals bonus damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 6
+             },
+             "dice_by_cl": [
+              [
+               1,
+               9,
+               1,
+               6
+              ],
+              [
+               10,
+               14,
+               2,
+               6
+              ],
+              [
+               15,
+               20,
+               3,
+               6
+              ]
+             ],
+             "inherit_damage_type": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Thick Hide",
+       "effects": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "bone_satiety"
+         ],
+         "effects": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "self",
+           "formula": "double_pb",
+           "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ],
+           "duration": "one_minute",
+           "once_per_round": true
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "self",
+           "formula": "pb",
+           "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ],
+           "duration": "one_minute",
+           "once_per_round": true
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Predator Step",
+       "effects": [
+        {
+         "type": "state",
+         "name": "predator_step",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Predator Step"
+        },
+        {
+         "type": "speed",
+         "applies_to": "self",
+         "flat": 10,
+         "duration": "one_minute"
+        },
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "ignore_difficult",
+         "duration": "one_minute"
+        },
+        {
+         "type": "stance",
+         "name": "Predator Step",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "after moving at least 10 feet toward the target, one hit each turn adds your Proficiency Bonus",
+           "effects": [
+            {
+             "type": "if_approached",
+             "min_ft": 10,
+             "effects": [
+              {
+               "type": "extra_damage",
+               "applies_to": "target",
+               "formula": "pb",
+               "inherit_damage_type": true
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Venom Belly",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "saving throws against poison and disease",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "poisoned",
+           "diseased",
+           "disease"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "saving throws against poison and disease"
+          }
+         }
+        },
+        {
+         "type": "stance",
+         "name": "Venom Belly",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "the first hit each turn adds Poison or Acid damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "damage_types": [
+              "poison",
+              "acid"
+             ],
+             "dice": {
+              "bonus_formula": "key_ability_modifier"
+             },
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Furnace Belly",
+       "effects": [
+        {
+         "type": "state",
+         "name": "furnace_belly",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Furnace Belly"
+        },
+        {
+         "type": "stance",
+         "name": "Furnace Belly",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "the first hit each turn adds Fire or Acid damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "damage_types": [
+              "fire",
+              "acid"
+             ],
+             "dice": {
+              "bonus_formula": "key_ability_modifier"
+             },
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Iron Stomach",
+       "effects": [
+        {
+         "type": "state",
+         "name": "iron_stomach",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Iron Stomach"
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "saving throws against poison and disease",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "poisoned",
+           "diseased",
+           "disease"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "saving throws against poison and disease"
+          }
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Acid",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "acid"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Cold",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "cold"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Fire",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "fire"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Lightning",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Necrotic",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "necrotic"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Poison",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "poison"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Thunder",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "thunder"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      },
+      {
+       "label": "Deep Nourishment",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "Constitution saving throws against exhaustion",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "exhaustion"
+          ],
+          "abilities": [
+           "CON"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "Constitution saving throws against exhaustion"
+          }
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        }
+       ]
+      }
+     ],
+     "effects": []
+    },
+    {
+     "state": "furnace_belly",
+     "name": "Furnace Breath: 15-foot cone",
+     "economy": "action",
+     "effects": [
+      {
+       "type": "attack",
+       "applies_to": "enemies_in_area",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "fire",
+          "acid",
+          "force"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 10,
+          "bonus_formula": "key_ability_modifier"
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           9,
+           2,
+           10
+          ],
+          [
+           10,
+           14,
+           3,
+           10
+          ],
+          [
+           15,
+           20,
+           4,
+           10
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "area": {
+      "shape": "cone",
+      "size_ft": 15,
+      "centered_on_self": true
+     }
+    },
+    {
+     "state": "furnace_belly",
+     "name": "Furnace Breath: ranged",
+     "economy": "action",
+     "effects": [
+      {
+       "type": "attack",
+       "applies_to": "target",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "fire",
+          "acid",
+          "force"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 10,
+          "bonus_formula": "key_ability_modifier"
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           9,
+           2,
+           10
+          ],
+          [
+           10,
+           14,
+           3,
+           10
+          ],
+          [
+           15,
+           20,
+           4,
+           10
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {
+      "kind": "creature",
+      "text": "One creature within 30 feet"
+     }
+    }
+   ]
   }
  }
 }

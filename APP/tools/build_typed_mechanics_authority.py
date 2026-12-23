@@ -25,9 +25,8 @@ CATALOG = APP / "catalog_authority/cat3/generated/catalog_authority.v1.json"
 sys.path.insert(0, str(APP))
 
 from factory_authoring.typed_mechanics import PARSER_VERSION, header_mechanics, part_header, type_mechanic  # noqa: E402
-from factory_authoring.insight_sources import INSIGHT_KIND, catalog_insight_sources  # noqa: E402
+from factory_authoring.insight_sources import MANUAL_KINDS, catalog_insight_sources  # noqa: E402
 from factory_authoring.trigger_mechanics import seal_trigger_events  # noqa: E402
-from combat.origin_acquisition import ORIGIN_RECORDS, origin_id
 from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section, bible_section_at_line, bible_sections, resolve_bible
 from tools.typed_mechanics_helpers import (
     BASE_ABILITY_SOURCES, REVIEWED_FINAL, _DELIVERY_TYPES, _FINAL_FIELDS,
@@ -95,7 +94,7 @@ REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # printed header (OLDDATAOD20 freezes values already typed from the passage so the overlay's exact-input
 # fingerprints cannot drop them when the typing text changes). ``requires_hearing``: the printed
 # "that can hear you" requirement the builder otherwise derives from the typing text.
-_FINAL_OPTIONAL_FIELDS = ("reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack")
+_FINAL_OPTIONAL_FIELDS = ("tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "once_group", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover")
 NATIVE_PROFILES = APP / "combat/rules/native_art_profiles.json"
 OUTPUT = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 # The printed rules text of every mechanic, for hover text at the table; Factory bookkeeping lines are left out.
@@ -207,7 +206,7 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
         parent = mechanics[parent_id]
         if split["text_sha256"] != parent["source"]["text_sha256"]:
             raise SystemExit(f"split {parent_id}: the printed text changed since it was checked; read it again and renew its text_sha256")
-        if parent.get("kind") == INSIGHT_KIND:
+        if parent.get("kind") in MANUAL_KINDS:
             continue  # Insight modes must be explicit options in their complete reviewed record.
         children = []
         lines = (texts.get(parent_id) or "").split("\n")
@@ -270,26 +269,6 @@ def restructure(mechanic: dict, source_text: str, reviewed: bool) -> dict:
     if previous_coverage == "CORE_WITH_RIDERS" and mechanic["coverage"] == "FULL":
         mechanic["coverage"] = previous_coverage  # stamped at merge; rider prose no longer stored (OLDDATAALL5)
     return mechanic
-
-
-
-
-
-
-
-
-def write_origin_sources(path: Path) -> None:
-    """Compile the numbered Origin Insights and their exact Bible locators."""
-    records = {}
-    for heading, section in bible_sections("01_cultivators_handbook/14_origin_insights.md", level=3).items():
-        name = re.sub(r"^\d+\.\s+", "", heading)
-        key = origin_id(name)
-        if key in records:
-            raise ValueError(f"Duplicate Origin Insight ID {key} at {section.rel_path}:{section.line_start}")
-        records[key] = {"name": name, "text": section.text, "source_path": "authority/bible/" + section.rel_path,
-                        "line_start": section.line_start, "line_end": section.line_end,
-                        "file_sha256": section.file_sha256, "section_sha256": section.section_sha256}
-    path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def _register_section(sections: dict, section, source_id: str) -> dict:
@@ -601,7 +580,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     finals = load_finals()
     all_sources = sources() if source_rows is None else source_rows
     for row in all_sources:
-        insight = row.get("kind") == INSIGHT_KIND
+        insight = row.get("kind") in MANUAL_KINDS
         mechanics[row["id"]] = type_mechanic(row["id"], row["name"], "" if insight else row["text"],
                                            kind=row["kind"], aspect_id=row["aspect_id"], source=row["source"])
         if insight:
@@ -646,7 +625,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         return final.get("text_sha256") == hashlib.sha256(fallback_text.encode("utf-8")).hexdigest()
 
     for key, mechanic in list(mechanics.items()):
-        if mechanic.get("kind") == INSIGHT_KIND:
+        if mechanic.get("kind") in MANUAL_KINDS:
             continue  # Only a complete final below can make an Insight executable.
         text_sha = mechanic["source"]["text_sha256"]
         review = reviews.get(key)
@@ -686,7 +665,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     from factory_authoring.typed_structure import mark_repeat_saves
 
     for key, mechanic in mechanics.items():  # "repeat the saving throw at the end of each of its turns" (owner 2026-09-26)
-        if mechanic.get("kind") == INSIGHT_KIND:
+        if mechanic.get("kind") in MANUAL_KINDS:
             continue  # No text-derived trigger, delivery, or hearing requirement bypasses the final review.
         text = texts.get(key) or texts.get(key.split("#")[0]) or ""
         mechanic["effects"] = mark_repeat_saves(mechanic["effects"], text)
@@ -710,7 +689,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         text = texts.get(key) or texts.get((mechanics.get(key) or {}).get("split_of")) or ""
         if key not in mechanics or not text or not _final_applies(key, final, text):
             raise SystemExit(f"reviewed_final: {key}: unknown id, or its printed text changed since review")
-        if mechanics[key].get("kind") == INSIGHT_KIND:
+        if mechanics[key].get("kind") in MANUAL_KINDS:
             source_row = next((row for row in all_sources if row["id"] == key), {})
             _typing_sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
             if not source_row.get("insight_selectable") \
@@ -727,7 +706,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
                     mechanics[key].pop(field, None)
                 else:
                     mechanics[key][field] = copy.deepcopy(final[field])
-        if mechanics[key].get("kind") != INSIGHT_KIND:
+        if mechanics[key].get("kind") not in MANUAL_KINDS:
             _save_marks_on_the_saver(mechanics[key])  # a reviewed entry is read the same way (fight audit 2026-09-29)
             _self_reaction_denials(mechanics[key])
         mechanics[key]["typing_status"] = "reviewed_final"
@@ -755,7 +734,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     from factory_authoring.typed_structure import modifier_cost_alternatives
 
     for key, mechanic in mechanics.items():
-        if mechanic.get("kind") == INSIGHT_KIND:
+        if mechanic.get("kind") in MANUAL_KINDS:
             continue  # A reviewed empty cost must not borrow another printed clause's cost.
         modifier = mechanic.get("modifier")
         if modifier and not modifier.get("cost"):
@@ -767,7 +746,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     from factory_authoring.typed_structure import (derive_forced_movement_directions, drop_restated_parser_rows,
                                                    movement_that_reduces_forced_movement)
 
-    restated = {key: rows for key, mechanic in mechanics.items() if mechanic.get("kind") != INSIGHT_KIND
+    restated = {key: rows for key, mechanic in mechanics.items() if mechanic.get("kind") not in MANUAL_KINDS
                 if (rows := drop_restated_parser_rows(mechanic, texts.get(key) or texts.get(key.split("#")[0]) or ""))}
     print(f"parser duplicates: dropped {sum(len(rows) for rows in restated.values())} parser rows that a typed row already states, in "
           f"{len(restated)} mechanics {dict(Counter(row.get('type') for rows in restated.values() for row in rows))}", file=sys.stderr)
@@ -775,14 +754,14 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     # an undirected row is a push away from the caster, so every "pull" ran as a push.  After the duplicate pass, which compares an
     # undirected row as "away" (a parser row that reads only "Pushed 10 feet away" would stop matching the model's "away from the
     # origin"); a reviewed_final mechanic's rows are read like the rest.
-    looked = [(key, row, direction, why) for key, mechanic in mechanics.items() if mechanic.get("kind") != INSIGHT_KIND
+    looked = [(key, row, direction, why) for key, mechanic in mechanics.items() if mechanic.get("kind") not in MANUAL_KINDS
               for row, direction, why in derive_forced_movement_directions(mechanic, texts.get(key) or texts.get(key.split("#")[0]) or "")]
     print(f"forced movement: gave {sum(1 for _key, _row, direction, _why in looked if direction)} of {len(looked)} undirected rows the direction "
           f"their printed words settle {dict(Counter(direction for _key, _row, direction, _why in looked if direction))}; left "
           f"{dict(Counter(why for _key, _row, direction, why in looked if not direction))}", file=sys.stderr)
     # "Reduce forced movement affecting you by 10 feet" typed as free movement for the user (hunt 3, bug 7): the engine reduces a push
     # only from a forced_moved reaction, so a standing reduction becomes a GM line and the wrong row goes.
-    reductions = {key: rows for key, mechanic in mechanics.items() if mechanic.get("kind") != INSIGHT_KIND
+    reductions = {key: rows for key, mechanic in mechanics.items() if mechanic.get("kind") not in MANUAL_KINDS
                   if (rows := movement_that_reduces_forced_movement(mechanic))}
     for key in reductions:
         mechanic = mechanics[key]
@@ -835,7 +814,8 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     seal_on_hit(result["mechanics"])
     seal_areas(result["mechanics"])
     for key, mechanic in result["mechanics"].items():
-        if tags := heading_tags(texts.get(key) or "", texts.get(mechanic.get("split_of")) or ""):
+        # The families its heading names, then those a review adds: a line under "### Manhandle Talents" prints no tag of its own.
+        if tags := list(dict.fromkeys([*heading_tags(texts.get(key) or "", texts.get(mechanic.get("split_of")) or ""), *(mechanic.get("tags") or [])])):
             mechanic["tags"] = tags
     # Rider prose is not stored authority text (OLDDATATEXT3D): a GM clause
     # reads its Bible entry at compile time through status_text.printed_rules
@@ -952,7 +932,6 @@ def main() -> int:
                   for key, text in sorted(texts.items())}
     RULES_TEXT.write_text(json.dumps(rules_text, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
 
-    write_origin_sources(APP / ORIGIN_RECORDS)
     print(f"{OUTPUT.relative_to(APP)} {len(payload)} bytes sha256={hashlib.sha256(payload).hexdigest()} mechanics={len(data['mechanics'])}")
     return 0
 

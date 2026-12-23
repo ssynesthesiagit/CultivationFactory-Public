@@ -5,6 +5,7 @@ import zipfile
 from pathlib import Path
 
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
+from combat.typed_executor import CP_POOLS
 
 from tests.factory_character_support import SHEET
 
@@ -25,9 +26,12 @@ def test_two_factory_characters_fight_each_other(tmp_path):
     _install(tmp_path, "right", hit_points=8)
     service = CombatService(ROOT, tmp_path)
     left, right = FACTORY_ACTOR_PREFIX + "left", FACTORY_ACTOR_PREFIX + "right"
-    view = service.create_factory_match(project_ids=["left"], opponent_actor_ids=[right], match_seed="FACTORY-DUEL-TEST")
+    view = service.create_factory_match(project_ids=["left"], opponent_actor_ids=[right], match_seed="FACTORY-DUEL-TEST",
+                                        starts={right: {"current_hp": 3, "cp": 1}}, prefight={right: []})
     actors = {actor["entity_id"]: actor for actor in view["state"]["actors"]}
     assert set(actors) >= {left, right}
+    assert (actors[left]["current_hp"], actors[right]["current_hp"], actors[right]["maximum_hp"]) == (8, 3, 8)
+    assert [actors[right]["resources"][pool] for pool in CP_POOLS if pool in actors[right]["resources"]] == [1]
     assert actors[left]["team_id"] != actors[right]["team_id"]
     assert actors[left]["position"] != actors[right]["position"]
     match_id = view["match_id"]

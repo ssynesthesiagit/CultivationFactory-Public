@@ -136,10 +136,10 @@ def fresh_zero(engine, event):
     scope = getattr(engine, "_typed_defeat_chain", None)
     if scope is not None and target.entity_id in scope["drop"]:
         return
-    notify(engine, target, event.actor_id, event.source_definition_id)
+    notify(engine, target, event.actor_id, event.source_definition_id, event.payload.get("damage_type"))
 
 
-def notify(engine, target, attacker_id, source):
+def notify(engine, target, attacker_id, source, damage_type):
     from . import typed_executor as te, typed_reactions as tr
     scope = getattr(engine, "_typed_defeat_chain", None) or {"drop": set(), "own_kill": set()}
     if target.entity_id not in scope["drop"]:
@@ -158,5 +158,5 @@ def notify(engine, target, attacker_id, source):
             (row.get("name") or row.get("source_name") for row in rows
              if row.get("feature_id") == source), None)
         tr.on_own_event(engine, attacker, target, "own_kill", source_id=source,
-                        action_name=name or "Damage")
+                        action_name=name or "Damage", damage_type=damage_type)
 

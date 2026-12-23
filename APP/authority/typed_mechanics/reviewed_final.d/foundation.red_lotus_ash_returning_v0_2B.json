@@ -182,7 +182,8 @@
    },
    "target": {
     "text": "Self resource"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.red_lotus_ash_returning_v0_2B.refined_red_lotus_heart_ash": {
    "text_sha256": "2000d17e4132af1a64bc151b33c41b00cba53805a3fa45f47b611bd1c6db683b",
@@ -265,29 +266,19 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:264",
      "origin": "reviewed"
     },
     {
      "type": "damage_modifier",
      "applies_to": "self",
-     "flat": 0,
      "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
      "protected_if": {
       "below_half": true,
-      "source_below_half": true
-     },
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:264",
-     "origin": "reviewed"
+      "source": "below_half"
+     }
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.red_lotus_ash_returning_v0_2B.perfected_ninefold_red_lotus_ash_garden": {
    "text_sha256": "75b8c3328c0719a2bb9631636cc8425a9463112520385a9f242d852cdaddf25f",
@@ -380,11 +371,11 @@
       "necrotic",
       "poison",
       "slashing"
-     ]
+     ],
+     "on_hit_bonus": null
     },
     {
      "type": "if_target_state",
-     "bloodied": true,
      "effects": [
       {
        "type": "healing_reduction",
@@ -392,6 +383,9 @@
        "amount": "none",
        "duration": "until_start_of_your_next_turn"
       }
+     ],
+     "states": [
+      "below_half"
      ]
     }
    ],

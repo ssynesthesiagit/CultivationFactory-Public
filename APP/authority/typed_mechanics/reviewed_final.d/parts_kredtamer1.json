@@ -7,26 +7,48 @@
           "type": "save",
           "ability": "cha",
           "dc": "technique_save_dc",
-          "on_fail": [],
+          "applies_to": "target",
+          "only_kind": {
+            "kinds": [
+              "beast"
+            ],
+            "instinct": true
+          },
           "on_success": [
             {
               "type": "resist_ability",
               "applies_to": "target",
               "mode": "immune",
               "name": "Beast Tamer",
-              "expires_on": "UNTIL_REMOVED",
-              "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:78",
-              "origin": "reviewed"
+              "expires_on": "UNTIL_REMOVED"
             }
           ],
-          "origin": "reviewed"
+          "on_fail": [
+            {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "tamed",
+              "duration": {
+                "kind": "minutes",
+                "amount": 10
+              },
+              "condition_data": {
+                "bar": {
+                  "joins_side": true,
+                  "fragile": "source_side"
+                },
+                "label": "Tamed: serves its tamer until the tamer or an ally of the tamer harms it"
+              }
+            }
+          ]
         }
       ],
       "activation": {
         "economy": "action",
         "trigger": null,
         "requirement": null,
-        "source": "printed_action_type"
+        "source": "printed",
+        "modifies": null
       },
       "range": {
         "kind": "feet",
@@ -39,6 +61,12 @@
             "resource": "martial_focus",
             "amount": 1
           }
+        ],
+        [
+          {
+            "resource": "cp",
+            "amount": 3
+          }
         ]
       ],
       "use_limit": null,
@@ -47,10 +75,12 @@
         "amount": 10,
         "concentration": false
       },
-      "target": null,
+      "target": {
+        "kind": "enemy"
+      },
       "text_sha256": "9d4dfd631f3234e451684d9f64b57756d03cc2715a5dd6d589a1ca69a1c02de3",
       "options": [],
-      "automation_coverage": "CORE_WITH_RIDERS"
+      "automation_coverage": "FULL"
     }
   }
 }

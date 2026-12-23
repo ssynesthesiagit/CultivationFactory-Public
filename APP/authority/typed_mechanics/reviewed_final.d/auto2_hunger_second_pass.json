@@ -3,7 +3,11 @@
  "mechanics": {
   "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#demon_king_roast_method": {
    "activation": {
-    "economy": "passive"
+    "economy": "passive",
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "cost": [],
    "duration": {
@@ -18,33 +22,262 @@
    "modifier": null,
    "effects": [
     {
-     "type": "state",
-     "name": "demon_king_roast_method",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:93"
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "while": "demon_king_burst",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.demon_king_burst"
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "inherit_damage_type": true
+      }
+     ]
     }
    ],
    "text_sha256": "a1b2905eea8e94edb1c50ef6666b09152b058248710fd5ab3bfda12b90b3b7b1",
    "use_limit": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "HUNGER_BASE_REFINE_THE_MEAL"
+     ],
+     "options": [
+      {
+       "label": "Mighty demon-beast portion (Corrupted, DC 20)",
+       "effects": [
+        {
+         "type": "contest_against",
+         "applies_to": "self",
+         "actor_check": {
+          "kind": "cultivation",
+          "label": "Hunger Check"
+         },
+         "target_check": {
+          "kind": "dc",
+          "dc": 20,
+          "label": "DC 20"
+         },
+         "on_success": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.satiety",
+           "flat": 1
+          },
+          {
+           "type": "state",
+           "name": "demon_king_satiety",
+           "applies_to": "self",
+           "duration": "until_long_rest",
+           "label": "Demon-King Satiety"
+          }
+         ],
+         "success_by": [
+          {
+           "margin": 5,
+           "effects": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.satiety",
+             "flat": 1
+            }
+           ]
+          }
+         ],
+         "fail_by": [
+          {
+           "margin": 5,
+           "effects": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "HUNGER_BASE_DIGESTIVE_MANTLE"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "demon_king_satiety"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_king_sign",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Demon-King boon ready"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "state": "demon_king_sign",
+     "name": "Demon-King Roast",
+     "economy": "no_action",
+     "options": [
+      {
+       "label": "Burst: +4d8 damage on your next hit",
+       "effects": [
+        {
+         "type": "state",
+         "name": "demon_king_burst",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Demon-King burst"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.demon_king_sign"
+        }
+       ]
+      },
+      {
+       "label": "Resistance to Acid",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "acid"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.demon_king_sign"
+        }
+       ]
+      },
+      {
+       "label": "Resistance to Cold",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "cold"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.demon_king_sign"
+        }
+       ]
+      },
+      {
+       "label": "Resistance to Fire",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "fire"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.demon_king_sign"
+        }
+       ]
+      },
+      {
+       "label": "Resistance to Lightning",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.demon_king_sign"
+        }
+       ]
+      },
+      {
+       "label": "Resistance to Poison",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "poison"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.demon_king_sign"
+        }
+       ]
+      },
+      {
+       "label": "Resistance to Thunder",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "thunder"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.demon_king_sign"
+        }
+       ]
+      }
+     ],
+     "effects": []
+    }
+   ]
   },
   "insight.monster-taste-scholar": {
-   "activation": {
-    "economy": "passive"
-   },
-   "cost": [],
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "range": null,
-   "area": null,
-   "target": null,
-   "options": null,
-   "modifier": null,
    "effects": [
     {
      "type": "state",
@@ -53,11 +286,25 @@
      "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1418"
     }
    ],
-   "text_sha256": "d1c4520b1226143ccd326d56189c12d7cece6e0f24786bcb9e9ccd3423197360",
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
    "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "d1c4520b1226143ccd326d56189c12d7cece6e0f24786bcb9e9ccd3423197360",
+   "automation_coverage": "FULL"
   }
  }
 }

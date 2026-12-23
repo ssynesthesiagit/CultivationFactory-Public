@@ -2,12 +2,49 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.legacy-blood-reversal": {
-   "text_sha256": "13ff64739ea8f727be8f8a62a10825bfd81904caa45ce53737d1fb80fd0d26ff",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Blood Reversal",
+     "count": 1,
+     "options": [
+      {
+       "label": "Yourself",
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "self",
+         "formula": "pb+key"
+        }
+       ]
+      },
+      {
+       "label": "Another creature within 30 feet",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 1,
+         "who": "ally",
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "formula": "pb+key"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final",
+    "source": "printed",
     "trigger_reading": [
      {
       "kind": "own_hit",
@@ -18,24 +55,19 @@
       }
      },
      {
-      "kind": "own_save_failed",
+      "kind": "creature_save_failed",
       "where": {
+       "by": "self",
        "aspects": [
         "tianxia.aspect.blood"
        ]
       }
      }
-    ]
+    ],
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_events": null
    },
-   "effects": [
-    {
-     "type": "healing",
-     "applies_to": "self",
-     "formula": "pb+key"
-    }
-   ],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [
@@ -54,8 +86,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "text_sha256": "13ff64739ea8f727be8f8a62a10825bfd81904caa45ce53737d1fb80fd0d26ff",
+   "automation_coverage": "FULL",
    "free": true
   }
  }

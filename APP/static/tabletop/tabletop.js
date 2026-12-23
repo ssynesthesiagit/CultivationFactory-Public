@@ -4038,8 +4038,7 @@ async function loadPrefight(entry, host, saved = null) {
       if (tick.checked) {
         const chosen = [...entry.prefight].map(id => byId[id]).filter(Boolean);
         const why = chosen.length >= data.max ? `At most ${data.max} buffs before a fight.`
-          : option.concentration && chosen.filter(row => row.concentration).length >= holds ? `At most ${holds === 1 ? "one" : holds} of them may use Concentration.`
-          : option.meld && chosen.some(row => row.meld === option.meld) ? "That Meld is already chosen." : "";
+          : option.concentration && chosen.filter(row => row.concentration).length >= holds ? `At most ${holds === 1 ? "one" : holds} of them may use Concentration.` : "";
         if (why) { tick.checked = false; toast(why, true); return; }
         entry.prefight.add(option.action_id);
       } else entry.prefight.delete(option.action_id);

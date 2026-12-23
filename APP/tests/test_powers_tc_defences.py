@@ -149,7 +149,7 @@ def test_grafts_and_spring_heal():
 @pytest.mark.parametrize("mid, button, cl, named, failed, state", [
     (FEVER, "Court of the Crawling", 10, None, 12, "sickened"),
     (VALLEY, "Valley", 17, None, 32, "restrained"),
-    (STILLNESS, "Meridian", 15, "Pressure Point", 8, "reaction_denied"),
+    (STILLNESS, "Meridian", 15, "Point", 8, None),
     (YANG, "Yang", 10, "Overkindled Mark", 8, None),
     (YIN, "Yin", 10, "Waning Mark", 8, None),
 ], ids=["fever", "valley", "stillness", "yang", "yin"])
@@ -172,7 +172,7 @@ def test_a_technique_in_the_stillness_field():
     f = cast(fight(STILLNESS, cl=15), "Meridian")
     technique(f, FOE, [1, 4, 4])
     assert f.foe.current_hp == f.foe.maximum_hp
-    mark(f, "Pressure Point")
+    mark(f, "Point")
     lost = []
     for _ in range(2):
         before = f.foe.current_hp
@@ -232,16 +232,17 @@ def test_war_song_rings_once_a_turn():
 # Yin marks the attacker and the caster of a technique, each once a round; Yang marks the ally who hits. Both raise the Mark Limit.
 def test_yin_and_yang_mark_who_acts():
     f = fight(YIN, "YIN_BASE_MARK_THE_WANING#mark_the_waning")
-    limit = mark_capacity(ctx_of(f), "Waning Mark")
+    limit = mark_capacity(ctx_of(f), "Waning Mark", f.foe)
     cast(f, "Yin")
-    assert mark_capacity(ctx_of(f), "Waning Mark") == limit + 2
+    assert mark_capacity(ctx_of(f), "Waning Mark", f.foe) == limit + 2
     strike(f, FOE, ALLY)
-    assert (has(f.foe, "waning_mark"), has(f.ally, "waning_mark")) == (1, 0)
+    marked = [e.target_ids for e in f.e.events if e.event_type == "CONDITION_APPLIED" and "waning_mark" in str(e.payload)]
+    assert set(marked) == {(FOE,)}  # and spent at once on the blow
     f = cast(fight(YANG, "YANG_BASE_KINDLE_THE_RISING"), "Yang")
     strike(f, FOE, ALLY)
-    assert not has(f.foe, "kindled_mark") + has(f.ally, "kindled_mark")
+    assert not has(f.foe, ".kindled_mark") + has(f.ally, ".kindled_mark")
     strike(f, ALLY, FOE)
-    assert (has(f.ally, "kindled_mark"), has(f.foe, "kindled_mark")) == (1, 0)
+    assert (has(f.ally, ".kindled_mark"), has(f.foe, ".kindled_mark")) == (1, 0)
 
 
 def ctx_of(f):

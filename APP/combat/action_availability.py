@@ -49,6 +49,8 @@ def _describe(engine, menu, actor, selected):
     available.update(g["alias_of"] for g in menu.get("actions") or [] if g.get("alias_of"))
     pending = []
     for button_action in engine.action_catalog.values():
+        if (button_action.parameters or {}).get("before_fight"):
+            continue
         source = button_action.source_definition_id
         action = engine.action_catalog[selected[source]] if source in selected else button_action
         shared_object_action = (action.owner_id == "*" and source.startswith("system:")
@@ -328,7 +330,18 @@ def ability_lockout(ctx: Any, row: dict[str, Any]) -> None:
 
 
 # ------------------------------------------------------------------------------------------------ enforcing it
+def _technique_barred(actor: Any, action: Any) -> bool:
+    """Condition or area rule ``bars_techniques``: true for every Aspect technique, or the effect kinds it keeps from being used."""
+    from .typed_executor import condition_rules, walk_effects
+
+    typed = (action.parameters or {}).get("typed") or {}
+    bars = [row["bars_techniques"] for row in condition_rules(actor) if row.get("bars_techniques")] if typed.get("aspect") else []
+    return any(bar is True or any(row.get("type") in bar for row in walk_effects(typed.get("effects"))) for bar in bars)
+
+
 def barred(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    if action is not None and _technique_barred(actor, action):
+        return False
     rows = records(actor)
     if not rows or action is None:
         return None

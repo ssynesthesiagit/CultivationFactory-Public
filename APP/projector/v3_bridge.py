@@ -3772,7 +3772,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         background_skills = runtime_starting["background_skills"]
         background_tools = runtime_starting["background_tools"]
         selected_languages = runtime_starting["selected_languages"]
-        expertise_skill = runtime_starting["origin_skill"]
+        expertise_skill = origin_skill_name = runtime_starting["origin_skill"]
         origin_tool = runtime_starting["origin_tool"]
         origin_trade = runtime_starting["origin_trade"]
         origin_language = runtime_starting["origin_language"]
@@ -3792,8 +3792,9 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         proficient_skills = sorted(set(background_skills + selected_skills))
         multipliers = {skill: 1 for skill in proficient_skills}
         expertise_skill = required_lock_values["character.choices.street_hardened"]
-        if isinstance(expertise_skill, str) and expertise_skill:
-            multipliers[expertise_skill.rsplit(".", 1)[-1].title()] = 2
+        origin_skill_name = expertise_skill.rsplit(".", 1)[-1].title() if isinstance(expertise_skill, str) and expertise_skill else None
+        if origin_skill_name:
+            multipliers[origin_skill_name] = 2
         skill_ability_map = {
             skill: ("INT" if skill in {"Arcana", "History"} else "CHA" if skill == "Deception" else "DEX")
             for skill in proficient_skills
@@ -3948,7 +3949,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             "ac_active": armor_class["ac_active"],
             "ac_generation": armor_class["ac_generation"],
             "initiative_bonus": init_result.value,
-            "initiative_generation": {"ability": "DEX", "check": "1d20", "formula_id": rules_by_id["tianxia.core.initiative.owner_r1"]["formula"]["formula_id"], "trace": init_result.trace, "situational_advantage_sources": ["tianxia.origin_insight.street_hardened"]},
+            "initiative_generation": {"ability": "DEX", "check": "1d20", "formula_id": rules_by_id["tianxia.core.initiative.owner_r1"]["formula"]["formula_id"], "trace": init_result.trace},
             "speed_ft": rules_by_id["tianxia.core.human.walking_speed.v1"]["typed_value"],
             "speed_generation": {"rule_id": "tianxia.core.human.walking_speed.v1", "mode": "walking"},
             "hp_current": last_level_out["hp_after"]["total"],
@@ -3987,13 +3988,12 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             "origin_insight": {
                 "origin_insight_id": origin["subject"]["record_id"],
                 "name": origin["subject"]["display_name"],
-                "selected_skill": expertise_skill.rsplit(".", 1)[-1].title() if isinstance(expertise_skill, str) and expertise_skill else None,
+                "selected_skill": origin_skill_name,
                 "selected_tool": origin_tool,
                 "selected_trade": origin_trade,
                 "selected_language": origin_language,
                 "tool_expertise": list(tool_expertise),
                 "result": origin_result,
-                "initiative_effect": "situational_advantage",
                 "summary": _display(origin_record)[0],
                 "source_packet_ids": [packet_by_event[origin["event_id"]]],
             },

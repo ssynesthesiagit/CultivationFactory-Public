@@ -224,9 +224,9 @@ def test_what_a_technique_does_to_objects():
 
 
 def test_the_arrow_draws_three_lines():
-    """The Arrow That Arrived: a hit applies three different Decisive Lines, a miss one that is saved against."""
+    """The Arrow That Arrived: a hit applies three different Decisive Lines, a miss one after a failed save; an empty hand is no Line."""
     ability = T + "sniper.the_arrow_that_arrived_before_the_bowstring"
-    for die, lines in ((15, {"held_fast", "silenced"}), (1, set())):
+    for die, lines in ((15, {"held_fast", "silenced"}), (1, {"held_fast"})):
         f = fight(ability, kit=kit("gong_jian"))
         place(f, FOE, 6)
         f.foe.armor_class = 10 if die > 1 else 60

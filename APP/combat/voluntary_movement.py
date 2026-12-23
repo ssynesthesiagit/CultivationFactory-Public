@@ -140,7 +140,8 @@ def approach_restriction(engine: Any, actor: Any, start: Any, destination: Any) 
 # next step moves nearer. A typed movement and a forced push or pull are not
 # "willingly move" and are untouched. attack_bar gives the next attack against
 # that creature Disadvantage. Tethers: data {"tether_ft": n} (anchored at the
-# applying creature while it is active), or register_tether(condition_id, reader)
+# applying creature while it is active, or with "tether_here": true to where it stood; {"tied_together_ft": n}: to every other
+# creature the same use holds), or register_tether(condition_id, reader)
 # for a plug-in's own saved shape; tether/tether_to read every shape.
 
 CONDITION = "condition:typed.no_approach"
@@ -155,15 +156,21 @@ def register_tether(condition_id: str, reader: Any) -> None:
 def tether(engine: Any, condition: Any, holder: Any = None) -> tuple[Any, int] | None:
     """The anchor square and the length a condition ties its creature with, or None."""
     reader = _TETHER_READERS.get(condition.condition_id)
-    return reader(engine, condition, holder) if reader is not None else plain_tether(engine, condition)
+    return reader(engine, condition, holder) if reader is not None else plain_tether(engine, condition, holder)
 
 
-def plain_tether(engine: Any, condition: Any) -> tuple[Any, int] | None:
+def plain_tether(engine: Any, condition: Any, holder: Any = None) -> tuple[Any, int] | None:
     """The generic shape every unregistered tether shares: an integer tether_ft from the active
-    creature that applied the condition."""
+    creature that applied the condition; "no_farther" is as long as the two stand apart now."""
     length = (condition.data or {}).get("tether_ft")
+    if length == "no_farther" and holder is not None:
+        length = max(5, engine.grid.distance_ft(holder.position, engine.state.actors[condition.source_actor_id].position))
     if type(length) is not int or length <= 0:
         return None
+    if condition.data.get("tether_at"):
+        from .gate2_runtime_models import Position
+
+        return Position(**condition.data["tether_at"]), length
     anchor = engine.state.actors.get(condition.source_actor_id or "")
     return (anchor.position, length) if anchor is not None and anchor.active else None
 
@@ -240,6 +247,11 @@ def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
                 else None)
         if tied is not None and engine.grid.distance_ft(candidate.destination, tied[0]) > tied[1]:
             return False  # beyond the tether's length
+        among = (held.data or {}).get("tied_together_ft")
+        if among and any(other is not actor and other.active and engine.grid.distance_ft(candidate.destination, other.position) > among
+                         and any(c.data.get("tied_together_ft") and (c.source_definition_id, c.source_actor_id) == (held.source_definition_id, held.source_actor_id)
+                                 for c in other.conditions.values()) for other in engine.state.actors.values()):
+            return False  # too far from another creature on the same chain
     for held in actor.conditions.values():
         if held.condition_id != CONDITION:
             continue

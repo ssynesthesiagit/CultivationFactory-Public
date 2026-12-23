@@ -163,7 +163,7 @@ def test_domains_resolve_saves_on_turn_start_not_on_creation(aspect, talent, nam
     assert {k: v for k, v in me.resources.items() if k in resources} == resources
     assert zones.typed_zones(engine)
     _foe_turn(engine)
-    assert len(_events(engine, 'SAVE_ROLLED')) == 1
+    assert len(_events(engine, 'SAVE_ROLLED')) == (2 if name == 'Chains Domain' else 1)  # its Dash save is rolled then too
 
 
 @pytest.mark.parametrize('dc,held', [(FAILS, {'restrained'}), (PASSES, set())])
@@ -257,15 +257,16 @@ def test_demon_shadow_step_defers_the_bonus_to_the_next_melee_hit():
     _cast(engine, 'Demon-Shadow Step')
     assert foe.current_hp == before and not _events(engine, 'DAMAGE_COMMITTED')
     me = engine.state.actors[ME]
-    assert any(m.target_field == 'typed_on_hit' for m in me.modifiers.values())
     # A deterministic melee attack follows the compiled teleport; its next hit consumes the bonus.
     foe.position = Position(x=me.position.x + 1, y=me.position.y)
     attack = _typed_action(engine, ME, [{'type': 'attack', 'attack_kind': 'cultivation_melee',
         'on_hit': [{'type': 'damage', 'flat': 1, 'damage_types': ['bludgeoning']}]}])
     attack.parameters['typed']['numbers']['attack_bonus'] = 100
     _use(engine, ME, attack, FOE)
-    assert any(e.payload.get('damage_type') in ('NECROTIC', 'PSYCHIC') for e in _events(engine, 'DAMAGE_COMMITTED'))
-    assert not any(m.target_field == 'typed_on_hit' for m in me.modifiers.values())
+    for hits in (1, 1):  # the next melee hit, not the one after it
+        assert sum(e.payload.get('damage_type') in ('NECROTIC', 'PSYCHIC') for e in _events(engine, 'DAMAGE_COMMITTED')) == hits
+        me.action_available = True
+        _use(engine, ME, attack, FOE)
 
 
 def test_dread_appetite_lasts_through_the_caster_next_turn():
@@ -287,7 +288,7 @@ def test_inner_incarnation_activates_demon_seed_without_its_extra_cost():
     before = me.resources['resource:core.qi']
     _cast(engine, 'Inner Demon Incarnation')
     assert 'stance.demon_seed' in _conditions(me)
-    assert me.temporary_hp == 0
+    assert me.temporary_hp > 0
     assert me.resources['resource:core.qi'] == before - 8
 
 

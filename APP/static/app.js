@@ -2796,11 +2796,10 @@ function refreshBackgroundChoiceLinks({backgroundChanged = false, aspectChanged 
    const aspectIds = new Set(routes.map(route => route.background_aspect_choice_id));
    const talentIds = new Set(routes.map(route => route.background_talent_choice_id));
     const backgroundChoice = categoryFor("background_choice")?.choices?.find(choice => choice.choice_id === background.value);
-    const insightIds = new Set(backgroundChoice?.related_choice_ids || []);
+    const suggestedInsights = new Set(backgroundChoice?.related_choice_ids || []);
    if (backgroundChanged) {
      aspect.value = "";
      talent.value = "";
-     origin.value = "";
    }
    const aspectChoices = (categoryFor("background_aspect_choice")?.choices || []).filter(choice => !background.value || aspectIds.has(choice.choice_id));
    populateSheetSelect(aspect, categoryFor("background_aspect_choice"), undefined, aspectChoices);
@@ -2810,7 +2809,8 @@ function refreshBackgroundChoiceLinks({backgroundChanged = false, aspectChanged 
    );
    if (aspectChanged) talent.value = "";
    populateSheetSelect(talent, categoryFor("background_talent_choice"), undefined, talentChoices);
-   const originChoices = (categoryFor("origin_insight_choice")?.choices || []).filter(choice => !background.value || insightIds.has(choice.choice_id));
+   const originChoices = [...(categoryFor("origin_insight_choice")?.choices || [])]
+     .sort((left, right) => suggestedInsights.has(right.choice_id) - suggestedInsights.has(left.choice_id));
    populateSheetSelect(origin, categoryFor("origin_insight_choice"), undefined, originChoices);
 }
 

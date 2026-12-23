@@ -3,9 +3,7 @@
  "note": "NEXT5: Ashura Furnace's Forbidden Insight runs from the feature block (below-half self-HP gate, combat/ext/self_hp_state.py).",
  "mechanics": {
   "insight.ashura-furnace": {
-   "text_sha256": "16a77b89633f14545f2da07aa74a676d16557fe8abb94d5fc52234c94c2d103e",
    "effects": [],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -24,7 +22,10 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "16a77b89633f14545f2da07aa74a676d16557fe8abb94d5fc52234c94c2d103e",
+   "automation_coverage": "FULL"
   }
  }
 }

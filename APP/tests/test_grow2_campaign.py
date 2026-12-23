@@ -76,7 +76,7 @@ def sheet(cl=15, path="qi_cultivation"):
                           for a in ta.ABILITIES],
             "armor_class": {"base_value": 15}, "hit_points": {"maximum": 100},
             "speed": {"walking_ft": 30}, "technique_save_dc": 8 + pb + 4, "technique_attack_bonus": pb + 4,
-            "primary_resource": {"name": resource, "maximum": 30, "build_state_current": 30}},
+            "primary_resource": {"name": resource, "resource_id": f"resource:core.{resource.lower()}", "maximum": 30, "build_state_current": 30}},
         "aspects_and_talents": {}, "selected_record_sections": {}, "advancement_history": {"levels": []}, "equipment": [],
     }
 
@@ -119,6 +119,8 @@ def test_insight_round_trip_cold_service_sheet_combat_and_seal(tmp_path):
     assert INSIGHT in overlaid["aspects_and_talents"]["cultivation_insight_record_ids"]
     assert ta.current_scores(overlaid) == original_scores  # non-level source, never the printed level-selection +1
     assert not overlaid["aspects_and_talents"]["cultivation_insight_occurrences"][0]["ability_change_applied"]
+    pool = overlaid["ability_scores_and_statistics"]["primary_resource"]
+    assert (pool["maximum"], pool["build_state_current"]) == (30 + 2 * 5, 30)  # 2 x PB more maximum Qi, no refill
     assert cold.combat._factory_owner_sheet(OTHER) == before
     bundle = compile_character(overlaid, actor_id="actor:campaign")
     assert INSIGHT in [row["id"] for row in bundle["diagnostics"]["insights"]]

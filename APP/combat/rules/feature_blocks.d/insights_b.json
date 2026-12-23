@@ -2,20 +2,41 @@
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
   "features": {
     "insight.heart-demon-vanquisher": {
-      "block": "defense",
-      "defenses": [
+      "block": "d20_rewrite",
+      "rules": [
         {
-          "kind": "save_advantage",
-          "abilities": [],
+          "name": "Heart-Demon Vanquisher",
           "against": [
             "charmed",
             "frightened",
             "dream",
             "illusion"
-          ]
+          ],
+          "costs": [
+            {
+              "qi": 2
+            }
+          ],
+          "reaction": true
         }
       ],
-      "text_sha256": "a04854d205a0ea99b9f42eb6332c4a63d88254a8b230291dc87d0f2ad3e569fd"
+      "also": [
+        {
+          "block": "defense",
+          "defenses": [
+            {
+              "kind": "save_advantage",
+              "abilities": [],
+              "against": [
+                "charmed",
+                "frightened",
+                "dream",
+                "illusion"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "insight.lava-walking-immortal": {
       "block": "defense",
@@ -56,7 +77,31 @@
           ]
         }
       ],
-      "text_sha256": "d7111d345183c1587fac3ba4b6866ec5211e52c8ff3ded668c28cdb9a17caaf7"
+      "keeps_compiling": true,
+      "also": [
+        {
+          "block": "d20_rewrite",
+          "rules": [
+            {
+              "name": "Soul Ward",
+              "op": "advantage",
+              "rolls": [
+                "save"
+              ],
+              "against": [
+                "possession",
+                "possessed",
+                "category:possession",
+                "dominated",
+                "command",
+                "emotional_domination",
+                "category:mind_reading"
+              ]
+            }
+          ],
+          "keeps_compiling": true
+        }
+      ]
     },
     "insight.legacy-tempered-organs": {
       "block": "defense",
@@ -66,16 +111,44 @@
           "damage_types": [
             "POISON"
           ]
-        },
-        {
-          "kind": "save_advantage",
-          "abilities": [],
-          "against": [
-            "poisoned"
-          ]
         }
       ],
-      "text_sha256": "f29b5b4d8bcd0a16a98acebb9abde7ec50e0544f1542f2a86df45b1e2a07282d"
+      "keeps_compiling": true,
+      "also": [
+        {
+          "block": "d20_rewrite",
+          "rules": [
+            {
+              "name": "Tempered Organs",
+              "op": "advantage",
+              "rolls": [
+                "save"
+              ],
+              "against": [
+                "poison",
+                "poisoned",
+                "damage:poison",
+                "category:poison",
+                "aspect:poison",
+                "smoke",
+                "bad_air",
+                "category:smoke",
+                "category:bad_air",
+                "category:suffocation",
+                "category:inhaled_poison",
+                "aspect:smoke",
+                "disease",
+                "diseased",
+                "category:disease",
+                "aspect:disease",
+                "category:environmental_heat",
+                "category:environmental_cold"
+              ]
+            }
+          ],
+          "keeps_compiling": true
+        }
+      ]
     },
     "insight.legacy-bone-lock": {
       "block": "passive_traits",

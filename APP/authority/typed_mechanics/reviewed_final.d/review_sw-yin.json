@@ -51,7 +51,18 @@
        ],
        "once": "turn"
       }
-     ]
+     ],
+     "rule": {
+      "mark_limit": {
+       "marks": [
+        "waning mark"
+       ],
+       "double": true
+      },
+      "used_twice": [
+       "TAL_YIN_SPENDING_A_WANING_MARK"
+      ]
+     }
     }
    ],
    "options": null,
@@ -76,7 +87,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -97,6 +108,14 @@
          "necrotic",
          "psychic"
         ]
+       },
+       {
+        "type": "roll_modifier",
+        "applies_to": "target",
+        "roll": "damage",
+        "amount": "-2d8",
+        "consume": "next",
+        "duration": "one_minute"
        }
       ]
      }
@@ -119,7 +138,7 @@
        ],
        "plus": "key_ability_modifier"
       },
-      "twice_a_round": [
+      "used_twice": [
        "TAL_YIN_SPENDING_A_WANING_MARK"
       ]
      }
@@ -156,7 +175,8 @@
           {
            "type": "speed",
            "applies_to": "target",
-           "flat": -10
+           "flat": -10,
+           "duration": "until_start_of_next_turn"
           }
          ]
         }
@@ -182,7 +202,8 @@
         "kind": "until_end_of_your_next_turn"
        }
       }
-     ]
+     ],
+     "once_group": "waning_return.mark"
     },
     {
      "type": "on_event",
@@ -201,7 +222,8 @@
         "kind": "until_end_of_your_next_turn"
        }
       }
-     ]
+     ],
+     "once_group": "waning_return.mark"
     }
    ],
    "modifier": null,
@@ -256,6 +278,25 @@
      "duration": "concentration",
      "obscured": "light",
      "name": "Veil of Waning Breath"
+    },
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "on": "enemy",
+     "mark": "Waning Mark",
+     "subject": "inside veil of waning breath",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "blinded",
+       "applies_to": "target",
+       "condition_data": {
+        "lasts_inside": "veil of waning breath",
+        "label": "The veil closes around it: Heavily Obscured"
+       }
+      }
+     ]
     }
    ],
    "activation": {
@@ -287,7 +328,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.yin.core_receptive_suppression#moon_ending_meridian_seal": {
    "text_sha256": "bcaabcb3a4c51a49b5402befa06ede4f8cdc8987588b930a7e97b58576a69e2c",
@@ -296,7 +337,6 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:85",
      "on_fail": [],
      "on_success": [],
      "applies_to": "target"
@@ -326,6 +366,10 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "requires_mark": "Waning Mark"
    }
   },
   "tianxia.talent.yin.sovereign_stillness_arts#the_action_arrives_incomplete": {
@@ -334,17 +378,67 @@
     {
      "type": "spend_mark",
      "mark": "Waning Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:103"
+     "applies_to": "target"
     },
     {
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:103",
-     "on_fail": [],
-     "on_success": [],
-     "applies_to": "target"
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "choose_effects",
+       "name": "The Action Arrives Incomplete",
+       "count": 1,
+       "options": [
+        {
+         "label": "Halve its damage and healing",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "arrives_incomplete",
+           "applies_to": "target",
+           "expires_on": "END_OF_CURRENT_TURN",
+           "condition_data": {
+            "label": "Arrives Incomplete: its damage and healing are halved"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Cancel the hindrance it brings",
+         "effects": [
+          {
+           "type": "lessen_technique",
+           "applies_to": "target",
+           "no_conditions": true
+          }
+         ]
+        },
+        {
+         "label": "It lasts one round at most",
+         "effects": [
+          {
+           "type": "lessen_technique",
+           "applies_to": "target",
+           "one_round": true
+          }
+         ]
+        },
+        {
+         "label": "Take half its movement back",
+         "effects": [
+          {
+           "type": "remaining_movement",
+           "applies_to": "target",
+           "half": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": []
     }
    ],
    "options": null,
@@ -352,13 +446,7 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
-     {
-      "kind": "creature_acted",
-      "range_ft": 90,
-      "requires_mark": "*"
-     }
-    ],
+    "trigger_events": null,
     "trigger_qualifiers": {
      "includes_self": false,
      "min_move_ft": 0,
@@ -367,24 +455,138 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
+    },
+    "trigger": null,
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 90,
+     "requires_mark": "Waning Mark"
     }
    },
    "cost": [
     [
      {
-      "amount": 9,
-      "amount_formula": null,
-      "resource": "cp"
+      "resource": "cp",
+      "amount": 9
      }
     ]
    ],
-   "use_limit": "once_per_short_rest",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "once": "scene",
+   "once_group": "tianxia.talent.yin.sovereign_stillness_arts#the_action_arrives_incomplete",
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "answers": [
+    {
+     "name": "The Action Arrives Incomplete: halve the blow",
+     "activation": {
+      "economy": "reaction",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_reading": {
+       "kind": "ally_hit",
+       "includes_self": true,
+       "range_ft": 90,
+       "requires_mark": "Waning Mark"
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 9
+       }
+      ]
+     ],
+     "once": "scene",
+     "once_group": "tianxia.talent.yin.sovereign_stillness_arts#the_action_arrives_incomplete",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Waning Mark",
+       "applies_to": "attacker"
+      },
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "attacker",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "arrives_incomplete",
+         "applies_to": "attacker",
+         "expires_on": "END_OF_CURRENT_TURN",
+         "condition_data": {
+          "label": "Arrives Incomplete: its damage and healing are halved"
+         }
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "name": "The Action Arrives Incomplete: take half its movement back",
+     "activation": {
+      "economy": "reaction",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_reading": {
+       "kind": "creature_acted",
+       "range_ft": 90,
+       "requires_mark": "Waning Mark"
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 9
+       }
+      ]
+     ],
+     "once": "scene",
+     "once_group": "tianxia.talent.yin.sovereign_stillness_arts#the_action_arrives_incomplete",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Waning Mark",
+       "applies_to": "target"
+      },
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "remaining_movement",
+         "applies_to": "target",
+         "half": true
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.yin.the_unfinished_action_beneath_heaven": {
    "text_sha256": "e48234af727feb6f61077ed815dbb79ef7e11c3b7a72b5fef1c2277dbaed1249",
@@ -393,41 +595,60 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:115",
+     "applies_to": "target",
      "on_fail": [
+      {
+       "type": "ability_lockout",
+       "applies_to": "target",
+       "pick": "triggering",
+       "mode": "barred",
+       "duration": "one_minute"
+      },
+      {
+       "type": "fail_act",
+       "of": "technique"
+      },
       {
        "type": "damage",
        "applies_to": "target",
-       "dice": {
-        "count": 14,
-        "sides": 10
-       },
        "damage_types": [
         "cold",
         "necrotic",
         "psychic"
        ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:116",
-       "origin": "reviewed"
+       "dice": {
+        "count": 14,
+        "sides": 10
+       }
       }
      ],
      "on_success": [
       {
+       "type": "condition",
+       "condition": "arrives_incomplete",
+       "applies_to": "target",
+       "expires_on": "END_OF_CURRENT_TURN",
+       "condition_data": {
+        "label": "Arrives Incomplete: its damage and healing are halved"
+       }
+      },
+      {
+       "type": "lessen_technique",
+       "applies_to": "target",
+       "save_mode": "ADVANTAGE"
+      },
+      {
        "type": "damage",
        "applies_to": "target",
-       "dice": {
-        "count": 7,
-        "sides": 10
-       },
        "damage_types": [
         "cold",
         "necrotic",
         "psychic"
        ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:117",
-       "origin": "reviewed"
+       "dice": {
+        "count": 7,
+        "sides": 10
+       }
       },
       {
        "type": "mark",
@@ -435,11 +656,9 @@
        "applies_to": "target",
        "duration": {
         "kind": "until_end_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:117"
+       }
       }
-     ],
-     "applies_to": "target"
+     ]
     }
    ],
    "options": null,
@@ -451,6 +670,12 @@
      "kinds": [
       "technique_used"
      ]
+    },
+    "trigger": null,
+    "trigger_events": null,
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 120
     }
    },
    "range": {
@@ -471,7 +696,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.yin.sovereign_stillness_arts#the_world_receives_the_blow": {
    "text_sha256": "921e7f2accad6e8dc22ac47176e555519e76c47a479c9c7c0082b6c496f270fd",
@@ -542,7 +768,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yin.preserving_yin_reaction_when_willing_ally_within_30_ft_drops_to_0_hp_2_cp_1_sr_per_ally": {
    "text_sha256": "4f9b8380f7e2404c3b21000f3a89f3e0a6df9a7c1817d1e70e8fd909712955fb",
@@ -646,10 +873,9 @@
     "trigger": "within 90 ft when Marked foe teleports or phases",
     "trigger_events": [
      {
-      "kind": "moved",
+      "kind": "teleported",
       "range_ft": 90,
-      "requires_mark": "*",
-      "teleport_only": true
+      "requires_mark": "*"
      }
     ],
     "trigger_qualifiers": {

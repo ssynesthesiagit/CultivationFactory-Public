@@ -82,6 +82,25 @@ def query(engine, cell):
     return memo(engine, ('material_records', x, y, z), collect)
 
 
+def source_in_range(engine, actor, _candidate, action):
+    """Candidate rule for "0 CP from a Source, 1 CP conjured": each way of paying says which materials are the source (``of``)
+    and whether it needs one in range (``there``) or is the way without; a carried one (``carried``) is always there."""
+    from .read_queries import memo
+
+    drawn = action and (action.parameters.get('typed') or {}).get('drawn_from')
+    if not drawn:
+        return None
+    reach, here, wanted = int(action.range_ft or 5) // 5, actor.position, set(drawn['of'])
+
+    def found():
+        return any(row['material'] in wanted
+                   for x in range(max(0, here.x - reach), min(engine.grid.width, here.x + reach + 1))
+                   for y in range(max(0, here.y - reach), min(engine.grid.height, here.y + reach + 1))
+                   for row in query(engine, (x, y, 0)))
+    there = drawn.get('carried') or memo(engine, ('source_in_range', here.x, here.y, reach, *sorted(wanted)), found)
+    return None if bool(there) == drawn['there'] else False
+
+
 def profiles(engine, actor):
     """Published material traversal capabilities.
 
@@ -254,18 +273,52 @@ def terrain_patch(ctx: Any, eff: dict[str, Any]) -> None:
     from .gate2_runtime_models import Position
     from .terrain_patches import create_patch
 
-    engine, target = ctx.engine, ctx.target
+    engine, target = ctx.engine, ctx.actor if eff.get("applies_to") == "self" else ctx.target
+    if eff.get("applies_to") == "attacker":  # in an answer: whoever set it off
+        target = engine.state.actors.get(ctx.typed.get("triggering_source_id") or "", target)
     if target is None:
         return
     center = Position.model_validate(eff["center"]) if eff.get("center") else target.position
+    if eff.get("within_ft") or eff.get("inside"):
+        center = free_square(ctx, eff, center)
+        if center is None:
+            return
     radius = int(eff.get("radius_ft") or 0)
     if radius:
         cells = zones._cells(engine, center, {"shape": "sphere", "size_ft": radius})
     else:
-        cells = tuple(engine.grid.footprint_cells(center, engine._footprint(target.entity_id)))
+        cells = (center,) if eff.get("square") or center is not target.position else tuple(engine.grid.footprint_cells(center, engine._footprint(target.entity_id)))
         cells = tuple(Position(x=cell[0], y=cell[1]) if isinstance(cell, tuple) else cell for cell in cells)
+    if eff.get("at_once"):  # how many of these its owner may have: the oldest goes
+        most = ctx.numbers["pb"] if eff["at_once"] == "pb" else eff["at_once"]
+        mine = sorted(zones.owned(engine, ctx.actor, str(eff["name"]).lower()), key=lambda zone: int(zone.zone_id.rsplit(":", 1)[1]))
+        for old in mine[:max(0, len(mine) + 1 - most)]:
+            zones.remove(engine, old, "REPLACED")
     create_patch(engine, owner_id=ctx.actor.entity_id, source=ctx.source, center=center,
                  radius_ft=radius, cells=cells, effect=eff, numbers=ctx.numbers)
+
+
+def free_square(ctx: Any, eff: dict[str, Any], near: Any) -> Any:
+    """The empty square the owner picks for a patch: ``within_ft`` of the creature it is about, or ``inside`` one of the owner's areas."""
+    from . import zones
+    from .gate2_engine import MOVE_QUESTION, _legal_center
+    from .needle import cell_id
+    from .save_context import pick
+
+    engine, owner = ctx.engine, ctx.actor
+    known = [cell for zone in zones.owned(engine, owner, eff["inside"]) for cell in zone.affected_cells] if eff.get("inside") \
+        else engine.grid.cells_in_radius(near, eff["within_ft"] // engine.grid.square_size_ft)
+    filled = {cell for other in engine.state.actors.values() if other.active for cell in engine._actor_cells(other)}
+    mine = {(cell.x, cell.y) for zone in zones.owned(engine, owner, str(eff["name"]).lower()) for cell in zone.affected_cells}
+    free = {cell_id(cell): cell for cell in known if (cell.x, cell.y) not in filled | mine and _legal_center(engine, cell)}
+    if not free:
+        return None
+    chosen = pick(engine, owner, MOVE_QUESTION + "ground", str(eff["name"]), sorted(free), subject=owner, optional=False,
+                  preferred=[min(sorted(free), key=lambda key: engine.grid.distance_ft(near, free[key]))],
+                  labels={key: f"{eff['name']} at {cell.x},{cell.y}" for key, cell in free.items()},
+                  trigger=f"{ctx.action.display_name}: where the {eff['name']} goes", prompt_context={"action_name": ctx.action.display_name})
+    return free[chosen[0]]
+
 
 def if_target(ctx: Any, eff: dict[str, Any]) -> None:
     target = ctx.target
@@ -293,7 +346,10 @@ def damage_then(ctx: Any, eff: dict[str, Any]) -> None:
 def aura_block(block: str, spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any]) -> list[dict[str, Any]] | None:
     if block != "aura":
         return None
-    return [{**row, "block": "aura", "radius_ft": int(spec.get("radius_ft") or 10), "difficult": spec.get("difficult"),
+    # ``while``: only in this state (of combat/event_filters.py); ``radius_while`` [[state, feet], ...]: wider in that one;
+    # ``inside``: what it does to those in it, as an area's own "inside" rows (combat/zones.py).
+    return [{**row, "block": "aura", "radius_ft": int(spec.get("radius_ft", 10)), "difficult": spec.get("difficult"),
+             **{key: copy.deepcopy(spec[key]) for key in ("while", "radius_while", "inside", "keeps_compiling") if spec.get(key)},
              "while_stance": spec.get("while_stance"), "while_active": bool(spec.get("while_active")),
              "ally_cover": copy.deepcopy(spec.get("ally_cover")), "name": spec.get("name") or row.get("name")}]
 
@@ -310,6 +366,11 @@ def _aura_rows(engine: Any) -> list[tuple[str, dict[str, Any]]]:
 def _on(engine: Any, owner: Any, row: dict[str, Any]) -> bool:
     if not owner.active:
         return False
+    if row.get("while"):
+        from .event_filters import _in_state
+
+        if not _in_state(engine, owner, owner, row["while"]):
+            return False
     if row.get("while_stance"):
         from . import stances
 
@@ -327,6 +388,7 @@ def aura_zones(engine: Any) -> list[Any]:
     if not rows:
         return []
     from . import zones
+    from .event_filters import _in_state
     from .gate2_runtime_models import Position, ZoneState
 
     cache = engine.__dict__.setdefault("_aura_zone_cache", {})
@@ -335,10 +397,10 @@ def aura_zones(engine: Any) -> list[Any]:
         owner = engine.state.actors.get(actor_id)
         if owner is None or not _on(engine, owner, row):
             continue
-        key = (actor_id, row.get("feature_id"), owner.position.x, owner.position.y)
+        reach = max([int(row["radius_ft"]), *(feet for state, feet in row.get("radius_while") or () if _in_state(engine, owner, owner, state))])
+        key = (actor_id, row.get("feature_id"), row.get("name"), reach, owner.position.x, owner.position.y)
         zone = cache.get(key)
         if zone is None:
-            reach = int(row["radius_ft"])
             cells = tuple(Position(x=x, y=y) for y in range(engine.grid.height) for x in range(engine.grid.width)
                           if engine._distance_actor_to_cell(owner, Position(x=x, y=y)) <= reach)
             zone = ZoneState(
@@ -347,26 +409,28 @@ def aura_zones(engine: Any) -> list[Any]:
                 duration_rounds=None, created_round=0,
                 trigger_profile={"kind": zones.KIND, "name": str(row.get("name") or "Aura"), "terrain": [], "difficult": row.get("difficult"),
                                  "obscured": None, "color": zones.terrain_rules().get("default_color"), "follows_owner": True, "shape": "emanation",
-                                 "size_ft": reach, "triggers": [], "move_through": None, "talents": [], "inside": [], "aura": True,
+                                 "size_ft": reach, "triggers": [], "move_through": None, "talents": [], "inside": row.get("inside") or [], "aura": True,
                                  "visual": {"material": "aura"}, "numbers": {}})
             cache[key] = zone
         out.append(zone)
     return out
 
 
-def aura_cover(engine: Any, attacker: Any, target: Any) -> int | None:
+def aura_cover(engine: Any, attacker: Any, target: Any, *, melee: bool = False) -> int | None:
     """Yokozuna Presence: "An ally gains Half Cover against a ranged attack when it is within 5 feet of you and the line
-    from attacker to ally crosses your space" (checked for the ranged attacks the engine gives cover against)."""
+    from attacker to ally crosses your space". Cover from any side (Court of the Unbroken Gate) also answers a melee attack."""
     best = None
     for actor_id, row in _aura_rows(engine):
         cover = row.get("ally_cover") or {}
         guard = engine.state.actors.get(actor_id)
-        if not cover or guard is None or guard.entity_id == target.entity_id or guard.team_id != target.team_id or not _on(engine, guard, row):
+        if not cover or melee and not cover.get("any_side"):
+            continue
+        if guard is None or guard.entity_id == target.entity_id or guard.team_id != target.team_id or not _on(engine, guard, row):
             continue
         if engine._distance_actor_to_actor(guard, target) > int(cover.get("within_ft") or 5):
             continue
         space = {(cell.x, cell.y) if hasattr(cell, "x") else tuple(cell) for cell in engine._actor_cells(guard)}
-        if space & set(engine.grid.ray_cells(attacker.position, target.position)[1:-1]):
+        if cover.get("any_side") or space & set(engine.grid.ray_cells(attacker.position, target.position)[1:-1]):
             best = max(best or 0, int(cover.get("bonus") or 2))
     return best
 

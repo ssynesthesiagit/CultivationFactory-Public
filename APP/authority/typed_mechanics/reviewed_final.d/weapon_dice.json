@@ -195,11 +195,11 @@
    ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
-    "modifies": "Attack action",
+    "economy": "action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you take the Attack action with a Bow, replace one attack with a line"
+    "trigger": null
    },
    "cost": [
     [
@@ -216,7 +216,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "replaces_attack": 1
   },
   "tianxia.subpath.body.still_water_draw_body.feature.one_breath_three_horizons": {
    "area": {
@@ -253,7 +254,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2748",
        "origin": "model"
       },
       {
@@ -270,7 +270,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2748",
        "origin": "reviewed",
        "dice": {
         "count": 2,
@@ -290,7 +289,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2748",
        "origin": "model_v2",
        "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
@@ -307,20 +305,25 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2748",
        "origin": "model_v2"
       }
      ],
      "origin": "model_v2"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": "half_speed",
+     "no_opportunity_attacks": true
     }
    ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you take the Attack action"
+    "trigger": null
    },
    "cost": [
     [
@@ -337,7 +340,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.crescent_reaping_circle": {
    "text_sha256": "ba7b31fe9ac5a64fd0692cf46edb9dc2ec79c75ad22ef47eb18671607cd1c727",
@@ -363,7 +366,6 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -386,7 +388,6 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
        "flat": 0,
        "formula": "key_ability_modifier",
        "on": "",
@@ -410,7 +411,6 @@
            "direction": "away",
            "distance_ft": 5,
            "duration": "instant",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -429,7 +429,6 @@
            "damage_types": [],
            "distance_ft": 0,
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -450,7 +449,6 @@
        "damage_types": [],
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -459,7 +457,8 @@
       }
      ],
      "origin": "model_v2",
-     "type": "save"
+     "type": "save",
+     "applies_to": "enemies_in_area"
     },
     {
      "ability": "none",
@@ -468,7 +467,6 @@
      "damage_types": [],
      "distance_ft": 10,
      "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2009",
      "flat": 0,
      "formula": "none",
      "no_opportunity_attacks": true,
@@ -479,16 +477,17 @@
    ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you take the Attack action with a Polearm"
+    "trigger": null
    },
    "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "Every hostile creature of your choice within your weapon's reach"
+    "shape": "emanation",
+    "size_ft": 10,
+    "centered_on_self": true,
+    "recipients": "hostile"
    },
    "cost": [
     [
@@ -505,7 +504,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "replaces_attack": 1
   }
  }
 }

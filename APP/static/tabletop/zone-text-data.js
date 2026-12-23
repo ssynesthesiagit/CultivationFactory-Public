@@ -21,6 +21,9 @@ export const CONDITION_READINGS = {
   "aimed_line": [
     "You hold an Aimed Line whenever you have Advantage, used Perfect Shot, moved ≤ 5 feet this turn with sight on the target, or use a spotter/mark."
   ],
+  "anchored": [
+    "Cannot be forcibly moved unless the source beats your Save DC; Advantage vs Prone; cannot teleport without passing a Charisma save against your Save DC."
+  ],
   "auspice_empress": [
     "Grants 1 Inspiration token (spend for Advantage).",
     "Release: Turn a missed attack/check into a reroll with +Fate Die."
@@ -102,6 +105,9 @@ export const CONDITION_READINGS = {
   ],
   "choke_hold": [
     "Target cannot breathe, speak, or supply Verbal components; consecutive rounds choke it for +1 temporary Exhaustion per turn (clears once able to breathe)."
+  ],
+  "clearsight": [
+    "Your Darkness neither harms nor hinders it."
   ],
   "commanded": [
     "It can't take actions.",
@@ -246,6 +252,9 @@ export const CONDITION_READINGS = {
     "- Guard Mode (Shield / Defensive Form): At the end of your turn, guard one creature within 5 feet of the Armament: it gains +2 AC against ranged attacks (or a bound shield's printed bonus + enhancement) until the start of your next turn.",
     "Stacks with Qi Armor (not another shield)."
   ],
+  "dream_sleep": [
+    "Any damage ends it."
+  ],
   "drowsing_root": [
     "It has Disadvantage on the next Wisdom saving throw it makes against one of your Spirit Awakening features."
   ],
@@ -339,6 +348,9 @@ export const CONDITION_READINGS = {
   ],
   "hidden": [
     "The target's attack rolls have Advantage, and attack rolls against it have Disadvantage."
+  ],
+  "hide_in_darkness": [
+    "It can Hide inside your Darkness even while seen."
   ],
   "hindered": [
     "Its attack rolls have Disadvantage."
@@ -439,6 +451,9 @@ export const CONDITION_READINGS = {
   "no_cp_regain": [
     "It can't regain CP (Qi, Stamina, Resonance)."
   ],
+  "no_cp_spend": [
+    "It can't spend CP."
+  ],
   "no_dash": [
     "It can't benefit from the Dash action."
   ],
@@ -514,6 +529,10 @@ export const CONDITION_READINGS = {
   ],
   "shadow_outlives_resistance": [
     "It takes half damage from Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Psychic, Slashing and Thunder damage."
+  ],
+  "shadowed_mien": [
+    "Advantage on Deception checks.",
+    "Advantage on Intimidation checks."
   ],
   "shield_imprisoned": [
     "Its Speed is 0.",

@@ -401,6 +401,7 @@ def step(engine, actor, path, source):
         if actor.active:
             if not victory.decided(engine):
                 typed_reactions.on_creature_event(engine, actor, "moved", moved_ft=int(engine.grid.distance_ft(previous, cell)))
+                typed_reactions.on_passed(engine, actor, cell)
             typed_reactions.on_moved_geometry(engine, actor, previous, cell)
         if drag_stopped or not actor.active or actor.position != cell or engine._effective_speed(actor) <= 0 or engine.state.terminal_result is not None:
             break

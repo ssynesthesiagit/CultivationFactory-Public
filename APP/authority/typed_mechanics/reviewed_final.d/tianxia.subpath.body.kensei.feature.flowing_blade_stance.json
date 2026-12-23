@@ -9,15 +9,57 @@
      "type": "state",
      "name": "flowing_blade_stance",
      "label": "Flowing Blade Stance",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1011"
+     "duration": "one_minute"
     },
     {
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 1,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1011"
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "once_group": "flowing_blade_stance",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ],
+     "while": "flowing_blade_stance",
+     "limit": "once_per_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "effects": [
+      {
+       "type": "with_reaction",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_melee",
+         "strike_with": "weapon",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "weapon_damage": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "enemy",
+     "on": "self",
+     "melee": true,
+     "to": "actor",
+     "while": "flowing_blade_stance"
     }
    ],
    "options": null,
@@ -41,7 +83,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

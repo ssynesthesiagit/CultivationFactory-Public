@@ -23,7 +23,7 @@ def technique_hits(f, word):
     ready(f.e)
     script(f.e, [15] + [3] * 8)
     before = f.foe.current_hp
-    use(f.e, next(c.display_name for c in f.e.legal_candidates() if word in c.display_name), FOE)
+    use(f.e, min((c.display_name for c in f.e.legal_candidates() if word in c.display_name), key=len), FOE)  # the plain button
     return before - f.foe.current_hp
 
 

@@ -5,25 +5,14 @@
    "text_sha256": "4d74aa78c98d7fd6eb8120409fdc811ca371a35d31bdc3a3f61de4864c62c1a5",
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5963",
-     "origin": "model"
+     "type": "state",
+     "name": "cavalry_front",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Iron Cavalry Front"
     },
     {
      "type": "zone",
-     "follows_owner": true,
-     "profile": {
-      "center_impact": 1
-     },
      "triggers": [
       {
        "on": [
@@ -35,96 +24,88 @@
          "type": "save",
          "ability": "str",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
-           "dice": {
-            "count": 3,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
            "damage_types": [
             "bludgeoning",
             "slashing",
             "force"
            ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5963",
-           "origin": "model"
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "owner_chooses_type": true
           },
           {
            "type": "forced_movement",
            "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
            "distance_ft": 10,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5963",
-           "origin": "model_v2",
            "direction": "away"
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5963",
-           "origin": "model_v2",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": [
           {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 5,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5963",
-           "origin": "model_v2",
-           "direction": "away"
+           "type": "half_damage"
           },
           {
-           "type": "half_damage",
-           "origin": "model_v2"
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
           }
-         ],
-         "origin": "model_v2"
+         ]
         }
-       ]
+       ],
+       "id": "impact"
+      },
+      {
+       "on": [
+        "start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "no_opportunity_attacks": true,
+         "optional": true
+        }
+       ],
+       "id": "ride"
       }
      ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5963"
+     "inside": [
+      {
+       "id": "front",
+       "who": "ally",
+       "name": "Iron Cavalry Front",
+       "rule": {
+        "ignore_difficult": true
+       }
+      }
+     ],
+     "name": "Iron Cavalry Front",
+     "follows_owner": true,
+     "difficult": "hostile",
+     "profile": {
+      "center_impact": 1
+     }
     }
    ],
    "area": {
-    "shape": "emanation",
-    "size_ft": 15,
-    "centered_on_self": true
+    "shape": "sphere",
+    "size_ft": 15
    },
    "activation": {
     "economy": "bonus_action",
@@ -146,61 +127,24 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null,
+   "range": {
+    "kind": "self"
+   },
+   "target": {
+    "kind": "self"
+   }
   },
   "tianxia.subpath.qi.shugenja.feature.avatar_of_the_element": {
    "text_sha256": "2001939f511c24362a75632811e2e06c2025317e0720f5790e516fb4bdcfd1e8",
-   "effects": [
-    {
-     "type": "zone",
-     "profile": {
-      "patron_aura": 1
-     },
-     "follows_owner": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:550"
-    }
-   ],
+   "effects": [],
    "area": {
     "shape": "emanation",
     "size_ft": 10,
     "centered_on_self": true
    },
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "dice": {
-       "bonus": null,
-       "bonus_formula": null,
-       "count": 6,
-       "count_formula": null,
-       "sides": 8
-      },
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:550",
-      "flat": 0,
-      "formula": "key_ability_modifier",
-      "on": "",
-      "origin": "model_v2",
-      "type": "damage"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Elemental Prayer"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -222,7 +166,1184 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "pick_of": "tianxia.subpath.qi.shugenja.feature.elemental_prayer",
+   "range": {
+    "kind": "self"
+   },
+   "options": [
+    {
+     "label": "Air",
+     "pick": "air",
+     "effects": [
+      {
+       "type": "state",
+       "name": "elemental_form",
+       "label": "Elemental Form: Air",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "rule": {
+        "damage_immunities": [
+         "THUNDER"
+        ],
+        "move_through": true
+       },
+       "fly_speed_ft": 40,
+       "flight_hover": 1
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "saving throws against forced movement",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "forced_movement"
+        ]
+       },
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "avatar_of_the_element",
+       "label": "Avatar Of The Element",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "radiant",
+        "slashing",
+        "thunder"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "who": "hostile",
+         "on": [
+          "enter",
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "thunder"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "direction": "away"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "per_round": true
+        }
+       ],
+       "follows_owner": true
+      }
+     ]
+    },
+    {
+     "label": "Cold",
+     "pick": "cold",
+     "effects": [
+      {
+       "type": "state",
+       "name": "elemental_form",
+       "label": "Elemental Form: Cold",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "rule": {
+        "damage_immunities": [
+         "COLD"
+        ],
+        "move_through": true
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "saving throws against forced movement",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "forced_movement"
+        ]
+       },
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "avatar_of_the_element",
+       "label": "Avatar Of The Element",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "radiant",
+        "slashing",
+        "thunder"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "who": "hostile",
+         "on": [
+          "enter",
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "cold"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -15,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "per_round": true
+        }
+       ],
+       "follows_owner": true
+      }
+     ]
+    },
+    {
+     "label": "Earth",
+     "pick": "earth",
+     "effects": [
+      {
+       "type": "state",
+       "name": "elemental_form",
+       "label": "Elemental Form: Earth",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "rule": {
+        "damage_immunities": [
+         "BLUDGEONING"
+        ],
+        "move_through": true
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "saving throws against forced movement",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "forced_movement"
+        ]
+       },
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "avatar_of_the_element",
+       "label": "Avatar Of The Element",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "radiant",
+        "slashing",
+        "thunder"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "who": "hostile",
+         "on": [
+          "enter",
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
+            },
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target",
+             "duration": "instant"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "per_round": true
+        }
+       ],
+       "follows_owner": true
+      }
+     ]
+    },
+    {
+     "label": "Fire",
+     "pick": "fire",
+     "effects": [
+      {
+       "type": "state",
+       "name": "elemental_form",
+       "label": "Elemental Form: Fire",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "rule": {
+        "damage_immunities": [
+         "FIRE"
+        ],
+        "move_through": true
+       },
+       "speed_delta": 15
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "saving throws against forced movement",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "forced_movement"
+        ]
+       },
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "avatar_of_the_element",
+       "label": "Avatar Of The Element",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "radiant",
+        "slashing",
+        "thunder"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "who": "hostile",
+         "on": [
+          "enter",
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "fire"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
+            },
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "per_round": true
+        }
+       ],
+       "follows_owner": true
+      }
+     ]
+    },
+    {
+     "label": "Lightning",
+     "pick": "lightning",
+     "effects": [
+      {
+       "type": "state",
+       "name": "elemental_form",
+       "label": "Elemental Form: Lightning",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "rule": {
+        "damage_immunities": [
+         "LIGHTNING"
+        ],
+        "move_through": true
+       },
+       "speed_delta": 30
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "saving throws against forced movement",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "forced_movement"
+        ]
+       },
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "avatar_of_the_element",
+       "label": "Avatar Of The Element",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "radiant",
+        "slashing",
+        "thunder"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "who": "hostile",
+         "on": [
+          "enter",
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "lightning"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "the next attack roll",
+             "roll_target": {
+              "kind": "attack",
+              "next": true
+             },
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "per_round": true
+        }
+       ],
+       "follows_owner": true
+      }
+     ]
+    },
+    {
+     "label": "Metal",
+     "pick": "metal",
+     "effects": [
+      {
+       "type": "state",
+       "name": "elemental_form",
+       "label": "Elemental Form: Metal",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "rule": {
+        "damage_immunities": [
+         "SLASHING"
+        ],
+        "move_through": true,
+        "ac": 2
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "saving throws against forced movement",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "forced_movement"
+        ]
+       },
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "avatar_of_the_element",
+       "label": "Avatar Of The Element",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "radiant",
+        "slashing",
+        "thunder"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "who": "hostile",
+         "on": [
+          "enter",
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "slashing"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
+            },
+            {
+             "type": "ac_bonus",
+             "applies_to": "target",
+             "flat": -1,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "per_round": true
+        }
+       ],
+       "follows_owner": true
+      }
+     ]
+    },
+    {
+     "label": "Water",
+     "pick": "water",
+     "effects": [
+      {
+       "type": "state",
+       "name": "elemental_form",
+       "label": "Elemental Form: Water",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "rule": {
+        "damage_immunities": [
+         "BLUDGEONING"
+        ],
+        "move_through": true
+       },
+       "swim_speed_ft": 60
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "saving throws against forced movement",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "forced_movement"
+        ]
+       },
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "avatar_of_the_element",
+       "label": "Avatar Of The Element",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "radiant",
+        "slashing",
+        "thunder"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "who": "hostile",
+         "on": [
+          "enter",
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "direction": "away"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "per_round": true
+        }
+       ],
+       "follows_owner": true
+      }
+     ]
+    },
+    {
+     "label": "Wood",
+     "pick": "wood",
+     "effects": [
+      {
+       "type": "state",
+       "name": "elemental_form",
+       "label": "Elemental Form: Wood",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "rule": {
+        "damage_immunities": [
+         "PIERCING"
+        ],
+        "move_through": true
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "saving throws against forced movement",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "forced_movement"
+        ]
+       },
+       "duration": "one_minute"
+      },
+      {
+       "type": "on_event",
+       "event": "own_turn_start",
+       "by": "self",
+       "while": "elemental_form",
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "avatar_of_the_element",
+       "label": "Avatar Of The Element",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "radiant",
+        "slashing",
+        "thunder"
+       ],
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "who": "hostile",
+         "on": [
+          "enter",
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "piercing"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
+            },
+            {
+             "type": "condition",
+             "condition": "restrained",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "per_round": true
+        }
+       ],
+       "follows_owner": true
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+     ],
+     "while": "avatar_of_the_element",
+     "set": {
+      "options": [
+       {
+        "pick": "air",
+        "label": "Air Prayer",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "thunder"
+            ]
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "away"
+           }
+          ],
+          "on_miss": []
+         }
+        ]
+       },
+       {
+        "pick": "lightning",
+        "label": "Lightning Prayer",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "lightning"
+            ]
+           },
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_next_turn"
+           }
+          ],
+          "on_miss": []
+         }
+        ]
+       },
+       {
+        "pick": "metal",
+        "label": "Metal Prayer",
+        "effects": [
+         {
+          "type": "target_cover_ignored",
+          "applies_to": "target",
+          "duration": "this_attack"
+         },
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "slashing",
+             "force"
+            ]
+           }
+          ],
+          "on_miss": []
+         }
+        ]
+       },
+       {
+        "pick": "cold",
+        "label": "Cold Prayer",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "cold"
+            ]
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "amount": -10,
+            "duration": "until_start_of_next_turn"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "pick": "earth",
+        "label": "Earth Prayer",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "bludgeoning",
+             "force"
+            ]
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": "special"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "pick": "fire",
+        "label": "Fire Prayer",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "fire"
+            ]
+           },
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_next_turn"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "pick": "water",
+        "label": "Water Prayer",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "bludgeoning",
+             "cold"
+            ]
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "away"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "pick": "wood",
+        "label": "Wood Prayer",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "piercing",
+             "poison"
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

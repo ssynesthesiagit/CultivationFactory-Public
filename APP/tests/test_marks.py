@@ -164,12 +164,9 @@ def test_if_marked_effect_applies_only_to_a_marked_target():
     typed = {"effects": [{"type": "if_marked", "mark": "Stellar Mark",
                           "effects": [{"type": "damage", "dice": {"count": 4, "sides": 6}, "damage_types": ["radiant"]}]}],
              "numbers": {"pb": 4}, "duration": {"kind": "instant"}}
-    engine, actor_id, target = _one_target_run(typed, "TYPED-IF-MARKED-UNMARKED")
-    assert target.current_hp == target.maximum_hp  # not marked: the gated damage never runs
-
     engine2, actor_id2 = _engine_with(typed, "TYPED-IF-MARKED-MARKED")
-    probe2 = next(c for c in engine2.legal_candidates() if c.source_definition_id == "action:typed.test")
-    target2 = engine2.state.actors[probe2.target_ids[0]]
+    assert not any(c.source_definition_id == "action:typed.test" for c in engine2.legal_candidates())  # nobody is marked: nothing to do
+    target2 = next(a for a in engine2.state.actors.values() if a.team_id != engine2.state.actors[actor_id2].team_id)
     condition_id = typed_executor.mark_condition_id("Stellar Mark", actor_id2)
     engine2._apply_condition(target2, condition_id, "test:setup", actor_id2, expires_on="UNTIL_REMOVED")
     # Re-fetch: applying the condition above bumped the state version, so the earlier candidate is stale. Aim at the

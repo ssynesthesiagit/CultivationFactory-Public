@@ -4,23 +4,38 @@
   "BEASTMASTERY_BASE_RIDER_PACKAGE": {
    "text_sha256": "7b226c65eddf627ea47506b4b27f51951103020e3c49e3f1d2ba26e03f0af7ea",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_save",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "While riding a willing mount, when your mount makes a Dexterity save for half damage",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "modifies": null
+   },
+   "range": null,
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "options": null
+  },
+  "SMOKE_BASE_SMOKE_TRACE": {
+   "text_sha256": "da932110a546385e9ab16d286b1d0e647f9d281c25add5e8de6d18efa9a6331d",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -32,38 +47,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
-  },
-  "SMOKE_BASE_SMOKE_TRACE": {
-   "text_sha256": "da932110a546385e9ab16d286b1d0e647f9d281c25add5e8de6d18efa9a6331d",
-   "effects": [
-    {
-     "type": "mark",
-     "mark": "Smoke Trace",
-     "applies_to": "target",
-     "duration": {
-      "kind": "until_end_of_your_next_turn"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:22",
-     "origin": "structure"
-    }
-   ],
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": "once_per_round",
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null
+   "automation_coverage": "FULL",
+   "free": null
   },
   "SOURCE_BASE_SOURCE_SEAL": {
    "text_sha256": "7c99d9443e98f416c7929968ab956971ef21d204f2e0012abab78aa28d169c24",
@@ -73,16 +58,25 @@
      "applies_to": "creatures_in_area",
      "duration": "one_minute",
      "name": "Fetter Seal",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:41",
+     "at_once": "pb",
      "triggers": [
       {
        "on": [
         "enter",
         "start"
        ],
-       "who": "any",
+       "who": "hostile",
        "name": "Fetter Seal",
-       "effects": []
+       "first_entrant": true,
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "formula": "none",
+         "duration": "this_turn"
+        }
+       ]
       }
      ]
     }
@@ -120,7 +114,7 @@
    "target": {
     "text": "mineral objects, stone/metal doors, coffin-stones, or 5-foot mineral squares"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "SOURCE_BASE_SOURCE_PULSE": {
    "text_sha256": "ea6ed450ff248ce5290672b2744df1c5b823742be67ef3eb60144502d3ce69b8",
@@ -135,23 +129,8 @@
        "applies_to": "target",
        "dice": {
         "count": 1,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
+        "sides": 8
        },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "radiant"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:32",
-       "origin": "model_v2",
        "dice_by_cl": [
         [
          1,
@@ -173,10 +152,14 @@
         ],
         [
          15,
-         20,
+         40,
          4,
          8
         ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "radiant"
        ]
       },
       {
@@ -184,34 +167,9 @@
        "applies_to": "target",
        "flat": -10,
        "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:32",
-       "origin": "model_v2"
-      },
-      {
-       "type": "if_state",
-       "names": [
-        "source_circuit"
-       ],
-       "effects": [
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -10,
-         "formula": "none",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:32"
-        }
-       ]
+       "duration": "until_start_of_next_turn"
       }
-     ],
-     "on_miss": [],
-     "origin": "model_v2"
+     ]
     }
    ],
    "activation": {
@@ -241,7 +199,8 @@
    },
    "target": {
     "text": "One creature touching a mineral surface, or one unattended mineral object"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "WRESTLING_BASE_SPECIAL_ATTACKS": {
    "text_sha256": "82cbd6f7dcb51f151be7de68dd4de61745e1df6724269e3e07677f5d0ae024d1",
@@ -327,17 +286,7 @@
      "condition": "none",
      "distance_ft": 20,
      "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:31",
-     "origin": "model_v2"
-    },
-    {
-     "type": "movement",
-     "mode": "teleport",
-     "distance_ft": 20,
-     "within_range": false,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:31",
-     "origin": "parser"
+     "duration": "instant"
     }
    ],
    "activation": {
@@ -387,35 +336,16 @@
        "distance_ft": 15,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:46",
        "origin": "model_options"
       }
      ]
     },
     {
-     "label": "Grant Advantage vs Prone",
-     "effects": []
-    },
-    {
-     "label": "Catch a falling creature",
-     "effects": []
-    },
-    {
      "label": "Make the target Anchored",
      "effects": [
       {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "anchored",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:46",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_options",
        "type": "condition",
+       "condition": "anchored",
        "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
@@ -455,7 +385,44 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Anchor the Link",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You or an ally starts to fall",
+      "trigger_reading": {
+       "kind": "starts_falling",
+       "includes_self": true,
+       "allies": true,
+       "range_ft": 30
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "effects": [
+      {
+       "type": "soft_fall",
+       "range_ft": 0,
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
+      }
+     ]
+    }
+   ]
   },
   "TAL_DEATH_LESSER_CORPSE_SERVANT_STAT_BLOCK": {
    "text_sha256": "ecd8d9f4ac3ba2966657fea5170a8a34862cc2c115cd24f307eaa826d8786a84",
@@ -797,39 +764,15 @@
   },
   "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING": {
    "text_sha256": "26e4af609146e1267149b54d1804c36c1a8b28fb8203446d575a51f126f012bb",
-   "effects": [
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:28",
-     "origin": "model_v2",
-     "flat_by_cl": [
-      [
-       1,
-       9,
-       1
-      ],
-      [
-       10,
-       20,
-       2
-      ]
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "range": null,
    "area": null,
@@ -840,71 +783,96 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "TAL_MAGMA_SHAPE_THE_CRUST": {
    "text_sha256": "9c714aaa413f8967b5dc66cf0502a5c0472fcb78f41a14ebda5d52bcb70c2f3c",
    "effects": [],
    "options": [
     {
-     "label": "Cool one Molten Terrain patch",
+     "label": "Cool one patch of Molten Terrain into Obsidian Terrain",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
      "area": {
       "shape": "square",
       "size_ft": 5,
-      "centered_on_self": false
+      "on_own": "molten terrain"
      },
      "effects": [
       {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "on_fail": [
+       "type": "change_ground",
+       "from": "molten terrain",
+       "to": "obsidian terrain",
+       "effects": [
         {
-         "type": "speed",
-         "amount": 0,
-         "halved": true,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:32",
-         "origin": "reviewed"
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "halved": true,
+           "duration": "until_start_of_your_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ],
+         "on_success": []
         }
-       ],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:32",
-       "origin": "reviewed"
+       ]
       }
      ]
     },
     {
-     "label": "Re-melt Obsidian Terrain back into Molten Terrain",
-     "area": {
-      "shape": "square",
-      "size_ft": 5,
-      "centered_on_self": false
+     "label": "Re-melt Obsidian Terrain into Molten Terrain",
+     "range": {
+      "kind": "feet",
+      "feet": 60
      },
-     "effects": []
-    },
-    {
-     "label": "Crack one 5-ft Obsidian Terrain patch",
      "area": {
       "shape": "square",
       "size_ft": 5,
-      "centered_on_self": false
+      "on_own": "obsidian terrain"
      },
      "effects": [
       {
-       "type": "damage",
-       "applies_to": "creatures_in_area",
-       "ability": "none",
-       "condition": "none",
-       "damage_types": [
-        "slashing"
-       ],
-       "distance_ft": 0,
-       "duration": "instant",
-       "flat": 0,
-       "formula": "pb",
-       "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:32",
-       "origin": "reviewed"
+       "type": "change_ground",
+       "from": "obsidian terrain",
+       "to": "molten terrain"
+      }
+     ]
+    },
+    {
+     "label": "Crack one 5-ft Obsidian Terrain square",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "area": {
+      "shape": "square",
+      "size_ft": 5,
+      "on_own": "obsidian terrain"
+     },
+     "effects": [
+      {
+       "type": "change_ground",
+       "from": "obsidian terrain",
+       "squares": 1,
+       "who": "any",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "slashing"
+         ]
+        }
+       ]
       }
      ]
     }
@@ -931,234 +899,19 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "TAL_YANG_KINDLED_RESPONSES": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
-   "effects": [
-    {
-     "dice": null,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
-     "formula": null,
-     "origin": "parser",
-     "type": "temp_hp"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 1,
-      "count_formula": null,
-      "sides": 6
-     },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "on": "one damage roll",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage",
-     "dice_by_cl": [
-      [
-       1,
-       4,
-       1,
-       6
-      ],
-      [
-       5,
-       10,
-       2,
-       6
-      ],
-      [
-       11,
-       16,
-       3,
-       6
-      ],
-      [
-       17,
-       20,
-       4,
-       6
-      ]
-     ]
-    },
-    {
-     "amount": "1d4",
-     "applies_to": "target",
-     "consume": "next",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
-     "roll": "attack",
-     "type": "roll_modifier",
-     "max_cl": 10
-    },
-    {
-     "amount": "1d6",
-     "applies_to": "target",
-     "consume": "next",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
-     "roll": "attack",
-     "type": "roll_modifier",
-     "min_cl": 11
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
-     "flat": 10,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "speed",
-     "max_cl": 10
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
-     "flat": 15,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "speed",
-     "min_cl": 11
-    },
-    {
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
-     "mark": "Kindled Mark",
-     "origin": "structure",
-     "type": "spend_mark"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
-    "trigger": "the marked subject deals damage. Add 1d6 + your Key Ability modifier to one damage roll. This bonus increases to 2d6 at CL 5, 3d6 at CL 11, and 4d6 at CL 17.",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null
-  },
-  "TAL_YANG_OVERKINDLED_RESPONSES": {
-   "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
-   "effects": [
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 6,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [
-      "fire",
-      "radiant"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "model_v2",
-     "dice_by_cl": [
-      [
-       1,
-       4,
-       1,
-       6
-      ],
-      [
-       5,
-       10,
-       2,
-       6
-      ],
-      [
-       11,
-       16,
-       3,
-       6
-      ],
-      [
-       17,
-       20,
-       4,
-       6
-      ]
-     ]
-    },
-    {
-     "type": "reaction_denied",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "model_v2"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "model_v2"
-    },
-    {
-     "type": "spend_mark",
-     "mark": "Overkindled Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "structure"
-    }
-   ],
-   "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "range": null,
    "area": null,
@@ -1170,7 +923,30 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
+  },
+  "TAL_YANG_OVERKINDLED_RESPONSES": {
+   "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null,
+    "modifies": null,
+    "trigger_reading": null
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "WRESTLING_BASE_APPLYING_A_SLAM": {
    "text_sha256": "7085e19b6f76b439802d8b6ccdb87571392d5d0d40db31345fa99fd2b440c185",
@@ -1190,7 +966,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "TAL_ILLUSION_APPLY_GLAMER": {
    "text_sha256": "8bf4db00f92092d5f7738cc940f9fc501d038103cfceddda2ee11f0eb1d69ce1",
@@ -1222,7 +999,8 @@
    },
    "target": {
     "text": "One creature or object"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

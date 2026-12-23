@@ -64,46 +64,51 @@
      "origin": "model_v2"
     },
     {
-     "type": "stance",
+     "type": "state",
      "name": "Cloud-Crane Crossing",
-     "rounds": 10,
-     "origin": "reviewed",
-     "hit_riders": [
+     "label": "Cloud-Crane Crossing",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "own_turn": true,
+     "walked_ft": 10,
+     "limit": "once_per_turn",
+     "while": "Cloud-Crane Crossing",
+     "effects": [
       {
-       "attack_kinds": [
-        "any"
-       ],
-       "label": "its crossing",
-       "effects": [
-        {
-         "type": "if_moved",
-         "min_ft": 10,
-         "once_per_turn": "cloud_crane_crossing",
-         "effects": [
-          {
-           "type": "extra_damage",
-           "applies_to": "target",
-           "damage_types": [],
-           "on_hit_bonus": null,
-           "origin": "reviewed",
-           "formula": "pb",
-           "inherit_damage_type": true
-          }
-         ]
-        }
-       ]
+       "type": "disadvantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "side": "target"
+       },
+       "on": "Opportunity Attacks against you",
+       "expires_on": "END_OF_CURRENT_TURN"
       }
      ]
     },
     {
-     "type": "disadvantage",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "on": "Opportunity Attacks against you",
-     "roll_target": {
-      "kind": "opportunity_attack",
-      "side": "target"
-     }
+     "type": "on_event",
+     "event": "own_hit",
+     "on": "enemy",
+     "once_group": "cloud_crane_hit",
+     "by": "self",
+     "own_turn": true,
+     "walked_ft": 10,
+     "limit": "once_per_turn",
+     "while": "Cloud-Crane Crossing",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -134,7 +139,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.white_crane_cloud_step_v0_2B.refined_wings_remember_ground": {
    "text_sha256": "bd4405f133543f775c0b5735e645ac8770f74ed091c118227c73dcbcf29bc8ad",
@@ -259,7 +264,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   }
  }

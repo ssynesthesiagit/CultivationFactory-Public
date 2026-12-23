@@ -15,9 +15,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a creature with at least 2 of your Growth Marks attempts to leave a space adjacent to one of your Living Claims",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -33,7 +34,65 @@
    "effects": [],
    "modifier": null,
    "text_sha256": "785fc2cd5e0038a9892da7caf1008d17a15897e766ea639360de06707ca63617",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Deep Root Holds the Gate",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A creature with 2 of your Growth Marks leaves a space beside your Living Claim",
+      "trigger_reading": {
+       "kind": "leaves_space",
+       "range_ft": 60,
+       "requires_mark": "Growth Mark",
+       "where": {
+        "subject": "near sow living claim"
+       }
+      }
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Growth Mark",
+       "count": 2,
+       "applies_to": "target"
+      },
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "restrained",
+         "applies_to": "target",
+         "expires_on": "END_OF_TARGET_NEXT_TURN"
+        },
+        {
+         "type": "stop_movement"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "grappled",
+         "applies_to": "target",
+         "duration": "turn"
+        },
+        {
+         "type": "stop_movement"
+        }
+       ]
+      }
+     ],
+     "use_limit": "once_per_turn"
+    }
+   ]
   }
  }
 }

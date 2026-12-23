@@ -84,6 +84,26 @@
     "prone",
     "grappled",
     "restrained"
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+       ],
+       "attack_kinds": [
+        "weapon",
+        "unarmed"
+       ],
+       "melee_only": true
+      }
+     ]
+    }
    ]
   },
   "foundation.heaven_tyrant_body_v0_2D.refined_nine_form_blood": {
@@ -94,7 +114,16 @@
     "CON"
    ],
    "against": [
-    "pinned"
+    "pinned",
+    "slowed",
+    "bound",
+    "bound_limb",
+    "bound_footwork",
+    "bound_balance",
+    "held",
+    "held_fast",
+    "burdened",
+    "sky_pinned"
    ]
   }
  }

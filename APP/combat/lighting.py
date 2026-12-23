@@ -257,8 +257,9 @@ def _sources(engine: Any, *, include_projected_zones: bool = True) -> list[Light
         if cells and level is not None:
             out.append(LightSource(str(row.get("id") or f"ambient:{index}"), str(row.get("name") or "Ambient light"),
                                    frozenset(cells), level=level))
+    put_out = _override(engine).get("put_out") or ()
     for index, row in enumerate(tabletop.get("lights") or ()):
-        if not isinstance(row, dict) or row.get("lit") is False:
+        if not isinstance(row, dict) or row.get("lit") is False or str(row.get("id") or f"light:{index}") in put_out:
             continue
         bright, dim = radii(row)
         cells = _cells([(row.get("x"), row.get("y"))]) or _cells(row.get("cells"))

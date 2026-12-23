@@ -130,12 +130,12 @@ def test_variants_are_capped_per_ability():
     built = {"LASH": {"action_id": "a:lash", "name": "Water Lash", "economy": "action", "target_kind": "HOSTILE_ENTITY", "range_ft": 30,
                       "costs": [], "typed": {"effects": LASH, "riders": []}, "mechanic": AUTHORITY["mechanics"]["LASH"], "modifiers": []}}
     mechanics = {"LASH": AUTHORITY["mechanics"]["LASH"]}
-    for index in range(12):
+    for index in range(16):
         mechanics[f"M{index}"] = _mechanic(f"M{index}", f"Mod {index}", "passive", [], {
             "targets": ["Water Lash"], "scope": "named", "when": "hit", "optional": True, "limit": "none", "extra_cp": 1,
             "effects": [{"type": "extra_damage", "flat": index + 1}]})
     apply_modifiers(built, list(mechanics), mechanics, "qi", {"qi": 10})
-    assert len(built["LASH"]["variants"]) == 8
+    assert len(built["LASH"]["variants"]) == 12
 
 
 def _engine_with(typed: dict, seed: str) -> tuple[Gate2Engine, str]:

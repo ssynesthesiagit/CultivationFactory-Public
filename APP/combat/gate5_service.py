@@ -2381,11 +2381,9 @@ class CombatService:
 
     @staticmethod
     def _condition_choice_owner(engine: Any, actor: Any, condition: Any) -> bool:
-        """Read-only ownership for persisted grants: a Captivated-style bar that asks, or an active step grant."""
-        from .relations import bar_choice_owner
+        """Read-only ownership for persisted grants: a condition that asks, or an active step grant."""
         from .zones import step_choice_owner
-        return (bool(condition.data.get("choice_owner")) or bar_choice_owner(engine, actor, condition) is True
-                or step_choice_owner(engine, actor, condition) is True)
+        return bool(condition.data.get("choice_owner")) or step_choice_owner(engine, actor, condition) is True
 
     def _ask_reactors(self, metadata: dict[str, Any], session: Gate4PersistentSession,
                       choice_reactors: set[str]) -> frozenset[str]:
@@ -3134,6 +3132,7 @@ class CombatService:
         control_modes: dict[str, str] | None = None, match_seed: str | None = None,
         display_name: str | None = None, maximum_rounds: int = 20, arena_id: str | None = None,
         prefight: dict[str, list[str]] | None = None,
+        starts: dict[str, dict[str, int]] | None = None,
     ) -> dict[str, Any]:
         """A fight with finished Factory characters (owner 2026-09-24: playtest combat).
 
@@ -3141,6 +3140,7 @@ class CombatService:
         rules or equipment show up in the next fight.  The compiled bundles are
         saved with the match, so a resumed or replayed fight uses exactly them.
         Factory fighters default to the local AI driven by their Dao policy.
+        `starts` gives a fighter's HP and CP as the fight begins, by actor id: {"current_hp": 7, "cp": 1}.
         """
         from .limits import MAX_FIGHTERS_PER_SIDE
 
@@ -3167,7 +3167,8 @@ class CombatService:
                               retry_safe=True, recommended_action="Choose opponents from the combat catalog or your finished characters.",
                               details={"unknown": unknown})
         sheets, bundles = self._lineup(factory_ids + factory_foes + factory_neutrals)
-        bundles = [self._with_prefight(bundle, prefight) for bundle in bundles]
+        bundles = [self._with_prefight(self._with_start(bundle, (starts or {}).get(bundle["actor_id"])), prefight)
+                   for bundle in bundles]
         from .relations import NEUTRAL_TEAM
         teams = {**{aid: "team:factory" for aid in factory_ids}, **{aid: "team:opponents" for aid in opponents},
                  **{aid: NEUTRAL_TEAM for aid in neutrals}}
@@ -3299,10 +3300,25 @@ class CombatService:
         definition, _ = resolve_actor_footprint(actor_id)
         return max(definition.width_cells, definition.height_cells)
 
+    @staticmethod
+    def _with_start(bundle: dict[str, Any], start: dict[str, int] | None) -> dict[str, Any]:
+        """The same fighter, already wounded or with part of its CP spent; its pre-fight buffs are paid from what is left."""
+        from .typed_executor import CP_POOLS
+
+        if not start:
+            return bundle
+        template = dict(bundle["actor_template"])
+        if "current_hp" in start:
+            template["initial_hp"] = start["current_hp"]
+        if "cp" in start:
+            template["resources"] = [{**pool, "initial": min(start["cp"], pool["maximum"])} if pool["resource_id"] in CP_POOLS else pool
+                                     for pool in template["resources"]]
+        return {**bundle, "actor_template": template}
+
     def _with_prefight(self, bundle: dict[str, Any], requested: dict[str, list[str]] | None) -> dict[str, Any]:
         """Its buffs cast before the fight (owner 2026-09-29, combat/prefight.py): the player's picks (by actor or project
         id), else the AI's best two. The Meld it would otherwise have started with gives way to the chosen ones."""
-        from . import concentration, prefight, senses
+        from . import concentration, prefight
         from .canonical import canonical_sha256
 
         offered = (bundle.get("prefight") or {}).get("options") or []
@@ -3327,7 +3343,7 @@ class CombatService:
         wanted = [item for item in wanted if not (isinstance(item, str) and item.startswith(setup_prefix))]
         pools = prefight.starting_pools(bundle)
         if not has_request:
-            picks = prefight.choose(offered, pools, list((senses.rules().get("melds") or {}).get("talents") or []), holds)
+            picks = prefight.choose(offered, pools, holds)
         else:
             try:
                 picks = prefight.validate(list(wanted), offered, pools, holds)
@@ -3341,8 +3357,6 @@ class CombatService:
                               recommended_action="Choose the fighter again to refresh the available setup choices.")
         out = {key: value for key, value in bundle.items() if key != "bundle_sha256"}
         out["prefight"] = {**(bundle.get("prefight") or {"options": []}), "picks": picks, "chosen": True}
-        if out.get("senses"):
-            out["senses"] = {**out["senses"], "meld_start": None}
         out["bundle_sha256"] = canonical_sha256(out)
         return out
 
@@ -3350,7 +3364,7 @@ class CombatService:
         """What a character may start a fight with, and what the AI would pick (the fight setup's checklist)."""
         from factory_authoring.owner_items import OwnerItemStore
 
-        from . import concentration, prefight, senses
+        from . import concentration, prefight
         from .factory_compiler import compile_character
         from .tabletop import ButtonStore, TabletopError
 
@@ -3369,7 +3383,7 @@ class CombatService:
                                               concentration.rules_for_bundle(bundle))
         return {"project_id": project_id, "actor_id": bundle["actor_id"], "max": prefight.MAX_PICKS, "max_concentration": holds, "options": offered,
                 "setup_choices": [],
-                "picks": prefight.choose(offered, prefight.starting_pools(bundle), list((senses.rules().get("melds") or {}).get("talents") or []), holds),
+                "picks": prefight.choose(offered, prefight.starting_pools(bundle), holds),
                 "pools": prefight.starting_pools(bundle)}
 
     def _finish_factory_match(self, bundles, primary, teams, positions, arena, factory_ids, opponents, *, control_modes,

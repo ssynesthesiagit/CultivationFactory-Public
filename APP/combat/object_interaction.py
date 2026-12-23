@@ -65,7 +65,7 @@ def seals(engine, obj):
 
 def seal_object(ctx, row):
     """Shut a door and hold it: {"type": "seal_object", "dc": "save_dc+2", "force": ["strength", "cultivation"],
-    "strength_skill": "Athletics", "opposed": the Cultivation Check is rolled against the sealer's own}."""
+    "strength_skill": "Athletics", "opposed": the Cultivation Check is rolled against the sealer's own, "teleport_save": "CHA" (to teleport past it)}."""
     from . import zones
     from .object_geometry import target_cells
 
@@ -76,7 +76,8 @@ def seal_object(ctx, row):
     zones.create(ctx, {'name': ctx.action.display_name, 'cells': tuple(target_cells(engine, obj)), 'size_ft': 5,
                        'duration': ctx.typed.get('duration'),
                        'seal': {'object': obj.object_id, 'dc': dc, 'force': list(row['force']),
-                                'strength_skill': row.get('strength_skill') or '', 'opposed': int(bool(row.get('opposed'))),
+                                'strength_skill': row.get('strength_skill') or '', 'teleport_save': row.get('teleport_save') or '',
+                                'opposed': int(bool(row.get('opposed'))),
                                 'check': int(ctx.numbers['pb']) + int(ctx.numbers['key_mod'])}})
     note(engine, ctx.source, ctx.actor, f'{ctx.action.display_name}: {label(obj)} is sealed shut (DC {dc} to force).',
          targets=(obj.object_id,))

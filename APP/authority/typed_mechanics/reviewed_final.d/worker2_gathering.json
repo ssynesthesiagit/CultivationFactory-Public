@@ -4,51 +4,19 @@
    "activation": {
     "economy": "passive",
     "requirement": null,
-    "source": "auto99_reviewed",
-    "trigger": null
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "modifies": null
    },
    "area": null,
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
+   "cost": null,
+   "duration": null,
    "effects": [],
    "header_economy": false,
    "kind": "talent",
    "mechanic_id": "tianxia.talent.harvesting_gathering.bitter_spore_caution_1_cp_stamina",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "auto99r1_reviewed",
-    "targets": [
-     "Clean Harvest"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": [],
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 1,
-       "amount_formula": null
-      }
-     ],
-     [
-      {
-       "resource": "stamina",
-       "amount": 1,
-       "amount_formula": null
-      }
-     ]
-    ]
-   },
+   "modifier": null,
    "name": "Bitter-Spore Caution",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -67,56 +35,28 @@
    "target": null,
    "text_sha256": "b1a1cc2eec2a05d0279d4991b607554af32758e7c79db8e3eae4f3cecdeda203",
    "typing_status": "auto99_reviewed",
-   "use_limit": null
+   "use_limit": null,
+   "automation_coverage": "FULL",
+   "options": null,
+   "after": null
   },
   "tianxia.talent.harvesting_gathering.farmer_s_eye_common_herbcraft": {
    "activation": {
     "economy": "passive",
     "requirement": null,
-    "source": "model_v2",
-    "trigger": null
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "modifies": null
    },
    "area": null,
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "effects": [
-    {
-     "roll_target": null,
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:51",
-     "flat": 0,
-     "formula": "none",
-     "on": "identifying and harvesting Common herbs/fungi",
-     "origin": "model_v2",
-     "type": "advantage"
-    }
-   ],
+   "cost": null,
+   "duration": null,
+   "effects": [],
    "header_economy": false,
    "kind": "talent",
    "mechanic_id": "tianxia.talent.harvesting_gathering.farmer_s_eye_common_herbcraft",
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "on beat-by-5",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Clean Harvest"
-    ],
-    "when": "success"
-   },
+   "modifier": null,
    "name": "Common Herbcraft",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -135,14 +75,18 @@
    "target": null,
    "text_sha256": "4f56e8cdbdddc1c3d2e26d127ab1330c0d98d2db75304c42f3186ba799cc5135",
    "typing_status": "model_v2_unchecked",
-   "use_limit": null
+   "use_limit": null,
+   "automation_coverage": "FULL",
+   "options": null,
+   "after": null
   },
   "tianxia.talent.harvesting_gathering.camp_gatherer_first_aid_poultice": {
    "activation": {
     "economy": "passive",
     "requirement": null,
-    "source": "auto99_reviewed",
-    "trigger": "On a treated creature's first poison, disease or travel-Exhaustion save"
+    "source": "printed",
+    "trigger": null,
+    "modifies": null
    },
    "area": null,
    "cost": [],
@@ -151,7 +95,58 @@
     "concentration": false,
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "the next save against poison, disease or travel exhaustion",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [
+         "poisoned",
+         "disease",
+         "exhaustion"
+        ],
+        "abilities": []
+       },
+       "duration": "until_removed"
+      },
+      {
+       "type": "extra_targets",
+       "count": "pb",
+       "who": "ally",
+       "choose": false,
+       "sight": false,
+       "range_from_user": false,
+       "exclude_self": true,
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "the next save against poison, disease or travel exhaustion",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [
+           "poisoned",
+           "disease",
+           "exhaustion"
+          ],
+          "abilities": []
+         },
+         "duration": "until_removed"
+        }
+       ]
+      }
+     ],
+     "by": "self"
+    }
+   ],
    "header_economy": false,
    "kind": "talent",
    "mechanic_id": "tianxia.talent.harvesting_gathering.camp_gatherer_first_aid_poultice",
@@ -174,21 +169,36 @@
    "target": null,
    "text_sha256": "565184f6a3b8f50558c0a8cd1ac2e8208d42ed3e4ffd6c8316fa69c2c082ebc2",
    "typing_status": "auto99_reviewed",
-   "use_limit": null
+   "use_limit": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#hazardous_harvest": {
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "requirement": null,
-    "source": "auto99_reviewed",
-    "trigger": "1 CP/Stamina"
+    "source": "printed",
+    "trigger": null,
+    "modifies": null,
+    "button": true
    },
    "area": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1
    },
    "effects": [],
    "header_economy": false,
@@ -213,7 +223,75 @@
    "target": null,
    "text_sha256": "cec7a037baa3e3aa6a62102c42e4d896d5c5fbba8143b88b7419b38257cb69f4",
    "typing_status": "auto99_reviewed",
-   "use_limit": null
+   "use_limit": null,
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Resist Acid",
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "acid"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "label": "Resist Cold",
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "cold"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "label": "Resist Fire",
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "fire"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "label": "Resist Lightning",
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "lightning"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "label": "Resist Poison",
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "poison"
+       ],
+       "duration": "one_minute"
+      }
+     ]
+    }
+   ]
   }
  }
 }

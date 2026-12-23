@@ -3285,7 +3285,6 @@ class CharacterSheetService:
                     "check": "1d20 + initiative bonus",
                     "ability": "DEX",
                     "formula_trace": deepcopy((core.get("initiative_generation") or {}).get("trace")),
-                    "situational_note": "Street-Hardened can grant Advantage under its authenticated trigger; it does not replace the Dexterity formula.",
                     "authority": deepcopy((ledger.get("authority_identities") or {}).get("core_baseline_pack")),
                 },
                 "speed": {"walking_ft": core.get("speed_ft"), "generation": deepcopy(core.get("speed_generation"))},
@@ -3311,11 +3310,6 @@ class CharacterSheetService:
                     None,
                 ),
                 "background_talent_separate_from_learned_talents": True,
-                "deception_expertise_result": {
-                    "selected_skill": "Deception",
-                    "result": origin.get("result"),
-                    "sources": (core.get("skill_sources") or {}).get("Deception") or [],
-                },
             },
             "path_and_subpath": {
                 "path": next(

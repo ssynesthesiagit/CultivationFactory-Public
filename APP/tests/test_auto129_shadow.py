@@ -67,7 +67,7 @@ def answer(text):
         choice = prompt.get('choice') or {}
         ids = [o['id'] for o in choice.get('options', [])]
         if not ids:                      # the Ask-me offer carries no menu: taking it is the whole answer
-            return ["use"]
+            return True
         labels = {o['id']: str(o.get('label', '')) for o in choice.get('options', [])}
         match = next((i for i in ids if text.lower() in labels.get(i, '').lower()), None)
         return [match] if match else ids[:max(1, choice.get('minimum', 1))]
@@ -193,15 +193,11 @@ def test_an_ai_owner_survives_without_asking_the_player(tmp_path):
 
 
 # --- the formerly tracked gap (AUTO90 S6) ---------------------------------
-def test_the_printed_choose_one_menu_is_offered_on_the_zero_hp_trigger(tmp_path):
-    """The printed card says "Choose one"; on the 0 HP trigger the table offers that printed menu.
-
-    This was a strict expected failure (AUTO90 S6: the 0 HP trigger asked a plain yes/no) until the zero-HP choice
-    transport landed (19ca80978, cloud/sys2-batch, 2026-10-31); it now guards the menu against regressing.
-    """
+def test_the_zero_hp_trigger_offers_the_mode_that_answers_it(tmp_path):
+    """Of the three printed modes only "drop to 50 HP" answers a blow that would drop its user to 0 HP."""
     _, table, match = table_fight(tmp_path, [OUTLIVES])
     _, prompts = settle(strike(table, match), answer('drop to 50 hp'))
     labels = ' '.join(str(o.get('label', '')) for prompt in prompts
                       for o in ((prompt.get('choice') or {}).get('options') or []))
     assert 'Drop to 50 HP instead of 0 HP' in labels, prompts
-    assert 'Turn the failed saving throw into a success' in labels, prompts
+    assert 'Turn the failed saving throw into a success' not in labels, prompts

@@ -5,7 +5,7 @@
    "text_sha256": "7f3b6e1c69f982c6f3b111da68b0109c1c9c049babcd919af10bdf6eae77a5fa",
    "effects": [],
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -18,7 +18,229 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.mantra_cultivator.feature.three_foundation_mantras"
+     ],
+     "set": {
+      "options": [
+       {
+        "label": "Mantra of Stability",
+        "effects": [
+         {
+          "type": "state",
+          "name": "mantra_stability",
+          "label": "Mantra of Stability",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "ends_if_unconscious": true,
+          "ends": [
+           "mantra_flame",
+           "mantra_attraction"
+          ],
+          "rule": {
+           "ac": 1,
+           "save_against": {
+            "mode": "ADVANTAGE",
+            "against": [
+             "prone",
+             "forced_movement"
+            ],
+            "next": false
+           }
+          }
+         }
+        ]
+       },
+       {
+        "label": "Mantra of Flame",
+        "effects": [
+         {
+          "type": "state",
+          "name": "mantra_flame",
+          "label": "Mantra of Flame",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "ends_if_unconscious": true,
+          "ends": [
+           "mantra_stability",
+           "mantra_attraction"
+          ],
+          "rule": {
+           "damage_resistances": [
+            "FIRE"
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "label": "Mantra of Attraction",
+        "effects": [
+         {
+          "type": "state",
+          "name": "mantra_attraction",
+          "label": "Mantra of Attraction",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "ends_if_unconscious": true,
+          "ends": [
+           "mantra_stability",
+           "mantra_flame"
+          ]
+         }
+        ]
+       }
+      ],
+      "effects": [
+       {
+        "type": "on_event",
+        "event": "damaged",
+        "by": "self",
+        "on": "enemy",
+        "technique": true,
+        "limit": "once_per_turn",
+        "while": "mantra_flame",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "fire"
+          ],
+          "formula": "pb"
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "creature_save_failed",
+        "by": "self",
+        "on": "enemy",
+        "technique": true,
+        "limit": "once_per_turn",
+        "while": "mantra_attraction",
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Mantra of Attraction",
+          "count": 1,
+          "options": [
+           {
+            "label": "Pull 10 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 10,
+              "direction": "toward"
+             }
+            ]
+           },
+           {
+            "label": "Push 10 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 10,
+              "direction": "away"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Resonant Chanting",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "options": [
+      {
+       "label": "Mantra of Stability",
+       "effects": [
+        {
+         "type": "state",
+         "name": "mantra_stability",
+         "label": "Mantra of Stability",
+         "applies_to": "self",
+         "duration": "until_removed",
+         "ends_if_unconscious": true,
+         "ends": [
+          "mantra_flame",
+          "mantra_attraction"
+         ],
+         "rule": {
+          "ac": 1,
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "prone",
+            "forced_movement"
+           ],
+           "next": false
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "Mantra of Flame",
+       "effects": [
+        {
+         "type": "state",
+         "name": "mantra_flame",
+         "label": "Mantra of Flame",
+         "applies_to": "self",
+         "duration": "until_removed",
+         "ends_if_unconscious": true,
+         "ends": [
+          "mantra_stability",
+          "mantra_attraction"
+         ],
+         "rule": {
+          "damage_resistances": [
+           "FIRE"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Mantra of Attraction",
+       "effects": [
+        {
+         "type": "state",
+         "name": "mantra_attraction",
+         "label": "Mantra of Attraction",
+         "applies_to": "self",
+         "duration": "until_removed",
+         "ends_if_unconscious": true,
+         "ends": [
+          "mantra_stability",
+          "mantra_flame"
+         ]
+        }
+       ]
+      }
+     ],
+     "duration": {
+      "kind": "until_removed"
+     },
+     "effects": []
+    }
+   ]
   }
  }
 }

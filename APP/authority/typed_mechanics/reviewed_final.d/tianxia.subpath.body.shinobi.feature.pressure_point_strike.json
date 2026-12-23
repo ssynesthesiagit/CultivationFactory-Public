@@ -35,18 +35,16 @@
         "dc": "technique_save_dc",
         "on_fail": [
          {
-          "type": "condition",
+          "type": "reaction_denied",
           "applies_to": "target",
-          "condition": "reaction_denied",
-          "duration": "until_start_of_next_turn"
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ],
         "on_success": [
          {
-          "type": "condition",
+          "type": "reaction_denied",
           "applies_to": "target",
-          "condition": "reaction_denied",
-          "duration": "until_start_of_next_turn"
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ]
        }
@@ -65,15 +63,14 @@
           "type": "speed",
           "applies_to": "target",
           "flat": -10,
-          "duration": "until_start_of_next_turn"
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ],
         "on_success": [
          {
-          "type": "condition",
+          "type": "reaction_denied",
           "applies_to": "target",
-          "condition": "reaction_denied",
-          "duration": "until_start_of_next_turn"
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ]
        }
@@ -95,15 +92,14 @@
            "kind": "attack",
            "next": true
           },
-          "duration": "until_start_of_next_turn"
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ],
         "on_success": [
          {
-          "type": "condition",
+          "type": "reaction_denied",
           "applies_to": "target",
-          "condition": "reaction_denied",
-          "duration": "until_start_of_next_turn"
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ]
        }
@@ -125,15 +121,14 @@
            "kind": "concentration",
            "next": true
           },
-          "duration": "until_start_of_next_turn"
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ],
         "on_success": [
          {
-          "type": "condition",
+          "type": "reaction_denied",
           "applies_to": "target",
-          "condition": "reaction_denied",
-          "duration": "until_start_of_next_turn"
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ]
        }

@@ -2,56 +2,98 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.legacy-flesh-regenerator": {
-   "text_sha256": "ae2af85cfd57af2f84491e43f72515219ca317448fbfffdcefb711efb961eb00",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "self": "below_half",
+     "costs": [
+      {
+       "resource_id": "resource:core.stamina",
+       "amount": 1
+      }
+     ],
+     "limit": "once_per_scene",
+     "uses": "pb",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "none",
+       "flat": 5
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": [],
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
+   "text_sha256": "ae2af85cfd57af2f84491e43f72515219ca317448fbfffdcefb711efb961eb00",
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "insight.legacy-heavenly-circulation": {
-   "text_sha256": "2be6948be2b85cb60f847d23ed9e5d3624a5961e361b8954ea1f99f7afd93bfb",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "pool_below": {
+      "resource_id": "resource:core.qi",
+      "than": "half"
+     },
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "formula": "cl+key"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": [],
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
+   "text_sha256": "2be6948be2b85cb60f847d23ed9e5d3624a5961e361b8954ea1f99f7afd93bfb",
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "insight.legacy-hidden-reserves": {
    "text_sha256": "9fedf254622fc4307bbe03fe05739dda7a210684a2690fccf36037ca90de0536",
@@ -91,45 +133,18 @@
    "free": true
   },
   "insight.legacy-immortals-sinews": {
-   "text_sha256": "97ac140c6871f80440fb23d77d89c408c294277cd1fa54db9fea217ece6662f9",
+   "effects": [],
+   "modifier": null,
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed",
-    "trigger_reading": {
-     "kind": "initiative"
-    }
+    "source": "printed",
+    "trigger_reading": null,
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_events": null
    },
-   "effects": [
-    {
-     "type": "advantage",
-     "applies_to": "self",
-     "roll_target": {
-      "kind": "save",
-      "abilities": [
-       "STR"
-      ],
-      "against": []
-     },
-     "on": "Strength saving throws",
-     "expires_on": "END_OF_SCENE"
-    },
-    {
-     "type": "advantage",
-     "applies_to": "self",
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "STR"
-      ]
-     },
-     "on": "Strength checks",
-     "expires_on": "END_OF_SCENE"
-    }
-   ],
-   "options": [],
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -141,10 +156,12 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
+   "text_sha256": "97ac140c6871f80440fb23d77d89c408c294277cd1fa54db9fea217ece6662f9",
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true
+   "automation_coverage": "FULL",
+   "free": null
   },
   "insight.legacy-mountain-crushing-fist": {
    "text_sha256": "1bd523fbbb71cd987cebfa42a366f383071094ae84c7b95d7f8a996a33ef917b",
@@ -248,29 +265,28 @@
    "automation_coverage": "FULL"
   },
   "insight.legacy-heavens-luck": {
-   "text_sha256": "0fbdca37de591d0e182c607749f0146e0c05a44c6ca9af6f0bd5a5cbc59186cf",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "effects": [],
-   "options": [],
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "text_sha256": "0fbdca37de591d0e182c607749f0146e0c05a44c6ca9af6f0bd5a5cbc59186cf",
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   },
   "insight.legacy-unbroken-frame": {
    "text_sha256": "c4f04dd54830e38bb05d094be282c499e8e9e5d8dff2ee420f3c3558be1ce548",

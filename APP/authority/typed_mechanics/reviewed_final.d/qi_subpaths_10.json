@@ -18,9 +18,13 @@
          "operation": "ADD",
          "value": 5
         }
-       ]
+       ],
+       "rule": {
+        "ignore_difficult": true
+       }
       }
-     ]
+     ],
+     "at_once": 1
     }
    ],
    "modifier": null,

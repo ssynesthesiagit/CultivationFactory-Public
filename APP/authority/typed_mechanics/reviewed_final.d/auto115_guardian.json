@@ -9,14 +9,12 @@
      "name": "stand_against_the_calamity",
      "duration": "one_minute",
      "ends_if_incapacitated": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:120",
      "origin": "reviewed"
     },
     {
      "type": "ends_if_incapacitated",
      "applies_to": "self",
      "also_on_move": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:120",
      "origin": "reviewed"
     },
     {
@@ -24,8 +22,40 @@
      "applies_to": "creatures_in_area",
      "distance_ft": 30,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:120",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "follows_owner": true,
+     "inside": [
+      {
+       "id": "stand_against_the_calamity",
+       "who": "ally",
+       "name": "Stand Against the Calamity",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 2
+        }
+       ],
+       "rule": {
+        "save_mode": {
+         "STR": "ADVANTAGE",
+         "DEX": "ADVANTAGE",
+         "CON": "ADVANTAGE",
+         "INT": "ADVANTAGE",
+         "WIS": "ADVANTAGE",
+         "CHA": "ADVANTAGE"
+        },
+        "damage_resistance_rules": [
+         {
+          "kind": "reduction",
+          "amount": "pb",
+          "except_damage_types": []
+         }
+        ]
+       },
+       "reading": "Allies inside have +2 AC, Advantage on all saving throws, and take less damage equal to the guardian's Proficiency Bonus."
+      }
+     ]
     }
    ],
    "options": null,

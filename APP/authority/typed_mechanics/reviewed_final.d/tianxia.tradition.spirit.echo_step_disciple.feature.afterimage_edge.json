@@ -3,7 +3,88 @@
  "mechanics": {
   "tianxia.tradition.spirit.echo_step_disciple.feature.afterimage_edge": {
    "text_sha256": "1054e3c230c7577104e576ba9f4ef59c343c691b4f14f989c042c835e5cadc34",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "on": "self",
+     "least": 10,
+     "own_turn": true,
+     "effects": [
+      {
+       "type": "state",
+       "name": "echo_position",
+       "label": "Echo Position",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ],
+     "limit": "once_per_turn",
+     "once_group": "afterimage_edge.1"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "mark": "Resonance",
+     "while": "echo_position",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "force"
+       ],
+       "formula": "key_ability_modifier"
+      }
+     ],
+     "limit": "once_per_turn",
+     "once_group": "afterimage_edge.2"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "echo_position",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Step Through the Opening",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "teleport",
+         "applies_to": "self",
+         "distance_ft": 20,
+         "no_opportunity_attacks": true
+        }
+       ]
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.echo_position"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ],
+     "limit": "once_per_turn",
+     "once_group": "afterimage_edge.3"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -25,7 +106,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

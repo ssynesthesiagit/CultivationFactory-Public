@@ -144,17 +144,18 @@ def test_yang_kindled_mark_completes_your_force_and_overkindled_mark_overheats_a
     _use(engine, bundle, "Kindle the Rising", actor)
     assert bears_mark(actor, ACTOR, "Kindled Mark")
     hp = foe.current_hp
-    typed_reactions.on_own_event(engine, actor, foe, "own_hit", ranged=False)
+    typed_reactions.on_creature_event(engine, foe, "creature_hit", by=actor, critical=False)
     assert foe.current_hp < hp and not bears_mark(actor, ACTOR, "Kindled Mark")  # Complete Force: extra damage, mark spent
     # Overheat Force shares the once-per-round spend, so it waits for the next round.
     engine.state.round_number += 1
     typed_executor.block_mark(Context(engine, actor, engine.action_catalog[next(iter(engine.action_catalog))], None, {}, [foe], foe),
                               {"type": "mark", "mark": "Overkindled Mark", "applies_to": "target"})
     hp = foe.current_hp
-    typed_reactions.on_attacked(engine, foe, actor, {"attack_bonus": 5, "range_ft": None}, None)
-    assert foe.current_hp == hp and bears_mark(foe, ACTOR, "Overkindled Mark")  # not before the attack roll (Astra's audit)
-    typed_reactions.on_attack_resolved(engine, foe, actor, {"attack_bonus": 5, "range_ft": None}, None)
-    assert foe.current_hp < hp and not bears_mark(foe, ACTOR, "Overkindled Mark")  # after the attack resolves
+    typed_reactions.on_action_completed(engine, foe, "ACTION", "system:combat.dodge")
+    assert foe.current_hp == hp and bears_mark(foe, ACTOR, "Overkindled Mark")  # an act that harms nobody
+    strike = next(key for key, action in engine.action_catalog.items() if action.owner_id == FOE and action.display_name == "Unarmed Strike")
+    typed_reactions.on_action_completed(engine, foe, "ACTION", strike)
+    assert foe.current_hp < hp and not bears_mark(foe, ACTOR, "Overkindled Mark")
 
 
 def test_a_mark_on_a_token_reads_as_its_name():

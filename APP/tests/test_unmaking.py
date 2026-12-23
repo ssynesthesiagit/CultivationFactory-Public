@@ -38,8 +38,8 @@ def _do(engine, name):
 def test_black_trace_offers_its_trace_effects_each_with_realm_damage():
     _engine_, bundle = _engine()
     names = [row["display_name"] for row in bundle["action_catalog"]]
-    assert {name for name in names if name.startswith("Black Trace")} == {
-        "Black Trace: Crack", "Black Trace: Mark", "Black Trace: Crack, Unbound Trace", "Black Trace: Mark, Unbound Trace"}
+    assert {name for name in names if name.startswith("Black Trace")} == {  # "one creature or object": a raised wall too
+        f"Black Trace: {effect}{aim}" for effect in ("Crack", "Mark", "Crack, Unbound Trace", "Mark, Unbound Trace") for aim in ("", " (at a wall)")}
     mark = next(row for row in bundle["action_catalog"] if row["display_name"] == "Black Trace: Mark")
     on_hit = mark["parameters"]["typed"]["effects"][0]["on_hit"]
     assert on_hit[0]["type"] == "damage" and on_hit[0]["dice_by_cl"] and on_hit[1]["type"] == "mark"

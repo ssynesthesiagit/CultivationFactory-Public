@@ -108,7 +108,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c37d7a4c096d269bdbbbce33070ec96e9993f7f362f879bbd64e9a79d86bcf0a"
+   "text_sha256": "c37d7a4c096d269bdbbbce33070ec96e9993f7f362f879bbd64e9a79d86bcf0a",
+   "automation_coverage": "FULL"
   }
  }
 }

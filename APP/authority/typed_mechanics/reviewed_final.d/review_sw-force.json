@@ -2,39 +2,68 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.force.ground_answering_palm_cascading_collision_impact#cascading_collision": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "collided",
+     "into": "creature",
+     "by": "self",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "both",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "of": [
+      "TAL_FORCE_IMPACT"
+     ],
+     "costs": [
+      {
+       "resource_id": "cp",
+       "amount": 2
+      }
+     ]
+    }
+   ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Impact"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "Impact pushes a creature into another creature",
-    "extra_cp": 2,
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When Impact pushes a creature into another creature",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "range": null,
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "+2 CP"
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -43,7 +72,7 @@
    },
    "target": null,
    "text_sha256": "45202ae9d8341001db023ee8c7b03d9e14121ef16b7c22f5b44081ffb231c0ab",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall#compression_field": {
    "effects": [
@@ -143,7 +172,7 @@
    },
    "target": null,
    "text_sha256": "e74025bde4f4d236fb976efc6171cdb0fa7ee65678ef49a882930f5e58d4c7dd",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_FORCE_COUNTERPRESSURE": {
    "effects": [],
@@ -274,9 +303,39 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "You, a creature, or an object within 5 feet of yourself or one Pressure Anchor you can perceive within 60 feet takes damage, would be pushed or pulled, or would be knocked Prone",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": null,
+    "trigger_reading": [
+     {
+      "kind": "ally_damaged",
+      "includes_self": true,
+      "where": {
+       "within_ft": 5,
+       "or_mark": "Pressure Anchor"
+      }
+     },
+     {
+      "kind": "ally_forced_moved",
+      "includes_self": true,
+      "where": {
+       "within_ft": 5,
+       "or_mark": "Pressure Anchor"
+      }
+     },
+     {
+      "kind": "ally_condition_gained",
+      "conditions": [
+       "prone"
+      ],
+      "includes_self": true,
+      "where": {
+       "within_ft": 5,
+       "or_mark": "Pressure Anchor"
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -315,8 +374,7 @@
      "default": [
       "Knock Prone"
      ],
-     "cast_only": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:95"
+     "cast_only": true
     },
     {
      "type": "zone",
@@ -329,7 +387,6 @@
      "distance_ft": 30,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:95",
      "origin": "model_v2",
      "triggers": [
       {
@@ -365,7 +422,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:95",
            "origin": "model_v2"
           },
           {
@@ -379,7 +435,6 @@
            "distance_ft": 10,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:95",
            "origin": "model_v2",
            "menu": "force_court_fail",
            "option": "Push 10 feet",
@@ -396,7 +451,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:95",
            "origin": "model_v2",
            "menu": "force_court_fail",
            "option": "Knock Prone"
@@ -408,8 +462,7 @@
            "duration": "until_start_of_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN",
            "menu": "force_court_fail",
-           "option": "Speed 0",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:95"
+           "option": "Speed 0"
           }
          ],
          "on_success": [
@@ -425,7 +478,31 @@
      ],
      "follows_owner": true,
      "difficult": "hostile",
-     "recipient_text": "- **Enemies:** Grounded difficult terrain, Disadvantage breaking your Barriers, and starting turn grounded forces a Strength save: **Fail** = **`3d8` Force or Bludgeoning** plus push 10 ft, knock **Prone**, or set Speed to **0** (half damage on success)"
+     "recipient_text": "- **Enemies:** Grounded difficult terrain, Disadvantage breaking your Barriers, and starting turn grounded forces a Strength save: **Fail** = **`3d8` Force or Bludgeoning** plus push 10 ft, knock **Prone**, or set Speed to **0** (half damage on success)",
+     "inside": [
+      {
+       "id": "answering_world_allies",
+       "who": "ally",
+       "name": "Court of the Answering World",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "forced_movement",
+          "prone"
+         ]
+        },
+        "step_after_enemy_miss_ft": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "answering_world",
+     "label": "Court of the Answering World",
+     "applies_to": "self",
+     "duration": "concentration"
     }
    ],
    "options": null,
@@ -458,7 +535,25 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "f21d0841b4134e7cfb023b13dd7f1679c544fbbadcb86a3bb4bc82eca5cf38f6"
+   "text_sha256": "f21d0841b4134e7cfb023b13dd7f1679c544fbbadcb86a3bb4bc82eca5cf38f6",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Pressure Step in the Court",
+     "state": "answering_world",
+     "economy": "bonus_action",
+     "use_limit": "once_per_turn",
+     "range": {},
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 15,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.force.force_mantle_anchored_passage_rising_step#force_mantle": {
    "effects": [
@@ -472,9 +567,7 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:87",
-     "origin": "model_v2"
+     "duration": "concentration"
     },
     {
      "roll_target": {
@@ -502,9 +595,32 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "saving throws and contested checks made to resist forced movement or being knocked Prone",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:87",
-     "origin": "model_v2"
+     "duration": "concentration"
+    },
+    {
+     "type": "state",
+     "name": "force_mantle",
+     "label": "Force Mantle",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "while": "force_mantle",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "force",
+        "bludgeoning"
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -655,6 +771,11 @@
   "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#meridian_of_impact": {
    "effects": [
     {
+     "type": "origin_choice",
+     "mark": "Pressure Anchor",
+     "reach_ft": 60
+    },
+    {
      "type": "save",
      "applies_to": "creatures_in_area",
      "ability": "dex",
@@ -681,7 +802,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:105",
        "origin": "model_v2"
       },
       {
@@ -695,7 +815,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:105",
        "origin": "model_v2"
       }
      ],
@@ -721,12 +840,23 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:105",
        "origin": "model_v2"
       }
      ],
      "origin": "model_v2",
      "all_creatures": true
+    },
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 8,
+      "sides": 8
+     },
+     "damage_types": [
+      "force",
+      "bludgeoning"
+     ],
+     "multiplier": 2
     }
    ],
    "options": null,
@@ -761,44 +891,13 @@
    },
    "target": null,
    "text_sha256": "74606cccb4692213c7ed8ac3fa61eccb14a2c0359e2f9a6f305bb5be0947ab50",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.force.hammerfall_impact_augment_1_cp": {
-   "effects": [
-    {
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:52",
-     "on_fail": [
-      {
-       "condition": "prone",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:52",
-       "type": "condition"
-      }
-     ],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
-    },
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 5,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:52",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "forced_movement"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
     "targets": [
      "Impact"
     ],
@@ -807,7 +906,7 @@
     "optional": false,
     "limit": "none",
     "group": "",
-    "precondition": "If the target does not exceed your Force Limit",
+    "precondition": "",
     "extra_cp": 1,
     "effects": [
      {
@@ -821,9 +920,18 @@
       "distance_ft": 5,
       "on": "",
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:52",
-      "origin": "model_v2",
-      "force_limit": true
+      "force_limit": true,
+      "on_collision": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "collision": "surface"
+       }
+      ]
      },
      {
       "type": "save",
@@ -836,8 +944,6 @@
       "distance_ft": 0,
       "on": "",
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:52",
-      "origin": "model_v2",
       "on_fail": [
        {
         "type": "condition",
@@ -849,9 +955,7 @@
         "condition": "prone",
         "distance_ft": 0,
         "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:52",
-        "origin": "model_v2"
+        "duration": "instant"
        }
       ],
       "on_success": []
@@ -860,7 +964,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When Impact hits",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -882,94 +986,184 @@
    },
    "target": null,
    "text_sha256": "b3d2d544baa5e1d05c9fffcad09012e56a4bc3a051cfba3da1ee32f42000a21d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_FORCE_IMPACT": {
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "origin_choice",
-     "mark": "Pressure Anchor",
-     "reach_ft": 60,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:28"
-    },
-    {
-     "type": "attack",
-     "attack_kind": "cultivation_ranged",
-     "count": 1,
-     "on_hit": [
+     "label": "Ranged",
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "key_ability_modifier",
-       "damage_types": [
-        "force",
-        "bludgeoning"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:28",
-       "origin": "model_v2",
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         10
-        ],
-        [
-         5,
-         9,
-         2,
-         10
-        ],
-        [
-         10,
-         14,
-         3,
-         10
-        ],
-        [
-         15,
-         20,
-         4,
-         10
-        ]
-       ]
+       "type": "origin_choice",
+       "mark": "Pressure Anchor",
+       "reach_ft": 60
       },
       {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 5,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 5,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:28",
-       "origin": "model_v2",
-       "direction": "away_center",
-       "force_limit": true,
-       "optional_distance_ft": true
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force",
+          "bludgeoning"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           9,
+           2,
+           10
+          ],
+          [
+           10,
+           14,
+           3,
+           10
+          ],
+          [
+           15,
+           20,
+           4,
+           10
+          ]
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 5,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 5,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "direction": "away_center",
+         "force_limit": true,
+         "optional_distance_ft": true
+        }
+       ],
+       "on_miss": [],
+       "origin": "model_v2"
       }
-     ],
-     "on_miss": [],
-     "origin": "model_v2"
+     ]
+    },
+    {
+     "label": "Melee",
+     "range": {
+      "kind": "touch",
+      "feet": 5
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "mark": "Pressure Anchor",
+       "reach_ft": 60
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force",
+          "bludgeoning"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           9,
+           2,
+           10
+          ],
+          [
+           10,
+           14,
+           3,
+           10
+          ],
+          [
+           15,
+           20,
+           4,
+           10
+          ]
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 5,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 5,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "direction": "away_center",
+         "force_limit": true,
+         "optional_distance_ft": true
+        }
+       ],
+       "on_miss": [],
+       "origin": "model_v2"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -992,10 +1186,16 @@
    "target": null,
    "text_sha256": "b1d06216a8721055d0afcb79e242f184ea667d3dfb4d54b236cf4c7bbf922879",
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#invisible_mountain": {
    "effects": [
+    {
+     "type": "origin_choice",
+     "mark": "Pressure Anchor",
+     "reach_ft": 90
+    },
     {
      "type": "zone",
      "applies_to": "enemies_in_area",
@@ -1007,7 +1207,6 @@
      "distance_ft": 20,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:103",
      "origin": "model_v2",
      "triggers": [
       {
@@ -1044,7 +1243,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:103",
            "origin": "model_v2",
            "dice_by_cl": [
             [
@@ -1066,8 +1264,15 @@
            "applies_to": "target",
            "condition": "prone",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:103",
            "origin": "reviewed"
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "movement_mode": "fly",
+           "flat": -999,
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": [
@@ -1080,7 +1285,8 @@
         }
        ]
       }
-     ]
+     ],
+     "difficult": "hostile"
     }
    ],
    "options": null,
@@ -1092,13 +1298,27 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "feet",
-    "feet": 90
+    "kind": "self"
    },
    "area": {
     "shape": "sphere",
     "size_ft": 20,
-    "centered_on_self": false
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "inclusive": false,
+     "other_creatures": false,
+     "chosen": false,
+     "payload_scopes": {
+      "96befa8a14ceaf92631f0103ed6dce1487c3268e23d39e3155f62a7e1045e55e": "hostile"
+     },
+     "cues": {
+      "enemy": true,
+      "allies": false,
+      "choice": false,
+      "in_area": false,
+      "self": false
+     }
+    }
    },
    "cost": [
     [
@@ -1117,32 +1337,64 @@
    },
    "target": null,
    "text_sha256": "b44f9414a69376fe2ce2454872105d98bc869860f834a1820da455f6d63c0fae",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.force.barriers_counters_movement#momentary_rampart": {
    "effects": [
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:59",
-     "origin": "model_v2"
+     "type": "interpose",
+     "wall": {
+      "length_ft": 5,
+      "height_ft": 5,
+      "material": "glass",
+      "see_through": true,
+      "blocks_movement": true,
+      "object": {
+       "ac": "14+pb",
+       "hp": "3*cl",
+       "scope": "wall",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      }
+     }
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "intercepting an incoming attack, projectile, or line",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": null,
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "where": {
+       "on": "self"
+      }
+     },
+     {
+      "kind": "ally_attacked",
+      "where": {
+       "within_ft": 5,
+       "or_mark": "Pressure Anchor"
+      }
+     },
+     {
+      "kind": "technique_used",
+      "where": {
+       "on": "team",
+       "area": [
+        "line"
+       ],
+       "within_ft": 5,
+       "or_mark": "Pressure Anchor"
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -1157,29 +1409,51 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "until_start_of_next_turn",
-    "amount": null,
-    "concentration": false
+    "kind": "until_start_of_next_turn"
    },
    "target": null,
    "text_sha256": "730cbefe0af1d3333995122be0ba673e46babe922c8e48ddf3a5eedb96f93bb7",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#rampart_of_still_air": {
    "effects": [
     {
+     "type": "origin_choice",
+     "mark": "Pressure Anchor",
+     "reach_ft": 90
+    },
+    {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 15,
-     "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:104",
-     "origin": "model_v2"
+     "wall": {
+      "ring": true,
+      "blocks_movement": true,
+      "see_through": true,
+      "height_ft": 15,
+      "material": "glass",
+      "object": {
+       "ac": "16+pb",
+       "hp": "8*cl",
+       "scope": "wall",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ],
+       "resist": [
+        "ACID",
+        "BLUDGEONING",
+        "COLD",
+        "FIRE",
+        "LIGHTNING",
+        "NECROTIC",
+        "PIERCING",
+        "RADIANT",
+        "SLASHING",
+        "THUNDER"
+       ]
+      }
+     }
     }
    ],
    "options": null,
@@ -1191,10 +1465,13 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "feet",
-    "feet": 90
+    "kind": "self"
    },
-   "area": null,
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15,
+    "centered_on_self": true
+   },
    "cost": [
     [
      {
@@ -1211,32 +1488,64 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "d8b003cd515e32a640a84420045afeebca7ad37cc9f6c47a3d1baec68e3a3eec"
+   "text_sha256": "d8b003cd515e32a640a84420045afeebca7ad37cc9f6c47a3d1baec68e3a3eec",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#unanswerable_rampart": {
    "effects": [
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 60,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:126",
-     "origin": "model_v2"
+     "type": "interpose",
+     "wall": {
+      "length_ft": 60,
+      "height_ft": 30,
+      "material": "glass",
+      "see_through": true,
+      "blocks_movement": true,
+      "object": {
+       "ac": "18+pb",
+       "hp": "12*cl",
+       "scope": "wall",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      }
+     }
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A visible attack, projectile, breath weapon, line effect, cone, or similar physically traveling hostile effect would pass through one point within 120 feet",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": null,
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "where": {
+       "on": "self"
+      }
+     },
+     {
+      "kind": "ally_attacked",
+      "where": {
+       "within_ft": 120
+      }
+     },
+     {
+      "kind": "technique_used",
+      "where": {
+       "on": "team",
+       "area": [
+        "line",
+        "cone"
+       ],
+       "within_ft": 120
+      }
+     }
+    ]
    },
    "range": {
     "kind": "feet",
@@ -1254,110 +1563,110 @@
    ],
    "use_limit": "once_per_short_rest",
    "duration": {
-    "kind": "until_start_of_next_turn",
-    "amount": null,
-    "concentration": false
+    "kind": "until_start_of_next_turn"
    },
    "target": null,
    "text_sha256": "63635d4ea868aa879d0c220c593058474b892fc17681fc12f7e479c1df80de21",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.force.one_finger_holds_back_heaven": {
    "effects": [
     {
-     "type": "negate_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:136",
-     "origin": "reviewed"
-    }
-   ],
-   "options": [
-    {
-     "label": "rebound the arrested kinetic energy",
-     "effects": [
+     "type": "interpose",
+     "wall": {
+      "length_ft": 60
+     },
+     "rebound": [
       {
-       "type": "save",
-       "ability": "str",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:137",
-       "origin": "model_options",
-       "on_success": [
+       "type": "choose_effects",
+       "count": 1,
+       "allow_decline": true,
+       "name": "One Finger Holds Back Heaven",
+       "result": "is stopped",
+       "options": [
         {
-         "type": "half_damage",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:137",
-         "origin": "model_options"
-        }
-       ],
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 19,
-          "count_formula": null,
-          "sides": 10,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "force"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:137",
-         "origin": "model_options"
-        },
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "ability": "none",
-         "condition": "none",
-         "damage_types": [],
-         "direction": "away",
-         "distance_ft": 40,
-         "duration": "instant",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:137",
-         "origin": "model_options"
-        },
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "ability": "none",
-         "condition": "prone",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "instant",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:137",
-         "origin": "model_options"
+         "label": "Send the force back at its source",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 19,
+              "sides": 10
+             },
+             "damage_types": [
+              "force"
+             ]
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 40,
+             "direction": "away"
+            },
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "prone"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
         }
        ]
       }
      ]
     }
    ],
+   "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "Any visible physical attack, breath weapon, siege volley, avalanche, or collapsing structure",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": null,
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "where": {
+       "within_ft": 120
+      }
+     },
+     {
+      "kind": "ally_attacked",
+      "where": {
+       "within_ft": 120
+      }
+     },
+     {
+      "kind": "technique_used",
+      "where": {
+       "on": "team",
+       "area": [
+        "line",
+        "cone",
+        "sphere",
+        "cube",
+        "cylinder",
+        "square"
+       ],
+       "within_ft": 120
+      }
+     }
+    ]
    },
    "range": {
     "kind": "feet",
@@ -1376,24 +1685,23 @@
    "use_limit": "text:once per week",
    "duration": null,
    "target": null,
-   "text_sha256": "01037cc38469077225a4263227ead76a412b4f14c1703a1f6fd1a35168e76b88"
+   "text_sha256": "01037cc38469077225a4263227ead76a412b4f14c1703a1f6fd1a35168e76b88",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.force.barriers_counters_movement#pressure_step": {
    "effects": [
     {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 5,
+     "duration": "until_end_of_turn"
+    },
+    {
      "type": "movement",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 15,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:62",
-     "origin": "model_v2",
-     "no_opportunity_attacks": true
+     "no_opportunity_attacks": true,
+     "ignore_difficult_terrain": true
     }
    ],
    "options": null,
@@ -1425,22 +1733,46 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "3a467bc8089110838f374f4d53c50f8cda9896464290408b0f7edf2177bf215b"
+   "text_sha256": "3a467bc8089110838f374f4d53c50f8cda9896464290408b0f7edf2177bf215b",
+   "automation_coverage": "FULL"
   },
   "TAL_FORCE_SET_ANCHOR": {
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "mark",
-     "mark": "Pressure Anchor",
-     "applies_to": "ally",
-     "duration": {
-      "kind": "hours",
-      "amount": 1
+     "label": "Willing creature",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Pressure Anchor",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "label": "Object or 5-foot surface",
+     "area": {
+      "shape": "square",
+      "size_ft": 5
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:37"
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Pressure Anchor",
+       "mark": "Pressure Anchor",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1463,7 +1795,8 @@
    "target": {
     "text": "a willing creature, unattended object, or 5-ft surface"
    },
-   "text_sha256": "b7a3d5033025f1d09b55b25b4e8acdf6dcb93b4e53a50795fd2d2f803f0560e3"
+   "text_sha256": "b7a3d5033025f1d09b55b25b4e8acdf6dcb93b4e53a50795fd2d2f803f0560e3",
+   "automation_coverage": "FULL"
   },
   "TAL_FORCE_DISMISS_ANCHOR#pressure_anchor": {
    "effects": [
@@ -1578,37 +1911,7 @@
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Impact",
-     "Counterpressure",
-     "Pressure Step"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "forced_movement",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 15,
-      "on": "",
-      "duration": "one_minute",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:117",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -1642,56 +1945,120 @@
      ],
      "while": "world_bracing_incarnation",
      "set": {
-      "effects": [
+      "options": [
        {
-        "type": "origin_choice",
-        "mark": "Pressure Anchor",
-        "reach_ft": 60
-       },
-       {
-        "type": "attack",
-        "attack_kind": "cultivation_ranged",
-        "count": 1,
-        "on_hit": [
+        "label": "Ranged",
+        "effects": [
          {
-          "type": "damage",
-          "applies_to": "target",
-          "dice": {
-           "count": 6,
-           "sides": 10
-          },
-          "flat": 0,
-          "formula": "key_ability_modifier",
-          "damage_types": [
-           "force",
-           "bludgeoning"
-          ],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "instant",
-          "origin": "model_v2"
+          "type": "origin_choice",
+          "mark": "Pressure Anchor",
+          "reach_ft": 60
          },
          {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 15,
-          "on": "",
-          "duration": "instant",
-          "origin": "model_v2",
-          "direction": "away_center",
-          "force_limit": true,
-          "optional_distance_ft": true
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 10
+            },
+            "flat": 0,
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "force",
+             "bludgeoning"
+            ],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant",
+            "origin": "model_v2"
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 15,
+            "on": "",
+            "duration": "instant",
+            "origin": "model_v2",
+            "direction": "away_center",
+            "force_limit": true,
+            "optional_distance_ft": true
+           }
+          ],
+          "on_miss": [],
+          "origin": "model_v2"
          }
-        ],
-        "on_miss": [],
-        "origin": "model_v2"
+        ]
+       },
+       {
+        "label": "Melee",
+        "range": {
+         "kind": "touch",
+         "feet": 5
+        },
+        "effects": [
+         {
+          "type": "origin_choice",
+          "mark": "Pressure Anchor",
+          "reach_ft": 60
+         },
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_melee",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 10
+            },
+            "flat": 0,
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "force",
+             "bludgeoning"
+            ],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant",
+            "origin": "model_v2"
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 15,
+            "on": "",
+            "duration": "instant",
+            "origin": "model_v2",
+            "direction": "away_center",
+            "force_limit": true,
+            "optional_distance_ft": true
+           }
+          ],
+          "on_miss": [],
+          "origin": "model_v2"
+         }
+        ]
        }
       ]
      }
@@ -1835,57 +2202,72 @@
   "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#break_the_proud_weapon": {
    "effects": [
     {
-     "type": "if_marked",
+     "type": "spend_mark",
      "mark": "Faultline Mark",
-     "effects": [
+     "applies_to": "target"
+    },
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
       {
-       "type": "spend_mark",
-       "mark": "Faultline Mark",
+       "type": "damage",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:108"
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "damage_types": [
+        "slashing"
+       ]
       },
       {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "roll_target": {
-          "kind": "attack",
-          "preview": {
-           "kind": "attack",
-           "group": "attack"
-          }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "its next attack",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:108",
-         "origin": "model_v2"
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "its next attack",
+       "duration": "until_end_of_your_next_turn",
+       "roll_target": {
+        "kind": "attack",
+        "next": true,
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
         }
-       ],
-       "on_success": [],
-       "origin": "model_v2"
+       }
       }
-     ]
+     ],
+     "on_success": []
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "Spend Mark on enemy weapon hit",
+    "trigger": "When a creature bearing your Faultline Mark hits with a weapon",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "hit",
+      "requires_mark": "Faultline Mark",
+      "range_ft": 1000
+     },
+     {
+      "kind": "ally_hit",
+      "requires_mark": "Faultline Mark",
+      "range_ft": 1000
+     }
+    ]
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 1000
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -1896,7 +2278,8 @@
    },
    "target": null,
    "text_sha256": "e4fb4b1952fc6c4852920eef7c624fb75ae6d138058d63a7b7308e4b95ccd37e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "min_cl": 12
   },
   "tianxia.talent.glass.contact_pane_action_touch_conc_1_min_1_cp": {
    "effects": [
@@ -1910,7 +2293,6 @@
      "condition": "none",
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:57",
      "origin": "model_v2",
      "area": {
       "shape": "cube",
@@ -1929,12 +2311,14 @@
          "applies_to": "target",
          "duration": {
           "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:57"
+         }
         }
        ]
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": "glass surface"
+     }
     }
    ],
    "options": null,
@@ -1981,7 +2365,6 @@
      "condition": "none",
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:95",
      "origin": "model_v2",
      "follows_owner": true,
      "triggers": [
@@ -2006,8 +2389,7 @@
            },
            "damage_types": [
             "slashing"
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:95"
+           ]
           },
           {
            "type": "mark",
@@ -2015,8 +2397,19 @@
            "applies_to": "target",
            "duration": {
             "kind": "until_end_of_your_next_turn"
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:95"
+           }
+          },
+          {
+           "type": "ongoing",
+           "condition": "visible_fault",
+           "condition_label": "Visible Fault",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "rule": {
+            "check_mode": {
+             "Stealth": "DISADVANTAGE"
+            }
+           }
           }
          ],
          "on_success": [
@@ -2024,29 +2417,33 @@
            "type": "half_damage",
            "applies_to": "target"
           }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:95"
+         ]
         }
        ]
       }
-     ]
+     ],
+     "inside": [
+      {
+       "id": "glass_guard",
+       "who": "ally",
+       "name": "Court of Visible Faults",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 1
+        }
+       ],
+       "reading": "Allies inside have +1 AC."
+      }
+     ],
+     "profile": {
+      "counts_as": "glass surface"
+     }
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Refraction Response"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "once_per_round",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -2091,7 +2488,6 @@
      "distance_ft": 30,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:87",
      "origin": "model_v2",
      "triggers": [
       {
@@ -2123,12 +2519,15 @@
             "slashing"
            ],
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:87",
            "origin": "reviewed"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone"
           }
          ],
          "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:87",
          "origin": "reviewed"
         }
        ]
@@ -2275,20 +2674,7 @@
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Refraction Response"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -2364,6 +2750,72 @@
        }
       ]
      }
+    },
+    {
+     "of": [
+      "GLASS_BASE_TEMPER_GLASS_SURFACE"
+     ],
+     "while": "incarnation_of_the_transparent_fault",
+     "set": {
+      "effects": [
+       {
+        "type": "state",
+        "name": "tempered_glass_body",
+        "label": "Tempered into glass",
+        "duration": "one_minute"
+       },
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "follows_owner": true,
+        "at_once": 5,
+        "profile": {
+         "counts_as": "glass surface"
+        },
+        "zone_spec": {
+         "name": "Glass Surface",
+         "shape": "cube",
+         "size_ft": 5,
+         "centered_on_self": true,
+         "visual": {
+          "material": "glass"
+         }
+        }
+       }
+      ],
+      "while_active": [
+       {
+        "name": "Temper a Touched Surface",
+        "economy": "bonus_action",
+        "range": {
+         "kind": "feet",
+         "feet": 5
+        },
+        "area": {
+         "shape": "cube",
+         "size_ft": 5
+        },
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "area",
+          "at_once": 5,
+          "profile": {
+           "counts_as": "glass surface"
+          },
+          "visual": {
+           "material": "glass"
+          }
+         }
+        ]
+       }
+      ]
+     }
     }
    ],
    "while_active": [
@@ -2375,7 +2827,8 @@
       {
        "type": "teleport",
        "applies_to": "self",
-       "distance_ft": 60
+       "distance_ft": 70,
+       "where": "beside:glass_surface"
       }
      ]
     }
@@ -2389,7 +2842,8 @@
        "kind": "hit",
        "where": {
         "while": "incarnation_of_the_transparent_fault"
-       }
+       },
+       "range_ft": 30
       }
      },
      "free": true,
@@ -2417,7 +2871,8 @@
        "kind": "ally_hit",
        "where": {
         "while": "incarnation_of_the_transparent_fault"
-       }
+       },
+       "range_ft": 30
       }
      },
      "free": true,
@@ -2547,7 +3002,44 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#thousand_pane_palace": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "area",
+     "duration": "concentration",
+     "profile": {
+      "counts_as": "glass surface"
+     },
+     "visual": {
+      "material": "glass"
+     },
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "cross"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Faultline Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "thousand_pane_palace",
+     "applies_to": "self",
+     "duration": "concentration"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -2561,9 +3053,16 @@
     "feet": 120
    },
    "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "Up to ten 5-foot panes arranged within range"
+    "shape": "cube",
+    "size_ft": 5,
+    "blocks_by_cl": [
+     [
+      1,
+      20,
+      10
+     ]
+    ],
+    "placed": true
    },
    "cost": [
     [
@@ -2582,91 +3081,144 @@
    },
    "target": null,
    "text_sha256": "0d4e206902de918b8ec317f30344e53863c1dffaefb7ab722bcec11f90a4244c",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Shatter the Palace",
+     "state": "thousand_pane_palace",
+     "economy": "action",
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "range_ft": 1000,
+       "sight": false,
+       "choose": false,
+       "requires_state": [
+        "near 15 thousand-pane palace"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 12,
+            "sides": 10
+           },
+           "damage_types": [
+            "slashing",
+            "force"
+           ]
+          },
+          {
+           "type": "condition",
+           "condition": "blinded",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 12,
+            "sides": 10
+           },
+           "damage_types": [
+            "slashing",
+            "force"
+           ]
+          },
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.thousand_pane_palace"
+      },
+      {
+       "type": "end_concentration"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#lens_of_stored_pressure": {
    "effects": [
     {
-     "type": "extra_damage",
-     "applies_to": "target",
-     "damage_types": [
-      "slashing"
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "of": [
+      "GLASS_BASE_FAULTLINE_STRIKE",
+      "GLASS_BASE_GLASS_SHARD"
      ],
-     "on_hit_bonus": null,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:81",
-     "origin": "reviewed",
-     "dice_by_cl": [
-      [
-       5,
-       10,
-       1,
-       8
-      ],
-      [
-       11,
-       20,
-       2,
-       8
-      ]
-     ],
-     "dice": {
-      "count": 1,
-      "sides": 8
-     },
-     "formula": "pb"
+     "while": "stored_pressure",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         5,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         20,
+         2,
+         8
+        ]
+       ],
+       "formula": "pb",
+       "on_hit_bonus": null
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.stored_pressure"
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "effects": [
-     {
-      "type": "extra_damage",
-      "applies_to": "target",
-      "damage_types": [
-       "slashing"
-      ],
-      "on_hit_bonus": null,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:81",
-      "origin": "reviewed",
-      "dice_by_cl": [
-       [
-        5,
-        10,
-        1,
-        8
-       ],
-       [
-        11,
-        20,
-        2,
-        8
-       ]
-      ],
-      "dice": {
-       "count": 1,
-       "sides": 8
-      },
-      "formula": "pb"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "Damage reduced by Turn the Angle",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Faultline Strike",
-     "Glass Shard"
-    ],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "Damage reduced by Turn the Angle",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -2679,7 +3231,23 @@
    },
    "target": null,
    "text_sha256": "4dc1063274af8ed973220645968feef1349c2e6f84b674fb3da72221e4bcd5ec",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "GLASS_BASE_CORE_REFRACTION_RESPONSES#turn_the_angle"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "stored_pressure",
+       "label": "Stored pressure: your next Glass Shard or Faultline Strike hits harder",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.glass.mirror_bright_witness_reaction": {
    "effects": [
@@ -2768,14 +3336,13 @@
    },
    "target": null,
    "text_sha256": "ac25f760c0201d8993c326ecbdd72ccead2d53f43e0c953b2c5ccc4c21bdf24f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.force.sundering_pressure_impact_augment_1_cp": {
    "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed_final",
     "targets": [
      "Impact"
     ],
@@ -2811,7 +3378,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When Impact damages one object, structure, Barrier, or Construct",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -2833,7 +3400,7 @@
    },
    "target": null,
    "text_sha256": "476acbcf39888aaee65b6af5fbc6b58ef9b979db8c301910c38601f93f8014ec",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

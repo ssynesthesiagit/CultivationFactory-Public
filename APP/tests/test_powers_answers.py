@@ -10,6 +10,7 @@ from tests.rider_sheet_support import SPIRIT_KIT
 
 SWORD_KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.jian", "name": "Jian", "quantity": 1},
                                         {"item_id": "tianxia.mortal.armor.shield", "name": "Shield", "quantity": 1}]}}
+ARMOR_KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.armor.lacquered_lamellar", "name": "Lacquered Lamellar", "quantity": 1}]}}
 T = "tianxia.talent."
 
 
@@ -77,7 +78,7 @@ def reactive_defense(met):
 
 def iron_rain(met):
     """Met: a ranged hit is halved. Not met: a melee hit is not."""
-    f = Fight([T + "equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness"], cl=17, qi=9)
+    f = Fight([T + "equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness"], cl=17, qi=9, kit=ARMOR_KIT)
     foe = f.e.state.actors[FOE]; f.me.current_hp = 60; before = qi(f)
     foe.position = foe.position.model_copy(update={"x": f.me.position.x + (6 if met else 1)})
     spec = {"attack_bonus": 40, "damage": DiceSpec(count=1, sides=4, modifier=46), "damage_type": "PIERCING",
@@ -189,7 +190,8 @@ def perfect_entrance(met):
 def ten_angle(met):
     """Spending a Faultline Mark lets an ally within 30 feet shift 5 feet."""
     f = Fight([T + "glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#ten_angle_refraction",
-               "GLASS_BASE_CORE_REFRACTION_RESPONSES"], cl=10, qi=20)
+               "GLASS_BASE_CORE_REFRACTION_RESPONSES#turn_the_angle", "GLASS_BASE_TEMPER_GLASS_SURFACE"], cl=10, qi=20)
+    f.me_uses("Temper Glass Surface", ME)  # the response needs a Glass Surface close by
     mark(f, "Faultline Mark")
     ally = f.e.state.actors[ALLY]; ally.position = f.me.position.model_copy(update={"y": f.me.position.y + (2 if met else 8)})
     start = ally.position

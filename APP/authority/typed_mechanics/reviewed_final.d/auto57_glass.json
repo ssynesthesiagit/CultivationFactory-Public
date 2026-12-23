@@ -4,13 +4,132 @@
  "mechanics": {
   "TAL_GLASS_CLEAN_BREAK": {
    "text_sha256": "4562a7df4692c2c0aa540add3b73be4f5142b78b2d75c063e392ad16b959a9dd",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "watcher": "any_creature",
+     "own_summon": "raised_pane",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Clean Break",
+       "applies_to": "self",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Mark a foe beside it",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "hostile",
+           "count": 1,
+           "within_ft_of_first": 5,
+           "exclude_first": true,
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Faultline Mark",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Shift 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Scatter Shattered Glass Terrain",
+         "effects": [
+          {
+           "type": "terrain_patch",
+           "applies_to": "target",
+           "name": "Shattered Glass Terrain",
+           "terrain": "shattered glass terrain",
+           "radius_ft": 0,
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "of": [
+      "tianxia.talent.glass.shattering_prism_volley"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Clean Break",
+       "applies_to": "self",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Shift 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Mark a foe beside you",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "hostile",
+           "count": 1,
+           "range_ft": 5,
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Faultline Mark",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Shattering any Glass Surface/mirror/crystal"
+    "trigger": "Shattering any Glass Surface/mirror/crystal",
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -18,7 +137,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#refraction_of_the_obvious_blow": {
    "text_sha256": "2357fcd41fc8fa9d16f0f2bf47f99b71b8d39ba04d7dbfef983feb40e475ce08",
@@ -50,31 +169,47 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.glass.projected_panes_mobility_study#faultline_transfer": {
    "text_sha256": "6b1315c52e6e76ace43deea05cf195d46f41af763882ebe7a6df5f69840ca23d",
-   "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "once_per_round",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Faultline Mark"
-    ],
-    "when": "use"
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "mark": "Faultline Mark",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "within_ft_of_first": 5,
+       "exclude_first": true,
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Faultline Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you spend a Faultline Mark"
+    "trigger": "When you spend a Faultline Mark",
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -82,7 +217,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#ten_angle_refraction": {
    "text_sha256": "b89180fe7ccf88aaea07a44d298c05b39e3bfad0816e12e841e934a711f9fcc7",
@@ -90,6 +225,7 @@
     {
      "type": "on_event",
      "event": "spend_mark",
+     "by": "self",
      "mark": "Faultline Mark",
      "effects": [
       {
@@ -98,18 +234,28 @@
        "who": "ally",
        "exclude_self": true,
        "range_ft": 30,
-       "sight": false,
        "effects": [
         {
          "type": "movement",
          "applies_to": "ally",
-         "distance_ft": 5,
-         "choose_subject_destination": true
+         "distance_ft": 5
+        },
+        {
+         "type": "if_target_state",
+         "states": [
+          "near glass surface"
+         ],
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb"
+          }
+         ]
         }
        ]
       }
-     ],
-     "by": "self"
+     ]
     }
    ],
    "activation": {
@@ -125,7 +271,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.projected_panes_mobility_study#projected_panes": {
    "text_sha256": "b745f8dc4c28dc26760cd787e68ed2ad729774b3284579f582838b9fb771ba87",
@@ -144,7 +290,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

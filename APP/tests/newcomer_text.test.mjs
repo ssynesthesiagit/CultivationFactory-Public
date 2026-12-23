@@ -228,6 +228,7 @@ test('every canonical duration uses the engine deadline in player language', () 
     instant: '', until_end_of_turn: 'until the end of the current turn',
     until_start_of_next_turn: "until the start of its creator's next turn",
     until_start_of_your_next_turn: "until the start of its creator's next turn",
+    until_start_of_its_next_turn: "until the start of the affected creature's next turn",
     until_end_of_your_next_turn: "until the end of its creator's next turn",
     until_end_of_next_turn: "until the end of the affected creature's next turn",
     target_next_turn: "until the end of the affected creature's next turn",

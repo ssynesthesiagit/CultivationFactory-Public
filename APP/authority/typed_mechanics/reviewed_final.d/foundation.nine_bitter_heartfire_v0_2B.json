@@ -161,7 +161,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.nine_bitter_heartfire_v0_2B.refined_pain_becomes_method": {
    "text_sha256": "4eedb494e64bec11300c89c4d09b1351f3289ee088853b9ab23139e535e8cbaf",
@@ -242,7 +243,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.nine_bitter_heartfire_v0_2B.perfected_nine_bitter_heartfire_mandala": {
    "text_sha256": "5f21a2059b2e1bcd72b31d728d092797ae980388fc8e4a131c38c02a898c9029",
@@ -327,6 +329,43 @@
       "fire",
       "psychic",
       "radiant"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "if_target_state",
+     "marks": [
+      "Bitter Return"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true,
+       "damage_types": [
+        "fire",
+        "psychic",
+        "radiant"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "pool_gained",
+     "by": "self",
+     "on": "enemy",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Bitter Return",
+       "applies_to": "target",
+       "exclusive": true,
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
      ]
     }
    ],
@@ -356,7 +395,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.nine_bitter_heartfire_v0_2B.refined_nine_coals_remember": {

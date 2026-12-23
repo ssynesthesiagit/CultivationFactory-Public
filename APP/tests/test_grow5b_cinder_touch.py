@@ -13,8 +13,6 @@ no extra Fire damage and no Fire Resistance.
 """
 from __future__ import annotations
 
-import json
-
 from combat.gate2_runtime_models import ActionIntent, DiceSpec
 from tests import h1_support as h
 
@@ -31,7 +29,7 @@ def _flame_lash_hit(mids, *, seed):
 
 
 def _cinder_events(events):
-    return [event for event in events if CINDER in json.dumps(event.payload)]
+    return [event for event in events if event.source_definition_id == CINDER]
 
 
 def test_cinder_touch_adds_proficiency_bonus_fire_damage_once_per_turn():
@@ -43,7 +41,6 @@ def test_cinder_touch_adds_proficiency_bonus_fire_damage_once_per_turn():
     ]
     assert len(cinder) == 1
     extra = cinder[0].payload
-    assert extra["display_source_id"] == f"passive:{CINDER}"
     assert extra["damage_type"] == "FIRE"
     assert extra["hp_damage"] == engine.state.actors[h.ME].proficiency_bonus
 

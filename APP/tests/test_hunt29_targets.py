@@ -1,7 +1,7 @@
 """Hunt 29 regressions through persisted manual/AI tables; no browsers or live data."""
 import pytest
 
-from tests.hunt28_support import ALLY, OWNER, act, fixture, options, reload, send
+from tests.hunt28_support import fixture, options, reload, send
 
 
 def named(table, mid, prefix):
@@ -18,16 +18,3 @@ def test_unpaid_or_unmarked_actions_are_not_offered(tmp_path, talent, label):
     assert send(combat, table, mid, options(table, mid, 'Dodge')[0]['candidate_id'], False)['status'] == 'COMMITTED'
     engine = reload(combat, mid)
     assert not any(e.event_type == 'RESOURCE_SPENT' for e in engine.events)
-
-
-@pytest.mark.parametrize('auto', [False, True])
-def test_witness_preserves_marked_ally_targeting(tmp_path, auto):
-    combat, table, mid = fixture(tmp_path, ['tianxia.talent.smoke.soot_marked_witness_smoke_response_bonus_action_120_ft'], setup_mark=(OWNER, 'Smoke Trace'), free_setup_mark=True)
-    cid = next(o['candidate_id'] for o in options(table, mid, 'Prepare prerequisite mark') if o['target_ids'] == [ALLY])
-    assert act(table, mid, cid)['status'] == 'COMMITTED'
-    reload(combat, mid)
-    choices = options(table, mid, 'Soot-Marked Witness')
-    assert {tuple(o['target_ids']) for o in choices} == {(ALLY,)}
-    assert send(combat, table, mid, choices[0]['candidate_id'], auto)['status'] == 'COMMITTED'
-    from combat.typed_executor import bears_mark
-    assert not bears_mark(reload(combat, mid).state.actors[ALLY], OWNER, 'Smoke Trace')

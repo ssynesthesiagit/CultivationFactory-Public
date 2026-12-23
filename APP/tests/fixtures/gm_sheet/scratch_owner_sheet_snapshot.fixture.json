@@ -127,8 +127,7 @@
      "value": 2
     },
     "schema_version": "TianxiaFoundry.SafeFormulaTrace.v1"
-   },
-   "situational_note": "Street-Hardened can grant Advantage under its authenticated trigger; it does not replace the Dexterity formula."
+   }
   },
   "primary_resource": {
    "build_state_current": 2,

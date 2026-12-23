@@ -6,9 +6,10 @@ it is not saved on modifiers and never changes their historical wire shape.
 """
 from contextlib import contextmanager
 
-TOKENS = frozenset({'ADVANTAGE', 'ADVANTAGE:flanking', 'DISADVANTAGE:invisible',
+TOKENS = frozenset({'ADVANTAGE', 'ADVANTAGE:flanking', 'ADVANTAGE:unseen', 'DISADVANTAGE:invisible',
                     'DISADVANTAGE:blinded', 'DISADVANTAGE:obscured', 'DISADVANTAGE:prone',
-                    'DISADVANTAGE:long_range', 'DISADVANTAGE:weather'})
+                    'DISADVANTAGE:long_range', 'DISADVANTAGE:weather',
+                    'DISADVANTAGE:close'})  # a ranged attack beside an enemy
 
 
 def typed_contribution(reply):
@@ -44,7 +45,7 @@ def presentation_modes(engine, actor, target, ranged=None):
     modes = set()
     engine._attack_mode(actor, target, removed=tokens, contributions=modes, ranged=ranged)
     modes.update(mode for mode in zones.attack_modes(engine, actor, target)
-                 if not (mode == 'DISADVANTAGE' and 'DISADVANTAGE:obscured' in tokens))
+                 if {'DISADVANTAGE': 'DISADVANTAGE:obscured', 'ADVANTAGE': 'ADVANTAGE:unseen'}[mode] not in tokens)
     if 'ADVANTAGE' in tokens:
         modes.discard('ADVANTAGE')
     return frozenset(modes)
@@ -93,53 +94,48 @@ def provenance_for(engine, actor, target, source):
 
 
 def crossing_modes(engine, actor, target):
-    """(mode, roll reason) contributions a zone's typed effects impose across it.
+    """(mode, roll reason) that areas give a ranged attack whose path runs through them.
 
-    A zone effect typed as a mode "on ranged attacks" with a ``distance_ft``
-    threshold ("Ranged attacks passing through at least 10 feet ... have
-    Disadvantage") applies when the centre-to-centre path travels at least
-    that far through the zone's effective volume. The reason names the zone
-    source action and its owner from the data, with the effect's own evidence
-    sentence as the why when the row carries one. The printed canopy text
-    exempts a shot that starts and ends inside the zone ("unless the attacker
-    is inside the canopy and attacking a target inside the canopy"); the typed
-    row has no field for that exception yet, so this seam applies it to any
-    zone typed this way. Read from the zone source action's typed effects, so
-    any zone typed this way gets the rule and no other zone changes.
+    A zone says it in its data: ``shots`` {"mode", "who": whose shots ("hostile" to the zone's owner; anyone's when left
+    out), "feet": how much of the area the path must cross (any at all when left out), "spares_inside": a shot that starts
+    and ends inside is spared, "weapon": only a weapon's shots,
+    "by_sight": a sense that needs no sight is not hindered}. A shooter with the rule word ``clear_shot`` is not hindered by
+    its own side's areas.
     """
-    from . import zones
+    from . import senses, zones
     from .roll_reasons import effect_name, source
     from .zone_attack_geometry import path_distance_ft
 
     rows = []
-    for zone in zones.typed_zones(engine):
-        action = engine.action_catalog.get(zone.source_definition_id)
-        typed = (action.parameters or {}).get('typed') or {} if action else {}
-        zone_name = str((zone.trigger_profile or {}).get('name') or '')
-        for effect in typed.get('effects') or []:
-            if not isinstance(effect, dict) or effect.get('type') not in ('advantage', 'disadvantage'):
-                continue
-            if 'ranged' not in str(effect.get('on') or '').lower():
-                continue
-            distance = effect.get('distance_ft')
-            if isinstance(distance, str) and distance.isdigit():
-                distance = int(distance)
-            if isinstance(distance, bool) or not isinstance(distance, int) or distance <= 0:
-                continue
-            if (zones.actor_inside_zone(engine, actor, zone)
-                    and zones.actor_inside_zone(engine, target, zone)):
-                continue
-            if path_distance_ft(engine, zone, actor, target) < distance - 1e-9:
-                continue
-            mode = str(effect['type']).upper()
-            label = effect_name(engine, zone.source_definition_id, zone_name or 'Attack geometry')
-            evidence = effect.get('evidence')
-            why = evidence if isinstance(evidence, str) and evidence.strip() else \
-                f"ranged attack passes through at least {distance} feet of {zone_name or label}"
-            row = (mode, source(engine, mode, effect=label,
-                                owner=engine.state.actors.get(zone.owner_id), why=why))
-            if row not in rows:
-                rows.append(row)
+    shooting = [zone for zone in zones.typed_zones(engine) if (zone.trigger_profile or {}).get('shots')]
+    if not shooting:
+        return ()
+    from .typed_executor import condition_rules
+    clear = any(rule.get('clear_shot') for rule in condition_rules(actor, engine=engine))
+    frame = getattr(engine, '_attack_mode_provenance', None)
+    shot = engine.action_catalog.get(frame[2]) if frame else None  # none: a preview of no attack in particular
+    for zone in shooting:
+        rule = zone.trigger_profile['shots']
+        if rule.get('weapon') and shot and not ((shot.parameters or {}).get('typed') or {}).get('weapon'):
+            continue
+        maker = engine.state.actors.get(zone.owner_id)
+        if clear and maker and maker.team_id == actor.team_id:
+            continue
+        if not zones.continuous_rule_applies(engine, zone, actor, {'who': rule.get('who') or 'any'}):
+            continue
+        if rule.get('spares_inside') and zones.actor_inside_zone(engine, actor, zone) \
+                and zones.actor_inside_zone(engine, target, zone):
+            continue
+        crossed = path_distance_ft(engine, zone, actor, target)
+        if crossed <= 0 or crossed < int(rule.get('feet') or 0) - 1e-9:
+            continue
+        if rule.get('by_sight') and senses.pierces_wall(engine, zone, actor, target):
+            continue
+        name = str(zone.trigger_profile.get('name') or '')
+        row = (rule['mode'], source(engine, rule['mode'], effect=effect_name(engine, zone.source_definition_id, name),
+                                    owner=engine.state.actors.get(zone.owner_id), why=f"the shot passes through {name}"))
+        if row not in rows:
+            rows.append(row)
     return tuple(rows)
 
 
@@ -156,9 +152,13 @@ def geometry_modes(engine, actor, target, ranged, *, provenance=None):
     sight = (provenance or {}).get('_obscuration')
     if sight is None:
         sight = zones.attack_modes(engine, actor, target)
-    result = [(mode, 'obscured' if mode == 'DISADVANTAGE' else '', None) for mode in sight]
+    result = [(mode, 'obscured' if mode == 'DISADVANTAGE' else 'unseen', None) for mode in sight]
     if ranged is True:
         result.extend((mode, '', reason) for mode, reason in crossing_modes(engine, actor, target))
+    result.extend(owned_modes(engine, actor, target, ranged))
+    from .creature_attachment import attack_mode
+
+    result.extend((mode, '', None) for mode in (attack_mode(engine, actor, target),) if mode)
     replies = ([flanking.rules()['melee_attack_mode']]
                if ranged is False and flanking.flanks(engine, actor, target) else [])
     for reply in replies:
@@ -188,7 +188,7 @@ def condition_rows(actor, tokens, *, incoming, engine=None, masked=(), with_sour
     for condition, row in zip(conditions, rows, strict=True):
         if disabled and row.get('disabled_if_incapacitated_or_speed_zero'):
             continue
-        if condition.instance_id in masked:
+        if condition.instance_id in masked or row.get('own_turn_only') and engine is not None and engine.state.current_actor_id != actor.entity_id:
             continue
         field = None
         if incoming and condition.condition_id == 'condition:typed.invisible' and 'DISADVANTAGE:invisible' in tokens:
@@ -197,6 +197,8 @@ def condition_rows(actor, tokens, *, incoming, engine=None, masked=(), with_sour
             field = 'attacks_have'
         elif not incoming and condition.condition_id == 'condition:typed.prone' and 'DISADVANTAGE:prone' in tokens:
             field = 'attacks_have'
+        elif not incoming and condition.condition_id in ('condition:typed.invisible', 'condition:typed.hidden') and 'ADVANTAGE:unseen' in tokens:
+            row = {key: value for key, value in row.items() if key != 'attacks_have'}
         if field and row.get(field) == 'DISADVANTAGE':
             row = {key: value for key, value in row.items() if key != field}
         result.append((condition, row) if with_sources else row)
@@ -321,17 +323,38 @@ def consume_targeted_next_attack(engine, actor, target):
     return tuple(removed)
 
 
+def owned_modes(engine, attacker, target, ranged):
+    """What standing abilities give an attack: a block "attack_mode" with a ``mode`` (Advantage by default), ``by`` (whose
+    attack: a relation of event_filters, default "self"), ``melee`` true, and the states ``self`` (the owner's own) and
+    ``target`` (event_filters)."""
+    from .event_filters import _in_state, _related
+    from .roll_reasons import effect_name, source
+
+    rows = []
+    for owner in engine.state.actors.values():
+        for row in getattr(engine, 'typed_passive_rows', {}).get(owner.entity_id, ()):
+            if (row.get('block') == MODE and owner.active and _related(engine, owner, attacker, row.get('by', 'self'))
+                    and not (row.get('melee') and ranged is not False)
+                    and not (row.get('self') and not _in_state(engine, owner, owner, row['self']))
+                    and not (row.get('target') and not _in_state(engine, owner, target, row['target']))):
+                mode = row.get('mode', 'ADVANTAGE')
+                rows.append((mode, '', source(engine, mode, effect=effect_name(engine, row['feature_id'], row.get('name') or ''), owner=owner)))
+    return rows
+
+
 BLOCK = 'attack_mode_removal'
+MODE = 'attack_mode'
 
 
 def compile_removal(block, spec, row, numbers):
-    if block == BLOCK:
+    if block in (BLOCK, MODE, 'save_damage_scale') and numbers['cl'] >= spec.get('from_cl', 0):  # the last: typed_reactions._offer_save_damage_scale
         return [{**row, **{key: value for key, value in spec.items() if key not in {'why', 'resource'}},
                  'keeps_compiling': True}]
 
 
 def owned_removals(engine, attacker, target, ranged, attack=None):
-    from .typed_executor import bears_mark, condition_rule_instances
+    from .event_filters import _in_state
+    from .typed_executor import active, bears_mark, condition_rule_instances
     tokens = []
     for owner, defensive in ((attacker, False), (target, True)):
         for row in getattr(engine, 'typed_passive_rows', {}).get(owner.entity_id, ()):
@@ -339,9 +362,17 @@ def owned_removals(engine, attacker, target, ranged, attack=None):
                 continue
             if bool(row.get('defensive')) != defensive:
                 continue
+            if row.get('while_state') and active(engine, owner, row['while_state']) is None:
+                continue
             if row.get('ranged') is not None and (ranged is None or bool(row['ranged']) != ranged):
                 continue
+            if row.get('while') and f"condition:typed.state.{row['while']}" not in {held.condition_id for held in owner.conditions.values()}:
+                continue
             if row.get('range_ft') is not None and engine._distance_actor_to_actor(attacker, target) > row['range_ft']:
+                continue
+            if row.get('while') and active(engine, owner, row['while']) is None:
+                continue
+            if row.get('subject') and not _in_state(engine, owner, target, row['subject']):  # "against a target inside your ..."
                 continue
             if row.get('mark') and not bears_mark(attacker if defensive else target, owner.entity_id, row['mark']):
                 continue
@@ -349,6 +380,10 @@ def owned_removals(engine, attacker, target, ranged, attack=None):
     if target is not None and any(row.get('no_advantage_against_source') and held.source_actor_id == target.entity_id
                                   for held, row in condition_rule_instances(attacker)):
         tokens.append('ADVANTAGE')
+    if target is not None and any(row.get('no_unseen_advantage') and held.source_actor_id in engine.state.actors
+                                  and engine.state.actors[held.source_actor_id].team_id == target.team_id
+                                  for held, row in condition_rule_instances(attacker)):
+        tokens.append('ADVANTAGE:unseen')
     return tokens or None
 
 

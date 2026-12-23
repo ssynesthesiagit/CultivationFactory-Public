@@ -69,8 +69,8 @@ def classify_effect(row, *, saving_throw=False, recursive=True, ignore_self=Fals
         # not their saved roster (an owner may widen hostile harm to everyone).
         # Helpful rows stay helpful, and unknown rule keys remain unclassified.
         rule = row.get('rule') or {}
-        adverse = {'silenced', 'cant_hear', 'no_reactions', 'no_cp_regain',
-                   'temp_hp_denied', 'healing_halved', 'healing_denied'}
+        adverse = {'silenced', 'cant_hear', 'no_reactions', 'no_cp_regain', 'no_cp_spend', 'no_invisible', 'teleport_save',
+                   'temp_hp_denied', 'healing_halved', 'healing_to_half', 'healing_denied'}
         modes = [rule.get(key) for key in ('save_mode', 'check_mode', 'save_against', 'concentration_mode')]
         def disadvantage(value):
             return value == 'DISADVANTAGE' or (isinstance(value, dict) and
@@ -85,7 +85,7 @@ def classify_effect(row, *, saving_throw=False, recursive=True, ignore_self=Fals
         own = roll_mode_harmful(row, source_id)
     elif kind in {'damage', 'extra_damage', 'condition', 'reaction_denied',
                   'forced_movement', 'healing_reduction', 'spend_resource',
-                  'mark', 'vulnerability', 'deny_temp_hp', 'deny_invisible',
+                  'mark', 'vulnerability', 'deny_temp_hp', 'strip_temp_hp', 'deny_invisible',
                   'deny_reactions_against', 'suppress_resistance', 'take_weapon', 'drop_item'}:
         own = True
     elif kind in {'speed', 'ac_bonus', 'attack_modifier', 'save_modifier'}:
@@ -114,7 +114,7 @@ def classify_effect(row, *, saving_throw=False, recursive=True, ignore_self=Fals
     elif kind == 'next_damage_taken_bonus':
         own = True
     elif kind in {'healing', 'temp_hp', 'gain_resource', 'remove_condition',
-                  'resistance', 'immunity', 'half_damage', 'cost_reduction'}:
+                  'resistance', 'immunity', 'half_damage', 'cost_reduction', 'add_support'}:
         own = False
     else:
         own = True if saving_throw and not nested else None

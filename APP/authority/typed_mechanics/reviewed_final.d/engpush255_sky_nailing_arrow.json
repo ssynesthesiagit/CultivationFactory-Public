@@ -10,42 +10,72 @@
     "source": "reviewed_final",
     "modifies": null
    },
-   "cost": [
-    [
-     {
-      "resource": "qi",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": "once_per_turn",
+   "cost": [],
+   "use_limit": null,
    "effects": [
     {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_turn",
+     "with": [
+      "bow"
+     ],
+     "costs": [
       {
-       "type": "rider_repeat_group",
-       "name": "Sky Nail",
-       "duration": "one_minute",
-       "effects": [
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      }
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
         {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -999,
-         "movement_mode": "fly",
+         "type": "rider_repeat_group",
+         "name": "Sky Nail",
          "duration": "one_minute",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16310",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -999,
+           "movement_mode": "fly",
+           "duration": "one_minute",
+           "origin": "reviewed"
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "duration": "one_minute",
+           "origin": "reviewed"
+          },
+          {
+           "type": "condition",
+           "condition": "cannot_willingly_teleport",
+           "condition_label": "Sky Nail",
+           "applies_to": "target",
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "STR",
+            "when": "end"
+           },
+           "origin": "reviewed"
+          }
+         ],
          "origin": "reviewed"
-        },
+        }
+       ],
+       "on_success": [
         {
          "type": "speed",
          "applies_to": "target",
-         "flat": -10,
-         "duration": "one_minute",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16310",
+         "flat": -20,
+         "movement_mode": "fly",
+         "duration": "until_start_of_next_turn",
          "origin": "reviewed"
         },
         {
@@ -53,48 +83,22 @@
          "condition": "cannot_willingly_teleport",
          "condition_label": "Sky Nail",
          "applies_to": "target",
-         "duration": "one_minute",
-         "repeat_save": {
-          "ability": "STR",
-          "when": "end"
-         },
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16310",
+         "duration": "until_start_of_next_turn",
          "origin": "reviewed"
         }
        ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16310",
        "origin": "reviewed"
       }
-     ],
-     "on_success": [
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -20,
-       "movement_mode": "fly",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16310",
-       "origin": "reviewed"
-      },
-      {
-       "type": "condition",
-       "condition": "cannot_willingly_teleport",
-       "condition_label": "Sky Nail",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16310",
-       "origin": "reviewed"
-      }
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16310",
-     "origin": "reviewed"
+     ]
     }
    ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "modifier": null
   }
  }
 }

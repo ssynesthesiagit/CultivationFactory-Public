@@ -332,6 +332,7 @@ TERRAIN_CREATES = {
     "tianxia.talent.ash.heaven_cremating_ashstorm": ["ash terrain"],
     "tianxia.talent.ash.world_after_the_fire": ["ash terrain"],
     "FIRE_BASE_CONFLAGRATION": ["fire terrain"],
+    "tianxia.talent.fire.sun_devouring_firestorm": ["fire terrain"],
     "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#world_adorning_gesture": ["adorned terrain"],
     "tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river": ["molten terrain"],
     "tianxia.talent.magma.lava_burst_magma_armor#lava_burst": ["molten terrain"],
@@ -346,20 +347,26 @@ TERRAIN_CREATES = {
     "tianxia.talent.sand.dune_heart_sand_quicksand_gate#quicksand_gate": ["deep sand terrain"],
     "tianxia.talent.sand.sovereign_desert_cataclysms#thousand_mile_sandstorm_body": ["storming sand terrain"],
     "tianxia.talent.sand.sand_sovereign_incarnation_desert_architect_apex": ["storming sand terrain"],
+    "tianxia.talent.sand.court_of_ten_thousand_dunes_domain": ["shallow sand terrain"],
+    "tianxia.talent.magma.court_of_the_living_volcano_domain": ["molten terrain"],
 }
 TERRAIN_OPTIONS = {
+    **{("tianxia.talent.fire.first_spark_that_burned_the_sky", option): [] for option in ("Creature", "Object, Barrier or structure", "First Spark erupts")},
+    ("tianxia.talent.fire.first_spark_that_burned_the_sky", "Area"): ["fire terrain"],
+    **{("tianxia.talent.fire.sun_devouring_firestorm", f"{turn} Fire Pillar"): [] for turn in ("First", "Second", "Third")},
+    **{("tianxia.talent.magma.court_of_the_living_volcano_domain", f"Erupt a Pillar{at}"): [] for at in ("", " (at an object)")},
+    **{("tianxia.talent.sand.court_of_ten_thousand_dunes_domain", f"To {kind} Sand Terrain"): [] for kind in ("Deep", "Storming")},
     ("FIRE_BASE_IGNITE", "Fire Terrain Square"): ["fire terrain"],
     ("tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth", "Compress the Dune"): [],  # strikes the area it already has
 }
 TERRAIN_MENTIONS = {
     "tianxia.talent.glass.glass_domain_court_of_visible_faults_glass_domain", "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#thousand_pane_palace",
-    "tianxia.talent.magma.court_of_the_living_volcano_domain",
     "tianxia.talent.magma.furnace_step_bonus_action_1_cp", "tianxia.talent.magma.core_volcanic_cataclysms#magma_prison", "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges",
-    "tianxia.talent.sand.court_of_ten_thousand_dunes_domain", "tianxia.talent.sand.core_dune_glass_arts#dune_sea_advance", "tianxia.talent.sand.sand_step_dune_slide#dune_slide",
+    "tianxia.talent.sand.core_dune_glass_arts#dune_sea_advance", "tianxia.talent.sand.sand_step_dune_slide#dune_slide",
     "tianxia.talent.sand.core_dune_glass_arts#sand_clone_decoy", "tianxia.talent.sand.sand_drag_action_60_ft_0_cp", "tianxia.talent.sand.glass_burial_mirage_arts#sand_needle_volley",
     "tianxia.talent.ash.ash_clone",
-    "tianxia.talent.fire.first_spark_that_burned_the_sky", "tianxia.talent.fire.phoenix_step",
-    "tianxia.talent.fire.sun_devouring_firestorm", "tianxia.talent.magma.sea_of_molten_heaven",
+    "tianxia.talent.fire.phoenix_step",
+    "tianxia.talent.magma.sea_of_molten_heaven",
     "tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption",
 }
 

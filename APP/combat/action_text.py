@@ -12,6 +12,8 @@ import functools
 import json
 import re
 
+from .display_values import type_choice
+
 
 def _resolved(row: dict[str, Any], *, fallback: Callable[[dict[str, Any]], str] | None,
               with_markup: bool) -> str:
@@ -107,8 +109,8 @@ def _resolved_base(row: dict[str, Any], *, fallback: Callable[[dict[str, Any]], 
     if own:
         return own
 
-    # A selected Meld names a talent different from the shared action source.
-    candidates = [parameters.get("meld_talent"), typed.get("forged_from"), typed.get("source"), typed.get("option_of")]
+    # A choice another talent adds (a Meld) reads that talent's own text.
+    candidates = [typed.get("option_from"), typed.get("forged_from"), typed.get("source"), typed.get("option_of")]
     for record in candidates:
         if record:
             text = printed_excerpt(str(record), with_markup=with_markup)
@@ -182,7 +184,7 @@ def action_display(row):
             or typed.get("typing_status") == "forged" or typed.get("forged_from")):
         # own_card_text: the row names its own printed Basic Pattern in its words, which must not be replaced by the shared Set/Pulse card.
         return None
-    for record in (params.get("meld_talent"), typed.get("source"), typed.get("option_of"), compiled):
+    for record in (typed.get("option_from"), typed.get("source"), typed.get("option_of"), compiled):
         display = record_display(record, typed.get("option_label") or "")
         if display:
             return display
@@ -246,6 +248,8 @@ def control_help(row: dict[str, Any]) -> str | None:
         return "Use your free object interaction this turn to grab a loose object as an improvised weapon. It deals 1d4 Bludgeoning damage plus your Strength modifier; you keep it until you throw it."
     if any(eff.get("type") == "remove_condition" and eff.get("condition") == "burning" for eff in effects) and not typed.get("source"):
         return "Action: extinguish one Burn affecting you or a creature within 5 feet. No check or cultivation points are required; that Burn stops dealing damage."
+    if any(eff.get("type") == "remove_condition" and eff.get("condition") == "dream_sleep" for eff in effects) and not typed.get("source"):
+        return "Action: shake an ally within 5 feet awake. No check or cultivation points are required; their Dream Sleep ends."
     if "wall_breach" in kinds:
         opening = any(eff.get("result") == "opening" for eff in effects)
         bonus = int(numbers.get("check_bonus") or 0)
@@ -455,7 +459,7 @@ def _amount(effect: dict[str, Any], typed: dict[str, Any]) -> str:
             value = int(effect.get("flat") or 0) + display_formula_value(formula, numbers)
         except ValueError:
             return f"equal to {_FORMULAS.get(formula, _words(formula))}"
-        types = " ".join(_words(part) for part in display.get("damage_types") or [])
+        types = type_choice(display.get("damage_types"))
         return f"{value} {types}".strip()
     return amount
 
@@ -493,8 +497,14 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         verb = "bear" if subject == "you" else "bears"
         if kind == "if_not_marked":
             verb = "do not already bear" if subject == "you" else "does not already bear"
-        marks = " or ".join(f"your {name} mark" for name in names)
+        needed = f"{effect['least']} or more of " if effect.get("least") else ""
+        if needed and kind == "if_not_marked":
+            verb = "do not bear" if subject == "you" else "does not bear"
+        marks = " or ".join(f"{needed}your {name} mark{'s' if needed else ''}" for name in names)
         return f"if {subject} {verb} {marks}, " + _join(children)
+    if kind == "if_lower_cl":
+        children = _outcomes(effect.get("effects"), typed, who=who)
+        return children and f"if {who} is {'less than' if effect.get('unless') else 'at least'} {effect['by']} Cultivation Levels below you, " + _join(children)
     if kind == "mark":
         name = _words(effect.get("mark"))
         if not name:
@@ -512,7 +522,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
     if kind in ("damage", "extra_damage"):
         amount = _amount(effect, typed)
         formula = str(effect.get("formula") or "")
-        types = " ".join(_words(part) for part in effect.get("damage_types") or [])
+        types = type_choice(effect.get("damage_types"))
         if amount:
             return f"{who} takes {amount} damage{_tail(when)}"
         if formula and formula != "none":
@@ -660,7 +670,8 @@ def _delivery(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
     elif first.get("type") == "attack":
         kind = str(first.get("attack_kind") or "")
         count = int(first.get("count") or 1)
-        verb = "Make a ranged Cultivation Attack" if "ranged" in kind else "Make a weapon attack"
+        verb = ("Make a melee or ranged Cultivation Attack" if kind == "cultivation"
+                else "Make a ranged Cultivation Attack" if "ranged" in kind else "Make a weapon attack")
         hits = _outcomes(first.get("on_hit"), typed)
         sentence = f"{verb}{f' {count} times' if count > 1 else ''}."
         if hits:
@@ -1085,7 +1096,7 @@ def _damage_choices(typed: dict[str, Any]) -> str:
     kinds = [str(kind).lower() for kind in ((typed.get("weapon") or {}).get("damage_types") or []) if kind]
     if len(kinds) < 2:
         return ""
-    listed = ", ".join(kinds[:-1]) + f" or {kinds[-1]}"
+    listed = type_choice(kinds)
     if typed.get("creation_damage_choice"):
         return f" It deals the {listed} damage type its creator chose when creating it; that choice lasts until this painting ends."
     return f" It may deal any one of {listed} damage; whichever of them lands hardest is what it deals."
@@ -1205,6 +1216,8 @@ this module turns such a line into data:
    "skills": {"STR": "Athletics", "DEX": "Acrobatics"},     a skill per ability ("a Strength (Athletics) or Dexterity
                                                             (Acrobatics) check": the Way of Chains's Escape Attempts; C15)
    "help": true,                                            a creature next to the held one may use its own Action instead
+   "cultivation": true,                                     a Cultivation Check in place of the ability check
+   "on_fail": [effects],                                    what each failed try does to the held creature
    "end_of_turn": true,                                     also a free attempt at the end of each of the held creature's turns
    "name": "Constellation Prison"}                          how the button and the log name the hold
 
@@ -1310,6 +1323,10 @@ def escape_option(ctx: Any, row: dict[str, Any]) -> None:
             data["help_mode"] = "advantage"
         if row.get("skill_proficiency"):
             data["skill_proficiency"] = 1
+        if row.get("cultivation"):
+            data["cultivation"] = 1
+        if row.get("on_fail"):
+            data["on_fail"] = row["on_fail"]
         data["label"] = _describe(data, "Bonus Action" if row.get("bonus") else "Action")
         ctx.engine._apply_condition(subject, OPTION, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED", data=data)
 
@@ -1366,7 +1383,9 @@ def _button(action: dict[str, Any]) -> str | None:
 def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
     """One try: ``roller`` rolls (the held creature, or a helper for a check). Success ends the guarded holds and the record."""
     from copy import copy
-    from .typed_executor import rules, check_modes
+    from . import zones
+    from .source_expressions import numbers_of
+    from .typed_executor import rules, check_modes, run_effects
     from .ability_checks import ability_modifier, ordinary_check_bonus
     from .needle import ask, checkpoint_id
     from .condition_requirements import remove_instance
@@ -1431,6 +1450,9 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
         if data.get("skill_proficiency"):
             bonus = ordinary_check_bonus(engine, roller, ability, _skill(data, ability),
                                          numbers={"ability_mods": {ability: bonus}})
+        if data.get("cultivation"):
+            own = numbers_of(engine, roller)
+            bonus = int(own["pb"]) + int(own["key_mod"])
         success = resolve_escape_check(
             check_ctx, {"bonus": bonus},
             dc, grips, tuple(sorted(hazards)), target_id=held.entity_id, source_id=record.source_definition_id,
@@ -1455,6 +1477,9 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
                 way="save" if data.get("kind") == "save" else "check")
     else:
         note(engine, ctx.source, roller, f"{who} fails to break free of {data.get('name') or 'the hold'}.", targets=[held])
+        if data.get("on_fail"):
+            owner = engine.state.actors[record.source_actor_id]
+            run_effects(zones.context(engine, owner, record.source_definition_id, numbers_of(engine, owner), [held]), data["on_fail"])
     return success
 
 

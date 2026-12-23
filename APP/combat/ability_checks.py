@@ -354,17 +354,38 @@ def _optional(sub: Any, opponent: Any, rider: dict[str, Any]) -> bool:
     return bool(chosen) and chosen[0] == "apply"
 
 
+def _theft_mode(ctx: Any, target: Any, check: dict[str, Any]) -> str | None:
+    """The mode of a check that ``picked`` an object first (hard to take: Disadvantage), or that may use an ``opening``:
+    the shared Advantage of "the next attack roll or check against it", spent by whichever roll comes first."""
+    from .attack_modes import spend_shared_next_attack
+    from .theft import picked_is_hard
+
+    modes = {check.get("mode"), "DISADVANTAGE" if check.get("picked") and picked_is_hard(ctx) else None}
+    if check.get("opening") and any(m.target_field == "incoming_attack_mode" and m.value == "ADVANTAGE" and m.applies_to == "NEXT_ATTACK"
+                                    and m.application_id and not m.consumed for m in target.modifiers.values()):
+        modes.add("ADVANTAGE")
+        spend_shared_next_attack(ctx.engine, ctx.actor, target)
+    modes &= {"ADVANTAGE", "DISADVANTAGE"}
+    return modes.pop() if len(modes) == 1 else None
+
+
 def contest_against(ctx: Any, row: dict[str, Any]) -> None:
-    """The user's check against each target's; with ``one_roll`` its first check is applied to every one of them."""
+    """The user's check against each target's; with ``one_roll`` its first check is applied to every one of them.
+    A row about the user itself (``applies_to`` "self") is its check against a printed DC. ``unaware_check`` is what a
+    creature that cannot see the user answers with instead."""
+    from .target_knowledge import can_see
     from .typed_executor import effect_subjects, resolve_opposed_check, run_effects
 
     first = None
     for target in effect_subjects(ctx, row, harmful=True):
-        if target is ctx.actor or not target.active:
+        if target is ctx.actor and row.get("applies_to") != "self" or not target.active:
             continue
         sub = replace(ctx, targets=[target], target=target)
-        ours = first or select_check(sub, ctx.actor, target, row["actor_check"], "actor", opposing=row["target_check"])
-        theirs = select_check(sub, target, ctx.actor, row["target_check"], "target", opposing=ours)
+        defence = row["target_check"] if not row.get("unaware_check") or can_see(ctx.engine, target, ctx.actor) else row["unaware_check"]
+        ours = first or select_check(sub, ctx.actor, target, row["actor_check"], "actor", opposing=defence)
+        if not first and (ours.get("picked") or ours.get("opening")):
+            ours = {**ours, "mode": _theft_mode(sub, target, ours)}
+        theirs = select_check(sub, target, ctx.actor, defence, "target", opposing=ours)
         result = resolve_opposed_check(sub, target, ours, theirs,
                                       save_fail_effects=row.get("on_success") or [],
                                       save_success_effects=row.get("on_fail") or [])
@@ -379,6 +400,9 @@ def contest_against(ctx: Any, row: dict[str, Any]) -> None:
                 if rider.get("optional") and not _optional(sub, target, {**rider, "margin": result.margin}):
                     continue
                 run_effects(sub, [dict(e) for e in rider.get("effects") or []])
+        for rider in () if result.success else row.get("fail_by") or []:
+            if -result.margin >= int(rider["margin"]):
+                run_effects(sub, [dict(e) for e in rider["effects"]])
 
 # --- Folded from APP/combat/ext/tabik_scoundrel.py (ENGINEIN2D).
 

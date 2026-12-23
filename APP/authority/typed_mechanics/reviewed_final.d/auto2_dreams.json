@@ -3,20 +3,10 @@
  "mechanics": {
   "tianxia.talent.dreams.dream_ward_reaction_30_ft_1_cp": {
    "text_sha256": "de007e02e39086e2aeff55b4f9764ea5b66e0d3089b4ae68e05875d4b792d225",
-   "effects": [
-    {
-     "type": "attack_modifier",
-     "applies_to": "ally",
-     "formula": "pb",
-     "on": "saving throw",
-     "roll_target": {
-      "kind": "save"
-     }
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "reaction",
     "requirement": null,

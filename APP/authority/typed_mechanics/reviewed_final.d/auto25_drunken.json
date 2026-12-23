@@ -2,29 +2,17 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#empty_cup_stance": {
-   "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "prone",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:90",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "While you are holding Martial Focus and not wearing heavy armor",
+    "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "range": null,
    "area": null,
@@ -37,7 +25,48 @@
    },
    "target": null,
    "text_sha256": "362bbb2826efc81aaa7f51bf5a4c7c24c432f58309e6082d525363372d8c2eb0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Empty Cup Stance",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When you Dodge",
+      "trigger_reading": {
+       "kind": "own_action",
+       "action": "dodge",
+       "where": {
+        "self": "focused"
+       }
+      },
+      "modifies": null
+     },
+     "cost": [],
+     "free": true,
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Reeling Step",
+       "distance_by_cl": [
+        [
+         1,
+         4,
+         10
+        ],
+        [
+         5,
+         20,
+         20
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

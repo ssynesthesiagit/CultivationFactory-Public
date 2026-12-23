@@ -65,15 +65,17 @@ class Fight:
     def foe_hits(self, damage=24, kind="SLASHING", who=ME, die=19, reach=5, source="test:attack", **more):
         self.me.reaction_available = True; self.e.state.current_actor_id = FOE; script(self.e, [die, 4])
         spec = {"attack_bonus": 40 if die > 2 else -40, "damage": DiceSpec(count=1, sides=4, modifier=damage - 4), "damage_type": kind, "reach_ft": reach, "source_definition_id": source, **more}
-        i = ActionIntent(intent_id="x", decision_id="d", candidate_id="c", state_version=self.e.state.state_version, actor_id=FOE, target_ids=(who,))
-        self.e._active_intent = i
+        i = self.e._active_intent = self._intent(FOE, who)
         hit = self.e._resolve_attack_spec(self.foe, self.e.state.actors[who], spec, i, source_definition_id=source, attack_index=1)
         if not hit: typed_reactions.on_attack_missed(self.e, self.foe, self.e.state.actors[who], spec, i)
         self.e._active_intent = None; self.show(f"foe attacks {who.split('.')[-1]} for {damage} {kind}" if die > 2 else "foe misses")
+    def _intent(self, by, who): return ActionIntent(intent_id="x", decision_id="d", candidate_id="c", state_version=self.e.state.state_version, actor_id=by, target_ids=(who,))
     def foe_misses(self, who=ME): self.foe_hits(who=who, die=2)
     def _save(self, by, who, ability, success, condition, on_fail, source=None):
         self.me.reaction_available = True; self.e.state.current_actor_id = by
+        self.e._active_intent = self._intent(by, who)  # a save is forced by somebody's action
         script(self.e, [20 if success else 1] * 2); force_save(self.e, who, ability, dc=15, typed=True, condition=condition, forcer=by, on_fail=on_fail)
+        self.e._active_intent = None
         self.show(f"{who.split('.')[-1]} {'makes' if success else 'fails'} a {ability} save vs {condition or on_fail}")
     def save(self, who, ability, success=True, condition=None, on_fail=None): self._save(FOE, who, ability, success, condition, on_fail)
     def i_force_save(self, who, ability, success=False, condition=None, on_fail=None): self._save(ME, who, ability, success, condition, on_fail)

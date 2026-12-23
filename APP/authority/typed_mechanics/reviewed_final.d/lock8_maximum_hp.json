@@ -9,26 +9,98 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "button": true
    },
    "cost": [
     [
      {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "qi",
+      "amount": 1
      }
     ]
    ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "special",
-    "text": "Until the end of the target's next long rest"
+    "kind": "hours",
+    "amount": 24
    },
    "target": {
-    "text": "Yourself and up to `2 × PB` willing creatures"
-   }
+    "kind": "ally_or_self"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "options": [
+    {
+     "label": "Long-March Rice",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": 5,
+       "duration": "until_removed"
+      }
+     ]
+    },
+    {
+     "label": "Bitter-Herb Broth",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "saving throws against poison and disease",
+       "duration": "until_removed",
+       "roll_target": {
+        "kind": "save",
+        "against": [
+         "poison",
+         "poisoned",
+         "disease"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Furnace-Spice Skewers",
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "initiative",
+       "by": "self",
+       "duration": "until_removed",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "double_pb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Festival Dumplings",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "the first saving throw against Charmed or Frightened",
+       "duration": "until_removed",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [
+         "charmed",
+         "frightened"
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

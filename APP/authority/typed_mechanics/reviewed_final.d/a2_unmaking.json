@@ -27,29 +27,64 @@
    "automation_coverage": "RIDERS_ONLY"
   },
   "insight.ruin-safe-grip": {
-   "text_sha256": "edde9b79fdb6bacd5a76506cbf6104fb204cb98a3322d9a0693125d08d64c1d7",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "would_crack",
+     "by": "self",
+     "effects": [
+      {
+       "type": "prevent_crack",
+       "at_least": 5
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "edde9b79fdb6bacd5a76506cbf6104fb204cb98a3322d9a0693125d08d64c1d7",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "from_cl": 10,
+     "of": [
+      "insight.ruin-safe-grip"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "on_event",
+        "event": "would_crack",
+        "by": "self",
+        "effects": [
+         {
+          "type": "prevent_crack",
+          "at_least": 4
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

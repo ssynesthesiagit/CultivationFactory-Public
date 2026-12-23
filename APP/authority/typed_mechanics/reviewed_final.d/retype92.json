@@ -4,25 +4,28 @@
   "tianxia.talent.weapons.arsenal_student_repeatable": {
    "text_sha256": "a09da248546dae6ee4793d3211b0316beb1448a83f30b96c0957d4b06193176c",
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "modifier": null
   },
   "SOURCE_BASE_SOURCE_TRAINING": {
    "text_sha256": "e07362802e092cdcf36ae865d29dbd25d342faa3e127721b0229988b8f824895",
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "requirement": null,

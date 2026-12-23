@@ -76,18 +76,27 @@ CONDITION = 'condition:typed.response_round'
 
 
 # {"type": "response_use", "group": "verdant_response", "name": "Verdant Response", "per": "turn"}: abilities of one group share one
-# use a round (or a turn). "second_while": two uses (or this many "times") while the user is in this state; "after": only once this group was used.
+# use a round (or a turn). "second_while": two uses (or this many "times") while the user is in this state (a list: one more use for each held); "after": only once this group was used;
+# "different_while": in this state none of the group may be used twice.
+
+
+def _sources_used(engine: Any, actor: Any, group: str) -> list:
+    turn = current_turn_key(engine)
+    return next((c.data['sources'] for c in actor.conditions.values() if c.condition_id == CONDITION and c.data.get('group') == group
+                 and c.data.get('round') == engine.state.round_number and c.data.get('turn', turn) == turn), [])
 
 
 def _times_used(engine: Any, actor: Any, group: str) -> int:
-    turn = current_turn_key(engine)
-    return next((c.data.get('used', 1) for c in actor.conditions.values() if c.condition_id == CONDITION and c.data.get('group') == group
-                 and c.data.get('round') == engine.state.round_number and c.data.get('turn', turn) == turn), 0)
+    return len(_sources_used(engine, actor, group))
 
 
-def available(engine: Any, actor: Any, row: dict) -> bool:
+def available(engine: Any, actor: Any, row: dict, source: str | None = None) -> bool:
     from .event_filters import _holds_state
-    limit = row.get('times', 2) if row.get('second_while') and _holds_state(engine, actor, row['second_while']) else 1
+    if row.get('different_while') and source in _sources_used(engine, actor, row['group']) and _holds_state(engine, actor, row['different_while']):
+        return False
+    states = row.get('second_while') or []
+    held = sum(_holds_state(engine, actor, state) for state in ([states] if isinstance(states, str) else states))
+    limit = 1 + held * (row.get('times', 2) - 1)
     return _times_used(engine, actor, row['group']) < limit and (not row.get('after') or _times_used(engine, actor, row['after']) > 0)
 
 
@@ -105,23 +114,23 @@ def response_rows(value: Any):
 def use(ctx: Any, row: dict) -> None:
     from .condition_requirements import remove_instance
     engine, actor, group = ctx.engine, ctx.actor, row['group']
-    used = _times_used(engine, actor, group) + 1
+    sources = [*_sources_used(engine, actor, group), ctx.source]
     for iid, c in list(actor.conditions.items()):
         if c.condition_id == CONDITION and c.data.get('group') == group:
             remove_instance(engine, actor, iid, ctx.source)
     per = row.get('per', 'round')
     engine._apply_condition(actor, CONDITION, ctx.source, actor.entity_id, expires_on='UNTIL_REMOVED',
-        data={'group': group, 'round': engine.state.round_number, 'used': used, **({'turn': current_turn_key(engine)} if per == 'turn' else {}),
+        data={'group': group, 'round': engine.state.round_number, 'sources': sources, **({'turn': current_turn_key(engine)} if per == 'turn' else {}),
               'label': f"{row.get('name', 'Response')}: already used this {per}"})
 
 
 def reaction_allowed(engine: Any, actor: Any, row: dict) -> bool | None:
-    return False if any(not available(engine, actor, use) for use in response_rows(row.get('effects') or [])) else None
+    return False if any(not available(engine, actor, use, row.get('feature_id')) for use in response_rows(row.get('effects') or [])) else None
 
 
 def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     typed = (getattr(action, 'parameters', None) or {}).get('typed') or {}
-    return False if any(not available(engine, actor, use) for use in response_rows(typed.get('effects') or [])) else None
+    return False if any(not available(engine, actor, use, action.source_definition_id) for use in response_rows(typed.get('effects') or [])) else None
 
 
 def clear_old_round(engine: Any, event: Any) -> None:
@@ -272,7 +281,7 @@ and once used is gone for the turn (or the round).  It is declared on the talent
 A declaration may add ``"costless": true`` (the copy costs nothing) and ``"keep_economy": true`` (the copy keeps the ability's own
 Action/Bonus Action) for "use Empty Step once per turn without spending CP or Stamina" (rider lane C4: Void's Court of the Empty
 Horizon and Void-Sovereign Incarnation); such a copy is named "... (no cost)". ``"economy": "bonus_action"`` makes the copy that ("use Dirty Trick as a Bonus Action"), and
-``"once": null`` leaves it unlimited. ``range_for`` also sets how far a teleport goes. Without them a copy is as before.
+``"once": null`` leaves it unlimited, and ``"cp": 2`` is what the copy costs instead, ``"less": 2`` takes that much off its cost (at least 1 is paid). ``range_for`` also sets how far a teleport goes. Without them a copy is as before.
 
 At compile time each named ability of the character (an option of a choose-one ability, "Lightning Lash: Arc", counts as that
 ability) gets a sibling action with no economy ("... (free)") that costs what the ability costs and does what it does.  Every
@@ -377,7 +386,8 @@ def _free_copies(info: dict[str, Any]) -> list[Any] | None:
             made.append(action.model_copy(update={
                 "source_definition_id": f"{action.source_definition_id}+free{index}",
                 "display_name": f"{name} ({'no cost' if costless and keep else spec['economy'].replace('_', ' ') if spec.get('economy') else 'free'})",
-                "economy": economy, **({"costs": ()} if costless else {}),
+                "economy": economy, **({"costs": ()} if costless else {"costs": tuple((pool, int(spec["cp"])) for pool, _ in action.costs)} if spec.get("cp")
+                                             else {"costs": tuple((pool, max(1, amount - spec["less"])) for pool, amount in action.costs)} if spec.get("less") else {}),
                 "range_ft": int(feet) if feet is not None else action.range_ft,
                 "parameters": {**action.parameters, "typed": typed, "free_use": {"state": spec["state"], "once": spec.get("once", "turn"),
                                                                   "key": f"{spec.get('mechanic') or spec.get('key') or 'free_use'}:{index}", "of": wanted,

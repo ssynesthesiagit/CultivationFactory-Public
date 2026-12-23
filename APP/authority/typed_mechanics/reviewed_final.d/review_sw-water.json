@@ -144,8 +144,34 @@
    "text_sha256": "6e086dc9afc45e712449a68a68e55d5dcc48a1f49b46beef630b9d45b7544844",
    "effects": [
     {
+     "type": "save",
+     "applies_to": "enemies_in_area",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "toward",
+       "distance_ft": 15
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "restrained",
+       "duration": "concentration"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "silenced",
+       "duration": "concentration"
+      }
+     ],
+     "on_success": []
+    },
+    {
      "type": "zone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:85",
      "triggers": [
       {
        "on": [
@@ -172,6 +198,12 @@
            "duration": "concentration"
           },
           {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "silenced",
+           "duration": "concentration"
+          },
+          {
            "type": "damage",
            "applies_to": "target",
            "dice": {
@@ -181,6 +213,18 @@
            "damage_types": [
             "bludgeoning"
            ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "conditions": [
+            "restrained",
+            "silenced"
+           ],
+           "select": "any",
+           "count": "all"
           }
          ]
         }
@@ -213,7 +257,8 @@
    "area": {
     "shape": "sphere",
     "size_ft": 15
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.living_current_water_pressure#water_shield": {
    "text_sha256": "b1988179eb2dff285b09ba1f50a01d6725f15a96a02aae6364f35e848ecaec43",
@@ -399,9 +444,11 @@
        "type": "movement",
        "applies_to": "target",
        "distance_ft": 15,
-       "duration": "instant"
+       "duration": "instant",
+       "no_opportunity_attacks": true
       }
-     ]
+     ],
+     "in_my_zone": "beside"
     }
    ],
    "activation": {
@@ -413,7 +460,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -585,7 +632,8 @@
    "range": {
     "kind": "feet",
     "feet": 240
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.ocean_sovereign_incarnation_tidal_architect_apex": {
    "effects": [
@@ -688,7 +736,7 @@
    "target": null,
    "text_sha256": "ea1d3a80344655c58d778a1e9198b7a264abd45378a8c93f35c3fd58218ba145",
    "name": "Ocean-Sovereign Incarnation *(Tidal Architect Apex — Wave-Surf)*",
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -764,6 +812,40 @@
    "use_limit": "once_per_week",
    "effects": [
     {
+     "type": "menu",
+     "id": "tidal_laws",
+     "name": "Tidal Laws",
+     "label": "Choose up to three sea laws",
+     "count": 3,
+     "cast_only": true,
+     "options": [
+      "No Shore",
+      "Every Path Returns",
+      "All Fire Drowns",
+      "Pressure Has No Surface",
+      "The River Takes the Weapon",
+      "The Sea Gives Back",
+      "Mountains Become Silt"
+     ],
+     "default": [
+      "No Shore",
+      "Every Path Returns",
+      "The River Takes the Weapon"
+     ]
+    },
+    {
+     "type": "shatter_barriers"
+    },
+    {
+     "type": "end_areas",
+     "kinds": [
+      "fire"
+     ],
+     "hostile": true,
+     "spares_secret": true,
+     "check": null
+    },
+    {
      "type": "save",
      "ability": "str",
      "dc": "technique_save_dc",
@@ -797,7 +879,6 @@
        "flat": 0,
        "formula": "none",
        "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:114",
        "origin": "reviewed"
       },
       {
@@ -811,7 +892,6 @@
        "flat": 0,
        "formula": "none",
        "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:114",
        "origin": "reviewed"
       },
       {
@@ -819,7 +899,6 @@
        "condition": "prone",
        "applies_to": "enemies_in_area",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:114",
        "origin": "reviewed"
       },
       {
@@ -827,7 +906,6 @@
        "condition": "restrained",
        "applies_to": "enemies_in_area",
        "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:114",
        "origin": "reviewed",
        "repeat_save": {
         "ability": "STR",
@@ -839,7 +917,6 @@
       {
        "type": "half_damage",
        "applies_to": "enemies_in_area",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:114",
        "origin": "reviewed"
       },
       {
@@ -853,54 +930,163 @@
        "flat": 0,
        "formula": "none",
        "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:114",
        "origin": "reviewed"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:114",
      "origin": "reviewed"
     },
     {
-     "type": "healing",
-     "applies_to": "self_and_allies",
-     "flat": 15,
-     "ability": "none",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "1_minute",
-     "on": "start_of_every_turn_touching_the_sea",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:114",
-     "origin": "reviewed"
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "When the Sea Forgets the Shore",
+     "distance_ft": 300,
+     "duration": "concentration",
+     "visual": {
+      "material": "water"
+     },
+     "inside": [
+      {
+       "id": "tidal_sovereignty",
+       "who": "ally",
+       "name": "When the Sea Forgets the Shore",
+       "reading": "You and your allies swim 80 feet, breathe water and resist Fire, Bludgeoning and Slashing.",
+       "speeds": {
+        "swim_speed_ft": 80
+       },
+       "modifiers": [
+        {
+         "field": "damage_resistance",
+         "value": "FIRE"
+        },
+        {
+         "field": "damage_resistance",
+         "value": "BLUDGEONING"
+        },
+        {
+         "field": "damage_resistance",
+         "value": "SLASHING"
+        }
+       ]
+      }
+     ],
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "flat": 15
+        }
+       ],
+       "id": "tidal_sovereignty",
+       "name": "When the Sea Forgets the Shore"
+      }
+     ],
+     "menu_parts": [
+      {
+       "menu": "tidal_laws",
+       "option": "No Shore",
+       "difficult": "hostile"
+      },
+      {
+       "menu": "tidal_laws",
+       "option": "All Fire Drowns",
+       "dispels": {
+        "type": "end_areas",
+        "kinds": [
+         "fire"
+        ],
+        "hostile": true,
+        "spares_secret": true,
+        "check": {
+         "name": "Cultivation Check"
+        }
+       }
+      },
+      {
+       "menu": "tidal_laws",
+       "option": "Pressure Has No Surface",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "response_use",
+           "group": "drowning_pressure",
+           "name": "Drowning Pressure",
+           "limit": 3
+          },
+          {
+           "type": "condition",
+           "condition": "silenced",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "condition",
+           "condition": "restrained",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ],
+         "id": "drowning_pressure",
+         "name": "Drowning Pressure"
+        }
+       ]
+      }
+     ]
     },
     {
      "type": "condition",
-     "condition": "sea_forgets_the_shore_swim",
-     "applies_to": "self_and_allies",
-     "duration": "one_minute",
+     "condition": "timed_trait",
+     "applies_to": "self",
      "condition_data": {
-      "swim_speed_ft": 80,
-      "label": "Swim Speed 80 feet"
+      "label": "Water does double damage to objects",
+      "rule": {
+       "doubles_objects": "water"
+      }
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:118"
+     "stance": "helpful",
+     "duration": "concentration"
     },
     {
-     "type": "resistance",
-     "applies_to": "self_and_allies",
-     "ability": "none",
-     "condition": "none",
-     "damage_types": [
-      "fire",
-      "bludgeoning",
-      "slashing"
-     ],
-     "distance_ft": 0,
-     "duration": "one_minute",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:117",
-     "origin": "reviewed"
+     "menu": "tidal_laws",
+     "option": "Every Path Returns",
+     "type": "state",
+     "name": "every_path_returns",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "menu": "tidal_laws",
+     "option": "All Fire Drowns",
+     "type": "state",
+     "name": "all_fire_drowns",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "menu": "tidal_laws",
+     "option": "The River Takes the Weapon",
+     "type": "state",
+     "name": "the_river_takes_the_weapon",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "menu": "tidal_laws",
+     "option": "The Sea Gives Back",
+     "type": "state",
+     "name": "the_sea_gives_back",
+     "applies_to": "self",
+     "duration": "concentration"
     }
    ],
    "options": [],
@@ -924,7 +1110,184 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "prerequisite": "CL 17+, Ocean-Sovereign Incarnation, GM approval"
+   "prerequisite": "CL 17+, Ocean-Sovereign Incarnation, GM approval",
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Every Path Returns",
+     "use_limit": "once_per_round",
+     "free": true,
+     "optional": true,
+     "range": {
+      "kind": "feet",
+      "feet": 5280
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A hostile creature moves inside the sea",
+      "trigger_reading": [
+       {
+        "kind": "moved",
+        "range_ft": 5280,
+        "where": {
+         "while": "every_path_returns",
+         "subject": "inside when the sea forgets the shore",
+         "on": "enemy"
+        }
+       },
+       {
+        "kind": "forced_moved",
+        "range_ft": 5280,
+        "where": {
+         "while": "every_path_returns",
+         "subject": "inside when the sea forgets the shore",
+         "on": "enemy"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "directed_forced_movement",
+       "applies_to": "target",
+       "distance_ft": 30
+      }
+     ]
+    },
+    {
+     "name": "All Fire Drowns",
+     "use_limit": null,
+     "free": true,
+     "optional": true,
+     "range": {
+      "kind": "feet",
+      "feet": 5280
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A Fire ability is used inside the sea",
+      "trigger_reading": [
+       {
+        "kind": "technique_used",
+        "range_ft": 5280,
+        "where": {
+         "while": "all_fire_drowns",
+         "subject": "inside when the sea forgets the shore",
+         "aspects": [
+          "tianxia.aspect.fire"
+         ],
+         "by": "enemy"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "counter_technique"
+      }
+     ]
+    },
+    {
+     "name": "The River Takes the Weapon",
+     "use_limit": "once_per_round",
+     "free": true,
+     "optional": true,
+     "range": {
+      "kind": "feet",
+      "feet": 5280
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An enemy hits with a weapon attack inside the sea",
+      "trigger_reading": [
+       {
+        "kind": "ally_hit",
+        "range_ft": 5280,
+        "includes_self": true,
+        "where": {
+         "while": "the_river_takes_the_weapon",
+         "subject": "inside when the sea forgets the shore",
+         "weapon": true
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       }
+      },
+      {
+       "type": "choose_effects",
+       "name": "The River Takes the Weapon",
+       "count": 1,
+       "options": [
+        {
+         "label": "Move the attacker 30 feet",
+         "effects": [
+          {
+           "type": "directed_forced_movement",
+           "applies_to": "attacker",
+           "distance_ft": 30
+          }
+         ]
+        },
+        {
+         "label": "Move the target 30 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "distance_ft": 30,
+           "no_opportunity_attacks": true,
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The Sea Gives Back",
+     "use_limit": "once_per_round",
+     "free": true,
+     "optional": true,
+     "range": {
+      "kind": "feet",
+      "feet": 5280
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An ally starts its turn in the sea",
+      "trigger_reading": [
+       {
+        "kind": "ally_turn_start",
+        "range_ft": 5280,
+        "includes_self": true,
+        "where": {
+         "while": "the_sea_gives_back",
+         "subject": "inside when the sea forgets the shore"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier"
+      }
+     ]
+    }
+   ]
   },
   "TAL_WAX_MOLD_WAX": {
    "text_sha256": "d5a2fd1f315d0f5b87d442271f55ad5ca64696ae334fdbbb2922e8f3a446f38c",
@@ -1015,7 +1378,10 @@
          "who": "hostile"
         }
        ],
-       "type": "zone"
+       "type": "zone",
+       "profile": {
+        "counts_as": "soft wax"
+       }
       }
      ],
      "label": "Soft Spread"
@@ -1064,6 +1430,9 @@
           "FIRE"
          ]
         }
+       },
+       "profile": {
+        "counts_as": "set wax"
        }
       }
      ]
@@ -1119,8 +1488,23 @@
        "applies_to": "target",
        "duration": {
         "kind": "one_minute"
+       }
+      },
+      {
+       "type": "escape_option",
+       "guards": [
+        "mark:Wax Seal"
+       ],
+       "kind": "check",
+       "abilities": [
+        "STR",
+        "DEX"
+       ],
+       "skills": {
+        "STR": "Athletics"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:56"
+       "help": true,
+       "name": "Tear off the Wax Seal"
       }
      ]
     }
@@ -1151,6 +1535,22 @@
           "kind": "one_minute"
          },
          "speed_delta": -15
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "mark:Wax Seal"
+         ],
+         "kind": "check",
+         "abilities": [
+          "STR",
+          "DEX"
+         ],
+         "skills": {
+          "STR": "Athletics"
+         },
+         "help": true,
+         "name": "Tear off the Wax Seal"
         }
        ]
       }
@@ -1173,6 +1573,30 @@
          "duration": {
           "kind": "one_minute"
          }
+        },
+        {
+         "type": "mark",
+         "mark": "Witness Seal",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "mark:Wax Seal"
+         ],
+         "kind": "check",
+         "abilities": [
+          "STR",
+          "DEX"
+         ],
+         "skills": {
+          "STR": "Athletics"
+         },
+         "help": true,
+         "name": "Tear off the Wax Seal"
         }
        ]
       }
@@ -1185,6 +1609,28 @@
       {
        "type": "mark",
        "mark": "Wax Seal",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "one_minute"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Witness Seal on an ally",
+     "who": "ally",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Wax Seal",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "one_minute"
+       }
+      },
+      {
+       "type": "mark",
+       "mark": "Witness Seal",
        "applies_to": "ally",
        "duration": {
         "kind": "one_minute"
@@ -1206,7 +1652,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wax.wax_cage_mold_talent": {
    "text_sha256": "18e024b4320877ab5a9af9f37424ec2ea411aa16f2e1ccab4116ad2a715fa970",
@@ -1377,6 +1823,27 @@
        "duration": "concentration"
       },
       {
+       "type": "bound_object",
+       "kind": "shell",
+       "name": "Wax Tomb",
+       "material": "wax",
+       "ac": "12+pb",
+       "hp": "10+3*cl",
+       "guards": [
+        "restrained",
+        "blinded"
+       ],
+       "resist": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+       ],
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      },
+      {
        "type": "escape_option",
        "guards": [
         "restrained",
@@ -1468,6 +1935,9 @@
           ]
          }
         ]
+       },
+       "profile": {
+        "counts_as": "soft wax"
        }
       }
      ],
@@ -1481,7 +1951,7 @@
     "source": "model_v2",
     "trigger": null
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "target": {
     "text": "One Huge or smaller creature"
    },
@@ -1551,7 +2021,6 @@
     {
      "type": "save",
      "harmful": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:193",
      "ability": "dex",
      "dc": "technique_save_dc",
      "on_fail": [
@@ -1575,8 +2044,21 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:193",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         10,
+         14,
+         8,
+         8
+        ],
+        [
+         15,
+         20,
+         10,
+         8
+        ]
+       ]
       },
       {
        "type": "forced_movement",
@@ -1589,9 +2071,16 @@
        "distance_ft": 15,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:193",
        "origin": "model_v2",
        "direction": "away_center"
+      },
+      {
+       "type": "mark",
+       "mark": "Impressed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       }
       }
      ],
      "on_success": [
@@ -1606,11 +2095,11 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:193",
        "origin": "model_v2"
       }
      ],
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "disadvantage_if_marked": "Wax Seal"
     }
    ],
    "activation": {
@@ -1626,7 +2115,7 @@
     "kind": "instant"
    },
    "min_cl": 10,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.wax.court_of_ten_thousand_candles_wax_domain": {
    "text_sha256": "85fb9d33c283612400ad8ef760e653a0977e4ba401aba7b3df1f361a2dbd915f",
@@ -1748,7 +2237,10 @@
         }
        ]
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": "soft wax"
+     }
     },
     {
      "type": "mark",
@@ -2041,7 +2533,28 @@
         {
          "type": "deny_invisible",
          "applies_to": "target",
-         "duration": "concentration"
+         "duration": "concentration",
+         "parent_condition": "shape of truth"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "any",
+         "count": "all",
+         "conditions": [],
+         "kinds": [
+          "transformation"
+         ]
+        },
+        {
+         "type": "deny_effects",
+         "effect_types": [
+          "transformation"
+         ],
+         "applies_to": "target",
+         "evidence": "Cannot change shape",
+         "duration": "concentration",
+         "parent_condition": "shape of truth"
         }
        ]
       }
@@ -2083,7 +2596,7 @@
     "source": "model_v2",
     "trigger": null
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "free": true,
@@ -2108,6 +2621,135 @@
        "type": "spend_mark",
        "mark": "Shape of Preservation",
        "applies_to": "target"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Shed one condition",
+       "applies_to": "target",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Blinded",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "blinded"
+          }
+         ]
+        },
+        {
+         "label": "Charmed",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "charmed"
+          }
+         ]
+        },
+        {
+         "label": "Deafened",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "deafened"
+          }
+         ]
+        },
+        {
+         "label": "Frightened",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "frightened"
+          }
+         ]
+        },
+        {
+         "label": "Grappled",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "grappled"
+          }
+         ]
+        },
+        {
+         "label": "Paralyzed",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "paralyzed"
+          }
+         ]
+        },
+        {
+         "label": "Poisoned",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "poisoned"
+          }
+         ]
+        },
+        {
+         "label": "Prone",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "prone"
+          }
+         ]
+        },
+        {
+         "label": "Restrained",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "restrained"
+          }
+         ]
+        },
+        {
+         "label": "Stunned",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "stunned"
+          }
+         ]
+        },
+        {
+         "label": "Bleeding",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "bleeding"
+          }
+         ]
+        },
+        {
+         "label": "Burning",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "burning"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -2150,7 +2792,6 @@
      },
      "distance_ft": 0,
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:88",
      "flat": 0,
      "formula": "pb+key",
      "on": "",
@@ -2182,13 +2823,24 @@
        8
       ]
      ]
+    },
+    {
+     "type": "repeat_save",
+     "applies_to": "target",
+     "conditions": [
+      "bleeding",
+      "burning"
+     ],
+     "count": 1,
+     "advantage": true
     }
    ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "TAL_WAX_WAXEN_SHELL": {
    "activation": {
@@ -2229,7 +2881,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:92",
      "origin": "model_v2"
     },
     {
@@ -2256,16 +2907,112 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "saving throws against forced movement, Grappled, and Prone",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:92",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "expires_on": "TEMP_HP_GONE"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "target",
+     "flat": 1,
+     "expires_on": "TEMP_HP_GONE"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_WAX_LIVING_WAX_FORM": {
    "text_sha256": "38b4b976e008556ac1a3b810133b4b1123906d7d60acc9a7315aee53a52f5c79",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "waxen_set",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "to": "actor",
+     "on": "self",
+     "melee": true,
+     "by": "enemy",
+     "while": "waxen_wick",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "fire"
+       ],
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "mark",
+       "mark": "Impressed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "of": [
+      "WAX_BASE_SCALDING_WAX"
+     ],
+     "while": "waxen_wick",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "fire"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "on": "self",
+     "condition": "state.living_wax_form",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.waxen_soft"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.waxen_set"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.waxen_wick"
+      }
+     ]
+    }
+   ],
    "cost": [
     [
      {
@@ -2282,103 +3029,95 @@
    },
    "options": [
     {
+     "label": "Soft Body",
      "effects": [
       {
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "label": "Living Wax Form",
+       "type": "state",
        "name": "living_wax_form",
-       "type": "state"
-      },
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [
-        "bludgeoning",
-        "piercing"
-       ],
-       "distance_ft": 0,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_options",
-       "type": "resistance"
-      },
-      {
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "label": "Living Wax Form: Soft Body (you slip through narrow gaps)",
-       "name": "living_wax_form_soft_body",
-       "origin": "auto-wax",
-       "type": "state"
-      }
-     ],
-     "label": "Soft Body"
-    },
-    {
-     "effects": [
-      {
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
        "label": "Living Wax Form",
-       "name": "living_wax_form",
-       "type": "state"
-      },
-      {
-       "ability": "none",
        "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "flat": 0,
-       "formula": "text:3 × your Cultivation Level",
-       "on": "",
-       "origin": "model_options",
-       "type": "temp_hp"
-      },
-      {
-       "type": "immunity",
-       "applies_to": "self",
-       "conditions": [
-        "prone"
-       ],
        "duration": "one_minute"
       },
       {
+       "type": "state",
+       "name": "waxen_soft",
+       "label": "Living Wax Form: Soft Body",
+       "applies_to": "self",
        "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "label": "Living Wax Form: Set Body (your Temporary Hit Points are holding)",
-       "name": "living_wax_form_set_body",
-       "origin": "auto-wax",
-       "type": "state"
+       "ends": [
+        "waxen_set",
+        "waxen_wick"
+       ],
+       "rule": {
+        "condition_immunities": [
+         "grappled",
+         "restrained"
+        ],
+        "damage_resistances": [
+         "bludgeoning",
+         "piercing"
+        ]
+       }
       }
-     ],
-     "label": "Set Body"
+     ]
     },
     {
+     "label": "Set Body",
      "effects": [
       {
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "label": "Living Wax Form",
+       "type": "state",
        "name": "living_wax_form",
-       "type": "state"
+       "label": "Living Wax Form",
+       "applies_to": "self",
+       "duration": "one_minute"
       },
       {
+       "type": "state",
+       "name": "waxen_set",
+       "label": "Living Wax Form: Set Body",
+       "applies_to": "self",
        "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:199",
-       "label": "Living Wax Form: Wick Body (your wax flares when a creature hits you in melee)",
-       "name": "living_wax_form_wick_body",
-       "origin": "auto-wax",
-       "type": "state"
+       "ends": [
+        "waxen_soft",
+        "waxen_wick"
+       ],
+       "rule": {
+        "condition_immunities": [
+         "forced_movement",
+         "prone"
+        ],
+        "ac_bonus": 2
+       }
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "3*cl"
       }
-     ],
-     "label": "Wick Body"
+     ]
+    },
+    {
+     "label": "Wick Body",
+     "effects": [
+      {
+       "type": "state",
+       "name": "living_wax_form",
+       "label": "Living Wax Form",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "waxen_wick",
+       "label": "Living Wax Form: Wick Body",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "ends": [
+        "waxen_soft",
+        "waxen_set"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -2389,7 +3128,103 @@
     "trigger": null
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Switch to Soft Body",
+     "state": "living_wax_form",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "waxen_soft",
+       "label": "Living Wax Form: Soft Body",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "ends": [
+        "waxen_set",
+        "waxen_wick"
+       ],
+       "rule": {
+        "condition_immunities": [
+         "grappled",
+         "restrained"
+        ],
+        "damage_resistances": [
+         "bludgeoning",
+         "piercing"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Switch to Set Body",
+     "state": "living_wax_form",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "waxen_set",
+       "label": "Living Wax Form: Set Body",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "ends": [
+        "waxen_soft",
+        "waxen_wick"
+       ],
+       "rule": {
+        "condition_immunities": [
+         "forced_movement",
+         "prone"
+        ],
+        "ac_bonus": 2
+       }
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "3*cl"
+      }
+     ]
+    },
+    {
+     "name": "Switch to Wick Body",
+     "state": "living_wax_form",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "waxen_wick",
+       "label": "Living Wax Form: Wick Body",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "ends": [
+        "waxen_soft",
+        "waxen_set"
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.candle_procession_wick_talent": {
    "text_sha256": "5aa30f043c8749e4f07b185a151f5e75d149856f3958840b925ceacf8c3f9705",
@@ -2425,9 +3260,21 @@
          "value": 1
         }
        ],
-       "reading": "+1 to saving throws near a candle."
+       "reading": "+1 to saving throws and no slowing by Difficult Terrain near a candle.",
+       "rule": {
+        "ignore_difficult": true
+       }
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": "wax candle"
+     },
+     "second_area": {
+      "size_ft": 10,
+      "within_ft": 60,
+      "shape": "sphere",
+      "count": 5
+     }
     },
     {
      "type": "state",
@@ -2449,7 +3296,7 @@
     "size_ft": 10,
     "source": "text"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move the Candles",
@@ -2517,7 +3364,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -2578,8 +3425,8 @@
      "distance_ft": 30,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:245",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "name": "White Wax Edict"
     }
    ],
    "activation": {
@@ -2587,7 +3434,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Whenever an enemy inside attempts to teleport, turn Invisible, change shape, or use a Reaction"
+    "trigger": null
    },
    "area": {
     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:245",
@@ -2595,7 +3442,227 @@
     "size_ft": 30,
     "source": "text"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "name": "White Wax Edict: Reaction",
+     "free": true,
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_qualifiers": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "reaction_used",
+        "range_ft": 1000,
+        "where": {
+         "by": "enemy",
+         "actor": "inside white wax edict"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         },
+         "damage_types": [
+          "fire",
+          "force"
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Impressed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        },
+        {
+         "type": "mark",
+         "mark": "Impressed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "White Wax Edict: Invisible",
+     "free": true,
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_qualifiers": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "became_hidden",
+        "range_ft": 1000,
+        "where": {
+         "by": "enemy",
+         "actor": "inside white wax edict"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         },
+         "damage_types": [
+          "fire",
+          "force"
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Impressed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "invisible"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        },
+        {
+         "type": "mark",
+         "mark": "Impressed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "White Wax Edict: Teleport",
+     "free": true,
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_qualifiers": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "teleported",
+        "range_ft": 1000,
+        "where": {
+         "by": "enemy",
+         "actor": "inside white wax edict"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         },
+         "damage_types": [
+          "fire",
+          "force"
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Impressed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        },
+        {
+         "type": "mark",
+         "mark": "Impressed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.waxen_city_of_one_breath_sovereign_mold": {
    "text_sha256": "a1e94b4b6552f331eb5f0ede3d889e1e9a86cfdcc4948bfb28cf1eef095d27f8",
@@ -2706,7 +3773,10 @@
        ],
        "reading": "Allies beside your wax structures have +2 AC."
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": "soft wax"
+     }
     }
    ],
    "activation": {
@@ -2834,16 +3904,55 @@
   "tianxia.talent.wax.molten_snare_mold_talent": {
    "text_sha256": "d68efa4efa2c7d513240072196ef457de30df15fe5f4989e587b5f173a7ec14c",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "moved",
+     "about": "actor",
+     "on": "enemy",
+     "subject": [
+      "boiling_wax",
+      "near soft wax"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "fire"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "on": "enemy",
+     "subject": [
+      "boiling_wax",
+      "near soft wax"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "fire"
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
-    "modifies": "Adhesive Pool; Wax Cage",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Heat your Soft Spread (or a failed Adhesive Pool / Wax Cage snare) to a rolling boil",
-    "trigger_reading": {
-     "kind": "creature_save_failed"
-    }
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -2851,7 +3960,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2992,11 +4101,23 @@
                ]
               }
              ]
+            },
+            {
+             "type": "condition",
+             "condition": "boiling_wax",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Boiling wax: moving in it burns"
+             },
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
             }
            ]
           }
          ],
-         "type": "zone"
+         "type": "zone",
+         "profile": {
+          "counts_as": "soft wax"
+         }
         }
        ],
        "label": "Soft Spread + Molten Snare",
@@ -3014,11 +4135,7 @@
    ]
   },
   "tianxia.talent.water.core_oceanic_arts#water_clone": {
-   "effects": [
-    {
-     "type": "summon"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -3049,7 +4166,39 @@
    },
    "target": null,
    "text_sha256": "a23d67a81a3777aaebb13db16b364ef110751f979cf65db8ffac7434bb1a270a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Water Clone: splash",
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An attack hits you while your Water Clone stands",
+      "trigger_reading": {
+       "kind": "hit",
+       "where": {
+        "near_summon": {
+         "summon": "water_clone",
+         "within_ft": 500
+        }
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "flat": 9999
+      },
+      {
+       "type": "summon_takes",
+       "summon": "water_clone",
+       "within_ft": 500
+      }
+     ]
+    }
+   ]
   }
  }
 }

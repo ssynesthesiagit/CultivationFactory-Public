@@ -165,7 +165,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.heaven_tyrant_body_v0_2D.refined_nine_form_blood": {
    "text_sha256": "7851556fb0169f134ed5262ea93aa4a2911eb43049560111d491899b2593dd03",
@@ -190,7 +190,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.heaven_tyrant_body_v0_2D.refined_tyrant_momentum": {
    "text_sha256": "4f174ca7748738478bf9cc1f8fd711dc32c4e638f00fd82620697d72fc84aeda",
@@ -324,6 +325,23 @@
       ],
       "abilities": []
      }
+    },
+    {
+     "type": "check_against",
+     "applies_to": "self",
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained",
+      "body_suppression"
+     ],
+     "mode": "ADVANTAGE",
+     "duration": "one_minute"
     }
    ],
    "range": {

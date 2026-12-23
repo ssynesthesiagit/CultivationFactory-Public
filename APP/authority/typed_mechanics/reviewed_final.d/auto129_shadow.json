@@ -6,81 +6,26 @@
    "text_sha256": "c8a9fa61c19671144c1467bbe318baea4dc4e64446275b8069754eee2cded427",
    "activation": {
     "economy": "reaction",
-    "trigger": "You would drop to 0 HP, fail a saving throw, or be struck by a critical hit",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "drop_to_zero"
+     },
+     {
+      "kind": "own_d20_fail",
+      "rolls": [
+       "save"
+      ],
+      "self_only": true
+     },
+     {
+      "kind": "critical_hit"
+     }
+    ]
    },
-   "effects": [
-    {
-     "type": "teleport",
-     "applies_to": "self",
-     "ability": "none",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 90,
-     "duration": "instant",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
-     "origin": "reviewed"
-    },
-    {
-     "type": "condition",
-     "applies_to": "self",
-     "ability": "none",
-     "condition": "invisible",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_start_of_your_next_turn",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
-     "origin": "reviewed"
-    },
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "creatures_in_area",
-       "ability": "none",
-       "condition": "none",
-       "damage_types": [
-        "psychic",
-        "necrotic"
-       ],
-       "distance_ft": 0,
-       "duration": "instant",
-       "flat": 0,
-       "formula": "none",
-       "dice": {
-        "count": 12,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null,
-        "count_formula": null
-       },
-       "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
-       "origin": "reviewed"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "creatures_in_area",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
-       "origin": "reviewed"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "options": [
     {
      "label": "Drop to 50 HP instead of 0 HP",
@@ -89,9 +34,61 @@
        "type": "hold_at_1hp",
        "applies_to": "self",
        "keep": 50,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
        "origin": "model_options"
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "within_ft": 20,
+       "who": "hostile",
+       "sight": false,
+       "choose": false,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "psychic",
+            "necrotic"
+           ],
+           "dice": {
+            "count": 12,
+            "sides": 10
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 90,
+       "duration": "instant",
+       "where": "shadowed",
+       "sight": false
+      },
+      {
+       "type": "condition",
+       "condition": "invisible",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
       }
+     ],
+     "answers": [
+      "drop_to_zero"
      ]
     },
     {
@@ -101,9 +98,61 @@
        "type": "set_outcome",
        "outcome": "success",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
        "origin": "model_options"
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "within_ft": 20,
+       "who": "hostile",
+       "sight": false,
+       "choose": false,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "psychic",
+            "necrotic"
+           ],
+           "dice": {
+            "count": 12,
+            "sides": 10
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 90,
+       "duration": "instant",
+       "where": "shadowed",
+       "sight": false
+      },
+      {
+       "type": "condition",
+       "condition": "invisible",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
       }
+     ],
+     "answers": [
+      "own_d20_fail"
      ]
     },
     {
@@ -112,9 +161,61 @@
       {
        "type": "negate_attack",
        "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:115",
        "origin": "model_options"
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "within_ft": 20,
+       "who": "hostile",
+       "sight": false,
+       "choose": false,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "psychic",
+            "necrotic"
+           ],
+           "dice": {
+            "count": 12,
+            "sides": 10
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 90,
+       "duration": "instant",
+       "where": "shadowed",
+       "sight": false
+      },
+      {
+       "type": "condition",
+       "condition": "invisible",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
       }
+     ],
+     "answers": [
+      "critical_hit"
      ]
     }
    ],
@@ -135,7 +236,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   }
  }
 }

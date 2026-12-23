@@ -248,6 +248,10 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
                 "damage_save_mode": effect.get("damage_save_mode") or "ADVANTAGE",
                 "damage_save_exclude_source": effect.get("damage_save_exclude_source"),
                 "damage_save_exclude_summons": list(effect.get("damage_save_exclude_summons") or [])}
+        if effect.get("ac"):  # "its AC is reduced by 2 until it succeeds on a save" (condition_text.ac)
+            data["ac"] = int(effect["ac"])
+        if effect.get("weapon"):  # the one weapon it is about (effect_kinds.chosen_weapon)
+            data["weapon"] = effect["weapon"]
         if effect.get("bar"):  # whom it may not attack, whose harm ends it (combat/relations.py)
             data["bar"] = copy.deepcopy(effect["bar"])
         if effect.get("repeat_save"):
@@ -303,12 +307,15 @@ def ongoing_damage_save(engine: Any, event_type: str, kwargs: dict[str, Any]) ->
     payload = kwargs.get("payload") or {}
     if int(payload.get("hp_damage") or 0) + int(payload.get("temporary_hp_absorbed") or 0) <= 0:
         return
-    from .typed_executor import is_active_typed_condition
+    from .typed_executor import condition_rule_instances, is_active_typed_condition
 
     for target_id in kwargs.get("target_ids") or ():
         target = engine.state.actors.get(target_id)
         if target is None or not target.active:
             continue
+        for condition, rule in condition_rule_instances(target):
+            if rule.get("ends_on_damage"):
+                engine._remove_condition_instance(target, condition.instance_id, condition.source_definition_id)
         for condition in list(target.conditions.values()):
             if not is_active_typed_condition(condition):
                 continue
@@ -514,12 +521,18 @@ def help_advantage(ctx: Any, row: dict[str, Any]) -> None:
     from .effect_endings import holder_next_turn
     from .needle import ai_controlled
     from .target_knowledge import actors_for
+    from .typed_executor import effect_expiry
 
     if ctx.target is None or ctx.target.team_id == ctx.actor.team_id:
         return
     allies = [a for a in actors_for(ctx.engine, ctx.actor) if a.active
               and a.team_id == ctx.actor.team_id and a.entity_id != ctx.actor.entity_id]
     if not allies:
+        return
+    if row.get("all"):  # "the first attack roll made by every ally against it"
+        for ally in allies:
+            ctx.engine._add_modifier(ally, ctx.source, 'attack_mode_vs', 'SET', f'ADVANTAGE:{ctx.target.entity_id}', 'NEXT_ATTACK',
+                                     expires_on=effect_expiry(ctx, row, ally))
         return
     allies.sort(key=lambda a: (ctx.engine.grid.distance_ft(a.position, ctx.target.position), a.entity_id))
     ids = [a.entity_id for a in allies]

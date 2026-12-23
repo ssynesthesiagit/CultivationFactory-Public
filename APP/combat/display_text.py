@@ -199,7 +199,7 @@ _DEVELOPER_NOTE = (r"no generic|blocked\s*:|GM[- ]adjudicat|GM[- ]?(?:reminder|n
 
 # Build talk that makes ONE part of a note unusable while its neighbours stand.
 _BUILD_TALK = (r"riders? lane|which also carries|nothing clears it on rest|"
-               r"not in the rules file|see the source")
+               r"see the source")
 
 # A Python literal in a player sentence. "None" is a cost, not a word.
 _LITERAL = r"\b(?:None|True|False|null)\b"

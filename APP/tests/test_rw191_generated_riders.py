@@ -91,7 +91,7 @@ def _earth_beats_healing_lock(ability, action, tmp_path=None):
 
 def _earth_beats_halving(ability, action, tmp_path=None):
     # Bible: Successful Save halves the damage and the next healing, and does not knock Prone.
-    engine, foe = _earth_beats(ability, action, -40, 20)  # a save DC every d20 beats
+    engine, foe = _earth_beats(ability, action, 0, 20)  # a save DC every d20 beats
     assert foe.current_hp < 200
     assert not held(foe, "condition:typed.prone")
     hurt = foe.current_hp
@@ -111,8 +111,7 @@ def _edict_perfect_witness(ability, action, tmp_path=None):
     use(engine, action, target=FOE)
     witness = held(foe, "condition:typed.perfect_witness")
     assert len(witness) == 1
-    # "Three successes end Perfect Witness": no repeat save that ends it on the first success.
-    return (True, "repeat_save" in witness[0].data)
+    return witness[0].data["repeat_save"]["successes"]  # "Three successes end Perfect Witness."
 
 
 DARKLANDS_CRY = "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry"
@@ -184,7 +183,7 @@ RETYPED_RIDERS = [
     ("healing lock", EARTH_BEATS_ONCE, "The Earth Beats Once: Necrotic", _earth_beats_healing_lock, 0),
     ("halving", EARTH_BEATS_ONCE, "The Earth Beats Once: Psychic", _earth_beats_halving, 10),  # 20 halved
     ("Perfect Witness condition and repeated saves (RIDERRET11 CL18)", EDICT_OF_PERFECT_WITNESS,
-     "Edict of Perfect Witness", _edict_perfect_witness, (True, False)),
+     "Edict of Perfect Witness", _edict_perfect_witness, 3),
     ("exhaustion level", DARKLANDS_CRY, "Darklands Cry", _darklands_exhaustion_level, 5),  # 4 prepared levels + 1
     ("opportunity-attack denial on a successful save", HAMMER_REBUKE, "Hammer Rebuke", _hammer_rebuke_success_no_oa, False),
     ("order grants save Advantage", FOURFOLD, "Brace", _fourfold_brace_save_advantage, "ADVANTAGE"),

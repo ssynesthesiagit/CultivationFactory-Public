@@ -51,8 +51,8 @@ def test_current_moves_between_pools():
 
 def test_printed_buffs():
     """A buff button leaves its printed benefit on the creature, not just a log line."""
-    pills = T + "alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill_calming_heart_pill"
-    for ids, button, target in [([pills], "Antidote", ME), ([pills], "Calming", ME), (["LIFE_BASE_LIFE_INITIATION"], "Life Initiation", ALLY)]:
+    pills = T + "alchemy.antidote_pill_calming_heart_pill_common_bonus_action#"
+    for ids, button, target in [([pills + "antidote_pill"], "Antidote", ME), ([pills + "calming_heart_pill"], "Calming", ME), (["LIFE_BASE_LIFE_INITIATION"], "Life Initiation", ALLY)]:
         f = Fight(ids, qi=12, cl=10)
         name = next(c.display_name for c in offered(f, "") if button in c.display_name)
         worn = f.e.state.actors[target]
@@ -72,6 +72,7 @@ def test_swap_price_follows_level():
 def test_save_techniques_hit_each_foe_once():
     """A volley rolls its save and damage once on each creature, the first one included."""
     f = Fight([T + "sand.glass_burial_mirage_arts#sand_needle_volley"], qi=12, cl=10)
+    press(f, "Gather Sand: Action, conjured at 5,6")  # the volley rises from my sand
     name = next(c.display_name for c in offered(f, "Sand Needle"))
     events = press(f, name, FOE, 2, 3, 3, 3, 3, 3, 3)
     assert len(hurt(events, FOE)) == 1
@@ -158,13 +159,14 @@ def test_shield_and_shot_distances():
 
 def test_needle_strikes_every_foe_passed():
     """The rush hits each foe it goes by with Advantage, once per long rest."""
-    f = Fight([T + "the_piercing_needle.sovereign_duelist_techniques#needle_through_ten_thousand_guards"], qi=8, cl=15)
+    f = Fight([T + "the_piercing_needle.sovereign_duelist_techniques#needle_through_ten_thousand_guards"], qi=8, cl=15,
+              kit={"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.bi_shou"}]}})
     f.me.resources["resource:core.martial_focus"] = 1
     f.ally.team_id = f.foe.team_id
     place(f.me, 1, 7)
     place(f.ally, 4, 8)
     place(f.foe, 6, 6)
-    events = press(f, "Needle Through Ten Thousand Guards", FOE, 15, 3, 3, 3, 3, 3, 15, 3, 3, 3, 3, 3)
+    events = press(f, "Needle Through Ten Thousand Guards", FOE, *[15] * 40)
     assert modes(events) == ["ADVANTAGE", "ADVANTAGE"]
     assert not offered(f, "Needle Through")
 
@@ -193,8 +195,8 @@ def test_prices_are_paid_only_as_printed():
         assert hurt(events, ME) == [owed * pb], cl
     f = Fight(["insight.cut-the-snare"], qi=8, cl=5)
     f.e._apply_condition(f.me, "condition:typed.restrained", "x", FOE, expires_on="UNTIL_REMOVED", data={"dc": 10})
-    press(f, "Cut the Snare", None, 1)
-    press(f, "Cut the Snare", None, 20)
+    press(f, "Cut the Snare: Strength Check", None, 1)
+    press(f, "Cut the Snare: Strength Check", None, 20)
     assert not [c for c in f.me.conditions.values() if c.condition_id == "condition:typed.restrained"]
     f.e._apply_condition(f.me, "condition:typed.restrained", "y", FOE, expires_on="UNTIL_REMOVED", data={"dc": 10})
-    assert not offered(f, "Cut the Snare")
+    assert not offered(f, "Cut the Snare: Dexterity Check")

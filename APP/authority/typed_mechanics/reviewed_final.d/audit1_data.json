@@ -41,7 +41,6 @@
      "event": "own_hit",
      "by": "self",
      "while": "ninefold_adamant_body",
-     "limit": "once_per_turn",
      "effects": [
       {
        "type": "extra_damage",
@@ -81,7 +80,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -168,35 +167,23 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#province_road_scripture": {
    "text_sha256": "65814e749e64e74a9ececcf0ced4ee0f4d624c7e074e0e690d0935cd876b78ca",
    "duration": {
-    "kind": "hours",
-    "amount": 24,
-    "concentration": false
+    "kind": "minutes",
+    "amount": 1
    },
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "creatures_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 60,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:110",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
      "type": "zone",
      "inside": [
       {
        "id": "province_road",
        "who": "ally",
-       "name": "Province Road Scripture",
-       "rule": {},
+       "name": "Province Road",
        "modifiers": [
         {
          "field": "speed_ft",
@@ -204,42 +191,39 @@
          "value": 10
         }
        ],
-       "reading": "Allies inside have +10 ft Speed."
+       "rule": {
+        "ignore_difficult": true
+       },
+       "reading": "Allies on the road have +10 feet Speed and ignore difficult terrain."
       }
      ]
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Patient Roadmaker"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "modifies": "Patient Roadmaker",
+    "economy": "action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
    "area": {
     "shape": "line",
     "size_ft": 60,
-    "width_ft": 10,
-    "preserve_size": true,
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:110",
-    "source": "text"
+    "width_ft": 10
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   }
   }
  }
 }

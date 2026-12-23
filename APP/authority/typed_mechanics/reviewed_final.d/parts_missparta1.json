@@ -238,7 +238,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#intense_conditioning": {
    "text_sha256": "bd036d57d49824622b49c0e5205daf79a3c6afae7d1e6113892511ef3c48f1b0",
@@ -586,7 +586,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

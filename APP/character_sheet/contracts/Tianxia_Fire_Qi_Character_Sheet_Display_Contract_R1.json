@@ -229,7 +229,7 @@
       "source": {
         "path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
         "anchor": "line:14:heading:abandoned_orphan",
-        "source_hash": "bfcdcbc23cad38c6e40277d46e318aee6d02583ed516255f6d137c3f04d1dafc"
+        "source_hash": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2"
       },
       "stage2_rule_id": "c1a.tianxia.background.abandoned_orphan.v1",
       "subsection": "Background"
@@ -372,7 +372,7 @@
       "source": {
         "path": "authority/bible/01_cultivators_handbook/14_origin_insights.md",
         "anchor": "line:10:heading:1-street_hardened",
-        "source_hash": "9a6df48face8c5b785adfa1a4db12e99c244d8b77e6abdf6eee3b0f9ebe23e19"
+        "source_hash": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef"
       },
       "stage2_rule_id": "c1a.tianxia.origin_insight.street_hardened.v1",
       "subsection": "Origin Insight"
@@ -712,7 +712,7 @@
       "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch"
     ]
   },
-  "seal_sha256": "853b1ce66ffa60c44cd59b79ceb09cd6bfed3d2a09d1430b2e3604d608a0fcae",
+  "seal_sha256": "6dac52483d2752178322c3fd4e3f620d2bb36cf7e6413c88c45240e987510758",
   "source_contracts": {
     "core_baseline_pack_id": "tianxia.core.character_baseline.r1",
     "projection_contract_id": "tianxia.projection.stage2_v3.c1a_fire_qi.r1",

@@ -62,6 +62,19 @@ def test_the_ai_does_not_cast_a_concentration_technique_it_still_holds():
     assert ai_tactics.restraint(engine, me, Candidate(darkness.source_definition_id), darkness) is False
 
 
+def test_the_ai_keeps_what_it_concentrates_on_unless_the_new_technique_costs_more():
+    """A computer fighter let a 7-point domain go for a 3-point ward the moment after it raised it."""
+    engine = _fight(_sheet(["tianxia.talent.force.court_of_the_answering_world_force_domain",
+                            "tianxia.talent.force.force_mantle_anchored_passage_rising_step#force_mantle"]))
+    me = engine.state.actors[ME]
+    domain, ward = sorted((a for a in engine.action_catalog.values() if a.owner_id == ME and a.source_definition_id.endswith(("force_domain", "#force_mantle"))),
+                          key=lambda a: -a.costs[0][1])
+    engine._start_concentration(me, ward.source_definition_id)
+    assert ai_tactics.restraint(engine, me, Candidate(domain.source_definition_id), domain) is None
+    engine._start_concentration(me, domain.source_definition_id)
+    assert ai_tactics.restraint(engine, me, Candidate(ward.source_definition_id), ward) is False
+
+
 def test_a_disarmed_fighter_with_only_the_basic_unarmed_strike_still_grabs_an_improvised_weapon():
     """Hunt 53: every fighter now has the 1 + Strength Unarmed Strike (named like a natural weapon's attack). It does not
     arm a disarmed fighter -- an improvised weapon (1d4 + Strength, a free grab) hits harder -- while a natural weapon does."""

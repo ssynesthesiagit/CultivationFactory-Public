@@ -1,15 +1,51 @@
 {
  "mechanics": {
   "insight.crushing-focus": {
-   "text_sha256": "078732478c78dcaec0decd0ea2a83bdf616907bfccc1d635986cd8de4efd8937",
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed",
-    "trigger_reading": null
-   },
    "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "weapon": true,
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.gravity"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "crushing_focus",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Crushing Focus",
+       "count": 1,
+       "options": [
+        {
+         "label": "Force damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "force"
+           ],
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Regain Martial Focus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.martial_focus",
+           "flat": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
     {
      "type": "on_event",
      "event": "creature_save_failed",
@@ -18,33 +54,42 @@
       "tianxia.aspect.gravity"
      ],
      "limit": "once_per_turn",
+     "once_group": "crushing_focus",
      "effects": [
       {
        "type": "damage",
        "applies_to": "target",
-       "formula": "pb",
        "damage_types": [
         "force"
-       ]
+       ],
+       "formula": "pb"
       }
      ]
     }
    ],
-   "options": null,
    "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed",
+    "trigger_reading": null
+   },
    "range": null,
    "area": null,
-   "use_limit": null,
-   "target": null,
-   "after": null,
-   "min_cp_cost": null,
    "cost": [],
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "078732478c78dcaec0decd0ea2a83bdf616907bfccc1d635986cd8de4efd8937",
+   "automation_coverage": "FULL"
   },
   "insight.mountain-stance": {
    "text_sha256": "b8f7d6e431533dcad20a08840b75e0cbeda4b4dd9b953183d0fd6b87a9d298c6",

@@ -155,7 +155,8 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "59e811eefaf09746fc80253a39038c085ce808faed5792b1ffdc6d04781c2a49"
+   "text_sha256": "59e811eefaf09746fc80253a39038c085ce808faed5792b1ffdc6d04781c2a49",
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.sound_cultivator.feature.healing_melody": {
    "effects": [
@@ -188,8 +189,68 @@
      ],
      "flat": 0,
      "formula": "key_ability_modifier",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:625"
+     "duration": "instant"
+    },
+    {
+     "type": "choose_effects",
+     "name": "Healing Melody",
+     "count": 1,
+     "options": [
+      {
+       "label": "End Frightened",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "conditions": [
+          "frightened"
+         ],
+         "select": "any",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "label": "End Deafened",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "conditions": [
+          "deafened"
+         ],
+         "select": "any",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "label": "Save against Charmed with Advantage",
+       "effects": [
+        {
+         "type": "repeat_save",
+         "applies_to": "target",
+         "conditions": [
+          "charmed"
+         ],
+         "count": 1,
+         "advantage": true
+        }
+       ]
+      },
+      {
+       "label": "Move 5 feet",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ],
+     "allow_decline": true
     }
    ],
    "options": [],
@@ -333,7 +394,7 @@
    "min_cl": null,
    "weapon_delivery": null,
    "text_sha256": "dfbaaf2889388f635948c899a6246acd360509c1acb0ac126f0c68448d26a378",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.sound_cultivator.feature.requiem_of_the_heavens": {
    "effects": [],
@@ -508,34 +569,53 @@
   "tianxia.subpath.qi.sound_cultivator.feature.song_of_fear": {
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
+     "type": "zone",
      "applies_to": "creatures_in_area",
-     "on_fail": [
+     "duration": "concentration",
+     "triggers": [
       {
-       "type": "condition",
-       "condition": "frightened",
-       "applies_to": "target",
-       "duration": "concentration",
-       "repeat_save": {
-        "ability": "WIS",
-        "when": "end"
-       },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:658"
+       "who": "hostile",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "frightened",
+           "applies_to": "target",
+           "duration": "concentration",
+           "repeat_save": {
+            "ability": "WIS",
+            "when": "end"
+           }
+          },
+          {
+           "type": "held_at_distance",
+           "applies_to": "target",
+           "mode": "closer",
+           "duration": "concentration"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        }
+       ],
+       "per_round": true
       }
-     ],
-     "on_success": [
-      {
-       "type": "condition",
-       "condition": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:658",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
-      }
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:658"
+     ]
     }
    ],
    "options": [],
@@ -546,7 +626,9 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": {
     "shape": "sphere",
     "size_ft": 30,
@@ -575,7 +657,7 @@
    "min_cl": null,
    "weapon_delivery": null,
    "text_sha256": "f1c89be2bf02c3b35445a4f5c1fdfa0e6d1575d21740170d9a4fce883e5a0f29",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.cloud_walker.feature.cloud_step": {
    "effects": [
@@ -589,6 +671,18 @@
       "amount": 1,
       "concentration": true
      }
+    },
+    {
+     "type": "state",
+     "name": "cloud_step",
+     "applies_to": "self",
+     "duration": "concentration",
+     "label": "Cloud Step",
+     "rule": {
+      "fall_speed_ft": 60,
+      "fall_damage_immune": true,
+      "fall_lands_upright": true
+     }
     }
    ],
    "options": [],
@@ -597,7 +691,8 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "button": true
    },
    "range": null,
    "area": null,
@@ -621,7 +716,8 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "2d3287414a8e3369025d9765aaef4fe554318ab760d6fb9d5c84cdecc79a1252"
+   "text_sha256": "2d3287414a8e3369025d9765aaef4fe554318ab760d6fb9d5c84cdecc79a1252",
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.cloud_walker.feature.cloud_immortal": {
    "effects": [
@@ -640,8 +736,7 @@
      "type": "creature_passage",
      "applies_to": "self",
      "duration": "one_minute",
-     "no_oa": "all",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:915"
+     "no_oa": "all"
     },
     {
      "type": "resistance",
@@ -659,15 +754,51 @@
       "slashing",
       "thunder"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:915"
+     "duration": "one_minute"
     },
     {
      "type": "condition",
      "condition": "ignore_difficult",
      "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "conditions": [
+      "grappled",
+      "restrained"
+     ],
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "cloud_immortal",
+     "applies_to": "self",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:915"
+     "label": "Cloud Immortal",
+     "free_use": [
+      {
+       "of": [
+        "Heavenly Leap"
+       ],
+       "once": "turn",
+       "costless": true,
+       "keep_economy": true
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "cloud_step",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Cloud Step",
+     "rule": {
+      "fall_speed_ft": 60,
+      "fall_damage_immune": true,
+      "fall_lands_upright": true
+     }
     }
    ],
    "options": [],
@@ -702,10 +833,29 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "f40eb10e8e1cde42311e82bfacf2b9cac753463c9c8dcab480b42207431f760c"
+   "text_sha256": "f40eb10e8e1cde42311e82bfacf2b9cac753463c9c8dcab480b42207431f760c",
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.cloud_walker.feature.light_as_a_feather": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "light_as_a_feather",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "condition_data": {
+        "jump_times": 3,
+        "label": "Light as a Feather: jumps three times as far"
+       }
+      }
+     ]
+    }
+   ],
    "options": [],
    "modifier": null,
    "activation": {
@@ -725,20 +875,56 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "f31e5d0d9bf66ce179f36fd61824bde17b0f4a45dd93cacf1dea528cb660289c"
+   "text_sha256": "f31e5d0d9bf66ce179f36fd61824bde17b0f4a45dd93cacf1dea528cb660289c",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.cultivator_of_seals.feature.chains_of_qi": {
    "effects": [
     {
      "type": "save",
-     "applies_to": "target",
      "ability": "dex",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
        "type": "condition",
-       "applies_to": "target",
        "condition": "restrained",
-       "duration": "concentration"
+       "applies_to": "target",
+       "duration": "concentration",
+       "repeat_save": {
+        "ability": "dex",
+        "when": "end",
+        "by_gap": [
+         [
+          3,
+          2
+         ],
+         [
+          6,
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "type": "condition",
+       "condition": "no_teleport_0",
+       "applies_to": "target",
+       "duration": "concentration",
+       "condition_data": {
+        "label": "Chains of Qi: cannot willingly teleport",
+        "rule": {
+         "no_willing_teleport": true
+        }
+       }
+      },
+      {
+       "type": "mark",
+       "mark": "Prepared for Sealing",
+       "applies_to": "target",
+       "duration": {
+        "kind": "concentration"
+       }
       }
      ],
      "on_success": [
@@ -746,18 +932,27 @@
        "type": "speed",
        "applies_to": "target",
        "flat": -10,
-       "duration": "until_start_of_your_next_turn"
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       },
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_start_of_your_next_turn"
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       },
       {
-       "type": "deny_teleport",
+       "type": "condition",
+       "condition": "no_teleport_0",
        "applies_to": "target",
        "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8417"
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "condition_data": {
+        "label": "Chains of Qi: cannot willingly teleport",
+        "rule": {
+         "no_willing_teleport": true
+        }
+       }
       }
      ]
     }
@@ -790,15 +985,56 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
+   "target": {
+    "kind": "one_creature"
+   },
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "2f1e1c178c7cda0050756cab13816fd69c0df9af4f2b13a598bddbfcda473ace"
+   "text_sha256": "2f1e1c178c7cda0050756cab13816fd69c0df9af4f2b13a598bddbfcda473ace",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.demon_king_behind_the_seal": {
    "effects": [
+    {
+     "type": "state",
+     "name": "demon_king",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Demon King Behind the Seal",
+     "free_use": [
+      {
+       "of": [
+        "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.second_chain_demon_projection"
+       ],
+       "once": "turn",
+       "costless": true,
+       "keep_economy": false
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "first_chain",
+     "applies_to": "self",
+     "duration": "until_removed",
+     "label": "First Chain open"
+    },
+    {
+     "type": "state",
+     "name": "second_chain",
+     "applies_to": "self",
+     "duration": "until_removed",
+     "label": "Second Chain open"
+    },
+    {
+     "type": "state",
+     "name": "third_chain",
+     "applies_to": "self",
+     "duration": "until_removed",
+     "label": "Third Chain open"
+    },
     {
      "type": "general_flight",
      "applies_to": "self",
@@ -806,14 +1042,9 @@
      "hover": true,
      "duration": {
       "kind": "minutes",
-      "amount": 1
+      "amount": 1,
+      "concentration": false
      }
-    },
-    {
-     "type": "state",
-     "name": "demon_king_behind_the_seal",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24727"
     },
     {
      "type": "resistance",
@@ -831,8 +1062,7 @@
       "slashing",
       "thunder"
      ],
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24727"
+     "duration": "one_minute"
     }
    ],
    "options": [],
@@ -867,7 +1097,26 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "9fa6b8340cdc18c398f0d19e38740c477adbc7591123a1b745b46843e004a01b"
+   "text_sha256": "9fa6b8340cdc18c398f0d19e38740c477adbc7591123a1b745b46843e004a01b",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.turn_the_prison_outward"
+     ],
+     "while": "demon_king",
+     "set": {
+      "cost": [
+       [
+        {
+         "resource": "qi",
+         "amount": 3
+        }
+       ]
+      ]
+     }
+    }
+   ]
   }
  }
 }

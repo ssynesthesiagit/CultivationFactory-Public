@@ -6,26 +6,37 @@
    "text_sha256": "349962d26e525a0e49b90d91d32f03da187bf1940113b5fe5ac079361467054a",
    "effects": [
     {
-     "ability": "none",
+     "type": "disadvantage",
      "applies_to": "attacker",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:174",
-     "flat": 0,
-     "formula": "none",
-     "on": "attacks",
-     "origin": "model_v2",
-     "roll_target": null,
-     "type": "disadvantage"
+     "on": "the triggering attack roll",
+     "roll": "triggering_attack",
+     "roll_target": {
+      "kind": "attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     }
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Turn the Hundred Arrows",
+     "distance_ft": 30,
+     "duration": "until_end_of_turn",
+     "centered_on_self": true,
+     "follows_owner": true,
+     "shots": {
+      "mode": "DISADVANTAGE",
+      "who": "hostile"
+     }
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "Ranged attacks target creatures inside your Air Current or within 30 ft",
+    "trigger": "A ranged attack targets you or an ally within 30 feet",
     "trigger_events": [],
     "trigger_qualifiers": {
      "includes_self": false,
@@ -35,7 +46,18 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "ranged_only": true
+     },
+     {
+      "kind": "ally_attacked",
+      "ranged_only": true,
+      "range_ft": 30
+     }
+    ]
    },
    "cost": [
     [
@@ -47,9 +69,17 @@
     ]
    ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "until_end_of_turn"
+   },
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
    }
   },
   "tianxia.talent.air.sky_cleaving_pressure_invisible_blade_vector_cutting": {
@@ -72,7 +102,7 @@
    "notes": [
     "Not typed in this row: Invisible Blade Current (authority/bible/02_aspects_of_the_dao/01_air.md:172)."
    ],
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.air.sky_road_wind_gate_geometry_current_sky_step#wind_gate_geometry": {
    "text_sha256": "d79b92b2eb37c41185b6f36f3e1e8a2a4101faa85f2da218566e9e1c4533ba9b",

@@ -172,7 +172,8 @@ def attack_preview(engine, actor, target, action):
     if not attack and not profile and getattr(action, 'attack_bonus', None) is None:
         return None
     profile = (attack or {}).get('attack_kind') or profile
-    ranged = is_ranged(profile, typed.get('range_ft', getattr(action, 'range_ft', None)), typed.get('weapon'))
+    ranged = is_ranged(profile, typed.get('range_ft', getattr(action, 'range_ft', None)), typed.get('weapon'),
+                       engine._distance_actor_to_actor(actor, target))
     rows = []
     from . import attack_modes
     from .source_expressions import combine_modes

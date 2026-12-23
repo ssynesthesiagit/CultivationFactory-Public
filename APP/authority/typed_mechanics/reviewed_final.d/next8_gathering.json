@@ -8,23 +8,22 @@
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "trigger": null,
-    "requirement": "Proper tools",
-    "source": "printed_action_type"
+    "requirement": null,
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
   },
   "HARVESTING_GATHERING_BASE_READ_THE_SIGN": {
    "text_sha256": "d5a93f808787e3b2d5412c935dcc50c7addc32f344032d1b5b8ef3de2d9d6a62",
@@ -45,13 +44,22 @@
        "type": "aspect_check",
        "harmful": true,
        "name": "Gathering Check",
-       "dc_of": "gm",
-       "dc_text": "Read the Sign (DC 10 + half its Challenge Rating)",
+       "dc_of": "cr",
        "on_success": [
+        {
+         "type": "mark",
+         "mark": "Analyzed",
+         "applies_to": "target",
+         "count": "max",
+         "duration": {
+          "kind": "until_removed"
+         }
+        },
         {
          "type": "extra_damage",
          "applies_to": "target",
          "deferred": true,
+         "inherit_damage_type": true,
          "duration": "until_end_of_next_turn",
          "dice": {
           "count": 1,
@@ -83,7 +91,6 @@
            6
           ]
          ],
-         "evidence": "until the end of your next turn, your attacks against it deal +1d6 bonus damage (+2d6 CL 5, +3d6 CL 10, +4d6 CL 15)",
          "on_hit_bonus": {
           "trigger": "hit",
           "limit": null,
@@ -147,13 +154,22 @@
             "type": "aspect_check",
             "harmful": true,
             "name": "Gathering Check",
-            "dc_of": "gm",
-            "dc_text": "Read the Sign (DC 10 + half its Challenge Rating)",
+            "dc_of": "cr",
             "on_success": [
+             {
+              "type": "mark",
+              "mark": "Analyzed",
+              "applies_to": "target",
+              "count": "max",
+              "duration": {
+               "kind": "until_removed"
+              }
+             },
              {
               "type": "extra_damage",
               "applies_to": "target",
               "deferred": true,
+              "inherit_damage_type": true,
               "duration": "until_end_of_next_turn",
               "dice": {
                "count": 1,
@@ -185,7 +201,6 @@
                 6
                ]
               ],
-              "evidence": "until the end of your next turn, your attacks against it deal +1d6 bonus damage (+2d6 CL 5, +3d6 CL 10, +4d6 CL 15)",
               "on_hit_bonus": {
                "trigger": "hit",
                "limit": null,
@@ -221,13 +236,22 @@
             "type": "aspect_check",
             "harmful": true,
             "name": "Gathering Check",
-            "dc_of": "gm",
-            "dc_text": "Read the Sign (DC 10 + half its Challenge Rating)",
+            "dc_of": "cr",
             "on_success": [
+             {
+              "type": "mark",
+              "mark": "Analyzed",
+              "applies_to": "target",
+              "count": "max",
+              "duration": {
+               "kind": "until_removed"
+              }
+             },
              {
               "type": "extra_damage",
               "applies_to": "target",
               "deferred": true,
+              "inherit_damage_type": true,
               "duration": "until_end_of_next_turn",
               "dice": {
                "count": 1,
@@ -259,7 +283,6 @@
                 6
                ]
               ],
-              "evidence": "until the end of your next turn, your attacks against it deal +1d6 bonus damage (+2d6 CL 5, +3d6 CL 10, +4d6 CL 15)",
               "on_hit_bonus": {
                "trigger": "hit",
                "limit": null,
@@ -353,23 +376,20 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2",
-    "modifies": "Clean Harvest"
+    "source": "printed",
+    "modifies": null,
+    "trigger_kind": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
    "min_cp_cost": null,
    "prerequisite": "CL 5+.",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#jade_knife_clean_cut": {
    "text_sha256": "abac405f9b1883c55e2e7dbaed26ad2931a24891a7123daa837029d835331fe5",
@@ -454,41 +474,25 @@
    "text_sha256": "badfe332903b4166b5cf596ffdb0c4f2bb9ca35052930c0038d38f65e8a75f8a",
    "effects": [],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "text_v1",
-    "targets": [
-     "Harvest"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2",
-    "modifies": "Harvest"
+    "source": "printed",
+    "modifies": null,
+    "trigger_kind": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
    "min_cp_cost": null,
    "prerequisite": "CL 10+, Root-Left-Alive Method.",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.harvesting_gathering.field_ledger_market_bundle": {
    "text_sha256": "0b8bac0ce6864cb6fcb798771f90f114e4574016eafb44751957a487dcc84c07",
@@ -610,20 +614,20 @@
    "activation": {
     "economy": "passive",
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "modifies": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#spirit_sealing_wax": {
    "text_sha256": "373d5f42ba73d70752eb725e9e0ec1e2d684811d1204d0f4077a3788d44781d9",
@@ -713,9 +717,7 @@
    "min_cp_cost": null
   },
   "insight.jade-seal-preserver": {
-   "text_sha256": "9b66e7e9db2fef7bb619e8bd066691308dc30922e21692679abb592170220cb9",
    "effects": [],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -734,31 +736,33 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "9b66e7e9db2fef7bb619e8bd066691308dc30922e21692679abb592170220cb9",
+   "automation_coverage": "FULL"
   },
   "insight.sect-supply-officer": {
-   "text_sha256": "d74b075cb37a1f639c9406d07a4bc230906ffdb90009bcc10387782eff0b2cf9",
    "effects": [],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "manual_review_required"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "d74b075cb37a1f639c9406d07a4bc230906ffdb90009bcc10387782eff0b2cf9",
+   "automation_coverage": "FULL"
   }
  }
 }

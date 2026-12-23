@@ -21,7 +21,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_SMOKE_CINDER_WISP": {
    "effects": [
@@ -51,7 +51,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:36",
        "origin": "model_v2",
        "dice_by_cl": [
         [
@@ -87,12 +86,12 @@
        "duration": {
         "kind": "until_end_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:36",
        "origin": "structure"
       }
      ],
      "on_miss": [],
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "object_target": "any"
     }
    ],
    "options": null,
@@ -127,25 +126,32 @@
    "effects": [],
    "options": null,
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
     "targets": [
-     "Smoke Veil"
+     "Smoke Veil",
+     "Move your Smoke Veil"
     ],
     "scope": "named",
     "when": "use",
     "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
     "extra_cp": 1,
-    "effects": []
+    "effects": [
+     {
+      "type": "state",
+      "name": "black_lung_cloud",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
     "trigger": "When you create or move your Smoke Veil",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "range": null,
    "area": null,
@@ -158,24 +164,157 @@
    },
    "target": null,
    "text_sha256": "22c5d905ad32df4f9e3c330a054fb85f75debb907bca7777302578e683621cfc",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "trigger": null,
+   "upgrades": [
+    {
+     "of": [
+      "SMOKE_BASE_SMOKE_VEIL"
+     ],
+     "effects": [
+      {
+       "type": "zone",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "if_state",
+           "names": [
+            "black_lung_cloud"
+           ],
+           "applies_to": "self",
+           "effects": [
+            {
+             "type": "save",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "poison"
+               ],
+               "dice": {
+                "count": 3,
+                "sides": 6
+               },
+               "dice_by_cl": [
+                [
+                 1,
+                 9,
+                 3,
+                 6
+                ],
+                [
+                 10,
+                 40,
+                 5,
+                 6
+                ]
+               ]
+              },
+              {
+               "type": "condition",
+               "applies_to": "target",
+               "condition": "poisoned",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN",
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.smoke.smoke_domain_court_of_hidden_witnesses_domain": {
    "effects": [
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 120,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:80",
-     "origin": "model_v2",
-     "obscured": "heavy"
+     "duration": "concentration",
+     "obscured": "heavy",
+     "owner_sees": true,
+     "team_sees": true,
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_types": [
+            "fire",
+            "poison"
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "soot",
+       "who": "hostile",
+       "name": "Court of Hidden Witnesses",
+       "rule": {
+        "check_mode": {
+         "Perception": "DISADVANTAGE"
+        }
+       },
+       "reading": "Disadvantage on Perception checks inside the smoke."
+      }
+     ],
+     "profile": {
+      "counts_as": "smoke veil"
+     }
+    },
+    {
+     "type": "state",
+     "name": "smoke_domain",
+     "label": "Court of Hidden Witnesses",
+     "applies_to": "self",
+     "duration": "concentration"
     }
    ],
    "options": null,
@@ -193,7 +332,7 @@
    "area": {
     "shape": "cube",
     "size_ft": 20,
-    "centered_on_self": false
+    "blocks": 3
    },
    "cost": [
     [
@@ -211,7 +350,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "48370828d6416ef74a20b855c3965f9e3d1540dd1d1e6a6b1c49e94b35070691"
+   "text_sha256": "48370828d6416ef74a20b855c3965f9e3d1540dd1d1e6a6b1c49e94b35070691",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.smoke.incense_body_of_the_vanishing_witness_subterfuge_mist_apex": {
    "effects": [
@@ -291,6 +431,21 @@
        ]
       }
      ]
+    },
+    {
+     "type": "condition",
+     "condition": "incense_trail",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "condition_data": {
+      "label": "Incense Body: dense smoke behind you",
+      "trail": {
+       "name": "Smoke Veil",
+       "terrain": "dense smoke veil",
+       "size_ft": 10,
+       "after_ft": 5
+      }
+     }
     }
    ],
    "options": null,
@@ -320,7 +475,7 @@
    },
    "target": null,
    "text_sha256": "06ae54b819e218a7660c679190634a3b9420289c22eea33722e475bf481d505b",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -332,7 +487,25 @@
        5,
        10
       ],
-      "targets": 2
+      "targets": 2,
+      "damage_types": [
+       "fire",
+       "poison",
+       "necrotic"
+      ],
+      "effects": [
+       {
+        "type": "terrain_patch",
+        "applies_to": "target",
+        "name": "Smoke Veil",
+        "terrain": "dense smoke veil",
+        "obscured": "light",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ]
      }
     }
    ]
@@ -342,25 +515,52 @@
     {
      "type": "save",
      "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
        "type": "pending_technique_result",
        "cancel": true,
        "requires_voice": true
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "damage_types": [
+        "poison",
+        "fire"
+       ]
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:113"
+     "on_success": []
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a traced foe uses a breath weapon, roar, song, command, or Verbal spell",
+    "trigger": "When a creature with your Smoke Trace uses a breath weapon, roar, song, command, or Verbal spell",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "technique_used",
+      "requires_mark": "Smoke Trace",
+      "range_ft": 1000
+     }
+    ]
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 1000
+   },
    "area": null,
    "cost": [
     [
@@ -379,7 +579,7 @@
    },
    "target": null,
    "text_sha256": "4870fe357fe80e1c7bb870fe5c8d9244e38b6f6979d8f287c6595307ce4ae46a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sniper.perfect_shot_bonus_action_expend_focus": {
    "effects": [
@@ -431,58 +631,63 @@
    },
    "target": null,
    "text_sha256": "6d71af73bc8b6d7da6555bd2a39476b8421ce51732786f5adf7a945f4c6cc939",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sniper.core_precision_arts#severing_the_flight_line": {
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "cultivation_ranged",
+     "attack_kind": "weapon_ranged",
      "count": 1,
      "on_hit": [
       {
+       "type": "damage",
+       "weapon_damage": true
+      },
+      {
+       "type": "stop_movement",
+       "applies_to": "target"
+      },
+      {
        "type": "save",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
        "ability": "dex",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:90",
-       "origin": "model_v2",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
          "type": "condition",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
          "condition": "prone",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:90",
-         "origin": "model_v2"
+         "applies_to": "target"
         }
        ],
        "on_success": []
       }
      ],
      "on_miss": [],
-     "origin": "model_v2"
+     "strike_with": "ranged"
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "Shoot a flying, charging, or teleporting foe",
+    "trigger": "When a foe charges or teleports",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "moved",
+      "at_step": true,
+      "min_move_ft": 10,
+      "range_ft": 600
+     },
+     {
+      "kind": "teleported",
+      "range_ft": 600
+     }
+    ],
+    "modifies": null,
+    "trigger_events": null
    },
    "range": null,
    "area": null,
@@ -502,43 +707,50 @@
    },
    "target": null,
    "text_sha256": "246c762879550cfaced56113a484483150494a926a103a6fc8258e33520e8c7c",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sniper.sovereign_marksmanship#shot_that_silences_the_bell": {
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "cultivation_ranged",
+     "attack_kind": "weapon_ranged",
      "count": 1,
      "on_hit": [
       {
+       "type": "damage",
+       "weapon_damage": true
+      },
+      {
        "type": "save",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
        "ability": "con",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:106",
-       "origin": "model_v2",
-       "on_fail": [],
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "fail_act",
+         "of": "technique"
+        }
+       ],
        "on_success": []
       }
      ],
      "on_miss": [],
-     "origin": "model_v2"
+     "strike_with": "ranged"
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "Interrupt a visible enemy casting a spell, chanting, or activating a technique",
+    "trigger": "When a visible enemy begins a technique",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 600
+    },
+    "modifies": null,
+    "trigger_events": null
    },
    "range": null,
    "area": null,
@@ -558,7 +770,7 @@
    },
    "target": null,
    "text_sha256": "a583f702e3e079029230255a6364dac054d3ecfef165d2ce67013f15f6b7e161",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sniper.the_arrow_that_arrived_before_the_bowstring": {
    "effects": [
@@ -653,7 +865,8 @@
          "label": "Line Through the Hand",
          "effects": [
           {
-           "type": "drop_item",
+           "type": "condition",
+           "condition": "disarmed",
            "applies_to": "target"
           }
          ]
@@ -718,6 +931,29 @@
            "on_failure": "none"
           }
          ]
+        },
+        {
+         "label": "Line Through the Command",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_end_of_its_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Escape",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Line Through the Escape",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_its_next_turn"
+           }
+          }
+         ]
         }
        ]
       }
@@ -739,7 +975,8 @@
            "applies_to": "target",
            "on_fail": [
             {
-             "type": "drop_item",
+             "type": "condition",
+             "condition": "disarmed",
              "applies_to": "target"
             }
            ],
@@ -832,6 +1069,38 @@
            },
            "on_success": "end",
            "on_failure": "none"
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Command",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "cha",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_end_of_its_next_turn"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "Line Through the Escape",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Line Through the Escape",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_its_next_turn"
+           }
           }
          ]
         }
@@ -928,7 +1197,40 @@
     "kind": "ranged",
     "special_attack": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "answers": [
+    {
+     "name": "Line Through the Escape",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When the creature you shot tries to leave",
+      "trigger_reading": {
+       "kind": "moved",
+       "at_step": true,
+       "requires_mark": "Line Through the Escape",
+       "range_ft": 5280
+      },
+      "modifies": null
+     },
+     "cost": [],
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "stop_movement",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sound.bell_shell_guard_reaction_when_you_ally_within_30_ft_takes_thunder_damage_deafened_or_sonic_concentration_loss_1_cp_focus": {
    "effects": [
@@ -1011,7 +1313,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "73668525126239d7c88bdb960a301e52313327d8eafbaa7dd9a58e23aa714a05"
+   "text_sha256": "73668525126239d7c88bdb960a301e52313327d8eafbaa7dd9a58e23aa714a05",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#bell_that_breaks_the_formation": {
    "effects": [
@@ -1160,7 +1463,8 @@
    "target": {
     "text": "One fragile object, lock, bottle, bell, or brittle barrier section"
    },
-   "text_sha256": "2172422a9419cffec58479c0f7f97cff527ab9d91ff930383833560d550df1a7"
+   "text_sha256": "2172422a9419cffec58479c0f7f97cff527ab9d91ff930383833560d550df1a7",
+   "automation_coverage": "FULL"
   },
   "TAL_SOUND_RESONANT_NOTE": {
    "effects": [
@@ -1545,81 +1849,167 @@
     "text": "One creature or object you can perceive"
    },
    "text_sha256": "69527b08837a87098c5c3f3a81231038a72a17ecb7433483b5998fa4b13581bb",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonant_shatter": {
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "save",
-     "recipient_text": "Creatures in the area make Constitution saving throws.",
-     "applies_to": "creatures_in_area",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "label": "30-foot line",
+     "area": {
+      "shape": "line",
+      "size_ft": 30,
+      "centered_on_self": false,
+      "width_ft": 5
+     },
+     "effects": [
       {
-       "type": "damage",
+       "type": "save",
+       "recipient_text": "Creatures in the area make Constitution saving throws.",
        "applies_to": "creatures_in_area",
-       "dice": {
-        "count": 5,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "thunder"
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "creatures_in_area",
+         "dice": {
+          "count": 5,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "thunder"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           5,
+           8
+          ],
+          [
+           10,
+           14,
+           7,
+           8
+          ],
+          [
+           15,
+           20,
+           9,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Resonance",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:66",
+       "on_success": [
+        {
+         "type": "half_damage",
+         "origin": "model_v2"
+        }
+       ],
        "origin": "model_v2",
-       "dice_by_cl": [
-        [
-         1,
-         9,
-         5,
-         8
-        ],
-        [
-         10,
-         14,
-         7,
-         8
-        ],
-        [
-         15,
-         20,
-         9,
-         8
-        ]
-       ]
-      },
-      {
-       "type": "mark",
-       "mark": "Resonance",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:66"
+       "all_creatures": true
       }
-     ],
-     "on_success": [
+     ]
+    },
+    {
+     "label": "10-foot radius",
+     "area": {
+      "shape": "sphere",
+      "size_ft": 10,
+      "centered_on_self": false
+     },
+     "effects": [
       {
-       "type": "half_damage",
-       "origin": "model_v2"
+       "type": "save",
+       "recipient_text": "Creatures in the area make Constitution saving throws.",
+       "applies_to": "creatures_in_area",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "creatures_in_area",
+         "dice": {
+          "count": 5,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "thunder"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           5,
+           8
+          ],
+          [
+           10,
+           14,
+           7,
+           8
+          ],
+          [
+           15,
+           20,
+           9,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Resonance",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "origin": "model_v2"
+        }
+       ],
+       "origin": "model_v2",
+       "all_creatures": true
       }
-     ],
-     "origin": "model_v2",
-     "all_creatures": true
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1653,7 +2043,7 @@
    },
    "target": null,
    "text_sha256": "fc8089a813d48ef027fbeb74dfb84e1c1e93af17d54b157b2548a6fb25e3aa3c",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sound.thundering_voice_action_15_ft_cone_1_cp": {
    "effects": [
@@ -2078,90 +2468,184 @@
    ]
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note": {
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "save",
-     "recipient_text": "Creatures in the area make Constitution saving throws.",
-     "applies_to": "creatures_in_area",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "label": "60-foot line, 10 feet wide",
+     "area": {
+      "shape": "line",
+      "size_ft": 60,
+      "centered_on_self": false,
+      "width_ft": 10
+     },
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 9,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "thunder"
+       "type": "save",
+       "recipient_text": "Creatures in the area make Constitution saving throws.",
+       "applies_to": "creatures_in_area",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 9,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "thunder"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "until_start_of_next_turn",
+         "origin": "model_v2"
+        },
+        {
+         "type": "mark",
+         "mark": "Resonance",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:90",
-       "origin": "model_v2"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:90",
-       "origin": "model_v2"
-      },
-      {
-       "type": "mark",
-       "mark": "Resonance",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:90"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 9,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "thunder"
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 9,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "thunder"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2"
+        }
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:90",
        "origin": "model_v2"
       }
-     ],
-     "origin": "model_v2"
+     ]
+    },
+    {
+     "label": "20-foot radius",
+     "area": {
+      "shape": "sphere",
+      "size_ft": 20,
+      "centered_on_self": false
+     },
+     "effects": [
+      {
+       "type": "save",
+       "recipient_text": "Creatures in the area make Constitution saving throws.",
+       "applies_to": "creatures_in_area",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 9,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "thunder"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "until_start_of_next_turn",
+         "origin": "model_v2"
+        },
+        {
+         "type": "mark",
+         "mark": "Resonance",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 9,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "thunder"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2"
+        }
+       ],
+       "origin": "model_v2"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -2195,7 +2679,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "13c3deba5ce462ac3bfe2414cf60937be222b626e90820fa8fa0d2a8d9b80fd5"
+   "text_sha256": "13c3deba5ce462ac3bfe2414cf60937be222b626e90820fa8fa0d2a8d9b80fd5",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sound.sovereign_sound_cataclysms#world_splitting_scream": {
    "effects": [

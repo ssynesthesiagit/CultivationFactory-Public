@@ -41,7 +41,7 @@
           ],
           [
            15,
-           20,
+           40,
            4,
            10
           ]
@@ -55,11 +55,9 @@
            "construct"
           ],
           "formula": "pb"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+         }
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+       ]
       }
      ]
     },
@@ -99,7 +97,7 @@
           ],
           [
            15,
-           20,
+           40,
            4,
            10
           ]
@@ -107,8 +105,7 @@
          "formula": "key_ability_modifier",
          "damage_types": [
           "force"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+         ]
         },
         {
          "type": "mark",
@@ -116,12 +113,10 @@
          "applies_to": "target",
          "duration": {
           "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+         }
         }
        ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+       "on_miss": []
       }
      ]
     },
@@ -161,7 +156,7 @@
           ],
           [
            15,
-           20,
+           40,
            8,
            10
           ]
@@ -170,7 +165,6 @@
          "damage_types": [
           "force"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43",
          "bonus_if_kind": {
           "kinds": [
            "construct"
@@ -179,15 +173,13 @@
          }
         }
        ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+       "on_miss": []
       },
       {
        "type": "gain_resource",
        "applies_to": "self",
        "resource_id": "resource:named.black_vein_strain",
-       "flat": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+       "flat": 1
       },
       {
        "type": "damage",
@@ -201,15 +193,14 @@
         ],
         [
          10,
-         20,
+         40,
          "double_pb"
         ]
        ],
        "damage_types": [
         "ruin"
        ],
-       "bypass_temporary_hp": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:47"
+       "bypass_temporary_hp": true
       }
      ]
     },
@@ -249,7 +240,7 @@
           ],
           [
            15,
-           20,
+           40,
            8,
            10
           ]
@@ -257,8 +248,7 @@
          "formula": "key_ability_modifier",
          "damage_types": [
           "force"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+         ]
         },
         {
          "type": "mark",
@@ -266,19 +256,16 @@
          "applies_to": "target",
          "duration": {
           "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+         }
         }
        ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+       "on_miss": []
       },
       {
        "type": "gain_resource",
        "applies_to": "self",
        "resource_id": "resource:named.black_vein_strain",
-       "flat": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+       "flat": 1
       },
       {
        "type": "damage",
@@ -292,15 +279,14 @@
         ],
         [
          10,
-         20,
+         40,
          "double_pb"
         ]
        ],
        "damage_types": [
         "ruin"
        ],
-       "bypass_temporary_hp": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:47"
+       "bypass_temporary_hp": true
       }
      ]
     }
@@ -324,7 +310,7 @@
    "target": {
     "text": "One creature or object you can see"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

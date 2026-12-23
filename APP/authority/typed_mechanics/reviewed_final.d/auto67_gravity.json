@@ -2,76 +2,14 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.gravity.weight_arts#falling_hammer": {
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [
-      "force"
-     ],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 1,
-      "count_formula": null,
-      "sides": 6
-     },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:55",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
-    }
-   ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "force"
-      ],
-      "dice": {
-       "bonus": null,
-       "bonus_formula": null,
-       "count": 1,
-       "count_formula": null,
-       "sides": 6
-      },
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:55",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "you fall or descend at least 10 feet before hitting a creature with a melee attack on the same turn",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Weighted Strike"
-    ],
-    "when": "hit"
-   },
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When you fall or descend at least 10 feet before hitting a creature with a melee attack on the same turn",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "cost": [],
    "duration": {
@@ -80,7 +18,7 @@
     "concentration": false
    },
    "text_sha256": "78267f70946ac14781b7acf480bbcfca31110fb5a9a5460ee36006f961000fdf",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.gravity.weight_arts_counters#reverse_gravity_step": {
    "text_sha256": "c0762e486313312f80dcfc5a345ce95e7e8d0cacb22f227e6c8140807066f194",
@@ -103,6 +41,16 @@
       "amount": 1
      },
      "expires_on": "END_OF_CURRENT_TURN"
+    },
+    {
+     "type": "state",
+     "name": "reverse_gravity",
+     "label": "Reverse Gravity: falling does no harm",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn",
+     "rule": {
+      "fall_damage_immune": true
+     }
     }
    ],
    "activation": {
@@ -116,100 +64,84 @@
     "concentration": false,
     "kind": "until_end_of_turn"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.weight_arts#weight_borrowing_throw": {
    "text_sha256": "f69fd4f6ff2b0e08a650c1afe03ffe651775390d0aa60b9debf9eebcb4aa8ab4",
    "effects": [],
-   "modifier": {
-    "cost": [
-     [
-      {
-       "amount": 1,
-       "amount_formula": null,
-       "resource": "cp"
-      }
-     ],
-     [
-      {
-       "amount": 1,
-       "amount_formula": null,
-       "resource": "stamina"
-      }
-     ]
-    ],
-    "effects": [
-     {
-      "type": "choose_effects",
-      "name": "Weight-Borrowing Throw",
-      "count": 1,
-      "result": "was moved or held",
-      "options": [
-       {
-        "label": "Slide 5 feet (10 feet if Grappled)",
-        "effects": [
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "distance_ft": 5,
-          "duration": "instant"
-         },
-         {
-          "type": "if_condition",
-          "condition": "grappled",
-          "effects": [
-           {
-            "type": "forced_movement",
-            "applies_to": "target",
-            "distance_ft": 5,
-            "duration": "instant"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "label": "Prone",
-        "effects": [
-         {
-          "type": "condition",
-          "applies_to": "target",
-          "condition": "prone",
-          "duration": "instant"
-         }
-        ]
-       }
-      ]
-     }
-    ],
-    "extra_cp": 1,
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Shove",
-     "Grapple"
-    ],
-    "when": "success"
-   },
+   "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you successfully Shove or Grapple a creature while Body Heavying is active"
+    "trigger": null,
+    "trigger_reading": {
+     "kind": "creature_save_failed",
+     "where": {
+      "by": "self",
+      "of": [
+       "shove",
+       "grapple"
+      ],
+      "self": "body_heavying"
+     }
+    }
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Slide it 5 feet (10 feet if Grappled)",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5
+      },
+      {
+       "type": "if_condition",
+       "condition": "grappled",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Knock it Prone",
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#local_down": {
    "text_sha256": "b4e8a11468d776cf56fabf6669c5ffa79d89cd577238e0562643cf387b769748",
@@ -320,11 +252,9 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:121",
        "flat": 0,
        "formula": "none",
        "on": "",
-       "origin": "model_v2",
        "type": "damage"
       },
       {
@@ -343,20 +273,16 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:121",
        "flat": 0,
        "formula": "none",
        "on": "",
-       "origin": "model_v2",
        "type": "damage"
       },
       {
        "type": "condition",
        "applies_to": "target",
        "condition": "prone",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:119",
-       "origin": "reviewed"
+       "duration": "instant"
       }
      ],
      "on_success": [
@@ -367,30 +293,24 @@
        "damage_types": [],
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:121",
        "flat": 0,
        "formula": "none",
        "on": "",
-       "origin": "model_v2",
        "type": "half_damage"
       }
      ],
-     "origin": "model_v2",
      "type": "save"
     },
     {
-     "ability": "none",
-     "applies_to": "creatures_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 60,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:121",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "zone"
+     "type": "object_damage",
+     "dice": {
+      "count": 16,
+      "sides": 10
+     },
+     "damage_types": [
+      "bludgeoning"
+     ],
+     "multiplier": 2
     }
    ],
    "activation": {
@@ -431,7 +351,7 @@
     "kind": "instant"
    },
    "preparation_time": "1 minute.",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.field_arts#gravity_sense": {
    "text_sha256": "29b3cb52afc420da2bf303a9b823a4587550491ac3e622b855d16be01733ad0d",
@@ -465,7 +385,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#meteoric_descent": {
    "text_sha256": "3b0d0b48f981f2c4ada2764a8b191a39244347bc8c1d879752c6a7514d3cc089",

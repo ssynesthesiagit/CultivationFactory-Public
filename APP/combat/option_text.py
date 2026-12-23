@@ -48,7 +48,7 @@ def setting_display(row, record=None):
     rules = printed_rules()
     candidates = [f"printed_option:{option}", *list(params.get("shape_talents") or []),
                   params.get("augment_key"), (params.get("attack_modifier_setting") or {}).get("modifier"),
-                  params.get("meld_talent"), typed.get("forged_from"), typed.get("source"), typed.get("option_of"),
+                  typed.get("option_from"), typed.get("forged_from"), typed.get("source"), typed.get("option_of"),
                   record]
     candidates += [(_effect_sources().get(effect.get("type")) or {}).get("record")
                    for effect in typed.get("effects") or []]

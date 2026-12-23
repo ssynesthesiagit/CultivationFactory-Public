@@ -174,7 +174,7 @@ def test_ranked_staged_plans_execute_across_pages_and_reload(tmp_path, monkeypat
     chosen, prompts = [], []
     def model(config, prompt, png):
         prompts.append(prompt)
-        assert len(prompt.encode()) <= PROMPT_BYTES
+        assert len(prompt.encode()) <= 1200
         if len(chosen) == 2:
             return "A", None
         label = re.search(r"^B\) (.+)", prompt, re.M)
@@ -184,7 +184,7 @@ def test_ranked_staged_plans_execute_across_pages_and_reload(tmp_path, monkeypat
         assert "L) More" in prompt
         return "L", None
     runner, _ = runner_for(tmp_path, table, model, timeout=30)
-    configure(runner)
+    configure(runner, choices_bytes=1200)  # the square's rules text is longer than the default frame
     combat.controller = LocalDeterministicController()
     state = raw_state(runner, mid)
     table.act(mid, state["menu"]["end_turn"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], [])

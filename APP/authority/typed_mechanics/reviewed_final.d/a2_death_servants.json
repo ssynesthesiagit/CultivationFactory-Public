@@ -49,7 +49,6 @@
   },
   "insight.black-lantern-commander": {
    "effects": [],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -66,9 +65,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
    "text_sha256": "7f3b54d4419fe5d8703fc4abb073e24d247bb099f3ea7965280773cee758cb28",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

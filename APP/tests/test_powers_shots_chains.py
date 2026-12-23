@@ -73,10 +73,6 @@ def test_own_side_buttons():
         assert "Sovereign Arsenal Tempo" not in buttons(f)  # once per Long Rest
 
 
-def modifiers(who):
-    return who.modifiers.values() if isinstance(who.modifiers, dict) else who.modifiers
-
-
 def test_rider_on_a_chain_lash_hit():
     """Lock the Weapon Hand: 2 CP and Disadvantage on a failed save after a hit; nothing on a miss."""
     for die, spent in ((19, 2), (2, 0)):
@@ -84,7 +80,7 @@ def test_rider_on_a_chain_lash_hit():
         f.foe.armor_class = 15
         press(f, "Chain Lash: Strike only", FOE, [die, die, 1, 1, 1])
         assert 4 - amount(f.e, ME, "cp") == spent
-        assert any("attack_mode" in str(m) and "lock_the_weapon_hand" in str(m) for m in modifiers(f.foe)) is bool(spent)
+        assert ("condition:typed.weapon_locked" in {held.condition_id for held in f.foe.conditions.values()}) is bool(spent)
 
 
 def shove(f, who, by, feet):
@@ -97,13 +93,13 @@ def shove(f, who, by, feet):
 
 
 def test_reactions_that_hold_a_shoved_ally():
-    """Rescue Line takes 25 ft off an ally's push (2 CP), Chain the Falling Star halts it (6 CP); a pushed foe is left alone."""
+    """Rescue Line takes 25 ft off an ally's push (2 CP), Chain the Falling Star halts it and pulls them to me (6 CP); a pushed foe is left alone."""
     rows = (
-        (CHAINS + "chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line", 5, ALLY, 2),
-        (CHAINS + "chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#chain_the_falling_star", 15, ALLY, 6),
-        (CHAINS + "chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line", 5, FOE, 0),
+        (CHAINS + "chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line", 5, ALLY, 2, "held"),
+        (CHAINS + "chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#chain_the_falling_star", 15, ALLY, 6, "pulled"),
+        (CHAINS + "chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line", 5, FOE, 0, "shoved"),
     )
-    for ability, cl, pushed, spent in rows:
+    for ability, cl, pushed, spent, ends in rows:
         f = Fight([ability], cl=cl, kit=kit("jie_bian"), cp=20)
         place(f, ALLY, 6)
         place(f, FOE, 6, 1)
@@ -111,7 +107,9 @@ def test_reactions_that_hold_a_shoved_ally():
         f.me.reaction_available = True
         shove(f, pushed, FOE if pushed == ALLY else ALLY, 20)
         assert 20 - amount(f.e, ME, "cp") == spent, (ability, pushed)
-        assert (f.e.state.actors[pushed].position == before) is bool(spent), (ability, pushed)
+        after = f.e.state.actors[pushed].position
+        nearer = f.e.grid.distance_ft(f.me.position, after) < f.e.grid.distance_ft(f.me.position, before)
+        assert ("held" if after == before else "pulled" if nearer else "shoved") == ends, (ability, pushed)
 
 
 def test_returning_blade_knocks_a_shot_down():

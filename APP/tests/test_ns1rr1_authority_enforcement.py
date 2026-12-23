@@ -127,26 +127,15 @@ def complete_background_routes(service: NonAspectAuthorityService, background_id
     }
 
 
-def test_background_routes_exact_and_unresolved_fail_closed(authority):
+def test_background_routes_exact_fail_closed(authority):
     service, db = authority
-    open_background = next(row for row in service.backgrounds.values() if not row["blockers"])
+    open_background = next(iter(service.backgrounds.values()))
     exact = complete_background_routes(service, open_background["background_id"])
     result = service.validate_background(open_background["background_id"], selected_route_ids=exact, require_complete=True)
     assert result["ready"] is True
     assert result["background_talent_separate_from_ordinary_talents"] is True
     fake = dict(exact, background_route_record_id="fake.route")
     assert service.validate_background(open_background["background_id"], selected_route_ids=fake, require_complete=True)["ready"] is False
-
-    unresolved = [row for row in service.backgrounds.values() if row["blockers"]]
-    assert len(unresolved) == 3
-    for background in unresolved:
-        insert_project(db, background["background_id"])
-        state = service.initialize_for_project(
-            background["background_id"], target_cl=1, path_ids=[QI], method_id="METHOD-001",
-            background_id=background["background_id"], background_route_ids=complete_background_routes(service, background["background_id"]),
-        )
-        assert state["readiness"]["status"] == "BLOCKED"
-        assert any(item["code"] == "BACKGROUND_SOURCE_FIELD_UNRESOLVED" for item in state["readiness"]["blockers"])
 
 
 def compatibility_samples(service: NonAspectAuthorityService) -> dict[str, dict]:

@@ -177,7 +177,7 @@ def _parameters(engine: Any, source: str) -> dict[str, Any]:
 def _record(source: str, parameters: dict[str, Any], data: dict[str, Any]) -> str:
     texts = printed_rules()
     typed = parameters.get("typed") or {}
-    candidates = [data.get("talent"), data.get("record"), parameters.get("meld_talent"),
+    candidates = [data.get("talent"), data.get("record"), typed.get("option_from"),
                   typed.get("option_of"), typed.get("source"), typed.get("forged_from"), data.get("source"), source,
                   source.partition(":")[-1],
                   source.split(".", 2)[-1].split("#", 1)[0],
@@ -245,6 +245,8 @@ def duration_text(expiry: str, data: dict[str, Any], typed: dict[str, Any],
         return "until it stands up"
     if token == "CONSUMED":
         return "until used or removed"
+    if token == "TEMP_HP_GONE":
+        return "while its Temporary Hit Points last"
     if data.get("until_round"):
         return f"{timed + '; ' if timed else ''}until the start of {holder_name}'s turn in round {data['until_round']}"
     # UNTIL_REMOVED does not promise that the engine enforces a printed clock.

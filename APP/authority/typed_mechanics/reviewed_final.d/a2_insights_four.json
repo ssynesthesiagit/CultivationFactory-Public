@@ -2,24 +2,40 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.legacy-blood-boil": {
+   "effects": [
+    {
+     "type": "ongoing",
+     "condition": "state.blood_boil",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "rule": {
+      "melee_attacks_have": "ADVANTAGE",
+      "attacked_with": "ADVANTAGE"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "while": "blood_boil",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "dice": {
+        "count": 1,
+        "sides": 4
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [
-    {
-     "type": "state",
-     "name": "blood_boil",
-     "label": "Blood Boil",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2666"
-    }
-   ],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -34,20 +50,20 @@
     "text": "Self"
    },
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "text_sha256": "c6ed3711d7ff68d78c68d3a1ebf83b2d3528b88514d0fd62851b96ff37252e46"
   },
   "insight.legacy-distant-technique": {
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -59,6 +75,7 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
    "automation_coverage": "CORE_WITH_RIDERS",
    "text_sha256": "091ad587cdf925566c70fcfcd78a6648727a57627d2dcb7a46dcdde4bbe21e1c"
@@ -139,28 +156,54 @@
    "text_sha256": "79c5f5a3c68375aea9657d9caf023bd2679fd0fd8b48e4afcf9df1fbd797edd7"
   },
   "insight.hollow-script-custodian": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.void"
+     ],
+     "limit": "once_per_long_rest",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "conditions": [
+        "hollowed"
+       ],
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "hollowed",
+         "applies_to": "target",
+         "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "text_sha256": "b99995b71e33808a58a0af2bcffcf2967aa780616f914a6a0e9bd3e639d1e68a"
   }
  }

@@ -21,6 +21,7 @@ from pathlib import Path
 from combat import typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
+from combat.gate2_runtime_models import ActionIntent
 from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,11 +118,11 @@ def test_attack_only_ac_option_is_not_offered_or_applied_at_initiative():
     # Runtime level: the Initiative trigger runs the Move benefit and does not raise.
     engine = _engine(rows)
     reactor = engine.state.actors[REACTOR]
-    before = reactor.movement_remaining_ft
+    start = engine.state.actors[ALLY].position
+    engine._active_intent = ActionIntent(intent_id="initiative", actor_id=REACTOR, decision_id="initiative",
+                                         candidate_id="initiative", state_version=engine.state.state_version)
     typed_reactions.on_own_event(engine, reactor, None, "initiative")
-    assert reactor.movement_remaining_ft == before + 5
-    assert any(event.event_type == "MOVEMENT_GRANTED" and event.source_definition_id == TEST_ID
-               for event in engine.events)
+    assert engine.state.actors[ALLY].position != start and not reactor.reaction_available
     assert not any(modifier.source_definition_id == TEST_ID and modifier.target_field == "armor_class"
                    for modifier in reactor.modifiers.values())
 

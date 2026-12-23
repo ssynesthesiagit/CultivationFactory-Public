@@ -3,14 +3,43 @@
  "mechanics": {
   "tianxia.talent.wax.medicinal_wax_augment": {
    "text_sha256": "8e1cb1388cda9a5fe257ff5cf241f23bd88539955222520c2c5504b996953c1a",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "subject": "numbing_wax",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "numbing_wax"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "ally",
+     "subject": "numbing_wax",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "numbing_wax"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Seal Wound; Waxen Shell",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -18,7 +47,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -59,8 +88,64 @@
            "duration": "until_end_of_your_next_turn"
           }
          ]
+        },
+        {
+         "label": "Numbing",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "numbing_wax",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Numbing wax: the next damage it takes is reduced"
+           },
+           "duration": "until_end_of_your_next_turn"
+          }
+         ]
         }
        ]
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Numbing wax",
+     "free": true,
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_qualifiers": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "damaged",
+        "where": {
+         "self": "numbing_wax"
+        }
+       },
+       {
+        "kind": "ally_damaged",
+        "range_ft": 1000,
+        "where": {
+         "subject": "numbing_wax"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "target",
+       "formula": "pb"
       }
      ]
     }

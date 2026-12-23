@@ -5,8 +5,28 @@
    "text_sha256": "c78535df079a35f56ba18f8c5055e38c522a6db58900709b0af1f5465ec88652",
    "effects": [
     {
+     "type": "if_condition",
+     "condition": "burning",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "this attack",
+       "duration": "until_end_of_turn",
+       "roll_target": {
+        "kind": "attack",
+        "next": true,
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       }
+      }
+     ]
+    },
+    {
      "type": "attack",
-     "attack_kind": "cultivation_ranged",
+     "attack_kind": "cultivation",
      "count": 1,
      "on_hit": [
       {
@@ -90,20 +110,6 @@
      ],
      "on_miss": [],
      "origin": "model_v2"
-    },
-    {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Flame Lash attacks against a Burning target",
-     "duration": "special",
-     "origin": "model_v2"
     }
    ],
    "options": null,
@@ -160,7 +166,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:27",
        "owner_chooses_type": true,
        "source_name": "Petal Dart",
        "source_feature": "petal_dart_damage_type",
@@ -191,6 +196,14 @@
          8
         ]
        ]
+      },
+      {
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "Blossom",
+       "duration": {
+        "kind": "one_hour"
+       }
       }
      ],
      "on_miss": [],

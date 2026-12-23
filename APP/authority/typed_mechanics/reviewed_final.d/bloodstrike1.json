@@ -3,83 +3,700 @@
   "tianxia.subpath.qi.bloodline_cultivator.feature.ancestral_bloodline_awakening": {
    "text_sha256": "637f728a6109b71a5b78a281a868c26646855ce803121be1edd2e8c5d7cb7e3e",
    "modifier": null,
-   "cost": [
-    [
-     {
-      "resource": "qi",
-      "amount": 1
-     }
-    ]
-   ],
+   "cost": null,
    "effects": [
     {
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
-     "on": "the attack",
-     "origin": "parser",
-     "roll_target": null,
-     "type": "disadvantage"
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "$bloodline_affinity"
+       ],
+       "duration": "until_removed",
+       "pick": "acid cold fire lightning poison radiant necrotic thunder"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Draconic Passage",
+       "count": 1,
+       "options": [
+        {
+         "label": "Swim",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "draconic_swim",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "condition_data": {
+            "label": "Draconic Passage: swim",
+            "passive_traits": [
+             {
+              "kind": "movement_speed_grant",
+              "mode": "swim",
+              "basis": "walk",
+              "numerator": 1,
+              "denominator": 1
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "label": "Climb",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "draconic_climb",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "condition_data": {
+            "label": "Draconic Passage: climb",
+            "passive_traits": [
+             {
+              "kind": "movement_speed_grant",
+              "mode": "climb",
+              "basis": "walk",
+              "numerator": 1,
+              "denominator": 1
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "pick": "azure_dragon"
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "until_removed",
+       "pick": "jade_tortoise"
+      },
+      {
+       "type": "condition",
+       "condition": "ancestral_carapace",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "condition_data": {
+        "label": "Ancestral Carapace",
+        "passive_traits": [
+         {
+          "kind": "forced_movement_reduction",
+          "distance_ft": 5
+         },
+         {
+          "kind": "effective_size",
+          "steps": 1,
+          "roles": [
+           "act",
+           "resist"
+          ],
+          "purposes": [
+           "forced",
+           "shove",
+           "grapple",
+           "prone",
+           "comparison"
+          ]
+         }
+        ]
+       },
+       "pick": "jade_tortoise"
+      },
+      {
+       "type": "condition",
+       "condition": "sea_sky_momentum",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "condition_data": {
+        "label": "Sea-Sky Momentum: Speed +10 feet",
+        "speed_delta": 10
+       },
+       "pick": "kunpeng"
+      },
+      {
+       "type": "condition",
+       "condition": "unbowed_blood",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "condition_data": {
+        "label": "Unbowed Blood",
+        "rule": {
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "charmed",
+           "frightened"
+          ]
+         }
+        }
+       },
+       "pick": "demon_ancestry"
+      }
+     ]
     },
     {
-     "amount": 10,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
-     "origin": "parser",
-     "type": "speed"
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "self": "below_half",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ],
+     "pick": "vermilion_phoenix"
     },
     {
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
-     "on": "checks to identify active curses, oath breaches, corrupted blessings, and false auspicious signs",
-     "origin": "parser",
-     "roll_target": null,
-     "type": "advantage"
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "walked_ft": 20,
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "once_group": "b4.7",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Sea-Sky Momentum",
+       "count": 1,
+       "options": [
+        {
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 10 feet",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
+      }
+     ],
+     "pick": "kunpeng"
     },
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model",
-     "type": "temp_hp"
+     "type": "on_event",
+     "event": "healed",
+     "by": "self",
+     "on": "any",
+     "limit": "once_per_turn",
+     "once_group": "b4.8",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ],
+     "pick": "qilin"
     },
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 5,
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "movement"
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "powered": true,
+     "self": "bloodied",
+     "limit": "once_per_turn",
+     "once_group": "b4.9",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "$bloodline_affinity"
+       ],
+       "formula": "pb"
+      }
+     ],
+     "pick": "demon_ancestry"
     },
     {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "powered": true,
+     "name": "Bloodline Strike",
+     "limit": "once_per_turn",
+     "unless": "ancestral_surge",
+     "once_group": "bloodline_strike",
+     "costs": [
+      {
+       "resource_id": "resource:named.ancestral_resonance",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "$bloodline_affinity"
+       ],
+       "dice_by_cl": [
+        [
+         3,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         16,
+         2,
+         8
+        ],
+        [
+         17,
+         20,
+         3,
+         8
+        ]
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
     },
     {
-     "choice_owner": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:17501",
-     "kind": "bloodline_strike",
-     "type": "path_passive"
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "powered": true,
+     "name": "Bloodline Strike (free)",
+     "limit": "once_per_turn",
+     "while": "ancestral_surge",
+     "unless": "true_ancestor",
+     "once_group": "bloodline_strike",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "$bloodline_affinity"
+       ],
+       "dice_by_cl": [
+        [
+         3,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         16,
+         2,
+         8
+        ],
+        [
+         17,
+         20,
+         3,
+         8
+        ]
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "powered": true,
+     "name": "Bloodline Strike (free)",
+     "limit": "once_per_turn",
+     "while": "true_ancestor",
+     "once_group": "bloodline_strike",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "$bloodline_affinity"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "limit": "once_per_turn",
+     "on": "enemy",
+     "types": [
+      "$bloodline_affinity"
+     ],
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "azure_dragon"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "limit": "once_per_turn",
+     "on": "enemy",
+     "types": [
+      "$bloodline_affinity"
+     ],
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "vermilion_phoenix"
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "by": "self",
+     "limit": "once_per_turn",
+     "on": "any",
+     "subject": "below_half",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "vermilion_phoenix"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "enemy",
+     "limit": "once_per_turn",
+     "on": "self",
+     "self": "below_half",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "vermilion_phoenix"
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "limit": "once_per_turn",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "jade_tortoise"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "limit": "once_per_turn",
+     "on": "self",
+     "against": "forced_movement",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "jade_tortoise"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "limit": "once_per_turn",
+     "on": "self",
+     "against": "prone",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "jade_tortoise"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "enemy",
+     "limit": "once_per_turn",
+     "on": "self",
+     "answered_with": [
+      "tianxia.subpath.qi.bloodline_cultivator.feature.ancestral_bloodline_awakening"
+     ],
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "nine_tailed_fox"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "limit": "once_per_turn",
+     "on": "enemy",
+     "of": [
+      "tianxia.subpath.qi.bloodline_cultivator.feature.bloodline_art"
+     ],
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "nine_tailed_fox"
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "limit": "once_per_turn",
+     "walked_ft": 20,
+     "own_turn": true,
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "kunpeng"
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "limit": "once_per_turn",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "qilin"
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "by": "self",
+     "limit": "once_per_turn",
+     "on": "ally",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "qilin"
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "by": "self",
+     "limit": "once_per_turn",
+     "on": "enemy",
+     "condition": "grappled",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "heavenly_serpent"
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "by": "self",
+     "limit": "once_per_turn",
+     "on": "enemy",
+     "condition": "restrained",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "heavenly_serpent"
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "by": "self",
+     "limit": "once_per_turn",
+     "on": "enemy",
+     "condition": "poisoned",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "heavenly_serpent"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "limit": "once_per_turn",
+     "on": "self",
+     "against": "frightened",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "demon_ancestry"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "limit": "once_per_turn",
+     "on": "self",
+     "against": "charmed",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "demon_ancestry"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "limit": "once_per_turn",
+     "on": "any",
+     "self": "bloodied",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "demon_ancestry"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "limit": "once_per_turn",
+     "on": "enemy",
+     "subject": "pressed_us",
+     "once_group": "lineage_resonance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "demon_ancestry"
     }
    ],
    "activation": {
@@ -93,15 +710,128 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "use_limit": null,
+   "answers": [
+    {
+     "name": "Foxfire Misdirection",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A creature targets you with an attack roll",
+      "trigger_reading": [
+       {
+        "kind": "attacked"
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 1
+       }
+      ]
+     ],
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "attacker",
+       "roll": "triggering_attack",
+       "roll_target": {
+        "kind": "attack"
+       },
+       "on": "the triggering attack roll"
+      }
+     ],
+     "pick": "nine_tailed_fox"
+    },
+    {
+     "name": "Lineage Resistance",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "You take damage of your affinity",
+      "trigger_reading": [
+       {
+        "kind": "damaged",
+        "damage_types": [
+         "$bloodline_affinity"
+        ]
+       }
+      ]
+     },
+     "free": true,
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ],
+     "pick": "force psychic"
+    }
+   ]
   },
   "tianxia.talent.blood.blood_armament": {
    "text_sha256": "743348d4a5906077603a1a76a221e25421415b85ce1c8992f4c7ea3c3f3afbfb",
    "effects": [
     {
      "type": "hp_cost",
-     "amount": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:57"
+     "amount": 1
+    },
+    {
+     "type": "state",
+     "name": "blood_armament",
+     "applies_to": "self",
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     },
+     "label": "Blood Armament"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "melee": true,
+     "subject": "bloodied",
+     "while": "blood_armament",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 4
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         4
+        ],
+        [
+         5,
+         9,
+         1,
+         6
+        ],
+        [
+         10,
+         20,
+         1,
+         8
+        ]
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -132,7 +862,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "hours"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

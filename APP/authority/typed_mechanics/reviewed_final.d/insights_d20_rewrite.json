@@ -2,16 +2,14 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.imperial-officer-s-circulation": {
-   "text_sha256": "bf9bdcbd3b7a734d7b339e8b6acbfe1634f60d5a136d2d94261b983002973322",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed"
    },
-   "effects": [],
-   "options": [],
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -23,9 +21,11 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
+   "text_sha256": "bf9bdcbd3b7a734d7b339e8b6acbfe1634f60d5a136d2d94261b983002973322",
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.legacy-persistent-technique": {
    "text_sha256": "21d2d02453b0e7c43319125eb6a956c494e9504a2e6fdb4ba2eea15876eaf06f",
@@ -54,16 +54,14 @@
    "automation_coverage": "FULL"
   },
   "insight.named-treasure-recall": {
-   "text_sha256": "4c8dcd5d65bdfa9006e009df7a93e757b1bfc88a117e401a3d3da861819d5329",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed"
    },
-   "effects": [],
-   "options": [],
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -75,9 +73,11 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
+   "text_sha256": "4c8dcd5d65bdfa9006e009df7a93e757b1bfc88a117e401a3d3da861819d5329",
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

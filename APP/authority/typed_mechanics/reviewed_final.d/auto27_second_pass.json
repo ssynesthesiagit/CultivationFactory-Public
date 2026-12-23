@@ -1,17 +1,86 @@
 {
  "mechanics": {
   "tianxia.talent.sniper.core_precision_arts#hundred_breath_wait": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Hundred-Breath Wait",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     }
+    },
+    {
+     "type": "condition",
+     "condition": "aimed_line",
+     "applies_to": "self",
+     "duration": "until_end_of_next_turn"
+    },
+    {
+     "type": "state",
+     "name": "hundred_breath_wait",
+     "label": "Hundred-Breath Wait: long range costs you nothing",
+     "applies_to": "self",
+     "duration": "until_end_of_next_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": false,
+     "mark": "Hundred-Breath Wait",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 10
+       },
+       "on_hit_bonus": null,
+       "inherit_damage_type": true,
+       "min_cl": 15
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "melee": false,
+     "mark": "Hundred-Breath Wait",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": "If you spend at least one full round observing a target without attacking it",
+    "economy": "action",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Snipe Shot"
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 600
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -20,20 +89,83 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "text": "One creature you can see"
+   },
    "text_sha256": "44176d3ca399a23cf75d8ea434e4b579a4926f8e06dd8be033f5a81d8877a235",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_SNIPER_STILL_SCOPE_POSTURE": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "self": "sheltered",
+     "effects": [
+      {
+       "type": "state",
+       "name": "still_scope",
+       "label": "Still-Scope Posture: until you move, a hit lets you shift 5 feet and a miss gives your Focus back",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": false,
+     "self": [
+      "still_scope",
+      "unmoved"
+     ],
+     "of": [
+      "TAL_SNIPER_SNIPER_TRAINING"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Still-Scope Posture"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "melee": false,
+     "self": [
+      "still_scope",
+      "unmoved"
+     ],
+     "of": [
+      "TAL_SNIPER_SNIPER_TRAINING"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "If you begin your turn Prone or behind cover and do not move before making a Snipe Shot",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Snipe Shot"
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "range": null,
    "area": null,
@@ -46,7 +178,7 @@
    },
    "target": null,
    "text_sha256": "fb961922f5eb10114010806afc335d652bb91a747d476602b8756cb675a1c764",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  }
 }

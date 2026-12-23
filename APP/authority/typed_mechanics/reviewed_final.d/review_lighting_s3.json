@@ -2,18 +2,43 @@
  "mechanics": {
   "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small": {
    "text_sha256": "fd1d2d194353f9752ea99589a6c931f36268960a50452b7402648cb98c3af1e0",
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire",
+        "radiant"
+       ],
+       "dice": {
+        "count": 8,
+        "sides": 10
+       }
+      },
+      {
+       "type": "stop_movement",
+       "applies_to": "target"
+      }
+     ],
+     "on_success": []
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Overkindled Mark",
+     "applies_to": "target"
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
-     {
-      "kind": "creature_acted",
-      "range_ft": 90,
-      "requires_mark": "*"
-     }
-    ],
+    "trigger_events": null,
     "trigger_qualifiers": {
      "includes_self": false,
      "min_move_ft": 0,
@@ -22,24 +47,177 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
+    },
+    "trigger": null,
+    "trigger_reading": {
+     "kind": "creature_acted",
+     "range_ft": 90,
+     "requires_mark": "Overkindled Mark"
     }
    },
    "cost": [
     [
      {
-      "amount": 9,
-      "amount_formula": null,
-      "resource": "cp"
+      "resource": "cp",
+      "amount": 9
      }
     ]
    ],
-   "use_limit": "once_per_short_rest",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "once": "scene",
+   "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
+   "answers": [
+    {
+     "name": "The Action Cannot Stay Small: double the damage",
+     "activation": {
+      "economy": "reaction",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_reading": {
+       "kind": "creature_hit",
+       "where": {
+        "by": "team",
+        "actor": "marked Kindled Mark",
+        "least": 22
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire",
+        "radiant",
+        "force"
+       ],
+       "formula": "trigger_damage"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Kindled Mark",
+       "applies_to": "ally"
+      }
+     ],
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 9
+       }
+      ]
+     ],
+     "once": "scene",
+     "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     }
+    },
+    {
+     "name": "The Action Cannot Stay Small: 4d10 more damage",
+     "activation": {
+      "economy": "reaction",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_reading": {
+       "kind": "creature_hit",
+       "where": {
+        "by": "team",
+        "actor": "marked Kindled Mark"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire",
+        "radiant",
+        "force"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 10
+       }
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Kindled Mark",
+       "applies_to": "ally"
+      }
+     ],
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 9
+       }
+      ]
+     ],
+     "once": "scene",
+     "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     }
+    },
+    {
+     "name": "The Action Cannot Stay Small: 4d10 more healing",
+     "activation": {
+      "economy": "reaction",
+      "trigger": null,
+      "trigger_events": [
+       {
+        "includes_self": true,
+        "kind": "healed",
+        "requires_mark": "Kindled Mark"
+       }
+      ],
+      "trigger_reading": null
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 9
+       }
+      ]
+     ],
+     "once": "scene",
+     "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "effects": [
+      {
+       "type": "recovery_bonus",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       }
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Kindled Mark",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ]
   }
  }
 }

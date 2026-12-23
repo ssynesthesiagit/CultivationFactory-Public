@@ -4,66 +4,7 @@
   "TRAP_BASE_DART_MECHANISM": {
    "text_sha256": "aa0d0eb167a26bb4057eb1121b4c42ed2b9e2dc704a557bc4183788e18387e94",
    "modifier": null,
-   "effects": [
-    {
-     "type": "zone",
-     "duration": "one_minute",
-     "difficult": false,
-     "obscured": false,
-     "triggers": [
-      {
-       "on": [
-        "enter"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "attack",
-         "attack_kind": "cultivation_ranged",
-         "count": 1,
-         "on_hit": [
-          {
-           "type": "damage",
-           "dice_by_cl": [
-            [
-             1,
-             4,
-             1,
-             6
-            ],
-            [
-             5,
-             10,
-             2,
-             6
-            ],
-            [
-             11,
-             16,
-             3,
-             6
-            ],
-            [
-             17,
-             40,
-             4,
-             6
-            ]
-           ],
-           "formula": "key_ability_modifier",
-           "damage_types": [
-            "PIERCING"
-           ]
-          }
-         ],
-         "on_miss": []
-        }
-       ],
-       "first_entrant": true
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -84,7 +25,7 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -115,7 +56,76 @@
       4
      ]
     ]
-   }
+   },
+   "options": [
+    {
+     "label": "Dart",
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Dart Mechanism",
+       "duration": "one_minute",
+       "difficult": false,
+       "obscured": false,
+       "trap": {
+        "reach_ft": 90
+       },
+       "triggers": [
+        {
+         "on": [
+          "enter"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "cultivation_ranged",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice_by_cl": [
+              [
+               1,
+               4,
+               1,
+               6
+              ],
+              [
+               5,
+               10,
+               2,
+               6
+              ],
+              [
+               11,
+               16,
+               3,
+               6
+              ],
+              [
+               17,
+               40,
+               4,
+               6
+              ]
+             ],
+             "formula": "key_ability_modifier",
+             "damage_types": [
+              "PIERCING"
+             ]
+            }
+           ],
+           "on_miss": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "TRAP_BASE_TRIPWIRE": {
    "text_sha256": "0c80edd52ccc0324393aa256dcdeee0ab0a5acbc19fb86c674c3a3b11bf5adb5",
@@ -123,9 +133,15 @@
    "effects": [
     {
      "type": "zone",
+     "name": "Tripwire",
      "duration": "one_minute",
      "difficult": false,
      "obscured": false,
+     "trap": {
+      "reach_ft": 5,
+      "stays": true,
+      "wary": true
+     },
      "triggers": [
       {
        "on": [
@@ -137,10 +153,12 @@
          "type": "save",
          "ability": "DEX",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "condition",
-           "condition": "prone"
+           "condition": "prone",
+           "applies_to": "target"
           }
          ],
          "on_success": []
@@ -170,7 +188,7 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -209,17 +227,95 @@
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Dart Mechanism",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you set Dart Mechanism"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TRAP_BASE_DART_MECHANISM"
+     ],
+     "options": [
+      {
+       "label": "Aimed Shot",
+       "effects": [
+        {
+         "type": "zone",
+         "name": "Dart Mechanism",
+         "duration": "one_minute",
+         "difficult": false,
+         "obscured": false,
+         "trap": {
+          "reach_ft": 90
+         },
+         "triggers": [
+          {
+           "on": [
+            "enter"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "cultivation_ranged",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice_by_cl": [
+                [
+                 1,
+                 4,
+                 1,
+                 8
+                ],
+                [
+                 5,
+                 10,
+                 2,
+                 8
+                ],
+                [
+                 11,
+                 16,
+                 3,
+                 8
+                ],
+                [
+                 17,
+                 40,
+                 4,
+                 8
+                ]
+               ],
+               "formula": "key_ability_modifier",
+               "damage_types": [
+                "PIERCING"
+               ]
+              }
+             ],
+             "on_miss": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "TAL_TRAP_BLUNT_DART": {
    "text_sha256": "90921734614549b8cd6370cab0efff7dcb38968ed10802107020dc7de2af91db",
@@ -227,10 +323,11 @@
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Dart Mechanism",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "knock foes safely Unconscious at 0 HP"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -238,18 +335,108 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TRAP_BASE_DART_MECHANISM"
+     ],
+     "options": [
+      {
+       "label": "Blunt Dart",
+       "effects": [
+        {
+         "type": "zone",
+         "name": "Dart Mechanism",
+         "duration": "one_minute",
+         "difficult": false,
+         "obscured": false,
+         "trap": {
+          "reach_ft": 90
+         },
+         "triggers": [
+          {
+           "on": [
+            "enter"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "cultivation_ranged",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice_by_cl": [
+                [
+                 1,
+                 4,
+                 1,
+                 10
+                ],
+                [
+                 5,
+                 10,
+                 2,
+                 10
+                ],
+                [
+                 11,
+                 16,
+                 3,
+                 10
+                ],
+                [
+                 17,
+                 40,
+                 4,
+                 10
+                ]
+               ],
+               "formula": "key_ability_modifier",
+               "damage_types": [
+                "BLUDGEONING"
+               ]
+              }
+             ],
+             "on_miss": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#chained_mechanism": {
    "text_sha256": "c77db29ccbfbf577ef1246a7b287bd367933dc65877c5799183cbe424c80eee9",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "trap_triggered",
+     "by": "self",
+     "effects": [
+      {
+       "type": "spring_trap",
+       "within_ft": 30
+      }
+     ],
+     "limit": "once_per_turn"
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When one of your traps triggers"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -265,10 +452,11 @@
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Dart Mechanism",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -276,18 +464,102 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TRAP_BASE_DART_MECHANISM"
+     ],
+     "options": [
+      {
+       "label": "Deadly Dart",
+       "effects": [
+        {
+         "type": "zone",
+         "name": "Dart Mechanism",
+         "duration": "one_minute",
+         "difficult": false,
+         "obscured": false,
+         "trap": {
+          "reach_ft": 90
+         },
+         "triggers": [
+          {
+           "on": [
+            "enter"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "cultivation_ranged",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice_by_cl": [
+                [
+                 1,
+                 4,
+                 1,
+                 10
+                ],
+                [
+                 5,
+                 10,
+                 2,
+                 10
+                ],
+                [
+                 11,
+                 16,
+                 3,
+                 10
+                ],
+                [
+                 17,
+                 40,
+                 4,
+                 10
+                ]
+               ],
+               "formula": "key_ability_modifier",
+               "damage_types": [
+                "PIERCING",
+                "SLASHING"
+               ]
+              }
+             ],
+             "on_miss": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.trap.false_trigger_trigger": {
    "text_sha256": "3f5bddfb2b750d65df5a4e31d8c68a1635a743e243ac1e4361bdee543f91485f",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "rig_trap",
+     "rig": "false_trigger"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "The next time it triggers before expiring"
+    "trigger": null,
+    "button": true,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -295,43 +567,232 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   }
   },
   "tianxia.talent.trap.flash_trap_snare": {
    "text_sha256": "e057be8b9901b86c174b18d5eefc588002a94fc6f401b4d74f9cdb7831ee821d",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "name": "Flash Trap",
+     "duration": "one_minute",
+     "difficult": false,
+     "obscured": false,
+     "trap": {
+      "reach_ft": 5
+     },
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "DEX",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "blinded",
+           "applies_to": "target",
+           "expires_on": "END_OF_HOLDER_NEXT_TURN"
+          }
+         ],
+         "on_success": []
+        },
+        {
+         "type": "extra_targets",
+         "who": "any",
+         "within_ft_of_first": 5,
+         "sight": false,
+         "choose": false,
+         "count": "any",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "DEX",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "blinded",
+             "applies_to": "target",
+             "expires_on": "END_OF_HOLDER_NEXT_TURN"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When triggered"
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "centered_on_self": false,
+    "blocks_by_cl": [
+     [
+      1,
+      4,
+      1
+     ],
+     [
+      5,
+      9,
+      2
+     ],
+     [
+      10,
+      14,
+      3
+     ],
+     [
+      15,
+      40,
+      4
+     ]
+    ]
+   }
   },
   "tianxia.talent.trap.noose_snare": {
    "text_sha256": "e348bfe8453e7514bd24d006fef7d2cfa7bd2ebd5e7ec7e24071f1141e95b6a5",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "name": "Noose",
+     "duration": "one_minute",
+     "difficult": false,
+     "obscured": false,
+     "trap": {
+      "reach_ft": 5
+     },
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "DEX",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "restrained",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "action_escape": {
+            "ability": "STR_OR_DEX",
+            "name": "Noose"
+           },
+           "condition_label": "Noose: Restrained, cannot speak or breathe",
+           "condition_data": {
+            "rule": {
+             "silenced": true
+            }
+           }
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "modifies": "Net",
+    "economy": "action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature triggers the snare"
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "centered_on_self": false,
+    "blocks_by_cl": [
+     [
+      1,
+      4,
+      1
+     ],
+     [
+      5,
+      9,
+      2
+     ],
+     [
+      10,
+      14,
+      3
+     ],
+     [
+      15,
+      40,
+      4
+     ]
+    ]
    }
   },
   "tianxia.talent.trap.razor_wire_snare": {
@@ -361,9 +822,15 @@
       "effects": [
        {
         "type": "zone",
+        "name": "Tripwire",
         "duration": "one_minute",
         "difficult": false,
         "obscured": false,
+        "trap": {
+         "reach_ft": 5,
+         "stays": true,
+         "wary": true
+        },
         "triggers": [
          {
           "on": [
@@ -375,13 +842,16 @@
             "type": "save",
             "ability": "DEX",
             "dc": "technique_save_dc",
+            "applies_to": "target",
             "on_fail": [
              {
               "type": "condition",
-              "condition": "prone"
+              "condition": "prone",
+              "applies_to": "target"
              },
              {
               "type": "damage",
+              "applies_to": "target",
               "dice_by_cl": [
                [
                 1,
@@ -427,13 +897,31 @@
   "tianxia.talent.trap.sneaky_trapper_trap_expert_trapper_s_recovery_reaction": {
    "text_sha256": "77d7d5d81e1b44c77f42c67f5dc2ddf0920293f9dde554de8e7dd585e23a446d",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:core.martial_focus",
+     "flat": 1
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "reaction",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you set a temporary trap while observed"
+    "trigger": "A creature fails its save against your trap or takes damage from it",
+    "trigger_reading": {
+     "kind": "trap_triggered",
+     "where": {
+      "by": "self",
+      "harmed": true,
+      "pool_below": {
+       "resource_id": "resource:core.martial_focus",
+       "than": 1
+      }
+     }
+    }
    },
    "cost": [],
    "duration": {
@@ -441,26 +929,120 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   }
   },
   "tianxia.talent.trap.terrain_trap_snare": {
    "text_sha256": "6b75e5b5af78c3a124473c0fa87a8a35b1ebe6341571e986b9e3a727c89e1e44",
    "modifier": null,
    "effects": [],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When triggered"
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Set it",
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Terrain Trap",
+       "duration": "one_minute",
+       "difficult": false,
+       "obscured": false,
+       "trap": {
+        "reach_ft": 5
+       },
+       "triggers": [
+        {
+         "on": [
+          "enter"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "terrain_patch",
+           "name": "Wire and caltrops",
+           "difficult": "all",
+           "radius_ft": 10,
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "It bursts at once",
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Wire and caltrops",
+       "shape": "sphere",
+       "size_ft": 10,
+       "blocks": 1,
+       "duration": "one_minute",
+       "difficult": "all",
+       "obscured": false
+      }
+     ]
+    }
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "centered_on_self": false,
+    "blocks_by_cl": [
+     [
+      1,
+      4,
+      1
+     ],
+     [
+      5,
+      9,
+      2
+     ],
+     [
+      10,
+      14,
+      3
+     ],
+     [
+      15,
+      40,
+      4
+     ]
+    ]
+   }
   },
   "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trapped_shield": {
    "activation": {
@@ -471,18 +1053,65 @@
     "trigger_reading": {
      "kind": "missed",
      "melee_only": true,
-     "reading": "A creature misses you with a melee attack while you wield the shield"
-    }
+     "where": {
+      "self": "shielded"
+     }
+    },
+    "modifies": null
    },
    "text_sha256": "00c50d3e926d0aef391fa2faca20559f6a9d73dd964be51547473e7ee0b92896",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         10,
+         2,
+         6
+        ],
+        [
+         11,
+         16,
+         3,
+         6
+        ],
+        [
+         17,
+         40,
+         4,
+         6
+        ]
+       ],
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "PIERCING"
+       ]
+      }
+     ],
+     "on_miss": []
+    }
+   ],
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_wielder": {
    "text_sha256": "5ecd7da42ec9d2f1e155a7ffa6f5d22fd206eec051b9398db296f0311840e195",
@@ -493,7 +1122,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you expend Martial Focus to set a trap as an Action"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -520,29 +1150,109 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.trap.net_dart_or_snare": {
    "text_sha256": "d8f183a1722934b6959a9b3164b958191f6fabd829fcbc9c561065aa0fec909b",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "name": "Net",
+     "duration": "one_minute",
+     "difficult": false,
+     "obscured": false,
+     "trap": {
+      "reach_ft": 5
+     },
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "DEX",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "restrained",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "action_escape": {
+            "ability": "STR_OR_DEX",
+            "name": "Net"
+           }
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "modifies": "Dart Mechanism",
+    "economy": "action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "centered_on_self": false,
+    "blocks_by_cl": [
+     [
+      1,
+      4,
+      1
+     ],
+     [
+      5,
+      9,
+      2
+     ],
+     [
+      10,
+      14,
+      3
+     ],
+     [
+      15,
+      40,
+      4
+     ]
+    ]
    }
   },
   "TAL_FLOWERS_CULTIVATE_BLOSSOM": {
    "text_sha256": "6428b26452abbb387e690642b6408d28912faf6791f2491d3930baadf748fa8f",
-   "compiled_by_plugin": true,
+   "compiled_by_plugin": null,
    "modifier": null,
    "effects": [],
    "activation": {
@@ -552,8 +1262,8 @@
     "source": "reviewed_final"
    },
    "range": {
-    "feet": 60,
-    "kind": "feet"
+    "kind": "feet",
+    "feet": 60
    },
    "cost": [],
    "duration": {
@@ -564,7 +1274,72 @@
    "target": {
     "text": "a willing creature, object, or space"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "On a willing creature",
+     "effects": [
+      {
+       "type": "mark",
+       "applies_to": "ally",
+       "mark": "Blossom",
+       "duration": {
+        "kind": "one_hour"
+       }
+      }
+     ]
+    },
+    {
+     "label": "On an unwilling foe",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Blossom",
+         "duration": {
+          "kind": "one_hour"
+         }
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    },
+    {
+     "label": "On a space",
+     "area": {
+      "shape": "sphere",
+      "size_ft": 5,
+      "centered_on_self": false
+     },
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Blossom",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       },
+       "mark": "Blossom",
+       "counts_as": "blossom",
+       "at_once": "pb",
+       "visual": {
+        "material": "flowers"
+       }
+      }
+     ]
+    }
+   ]
   },
   "TAL_FLOWERS_DELAYED_BLOOM": {
    "text_sha256": "c2652242681881b9bf43cedf43ff60748db63ba34d71f1d5882e8a5c974b95e4",
@@ -582,7 +1357,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -618,21 +1393,154 @@
     "source": "model_v2",
     "trigger": "When the Blossom blooms"
    },
-   "cost": [
-    [
-     {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWERS_DELAYED_BLOOM"
+     ],
+     "options": [
+      {
+       "label": "Medicinal Blossom",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "origin_choice",
+         "mark": "Blossom",
+         "reach_ft": 60,
+         "only": true,
+         "uses_up": true
+        },
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Medicinal Blossom used",
+         "duration": {
+          "kind": "until_removed"
+         },
+         "once_per_creature": true
+        },
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ]
+        }
+       ],
+       "range": {
+        "kind": "feet",
+        "feet": 5
+       }
+      }
+     ]
+    },
+    {
+     "of": [
+      "TAL_FLOWERS_CULTIVATE_BLOSSOM"
+     ],
+     "options": [
+      {
+       "label": "Medicinal Blossom, blooming at once",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Medicinal Blossom used",
+         "duration": {
+          "kind": "until_removed"
+         },
+         "once_per_creature": true
+        },
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.flowers.thorned_bloom_conc_1_min_2_cp": {
    "text_sha256": "d2c5c11a3eaf8cf6789539ea062424a2be469f858901690f64b68fdda5cd6ba3",
@@ -739,66 +1647,142 @@
     "size_ft": 10,
     "centered_on_self": false,
     "surface_bound": true
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWERS_DELAYED_BLOOM"
+     ],
+     "options": [
+      {
+       "label": "Thorned Bloom",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "origin_choice",
+         "mark": "Blossom",
+         "reach_ft": 60,
+         "only": true,
+         "uses_up": true
+        },
+        {
+         "type": "zone",
+         "difficult": "all",
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile",
+           "per_round": false,
+           "effects": [
+            {
+             "type": "save",
+             "ability": "dex",
+             "dc": "technique_save_dc",
+             "applies_to": "creatures_in_area",
+             "on_fail": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "piercing"
+               ],
+               "dice": {
+                "count": 3,
+                "sides": 6
+               },
+               "dice_by_cl": [
+                [
+                 1,
+                 4,
+                 3,
+                 6
+                ],
+                [
+                 5,
+                 9,
+                 5,
+                 6
+                ],
+                [
+                 10,
+                 14,
+                 7,
+                 6
+                ],
+                [
+                 15,
+                 20,
+                 9,
+                 6
+                ]
+               ],
+               "flat": 0,
+               "formula": "none",
+               "duration": "instant"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "half_damage"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "name": "Thorned Bloom"
+        }
+       ],
+       "range": {
+        "kind": "self"
+       },
+       "area": {
+        "shape": "sphere",
+        "size_ft": 10,
+        "centered_on_self": true,
+        "surface_bound": true
+       },
+       "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.flowers.exploding_seed_blossom": {
    "text_sha256": "f9bc481d6fc98c905f3c4331b7d87ed5c5ca7e69c32b2407b5d5af1f9060f10e",
    "modifier": null,
    "effects": [
     {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "seed_swelling",
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "piercing",
-        "poison"
-       ],
-       "dice_by_cl": [
-        [
-         1,
-         9,
-         5,
-         6
-        ],
-        [
-         10,
-         14,
-         7,
-         6
-        ],
-        [
-         15,
-         20,
-         9,
-         6
-        ]
-       ],
-       "dice": {
-        "count": 5,
-        "sides": 6
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:68"
-      },
-      {
-       "type": "condition",
-       "condition": "poisoned",
-       "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:68"
+       "type": "state",
+       "name": "seed_ripe",
+       "label": "Exploding Seed: bursts at the end of this turn",
+       "applies_to": "self",
+       "duration": "turn",
+       "ends": [
+        "seed_swelling"
+       ]
       }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target"
-      }
-     ],
-     "applies_to": "creatures_in_area",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:68"
+     ]
     }
    ],
    "activation": {
@@ -830,7 +1814,264 @@
    "range": {
     "kind": "feet",
     "feet": 60
-   }
+   },
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Detonate now",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "piercing",
+          "poison"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           5,
+           6
+          ],
+          [
+           10,
+           14,
+           7,
+           6
+          ],
+          [
+           15,
+           20,
+           9,
+           6
+          ]
+         ],
+         "dice": {
+          "count": 5,
+          "sides": 6
+         }
+        },
+        {
+         "type": "condition",
+         "condition": "poisoned",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ],
+       "applies_to": "creatures_in_area"
+      }
+     ]
+    },
+    {
+     "label": "At the end of your next turn",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "owner_sees": true
+      },
+      {
+       "type": "state",
+       "name": "seed_swelling",
+       "label": "Exploding Seed: swelling",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Exploding Seed bursts",
+     "state": "seed_ripe",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "area": {
+      "shape": "sphere",
+      "size_ft": 15,
+      "centered_on_self": true
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.talent.flowers.exploding_seed_blossom",
+       "only": true
+      },
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "piercing",
+          "poison"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           5,
+           6
+          ],
+          [
+           10,
+           14,
+           7,
+           6
+          ],
+          [
+           15,
+           20,
+           9,
+           6
+          ]
+         ],
+         "dice": {
+          "count": 5,
+          "sides": 6
+         }
+        },
+        {
+         "type": "condition",
+         "condition": "poisoned",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ],
+       "applies_to": "creatures_in_area"
+      },
+      {
+       "type": "state",
+       "name": "seed_burst",
+       "label": "Exploding Seed: burst",
+       "applies_to": "self",
+       "duration": "turn",
+       "ends": [
+        "seed_ripe"
+       ]
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWERS_DELAYED_BLOOM"
+     ],
+     "options": [
+      {
+       "label": "Exploding Seed",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 3
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "origin_choice",
+         "mark": "Blossom",
+         "reach_ft": 60,
+         "only": true,
+         "uses_up": true
+        },
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "poison"
+           ],
+           "dice_by_cl": [
+            [
+             1,
+             9,
+             5,
+             6
+            ],
+            [
+             10,
+             14,
+             7,
+             6
+            ],
+            [
+             15,
+             20,
+             9,
+             6
+            ]
+           ],
+           "dice": {
+            "count": 5,
+            "sides": 6
+           }
+          },
+          {
+           "type": "condition",
+           "condition": "poisoned",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ],
+         "applies_to": "creatures_in_area"
+        }
+       ],
+       "range": {
+        "kind": "self"
+       },
+       "area": {
+        "shape": "sphere",
+        "size_ft": 15,
+        "centered_on_self": true
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.flowers.scented_trace_8_hours_1_cp": {
    "text_sha256": "d001c182e4369cde8f11cb1bd3fddbb45856d8f10124ac9997225a1e0eb39d59",
@@ -862,9 +2103,16 @@
   "tianxia.talent.flowers.spirit_lotus_blossom": {
    "text_sha256": "60dec56e610ad5b8dc1edb29f26d11345fa35d986cc55f7f9100ab127d4a3bb3",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "summon",
+     "applies_to": "self",
+     "duration": "concentration",
+     "group": "spirit_lotus"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
@@ -883,6 +2131,11 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
+   },
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 60
    }
   },
   "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#traveling_garden": {
@@ -909,24 +2162,41 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": {
    "text_sha256": "930ba912667f99a76930e9260134da40006d150ab8bec0fa5afe8ab1f201a37c",
    "modifier": null,
    "effects": [
     {
-     "type": "hold_at_1hp",
-     "applies_to": "ally",
-     "keep": "2*cl",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:108"
+     "type": "on_event",
+     "event": "attacked",
+     "by": "self",
+     "while": "false_death",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "invisible"
+      },
+      {
+       "type": "state",
+       "name": "false_death_over",
+       "label": "Flower of False Death: you attacked and are seen again",
+       "duration": "turn",
+       "applies_to": "self",
+       "ends": [
+        "false_death"
+       ]
+      }
+     ]
     }
    ],
-   "use_limit": "text:once per long rest per creature",
+   "use_limit": null,
    "options": null,
    "activation": {
-    "economy": "reaction",
-    "trigger": "You or a bud-bearing ally within 30 ft drops to 0 HP",
+    "economy": "passive",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type",
     "trigger_reading": [
@@ -939,26 +2209,209 @@
       "kind": "drop_to_zero",
       "reading": "You or a bud-bearing ally within 30 ft drops to 0 HP"
      }
-    ]
+    ],
+    "modifies": null
    },
    "range": null,
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 6,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Flower of False Death",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 6
+       }
+      ]
+     ],
+     "use_limit": "text:once per long rest per creature",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You drop to 0 HP",
+      "trigger_reading": {
+       "kind": "drop_to_zero"
+      }
+     },
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "self",
+       "keep": "2*cl"
+      },
+      {
+       "type": "condition",
+       "condition": "invisible",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "false_death",
+       "label": "Flower of False Death: Invisible until you attack",
+       "duration": "one_minute",
+       "applies_to": "self"
+      },
+      {
+       "type": "creature_passage",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "name": "Flower of False Death (ally)",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 6
+       }
+      ]
+     ],
+     "use_limit": "text:once per long rest per creature",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An ally bearing your Blossom within 30 feet drops to 0 HP",
+      "trigger_reading": {
+       "kind": "ally_drop_to_zero",
+       "range_ft": 30,
+       "requires_mark": "Blossom",
+       "mark_on": "subject"
+      }
+     },
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "ally",
+       "keep": "2*cl"
+      },
+      {
+       "type": "condition",
+       "condition": "invisible",
+       "applies_to": "ally",
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
+       "name": "false_death",
+       "label": "Flower of False Death: Invisible until you attack",
+       "duration": "one_minute",
+       "applies_to": "ally"
+      },
+      {
+       "type": "creature_passage",
+       "applies_to": "ally",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "name": "Corpse-Blooming Flower",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 4
+       }
+      ]
+     ],
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A living creature dies within 60 feet",
+      "trigger_reading": {
+       "kind": "any_drop_to_zero",
+       "range_ft": 60,
+       "any_subject": true
+      }
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "target",
+       "zone_spec": {
+        "name": "Corpse-Blooming Flower",
+        "shape": "sphere",
+        "size_ft": 15,
+        "center": "impact",
+        "placed": true,
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "triggers": [
+         {
+          "on": [
+           "start"
+          ],
+          "who": "ally",
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier"
+           }
+          ],
+          "id": "corpse-blooming flower:0",
+          "name": "Corpse-Blooming Flower"
+         },
+         {
+          "on": [
+           "start"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "save",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+               "count": 4,
+               "sides": 8
+              },
+              "damage_types": [
+               "necrotic",
+               "poison"
+              ]
+             }
+            ],
+            "on_success": [
+             {
+              "type": "half_damage",
+              "applies_to": "target"
+             }
+            ]
+           }
+          ],
+          "id": "corpse-blooming flower:1",
+          "name": "Corpse-Blooming Flower"
+         }
+        ],
+        "visual": {
+         "material": "flowers"
+        }
+       }
+      }
+     ]
+    }
+   ]
   },
   "PUPPETRY_BASE_RAISE_THE_VESSEL": {
    "text_sha256": "05aacfe6c6be6cdd1f7a45a3bda91f8a61e1e4aa5ad608df246ac10b13d7e66e",
@@ -996,7 +2449,204 @@
   "tianxia.talent.puppetry.ironwood_practice_body_vessel": {
    "text_sha256": "d81dc53e8be1a0884f9e8f552bc95ab5d8192caa4b487a68b23d285823fd3b99",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "of": [
+      "PUPPETRY_BASE_RAISE_THE_VESSEL"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Ironwood Practice Body",
+       "count": 1,
+       "options": [
+        {
+         "label": "Guard Body",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "puppet_vessel",
+           "effects": [
+            {
+             "type": "ac_bonus",
+             "applies_to": "target",
+             "flat": 2,
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Running Body",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "puppet_vessel",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": 10,
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Needle Body",
+         "effects": [
+          {
+           "type": "state",
+           "name": "needle_body",
+           "applies_to": "self",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        },
+        {
+         "label": "Heavy Body",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "puppet_vessel",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -5,
+             "duration": "until_removed"
+            },
+            {
+             "type": "advantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "save",
+              "against": [
+               "forced_movement"
+              ]
+             },
+             "on": "saves against forced movement",
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Tool Body",
+         "effects": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_free",
+     "by": "self",
+     "of": [
+      "PUPPETRY_BASE_RAISE_THE_VESSEL"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Ironwood Practice Body",
+       "count": 1,
+       "options": [
+        {
+         "label": "Guard Body",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "puppet_vessel",
+           "effects": [
+            {
+             "type": "ac_bonus",
+             "applies_to": "target",
+             "flat": 2,
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Running Body",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "puppet_vessel",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": 10,
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Needle Body",
+         "effects": [
+          {
+           "type": "state",
+           "name": "needle_body",
+           "applies_to": "self",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        },
+        {
+         "label": "Heavy Body",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "puppet_vessel",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -5,
+             "duration": "until_removed"
+            },
+            {
+             "type": "advantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "save",
+              "against": [
+               "forced_movement"
+              ]
+             },
+             "on": "saves against forced movement",
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Tool Body",
+         "effects": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -1008,7 +2658,98 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Puppet Strike: Needle Body",
+     "state": "needle_body",
+     "economy": "action",
+     "range": {
+      "kind": "feet",
+      "feet": 10
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "target": {
+      "text": "One creature within 10 feet of your active puppet vessel"
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "piercing"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Tension Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         },
+         "origin": "structure"
+        }
+       ],
+       "on_miss": [],
+       "origin": "model_v2"
+      },
+      {
+       "type": "origin_choice",
+       "summon": "puppet_vessel",
+       "only": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#multi_vessel_control": {
    "text_sha256": "627d2bcca4bab77b5d6ac174ebd279be80addfcb06950e326dffec1ed56ef6b1",
@@ -1045,7 +2786,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#substitute_harm_body": {
    "text_sha256": "bd14403fbf770df51483010bd73acc586c31dc05df23c1c282c5322f7a3ff866",
@@ -1136,19 +2878,11 @@
    "text_sha256": "49be8fe9a529461ec6fb75f8f95876804a0f59db39fa093fccac67d8d8472775",
    "modifier": null,
    "effects": [],
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 3,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": null,
    "options": null,
    "activation": {
-    "economy": "reaction",
-    "trigger": "When a creature you can see targets you with an attack or harmful effect",
+    "economy": "passive",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
     "trigger_reading": [
@@ -1160,7 +2894,8 @@
       "kind": "technique_targets",
       "requires_sight": true
      }
-    ]
+    ],
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -1171,7 +2906,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_ILLUSION_CREATE_FIGMENT": {
    "text_sha256": "082bcb0a2ff367cdad69bebce323e5a36f2d42cc92c00c308e0c35c76595cca3",
@@ -1223,7 +2958,8 @@
     "amount": 10,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.illusion.sensory_aura_tactical_illusions#control_figment": {
    "text_sha256": "c683d22c06f9853080a392d8e44bee25f71a2bd32430680c23233e6c4e15d274",
@@ -1256,12 +2992,158 @@
    },
    "target": {
     "text": "One figment you can perceive"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.illusion.potent_phantasm_phantasm": {
    "text_sha256": "128fc10eae1a1da515e3d127d52003ea762aaf014cb598ef9df737f7cb84698d",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "shape_spec": {
+      "zone": "TAL_ILLUSION_CREATE_FIGMENT",
+      "triggers": [
+       {
+        "id": "tianxia.talent.illusion.potent_phantasm_phantasm",
+        "name": "Potent Phantasm",
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "int",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "psychic"
+            ],
+            "dice": {
+             "count": 4,
+             "sides": 6
+            },
+            "dice_by_cl": [
+             [
+              5,
+              9,
+              4,
+              6
+             ],
+             [
+              10,
+              14,
+              6,
+              6
+             ],
+             [
+              15,
+              20,
+              8,
+              6
+             ]
+            ]
+           },
+           {
+            "type": "mark",
+            "mark": "False Premise",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "zone",
+     "shape_spec": {
+      "zone": "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp",
+      "triggers": [
+       {
+        "id": "tianxia.talent.illusion.potent_phantasm_phantasm",
+        "name": "Potent Phantasm",
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "int",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "psychic"
+            ],
+            "dice": {
+             "count": 4,
+             "sides": 6
+            },
+            "dice_by_cl": [
+             [
+              5,
+              9,
+              4,
+              6
+             ],
+             [
+              10,
+              14,
+              6,
+              6
+             ],
+             [
+              15,
+              20,
+              8,
+              6
+             ]
+            ]
+           },
+           {
+            "type": "mark",
+            "mark": "False Premise",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -1271,8 +3153,8 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "Varies"
+      "resource": "cp",
+      "amount": 3
      }
     ]
    ],
@@ -1280,7 +3162,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "TAL_ILLUSION_MISDIRECTION_RESPONSES": {
    "text_sha256": "c56d25f338bbcdaf0bb599a43b1c33c7699108398a924424ec2e8cc06372e91f",
@@ -1385,10 +3268,11 @@
    "modifier": null,
    "effects": [],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "modifies": null
    },
    "range": {
     "feet": 30,
@@ -1407,12 +3291,452 @@
     "amount": 8,
     "concentration": false,
     "kind": "hours"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "area": {
+    "shape": "sphere",
+    "size_ft": 15
+   },
+   "options": [
+    {
+     "label": "Forward Stance",
+     "effects": [
+      {
+       "type": "state",
+       "name": "banner_forward",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Forward Stance",
+       "ends": [
+        "banner_guarded",
+        "banner_steady",
+        "banner_signal"
+       ]
+      },
+      {
+       "type": "state",
+       "name": "command_banner",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Command Banner"
+      },
+      {
+       "type": "zone",
+       "inside": [
+        {
+         "id": "forward",
+         "who": "ally",
+         "name": "Forward Stance",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 5
+          }
+         ],
+         "while": "banner_forward"
+        },
+        {
+         "id": "steady",
+         "who": "ally",
+         "name": "Steady Stance",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened",
+            "prone"
+           ]
+          }
+         },
+         "while": "banner_steady"
+        },
+        {
+         "id": "signal",
+         "who": "ally",
+         "name": "Clear Signal Stance",
+         "rule": {
+          "check_bonus": {
+           "perception": 1
+          }
+         },
+         "while": "banner_signal"
+        }
+       ],
+       "at_once": 1,
+       "name": "Command Banner"
+      }
+     ]
+    },
+    {
+     "label": "Guarded Stance",
+     "effects": [
+      {
+       "type": "state",
+       "name": "banner_guarded",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Guarded Stance",
+       "ends": [
+        "banner_forward",
+        "banner_steady",
+        "banner_signal"
+       ]
+      },
+      {
+       "type": "state",
+       "name": "command_banner",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Command Banner"
+      },
+      {
+       "type": "zone",
+       "inside": [
+        {
+         "id": "forward",
+         "who": "ally",
+         "name": "Forward Stance",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 5
+          }
+         ],
+         "while": "banner_forward"
+        },
+        {
+         "id": "steady",
+         "who": "ally",
+         "name": "Steady Stance",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened",
+            "prone"
+           ]
+          }
+         },
+         "while": "banner_steady"
+        },
+        {
+         "id": "signal",
+         "who": "ally",
+         "name": "Clear Signal Stance",
+         "rule": {
+          "check_bonus": {
+           "perception": 1
+          }
+         },
+         "while": "banner_signal"
+        }
+       ],
+       "at_once": 1,
+       "name": "Command Banner"
+      }
+     ]
+    },
+    {
+     "label": "Steady Stance",
+     "effects": [
+      {
+       "type": "state",
+       "name": "banner_steady",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Steady Stance",
+       "ends": [
+        "banner_forward",
+        "banner_guarded",
+        "banner_signal"
+       ]
+      },
+      {
+       "type": "state",
+       "name": "command_banner",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Command Banner"
+      },
+      {
+       "type": "zone",
+       "inside": [
+        {
+         "id": "forward",
+         "who": "ally",
+         "name": "Forward Stance",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 5
+          }
+         ],
+         "while": "banner_forward"
+        },
+        {
+         "id": "steady",
+         "who": "ally",
+         "name": "Steady Stance",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened",
+            "prone"
+           ]
+          }
+         },
+         "while": "banner_steady"
+        },
+        {
+         "id": "signal",
+         "who": "ally",
+         "name": "Clear Signal Stance",
+         "rule": {
+          "check_bonus": {
+           "perception": 1
+          }
+         },
+         "while": "banner_signal"
+        }
+       ],
+       "at_once": 1,
+       "name": "Command Banner"
+      }
+     ]
+    },
+    {
+     "label": "Clear Signal Stance",
+     "effects": [
+      {
+       "type": "state",
+       "name": "banner_signal",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Clear Signal Stance",
+       "ends": [
+        "banner_forward",
+        "banner_guarded",
+        "banner_steady"
+       ]
+      },
+      {
+       "type": "state",
+       "name": "command_banner",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Command Banner"
+      },
+      {
+       "type": "zone",
+       "inside": [
+        {
+         "id": "forward",
+         "who": "ally",
+         "name": "Forward Stance",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 5
+          }
+         ],
+         "while": "banner_forward"
+        },
+        {
+         "id": "steady",
+         "who": "ally",
+         "name": "Steady Stance",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened",
+            "prone"
+           ]
+          }
+         },
+         "while": "banner_steady"
+        },
+        {
+         "id": "signal",
+         "who": "ally",
+         "name": "Clear Signal Stance",
+         "rule": {
+          "check_bonus": {
+           "perception": 1
+          }
+         },
+         "while": "banner_signal"
+        }
+       ],
+       "at_once": 1,
+       "name": "Command Banner"
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Change Banner Stance: Forward Stance",
+     "state": "command_banner",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "state",
+       "name": "banner_forward",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Forward Stance",
+       "ends": [
+        "banner_guarded",
+        "banner_steady",
+        "banner_signal"
+       ]
+      }
+     ],
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     }
+    },
+    {
+     "name": "Change Banner Stance: Guarded Stance",
+     "state": "command_banner",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "state",
+       "name": "banner_guarded",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Guarded Stance",
+       "ends": [
+        "banner_forward",
+        "banner_steady",
+        "banner_signal"
+       ]
+      }
+     ],
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     }
+    },
+    {
+     "name": "Change Banner Stance: Steady Stance",
+     "state": "command_banner",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "state",
+       "name": "banner_steady",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Steady Stance",
+       "ends": [
+        "banner_forward",
+        "banner_guarded",
+        "banner_signal"
+       ]
+      }
+     ],
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     }
+    },
+    {
+     "name": "Change Banner Stance: Clear Signal Stance",
+     "state": "command_banner",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "state",
+       "name": "banner_signal",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "label": "Clear Signal Stance",
+       "ends": [
+        "banner_forward",
+        "banner_guarded",
+        "banner_steady"
+       ]
+      }
+     ],
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.banner_cultivator.feature.rally_the_line": {
    "text_sha256": "d72ce23b2ec12b52605eb2ba49e25315bfadb1a03db7434b35bcc6f38fdcdfeb",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": "any",
+     "range_ft": 20,
+     "sight": false,
+     "choose": false,
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb+key_ability_modifier"
+      },
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true,
+       "optional": true
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -1434,12 +3758,99 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.banner_cultivator.feature.advancing_standard": {
    "text_sha256": "cc8122b64a9880e7124987760d05fd60758bc1d0f54492702a2409858926b413",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "ally",
+     "on": "enemy",
+     "by_within_ft": 20,
+     "limit": "once_per_turn",
+     "once_group": "formation_maneuver",
+     "while": "advancing_standard",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Formation Maneuver",
+       "count": 1,
+       "options": [
+        {
+         "label": "Push it 5 feet",
+         "effects": [
+          {
+           "type": "if_size_at_most",
+           "larger": 1,
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "It takes no Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Move the ally 5 feet",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "who": "ally",
+           "exclude_self": true,
+           "range_ft": 20,
+           "effects": [
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "no_opportunity_attacks": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Give the ally Temporary Hit Points",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "who": "ally",
+           "exclude_self": true,
+           "range_ft": 20,
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -1483,6 +3894,13 @@
          ]
         }
        ]
+      },
+      {
+       "type": "state",
+       "name": "advancing_standard",
+       "label": "Advancing Standard",
+       "applies_to": "self",
+       "duration": "one_minute"
       }
      ]
     },
@@ -1524,6 +3942,13 @@
          }
         }
        ]
+      },
+      {
+       "type": "state",
+       "name": "advancing_standard",
+       "label": "Advancing Standard",
+       "applies_to": "self",
+       "duration": "one_minute"
       }
      ]
     }
@@ -1562,9 +3987,7 @@
        "type": "movement",
        "applies_to": "target",
        "distance_ft": 10,
-       "choose_subject_destination": true,
-       "no_opportunity_attacks": true,
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2312"
+       "no_opportunity_attacks": true
       }
      ]
     },
@@ -1574,17 +3997,12 @@
       {
        "type": "advantage",
        "applies_to": "target",
+       "on": "attack rolls",
+       "duration": "until_end_of_turn",
        "roll_target": {
         "kind": "attack",
-        "next": true,
-        "preview": {
-         "kind": "attack",
-         "group": "its next attack"
-        }
-       },
-       "on": "its next attack",
-       "expires_on": "END_OF_CURRENT_TURN",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2312"
+        "next": true
+       }
       }
      ]
     },
@@ -1594,19 +4012,13 @@
       {
        "type": "advantage",
        "applies_to": "target",
+       "on": "saving throws",
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
        "roll_target": {
         "kind": "save",
-        "next": true,
-        "against": [],
-        "abilities": [],
-        "preview": {
-         "kind": "save",
-         "group": "its next saving throw"
-        }
-       },
-       "on": "its next saving throw",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2312"
+        "next": true
+       }
       }
      ]
     },
@@ -1616,8 +4028,41 @@
       {
        "type": "remove_condition",
        "condition": "prone",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "label": "Remember Courage",
+     "effects": [
+      {
+       "type": "end_effect",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2312"
+       "conditions": [
+        "frightened"
+       ],
+       "select": "hostile",
+       "choose_instance": true,
+       "by_cl_gap": [
+        [
+         0,
+         "end"
+        ]
+       ],
+       "else_save": true
+      }
+     ]
+    },
+    {
+     "label": "Shift the Standard",
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.subpath.qi.banner_cultivator.feature.raise_the_standard",
+       "distance_ft": 20,
+       "choice": "raise_the_standard",
+       "label": "Move your Command Banner"
       }
      ]
     }
@@ -1669,7 +4114,8 @@
           "prone",
           "forced_movement"
          ]
-        }
+        },
+        "ignore_difficult": true
        },
        "modifiers": [
         {
@@ -1681,6 +4127,62 @@
          "field": "armor_class",
          "operation": "ADD",
          "value": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "imperial_standard",
+     "label": "Imperial Standard of Heaven",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "while": "imperial_standard",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 2,
+       "who": "ally",
+       "range_ft": 40,
+       "allow_decline": true,
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "ally",
+     "by_within_ft": 40,
+     "on": "enemy",
+     "limit": "once_per_round",
+     "while": "imperial_standard",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "ally",
+       "range_ft": 40,
+       "exclude_self": true,
+       "allow_decline": true,
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "no_opportunity_attacks": true
         }
        ]
       }
@@ -1741,13 +4243,27 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.space.safe_return_mark_bonus_action_1_min_1_cp": {
    "text_sha256": "2c480ecf05f0a954fd285dddc4c02f7dff3ec5f2a9a96587f505e48e01a57ce9",
-   "compiled_by_plugin": true,
+   "compiled_by_plugin": null,
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "name": "Safe Return Mark",
+     "at_once": 1,
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "safe_return_mark",
+     "label": "Safe Return Mark",
+     "applies_to": "self",
+     "duration": "one_minute"
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -1772,7 +4288,44 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "centered_on_self": true
+   },
+   "while_active": [
+    {
+     "state": "safe_return_mark",
+     "name": "Fold Step to your Safe Return Mark",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 120,
+       "where": "safe return mark"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.safe_return_mark"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.puppetry.sovereign_marionette_arts#heaven_s_spare_body": {
    "text_sha256": "fc030ec5099eecd22faf60a2c979479847e9702381f4819e084e71473abcf7b0",
@@ -1782,6 +4335,20 @@
      "type": "hold_at_1hp",
      "applies_to": "self",
      "keep": 1
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "flat": 25
+    },
+    {
+     "type": "swap_places",
+     "summon": "puppet_vessel"
+    },
+    {
+     "type": "on_summon",
+     "summon": "puppet_vessel",
+     "ends": true
     }
    ],
    "cost": [
@@ -1795,20 +4362,27 @@
    ],
    "use_limit": "once_per_long_rest",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "When you would be reduced to 0 Hit Points while you have an active puppet vessel within control range",
     "requirement": null,
     "source": "model_v2",
     "trigger_reading": {
-     "kind": "drop_to_zero"
-    }
+     "kind": "drop_to_zero",
+     "where": {
+      "near_summon": {
+       "summon": "puppet_vessel"
+      }
+     }
+    },
+    "modifies": null,
+    "trigger_events": null
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.core_rigging_arts#interlocking_lattice": {
    "text_sha256": "e427ab4a8a7433bd00c7a6c82fb302fbcbc4f3a6abe3a27618c569b310a1f67e",
@@ -1819,7 +4393,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "disarming one trap"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {

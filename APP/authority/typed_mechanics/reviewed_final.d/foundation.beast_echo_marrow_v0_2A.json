@@ -21,7 +21,8 @@
    },
    "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
-    "economy": "bonus_action"
+    "economy": "bonus_action",
+    "button": true
    },
    "effects": [
     {
@@ -48,6 +49,23 @@
        "type": "temp_hp",
        "applies_to": "self",
        "formula": "cl"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true,
+     "limit": "once_per_turn",
+     "while": "Beast-Echo Marrow State",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Beast-Echo Marrow State"
       }
      ]
     }
@@ -194,7 +212,7 @@
   "foundation.beast_echo_marrow_v0_2A.safe_beast_digestion": {
    "text_sha256": "9d6af8d4a45a1c5b9d9e2e6f7532c7bdacf33673e590fd163e3a933f0e6c6df4",
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "special",
     "requirement": null,
@@ -257,7 +275,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "foundation.beast_echo_marrow_v0_2A.companion_echo": {
    "text_sha256": "0e5fc311a4c1c1f72c650abeb0eabea0e3e81036d8cf91943c5e813fe0cd2ade",

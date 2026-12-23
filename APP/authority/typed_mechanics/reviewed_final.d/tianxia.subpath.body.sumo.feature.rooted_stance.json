@@ -7,8 +7,7 @@
     {
      "type": "stance",
      "name": "Rooted Stance",
-     "rounds": 100,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:275"
+     "rounds": 100
     },
     {
      "roll_target": {
@@ -28,8 +27,41 @@
      "type": "advantage",
      "applies_to": "self",
      "on": "saving throws against Grapples, Shoves, forced movement, and being knocked Prone",
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:275"
+     "duration": "special"
+    },
+    {
+     "type": "state",
+     "name": "rooted_stance",
+     "label": "Rooted Stance",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "ends_if_unconscious": true,
+     "rule": {
+      "escape_checks": "ADVANTAGE",
+      "teleport_save": "ADVANTAGE"
+     },
+     "passive_traits": [
+      {
+       "kind": "effective_size",
+       "steps": 1,
+       "roles": [
+        "act",
+        "resist"
+       ],
+       "purposes": [
+        "forced",
+        "shove",
+        "grapple",
+        "prone",
+        "carrying"
+       ]
+      },
+      {
+       "kind": "forced_movement_reduction",
+       "distance_ft": 5
+      }
+     ],
+     "expires_on": "END_OF_SCENE"
     }
    ],
    "activation": {
@@ -43,7 +75,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

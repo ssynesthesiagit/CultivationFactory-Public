@@ -211,14 +211,9 @@ def record_scene_opposition(engine, subject, other, opposition):
 # Moved from the former ext charm module (ENGINFINAL3); the text below is that module's docstring, verbatim.
 """What a Charmed, Captivated or otherwise "barred" creature may not do, and what ends it early (rider lane 3, 2026-09-29).
 
-The owner's Beauty text (Aspect Compendium, "Charmed", "Captivated", "Charm Immunity and Beauty"): "A creature Charmed by you cannot willingly
-attack you while the condition lasts ... Beauty charms are fragile. Unless a talent says otherwise, a Beauty charm ends early if you or your
-allies damage the Charmed creature or force it to make a saving throw that deals damage." "A Captivated creature is not fully Charmed. Instead,
-until the effect ends: it has Disadvantage on Wisdom (Perception) checks to notice creatures other than you; it cannot make Opportunity Attacks
-against creatures other than you; the first time on each of its turns that it targets a creature other than you with an attack or hostile action,
-it must make a Wisdom saving throw ... Captivated ends early if you become Hidden from the creature, if the creature can no longer perceive you, or
-if you or your allies damage it." The engine already barred attacks on one's charmer; Captivated's rules and the additional Beauty
-restrictions/early endings were still GM work.
+The Bible's Beauty text (Core Beauty Rules): a Charmed creature cannot willingly attack you, and damaging it lets it repeat its Wisdom save.
+A Captivated creature has Disadvantage on Perception checks to notice anyone other than you, cannot make Opportunity Attacks against anyone other
+than you, and takes Psychic damage the first time each turn it targets anyone other than you.
 
 A condition (or the ``creature_bar`` effect's own condition) carries a ``bar`` in its data, put there by the effect that imposed it
 (``condition_data`` on a ``condition`` row, typed_executor.block_condition); the creature that imposed it is the condition's source ("you").
@@ -227,69 +222,39 @@ A condition (or the ``creature_bar`` effect's own condition) carries a ``bar`` i
                     "any": may not make attacks at all ("cannot willingly make attacks")
   damaging_saves    with attack "any": nor an ability that forces a saving throw that deals damage
   unless            lifts an additional ban: "harmed_since_turn" -- it or one of its allies was damaged since the end of its last turn
-  fragile           ends the condition when damaged: "source" (by the source), "source_side" (by the source or one of the source's allies), "any" (by anyone)
+  fragile           ends the condition when damaged: "source" (by the source), "source_side" (by the source or one of the source's allies), "any" (by
+                    anyone); "repeat": it repeats its save instead, whoever damages it
   penalty           {"mode": "DISADVANTAGE", "vs": "others", "first": "turn" | "once"}: Disadvantage on its attack rolls against every creature but the
                     source -- all of them, the first each of its turns ("turn"), or only the first before the condition ends ("once")
-  captivated        true: Disadvantage on its Wisdom (Perception) checks to search for a hidden creature other than the source, no Opportunity Attacks against
-                    anyone but the source, and the condition ends when it can no longer perceive the source (movement/condition events and turn start)
-                    (the hostile-action save/retargeting remains a GM rider in the locked declaration engine)
+  captivated        true (every Captivated carries it, ``captivate``): Disadvantage on its Perception checks to search for a hidden creature other than
+                    the source, no Opportunity Attacks against anyone but the source, and ``toll``, the dice of Psychic damage it takes the first
+                    time each turn it targets anyone else
   repeat_on_ally_harm  repeats its original save when the source's side damages its ally (Tears Like Pearls)
   immune_on_save    grants immunity to this source ability after a successful repeated save (Beauty That Ends War)
+  joins_side       true: the creature fights on the source's side, as one of its Beast Allies, until the condition ends
   one_activity     only move OR Action OR Bonus Action on its turn (Overwhelmed by Splendor)
-  declare_save     {"ability", "dc", "vs", "perception", "on_success", "immune_until", "passes", "resists"}: the printed
-                    "the first time on each of its turns that it declares a hostile action, it must make a Wisdom
-                    saving throw" (AUTO52). See "the declaration save" below.
-  retaliate        {"damage", "damage_type", "vs", "first"}: the printed "the first time on each of its turns that it
-                    damages a creature other than you, it takes <damage> <damage_type> damage" (AUTO52, Beauty That
-                    Judges). See "the judged wound" below.
+  declare_save     {"ability", "dc", "vs", "perception", "on_success", "immune_until", "passes", "resists", "remedy"}: the first
+                    time each turn it targets you with an attack it saves or loses that attack; ``remedy`` "new_target":
+                    or aims it at someone else. See "the declaration save" below.
+  retaliate        {"damage" and/or "dice": [count, sides], "damage_type", "vs", "first", "no_reaction"}: what it takes when it damages a
+                    creature other than you ("vs": "any": anyone at all), each time or the first time a turn; "no_reaction": it also
+                    loses its Reaction. See "the judged wound" below.
 
-THE DECLARATION SAVE (AUTO52, 2026-10-05).  Owner's Beauty text: Captivated (Key Terms, and every Beauty talent that
-Captivates) "the first time on each of its turns that it targets a creature other than you with an attack or hostile
-action, it must make a Wisdom saving throw ... on failure it must choose you if legal, choose a legal non-hostile
-action, or lose that attack or hostile action"; Beauty Beyond Form "The first time on each of its turns that it targets
-one of your allies with an attack or damaging effect, it must repeat the saving throw. On a failure, it loses that
-attack or damaging effect. On a success, it acts normally and the Charmed condition ends"; Awe Before Violence "the
-first time on each creature's turn that a creature that can perceive you targets you with an attack, it must make a
-Wisdom saving throw ... On a successful save, it can attack you normally and is immune to this talent until the start of
-its next turn" and "A creature that succeeds on three saving throws against this talent during the same scene becomes
-immune to your Awe Before Violence for 24 hours".
+THE DECLARATION SAVE.  A bar's ``declare_save`` keys, all optional: ``ability`` (default "wis"), ``dc`` (the applier's
+Cultivation Save DC; rows omit it and ``declare_dc`` below stamps the caster's own onto the bar when the condition lands, as
+``repeat_save`` does), ``vs`` ("others", the default, for a creature other than the applier; "source" for the applier itself),
+``perception`` (the attacker must be able to perceive the applier when it declares), ``on_success`` ("end_condition" ends the
+bar), ``immune_until`` ("start_of_source_next_turn"), ``resists`` (the ability name immunity is keyed to, when it differs from
+the bar's own source) and ``passes`` (how many successful declarations make the attacker immune).  Which side carries the bar
+decides where it is read: a ``vs: "others"`` bar is that creature's own rule about what it declares and is read only when it is
+the attacker; a ``vs: "source"`` bar (Awe Before Violence's self aura) is a rule about the creature being attacked and is read
+only on the defender.  ``turn_flags`` are the once-each-turn clock.
 
-A bar's ``declare_save`` keys, all optional: ``ability`` (default "wis"), ``dc`` (the applier's Cultivation Save DC;
-rows omit it and ``declare_dc`` below stamps the caster's own onto the bar when the condition lands, as ``repeat_save``
-does), ``vs`` ("others", the default, for a creature other than the applier; "source" for the applier itself),
-``perception`` (the attacker must be able to perceive the applier when it declares), ``on_success``
-("end_condition" ends the bar, Beauty Beyond Form), ``immune_until`` ("start_of_source_next_turn"),
-``resists`` (the ability name immunity is keyed to, when it differs from the bar's own source) and ``passes`` (how
-many successful declarations make the attacker immune for a night, the printed three).  Which side carries the bar
-decides where it is read: a ``vs: "others"`` bar (Captivated, Charmed) is that creature's own rule about what it
-declares and is read only when it is the attacker; a ``vs: "source"`` bar (Awe Before Violence's self aura) is a rule
-about the creature being attacked and is read only on the defender.  ``remedy`` is the printed failure consequence and
-is the only key that differs between rules: ``"choose"`` (Captivated -- "on failure it must choose you if legal, choose a
-legal non-hostile action, or lose that attack or hostile action") makes the creature decide; a bar with no ``remedy``
-keeps the bare loss its own text prints (Beauty Beyond Form -- "On a failure, it loses that attack or damaging effect"),
-which is also what every saved fight and every row written before this key existed gets.  ``turn_flags`` are the
-printed once-each-turn clock, so no stored state is added for it.
-
-The printed save is asked at the attack's *declaration* -- the engine's ``retarget_attack`` checkpoint, reached by
-native, typed and opportunity attacks alike -- because the Captivated consequence "it must choose you if legal"
-changes who the attack hits, and only this checkpoint can change a target before the die is rolled.
-A failure whose remedy is ``redirect`` really re-aims the attack at the applier (the engine records
-ATTACK_RETARGETED and rolls against it); a failure whose remedy is ``lost`` records that in the clock and the
-``before_attack`` answer turns this one attack into the documented ``{"force_miss": True}`` miss -- no die or Armor
-Class is touched -- and returns None, so a defender's own printed redirection is still answered for that attack.
-"Choose you if legal" is offered only when the engine's own recipient query and its own redirected-
-target test both accept the applier, so a returned target is one the resolver will take rather than one it rejects.
-
-The answer settles what the attacker may declare and nothing more. The attack then faces the creature the answer names,
-and an ally of that creature may still become its target instead. The recorded loss is spent on the attack whose save
-failed, whoever that attack ends up facing.
-
-The third printed consequence, "choose a legal non-hostile action", is NOT offered: the engine has no seam that cancels
-a declared attack and hands the creature a replacement action, so offering it would spend the attack and promise
-something that does not happen.  It stays a lock-round rider until that general seam exists; the plug-in records this in
-its report rather than in a log line a player could believe.  The printed rule says nothing about the creature's
-*later* declarations, so nothing else leaves the menu.  Default-inert: a bar without ``declare_save`` gets no answer,
-and a fight saved before this change carries no such bar.
+The save is asked at the attack's declaration -- the engine's ``retarget_attack`` checkpoint, reached by native, typed and
+opportunity attacks alike -- because only this checkpoint can change a target before the die is rolled.  With ``remedy``
+"new_target" a failure aims the attack at another creature it can legally reach (its player picks which); with none in reach, or
+without the remedy, the ``before_attack`` answer turns this one attack into the documented ``{"force_miss": True}`` miss.  The
+loss is spent on the attack whose save failed, whoever that attack ends up facing.
 
 THE JUDGED WOUND (AUTO52).  Beauty That Judges: "While judged, the first time on each of its turns that it damages a
 creature other than you, it takes Psychic damage equal to your Proficiency Bonus + your key ability modifier".  A bar's
@@ -403,17 +368,6 @@ def opportunity(engine: Any, reactor: Any, mover: Any) -> bool | None:
     return None
 
 
-def beauty_reaction(engine: Any, reactor: Any, other: Any, row: dict[str, Any]) -> bool | None:
-    # Generic reactions have their own save interpreter; block_save's skip_if_immune is not on that path.
-    if "BEAUTY_BASE_TURN_THE_BLADE_ASIDE" in str(row.get("feature_id") or "") and any(
-            effect.get("skip_if_immune") == "charmed" for effect in row.get("effects") or []):
-        from .typed_executor import condition_immune
-
-        if condition_immune(engine, other, "charmed"):
-            return False
-    return None
-
-
 def penalty(ctx: Any, target: Any) -> str | None:
     for instance_id, held, bar in bars(ctx.actor):
         rule = bar.get("penalty")
@@ -494,7 +448,28 @@ def _save_immunity(engine: Any, holder: Any, source: str) -> None:
                 data={"ability": source_ability(engine, source), "mode": "immune", "label": "Immune to Beauty That Ends War"})
 
 
+def _side_follows(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    """A creature under a "joins_side" bar changes sides as the bar begins and returns as it ends."""
+    instance_id = kwargs["payload"].get("instance_id")
+    for holder in [engine.state.actors[key] for key in kwargs.get("target_ids") or () if key in engine.state.actors]:
+        held = holder.conditions.get(instance_id)
+        if event_type == "CONDITION_APPLIED":
+            side = engine.state.actors[held.source_actor_id].team_id if held and any(
+                bar.get("joins_side") for key, _, bar in bars(holder) if key == instance_id) else None
+        else:
+            side = next((event.payload["previous_team_id"] for event in engine.events
+                         if event.event_type == "ACTOR_SIDE_CHANGED" and event.payload.get("instance_id") == instance_id), None)
+        if side and side != holder.team_id:
+            previous, holder.team_id = holder.team_id, side
+            engine._append_event("ACTOR_SIDE_CHANGED", SOURCE, actor_id=holder.entity_id,
+                                 payload={"team_id": side, "previous_team_id": previous, "instance_id": instance_id,
+                                          "log": f"{holder.display_name} now fights on {team_label(engine, side, exclude=holder.entity_id)}."})
+            engine._check_victory()
+
+
 def after_event(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
+    if event_type in ("CONDITION_APPLIED", "CONDITION_REMOVED"):
+        _side_follows(engine, event_type, kwargs)
     if event_type == "DAMAGE_COMMITTED":
         payload = kwargs.get("payload") or {}
         if _damage(payload) <= 0:
@@ -505,7 +480,9 @@ def after_event(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
             for instance_id, held, bar in list(bars(holder)) if holder is not None else ():
                 fragile = bar.get("fragile")
                 source = engine.state.actors.get(held.source_actor_id)
-                if fragile == "any" or (fragile == "source" and damager is not None and damager.entity_id == held.source_actor_id) or (
+                if fragile == "repeat":
+                    _repeat(engine, holder, instance_id, held)
+                elif fragile == "any" or (fragile == "source" and damager is not None and damager.entity_id == held.source_actor_id) or (
                         fragile == "source_side" and damager is not None and source is not None and damager.team_id == source.team_id):
                     _drop(engine, holder, instance_id, held, "bar.damaged")
         targets = [engine.state.actors[t] for t in kwargs.get("target_ids") or () if t in engine.state.actors]
@@ -517,6 +494,8 @@ def after_event(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
                 if bar.get("repeat_on_ally_harm") and damager is not None and damager.team_id == source.team_id and any(
                         t.team_id == holder.team_id and t.entity_id != holder.entity_id for t in targets):
                     _repeat(engine, holder, iid, held)
+    elif event_type == "INTENT_ACCEPTED":
+        _toll(engine, engine.state.actors.get(kwargs.get("actor_id") or ""), set(kwargs.get("target_ids") or ()))
     elif event_type == "ATTACK_ROLLED":
         attacker = engine.state.actors.get(kwargs.get("actor_id") or "")
         for instance_id, held, bar in list(bars(attacker)) if attacker is not None else ():
@@ -534,34 +513,27 @@ def after_event(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
             # need this event fallback; do not duplicate the active effect.
             if rolled is not None and not active_save_pending(engine, rolled.source_definition_id, holder.entity_id):
                 _save_immunity(engine, holder, rolled.source_definition_id)
-    if event_type in ("MOVEMENT_COMMITTED", "CONDITION_APPLIED", "CONDITION_REMOVED"):
-        for holder in list(engine.state.actors.values()):
-            _clear_unseen(engine, holder)
 
 
-def turn_start(engine: Any, actor: Any) -> None:
-    _clear_unseen(engine, actor)
+def _toll(engine: Any, holder: Any, targets: set[str]) -> None:
+    """A Captivated creature that targets anyone but its captor (or itself) pays for it, once a turn."""
+    for instance_id, held, bar in list(bars(holder)) if holder is not None else ():
+        paid = f"captivated:{held.source_actor_id}"
+        if not bar.get("toll") or not targets - {held.source_actor_id, holder.entity_id} or holder.turn_flags.get(paid):
+            continue
+        holder.turn_flags[paid] = True
+        _wound(engine, holder, {"dice": bar["toll"]}, held)
 
 
-def _clear_unseen(engine: Any, actor: Any) -> None:
-    from . import stealth
+def captivate(ctx: Any, effect: dict[str, Any]) -> dict[str, Any]:
+    """What every Captivated carries: the bar itself, with the dice of whoever captivates (rules/typed_conditions.json)."""
+    from .typed_executor import rules
 
-    for instance_id, held, bar in list(bars(actor)):
-        source = engine.state.actors.get(held.source_actor_id)
-        if bar.get("captivated") and (source is None or not source.active or source is not actor and (
-                stealth.hidden(source) is not None or not source_perceived(engine, actor, source, held))):
-            _drop(engine, actor, instance_id, held, "bar.unseen")  # "if you become Hidden from the creature, or it can no longer perceive you"
-
-
-def source_perceived(engine: Any, holder: Any, source: Any, condition: Any) -> bool:
-    """Live source perception for condition upkeep; unclaimed rows keep sight.
-
-    Ability providers may supply another printed perception channel. This does
-    not bypass a condition's independent Hidden, damage or duration endings.
-    """
-    from . import stealth
-
-    return stealth.sees(engine, holder, source)
+    if effect.get("condition") != "captivated":
+        return {}
+    level = int(ctx.numbers.get("cl") or 1)
+    dice = next(row[2:] for row in rules()["conditions"]["captivated"]["toll_by_cl"] if row[0] <= level <= row[1])
+    return {"bar": {"captivated": True, "toll": dice, **((effect.get("condition_data") or {}).get("bar") or {})}}
 
 
 # --------------------------------------------------------------------------------------------------------- the declaration save
@@ -666,113 +638,28 @@ def declare_dc(ctx: Any, subject: Any, effect: dict[str, Any]) -> dict[str, Any]
                                                "resists": str(rule.get("resists") or ctx.typed.get("source") or ctx.source)}}}}
 
 
-def bar_choice_owner(engine: Any, actor: Any, condition: Any) -> bool | None:
-    """A creature carrying a choice-bearing bar owns that decision, so the table asks it (checklist 9).
-
-    The service enrols a manually controlled creature only when some general ownership hook says the decision
-    belongs to it (``gate5_service._ask_reactors`` -> ``condition_choice_owner``). This condition *creates* the
-    decision -- the printed Captivated save hands the creature the choice -- so it is the owner, whether or not
-    the character has an unrelated Ask-me row, a setup task or a choice reactor. Only a bar that actually asks
-    owns anything: a loss-only bar has no decision, so it stays out (None, the default-inert answer), and an AI
-    bearer still answers automatically.
-    """
-    bar = (getattr(condition, "data", None) or {}).get("bar")
-    if not isinstance(bar, dict):
-        return None
-    rule = bar.get(DECLARE)
-    if isinstance(rule, dict) and not _loss_only(rule):
-        return True
-    return None
-
-
-def _loss_only(rule: dict[str, Any]) -> bool:
-    """Whether this bar's own printed failure only loses the attack or damaging effect.
-
-    Captivated's failure is a choice the creature makes ("it must choose you if legal, choose a legal
-    non-hostile action, or lose that attack or hostile action"), so only a bar that says so in typed data
-    (``remedy: "choose"``) asks. Every other bar keeps the bare loss its own text prints -- Beauty Beyond Form's
-    "On a failure, it loses that attack or damaging effect" -- and so does every bar written or saved before the
-    key existed. A rule never inherits a choice it does not print.
-    """
-    return str(rule.get("remedy") or "").lower() != "choose"
-
-
-def _applier(engine: Any, attacker: Any, held: Any, attack: str | None, action: Any,
-             reach: int | None = None) -> Any | None:
-    """The applier when the engine would accept this very attack aimed at it, else None (the printed "if legal").
-
-    Two engine tests, both the resolver's own: the recipient query (``attack_declaration.can_target``) for "may
-    this attack target that creature at all", and the acceptance test ``attack_declaration.declare`` applies to a
-    redirected target (an active creature that is not the attacker, in sight, inside this attack's reach, measured
-    the way the resolver measures it). Returning None rather than a target the resolver would reject keeps a
-    printed "if legal" honest and keeps a fight from raising on an answer it gave itself.
-    """
-    from .attack_declaration import can_target
-    from .attack_declaration import legal_target
-
-    applier = engine.state.actors.get(held.source_actor_id)
-    if applier is None or not attack:
-        return None
-    if not legal_target(engine, attacker, applier, reach):
-        return None
-    if reach is not None and engine._effect_distance(attacker, applier) > int(reach):
-        return None
-    if not can_target(engine, attacker, applier, attack, action=action, range_ft=reach):
-        return None
-    return applier
-
-
-def _ask_remedy(engine: Any, attacker: Any, defender: Any, held: Any, intent: Any, label: str,
-                attack: str | None, action: Any, applier: Any) -> str:
-    """Which printed consequence a failed Captivated save gets: ``redirect`` (aim it at the applier) or ``lost``.
-
-    Both are outcomes that really happen, which is why only these two are offered. ``redirect`` re-aims this very
-    attack through the shared redirection provider, so the engine rolls it against the applier; ``lost`` makes
-    this one attack a documented forced miss. The third printed consequence, "choose a legal non-hostile
-    action", would need a seam that cancels a declared attack and hands the creature a replacement action --
-    the engine has none, so it is withheld rather than promised (lock-round rider, see the module docstring).
-
-    A player-owned creature decides (checklist 9). An AI one takes the printed first legal option and never
-    pauses the fight, so a fight without a provider still runs.
-    """
+def _new_target(engine: Any, attacker: Any, defender: Any, held: Any, intent: Any, label: str, attack: str | None,
+                reach: int | None) -> Any | None:
+    """Another enemy this very attack could be aimed at, by the resolver's own tests; the attacker's player picks among several."""
+    from .attack_declaration import can_target, legal_target
     from .choice_checkpoints import dynamic_choice
 
-    if applier is None or intent is None or not hasattr(engine, "_gate4_reaction_cache"):
-        return "redirect" if applier is not None else "lost"
-    if attacker.entity_id not in (getattr(engine, "typed_ask_reactors", ()) or ()):
-        return "redirect"          # an AI creature takes the printed first legal option
-    options = ["redirect", "lost"]
-    # The table derives the question's action and its feature name from this metadata (combat/tabletop_service.py),
-    # so the prompt names the attack being replaced, the charm that caused the save, and the creature it was aimed at.
-    attack_name = getattr(action, "display_name", "") or ""
-    aimed_at = getattr(defender, "display_name", "") or ""
-    context = {"actor_id": attacker.entity_id,
-               "action_actor_id": attacker.entity_id,
-               "target_id": defender.entity_id if defender is not None else None,
-               "affected_id": defender.entity_id if defender is not None else None,
-               "ability": label, "name": label,
-               "action_name": attack_name.split("+")[0].split(":")[0].strip(),
-               "declaration_remedy_options": options,
-               "labels": {"redirect": f"Aim {attack_name or 'this attack'} at {applier.display_name} instead",
-                          "lost": f"Lose {attack_name or 'this attack'}: it misses, whatever it rolls"},
-               # This question is asked of the creature that owns the choice, so "you" would mean the wrong
-               # creature: the attack must be aimed at the charmer (applier), not at the reader.
-               "prompt": f"{label}: {attacker.display_name} fails the Wisdom saving throw. It must aim "
-                         f"{attack_name or 'that attack'} at {applier.display_name}"
-                         + (f" instead of attacking {aimed_at}" if aimed_at else "")
-                         + ", or lose that attack."}
-    checkpoint = f"TYPED:{label} declaration@{engine.state.event_sequence}:{attacker.entity_id}"
-    _, decision = dynamic_choice(engine, intent, checkpoint, attacker.entity_id,
-                                 f"choice:{held.source_definition_id}.declaration", context,
-                                 spec_override={"option_ids": options, "minimum_selections": 1,
-                                                "maximum_selections": 1, "allow_decline": False,
-                                                "automatic_use": True,
-                                                "preferred_option_ids": ("redirect",)})
-    if decision is not None and decision.selection != "DECLINE" and decision.option_ids:
-        chosen = str(decision.option_ids[0])
-        if chosen in options:
-            return chosen
-    return "redirect"
+    action = engine.action_catalog.get(attack) if attack else None
+    others = [other for other in engine.state.actors.values()
+              if other is not defender and relation(engine, attacker, other) == ENEMY and legal_target(engine, attacker, other, reach)
+              and attack and can_target(engine, attacker, other, attack, action=action, range_ft=reach)]
+    others.sort(key=lambda other: (engine._effect_distance(attacker, other), other.entity_id))
+    if len(others) < 2 or intent is None or attacker.entity_id not in (getattr(engine, "typed_ask_reactors", ()) or ()):
+        return others[0] if others else None
+    options = [other.entity_id for other in others]
+    context = {"actor_id": attacker.entity_id, "action_actor_id": attacker.entity_id, "target_id": defender.entity_id,
+               "ability": label, "name": label, "labels": {other.entity_id: f"Attack {other.display_name} instead" for other in others},
+               "prompt": f"{label}: {attacker.display_name} fails the Wisdom saving throw and must aim that attack at someone else."}
+    _, decision = dynamic_choice(engine, intent, f"TYPED:{label} declaration@{engine.state.event_sequence}:{attacker.entity_id}",
+                                 attacker.entity_id, f"choice:{held.source_definition_id}.declaration", context,
+                                 spec_override={"option_ids": options, "minimum_selections": 1, "maximum_selections": 1,
+                                                "allow_decline": False, "automatic_use": True, "preferred_option_ids": (options[0],)})
+    return engine.state.actors[decision.option_ids[0]] if decision is not None and decision.option_ids else others[0]
 
 
 def _outcome_key(source_id: Any, index: Any) -> str:
@@ -807,25 +694,20 @@ def declaration_redirect(engine: Any, attacker: Any, defender: Any, intent: Any,
         attacker.turn_flags[_flag(instance_id)] = "asking"
         label = _ability_name(engine, held)
         if _roll(engine, attacker, held, rule):
-            action = engine.action_catalog.get(attack) if attack else None
-            applier = None if _loss_only(rule) else _applier(engine, attacker, held, attack, action, reach)
-            remedy = _ask_remedy(engine, attacker, defender, held, intent, label, attack, action, applier)
-            attacker.turn_flags[_flag(instance_id)] = f"{remedy}@{key}"
-            if remedy != "redirect":
-                attacker.turn_flags[_pending(instance_id)] = key
-            if remedy == "redirect":
+            other = _new_target(engine, attacker, defender, held, intent, label, attack, reach) if rule.get("remedy") == "new_target" else None
+            attacker.turn_flags[_flag(instance_id)] = f"{'new_target' if other else 'lost'}@{key}"
+            if other is not None:
                 engine._append_event("PASSIVE_TRIGGERED", held.source_definition_id, actor_id=attacker.entity_id,
                                      target_ids=(defender.entity_id,),
-                                     payload={"declaration_save": True, "target_id": held.source_actor_id,
-                                              "remedy": remedy,
+                                     payload={"declaration_save": True, "target_id": other.entity_id, "remedy": "new_target",
                                               "log": f"{label}: {attacker.display_name} fails the saving throw and "
-                                                     f"must aim that attack at {applier.display_name} instead of "
-                                                     f"attacking {defender.display_name}."})
-                return {"source_id": held.source_definition_id, "target_id": applier.entity_id, "cover_bonus": 0}
+                                                     f"aims that attack at {other.display_name} instead of {defender.display_name}."})
+                return {"source_id": held.source_definition_id, "target_id": other.entity_id, "cover_bonus": 0}
+            attacker.turn_flags[_pending(instance_id)] = key
             engine._append_event("PASSIVE_TRIGGERED", held.source_definition_id, actor_id=attacker.entity_id,
                                  target_ids=(defender.entity_id,),
                                  payload={"declaration_save": True, "target_id": held.source_actor_id,
-                                          "remedy": remedy,
+                                          "remedy": "lost",
                                           "log": f"{label}: {attacker.display_name} fails the saving throw and loses "
                                                  f"that attack against {defender.display_name}."})
             return None
@@ -894,6 +776,15 @@ def declare(engine: Any, attacker: Any, defender: Any, intent: Any, context: dic
 def _wound(engine: Any, attacker: Any, rule: dict[str, Any], held: Any) -> None:
     """The printed "it takes <damage> <damage_type> damage", as ordinary damage from the caster's own ability."""
     amount = int(rule.get("damage") or 0)
+    if rule.get("dice"):
+        from .gate2_runtime_models import DiceSpec
+
+        count, sides = rule["dice"]
+        roll = engine.roller.roll(DiceSpec(count=count, sides=sides, modifier=0), actor_id=held.source_actor_id, reason="BAR_WOUND")
+        engine._record_roll(roll)
+        amount += roll.total
+    if rule.get("no_reaction"):
+        attacker.reaction_available = False
     if amount <= 0 or not attacker.active:
         return
     kind = str(rule.get("damage_type") or "PSYCHIC").upper()
@@ -908,7 +799,7 @@ def judged(ctx: Any, target: Any, amount: int) -> None:
     damager = ctx.actor
     for instance_id, held, bar in bars(damager):
         rule = bar.get("retaliate")
-        if not isinstance(rule, dict) or target is None or target.entity_id == held.source_actor_id:
+        if not isinstance(rule, dict) or target is None or (target.entity_id == held.source_actor_id and rule.get("vs") != "any"):
             continue
         if damager.turn_flags.get(_flag(instance_id)) and str(rule.get("first") or "turn") == "turn":
             continue  # "the first time on each of its turns"

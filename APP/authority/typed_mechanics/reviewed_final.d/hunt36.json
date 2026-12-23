@@ -47,26 +47,35 @@
        ],
        [
         17,
-        20,
+        40,
         4,
         6
        ]
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
       "on_hit_bonus": null,
       "type": "extra_damage"
      },
      {
       "ability": "con",
       "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
       "on_fail": [
        {
-        "applies_to": "target",
+        "type": "condition",
         "condition": "hollowed",
-        "duration": "until_start_of_your_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
-        "type": "condition"
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "harmful": true,
+        "modifiers": [
+         "damage_resistance"
+        ],
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "suppress",
+        "until": "actor_start"
        }
       ],
       "on_success": [],
@@ -117,7 +126,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

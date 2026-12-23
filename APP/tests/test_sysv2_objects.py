@@ -420,17 +420,17 @@ def test_heaven_piercing_flame_lance_hits_every_object_in_its_line_for_double():
 
 def test_resonant_shatter_can_be_aimed_at_a_door_between_you_and_the_foe_and_adds_a_die_against_it():
     bundle = build("tianxia.aspect.sound", ["tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility"])
-    assert {"Resonant Shatter", "Resonant Shatter (at an object)"} <= names(bundle)
+    assert {"Resonant Shatter: 30-foot line", "Resonant Shatter: 30-foot line (at an object)"} <= names(bundle)
     engine = fight(bundle, objects=[{"id": 1, "kind": "door", "x": 6, "y": 6, "hp": 999}, {"id": 2, "kind": "statue", "x": 8, "y": 6, "hp": 999}],
                    foe=(11, 6))
     # The door blocks creature delivery. Main permits empty-area aims, while
     # the object-target sibling can aim directly at the blocking door.
-    assert all(not c.metadata.get("hostiles_in_area") for _,c in candidates(engine, "Resonant Shatter"))
-    aims = {(c.destination.x, c.destination.y) for _, c in candidates(engine, "Resonant Shatter (at an object)")}
+    assert all(not c.metadata.get("hostiles_in_area") for _,c in candidates(engine, "Resonant Shatter: 30-foot line"))
+    aims = {(c.destination.x, c.destination.y) for _, c in candidates(engine, "Resonant Shatter: 30-foot line (at an object)")}
     assert (6, 6) in aims and not any(y > 12 for _x, y in aims)
     assert not any(pos == (3, 1) for pos in aims)  # a square whose line reaches nothing is not offered
     rolls_before = len(engine.rolls)
-    events = use(engine, "Resonant Shatter (at an object)", at=(6, 6))
+    events = use(engine, "Resonant Shatter: 30-foot line (at an object)", at=(6, 6))
     taken = lost(engine, "object:map.1", events)
     assert taken > 0 and taken == damage_dice(engine, rolls_before)  # its dice plus one more die of the same size: the door is a structure
     assert not lost(engine, "object:map.2", events)  # the statue stands behind the door: the door stops the line
@@ -543,10 +543,10 @@ def test_heaven_piercing_ray_may_be_aimed_at_an_object():
     # stays a rider (no form spreads strikes one per distinct target).
     bundle = build("tianxia.aspect.destruction",
                    ["TAL_DESTRUCTION_DESTRUCTIVE_BLAST", "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray"])
-    assert "Heaven-Piercing Ray (at an object)" in names(bundle), sorted(names(bundle))
+    assert "Heaven-Piercing Ray: One ray (at an object)" in names(bundle), sorted(names(bundle))
     engine = fight(bundle, objects=[{"id": 1, "kind": "door", "x": 6, "y": 6, "hp": 999}])
     force_d20(engine, 13, 19)
-    events = use(engine, "Heaven-Piercing Ray (at an object)", "object:map.1")
+    events = use(engine, "Heaven-Piercing Ray: One ray (at an object)", "object:map.1")
     assert any(event.event_type == "ATTACK_ROLLED" and event.payload.get("object_id") == "object:map.1" for event in events)
     assert lost(engine, "object:map.1", events) > 0
 

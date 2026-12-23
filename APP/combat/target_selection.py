@@ -4,7 +4,7 @@ Shared by ``extra_targets`` (combat/ext/extra_targets.py) and the save recipient
 pick in typed_executor._default_subject (block_save). A row names a filter with
 data keys instead of a per-ability effect type:
 
-  who                 relation to the user: "hostile", "ally", "self" or "any"
+  who                 relation to the user: "hostile", "ally", "self", "servant" or "any"
                       (default "any"). The same key zone/aura recipient rules already use.
   requires_mark       a mark the user placed that the creature must bear
                       ("*" = any mark of the user's). Same key as target data.
@@ -49,6 +49,8 @@ def _matches_relation(actor: Any, other: Any, who: str) -> bool:
         return other is actor or other.entity_id == actor.entity_id
     if who == "ally":
         return other.team_id == actor.team_id
+    if who == "servant":  # a creature the user summoned
+        return (other.summon or {}).get("owner") == actor.entity_id
     if who == "hostile":
         return other.team_id != actor.team_id
     raise ValueError(f"unknown who: {who!r}")

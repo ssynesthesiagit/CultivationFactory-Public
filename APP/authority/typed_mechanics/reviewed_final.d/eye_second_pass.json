@@ -6,14 +6,16 @@
    "mechanic_id": "tianxia.talent.the_hidden_eye.lurker_reaction_expend_focus",
    "text_sha256": "495d69a78d08eca59dcfacaa26dae7f706fe217a5a412e26ea9bd505656e0340",
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "trigger": null,
-    "requirement": null
+    "requirement": null,
+    "modifies": null,
+    "trigger_reading": null
    },
-   "compiled_by_plugin": true,
+   "compiled_by_plugin": null,
    "effects": [],
    "cost": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "duration": {
     "amount": null,
     "concentration": false,
@@ -31,7 +33,7 @@
    },
    "effects": [],
    "cost": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "duration": {
     "amount": null,
     "concentration": false,

@@ -8,7 +8,10 @@ Stage 2 acquisition contract; it never extracts mechanics from rules prose.
 from __future__ import annotations
 
 from copy import deepcopy
+from pathlib import Path
 from typing import Any
+
+from rule_files import rule_json
 
 
 ABILITY_NAME_TO_ID = {
@@ -19,6 +22,11 @@ ABILITY_NAME_TO_ID = {
     "wisdom": "WIS",
     "charisma": "CHA",
 }
+
+
+def insight_resources() -> dict[str, list[dict[str, Any]]]:
+    """What an Insight adds to a Path's pool ("increase your maximum Qi by 2 x PB"), once for each time it was taken."""
+    return rule_json(Path(__file__).resolve().parents[1] / "rules/insight_resources.json")
 
 
 def _ability_ids(raw: dict[str, Any]) -> list[str]:

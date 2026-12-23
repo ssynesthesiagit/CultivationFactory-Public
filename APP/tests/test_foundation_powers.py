@@ -35,10 +35,14 @@ def cast(f, name):
 
 
 def rolls(f, die, who=ME, ability="CON", again=None, **kw):
-    """``who`` rolls ``die`` on a save the foe forces (DC 15); returns the settled roll."""
+    """``who`` rolls ``die`` on a save the foe's action forces (DC 15); returns the settled roll."""
     f.e.state.current_actor_id = FOE
     script(f.e, [die, again or die])
-    return force_save(f.e, who, ability, dc=15, typed=True, **kw).payload
+    f.e._active_intent = f._intent(FOE, who)
+    try:
+        return force_save(f.e, who, ability, dc=15, typed=True, **kw).payload
+    finally:
+        f.e._active_intent = None
 
 
 def hurt(f, who, amount, kind):
@@ -48,7 +52,9 @@ def hurt(f, who, amount, kind):
     intent = ActionIntent(intent_id="i-fa", decision_id="d-fa", candidate_id="c-fa", state_version=f.e.state.state_version,
                           actor_id=FOE, target_ids=(who,))
     ctx = typed_executor.Context(f.e, f.e.state.actors[FOE], action, intent, {"numbers": {"pb": 4}}, [target], target, {})
+    f.e._active_intent = intent
     typed_executor.BLOCKS["damage"](ctx, {"type": "damage", "applies_to": "target", "flat": amount, "damage_types": [kind]})
+    f.e._active_intent = None
 
 
 @pytest.mark.parametrize("stage", ["Awakened", "Refined"])
@@ -556,7 +562,7 @@ def _cast(f, name, target=FOE):
     ready(f.e)
     script(f.e, [15] * 8)
     f.me.resources["resource:core.qi"] = 30
-    use(f.e, next(c.display_name for c in f.e.legal_candidates() if name in c.display_name), target)
+    use(f.e, min((c.display_name for c in f.e.legal_candidates() if name in c.display_name), key=len), target)  # the plain button, no paid extra
 
 
 def _zap(f, kind, who=ME, amount=24):
@@ -582,7 +588,7 @@ def test_furnace_heart(monkeypatch):
     _cast(f, "Scorching")
     dealt = sum(x.payload["hp_damage"] for x in f.e.events if x.event_type == "DAMAGE_COMMITTED" and x.actor_id == ME) - before
     rays = sum(x.payload["total"] for x in f.e.events if x.event_type == "DAMAGE_ROLLED" and x.actor_id == ME) - rolled
-    assert dealt - rays == 4 + 4 + 4  # Venting Strike, Heart-Cauldron, Battle Furnace while Bloodied
+    assert dealt - rays == 2 + 4 + 4 + 4  # the key modifier on one ray, Venting Strike, Heart-Cauldron, Battle Furnace while Bloodied
 
 
 def test_mud_lotus(monkeypatch):
@@ -662,7 +668,7 @@ def test_beast_echo():
     f.me_hits()
     assert (f.pool(), f.me.temporary_hp) == (1, 4)  # a hit with an ally close; Predator Answer
     f.next_round()
-    assert _dealt(f) == 4  # Pack-Marrow Strike
+    assert _dealt(f) == 8  # Pack-Marrow Strike, and Pack Marrow: hit last round too
     f.next_round()
     f.me.resources[f._pool()] = 1
     assert (_zap(f, "SLASHING", ALLY), f.pool()) == (24 - 10, 0)  # Marrow Pack Guard with Companion Echo

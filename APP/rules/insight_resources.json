@@ -1,0 +1,23 @@
+{
+ "insight.expanded-dantian": [
+  {
+   "resource_id": "resource:core.qi",
+   "formula": {
+    "schema_version": "TianxiaFoundry.SafeFormula.v1",
+    "formula_id": "insight.expanded-dantian.resource-delta.v1",
+    "root": {
+     "op": "multiply",
+     "terms": [
+      {
+       "op": "constant",
+       "value": 2
+      },
+      {
+       "op": "pb"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

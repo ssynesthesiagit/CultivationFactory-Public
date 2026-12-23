@@ -83,6 +83,7 @@ def dreamweaver_environment(catalog_environment):
         "tianxia.path.spirit_awakening",
         "tianxia.tradition.spirit.dreamweaver",
         "WIS",
+        legacy_request=True,  # its Refinement roll fails for some projects; not what these tests are about
     )
 
 

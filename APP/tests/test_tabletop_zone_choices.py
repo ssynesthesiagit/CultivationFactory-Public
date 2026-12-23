@@ -35,30 +35,29 @@ def test_explicit_player_shape_and_augment_both_survive_in_zone(monkeypatch):
     assert zone.trigger_profile["augments"] == ["Directional Darkness"]
 
 
-def test_disorienting_darkness_shape_carries_enter_traverse_leave_save(monkeypatch):
-    # ENGPUSH286: Disorienting Darkness prints its Intelligence save for the first movement on a turn
-    # entering, leaving or moving through the area, so its compiled shape carries all three moments
-    # instead of the compiler deriving enter only. The 1d8 direction stays a GM rider on the failed save.
+def test_disorienting_darkness_shape_saves_on_moving_in_and_through(monkeypatch):
+    # Disorienting Darkness asks for its save on the first movement in or through the area: "traverse" is any move
+    # that starts inside, leaving included. A failed save sends the rest of the move in a random direction.
     from tests import darkness_fight_support as darkness
 
     sheet = darkness._sheet()
-    sheet["aspects_and_talents"]["learned_talent_record_ids"].append("tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness")
+    sheet["aspects_and_talents"]["learned_talent_record_ids"].append("tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#disorienting_darkness")
     monkeypatch.setattr(darkness, "_sheet", lambda: sheet)
     engine = _fight()
     engine.typed_control_modes = {ME: "MANUAL"}
-    _do(engine, "Shape Darkness: Creeping Lethargy & Disorienting Darkness")
+    _do(engine, "Shape Darkness: Disorienting Darkness")
     _do(engine, "Darkness", at=(7, 6))
     zone = next(z for z in engine.state.zones.values() if z.active)
-    assert zone.trigger_profile["talents"] == ["Creeping Lethargy & Disorienting Darkness"]
+    assert zone.trigger_profile["talents"] == ["Disorienting Darkness"]
     trigger = next(t for t in zone.trigger_profile["triggers"]
-                   if t.get("id") == "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness")
-    assert set(trigger["on"]) == {"enter", "traverse", "leave"}
+                   if t.get("id") == "disorienting_darkness")
+    assert set(trigger["on"]) == {"enter", "traverse"}
     save = trigger["effects"][0]
     assert save["type"] == "save" and save["ability"] == "int" and save["dc"] == "technique_save_dc"
-    assert [row["type"] for row in save["on_fail"]] == ["rider"]
+    assert [row["type"] for row in save["on_fail"]] == ["forced_movement", "stop_movement"]
     # The sheet line the player reads must use plain words for the moments, never the engine's "traverse".
     chosen = next(action for action in engine.action_catalog.values()
-                  if (action.parameters or {}).get("shape_talents") == ["tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness"])
+                  if (action.parameters or {}).get("shape_talents") == ["tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#disorienting_darkness"])
     summary = chosen.parameters["shape_summary"]
     assert "traverse" not in summary
-    assert summary.startswith("Enter or move through or leave:")
+    assert summary.startswith("Enter or move through:")

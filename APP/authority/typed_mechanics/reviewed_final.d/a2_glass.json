@@ -11,8 +11,7 @@
      "damage_types": [
       "slashing"
      ],
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:102"
+     "duration": "special"
     },
     {
      "roll_target": {
@@ -37,7 +36,6 @@
      "distance_ft": 0,
      "on": "saving throws against being Blinded",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:102",
      "origin": "model_v2"
     }
    ],
@@ -62,7 +60,59 @@
    },
    "target": null,
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Shatter the Outer Shell",
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_qualifiers": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "drop_to_zero"
+       }
+      ]
+     },
+     "free": true,
+     "use_limit": "once_per_short_rest",
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "self",
+       "keep": "2*cl"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "range_ft": 5,
+       "choose": false,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "slashing"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.glass.living_pane_sutra_spell_line_crack#critical_cracks": {
    "text_sha256": "de67afb7b0ceaccfb9650870b0505b8043db4982b602310ef57d74ba826caa71",
@@ -121,41 +171,89 @@
     {
      "type": "spend_mark",
      "mark": "Faultline Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:103"
+     "applies_to": "target"
     },
     {
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "psychic",
-        "slashing"
-       ],
-       "dice": {
-        "count": 4,
-        "sides": 8
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:103"
+       "type": "choose_effects",
+       "name": "Spell-Line Crack",
+       "count": 1,
+       "options": [
+        {
+         "label": "Its damage falls by 3d8 + Proficiency Bonus",
+         "effects": [
+          {
+           "type": "pending_technique_result",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "It takes 4d8 Psychic or Slashing damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "damage_types": [
+            "psychic",
+            "slashing"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "An ally saves against it with Advantage",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "count": 1,
+           "range_ft": 60,
+           "sight": false,
+           "requires_state": [
+            "caught"
+           ],
+           "effects": [
+            {
+             "type": "pending_technique_result",
+             "applies_to": "target",
+             "shelters": true,
+             "save_mode": "ADVANTAGE"
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ],
-     "on_success": [],
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:103"
+     "on_success": []
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A creature within 60 feet bearing your Faultline Mark casts or spends CP",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
      {
       "kind": "technique_used",
       "range_ft": 60,
@@ -176,9 +274,9 @@
     "concentration": false
    },
    "target": null,
-   "min_cp_cost": 1,
+   "min_cp_cost": null,
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

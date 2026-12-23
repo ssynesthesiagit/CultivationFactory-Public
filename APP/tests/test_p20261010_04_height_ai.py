@@ -352,6 +352,21 @@ def test_height_projection_does_not_credit_shots_through_blocked_paths(monkeypat
     _commit(service, session, choice, tmp_path)
 
 
+def test_no_square_beside_an_enemy_reads_as_out_of_its_reach(monkeypatch, tmp_path):
+    # Only 64 squares get the exact assessment; the rest claimed "no threat", so fliers hopped beside a foe all turn.
+    service, session = _fight(tmp_path)
+    def prepare(engine):
+        _grant(engine)
+        foe = engine.state.actors[FOE].position
+        _place(engine, ME, Position(x=foe.x + 1, y=foe.y, z=0))
+    service, session = _prepare(monkeypatch, tmp_path, session, prepare)
+    context, _choice, _candidate = _choose(service, session)
+    landings = [c.metadata["flight_tactics"]["destination"] for c in context.legal_candidates if c.kind == "MOVE" and c.destination]
+    beside = [row for row in landings if row["distances_ft"].get(FOE) == 5]
+    assert len(landings) > 64 and beside
+    assert all(FOE in row["melee_threat_ids"] for row in beside)
+
+
 def test_large_enemy_threat_uses_occupied_height_instead_of_anchor_distance(monkeypatch, tmp_path):
     from combat.dynamic_size import apply_growth
     service, session = _fight(tmp_path)

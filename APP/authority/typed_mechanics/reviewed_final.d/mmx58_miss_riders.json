@@ -93,7 +93,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:52",
      "origin": "model_v2",
      "flat_by_cl": [
       [
@@ -109,19 +108,23 @@
      ]
     },
     {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:52",
-     "origin": "model",
-     "only_if_miss": true
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "to": "actor",
+     "answered_with": [
+      "tianxia.talent.weapons.weapon_guard_reaction_when_hit_in_melee"
+     ],
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Weapon Guard"
+      }
+     ]
     }
    ],
    "activation": {
@@ -140,7 +143,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

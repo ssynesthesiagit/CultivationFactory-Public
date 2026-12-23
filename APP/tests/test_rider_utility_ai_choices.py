@@ -43,7 +43,7 @@ FOE = "actor:factory.foe"
 POISON_MIDS = ["tianxia.talent.poison.bitter_trace"]
 #: A talisman crafter. "Binding Talisman" deals no damage: a failed save Restrains, a made
 #: save cuts Speed by 10 feet, so the published hint is all that puts it above a punch.
-BINDING_MIDS = ["tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae"]
+BINDING_MIDS = ["tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman"]
 BINDING = "#binding_talisman"
 
 
@@ -88,6 +88,7 @@ def _duel(bundle, *, seed: str = "PRO16F2-DUEL"):
 def _decide(engine):
     """Ask the shipped controller to choose, and return its choice and context."""
     policy, _ = PolicyLibrary(ROOT).for_actor(ME)
+    policy = policy.model_copy(update={"weights": {**policy.weights, "resource_use": 0}})  # the hint alone, not the price of a prepared tag
     context = build_decision_context(engine, policy, for_ai=True)
     choice = LocalDeterministicController().choose_primary_action(context)
     picked = next(row for row in context.legal_candidates
@@ -115,10 +116,10 @@ def test_the_published_hint_is_the_ability_the_controller_takes_and_it_lands():
     choice, context, picked = _decide(_duel(_bundle(BINDING_MIDS)))
     _quiet_choice, quiet, quiet_picked = _decide(_duel(_bundle(BINDING_MIDS, hints=False)))
     assert picked.source_definition_id.endswith(BINDING)
-    assert picked.metadata.get("rider_utility") == 3
+    assert picked.metadata.get("rider_utility") == 4
     assert not quiet_picked.source_definition_id.endswith(BINDING)
     source = picked.source_definition_id
-    assert _scores(context)[source][0] - _scores(quiet)[source][0] == 30, (
+    assert _scores(context)[source][0] - _scores(quiet)[source][0] == 40, (
         "the generic policy weighs a published rider point as immediate effect")
 
     engine = _duel(_bundle(BINDING_MIDS))
@@ -193,3 +194,23 @@ def test_an_edge_for_the_rest_of_the_turn_comes_before_the_strike_or_not_at_all(
     engine = _duel(_bundle(["TAL_FENCING_FEINT"], cl=8))
     engine.state.actors[ME].action_available = False
     assert _decide(engine)[2].display_name == "End turn"
+
+
+def test_a_form_that_only_helps_later_is_worth_its_price_before_the_strike():
+    """Forms, wards and marks had no value at all, so about 680 buttons always lost to ending the turn."""
+    engine = _duel(_bundle(["TAL_WAX_LIVING_WAX_FORM"]))
+    choice, _context, picked = _decide(engine)
+    assert "LIVING_WAX_FORM" in picked.source_definition_id, picked.display_name
+    engine.execute_intent(choice.intent)
+    after = _decide(engine)[2]
+    assert after.kind == "ACTION" and "LIVING_WAX_FORM" not in after.source_definition_id  # it is up: now the strike
+
+
+def test_damage_that_needs_a_kind_of_target_is_worth_nothing_on_another():
+    """Strikes that hurt only a Construct, an Unclean or a marked creature were paid for against anyone, every turn."""
+    engine = _duel(_bundle(["ASH_TAL_RUINOUS_ASH"]))
+    _choice, context, picked = _decide(engine)
+    worth = lambda ctx: next(row.metadata["expected_damage"] for row in ctx.legal_candidates if row.source_definition_id.endswith("ASH_TAL_RUINOUS_ASH"))
+    assert worth(context) == 0 and "RUINOUS_ASH" not in picked.source_definition_id
+    engine.state.actors[FOE].creature_types = ("Construct",)
+    assert worth(_decide(engine)[1]) > 0

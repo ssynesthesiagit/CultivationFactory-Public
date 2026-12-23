@@ -80,7 +80,7 @@ def test_background_sheet_choices_must_belong_together(catalog_environment):
         choice for choice in categories["background_aspect_choice"]["choices"]
         if choice["choice_id"] in related and choice["choice_id"] in set(talent["related_choice_ids"])
     )
-    origin = next(choice for choice in categories["origin_insight_choice"]["choices"] if choice["choice_id"] in related)
+    origin = next(choice for choice in categories["origin_insight_choice"]["choices"] if choice["choice_id"] not in related)
     selected = {
         "background_choice": [background["choice_id"]],
         "background_aspect_choice": [aspect["choice_id"]],
@@ -90,11 +90,11 @@ def test_background_sheet_choices_must_belong_together(catalog_environment):
     normalized, _records = service._validated_selections(selected)
     assert normalized == selected
 
-    incompatible = next(choice for choice in categories["origin_insight_choice"]["choices"] if choice["choice_id"] not in related)
+    incompatible = next(choice for choice in categories["background_aspect_choice"]["choices"] if choice["choice_id"] not in related)
     with pytest.raises(FoundryError) as exc:
         service._validated_selections({
             "background_choice": [background["choice_id"]],
-            "origin_insight_choice": [incompatible["choice_id"]],
+            "background_aspect_choice": [incompatible["choice_id"]],
         })
     assert exc.value.code == "CHARACTER_SHEET_BACKGROUND_CHOICE_MISMATCH"
 
