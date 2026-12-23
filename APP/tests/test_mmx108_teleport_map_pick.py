@@ -134,7 +134,7 @@ def test_the_map_choice_text_is_written_for_a_player_who_only_knows_basic_dnd(tm
     pick = prompt["choice"]["map_pick"]
     instruction = pick["instruction"]
     assert "click" in instruction.lower() and "square" in instruction.lower()
-    assert "Esc" in instruction, "the owner must be told how to cancel"
+    assert pick["cancel_label"], "the button that stays put must say so"
     assert not any(token in instruction for token in ("choice:", "typed.", "cell:", "reaction:")), (
         f"the instruction leaks an internal id: {instruction!r}")
     # And it names the ability and the creature, so the player knows whose move this is.

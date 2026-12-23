@@ -135,6 +135,8 @@ def test_the_opportunity_attack_is_made_with_the_weapon_in_hand():
     assert typed_reactions.opportunity_permitted_against(f.e, f.me, f.foe)
     f.e._apply_condition(f.me, "condition:typed.state.astral_projection", "test:projection", ME, expires_on="UNTIL_REMOVED", data={})
     assert not typed_reactions.opportunity_permitted_against(f.e, f.me, f.foe)
+    # It is a Reaction: no version of it is a button of one's own turn.
+    assert {str(a.economy) for a in f.e.action_catalog.values() if (a.parameters.get("typed") or {}).get("opportunity_of")} == {"REACTION"}
 
 
 def test_an_attack_with_a_stowed_weapon_says_why_it_waits():
@@ -143,6 +145,11 @@ def test_an_attack_with_a_stowed_weapon_says_why_it_waits():
     f = Fight([], kit=carrying("gong_jian", "bi_shou"))
     stab = next(a for a in f.e.action_catalog.values() if a.owner_id == ME and a.source_definition_id.endswith("weapon.bi_shou"))
     assert "before attacking" in TabletopService._source_refusal(f.e, f.me, stab)
+    # A weapon in hand counted as ready with nobody in reach.
+    cut = next(a for a in f.e.action_catalog.values() if a.owner_id == ME and a.source_definition_id.endswith("natural.unarmed_strike"))
+    assert TabletopService._source_refusal(f.e, f.me, cut) is None
+    f.foe.position = f.foe.position.model_copy(update={"x": f.me.position.x + 6})
+    assert "within reach" in TabletopService._source_refusal(f.e, f.me, cut)
 
 
 def test_the_options_of_one_ability_count_once_for_a_broad_modifier():

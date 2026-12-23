@@ -12,7 +12,7 @@ import {InstantToggles} from './instant-toggle.js';
 import {combineLightPayloads} from "./light_layer.js";
 import {compactStatePath, expandMovementGrid} from './movement-grid.js?v=menuspeed6f3';
 import {OptionDraft} from "./option-composition.js?v=optdraft1";
-import {createFight, createPips, createVitals} from "./character-sheet.js?v=tablelook1";
+import {createFight, createPips, createVitals} from "./character-sheet.js?v=tablerules1";
 import {armTips, h, icon, put} from "./dom.js?v=tablelook1";
 import {conditionText, conditionTone, liveActor, NO_SHEET, shownCondition} from "./live-state.js?v=tablelook1";
 import {doorMenu} from "./door-interaction.js";
@@ -201,7 +201,7 @@ async function loadDice() {
   try {
     const module = await import('./dice3d.js?v=rollreason1');
     app.diceThemes = module.THEMES || {};
-    app.dice = module.createDiceTray({theme: diceTheme(), durationMs: 1100});
+    app.dice = module.createDiceTray({theme: diceTheme(), durationMs: 700});
     app.rollLocal = module.rollLocal;
   } catch (error) {
     console.info("3D dice unavailable", error);
@@ -231,6 +231,20 @@ function currentViewer() {
 
 function isGMView() {
   return currentViewer().status === "gm";
+}
+
+// A question is asked on the screen of the player whose fighter must answer it. The Game Master view may answer for
+// anyone, and a player always answers for the fighter whose action they started on this screen.
+const playerOf = actor => actorById(actor?.owner_id) || actor;
+function answersHere(prompt) {
+  if (!currentViewer().ready || isGMView()) return true;
+  const reactor = actorById(prompt.context?.reactor_id), player = playerOf(reactor);
+  return !isManualActor(player) || isOwnedActor(reactor)
+    || player === playerOf(actorById(app.abilityChoice?.binding?.actor_id));
+}
+// "Waiting for <name>…" while a question is on another player's screen; "" when it is answered here.
+function waitingFor(prompt) {
+  return !prompt || answersHere(prompt) ? "" : `Waiting for ${playerOf(actorById(prompt.context.reactor_id)).display_name}…`;
 }
 
 function suspendViewerDialogs() {
@@ -306,6 +320,7 @@ function reconcileViewerIdentity() {
   if (view.status === "gm") app.fog = NO_FOG_VIEW;
   else if (!view.ready || !fogOn(app.fog)) app.fog = DEFAULT_FOG_VIEW;
   renderViewerIdentity(view);
+  app.waitingReaction?.viewChanged?.();
   if (app.state && ["unbound", "stale"].includes(view.status) && app.viewerPromptKey !== key) {
     app.viewerPromptKey = key;
     openViewerPicker();
@@ -769,7 +784,7 @@ function requestDeferredMenu(state = app.state) {
   })(), cancellation]).finally(() => {
     if (deferredMenuRead === read) {
       deferredMenuRead = null;
-      if (read.loadingHint && !app.abilityChoice && !app.targeting && !app.mapPick && !app.listPick) hint(null);
+      if (read.loadingHint && !app.abilityChoice && !app.targeting && !app.mapPick && !app.listPick && !app.waitingReaction) hint(null);
     }
   });
   deferredMenuRead = read;
@@ -1261,7 +1276,7 @@ function loadedSheet(actorId) {
 }
 
 const liveOf = actor => liveActor(actor, {state: app.state, matchId: app.matchId, manual: isManualActor(actor),
-  sheet: projectOf(actor.entity_id) ? app.sheets.get(projectOf(actor.entity_id))?.sheet : NO_SHEET, pendingChoice: app.pendingChoice, conditionInfo: conditionInfo.rows,
+  sheet: projectOf(actor.entity_id) ? app.sheets.get(projectOf(actor.entity_id))?.sheet : NO_SHEET, pendingChoice: app.pendingChoice || otherQuestion(), conditionInfo: conditionInfo.rows,
   draft: app.optionDraft?.actorId === actor.entity_id && app.optionDraft.matches(app.menu, app.matchId) ? app.optionDraft : null});
 
 // The end-of-fight summary: every fighter's recorded damage, healing, hits, saves and costs (fight-summary.js).
@@ -1836,6 +1851,10 @@ function cancelAbilityChoice() {
 // is told only "it is not your turn" cannot tell a finished turn from an open prompt. "prompt" says
 // what the player is being asked to pick, because it is a creature for some abilities and a square
 // for others (item 13: describe the choice, not the mechanism).
+function otherQuestion() {
+  const waiting = waitingFor(app.state?.pending_action?.reaction);
+  return waiting ? {kind: "question", waiting} : null;
+}
 function pendingChoiceText() {
   const choice = app.pendingChoice;
   if (choice?.kind === "map") {
@@ -1844,6 +1863,7 @@ function pendingChoiceText() {
     return `The table is waiting for you to choose a square for ${choice.label}. Click a highlighted square on the table${pick || skip}.`;
   }
   if (choice?.prompt) return `The table is waiting for you to choose ${choice.prompt}. Press Cancel (Esc) on the table, then press the action again.`;
+  if (!choice && otherQuestion()) return otherQuestion().waiting;
   if (choice || app.state?.pending_action) return "The table is waiting for an answer to a question it asked. Answer it on the table first.";
   return "";
 }
@@ -1893,7 +1913,7 @@ function setMapPick(pick) {
 // What set it off and what it does open below (mapPickMore).
 function mapPickContext(prompt) {
   const who = cleanRules(prompt.reactor || ""), doing = cleanRules(prompt.reaction || prompt.title || "Choose a space");
-  const cost = cleanRules(prompt.cost || ""), pick = prompt.choice?.map_pick || {};
+  const cost = cleanRules(costNow(prompt)), pick = prompt.choice?.map_pick || {};
   return [`${who && `${who}: `}${doing}${cost && `. Cost now: ${cost}`}`, cleanRules(pick.prompt || ""),
     cleanRules(pick.instruction || "") || "Choose a highlighted square on the map."].filter(Boolean).join("\n");
 }
@@ -2425,12 +2445,17 @@ function onTokenPointerDown(id, event) {
 // Ask me reactions (step 16): a mode where manual reactions stop when a reaction can happen and hand priority over to the
 // player, who then hits something to keep going. Nothing is committed until every prompt is answered; the same call
 // is sent again with the answers so far.
+// Nothing is said about the cost of an answer that costs nothing.
+function costNow(prompt) {
+  return prompt.cost === "none" ? "" : prompt.cost || "";
+}
+
 // What is asked and what it costs, then the answers (when the text lists them), then the full explanation.
 function decisionText(prompt, answers = "") {
   return `<strong>${escapeHtml(prompt.reactor)}</strong>: <strong>${escapeHtml(prompt.reaction)}</strong>`
     + `<p>${paragraph(prompt.trigger || prompt.moment)}</p>`
-    + `<p><strong>Cost now:</strong> ${paragraph(prompt.cost)}</p>` + answers
-    + `<p>${paragraph(prompt.summary)}</p>` + rulesText(prompt);
+    + (costNow(prompt) && `<p><strong>Cost now:</strong> ${paragraph(costNow(prompt))}</p>`) + answers
+    + (prompt.summary ? `<p>${paragraph(prompt.summary)}</p>` : "") + rulesText(prompt);
 }
 
 function paragraph(text) {
@@ -2801,16 +2826,30 @@ async function askReaction(prompt, reserved = false) {
     waiting.stop = state => resolve({superseded: true, state, preparation: Boolean(binding)});
   });
   app.waitingReaction = waiting;
-  try {
-    return await Promise.race([askReactionInput(prompt), superseded]);
-  } finally {
+  const close = () => {
     if (app.viewerSuspendedReaction?.waiting === waiting) app.viewerSuspendedReaction = null;
-    if (app.waitingReaction === waiting) app.waitingReaction = null;
     app.finishReaction?.("DECLINE");
     app.finishReaction = null;
     app.declineReaction = null;
     app.mapPick?.close?.("DECLINE");
     closeChoice();
+  };
+  try {
+    for (;;) {
+      const here = answersHere(prompt);
+      // Another fighter chosen under My fighters can move this question to or from this screen.
+      const moved = new Promise(resolve => {
+        waiting.viewChanged = () => { if (currentViewer().ready && answersHere(prompt) !== here) resolve(waiting); };
+      });
+      if (!here) hint(waitingFor(prompt), () => openViewerPicker(), "My fighters");
+      const answer = await Promise.race([moved, superseded, ...(here ? [askReactionInput(prompt)] : [])]);
+      if (!here) hint(null);
+      if (answer !== waiting) return answer;
+      close();
+    }
+  } finally {
+    if (app.waitingReaction === waiting) app.waitingReaction = null;
+    close();
   }
 }
 
@@ -3148,18 +3187,22 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
           ...actionRequest, after: app.lastSequence, reactions,
         }});
         if (choice.cancelled) return {status: "CANCELLED"};
-        if (prepared.status !== "PREPARED") return prepared;
+        if (prepared.status !== "PREPARED" && !(prepared.reaction && !answersHere(prepared.reaction))) return prepared;
       }
       // The action is on its way: Cancel is no longer offered, and whatever the server answers is applied below.
       // A choice it asks for reserves nothing (gather), so the player can cancel there.
-      const gather = endpoint === 'act' && !composition;
+      const gather = endpoint === 'act' && !composition && !choice.saved;
       choice.submitted = true;
       if (!instant) hint("Applying your ability…", null);
-      const answer = await api(`${base}/${endpoint}`, {body: {
+      const submit = gather => api(`${base}/${endpoint}`, {body: {
         ...actionRequest, after: app.lastSequence, reactions, ...(gather ? {gather} : {}),
       }});
-      if (gather && answer.status === "REACTION_REQUIRED") choice.submitted = false;
-      return answer;
+      const answer = await submit(gather);
+      if (!gather || answer.status !== "REACTION_REQUIRED") return answer;
+      if (answersHere(answer.reaction)) { choice.submitted = false; return answer; }
+      // Another player answers this one: the table must hold the action for the question to reach their screen.
+      choice.saved = true;
+      return submit(false);
     }, choice);
     if (result.status === "CANCELLED") {
       // The final submission may have saved its standing choices before a reaction was declined. Retire that draft

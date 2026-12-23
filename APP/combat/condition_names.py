@@ -34,7 +34,7 @@ import re
 from functools import lru_cache
 from typing import Any
 
-__all__ = ["condition_key", "condition_label"]
+__all__ = ["condition_key", "condition_label", "printed_name"]
 
 # The namespaces a condition id may carry, longest first so "condition:typed." is
 # stripped before the shorter "condition:" fallback.
@@ -165,6 +165,20 @@ def _authority_names() -> dict[str, str]:
         return dict(_vocabulary())
     except Exception:  # pragma: no cover - a broken authority must not break the log
         return {}
+
+
+@lru_cache(maxsize=1)
+def _bible() -> str:
+    from .condition_text import _BIBLE
+
+    return "\n".join(path.read_text(encoding="utf-8") for path in sorted(_BIBLE.rglob("*.md")))
+
+
+@lru_cache(maxsize=None)
+def printed_name(name: str) -> bool:
+    """Whether the Bible prints this name. "Prone" and "Dream Seed" are words a player can look up; the name of an
+    engine tracker ("Save Against") is not, and its effect is told by the ability that caused it."""
+    return re.search(rf"\b{re.escape(name)}\b", _bible()) is not None
 
 
 def condition_label(condition_id: Any) -> str:

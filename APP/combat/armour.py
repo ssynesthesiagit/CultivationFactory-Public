@@ -786,7 +786,7 @@ def carry_spare_shields(engine):
             if (carry.owned_item_location(actor, item['key']) is None
                     and not carry.lost_to_another_hand(actor, item['key'])):
                 engine._apply_condition(actor, LOCATION, TRAINING, actor.entity_id, expires_on='UNTIL_REMOVED',
-                    data={'item_key': item['key'], 'held_by': actor.entity_id,
+                    data={'item_key': item['key'], 'item_name': item['name'], 'held_by': actor.entity_id,
                           'object_location': 'carried', 'label': 'Spare Shield carried (no Shield Bonus)'})
 
 
@@ -799,14 +799,14 @@ def recovered_shield_is_carried(ctx):
     from . import carry
     items = [item for item in (carry.carrying_of(ctx.engine, ctx.actor.entity_id) or {}).get('items', [])
              if item.get('shield')]
-    keys = {item['key'] for item in items}
+    names = {item['key']: item['name'] for item in items}
     for row in ctx.typed.get('effects') or []:
         key = row.get('item')
-        if row.get('type') != 'pickup_item' or key not in keys or not carry.holds(ctx.engine, ctx.actor, key):
+        if row.get('type') != 'pickup_item' or key not in names or not carry.holds(ctx.engine, ctx.actor, key):
             continue
         carry.clear_owned_item_location(ctx.engine, ctx.actor, key, ctx.source)
         ctx.engine._apply_condition(ctx.actor, LOCATION, ctx.source, ctx.actor.entity_id,
-            expires_on='UNTIL_REMOVED', data={'item_key': key, 'held_by': ctx.actor.entity_id,
+            expires_on='UNTIL_REMOVED', data={'item_key': key, 'item_name': names[key], 'held_by': ctx.actor.entity_id,
                 'object_location': 'carried', 'label': 'Recovered Shield carried (use an Action to don it)'})
 
 
@@ -843,7 +843,7 @@ def equip(ctx, row):
     location = 'carried' if row['mode'] == 'doff' else 'hand:' + free_hands(engine, actor)[0]
     carry.clear_owned_item_location(engine, actor, key, ctx.source)
     engine._apply_condition(actor, LOCATION, ctx.source, actor.entity_id, expires_on='UNTIL_REMOVED',
-        data={'item_key': key, 'held_by': actor.entity_id, 'object_location': location,
+        data={'item_key': key, 'item_name': 'Shield', 'held_by': actor.entity_id, 'object_location': location,
               'label': 'Shield equipped' if row['mode'] == 'don' else 'Shield carried (no Shield Bonus)'})
 
 

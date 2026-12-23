@@ -89,11 +89,11 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     count = min(len(entries), max(1, count))
     name = str(spec.get("name") or ctx.action.display_name)
     preferred = picks(ctx.engine, chooser, str(spec["preference_menu"])) if spec.get("preference_menu") else None
-    # The question names the ability, the creature it landed on and what the printed moment was. A
+    # The question names the ability, the creature it landed on and, where the record says it, what happened. A
     # Reaction's own name is not repeated as its own trigger, and "one" reads as one choice rather
     # than a count of options.
     against = subject.display_name
-    moment = str(spec.get("result") or "succeeded")
+    moment = f"{against} {spec['result']}" if spec.get("result") else against
     heading = f"{name}: " if ctx.action.display_name == name else f"{name} ({ctx.action.display_name}): "
     pick = "Choose one:" if count == 1 else f"Choose {count} of them:"
     decline = bool(spec.get("allow_decline"))
@@ -103,7 +103,7 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
         allow_decline=decline,
         name=name, target_id=subject.entity_id, preferred=preferred,
         labels={label: str(row["display_label"]) for label, row in entries.items() if row.get("display_label")},
-        prompt=f"{heading}{against} {moment}. {pick}")
+        prompt=f"{heading}{moment}. {pick}")
     used, rows = set(), []
     for label in picked:
         row = entries[label]

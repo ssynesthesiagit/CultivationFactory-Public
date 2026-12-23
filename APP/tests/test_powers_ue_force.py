@@ -91,7 +91,7 @@ def test_marked_places():
     impact = next(a for a in f.e.action_catalog.values() if a.owner_id == ME and a.display_name.startswith("Impact"))
     assert not action_geometry.origins(f.e, f.me, impact)
     press(f, "Set Anchor", at=" at 1,6")
-    assert [row["label"] for row in action_geometry.origins(f.e, f.me, impact)] == ["Pressure Anchor centred on 1,6"]
+    assert [row["label"] for row in action_geometry.origins(f.e, f.me, impact)] == ["Pressure Anchor"]
     f.me.position = Position(x=16, y=6); assert not action_geometry.origins(f.e, f.me, impact)
     f = fight("INK_BASE_PRESS_MARK"); press(f, "Surface or object", at=" at 2,5")
     assert [z.trigger_profile.get("mark") for z in f.e.state.zones.values()] == ["Ink Mark"]

@@ -88,7 +88,7 @@ def _xy(cell):
 def _area_origin(zone, moves_ft):
     from .gate2_engine import _area_label
 
-    return {'id': zone.zone_id, 'label': _area_label(zone, where=True),
+    return {'id': zone.zone_id, 'label': _area_label(zone),
             'position': {'x': zone.center.x, 'y': zone.center.y, 'z': zone.center.z}, **({'moves_ft': int(moves_ft)} if moves_ft else {})}
 
 

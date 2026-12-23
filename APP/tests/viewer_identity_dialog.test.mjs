@@ -34,7 +34,7 @@ function reactionHandlers(h) {
     decisionText:prompt => prompt.title || 'Reaction', closeChoice:() => {},
     resumeViewerDialogs:h.resumeViewerDialogs,
     ...renderBindings,
-    hint:() => {},
+    hint:() => {}, answersHere:() => true,
     cancelTargeting:() => {}, releaseMapPick:() => {},
     escapeHtml:value => String(value ?? ''),
   });

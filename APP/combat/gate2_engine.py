@@ -391,11 +391,11 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     zone = mine[0]
     key = MOVE_QUESTION + str(eff.get("choice") or "area")
     if len(mine) > 1:  # more than one area of that kind: which one moves is the owner's first choice
-        named = {area.zone_id: _area_label(area, where=True) for area in mine}
+        named = {area.zone_id: _area_label(area, owner) for area in mine}
         chosen_area = pick(engine, owner, AREA_QUESTION + str(eff.get("choice") or "area"),
                            str(eff.get("label") or ctx.action.display_name), list(named), subject=owner,
                            labels=named, preferred=list(named)[:1], optional=True,
-                           trigger=f"{ctx.action.display_name}: which of your areas to move up to {feet} feet")
+                           prompt=f"{ctx.action.display_name}: which of your areas moves up to {feet} feet?")
         if not chosen_area:
             ctx.rider(f"{ctx.action.display_name}: you leave your {_area_label(mine[0])} areas where they are.")
             return
@@ -406,19 +406,18 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
         return
     options = [needle.cell_id(cell) for cell in cells]
     name = _area_label(zone)
-    label = _area_label(zone, where=True)
-    labels = {needle.cell_id(cell): f"Move {label} to {cell.x},{cell.y} ({distances[cell]} feet)" for cell in cells}
+    label = _area_label(zone, owner)
+    labels = {needle.cell_id(cell): f"Move {name} to {whereabouts(owner, cell)} ({distances[cell]} feet)" for cell in cells}
     best = _best_destination(engine, owner, zone, cells, perceived_only=bool(eff.get("perceived_aim")))
     chosen = pick(engine, owner, key, str(eff.get("label") or ctx.action.display_name),
                   options, subject=owner, labels=labels,
                   preferred=[needle.cell_id(best)] if best is not None else None, optional=True,
-                  trigger=f"{ctx.action.display_name}: move {label} up to {feet} feet",
+                  prompt=f"{ctx.action.display_name}: move {label} up to {feet} feet.",
                   prompt_context={"action_name": ctx.action.display_name})
     if not chosen:
         ctx.rider(f"{ctx.action.display_name}: you leave {label} where it is.")
         return
     cell = next(one for one in cells if needle.cell_id(one) == chosen[0])
-    before = (zone.center.x, zone.center.y)
     zone.center = cell
     zone.affected_cells = zones._cells(engine, cell, {"size_ft": zone.trigger_profile.get("size_ft"),
                                                        "shape": zone.trigger_profile.get("shape"),
@@ -426,18 +425,24 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     republish(engine, zone, ctx.source)
     from .history_feed import note
 
-    note(engine, ctx.source, owner, f"{owner.display_name} moves {name} from {before[0]},{before[1]} to "
-                                   f"{cell.x},{cell.y} ({distances[cell]} feet).")
+    note(engine, ctx.source, owner, f"{owner.display_name} moves {name} {distances[cell]} feet.")
 
 
-def _area_label(zone: Any, where: bool = False) -> str:
+def whereabouts(actor: Any, cell: Any) -> str:
+    """Where a square is, told to the player from their own fighter: "15 ft east, 5 ft south of you"."""
+    ways = [(cell.x - actor.position.x, "east", "west"), (cell.y - actor.position.y, "south", "north"), (cell.z - actor.position.z, "above", "below")]
+    said = ", ".join(f"{abs(off) * 5} ft {ahead if off > 0 else behind}" for off, ahead, behind in ways if off)
+    return f"{said} {'you' if cell.z != actor.position.z else 'of you'}" if said else "your own square"
+
+
+def _area_label(zone: Any, seen_by: Any = None) -> str:
     """The area's printed name, for a prompt that never shows an internal id.
 
-    ``where`` adds the square the area covers. Two of one caster's own areas of a kind share a printed
+    ``seen_by`` adds where it is from that fighter. Two of one caster's own areas of a kind share a printed
     name, so a menu of them can only be told apart by where each one is.
     """
     name = str((zone.trigger_profile or {}).get("name") or "the area")
-    return f"{name} centred on {zone.center.x},{zone.center.y}" if where else name
+    return f"{name} ({whereabouts(seen_by, zone.center)})" if seen_by else name
 
 
 def destination_map_pick(engine: Any, choice: dict, context: dict) -> dict[str, Any] | None:
@@ -449,7 +454,7 @@ def destination_map_pick(engine: Any, choice: dict, context: dict) -> dict[str, 
         return None
     if not choice.get("options") or int(choice.get("maximum") or 0) > 1:
         return None
-    return {"instruction": "Click a highlighted square to move the area there, or press Esc to leave it where it is.",
+    return {"instruction": "Click a highlighted square to move the area there.",
             "cancel_label": "Leave it here"}
 
 
@@ -2284,7 +2289,7 @@ class Gate2Engine:
         origin = identity.get('effect_origin')
         if origin:
             metadata = {**(metadata or {}), 'effect_origin': origin}
-            display_name += f" from {origin['label']} ({origin['position']['x']},{origin['position']['y']})"
+            display_name += f" from {origin['label']} ({whereabouts(actor, Position(**origin['position']))})"
         candidate_id = f"candidate:{canonical_sha256(identity)[:24]}"
         typed_options = tuple(option_ids)
         domains = choice_domains_for(typed_options)

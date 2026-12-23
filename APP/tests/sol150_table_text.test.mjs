@@ -74,7 +74,7 @@ export async function checkRemoteJournal({entry, replacement, localAnswer = fals
     app.state = value;
     app.lastSequence = Math.max(app.lastSequence, value.last_sequence); renders++;
   };
-  const deps = {app, askReactionInput: () => new Promise(resolve => inputs.push(resolve)), closeChoice() {}, readTableState: async () => state,
+  const deps = {app, answersHere: () => true, askReactionInput: () => new Promise(resolve => inputs.push(resolve)), closeChoice() {}, readTableState: async () => state,
     decisionChanged, document: {hidden: false}, api, enc: String, render, renderObservedState: render,
     currentViewer: explicitGMView(app), loadSeats: async () => { app.seatStatus = {seats:{}}; },
     gmNotice: rows => notices.push(...rows),
@@ -153,7 +153,7 @@ for (const mode of ['answered', 'superseded', 'unchanged', 'unchanged with new j
       {event_sequence: 12, event_type: 'GM_RIDER', summary: 'A second recorded effect.'}];
     const feed = [], reads = [], rendered = [];
     let closed = 0, seatsRead = 0;
-    const deps = {app, askReactionInput: () => new Promise(() => {}), closeChoice: () => { closed++; },
+    const deps = {app, answersHere: () => true, askReactionInput: () => new Promise(() => {}), closeChoice: () => { closed++; },
       readTableState: async () => state, decisionChanged, document: {hidden: false},
       currentViewer: explicitGMView(app), loadSeats: async () => { seatsRead++; app.seatStatus = {seats:{}}; },
       api: async url => {

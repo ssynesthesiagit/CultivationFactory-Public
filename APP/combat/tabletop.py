@@ -1546,7 +1546,10 @@ def _dice_groups(roll: dict[str, Any]) -> list[dict[str, int]]:
     if not match:
         return []
     sides = int(match.group(2))
-    return [{"sides": sides, "value": int(value)} for value in roll.get("dice") or []]
+    kept = [int(value) for value in roll.get("dice") or []]
+    for value in roll.get("discarded") or ():  # shown struck out beside the die that counts
+        kept.remove(int(value))
+    return [{"sides": sides, "value": value} for value in kept]
 
 
 # Roll reason heads whose die decides something the table should say, instead of the bare "1d2".
@@ -1983,6 +1986,13 @@ def saving_throw_text(save: dict[str, Any] | None, numbers: dict[str, Any]) -> s
     return f"{words} save" + (f", DC {dc}" if dc is not None else "")
 
 
+def _measured_from(effects: list[dict[str, Any]], names: dict[Any, str]) -> str:
+    """" from the Domain Armament": what the range is counted from when an ability always starts at an area or mark of the user's."""
+    row = next((row for row in effects if row.get("type") == "origin_choice" and row.get("only") and not row.get("within")), {})
+    place = names.get(row["area_source"]) if row.get("area_source") else row.get("mark")
+    return f" from the {place}" if place else ""
+
+
 def _area_text(typed: dict[str, Any], cl: int) -> str | None:
     """Use the compiled footprint or its printed evidence; never print nullable feet."""
     area = typed.get("area") or {}
@@ -2401,6 +2411,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
     loadouts = {row["source_definition_id"]: (row.get("parameters") or {}).get("augment_loadout") or {}
                 for row in bundle.get("action_catalog") or [] if (row.get("parameters") or {}).get("augment_loadout")}
     cl = int(summary.get("cultivation_level") or 1)
+    names = {((row.get("parameters") or {}).get("typed") or {}).get("source"): row["display_name"] for row in reversed(bundle.get("action_catalog") or [])}
     for row in bundle.get("action_catalog") or []:
         parameters = row.get("parameters") or {}
         if variant_replaced(row, bundle.get("action_catalog") or []):
@@ -2442,7 +2453,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
             "attacks": int(attack.get("count") or 1) if attack else None,
             "save": saving_throw_text(save, numbers),
             "damage": damage_text(typed, cl) or None,
-            "range": f"{row['range_ft']} ft" if row.get("range_ft") else ("Self" if row.get("target_kind") == "SELF" else "Touch"),
+            "range": f"{row['range_ft']} ft{_measured_from(effects, names)}" if row.get("range_ft") else ("Self" if row.get("target_kind") == "SELF" else "Touch"),
             "area": _area_text(typed, cl),
             "cost": _cost_text(row.get("costs")) or None,
             "gm_riders": len(typed.get("riders") or []),

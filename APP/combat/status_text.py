@@ -218,6 +218,9 @@ def duration_text(expiry: str, data: dict[str, Any], typed: dict[str, Any],
                 else f"turn {deadline}")
         return f"until the start of {source_name}'s {turn}"
     token, _, rest = str(expiry or "UNTIL_REMOVED").partition(":")
+    ends = rest.partition(":")[0] if token == "START_OF_SLOT_AT" else data.get("until_round")
+    if ends and int(ends) > 600:
+        return timed or "for the rest of the fight"  # an hour or more: no table counts to that round
     if token in {"START_OF_SOURCE_NEXT_TURN", "START_OF_MARKER_NEXT_TURN"}:
         return f"until the start of {source_name}'s next turn"
     if token in {"START_OF_SELF_NEXT_TURN", "START_OF_TARGET_NEXT_TURN"}:
@@ -291,6 +294,8 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
     if (data.get("rule") or {}).get("next") and native:
         native += "; used up by the next applicable roll"
     reading = plain(data.get("reading") or data.get("description") or row.get("detail") or info.get("reading") or rule.get("_rule") or "")
+    if data.get("object_location"):  # an item stays where it is until somebody moves it
+        reading = reading or ("Carried, not in hand." if data["object_location"] == "carried" else "In hand.")
     parts = [native, reading]
     readers_line = readers_text = ""
     if mark:
@@ -400,7 +405,7 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
             handling = "The table records this status. " + ("GM portions are identified in the rule text." if "GM" in info["reading"] else "Its rule text describes when it is used or removed.")
         elif kind == "zone":
             handling = "The table applies the represented terrain and trigger rules; printed GM portions remain GM rulings."
-    until = duration_override or duration_text(str(row.get("expires_on") or ""), data, typed, source_name,
+    until = "" if data.get("object_location") else duration_override or duration_text(str(row.get("expires_on") or ""), data, typed, source_name,
                                                 actors.get(getattr(holder, "entity_id", ""), "the affected creature"), actors, engine)
     # Which printed card the layout shows, and which of ``parts`` that card already
     # covers so no sentence is shown twice. A plug-in's own card wins; a suppressed

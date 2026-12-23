@@ -861,9 +861,9 @@ def map_pick(engine: Any, choice: dict, context: dict) -> dict | None:
     if (context or {}).get("reaction_source_id") == "choice:needle.subject_destination":
         subject = engine.state.actors.get((context or {}).get("affected_id"))
         name = subject.display_name if subject is not None else "the affected creature"
-        return {"instruction": f"Click a highlighted square to move {name} there, or press Esc to leave them in place.",
+        return {"instruction": f"Click a highlighted square to move {name} there.",
                 "cancel_label": "Leave them here"}
-    return {"instruction": "Click a highlighted square to land there, or press Esc to stay where you are.",
+    return {"instruction": "Click a highlighted square to land there.",
             "cancel_label": "Stay here"}
 
 

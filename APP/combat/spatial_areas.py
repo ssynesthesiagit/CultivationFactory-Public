@@ -502,13 +502,15 @@ def destination_id(point):
     return f"cell:{point.x},{point.y}" + (f",{point.z}" if point.z else "")
 
 
-def copy_labels(engine, copies):
+def copy_labels(engine, actor, copies):
     """Readable identities and clocks from retained areas, without exposing IDs.
 
     Casting round orders copies; retained zone order breaks same-round ties.
     Number all owned movable copies before destination or AI preference sorting,
     so narrowing the eligible list cannot rename a player's existing copies.
     """
+    from .gate2_engine import whereabouts
+
     labels = {}
     for number, zone in enumerate(sorted(copies, key=lambda z: z.created_round), 1):
         clock = f"cast in round {zone.created_round}"
@@ -516,9 +518,7 @@ def copy_labels(engine, copies):
             remaining = max(0, zone.created_round + zone.duration_rounds - engine.state.round_number)
             clock += f"; {remaining} {'round' if remaining == 1 else 'rounds'} remaining"
         labels[zone.zone_id] = (f"{zone.trigger_profile.get('name') or 'Area'} — copy {number} ({clock}) "
-                                f"at ({zone.center.x}, {zone.center.y})")
-        if zone.center.z:
-            labels[zone.zone_id] += f" at {zone.center.z * engine.grid.square_size_ft} feet above the arena floor"
+                                f"({whereabouts(actor, zone.center)})")
     return labels
 
 
@@ -562,7 +562,7 @@ def move_surface(ctx, row):
         selected = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, 'surface_area', ctx.source),
                        ctx.actor, CHOICE+'surface_area', [zone.zone_id for zone, _ in eligible],
                        preferred=[eligible[0][0].zone_id], allow_decline=False,
-                       labels=copy_labels(ctx.engine, copies),
+                       labels=copy_labels(ctx.engine, ctx.actor, copies),
                        prompt='Choose which of your concentrating areas to move. This uses the Bonus Action already chosen.')
         eligible = [pair for pair in eligible if pair[0].zone_id in selected]
     for zone, cells in eligible[:1]:

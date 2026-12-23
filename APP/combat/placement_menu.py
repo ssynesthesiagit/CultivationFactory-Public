@@ -444,12 +444,13 @@ def resolve(engine, actor, action, root, intent):
             mode = modes.get(actor.owner_id) or modes.get(actor.entity_id)
             if mode == 'LOCAL_AUTO':
                 raise ValueError('Choose a legal square to use this action')
+    from .gate2_engine import whereabouts
+
     selected = needle.ask(engine, intent, 'placement:' + intent.intent_id, actor,
         CHOICE, list(by_id), name=action.display_name,
         space_areas=area_previews(engine, actor, action, rows),
         preferred=preferred,
-        labels={key: f'Square {row.destination.x}, {row.destination.y}' +
-                (f', {row.destination.z * 5} feet above ground' if row.destination.z else ', at ground level')
+        labels={key: whereabouts(actor, row.destination).capitalize()
                 + (f' — {row.display_name.split(" — ", 1)[1]}' if ' — ' in row.display_name else '')
                 for key, row in by_id.items()},
         prompt=f'Choose a square for {actor.display_name} to use {action.display_name}.',

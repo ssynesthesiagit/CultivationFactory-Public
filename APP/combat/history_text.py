@@ -271,6 +271,8 @@ def expiry_text(name: Any, actor_names: dict[str, str], source_actor: str, holde
         return f"until {actor_names.get(who, 'the affected creature')}'s turn {turn} {'starts' if edge == 'START' else 'ends'}"
     match = re.fullmatch(r"START_OF_SLOT_AT:(\d+):(\d+)", token)
     if match:
+        if int(match[1]) > 600:
+            return "for the rest of the fight"  # an hour or more
         return f"until round {match[1]}, turn {int(match[2]) + 1} starts"
     match = re.fullmatch(r"END_OF_SOURCE_TURN_AT:(\d+)", token)
     if match:

@@ -615,6 +615,26 @@ def range_reason(engine, actor, action):
         return f'No target within reach ({limit} ft); the nearest is {nearest} ft away{height}.'
     return f'Out of range: the nearest target you know of is {nearest} ft away (range {limit} ft){height}.'
 
+
+def no_foe_in_range(engine, actor, action):
+    """The same answer for an action whose targets are not listed yet: no enemy its user knows of is in range, from any
+    place the action may start."""
+    from .action_geometry import activate, choices
+    from .relations import ENEMY, relation
+    from .target_knowledge import knowledge
+    from .targeting import in_range
+    if action is None or action.target_kind != 'HOSTILE_ENTITY':
+        return None
+    foes = [(foe, known) for foe in engine.state.actors.values()
+            if foe.active and relation(engine, foe, actor) == ENEMY and (known := knowledge(engine, actor, foe, action)) is not None]
+    reason = None
+    for origin in choices(engine, actor, action) if foes else ():
+        with activate(engine, actor, action.source_definition_id, origin, action=action):
+            if any(in_range(engine, actor, foe, action, known) for foe, known in foes):
+                return None
+            reason = reason or range_reason(engine, actor, action)
+    return reason
+
 # --- Folded from combat.ext.dazed_restriction, combat.ext.no_bonus_actions and combat.ext.no_dash (ENGINEIN2D).
 
 # Every condition id a printed Daze uses in the game today.

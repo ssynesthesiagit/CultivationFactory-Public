@@ -63,6 +63,7 @@ function harness() {
     handleUnavailableFight: async () => false,
     mapPickCells: choice => ({cells: choice.options.map(o => o.cell), options: new Map()}),
     readTableState: async () => { app.onStateRead?.(); return app.nextState || app.nextResponse?.state; }, api: async url => app.api ? app.api(url) : app.nextResponse,
+    answersHere: () => true,
     askReaction: async prompt => {
       app.prompts.push(prompt);
       if (prompt.choice?.space_map) {

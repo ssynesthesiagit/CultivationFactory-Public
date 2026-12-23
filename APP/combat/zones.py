@@ -2768,6 +2768,7 @@ def _release(engine: Any, actor: Any, zone: Any, source: str) -> None:
 
 
 def linger(ctx: Any, row: dict[str, Any]) -> None:
+    from .gate2_engine import whereabouts
     from .needle import CHOICE, ask, checkpoint_id
 
     engine, actor = ctx.engine, ctx.actor
@@ -2779,7 +2780,7 @@ def linger(ctx: Any, row: dict[str, Any]) -> None:
         return
     zone = zones[0]
     if len(zones) > 1:
-        labels = {z.zone_id: f"{area} centred at ({z.center.x}, {z.center.y})" for z in zones}
+        labels = {z.zone_id: f"{area} ({whereabouts(actor, z.center)})" for z in zones}
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "LINGER", actor.entity_id), actor, CHOICE + KEY, list(labels),
                      labels=labels, name=name, feature_id=record,
                      prompt=f"{name}: which of {actor.display_name}'s areas stays without Concentration?")
@@ -2787,7 +2788,7 @@ def linger(ctx: Any, row: dict[str, Any]) -> None:
     _release(engine, actor, zone, ctx.source)
     zone.concentration_link = False
     engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
-    ctx.rider(f"{name}: {actor.display_name}'s {area} at ({zone.center.x}, {zone.center.y}) now lasts for the rest "
+    ctx.rider(f"{name}: {actor.display_name}'s {area} now lasts for the rest "
               "of its duration without Concentration.")
 
 
