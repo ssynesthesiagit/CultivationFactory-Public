@@ -97,7 +97,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "after": "roll"
   },
   "TAL_DAEMONIC_CULTIVATION_DAEMONIC_AUGMENT": {
    "text_sha256": "bf826ef8729819ccea6717ec951cecddae2bdc25709fc8dc02013a6245a3ab21",
@@ -1166,7 +1167,41 @@
   "tianxia.talent.warleader.breath_support": {
    "text_sha256": "6c33737fae3ce6cd364c855f3b2ce992da9d5d7f08a944323ad40c255b8aacd3",
    "effects": [],
-   "modifier": null,
+   "modifier": {
+    "targets": [
+     "Fierce Shout",
+     "Call Attention",
+     "Darklands Cry",
+     "Recall Spirit",
+     "Thunder Banner Cry",
+     "Focusing Cry",
+     "Frightful Roar",
+     "Harangue",
+     "Rallying Speech",
+     "Rousing Claxon"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Breath Support",
+    "precondition": "",
+    "effects": [],
+    "area_shape": "cone",
+    "area_size_ft": 20,
+    "area_size_ft_by_cl": [
+     [
+      1,
+      10,
+      20
+     ],
+     [
+      11,
+      20,
+      30
+     ]
+    ]
+   },
    "activation": {
     "economy": "special",
     "modifies": "Shout",
@@ -1180,7 +1215,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.shield.catch_blade_deflect_counter": {
    "text_sha256": "ac237e375ce37ee515c7b3d7c96edc1744116fa473cf89c1d0ee10b1d125765d",

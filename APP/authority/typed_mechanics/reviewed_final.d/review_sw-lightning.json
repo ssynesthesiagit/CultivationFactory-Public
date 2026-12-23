@@ -115,7 +115,169 @@
   "TAL_LIGHTNING_ELECTRIC_FIST_METHOD": {
    "effects": [],
    "options": null,
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "targets": [
+     "Unarmed Strike"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "once_per_turn",
+    "precondition": "once per turn, on a hit",
+    "effects": [],
+    "options": [
+     {
+      "label": "Gain 1 Charge",
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "flat": 1,
+        "resource_id": "resource:named.thunder_charge",
+        "duration": "instant"
+       },
+       {
+        "type": "choose_effects",
+        "name": "Arc",
+        "result": "hit",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+          "rider": "TAL_LIGHTNING_ELECTRIC_FIST_METHOD",
+          "costs": [
+           [
+            "resource:named.thunder_charge",
+            1
+           ]
+          ],
+          "effects": [
+           {
+            "type": "extra_targets",
+            "count": 1,
+            "who": "hostile",
+            "exclude_first": true,
+            "range_from_user": false,
+            "within_ft_of_first": 10,
+            "within_ft_of_first_by_cl": [
+             [
+              1,
+              4,
+              10
+             ],
+             [
+              5,
+              9,
+              15
+             ],
+             [
+              10,
+              14,
+              20
+             ],
+             [
+              15,
+              20,
+              30
+             ]
+            ],
+            "prefer": "all_hostile",
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "lightning"
+              ],
+              "formula": "pb"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Target Conductive",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Conductive",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       },
+       {
+        "type": "choose_effects",
+        "name": "Arc",
+        "result": "hit",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+          "rider": "TAL_LIGHTNING_ELECTRIC_FIST_METHOD",
+          "costs": [
+           [
+            "resource:named.thunder_charge",
+            1
+           ]
+          ],
+          "effects": [
+           {
+            "type": "extra_targets",
+            "count": 1,
+            "who": "hostile",
+            "exclude_first": true,
+            "range_from_user": false,
+            "within_ft_of_first": 10,
+            "within_ft_of_first_by_cl": [
+             [
+              1,
+              4,
+              10
+             ],
+             [
+              5,
+              9,
+              15
+             ],
+             [
+              10,
+              14,
+              20
+             ],
+             [
+              15,
+              20,
+              30
+             ]
+            ],
+            "prefer": "all_hostile",
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "lightning"
+              ],
+              "formula": "pb"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
    "activation": {
     "economy": "passive",
     "trigger": "Your Unarmed Strikes",
@@ -137,7 +299,7 @@
    },
    "target": null,
    "text_sha256": "927ad6fa6f6166f756f65217c0e49b53fc6d19236c33c214421498a41dbf62b4",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#fivefold_thunder_circuit": {
    "effects": [

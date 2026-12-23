@@ -704,7 +704,7 @@ def test_glass_heart(monkeypatch):
     assert f.pool() == 1
 
 
-@pytest.mark.parametrize("kind, die, taken", [("PSYCHIC", 19, 18), ("FIRE", 19, 24), ("FIRE", 20, 25)])
+@pytest.mark.parametrize("kind, die, taken", [("PSYCHIC", 19, 18), ("FIRE", 19, 24), ("FIRE", 20, 19)])
 def test_a_guard_answers_only_the_damage_its_trigger_names(kind, die, taken):
     """Shatter-Guard: Psychic damage or a critical hit, never an ordinary Fire hit."""
     f = Fight("glass_heart_meridian_v0_2A", held=1)

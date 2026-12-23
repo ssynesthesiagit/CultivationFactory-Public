@@ -599,7 +599,6 @@ ECONOMY_TABLE = [
     "PROTECTION_BASE_ARMORED_AEGIS",
     "PROTECTION_BASE_BARRIER_WARD",
     "PROTECTION_BASE_WARD",
-    "TAL_ILLUSION_MISDIRECTION_RESPONSES",
     "tianxia.talent.lightning.court_of_charged_paths_domain",
     "TAL_WAX_SEAL_WOUND",
     "TAL_WAX_WAXEN_SHELL",

@@ -301,7 +301,54 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "df129a76eda9f76888beb30bb82e48c8870622ce829c56d7c81859da88ff68ef",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.brute.throw_focus"
+     ],
+     "set": {
+      "modifier": {
+       "schema": "TianxiaFoundry.TypedModifier.v1",
+       "source": "reviewed",
+       "targets": [
+        "Brutal Shove"
+       ],
+       "scope": "named",
+       "when": "success",
+       "optional": true,
+       "limit": "none",
+       "group": "Manhandle",
+       "precondition": "",
+       "martial_focus": true,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 20,
+         "direction": "away",
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:87"
+        },
+        {
+         "type": "save",
+         "ability": "dex",
+         "applies_to": "target",
+         "on_success": [],
+         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:87",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target",
+           "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:87"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#rooted_stance": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1333,15 +1380,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When a creature heals near your Living Claim",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger_reading": {
-     "kind": "healed"
-    }
+    "trigger_reading": null,
+    "modifies": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -1351,13 +1397,29 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "healed",
+     "on": "any",
+     "within_ft": 60,
+     "subject": "near sow living claim",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.root_feed"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "2e2277f1851b197b5f817cd14a492b603d682bae68d0609b88461dd0c98e5672",
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "aeb24472d032bc2761d1173662444c4bba67fe978eb615a9b697ba3eb822e89a",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.medicinal_sprout_bloom": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1489,13 +1551,14 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Shelter on an ally",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Shelter"
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -1505,13 +1568,49 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": null,
    "modifier": null,
    "options": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "68a4f1323b6f572f073878c439723e007e15986dc73cfd6679c164d811233a02",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_VERDANT_GROWTH_FEED_THE_ROOT#shelter"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "verdant_response",
+        "name": "Verdant Response",
+        "per": "turn",
+        "second_while": "grove_domain"
+       },
+       {
+        "type": "spend_mark",
+        "mark": "Growth Mark",
+        "count": 1,
+        "within_ft": 60,
+        "or_resource": "resource:named.root_feed"
+       },
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": 2,
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     }
+    }
+   ]
   },
   "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1662,13 +1761,18 @@
     "source": "printed_action_type",
     "trigger_reading": {
      "kind": "ally_damaged",
-     "range_ft": 60
-    }
+     "range_ft": 60,
+     "requires_mark": "Growth Mark"
+    },
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -1676,13 +1780,33 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "spend_mark",
+     "mark": "Growth Mark",
+     "applies_to": "attacker"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb"
+    },
+    {
+     "type": "damage",
+     "applies_to": "attacker",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [
+      "piercing"
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "b8a58ee25b10808208adb9201226c9c558179f4bbf12560e785f18a9ef675b78",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#willow_bend_defense": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1763,7 +1887,92 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "ae8402e0267d3a2a32a7c413ecf9cb0d9e0b2fc90947898e5b12504298a3250c",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "BRUTE_BASE_OVERRUN"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "contest_against",
+        "applies_to": "target",
+        "harmful": true,
+        "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:36",
+        "actor_check": {
+         "kind": "check",
+         "ability": "STR",
+         "skill": "Athletics",
+         "label": "Strength (Athletics)"
+        },
+        "target_check": {
+         "kind": "check",
+         "ability": "STR",
+         "skill": "Athletics",
+         "label": "Strength (Athletics)"
+        },
+        "on_fail": [],
+        "on_success": [
+         {
+          "type": "mark",
+          "mark": "Overrun",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_turn"
+          },
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:36"
+         },
+         {
+          "type": "creature_passage",
+          "applies_to": "self",
+          "requires_mark": "Overrun",
+          "no_oa": "none",
+          "duration": "until_end_of_turn",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:36"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            6
+           ],
+           [
+            5,
+            9,
+            2,
+            6
+           ],
+           [
+            10,
+            14,
+            3,
+            6
+           ],
+           [
+            15,
+            20,
+            4,
+            6
+           ]
+          ],
+          "duration": "instant",
+          "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:58"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.guardian.assist_the_line_zone": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

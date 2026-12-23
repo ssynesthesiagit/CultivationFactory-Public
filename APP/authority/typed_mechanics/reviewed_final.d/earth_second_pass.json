@@ -17,7 +17,8 @@
      "watcher": "self",
      "mark": "Burden Mark",
      "limit": "once_per_round",
-     "same_surface": true
+     "same_surface": true,
+     "by": "self"
     }
    ],
    "modifier": null,

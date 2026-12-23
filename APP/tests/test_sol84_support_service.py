@@ -44,8 +44,12 @@ def test_ally_stitch_heals_and_records_use_without_spending_recipients_reaction(
 @pytest.mark.parametrize("auto_turn,selection", [(False, "USE"), (True, "DECLINE")])
 def test_hostile_ask_me_use_decline_on_manual_and_controller_turns(tmp_path, auto_turn, selection):
     source = CM
+
+    def charged(bundles):  # the counter's printed cost: 2 Charge
+        next(row for row in bundles[0]["actor_template"]["resources"] if row["resource_id"].endswith("thunder_charge"))["initial"] = 2
+
     combat, table, mid, send, commit = fixture(tmp_path, [source, HEAL], foe_talents=[PRISON_BARS],
-        seed="SOL84-HOSTILE", owner_dc=50)
+        seed="SOL84-HOSTILE", owner_dc=50, bundle_transform=charged)
     _until(table, mid, commit, FOE)
     # The service enforces Prison Bars' Charge prerequisite. Lash: Jolt is a
     # legal hostile supernatural attack without setup and triggers the same row.

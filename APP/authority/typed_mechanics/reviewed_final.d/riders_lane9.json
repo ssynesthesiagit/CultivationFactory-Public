@@ -3647,8 +3647,6 @@
    "text_sha256": "f3b14b1a5b20aa2818aad33402310866df282f4c1647fa26f62f39127b86e192",
    "effects": [],
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
     "targets": [
      "Purify the Pulse"
     ],
@@ -3656,10 +3654,16 @@
     "when": "use",
     "optional": true,
     "limit": "none",
-    "group": "",
+    "group": "Greater Purification",
     "precondition": "",
     "extra_cp": 1,
-    "effects": []
+    "effects": [
+     {
+      "type": "exhaustion",
+      "amount": -1,
+      "applies_to": "target"
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
@@ -3678,7 +3682,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.life.physician_s_step": {
    "text_sha256": "95d207a9c98dfa747bb8bf88641bb0a903888021cf809b026cdd272508ab5648",
@@ -3830,7 +3834,42 @@
   "tianxia.talent.life.revitalizing_thread_conc_1_min": {
    "text_sha256": "f3e76434192b8e2b0a15efb7b721c68d112c8b6ce437bf0768e92efa8b77a553",
    "effects": [],
-   "modifier": null,
+   "modifier": {
+    "targets": [
+     "Mend the Pulse"
+    ],
+    "scope": "named",
+    "when": "replace_healing",
+    "optional": true,
+    "limit": "none",
+    "group": "Revitalizing Thread",
+    "precondition": "",
+    "extra_cp": 0,
+    "effects": [
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "mark": "Revitalizing Thread",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": true
+      },
+      "turn_start_effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     }
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": true
+    }
+   },
    "activation": {
     "economy": "passive",
     "trigger": "When you use Mend the Pulse",
@@ -3848,27 +3887,93 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#pulse_array_treatment": {
    "text_sha256": "5b2ff7eabf87dbf4295ed107033056e9fe462a6a7153c5c0c0572acc8bd01ae5",
    "effects": [],
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
     "targets": [
-     "Mend the Pulse",
-     "Borrowed Breath",
-     "Purify the Pulse"
+     "Mend the Pulse"
     ],
     "scope": "named",
     "when": "use",
     "optional": true,
     "limit": "none",
-    "group": "",
+    "group": "Pulse Array",
     "precondition": "",
-    "effects": [],
-    "extra_cp": 2
+    "extra_cp": 2,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "any",
+      "bearing_mark": "Pulse Seal",
+      "automatic_recipients": "allies",
+      "range_ft_by_cl": [
+       [
+        1,
+        9,
+        30
+       ],
+       [
+        10,
+        14,
+        60
+       ],
+       [
+        15,
+        20,
+        120
+       ]
+      ],
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          20,
+          4,
+          8
+         ]
+        ],
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "unless_kind": {
+         "kinds": [
+          "undead",
+          "construct"
+         ],
+         "except_owner_modifier": "tianxia.talent.life.esoteric_vitality"
+        }
+       }
+      ]
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
@@ -3887,28 +3992,92 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.life.shared_infirmary_hand_1_cp": {
    "text_sha256": "e9c08d951128dceb6f0ea055c8e3e44187378525a34f288c9d6afac57819fcbf",
    "effects": [],
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
     "targets": [
-     "Read the Pulse",
-     "Mend the Pulse",
-     "Borrowed Breath",
-     "Purify the Pulse"
+     "Mend the Pulse"
     ],
     "scope": "named",
     "when": "use",
     "optional": true,
     "limit": "none",
-    "group": "",
+    "group": "Shared Infirmary",
     "precondition": "",
-    "effects": [],
-    "extra_cp": 1
+    "extra_cp": 1,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count_by_cl": [
+       [
+        1,
+        4,
+        1
+       ],
+       [
+        5,
+        9,
+        2
+       ],
+       [
+        10,
+        20,
+        "pb"
+       ]
+      ],
+      "range_ft": 5,
+      "exclude_self": true,
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          20,
+          4,
+          8
+         ]
+        ],
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "unless_kind": {
+         "kinds": [
+          "undead",
+          "construct"
+         ],
+         "except_owner_modifier": "tianxia.talent.life.esoteric_vitality"
+        }
+       }
+      ]
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
@@ -3926,23 +4095,73 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.life.adrenaline_surge_1_cp_on_ally_life_ability": {
    "text_sha256": "b594df44fb8c0e5a3bb84c731481b7e4b5176e33270f0d5322778ad75260487d",
    "effects": [],
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_aspect_technique",
+    "targets": [
+     "Read the Pulse",
+     "Mend the Pulse",
+     "Borrowed Breath",
+     "Purify the Pulse"
+    ],
+    "scope": "named",
     "when": "use",
     "optional": true,
     "limit": "none",
-    "group": "Response",
-    "precondition": "you use a Life aspect ability on an ally other than yourself",
+    "group": "Adrenaline Surge",
+    "precondition": "",
     "extra_cp": 1,
-    "effects": []
+    "effects": [
+     {
+      "type": "target_reaction",
+      "applies_to": "target",
+      "exclude_self": true,
+      "options": [
+       {
+        "label": "Weapon attack",
+        "when": "weapon_target",
+        "effects": [
+         {
+          "type": "granted_weapon_attack"
+         }
+        ]
+       },
+       {
+        "label": "Move",
+        "when": "can_move",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": "speed",
+          "choose_subject_destination": true
+         }
+        ]
+       },
+       {
+        "label": "Stand up",
+        "when": "prone",
+        "effects": [
+         {
+          "type": "stand_up"
+         }
+        ]
+       },
+       {
+        "label": "Escape",
+        "when": "held",
+        "effects": [
+         {
+          "type": "escape_option_attempt"
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
@@ -3960,7 +4179,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#life_preserving_diagnosis": {
    "text_sha256": "9fa1f3687e06de631a4f1913e65e74436048f052360d07a8dbf35a5bd1026644",
@@ -4861,141 +5080,14 @@
   "tianxia.talent.shield.heaven_rebuking_bash_counter_cl_10_prereq_smashing_counter_projected_shield_face": {
    "text_sha256": "76012adb5ae012e5089588f33398800ae09f1aa8a2fd9ac9a468bd6db87fc992",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Smashing Counter"
-    ],
-    "scope": "named",
-    "when": "success",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [],
-    "options": [
-     {
-      "label": "push +15 feet",
-      "effects": [
-       {
-        "type": "forced_movement",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 15,
-        "distance_by_cl": [
-         [
-          1,
-          16,
-          15
-         ],
-         [
-          17,
-          20,
-          30
-         ]
-        ],
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:98",
-        "origin": "model_options",
-        "direction": "away"
-       }
-      ]
-     },
-     {
-      "label": "deal +2d8 + STR mod Bludgeoning",
-      "effects": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "dice": {
-         "count": 2,
-         "count_formula": null,
-         "sides": 8,
-         "bonus": null,
-         "bonus_formula": null
-        },
-        "flat": 0,
-        "formula": "key_ability_modifier",
-        "damage_types": [
-         "bludgeoning"
-        ],
-        "ability": "str",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:98",
-        "origin": "model_options",
-        "dice_by_cl": [
-         [
-          1,
-          16,
-          2,
-          8
-         ],
-         [
-          17,
-          20,
-          4,
-          8
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "label": "knock the target Prone",
-      "effects": [
-       {
-        "type": "condition",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "prone",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:98",
-        "origin": "model_options"
-       }
-      ]
-     },
-     {
-      "label": "shift 15 feet freely to stay adjacent",
-      "effects": [
-       {
-        "type": "movement",
-        "applies_to": "self",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 15,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:98",
-        "origin": "model_options",
-        "no_opportunity_attacks": true
-       }
-      ]
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": "When Smashing Counter succeeds",
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Smashing Counter"
+    "modifies": null,
+    "trigger_reading": null
    },
    "range": null,
    "area": null,
@@ -5007,7 +5099,138 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shield.smashing_counter_deflect_counter"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "STR_OR_DEX",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "menu",
+          "id": "smashing_counter",
+          "name": "Smashing Counter",
+          "label": "Choose one",
+          "count": 1,
+          "cast_only": true,
+          "options": [
+           "Push 5 feet",
+           "Knock Prone"
+          ],
+          "default": [
+           "Knock Prone"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away",
+          "menu": "smashing_counter",
+          "option": "Push 5 feet"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "menu": "smashing_counter",
+          "option": "Knock Prone"
+         },
+         {
+          "type": "menu",
+          "id": "heaven_rebuke",
+          "name": "Heaven-Rebuke Bash",
+          "label": "Add one impact",
+          "count": 1,
+          "cast_only": true,
+          "options": [
+           "Push 15 feet",
+           "2d8 Bludgeoning",
+           "Knock Prone",
+           "Follow 15 feet"
+          ],
+          "default": [
+           "2d8 Bludgeoning"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 15,
+          "distance_by_cl": [
+           [
+            1,
+            16,
+            15
+           ],
+           [
+            17,
+            20,
+            30
+           ]
+          ],
+          "direction": "away",
+          "menu": "heaven_rebuke",
+          "option": "Push 15 feet"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            16,
+            2,
+            8
+           ],
+           [
+            17,
+            20,
+            4,
+            8
+           ]
+          ],
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "menu": "heaven_rebuke",
+          "option": "2d8 Bludgeoning"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "menu": "heaven_rebuke",
+          "option": "Knock Prone"
+         },
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 15,
+          "no_oa": true,
+          "menu": "heaven_rebuke",
+          "option": "Follow 15 feet"
+         }
+        ],
+        "on_success": [],
+        "origin": "model_v2"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#mountain_rooted_rim": {
    "text_sha256": "780d3b11733cf7317cca496d82576828d09c3a28d22588bf85c1550b1215ec55",
@@ -5367,10 +5590,30 @@
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": "When the triggering attack misses and the attacker is adjacent to you",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "missed",
+      "where": {
+       "answered_with": [
+        "SHIELD_BASE_ACTIVE_DEFENSE"
+       ],
+       "by_within_ft": 5
+      }
+     },
+     {
+      "kind": "ally_missed",
+      "where": {
+       "answered_with": [
+        "SHIELD_BASE_ACTIVE_DEFENSE"
+       ],
+       "by_within_ft": 5
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -5382,7 +5625,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.shield.core_shield_mastery#the_mountain_fits_behind_one_shield": {
    "text_sha256": "76cadaeb79499cdcbb57c057330d9d303b8d407ba80672be08f10c902d9a8d2d",
@@ -7597,7 +7841,13 @@
   },
   "GLASS_BASE_TEMPER_GLASS_SURFACE": {
    "text_sha256": "21689837789dc3169fff621d2d89784bba2923ed11f36c11116d14d988d69ba4",
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "tempered_glass_body",
+     "duration": "one_minute"
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -7617,7 +7867,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_GLASS_CAREFUL_FEET_ON_BROKEN_LIGHT": {
    "text_sha256": "e842ffbd658adfe86854ddd6c928fe01370d1ab980b135c1b043aa9aa4ff5427",
@@ -7755,7 +8005,54 @@
   },
   "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#walking_pane_body": {
    "text_sha256": "19dd3179ba5eb2e57ea32731693abc9c34b7f2a5889346df639752af98efd3e3",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "on": "self",
+     "by": "enemy",
+     "melee": true,
+     "while": "tempered_glass_body",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Faultline Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "mark",
+       "mark": "Walking Pane",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ],
+     "limit": "once_per_round"
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "mark": "Faultline Mark",
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Walking Pane",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -7774,7 +8071,77 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "GLASS_BASE_TEMPER_GLASS_SURFACE"
+     ],
+     "options": [
+      {
+       "label": "Two boons: AC and soak",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "self",
+         "flat": 1,
+         "duration": "one_minute"
+        },
+        {
+         "type": "damage_reduction",
+         "applies_to": "self",
+         "formula": "pb",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "once_per_round": true,
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Two boons: AC and mark",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "self",
+         "flat": 1,
+         "duration": "one_minute"
+        },
+        {
+         "type": "state",
+         "name": "glass_guard_marks",
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Two boons: soak and mark",
+       "effects": [
+        {
+         "type": "damage_reduction",
+         "applies_to": "self",
+         "formula": "pb",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "once_per_round": true,
+         "duration": "one_minute"
+        },
+        {
+         "type": "state",
+         "name": "glass_guard_marks",
+         "duration": "one_minute"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#spell_breaker": {
    "text_sha256": "38d23ead3cd6283699052a0d490571d50552953d5f183aa6639741b25975713a",

@@ -51,6 +51,7 @@ def test_on_kill_drop_and_mark():
     assert f.me.temporary_hp == 10
     f = Fight([T + "warleader.core_shouts_morale_miracles#legion_unending", "WARLEADER_BASE_SET_THE_STANDARD"])
     f.me.resources["resource:named.momentum_mark"] = 2
+    f.e.typed_reaction_rows[ME] = [row for row in f.e.typed_reaction_rows[ME] if "legion" in row["feature_id"]]  # no Brace first
     for standard, hp, marks in ((False, 0, 2), (True, 5, 1)):
         if standard:
             f.me_uses("Set the Standard")
@@ -113,3 +114,50 @@ def test_shaped_darkness():
         else:
             zones.on_turn_start(f.e, f.foe)
         assert wanted in (conds(f.foe) + " " + " ".join(x.event_type for x in f.e.events[n:])), shape
+
+
+def test_saber_methods():
+    """A character fights with the one method picked for the Aspect; until then with the first printed."""
+    from character_creation.feature_choices import picked_components
+
+    methods = [f"SABERS_BASE_{name}_METHOD" for name in ("BATTLEFIELD_DAO", "DUAN_DAO_CLOSE_CUT", "EXECUTION_SABER", "CAVALRY_CRESCENT", "CRUEL_EDGE")]
+    owned = {"automatic_aspect_component_record_ids": ["SABERS_BASE_SABER_LINE_PRESSURE", *methods]}
+    for picked, kept in (({}, methods[0]), ({"saber_method": [methods[4]]}, methods[4])):
+        assert picked_components({**owned, **picked}) == ["SABERS_BASE_SABER_LINE_PRESSURE", kept]
+    kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.dao", "name": "Dao", "quantity": 1}]}}
+    for method, walk, pressed, lost, pushed, wounds in (  # the first method is always there: walking 10 feet adds PB
+            (methods[2], 0, False, 6, 0, 0), (methods[2], 0, True, 10, 0, 0), (methods[3], 20, False, 10, 1, 0),
+            (methods[3], 10, False, 10, 0, 0), (methods[4], 0, False, 6, 0, 1)):
+        f = Fight([method], kit=kit)
+        if pressed:
+            f._give(FOE, {"type": "mark", "mark": "Guard Pressured", "applies_to": "target"})
+        end, before = f.me.position, (f.foe.current_hp, f.foe.position.x)
+        f.e.state.current_actor_id = ME; ready(f.e)
+        if walk:
+            f.me.position = end.model_copy(update={"y": end.y + walk // 5}); use(f.e, f"Move to {end.x},{end.y}")
+        script(f.e, [15, 4, 1, 1, 1]); use(f.e, "Dao (Saber / Broadsword) attack", FOE)
+        assert (before[0] - f.foe.current_hp, f.foe.position.x - before[1], conds(f.foe).count("saber_wound")) == (lost, pushed, wounds), (method, walk)
+
+
+def test_barrage():
+    """One more shot as a Bonus Action once the Attack action shot; a second hit in the turn sets off the hit counters."""
+    talent = T + "barrage."
+    focus, blowback, pin = (talent + name for name in ("blitz_focus_hammering_shots_focus", "blowback_barrage_mobile_barrage_blitz", "pinning_volley_blitz"))
+    kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.duan_gong", "name": "Duan Gong", "quantity": 1},
+                                      {"item_id": "tianxia.mortal.gear.arrows_20", "name": "Arrows (20)", "quantity": 1}]}}
+    for ids, button, held, damage, left, pushed, state in (
+            ([], "Barrage", 0, 3, 0, 0, ""),
+            ([focus + "#hammering_shots"], "Hammering Shots", 1, 3 + 2 + 4, 0, 0, ""),
+            ([focus + "#blitz_focus"], "Barrage", 0, 3, 1, 0, ""),
+            ([blowback], "Barrage", 0, 3 + 1, 0, 2, ""),
+            ([pin], "Barrage", 0, 3, 0, 0, "restrained")):
+        f = Fight(["BARRAGE_BASE_BARRAGE", *ids], kit=kit, focus=held)
+        f.foe.position = f.me.position.model_copy(update={"x": f.me.position.x + 6})
+        f.e.state.current_actor_id = ME; ready(f.e)
+        shot = f"Duan Gong (Shortbow): {button}"
+        assert shot not in {row.display_name for row in f.e.legal_candidates()}
+        script(f.e, [15, 3]); use(f.e, "Duan Gong (Shortbow) attack", FOE)
+        before, at = f.foe.current_hp, f.foe.position.x
+        script(f.e, [15, 3, 1, 1]); use(f.e, shot, FOE)
+        got = (before - f.foe.current_hp, f.me.resources[FOCUS], f.foe.position.x - at)
+        assert got == (damage, left, pushed) and state in conds(f.foe), (ids, button, got, conds(f.foe))

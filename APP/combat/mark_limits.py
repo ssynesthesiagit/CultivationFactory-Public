@@ -229,9 +229,34 @@ def _walk(rows: Any):
                 yield from _walk(row.get(key))
 
 
+def _bearers(engine: Any, owner: Any, row: dict[str, Any]) -> list[tuple[Any, int]]:
+    """Who near enough bears the mark, and how many ("spend Growth Marks within 60 feet")."""
+    held = [(who, count(engine, owner, who, str(row["mark"]))) for who in engine.state.actors.values()
+            if who.active and engine._distance_actor_to_actor(owner, who) <= row["within_ft"]]
+    return [(who, number) for who, number in held if number]
+
+
+def payable(engine: Any, owner: Any, row: dict[str, Any]) -> bool:
+    return sum(number for _, number in _bearers(engine, owner, row)) + owner.resources.get(row.get("or_resource"), 0) >= int(row.get("count") or 1)
+
+
+def pay_from_anywhere(ctx: Any, row: dict[str, Any]) -> list[Any]:
+    """Take the marks wherever they are, the target's first, the pool that stands in for them last. Returns who lost one."""
+    left, payers = int(row.get("count") or 1), []
+    for who, number in sorted(_bearers(ctx.engine, ctx.actor, row), key=lambda pair: pair[0] is not ctx.target):
+        if left and spend(ctx.engine, ctx.actor, who, str(row["mark"]), ctx.source, taken := min(left, number)):
+            left -= taken
+            payers.append(who)
+    if left:
+        ctx.engine._spend_resource(ctx.actor, row["or_resource"], left, ctx.source)
+    return payers
+
+
 def needs_enough(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    rows = [r for r in _walk(((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects"))
-            if r.get("type") == "spend_mark" and int(r.get("count") or 1) > 1]
+    rows = [r for r in _walk(((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects")) if r.get("type") == "spend_mark"]
+    if any(r.get("within_ft") and not payable(engine, actor, r) for r in rows):
+        return False
+    rows = [r for r in rows if not r.get("within_ft") and int(r.get("count") or 1) > 1]
     target = engine.state.actors.get(next(iter(getattr(candidate, "target_ids", None) or ()), "")) if rows else None
     if not rows or target is None:
         return None

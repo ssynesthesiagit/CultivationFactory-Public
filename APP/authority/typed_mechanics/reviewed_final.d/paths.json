@@ -1495,115 +1495,103 @@
      "duration": "triggering_attack",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
      "origin": "paths-review"
-    }
-   ],
-   "options": [
+    },
     {
-     "label": "Rebound Ray",
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "margin": 2,
+      "answered_with": [
+      "tianxia.subpath.qi.mirror_cultivator.feature.qi_mirror"
+     ],
      "effects": [
       {
-       "type": "ac_bonus",
-       "amount": 2,
-       "duration": "triggering_attack",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
-       "origin": "paths-review"
-      },
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_ranged",
+       "type": "choose_effects",
+       "name": "Reflection",
        "count": 1,
-       "on_hit": [
+       "result": "missed because of Qi Mirror",
+       "options": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 2,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           1,
-           10,
-           2,
-           8
-          ],
-          [
-           11,
-           16,
-           3,
-           8
-          ],
-          [
-           17,
-           20,
-           4,
-           8
-          ]
-         ],
-         "formula": "key_ability_modifier",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
-         "origin": "paths-review"
+         "label": "Rebound Ray",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "cultivation_ranged",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "sides": 8
+             },
+             "dice_by_cl": [
+              [
+               1,
+               10,
+               2,
+               8
+              ],
+              [
+               11,
+               16,
+               3,
+               8
+              ],
+              [
+               17,
+               20,
+               4,
+               8
+              ]
+             ],
+             "formula": "key_ability_modifier",
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
+             "origin": "paths-review"
+            }
+           ],
+           "on_miss": [],
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
+           "origin": "paths-review"
+          }
+         ]
+        },
+        {
+         "label": "Slip Between Reflections",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "flat": 0,
+           "distance_ft": 5,
+           "duration": "instant",
+           "no_opportunity_attacks": true,
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
+           "origin": "paths-review"
+          }
+         ]
+        },
+        {
+         "label": "Silvered Guard",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "flat": 0,
+           "formula": "pb",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
+           "origin": "paths-review"
+          }
+         ]
         }
        ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
-       "origin": "paths-review"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193"
       }
-     ]
-    },
-    {
-     "label": "Slip Between Reflections",
-     "effects": [
-      {
-       "type": "ac_bonus",
-       "amount": 2,
-       "duration": "triggering_attack",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
-       "origin": "paths-review"
-      },
-      {
-       "type": "movement",
-       "applies_to": "self",
-       "flat": 0,
-       "distance_ft": 5,
-       "duration": "instant",
-       "no_opportunity_attacks": true,
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
-       "origin": "paths-review"
-      }
-     ]
-    },
-    {
-     "label": "Silvered Guard",
-     "effects": [
-      {
-       "type": "ac_bonus",
-       "amount": 2,
-       "duration": "triggering_attack",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
-       "origin": "paths-review"
-      },
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "flat": 0,
-       "formula": "pb",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
-       "origin": "paths-review"
-      }
-     ]
-    },
-    {
-     "label": "Read the Angle",
-     "effects": [
-      {
-       "type": "ac_bonus",
-       "amount": 2,
-       "duration": "triggering_attack",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
-       "origin": "paths-review"
-      }
-     ]
+     ],
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9193",
+     "origin": "paths-review"
     }
    ],
    "activation": {
@@ -1632,7 +1620,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "after": "roll"
   },
   "tianxia.subpath.qi.mirror_cultivator.feature.reflective_skin": {
    "text_sha256": "f1091bab318dd9cde06adf9d42b2b0b94da4b61e888c07bb6feabf295c963d9c",
@@ -2014,6 +2003,28 @@
     "kind": "instant"
    },
    "automation_coverage": "FULL"
+  },
+  "tianxia.subpath.qi.divination_cultivator.feature.predictive_step": {
+   "text_sha256": "afb75019767e2bbee369a6a38236e5d3f5c9a14133e76c9bcb19e96b0aa17aab",
+   "after": "roll",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "amount": 3,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10562",
+     "origin": "paths-review",
+     "duration": "triggering_attack"
+    },
+    {
+     "type": "movement",
+     "mode": "move",
+     "distance_ft": 5,
+     "no_opportunity_attacks": true,
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:10562",
+     "origin": "paths-review"
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

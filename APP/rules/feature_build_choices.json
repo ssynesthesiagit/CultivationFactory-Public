@@ -724,5 +724,60 @@
         "grants": {}
       }
     ]
+  },
+  "SABERS_BASE_FIVE_SABER_METHODS": {
+    "source_id": "SABERS_BASE_FIVE_SABER_METHODS",
+    "name": "Five Saber Methods",
+    "acquisition": {
+      "aspect_id": "tianxia.aspect.sabers",
+      "field": "saber_method"
+    },
+    "options": [
+      {
+        "id": "SABERS_BASE_BATTLEFIELD_DAO_METHOD",
+        "name": "Battlefield Dao Method",
+        "grants": {
+          "saber_method": [
+            "SABERS_BASE_BATTLEFIELD_DAO_METHOD"
+          ]
+        }
+      },
+      {
+        "id": "SABERS_BASE_DUAN_DAO_CLOSE_CUT_METHOD",
+        "name": "Duan Dao Close-Cut Method",
+        "grants": {
+          "saber_method": [
+            "SABERS_BASE_DUAN_DAO_CLOSE_CUT_METHOD"
+          ]
+        }
+      },
+      {
+        "id": "SABERS_BASE_EXECUTION_SABER_METHOD",
+        "name": "Execution Saber Method",
+        "grants": {
+          "saber_method": [
+            "SABERS_BASE_EXECUTION_SABER_METHOD"
+          ]
+        }
+      },
+      {
+        "id": "SABERS_BASE_CAVALRY_CRESCENT_METHOD",
+        "name": "Cavalry Crescent Method",
+        "grants": {
+          "saber_method": [
+            "SABERS_BASE_CAVALRY_CRESCENT_METHOD"
+          ]
+        }
+      },
+      {
+        "id": "SABERS_BASE_CRUEL_EDGE_METHOD",
+        "name": "Cruel Edge Method",
+        "grants": {
+          "saber_method": [
+            "SABERS_BASE_CRUEL_EDGE_METHOD"
+          ]
+        }
+      }
+    ]
   }
 }

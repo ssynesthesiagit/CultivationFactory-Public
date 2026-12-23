@@ -39,7 +39,8 @@
        "formula": "pb*2",
        "min_cl": 10
       }
-     ]
+     ],
+     "by": "self"
     }
    ],
    "activation": {

@@ -2288,15 +2288,42 @@
   "tianxia.talent.scoundrel.reliances_reversals#reliances": {
    "effects": [
     {
-     "type": "scoundrel_check",
+     "type": "contest_against",
      "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "check",
+      "ability": "DEX",
+      "skill": "Sleight of Hand",
+      "label": "Dexterity (Sleight of Hand)"
+     },
+     "target_check": {
+      "options": [
+       {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Acrobatics",
+        "label": "Dexterity (Acrobatics)"
+       }
+      ]
+     },
      "on_success": [
       {
-       "type": "take_weapon",
+       "type": "negate_attack"
+      },
+      {
+       "type": "condition",
+       "condition": "disarmed",
        "applies_to": "target"
       }
      ],
-     "harmful": true
+     "on_fail": []
     }
    ],
    "options": null,
@@ -2332,7 +2359,7 @@
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
+    "source": "reviewed",
     "targets": [
      "Dirty Trick",
      "Steal"
@@ -2347,8 +2374,13 @@
     "range_ft_by_cl": [
      [
       1,
-      20,
+      11,
       30
+     ],
+     [
+      12,
+      30,
+      60
      ]
     ]
    },
@@ -2367,7 +2399,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "45c2ca08e473cdf3598f86457529ee6ce67787c23a7c9b95fde5e390102e764c"
+   "text_sha256": "45c2ca08e473cdf3598f86457529ee6ce67787c23a7c9b95fde5e390102e764c",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.scoundrel.sovereign_of_ten_thousand_empty_sleeves_sovereign_form": {
    "effects": [

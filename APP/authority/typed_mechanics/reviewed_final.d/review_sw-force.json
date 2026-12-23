@@ -2371,7 +2371,7 @@
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
+    "source": "reviewed_final",
     "targets": [
      "Impact"
     ],
@@ -2382,7 +2382,28 @@
     "group": "",
     "precondition": "",
     "extra_cp": 1,
-    "effects": []
+    "effects": [
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "construct"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "bludgeoning"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 10
+        }
+       }
+      ]
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
@@ -2408,7 +2429,7 @@
    },
    "target": null,
    "text_sha256": "476acbcf39888aaee65b6af5fbc6b58ef9b979db8c301910c38601f93f8014ec",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

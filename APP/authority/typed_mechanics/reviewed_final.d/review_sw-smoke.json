@@ -327,14 +327,36 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sniper.perfect_shot_bonus_action_expend_focus": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "attack rolls",
+     "duration": "until_end_of_turn",
+     "roll_target": {
+      "kind": "attack",
+      "next": true,
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     }
+    },
+    {
+     "type": "condition",
+     "condition": "aimed_line",
+     "applies_to": "self",
+     "duration": "until_end_of_turn"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -354,7 +376,7 @@
    },
    "target": null,
    "text_sha256": "6d71af73bc8b6d7da6555bd2a39476b8421ce51732786f5adf7a945f4c6cc939",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sniper.core_precision_arts#severing_the_flight_line": {
    "effects": [

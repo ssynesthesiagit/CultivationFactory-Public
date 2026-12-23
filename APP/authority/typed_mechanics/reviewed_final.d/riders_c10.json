@@ -238,10 +238,11 @@
     "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Barrage"
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "range": null,
    "area": null,
@@ -258,22 +259,10 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Barrage"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "622d72814e1726568fac88457f4eeb3086147f006719e735e26e128780fefc9d",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": null
   },
   "tianxia.talent.barrage.spinning_shot_blitz": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

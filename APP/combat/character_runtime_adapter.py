@@ -1179,7 +1179,8 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
         rolled_ac = on_attack_rolled(self, actor, target,
             {'source_definition_id':source_id, 'range_ft':(declared_action.range_ft or declared_action.reach_ft) if declared_action else None,
              'attack_is_ranged':int(ranged), 'attack_roll_id':roll.roll_id,
-             'action_name':declared_action.display_name if declared_action else 'Attack'}, intent)
+             'action_name':declared_action.display_name if declared_action else 'Attack'}, intent,
+            (roll.total, natural, effective_ac))
         if rolled_ac:
             effective_ac += rolled_ac
             hit = natural != 1 and (natural == 20 or roll.total >= effective_ac)

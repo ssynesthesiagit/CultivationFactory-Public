@@ -3,7 +3,46 @@
  "mechanics": {
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze": {
    "text_sha256": "50f90eea524318e04935301e2be077a8faaae296cd17a3cdd5c882f0b47697a4",
-   "effects": [],
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "best": true,
+      "options": [
+       {
+        "kind": "check",
+        "ability": "INT",
+        "skill": "Investigation",
+        "label": "Intelligence (Investigation)"
+       },
+       {
+        "kind": "check",
+        "ability": "WIS",
+        "skill": "Perception",
+        "label": "Wisdom (Perception)"
+       }
+      ]
+     },
+     "target_check": {
+      "kind": "dc",
+      "basis": "ten_plus_pb",
+      "label": "10 + its Proficiency Bonus"
+     },
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Analyzed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 24
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -24,7 +63,19 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "kind": "creature",
+    "relation": "enemy"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 60,
+    "centered_on_self": true
+   }
   },
   "tianxia.talent.music.echoing_step_bonus_action_1_cp": {
    "text_sha256": "afff5773be6e3dca257f3654138ee0592444b676b123facd7b86813a5cbdc895",

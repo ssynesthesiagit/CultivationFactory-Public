@@ -3,54 +3,104 @@
  "mechanics": {
   "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#blitz_focus": {
    "text_sha256": "6dde990dc76f6a6f1bb0bbaa566e00e57808bb9c4d00016c2235a6e9b2b6c35e",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "melee": false,
+     "hits": {
+      "least": 2,
+      "anyone": true
+     },
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Whenever at least two attacks hit during one Barrage"
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": null,
    "duration": {
+    "kind": "instant",
     "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "options": null,
+   "use_limit": null
   },
   "tianxia.talent.barrage.pinning_volley_blitz": {
    "text_sha256": "a5a5b99ead821058b7954042c3df4dab67fab8d0ad94a16daf6c42aee7bda516",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed_final",
-    "targets": [
-     "Barrage"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "at least two attacks in your Barrage hit the same creature",
-    "effects": []
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "melee": false,
+     "hits": {
+      "least": 2
+     },
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "restrained",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "halved": true,
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Barrage",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When at least two attacks in your Barrage hit the same creature"
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": null,
    "duration": {
+    "kind": "instant",
     "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "options": null,
+   "use_limit": null
   },
   "tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal": {
    "text_sha256": "19202742b3f8a362134bb5f2e4facd695d3203490179f52e642c65f2945ee529",
@@ -106,35 +156,24 @@
   "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots": {
    "text_sha256": "32b535c73636ec6514b5c12e7fa94064f09c4f5972822cfcbe7802bee28f9353",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed_final",
-    "targets": [
-     "Barrage"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "martial_focus": true,
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Barrage",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When making a Barrage"
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": null,
    "duration": {
+    "kind": "instant",
     "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "options": null,
+   "use_limit": null
   },
   "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot": {
    "text_sha256": "0c05e9821af0400695f0a8bc03cf37f72d99001ff1cb6944cd0e9174dd9ffff3",

@@ -3259,7 +3259,7 @@ class Gate2Engine:
             # The attack was rolled, so its printed after-roll responses (Active Defense) still
             # apply even when a before_attack reply forces the final miss; the forced outcome below is kept.
             from .typed_reactions import on_attack_rolled
-            rolled_ac = on_attack_rolled(self, actor, target, spec, intent)
+            rolled_ac = on_attack_rolled(self, actor, target, spec, intent, (total, natural, effective_ac))
             if rolled_ac:
                 effective_ac += rolled_ac
                 provisional_hit = critical_attacks.hits(natural, total, effective_ac, critical_threshold)

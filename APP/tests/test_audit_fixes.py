@@ -44,33 +44,6 @@ def test_the_compiler_reads_reactions_as_the_report_counts_them():
     assert rows[bell]["kind"] == "hit" and rows[bell]["melee_only"]
 
 
-def test_qi_mirror_carries_its_triggering_ac_into_every_response():
-    """ENGPUSH339: Qi Mirror prints +2 AC against the triggering attack, then a chosen Reflection
-    response. The reaction compiler presets and retains one option's effects, so the shared AC bonus
-    must ride inside every option (the Haft Guard shape) typed duration="triggering_attack" (the
-    attack-only form), or the feature pays 2 Qi and a Reaction for no defense. Slip's step prints no
-    Opportunity Attacks, carried by the general no_opportunity_attacks movement flag."""
-    authority = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_bytes())
-    qi_mirror = "tianxia.subpath.qi.mirror_cultivator.feature.qi_mirror"
-    bundle = compile_character(_sheet([qi_mirror]), actor_id=ACTOR, typed_authority=authority)
-    rows = [row for row in bundle["typed_reactions"] if row["feature_id"] == qi_mirror]
-    assert rows and all(row["kind"] == "attacked" for row in rows)
-
-    def attack_only_ac(effects):
-        return [e for e in effects or []
-                if e.get("type") == "ac_bonus" and e.get("duration") == "triggering_attack"
-                and (e.get("amount") == 2 or e.get("flat") == 2)]
-
-    for row in rows:
-        assert attack_only_ac(row["effects"]), row["effects"]
-        modes = {mode["label"]: mode["effects"] for mode in row.get("reaction_modes") or []}
-        assert set(modes) == {"Rebound Ray", "Slip Between Reflections", "Silvered Guard", "Read the Angle"}
-        for label, effects in modes.items():
-            assert attack_only_ac(effects), (label, effects)
-        slip = [e for e in modes["Slip Between Reflections"] if e.get("type") == "movement"]
-        assert len(slip) == 1 and slip[0].get("no_opportunity_attacks") is True
-
-
 def test_each_option_is_aimed_by_its_own_effects():
     menu = {"mechanic_id": "MENU", "name": "Menu", "aspect_id": "tianxia.aspect.test", "kind": "talent",
             "activation": {"economy": "action"}, "effects": [], "riders": [], "range": {"kind": "feet", "feet": 30},

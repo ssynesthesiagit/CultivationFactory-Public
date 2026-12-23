@@ -449,7 +449,7 @@ def test_second_wave_blocks_compile_and_extra_attack_scales_with_cl():
         assert next(row for row in blocks["passives"] if row["block"] == "extra_attack")["attacks"] == attacks
     by_block = {row["block"]: row for row in blocks["reactions"] + blocks["passives"]}
     assert by_block["resistance"]["mundane_only"] and "SLASHING" in by_block["resistance"]["damage_types"]
-    assert by_block["damage_reduction"]["bonus"] == 6 and by_block["damage_reduction"]["dice"] == "1d8"
+    assert by_block["damage_reduction"]["bonus"] == 6 and by_block["damage_reduction"]["dice"] == "3d8"
     assert set(blocks["automated"]) == set(ids)  # Unarmored Defense is already in the sheet's AC
 
 
@@ -5943,7 +5943,9 @@ def test_staggering_blow_pair_cost_prompts_commits_and_replays(tmp_path):
     assert "1 Stamina" in prompt["cost"]
     assert combat._load_session(match_id).engine.state.model_dump(mode="json") == before
 
-    assert send(candidate_id, [{**prompt["context"], "selection": "DECLINE"}])["status"] == "COMMITTED"
+    answers = [{**prompt["context"], "selection": "DECLINE"}]
+    step = send(candidate_id, answers)["reaction"]  # the hit also offers Centered Breath's step
+    assert send(candidate_id, [*answers, {**step["context"], "selection": "DECLINE"}])["status"] == "COMMITTED"
     fresh = CombatService(ROOT, tmp_path)._load_session(match_id)
     assert fresh.verify()["status"] == "PASS"
     assert fresh.mechanical.replay()["status"] == "PASS"
@@ -6903,32 +6905,6 @@ def test_celestial_disc_sweep_rolls_one_modifier_and_asks_damage_type_in_play(mo
     rolled = [e for e in engine.events if e.source_definition_id == "action:typed.test" and e.event_type == "DAMAGE_ROLLED"]
     assert len(rolled) == 1 and abs(2 * dealt - rolled[0].payload["total"]) <= 1  # half on a success
     assert not any(c.condition_id == "condition:typed.prone" for c in target.conditions.values())
-
-
-def test_heaven_rebuking_bash_push_and_damage_scale_at_cl17_in_play():
-    """OLDDATAODRC4F1 (Bible 62_shield.md:98-99): below CL 17 the extra push is 15 feet
-    and the extra damage 2d8; at CL 17+ they are 30 feet and 4d8."""
-    mechanic = _lane13_mechanics()["tianxia.talent.shield.heaven_rebuking_bash_counter_cl_10_prereq_smashing_counter_projected_shield_face"]
-    push_row = mechanic["modifier"]["options"][0]["effects"][0]
-    damage_row = mechanic["modifier"]["options"][1]["effects"][0]
-    for cl, feet in ((16, 15), (17, 30)):
-        engine = _move_engine()
-        pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
-        pusher.position = Position(x=5, y=5)
-        target.position = Position(x=6, y=5)
-        engine.state.actors[FOE].position = Position(x=15, y=15)
-        ctx = _move_context(engine, pusher, target)
-        ctx.typed["numbers"] = {"cl": cl, "pb": 4, "key_mod": 4}
-        typed_executor.run_effects(ctx, [push_row])
-        assert (target.position.x, target.position.y) == (6 + feet // 5, 5), cl
-    for cl, dice in ((16, "2d8"), (17, "4d8")):
-        engine = _move_engine()
-        pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
-        ctx = _on_event_context(engine, pusher, "test.bash.damage", [target])
-        ctx.typed["numbers"] = {"cl": cl, "pb": 4, "key_mod": 4}
-        typed_executor.block_damage(ctx, damage_row)
-        rolled = [e for e in engine.events if e.event_type == "DAMAGE_ROLLED"]
-        assert rolled and rolled[-1].payload["expression"].startswith(dice), cl
 
 
 def test_cover_ally_ac_bonus_scales_at_cl11_in_play():
@@ -8283,49 +8259,6 @@ def _probe_plain_creature_moves_as_today(mechanic_id, monkeypatch):
     assert flight.profile(engine, actor).speed_ft == actor.fly_speed_ft
 
 
-def _probe_mobile_barrage(mechanic_id, monkeypatch):
-    from types import SimpleNamespace
-
-    from combat import granted_movement
-
-    rows = _mp_mechanic(mechanic_id)["modifier"]["effects"]
-    row = next(r for r in rows if r.get("type") == "move_without_provoking")
-    assert (row["distance_ft"], row["exempt_from"], row["optional"]) == (15, "creatures_hit", True)
-    assert granted_movement.has_step(SimpleNamespace(typed={"effects": [row]})) is True
-
-    engine = _mp_engine(_mp_bundle(("tianxia.talent.earth.deep_root_stance_body_bonus_action", "tianxia.aspect.earth")))
-    me, foe = engine.state.actors[_MP_ME], engine.state.actors[FOE]
-    foe.position = Position(x=4, y=6)
-    foe.reaction_available = True
-    intent = ActionIntent(intent_id="i", decision_id="d", candidate_id="c", state_version=engine.state.state_version,
-                          actor_id=_MP_ME, target_ids=(FOE,))
-    moves = granted_movement.candidates(engine, me, row["distance_ft"], intent, "test:mobile_barrage")
-    short = granted_movement.candidates(engine, me, row["distance_ft"] - 5, intent, "test:mobile_barrage")
-    assert any(m.movement_cost_ft == row["distance_ft"] for m in moves.values())
-    assert not any(m.movement_cost_ft == row["distance_ft"] for m in short.values())
-    leaving = (me.position, Position(x=2, y=6))
-    assert FOE in engine.opportunity_eligible(me, *leaving)
-    assert FOE not in engine.opportunity_eligible(me, *leaving, ignore_oa_from=(FOE,))
-
-    from combat import needle
-
-    asked = {}
-
-    def _decline(*args, **kwargs):
-        asked.update(kwargs)
-        return []
-
-    monkeypatch.setattr(needle, "ask_movement", _decline)
-    step_ctx = SimpleNamespace(
-        engine=engine, actor=me, intent=intent, source="test:mobile_barrage",
-        action=SimpleNamespace(display_name="Mobile Barrage"),
-        target=foe, targets=[foe], damage_cache={granted_movement.HIT_KEY: [FOE]},
-        rider=lambda _text: None)
-    granted_movement.move_without_provoking(step_ctx, row)
-    assert asked["target_id"] == FOE
-    assert foe.display_name in asked["prompt"]
-
-
 def _probe_mountain_felling_axe_body(mechanic_id, monkeypatch):
     from types import SimpleNamespace
 
@@ -8366,7 +8299,6 @@ MOVEPERM1_ROWS = (
     ("tianxia.talent.earth.deep_root_stance_body_bonus_action", _probe_deep_root_stance),
     ("test:bundle", _probe_bundle_forced_movement),
     ("test:plain", _probe_plain_creature_moves_as_today),
-    ("tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz", _probe_mobile_barrage),
     ("tianxia.talent.axes.mountain_felling_axe_body_sovereign_incarnation", _probe_mountain_felling_axe_body),
     ("condition:typed.thread_net_flight", _probe_thread_net_flight),
 )

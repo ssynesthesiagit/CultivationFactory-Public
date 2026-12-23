@@ -146,7 +146,50 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:126",
+     "actor_check": {
+      "best": true,
+      "options": [
+       {
+        "kind": "check",
+        "ability": "WIS",
+        "skill": "Medicine",
+        "label": "Wisdom (Medicine)"
+       },
+       {
+        "kind": "check",
+        "ability": "INT",
+        "skill": "Investigation",
+        "label": "Intelligence (Investigation)"
+       },
+       {
+        "kind": "cultivation",
+        "label": "Cultivation"
+       }
+      ]
+     },
+     "target_check": {
+      "kind": "dc",
+      "basis": "save_dc"
+     },
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Opened",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ],
+     "on_fail": []
+    }
+   ],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -155,7 +198,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "be3b1ee7df278dfa62ef9eb87f49b7809bac550d24117a52df3fe86c01e323d0",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.tiger_crane_alternation_sequence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -303,65 +346,83 @@
     "group": "",
     "limit": "once_per_turn",
     "optional": false,
-    "options": [
-     {
-      "effects": [
-       {
-        "type": "disadvantage",
-        "applies_to": "target",
-        "on": "its next attack roll",
-        "duration": "until_start_of_next_turn",
-        "roll_target": {
-         "kind": "attack",
-         "next": true,
-         "preview": {
-          "group": "attack",
-          "kind": "attack"
-         }
-        }
-       }
-      ],
-      "label": "Hinder Next Attack"
-     },
-     {
-      "effects": [
-       {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "duration": "until_start_of_next_turn"
-       }
-      ],
-      "label": "Deny Reactions"
-     },
-     {
-      "effects": [
-       {
-        "type": "extra_damage",
-        "applies_to": "target",
-        "dice": {
-         "count": 2,
-         "sides": 10
-        },
-        "damage_types": [
-         "bludgeoning"
-        ],
-        "duration": "instant"
-       }
-      ],
-      "label": "Extra Bludgeoning"
-     }
-    ],
-    "precondition": "a Grappled/clinched foe",
+    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
     "targets": [
      "Unarmed Strike"
     ],
-    "when": "hit"
+    "when": "hit",
+    "options": [
+     {
+      "label": "Hinder Next Attack",
+      "effects": [
+       {
+        "type": "if_condition",
+        "condition": "grappled",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "its next attack roll",
+          "duration": "until_start_of_next_turn",
+          "roll_target": {
+           "kind": "attack",
+           "next": true,
+           "preview": {
+            "group": "attack",
+            "kind": "attack"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Deny Reactions",
+      "effects": [
+       {
+        "type": "if_condition",
+        "condition": "grappled",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Extra Bludgeoning",
+      "effects": [
+       {
+        "type": "if_condition",
+        "condition": "grappled",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 10
+          },
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    "text_sha256": "b963a4dfc08e57f7dd7a6ac942d966d454032ed5756c27fce3e454ce784740e4",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.axe_kick_descent_form": {
    "text_sha256": "cb7b9a54bc40d2f4054603542d60be30ff7dbfa32d23af6b3710bd1bb157d44b",

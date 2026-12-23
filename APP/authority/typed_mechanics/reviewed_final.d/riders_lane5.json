@@ -489,31 +489,14 @@
   "tianxia.talent.smoke.core_incense_smothering_arts#cinder_without_flame": {
    "effects": [],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Cinder Wisp"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "damage_type": [
-     "fire",
-     "poison",
-     "necrotic"
-    ],
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Cinder Wisp",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Cinder Wisp"
+    "modifies": null,
+    "trigger_reading": null
    },
    "range": null,
    "area": null,
@@ -526,10 +509,143 @@
    },
    "target": null,
    "text_sha256": "b06f0c5a98517712fa7c6ee9a6e70f22772e02bb17437d781656f1786cc07c97",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_SMOKE_CINDER_WISP"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "fire",
+           "poison",
+           "necrotic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "origin": "model_v2",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            20,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Smoke Trace",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          },
+          "origin": "structure"
+         },
+         {
+          "type": "if_target_state",
+          "in_my_zone": true,
+          "effects": [
+           {
+            "type": "extra_damage",
+            "dice": {
+             "count": 2,
+             "sides": 6
+            },
+            "inherit_damage_type": true
+           },
+           {
+            "type": "save",
+            "ability": "CON",
+            "dc": "technique_save_dc",
+            "on_fail": [
+             {
+              "type": "healing_reduction",
+              "applies_to": "target",
+              "amount": "none",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ],
+            "on_success": []
+           }
+          ]
+         }
+        ],
+        "on_miss": [],
+        "origin": "model_v2"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.smoke.incense_calm_bonus_action_1_cp": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "if_target_state",
+     "in_my_zone": true,
+     "effects": [
+      {
+       "type": "temp_hp",
+       "formula": "pb+key_ability_modifier",
+       "applies_to": "target"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [
+         "frightened",
+         "poisoned"
+        ],
+        "abilities": []
+       },
+       "duration": "one_minute"
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -539,8 +655,8 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "special",
-    "text": "Your Smoke Veil"
+    "kind": "feet",
+    "feet": 60
    },
    "area": null,
    "cost": [
@@ -562,7 +678,7 @@
     "text": "Yourself or one ally inside your Smoke Veil"
    },
    "text_sha256": "00b930e9ac2ee073dc5557ec00bc25389b78f75b2e89d5c4d2c217d80e008113",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.smoke.core_incense_smothering_arts#censer_court_method": {
    "effects": [

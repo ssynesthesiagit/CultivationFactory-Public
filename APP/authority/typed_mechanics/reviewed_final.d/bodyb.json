@@ -183,12 +183,22 @@
    "min_cl": 10
   },
   "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique#unwilling_boost": {
-   "text_sha256": "2764c348784f2333a62e6407abb0f563b21670be59d00995722ce693ba30d50e",
+   "text_sha256": "5fed51a21b8d609c2d8dc7e6abd800eb9811bc30f3b9c97b185038db1d643103",
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 15,
+     "type": "on_event",
+     "event": "hit",
+     "by": "enemy",
+     "on": "self",
+     "opportunity": true,
+     "own_turn": true,
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 15
+      }
+     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:78"
     }
    ],

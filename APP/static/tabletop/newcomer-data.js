@@ -815,14 +815,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Growth Mark": [
     {
+      "source": "TAL_VERDANT_GROWTH_FEED_THE_ROOT#feed",
+      "name": "Feed the Root",
+      "text": "- Feed the Root (Passive, 1/turn): Placing a Growth Mark near a Living Claim grants that Claim 1 Root Feed (spendable like a Growth Mark)."
+    },
+    {
       "source": "tianxia.talent.verdant_growth.staff_becomes_branch_graft",
       "name": "Staff Becomes Branch",
       "text": "- Staff Becomes Branch (Graft): Wooden staffs, spears, bows, shields, and fans count as Living Mediums; 1/turn hitting with a wooden weapon applies 1 Growth Mark."
-    },
-    {
-      "source": "TAL_VERDANT_GROWTH_FEED_THE_ROOT",
-      "name": "Feed the Root",
-      "text": "Sow Living Claim & Feed the Root\n- Feed the Root (Passive, 1/turn): Placing a Growth Mark near a Living Claim grants that Claim 1 Root Feed (spendable like a Growth Mark)."
     }
   ],
   "Guarding Iron": [
@@ -1120,14 +1120,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Momentum Mark": [
     {
+      "source": "WARLEADER_BASE_MOMENTUM_MARKS#momentum_marks",
+      "name": "Momentum Marks",
+      "text": "- Momentum Marks: Hold up to PB Momentum Marks. Earn 1 Momentum Mark (1/turn) when a Commanded ally benefits from your Standard, strikes your called objective, uses Help, or rallies. Spend Momentum (No Action, 1/round) on Command Responses:"
+    },
+    {
       "source": "WARLEADER_BASE_MOMENTUM_MARKS",
       "name": "Momentum Marks",
       "text": "- Momentum Marks: Hold up to PB Momentum Marks. Earn 1 Momentum Mark (1/turn) when a Commanded ally benefits from your Standard, strikes your called objective, uses Help, or rallies. Spend Momentum (No Action, 1/round) on Command Responses:\n - Step on My Count (1 Mark): When an ally starts/ends turn or is missed, they shift 5 feet (10 ft at Nascent) with no Opportunity Attacks.\n - Brace the Line (1 Mark): When an ally is hit or fails a damage Dex/Con save, reduce damage by PB + key mod (or turn the hit into a miss if +2 AC would miss).\n - Strike on My Count (1 Mark): When an ally hits, add +PB (+2×PB at Nascent) to their damage roll."
-    },
-    {
-      "source": "WARLEADER_BASE_MOMENTUM_MARKS#momentum_marks",
-      "name": "Momentum Marks",
-      "text": "- Momentum Marks: Hold up to PB Momentum Marks. Earn 1 Momentum Mark (1/turn) when a Commanded ally benefits from your Standard, strikes your called objective, uses Help, or rallies. Spend Momentum (No Action, 1/round) on Command Responses:\n- Momentum Marks: Hold up to PB Momentum Marks. Earn 1 Momentum Mark (1/turn) when a Commanded ally benefits from your Standard, strikes your called objective, uses Help, or rallies. Spend Momentum (No Action, 1/round) on Command Responses:\n - Step on My Count (1 Mark): When an ally starts/ends turn or is missed, they shift 5 feet (10 ft at Nascent) with no Opportunity Attacks.\n - Brace the Line (1 Mark): When an ally is hit or fails a damage Dex/Con save, reduce damage by PB + key mod (or turn the hit into a miss if +2 AC would miss).\n - Strike on My Count (1 Mark): When an ally hits, add +PB (+2×PB at Nascent) to their damage roll."
     }
   ],
   "Monkey Link": [
@@ -1364,6 +1364,11 @@ Object.assign(RESOURCE_RULES, {
     }
   ],
   "Root Feed": [
+    {
+      "source": "TAL_VERDANT_GROWTH_FEED_THE_ROOT#feed",
+      "name": "Feed the Root",
+      "text": "- Feed the Root (Passive, 1/turn): Placing a Growth Mark near a Living Claim grants that Claim 1 Root Feed (spendable like a Growth Mark)."
+    },
     {
       "source": "TAL_VERDANT_GROWTH_FEED_THE_ROOT",
       "name": "Feed the Root",

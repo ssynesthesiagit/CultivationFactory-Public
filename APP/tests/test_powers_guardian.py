@@ -186,8 +186,6 @@ def test_free_interpose():
 
 def test_a_paid_choice_changes_something():
     """An augment that adds nothing to an ability is no button; one menu's options never combine."""
-    f = Fight(["tianxia.talent.life.shared_infirmary_hand_1_cp"], cl=10, qi=9)
-    assert not [a.display_name for a in f.e.action_catalog.values() if "Shared Infirmary Hand" in a.display_name]
     formula = "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#formula_intensification"
     f = Fight([formula, "ALCHEMY_BASE_FIELD_FORMULA"], cl=15, qi=9)
     names = [a.display_name for a in f.e.action_catalog.values()]

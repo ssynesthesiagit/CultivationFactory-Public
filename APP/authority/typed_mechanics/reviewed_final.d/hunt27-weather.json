@@ -23,16 +23,7 @@
     "amount": 1,
     "concentration": true
    },
-   "effects": [
-    {
-     "type": "choose_willing",
-     "applies_to": "ally",
-     "range_ft": 5,
-     "target_only": true,
-     "allow_hostile_target": true,
-     "effects": []
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "range": {
     "feet": 5,
@@ -41,7 +32,140 @@
    "target": {
     "text": "One willing creature"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Wind",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat_by_cl": [
+        [
+         1,
+         4,
+         10
+        ],
+        [
+         5,
+         9,
+         15
+        ],
+        [
+         10,
+         14,
+         20
+        ],
+        [
+         15,
+         40,
+         30
+        ]
+       ],
+       "duration": "concentration"
+      }
+     ]
+    },
+    {
+     "label": "Rain",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "STR",
+         "DEX"
+        ]
+       },
+       "hazards": [
+        "grappled"
+       ],
+       "on": "checks to escape a grapple",
+       "duration": "concentration"
+      }
+     ]
+    },
+    {
+     "label": "Cold",
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "cold"
+       ],
+       "duration": "concentration",
+       "min_cl": 5
+      }
+     ]
+    },
+    {
+     "label": "Heat",
+     "effects": [
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "heat_mantle",
+       "duration": "concentration",
+       "turn_start_effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Dry",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "against": [
+         "disease",
+         "poisoned",
+         "damage:poison"
+        ]
+       },
+       "on": "saves against poison and disease",
+       "duration": "concentration"
+      }
+     ]
+    },
+    {
+     "label": "Thunder",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "death_save"
+       },
+       "on": "death saving throws",
+       "duration": "concentration"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "against": [
+         "stunned",
+         "frightened"
+        ]
+       },
+       "on": "saves against Stunned or Frightened",
+       "duration": "concentration"
+      }
+     ]
+    }
+   ]
   }
  }
 }

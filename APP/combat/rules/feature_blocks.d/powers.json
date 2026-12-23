@@ -173,6 +173,164 @@
      ]
     }
    ]
+  },
+  "BARRAGE_BASE_BARRAGE": {
+   "block": "follow_up_attack",
+   "name": "Barrage",
+   "with": "ranged",
+   "after": "ranged",
+   "ability_damage": false
+  },
+  "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots": {
+   "block": "follow_up_attack",
+   "name": "Hammering Shots",
+   "with": "ranged",
+   "after": "ranged",
+   "ability_damage": true,
+   "focus": true,
+   "add_pb": true
+  },
+  "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage": {
+   "block": "follow_up_attack",
+   "name": "Mixed Barrage",
+   "with": "melee",
+   "after": "ranged",
+   "ability_damage": false
+  },
+  "tianxia.talent.qiweaving.quiet_the_flaw_turbulence_reaction_1_cp": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Quiet the Flaw",
+     "who": "ally",
+     "range_ft": 5,
+     "rolls": [
+      "save"
+     ],
+     "against": [
+      "turbulent"
+     ],
+     "op": "advantage",
+     "costs": [
+      {
+       "cp": 1
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "tianxia.talent.space.sovereign_dimensional_arts#return_from_elsewhere": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Return From Elsewhere",
+     "who": "ally",
+     "range_ft": 60,
+     "rolls": [
+      "save"
+     ],
+     "against": [
+      "unwilling_spatial_transport"
+     ],
+     "op": "advantage",
+     "costs": [
+      {
+       "cp": 5
+      }
+     ],
+     "reaction": true
+    }
+   ]
+  },
+  "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#discern_illusions": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [],
+     "against": [
+      "illusion"
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.scoundrel.sovereign_heists#steal_the_decisive_moment": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Steal the Decisive Moment",
+     "who": "enemy",
+     "range_ft": 60,
+     "when": "bad",
+     "costs": [
+      {
+       "focus": 1
+      }
+     ],
+     "reaction": true,
+     "limit": "fight",
+     "rolls": [
+      "attack"
+     ],
+     "op": "set"
+    },
+    {
+     "name": "Steal the Decisive Moment",
+     "who": "enemy",
+     "range_ft": 60,
+     "when": "bad",
+     "costs": [
+      {
+       "focus": 1
+      }
+     ],
+     "reaction": true,
+     "limit": "fight",
+     "rolls": [
+      "check",
+      "save"
+     ],
+     "op": "bonus",
+     "bonus": [
+      100
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.warleader.sovereign_command_immortal_legions#unending_loyalty": {
+   "block": "life_state",
+   "kind": "unending_loyalty"
+  },
+  "tianxia.talent.wrestling.sovereign_throws_soul_seizing#world_pinning_clinch": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "effective_size",
+     "steps": 2,
+     "roles": [
+      "act"
+     ],
+     "purposes": [
+      "grapple"
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#body_lock": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "effective_size",
+     "steps": 1,
+     "roles": [
+      "act"
+     ],
+     "purposes": [
+      "carrying"
+     ]
+    }
+   ]
   }
  }
 }

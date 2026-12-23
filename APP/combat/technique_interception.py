@@ -5,27 +5,10 @@ pre-payment admission or declaration provider remains (STRIPALL), so it carries
 the accepted action unchanged and no damage/forced-movement limits.
 """
 from contextlib import contextmanager, nullcontext
-from copy import deepcopy
 
 
 class InterceptionError(ValueError):
     """A declaration error must roll back, even inside generic reaction adapters."""
-
-
-def redirected_action(action, target_kind):
-    """Change recipient domain while retaining the original harmful nature."""
-    parameters = action.parameters
-    if action.target_kind == 'HOSTILE_ENTITY' or parameters.get('harmful') is True:
-        parameters = {**parameters, 'harmful': True}
-    return action.model_copy(update={'target_kind': target_kind, 'parameters': parameters})
-
-
-def named_ability(action):
-    """Use the bound typed source's authority record, never cost or weapon delivery."""
-    from .typed_numbers import authority_mechanics
-    typed = action.parameters.get('typed') or {}
-    sources = (typed.get('source'), typed.get('immortal_from'), typed.get('forged_from'))
-    return any(source in authority_mechanics() for source in sources if source)
 
 
 @contextmanager
@@ -57,50 +40,6 @@ def activation(engine, user, action, candidate, intent, *, caller_pays=False, re
                 settle_activation(engine, action.source_definition_id, intent)
         finally:
             engine._interception_frame = old
-
-
-@contextmanager
-def native_reaction(engine, actor, target, row, *, settle_on_exit=True):
-    """Declare/account a source-owned specialized reaction, then report success.
-
-    Used by Earth responses and Water defenses. The caller checks eligibility
-    and consent before entering and pays/applies its native effects only when
-    the yielded Context is not None. Normal exit reports completion; exceptions
-    report none. ``row`` uses generic_reaction_context's feature_id/name/numbers/
-    costs schema. No source id has special semantics here. A multi-phase effect
-    delivered by later event hooks sets settle_on_exit=False, retains capture()
-    beside that effect and resumes it through paid_relocation.completion_scope.
-    Transaction settlement is a fallback when no later phase remains.
-    """
-    from .typed_reactions import generic_reaction_context
-    from .gate2_runtime_models import CandidateKind
-    from .paid_relocation import technique_completed
-    from .typed_reactions import allowed as economy_allowed
-    from .turn_uses import reaction_allowed
-    from .typed_executor import reactions as present_to_react
-    # Every row permission answers (none short-circuits); any False refuses the row.
-    replies = (generic_row_below_printed_gate(engine, actor, row), reaction_alignment(engine, actor, row),
-               economy_allowed(engine, actor, row), reaction_allowed(engine, actor, row),
-               present_to_react(engine, actor, row))
-    if any(reply is False for reply in replies):
-        yield None
-        return
-    intent = getattr(engine, '_active_intent', None)
-    ctx = generic_reaction_context(engine, actor, target, row, intent)
-    candidate = engine._candidate(CandidateKind.REACTION, actor, row['feature_id'],
-        ctx.action.display_name, target_ids=(target.entity_id,) if target is not None else ())
-    with activation(engine, actor, ctx.action, candidate, intent,
-                    settle_on_exit=settle_on_exit) as (declared, _, _):
-        replies = (generic_row_below_printed_gate(engine, actor, row), reaction_alignment(engine, actor, row),
-                   economy_allowed(engine, actor, row), reaction_allowed(engine, actor, row),
-                   present_to_react(engine, actor, row))
-        if any(reply is False for reply in replies):
-            yield None
-            return
-        ctx.action = declared
-        ctx.typed = deepcopy(declared.parameters['typed'])
-        yield ctx
-        technique_completed(ctx)
 
 
 def frame(engine, actor_id, source):
