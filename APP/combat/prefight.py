@@ -59,7 +59,7 @@ def options(actions: list[Any], actor_id: str) -> list[dict[str, Any]]:
     """The buffs this fighter may start a fight with, in the order its actions compiled."""
     from .typed_executor import rules
 
-    out = []
+    out, cast = [], []  # cast: what each listed buff does and how long, beside its costs
     for action in actions:
         parameters = action.parameters or {}
         typed = parameters.get("typed")
@@ -78,6 +78,11 @@ def options(actions: list[Any], actor_id: str) -> list[dict[str, Any]]:
         harmful = _HARMFUL - {"zone"} if place else _HARMFUL
         if not _long(typed.get("duration")) or any(effect.get("type") in harmful for effect in _walk(typed.get("effects"))):
             continue
+        # Before a fight the time an action takes is nothing: a quicker way to the same buff (Rapid Meld) is not a second choice.
+        does = (typed.get("effects"), typed.get("duration"))
+        if any(does == other and all(cost in costs for cost in cheaper) for other, cheaper in cast):
+            continue
+        cast.append((does, costs))
         concentration = bool((typed.get("duration") or {}).get("concentration"))
         out.append({"action_id": action.source_definition_id, "name": action.display_name, "concentration": concentration,
                     "costs": costs, **presentation, "duration": _duration_text(typed.get("duration"), concentration),

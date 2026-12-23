@@ -6,6 +6,7 @@ the wounds, the spent qi, the attainment, the days of practice. A mortal has no 
 from __future__ import annotations
 
 from functools import lru_cache
+import json
 import random
 import re
 
@@ -215,7 +216,8 @@ class Bodies:
             starts={self.actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)}}, control_modes={self.actor(one): "MANUAL" if by_hand else "LOCAL_AUTO"})["match_id"]
 
     def over(self, match: str) -> bool:
-        return self.state.combat._load_session(match).engine.state.terminal_result is not None
+        """From what the board writes down after every step. To load the fight would hold up whoever is playing it."""
+        return json.loads((self.state.combat._match_dir(match) / "Manifest.json").read_text(encoding="utf-8")).get("terminal_result") is not None
 
     def fought(self, one: dict, match: str) -> dict:
         """Have the game play what is left of a fight, and say how it went."""

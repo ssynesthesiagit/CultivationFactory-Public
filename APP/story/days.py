@@ -2,8 +2,9 @@
 
 The year turns: seasons of 15 days, each with its customs and its skies, from the land's file. Every day some people have
 to do with each other (days.md); each does what they are like (mind.py), and both keep what they make of it. What is secretly
-true begins to show: an answer in the world book may carry signs, which come out one by one as news. And a promise whose time
-is up brings whoever is waiting for it.
+true begins to show: an answer in the world book may carry signs, which come out one by one as news. A promise whose time
+is up brings whoever is waiting for it. And every season has its great days: a sale, a run of bouts, and something that opens
+for one day. Whatever no player takes part in there (great.py) is settled here among the people of the land.
 """
 from __future__ import annotations
 
@@ -21,6 +22,8 @@ MEETINGS = 3  # a day, in the whole land
 SELDOM = 1 / 4  # how often a spirit has to do with somebody, next to a person
 GRUDGE = -6  # from here on, force means a killing
 GRACE = 3 * DAY  # how long a promise may be late before it is broken
+GREAT = {3: "sale", 8: "bouts", 13: "opening"}  # the days of a season on which something is held, or opens
+LOTS = 4  # things in a sale
 
 OFTEN = 1 / 4  # of the turns that two people with a mind are around
 MIDST = re.compile(r"(?<=[a-z,;] )The (?=[A-Z])")  # somebody called "The Ash Scholar", in the middle of a sentence
@@ -33,6 +36,11 @@ def season(land: dict, at: int) -> dict:
     """The time of the year and today's weather."""
     now = land["year"][at // DAY // SEASON % len(land["year"])]
     return {**now, "sky": random.Random(at // DAY).choice(now["skies"])}
+
+
+def great(at: int) -> str:
+    """What this day is, if it is a great one."""
+    return GREAT.get(at // DAY % SEASON, "")
 
 
 @lru_cache(maxsize=1)
@@ -71,6 +79,8 @@ def go_on(world: World, land: dict, embed) -> None:
                 _signs(world, land, day)
             for _ in range(MEETINGS):
                 _meeting(world, land, day * DAY, told)
+            if signs:
+                _held(world, land, day - 1)
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
             settled(world, late, "broken")
         world.set("lived", today)
@@ -121,6 +131,46 @@ def _meeting(world: World, land: dict, at: int, told: dict[int, list[str]]) -> N
         text = deal["text"]
     for who in (one, other):
         told.setdefault(who["id"], []).append(text)
+
+
+def able(world: World, land: dict, near: int, low: int = 1, top: int = 4) -> list[dict]:
+    """The cultivators of a town, between these levels, who may turn up where something is held. No spirit does."""
+    return [one for one in _people(world, land) if "being" in one["data"] and "spirit" not in one["data"] and low <= mind.level(one) <= top and world.town(one["place"]) == world.town(near)]
+
+
+def offered(world: World, where: str, at: int, level: int) -> list[dict]:
+    """What there is to win or to buy at this place on this day, the best of it last. The world has none of it yet."""
+    dice, there = random.Random(f"{world.reign} {where} {at // DAY}"), treasures.there(world)
+    kinds = ["consumable", "wondrous", "weapon", dice.choice(("wondrous", "weapon"))]
+    every = [next(one for one in iter(lambda: treasures.draw(dice, level, kind), None) if "uses" in one["data"] or one["name"] not in there) for kind in kinds[:LOTS]]
+    return sorted(every, key=lambda one: one["worth"])
+
+
+def over(world: World, where: str, day: int) -> None:
+    """What was held here on this day is settled."""
+    world.set("held", {**(world.setting("held") or {}), where: day})
+
+
+def _held(world: World, land: dict, day: int) -> None:
+    """A great day that no player had a part in: somebody won, somebody bought, somebody came back with something."""
+    if not (what := great(day * DAY)):
+        return
+    for kind in land["standing"].values():
+        event = kind.get("sale" if what == "opening" else what)
+        if not event or (world.setting("held") or {}).get(event["at"]) == day:
+            continue
+        place = world.named(event["at"], "place")
+        if there := able(world, land, place["id"]):
+            one = mortal.chance.choices(there, [mind.level(each) for each in there])[0]
+            takes(world, one, offered(world, event["at"], day * DAY, mind.level(one))[-1], what, event, day * DAY)
+        over(world, event["at"], day)
+
+
+def takes(world: World, one: dict, prize: dict, what: str, event: dict, at: int) -> int:
+    """Somebody has this now, and people talk about it."""
+    how = {"bouts": "won {event} and took home the {prize}", "sale": "bought the {prize} at {event}", "opening": "came back with the {prize} from where it had opened for a day, and will not say what it was like"}[what]
+    world.happened(f"{one['name']} {how.format(event=event['name'], prize=prize['name'])}.", place=world.named(event["at"], "place")["id"], region=one["region"], reach="town", about=(one["id"],), at=at)
+    return treasures.lay(world, prize, one["id"], one["region"])
 
 
 def _needed(world: World, land: dict, one: dict) -> bool:

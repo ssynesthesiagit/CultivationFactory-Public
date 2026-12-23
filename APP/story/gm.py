@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, book, days, fight, mind, mortal, souls, standing, treasures
+from . import arts, book, days, fight, great, mind, mortal, souls, standing, treasures
 from .world import DAY, HOUR, World, clock_label, named, plain
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -357,8 +357,7 @@ class Scene:
         out.append("NEARBY\n" + "\n".join(
             f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in found)})" if (found := world.things(
                 "kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in near))
-        if offers := standing.offers(self):
-            out.append(offers)
+        out += filter(None, (standing.offers(self), great.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -437,11 +436,9 @@ class Scene:
         taken = [row["name"] for row in self.world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
         out, draw = [], random.Random(self.lines[-1]["id"] if self.lines else self.party["id"])  # the same three until something is said
         for _ in range(3):
-            lean = draw.choice("fm")
-            name = mortal.names.generate(draw.randrange(2**40), style=draw.choice(("classic", "double", "double")), lean=lean, avoid=taken)["name"]
+            name, words = mortal.stranger(draw, self.land, taken, draw.choice((17, 19, 24, 31, 38, 46, 55, 63, 74)))
             taken.append(name)
-            out.append(f"{name}, {'woman' if lean == 'f' else 'man'}, aged {draw.choice((17, 19, 24, 31, 38, 46, 55, 63, 74))}, "
-                       f"{draw.choice(self.land['quirks'])}, {draw.choice(self.land['wants'])}")
+            out.append(f"{name}, {words}")
         return out
 
     def system(self) -> str:
@@ -576,7 +573,7 @@ class Scene:
         world, holder = self.world, self._holder(who)
         found = self._item(name)
         if not found:
-            real = standing.shelved(self, name)
+            real = standing.shelved(self, name) or great.snatched(self, name)
             found = world.thing(treasures.lay(world, real, holder["id"], self.party["region"]) if real else world.add("item", name, about, holder=holder["id"], region=self.party["region"]))
         elif found["holder"] == holder["id"]:
             return

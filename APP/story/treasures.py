@@ -40,7 +40,7 @@ SEARCHES = """You read what a player says their character does and answer one qu
     ("I run my hand along the wall behind the shelf", "YES"),
     ("I read the notice on the board", "NO"),
     ("I look around for anything that has been left here", "YES")))
-WHOSE = """You read a passage of a story that is told to "you" and answer one question about a thing in it: who has it when the passage ends? Whoever has it so far keeps it while they only touch, show, offer or name it, and until somebody else has it in their hands. NOBODY means that it lies there.
+WHOSE = """You read a passage of a story that is told to "you" and answer one question about a thing in it: who has it when the passage ends? Whoever has it so far keeps it while they only touch, show, offer or name it, and until somebody else has it in their hands. If the passage is about another thing, nothing changes. NOBODY means that it lies there.
 
 """ + "\n\n".join(f"The thing: {thing}\nWho has it so far: {has}\nBefore: {before}\nPassage: {passage}\nAnswer: {answer}" for thing, has, before, passage, answer in (
     ("Sect-Signal Lantern", "NOBODY", "I take the lantern off its hook", "The hook gives with a small complaint, and the lantern is heavier than it looks. Behind you the old man goes on snoring.", "YOU"),
@@ -116,6 +116,12 @@ def draw(dice: random.Random, level: int, kind: str = "", taken=()) -> dict:
     has = _record(json.dumps(spec))
     return {"name": has["name"], "about": _about(spec), "worth": has["value_gt"] if "value_gt" in has else has["batch_price_gt"] // has["batch_quantity"],
             "data": {"treasure": spec, **({"uses": min(has["batch_quantity"], dice.randint(1, 3))} if kind == "consumable" else {})}}
+
+
+def price(item: dict) -> int:
+    """In gold taels, for as much of it as there is."""
+    has = record(item)
+    return has["value_gt"] if "value_gt" in has else has["batch_price_gt"] // has["batch_quantity"] * item["data"]["uses"]
 
 
 def lay(world, one: dict, holder: int, region: str) -> int:

@@ -178,6 +178,12 @@ The Wet Rope Society runs the haulers, the night locks and a burial fund. Second
 ## The night market's back rows
 Past the lamp with green paper, illegal things are sold without a stamp: manuals by weight, filed swords, grave jade, sect rice by the cup, a finger of somebody holy, people. Pay first and never ask from whom. A third of it is real. When a green postal cap walks through, everybody goes quiet, and one stall is always gone by morning.
 
+## Low Water and the Sleeve Sale
+Every season of fifteen days has two nights that no notice announces. On the fourth, things that cannot be sold by daylight are sold at the Green Lamp by bids that are pressed on Granny Moth's fingers inside her sleeve. On the ninth the Wet Rope drains the old lock and lets cultivators without papers fight in it: three bouts in a row, 8, 20 and 45 GT for whoever wins them, and a treasure for all three. The crowd sits along the rim. Half of the lock guard is in it, out of uniform.
+
+## What opens for a day
+On the fourteenth day of a season something near Baizha tends to stand open that was shut, or was never there: a drowned street, a door in a well, a room. By midnight it has closed again. The sect sends disciples, the Green Lamp sends whoever needs money, and both pay for hearing what it was like. Something is always brought out, and people have died over who carried it. The old say that the land breathes in for fourteen days, and has to breathe out.
+
 ## Weapons and the law
 Knives and staves are tools. A sword needs a licence tag, 1 ST a year, or a sect's token. The lock guard mostly search strangers and keep what they like. A mortal who draws steel on a cultivator, even one who is robbing them, hangs, and their neighbours on both sides are fined for not noticing sooner.
 
@@ -275,6 +281,9 @@ Black wood, one stove, twenty mats to a room, and rain on the roof all year, sin
 
 ## The Merit Hall and the duty board
 Everything in the sect is paid in merit: ink in a ledger, one line for each disciple, kept by Ledger Uncle Bo. Merit comes from duties. The board is new every morning and disciples are sent out in twos, so that one can report on the other. A quiet duty pays 3, an ugly one 5, one that people have died on 9. For merit there are cultivation pills at 12, two hours with the books at 4, a night in a spirit chamber at 8, a day off the paddies at 2, medicine at whatever Deacon Hua thinks fair. Merit may be given away at the counter, and so it can be owed, bet, stolen and forced out of people.
+
+## The Threshing and the Chaff Sale
+Every season of fifteen days has its fixed days in the sect. On the fourth evening Ledger Uncle Bo sells what disciples who are no longer on the roll have left behind, for merit, to whoever lays the most tallies on the scale. On the ninth, at noon, outer disciples may put their name down for the Threshing: three bouts in a row on the threshing floor, each until one is down, weighed before and after. Merit is paid for every bout that is won, 3, then 5, then 9, and whoever wins all three takes home a treasure. Elders come to watch, and remember who they saw.
 
 ## Seniors and juniors
 Whoever climbed earlier is Senior Brother or Senior Sister, whoever came later is Junior, whatever their age. A junior carries, pours, and does not contradict in front of others. A senior is supposed to teach in return. Many take a share of a junior's merit and call it a lesson. Fights are forbidden after dark and arranged for noon. Killing a fellow disciple costs the arm that did it, if somebody reports it, and there is a price for not reporting. Whoever makes a senior lose face will be sent on duties with a friend of that senior.

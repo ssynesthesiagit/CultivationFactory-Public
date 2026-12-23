@@ -17,7 +17,6 @@ import {armTips, h, icon, put} from "./dom.js?v=tablelook1";
 import {conditionText, conditionTone, liveActor, NO_SHEET, shownCondition} from "./live-state.js?v=tablelook1";
 import {doorMenu} from "./door-interaction.js";
 import {expandSource, retainMenuInspection, menuInspectionKey} from './assisted-menu.js';
-import {renderVariantGroups} from "./attack-groups.js?v=variants1";
 import {heightControl, heightFeet, flightText, movesAtHeight, heightMovement, startHeightLevel, roofLevelsAt, movementVerb, routeText, movementControl, appendTip} from "./flight-ui.js?v=rel6-2";
 import {renderFightSetup} from "./fight-setup-prompt.js?v=setupgate1";
 import {foldSummary, mapObjectFeed, summaryPieces} from "./feed-presentation.js?v=tablelook1";
@@ -34,7 +33,7 @@ import {wallSightCells} from "./zones.js?v=sol124-r25x2";
 import {emptyMemory, ghostCells, memoryKey, recordSeen} from "./fog_memory.js?v=ghostmark1bf2";
 import {createFogMemoryStore, indexedMemoryBackend} from "./fog_memory_store.js";
 import {tableObjectTokens} from "./object-presentation.js?v=afterimage-ghost-1";
-import {createPrefightRow} from "./prefight_row.js?v=variants25-l40";
+import {createPrefightRow, renderPrefightList} from "./prefight_row.js?v=variants25-l40";
 import {automaticTurn} from "./automatic-turn.js";
 import {createFightStream} from "./fight-stream.js";
 import {controlOf, decisionsHtml, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving, styleHtml, styleToSend, MODEL_PREFIX, setupControlHtml, splitSetupControl, refreshSetupControl} from "./seats.js?v=setup-models-r2";
@@ -4084,10 +4083,8 @@ async function loadPrefight(entry, host, saved = null) {
     box.appendChild(notice);
   }
   const byId = Object.fromEntries(data.options.map(option => [option.action_id, option]));
-  // Same family grouping as the sheet and the table (VARIANTS26): a Meld's choices sit under one heading.
-  const prefightRow = view => {
-    const option = byId[view.action_id];
-    const {row, tick} = createPrefightRow(option, prefightCost(option.costs));
+  const prefightRow = (option, heading) => {
+    const {row, tick} = createPrefightRow(option, prefightCost(option.costs), document, heading);
     tick.checked = entry.prefight.has(option.action_id);
     tick.addEventListener("change", () => {
       if (tick.checked) {
@@ -4098,10 +4095,12 @@ async function loadPrefight(entry, host, saved = null) {
         entry.prefight.add(option.action_id);
       } else entry.prefight.delete(option.action_id);
       label();
+      list.refresh();
     });
     return row;
   };
-  for (const node of renderVariantGroups(document, data.options, view => prefightRow(view))) box.appendChild(node);
+  const list = renderPrefightList(document, data.options, id => entry.prefight.has(id), prefightRow);
+  box.append(...list.nodes);
   for (const declaration of data.setup_choices || []) {
     const title = document.createElement("p");
     title.textContent = declaration.label;

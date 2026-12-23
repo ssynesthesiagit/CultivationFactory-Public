@@ -27,9 +27,9 @@ const descendants = node => [node, ...(node.children || []).flatMap(descendants)
 const pid = "00000000-0000-4000-8000-000000000001";
 
 test("delete cards name the character, cancel safely and send exact confirmation", async () => {
-  for (const lifecycle of ["temporary", "saved_draft"]) {
+  for (const lifecycle of ["temporary", "saved_draft", "completed"]) {
     sandbox.gmRenderCharacterLibraryRows([{project_id: pid, name: "Unwanted Test", lifecycle: {persistence_state: lifecycle}, workflow: {}}]);
-    const button = descendants(registry.get("characterCardList")).find(node => node.textContent === "Delete permanently");
+    const button = descendants(registry.get("characterCardList")).find(node => node.textContent === "Delete");
     assert.ok(button);
     let dialog = "";
     let posted = null;
@@ -38,9 +38,7 @@ test("delete cards name the character, cancel safely and send exact confirmation
     button.click();
     await Promise.resolve();
     assert.match(dialog, /Unwanted Test/);
-    assert.match(dialog, /backups\/deleted-characters/);
-    assert.match(dialog, /when the Factory next restarts/);
-    assert.match(dialog, /Undo delete/);
+    assert.match(dialog, /Show deleted characters/);
     assert.equal(posted, null);
     sandbox.confirm = () => true;
     sandbox.loadProjects = async () => {};
@@ -50,8 +48,6 @@ test("delete cards name the character, cancel safely and send exact confirmation
     assert.equal(posted.options.method, "POST");
     assert.deepEqual(JSON.parse(posted.options.body), {confirm_project_id: pid});
   }
-  sandbox.gmRenderCharacterLibraryRows([{project_id: pid, name: "Finished Test", lifecycle: {persistence_state: "completed"}, workflow: {}}]);
-  assert.equal(descendants(registry.get("characterCardList")).some(node => node.textContent === "Delete permanently"), false);
 });
 
 test("queued and failed hidden cards explain deletion and offer undo without open", async () => {
@@ -62,7 +58,7 @@ test("queued and failed hidden cards explain deletion and offer undo without ope
     assert.ok(elements.some(node => node.textContent === (status === "queued"
       ? "Will be deleted when the Factory next restarts" : "Deletion could not finish")));
     assert.ok(elements.some(node => node.textContent.includes(status === "failed" ? "saved fight" : "complete backup")));
-    assert.equal(elements.some(node => node.textContent === "Delete permanently" || node.textContent === "Open"), false);
+    assert.equal(elements.some(node => node.textContent === "Delete" || node.textContent === "Open"), false);
     let posted;
     sandbox.api = async (url, options) => { posted = {url, options}; return {}; };
     const undo = elements.find(node => node.textContent === "Undo delete");
@@ -83,7 +79,7 @@ test("archive filter makes archived names and deletion reachable", async () => {
   const elements = descendants(registry.get("characterCardList"));
   assert.ok(elements.some(node => node.textContent === "Archived Test"));
   assert.ok(elements.some(node => node.textContent === "Archived character"));
-  assert.ok(elements.some(node => node.textContent === "Delete permanently"));
+  assert.ok(elements.some(node => node.textContent === "Delete"));
   await registry.get("showArchivedCharacters").onclick();
   assert.equal(descendants(registry.get("characterCardList")).some(node => node.textContent === "Archived Test"), false);
 });

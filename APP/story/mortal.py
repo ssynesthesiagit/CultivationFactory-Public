@@ -113,6 +113,13 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
         "coin": roll(printed[1])[0] * COINS[printed[2]] if printed else roll(f"{count}d{sides}")[0] * worth}
 
 
+def stranger(dice: random.Random, land: dict, taken: list[str], age: int) -> tuple[str, str]:
+    """Somebody nobody has met: a name, and what one sees of them and what they want."""
+    lean = dice.choice("fm")
+    name = names.generate(dice.randrange(2**40), style=dice.choice(("classic", "double", "double")), lean=lean, avoid=taken)["name"]
+    return name, f"{'woman' if lean == 'f' else 'man'}, aged {age}, {dice.choice(land['quirks'])}, {dice.choice(land['wants'])}"
+
+
 def raised_by(data: dict) -> str:
     """The ability that the background raised by 2: without it, the scores are what 27 points buy."""
     past = next(row for row in backgrounds() if row["name"] == data["background"])

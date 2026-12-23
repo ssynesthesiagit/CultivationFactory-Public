@@ -68,11 +68,19 @@ class World:
         self.folder = folder
         self.lock = threading.RLock()
         self.turn = threading.Lock()  # one turn at a time: one clock, one game master
-        self.db = sqlite3.connect(folder / "world.db", check_same_thread=False)
+        self._open()
+        if not self.one("SELECT id FROM thing WHERE kind='player' LIMIT 1"):  # nobody has been born here, so it begins once more, with what the game knows today
+            self.db.close()
+            for file in folder.glob("world.db*"):
+                file.unlink()
+            self._open()
+        self._daily_copy()
+
+    def _open(self) -> None:
+        self.db = sqlite3.connect(self.folder / "world.db", check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.executescript(SCHEMA)
-        self._daily_copy()
 
     def _daily_copy(self) -> None:
         """Keep one copy of the world per day played, the newest fourteen."""

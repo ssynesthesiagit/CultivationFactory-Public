@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import arts, mind, mortal, standing
+from . import arts, great, mind, mortal, standing
 from .world import DAY
 
 BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hit|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+)\b", re.I)
@@ -143,6 +143,7 @@ def after(scene, marks: list[dict], foe: dict, bout: bool, fought: dict) -> str:
         if "errand" in data:
             data["errand"]["failed"] += 1
         end = _lost(scene, marks, foe, bout, bond)
+    end += great.fought(scene, marks, foe, fought["won"])
     story, used = fought["story"], {each["name"]: each["about"] for each in (*arts.known(one), *arts.known(foe), *arts.form(one), *arts.form(foe))}
     return TOLD.format(name=name, foe=foe["name"], story=story, end="How it ended: " + end, used=" ".join(f"{art}: {about}" for art, about in used.items() if art in story) or "none but their hands and weapons.")
 

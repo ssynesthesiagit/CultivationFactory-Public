@@ -249,7 +249,7 @@ function show() {
 function choices() {
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [];
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.fight && !view.fight.match && blows(), ...offered.map(text => choice(text, last))].filter(Boolean)));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.fight && !view.fight.match && blows(), view.great?.lot && bidding(), ...offered.map(text => choice(text, last))].filter(Boolean)));
   document.querySelector("#say").placeholder = offered.length ? "Or do something else" : "What do you do?";
 }
 
@@ -263,8 +263,17 @@ function choice(text, { dao, shadow }) {
 /** Two are about to go at each other, or already do: the player fights on the board, or the game plays it out. */
 function blows() {
   const { foe, level, bout, match, over } = view.fight, rest = text => button(text, () => send("fight", ""));
-  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, `${foe}, level ${level}. `), over ? "The fight is over." : bout ? "A bout: it ends when one of you is down." : "In earnest: whoever goes down may die."),
+  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, `${foe}, level ${level}. `), over ? "The fight is over." : bout ? "A bout: it ends when one of you is down." : "In earnest: whoever goes down may die.", view.great?.of && !view.great.lot ? ` It is number ${view.great.won + 1} of ${view.great.of}, for the ${view.great.prize.name}.` : ""),
     el("div", { className: "act-row" }, ...over ? [rest("Go on")] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [button("Fight on the board", () => send("fight", "board"), "primary"), rest("Let it play out")]));
+}
+
+/** What is being sold right now. Whoever names the most has it, for a little more than the next one was ready to pay. */
+function bidding() {
+  const { name, lot, asked, unit, has, number, of } = view.great;
+  const most = el("input", { id: "most", type: "number", min: asked, max: has, required: true, inputMode: "numeric", placeholder: asked });
+  return el("form", { className: "blows", onsubmit: event => { event.preventDefault(); send("bid", most.value); } }, el("details", {}, el("summary", {}, el("strong", {}, lot.name), `, number ${number} of ${of} in ${name}`), ...lines(lot.text)),
+    el("label", { htmlFor: "most" }, `The most you would pay. It opens at ${asked} ${unit}, and you have ${has}.`),
+    el("div", { className: "act-row" }, most, el("button", { className: "primary", disabled: has < asked }, "Bid"), button("Let it go", () => send("bid", "0"))));
 }
 
 /** The board lies over the story. When the fight there is over, the button at its top goes on with the story. */
@@ -503,6 +512,7 @@ function standing() {
     needed ? el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}`) : el("p", {}, level ? "The next step is the Core Formation Realm." : "Your qi is settling."),
     needed ? el("progress", { max: needed, value: attained, ariaLabel: "Attainment" }) : null,
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
+  view.great?.what ? greatDay(free) : null,
   errand ? el("section", { className: "group" }, el("h3", {}, `${words.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, words.with(errand.mate))) : null,
   ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm, and three things step out of it that know what you have done. Each wants an answer. Rest first."),
     el("p", {}, `It takes ten hours and one roll${ripe.gate ? " against 20" : ""}. Failing costs half of your attainment, and sometimes blood.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}`),
@@ -518,6 +528,14 @@ function standing() {
   free && shelf.length ? group("On the shelf this week", shelf.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), ...lines(one.text), bought("Buy it", one.cost, () => send("buy", one.name))))) : null];
 }
 
+/** What is held next, or opens. On the day itself one can go there. */
+function greatDay(free) {
+  const { what, name, about, at, when, prize, open } = view.great;
+  return el("section", { className: "group" }, el("h3", {}, `${name}, ${when}`), el("p", {}, about), el("p", { className: "muted" }, { bouts: `At ${at}: three bouts in a row, and you rest an hour in between. Every one you win is paid. Losing puts you out.`, sale: `At ${at}, one thing after the other. Others want them too, and nobody knows how much.`, opening: `At ${at}. It is on the board for that one day.` }[what]),
+    prize ? el("details", {}, el("summary", {}, what === "sale" ? "The best of it: " : "For winning all three: ", el("strong", {}, prize.name)), ...lines(prize.text)) : null,
+    free && open ? button({ bouts: "Put your name down", sale: "Go to the sale" }[what], () => send(what, "")) : null);
+}
+
 /** What the next level lets the character choose: an art, and at some levels a school of their path, or an insight or a higher score. */
 function reaching({ arts, schools, scores, insights }) {
   const which = pick("With", [], () => {}), art = pick("The art it opens", arts.map(one => priced(one, view.arts.pool.name))), school = pick("Your school", schools.map(one => ({ key: one.id, name: one.name, means: `${one.about}\n\n${one.text}` })));
@@ -531,7 +549,7 @@ const lines = text => text.split("\n").filter(Boolean).map(line => el("p", {}, l
 /** What the character can do with qi, and what they can practise. */
 const art = (one, ...acts) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name), one.cost ? ` ${one.cost} ${view.arts.pool.name}` : ""), el("p", {}, one.text), ...acts));
 const treasure = (one, idle) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure),
-  el("div", { className: "act-row" }, idle || view.standing?.errand ? button("Use it", () => suggest(`I use the ${one.name} `)) : null, button("More", () => open(one.id)))));
+  el("div", { className: "act-row" }, idle || view.standing?.errand ? button("Use it", () => suggest(`I use the ${one.name} `)) : null, idle && view.standing?.buys?.[one.name] ? button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)) : null, button("More", () => open(one.id)))));
 function arts(idle) {
   const { known, practice, open, insights, method, foundation } = view.arts;
   return [group("What you can do", known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),

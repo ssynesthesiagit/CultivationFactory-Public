@@ -85,7 +85,7 @@ def failure_reason(db):
 
 
 def test_request_undo_hide_is_durable_and_idempotent(fresh_db):
-    store = seed(fresh_db, state="saved_draft")
+    store = seed(fresh_db, state="completed")
     seed(fresh_db, OTHER, state="saved_draft")
     before = project_state(fresh_db, PID)
     queue = ProjectDeletionQueue(fresh_db)
@@ -116,7 +116,7 @@ def test_startup_deletes_exact_project_independent_oracle_and_restore(fresh_db):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"scratch preservation " + relative.encode())
     preserved = capture_preserved(fresh_db)
-    store = seed(fresh_db, state="saved_draft")
+    store = seed(fresh_db, state="completed")
     before = project_state(fresh_db, PID)
     request(fresh_db)
     # The real application startup processes before constructing services/cache

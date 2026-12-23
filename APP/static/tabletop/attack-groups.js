@@ -36,14 +36,6 @@ export function attackSource(row) {
   return id.replace(/^act:/, "");
 }
 
-// Variant rows name their executable source by action_id (prefight options carry no combat block). Legacy weapon rows
-// keep attackSource above unchanged, so a weapon row without a source id is still never grouped by a stray action_id.
-// action_id is read only after id, so every row that carries an id groups exactly as before.
-export function variantSource(row) {
-  const id = String(row?.combat?.source_definition_id || row?.source_definition_id || row?.id || row?.action_id || "");
-  return id.replace(/^act:/, "");
-}
-
 // The ability a compiled version ("...+<hash>") belongs to; for any other row its own source.
 export const plainSource = row => attackSource(row).replace(ADD_ON, "");
 
@@ -207,55 +199,8 @@ export function attackTally(group, {usable = () => true, spent = 0} = {}) {
   return {attacks, left, known, full, rest};
 }
 
-// Structured ability families reuse this module and the existing attack-card/chip
-// presentation. Unlike legacy weapon ids, variant identity is NEVER parsed.
-export function groupVariantRows(rows) {
-  const families = new Map();
-  for (const row of rows) {
-    if (row.variant) families.set(row.variant.base_key, row.variant.base_label);
-  }
-  const groups = new Map();
-  for (const row of rows) {
-    const source = variantSource(row);
-    const key = row.variant?.base_key || (families.has(source) ? source : row);
-    if (!groups.has(key)) groups.set(key, {key, name: row.variant?.base_label || families.get(source), rows: []});
-    groups.get(key).rows.push(row);
-  }
-  return [...groups.values()];
-}
-
-export function variantChoiceLabel(row) {
-  return row.variant?.choices?.map(part => part.label).join(' + ') || 'Standard';
-}
-
 export function variantActionLabel(row) {
   if (!row.variant) return row.label;
   const selected = row.variant.choices?.map(part => part.label).join(' + ');
   return row.variant.base_label + (selected ? ' — ' + selected : '');
-}
-
-export function renderVariantGroups(doc, rows, renderRow) {
-  return groupVariantRows(rows).map(group => {
-    // A family needs a choice. One row with no choices of its own is a single action that keeps its
-    // own identity (a clone or recipe release named for itself), so it draws as the plain row it is --
-    // never as a card whose only chip reads "Standard".
-    if (!group.name || (group.rows.length === 1 && !group.rows[0].variant?.choices?.length)) return renderRow(group.rows[0], group.rows[0]);
-    const card = doc.createElement('details');
-    card.className = 'attack-group action-variant-group';
-    card.dataset.variantGroup = group.key;
-    const heading = doc.createElement('summary');
-    heading.textContent = group.name;
-    const chips = doc.createElement('div');
-    chips.className = 'attack-chips';
-    for (const row of group.rows) {
-      // Labels are a view; handlers still receive the original executable id.
-      const node = renderRow({...row, label: variantChoiceLabel(row),
-        variant: row.variant || {base_key: group.key, base_label: group.name, choices: []}}, row);
-      if (node && node.dataset) node.dataset.variantChoice = row.source_definition_id || '';
-      chips.appendChild(node);
-    }
-    card.appendChild(heading);
-    card.appendChild(chips);
-    return card;
-  });
 }
