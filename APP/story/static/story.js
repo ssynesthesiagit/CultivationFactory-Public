@@ -80,6 +80,12 @@ function threshold() {
       }, "danger"), button("Keep", () => line.replaceChildren(...whole))))];
     return line;
   };
+  /** A world to be born in: whoever lives there already, or what people there talk about. */
+  const world = one => {
+    const mine = home.lives.filter(life => life.world === one.number), alive = mine.filter(life => life.state !== "dead").map(life => life.name);
+    return el("li", {}, el("div", {}, el("strong", {}, `The reign of ${one.reign}`), el("p", {}, `${one.clock}. ${one.season}. `, alive.length ? `${new Intl.ListFormat("en").format(alive)} ${alive.length > 1 ? "live" : "lives"} here.` : mine.length ? "Yours are all dead here." : "None of yours has ever lived here."),
+      !mine.length && one.talk && el("p", { className: "talk" }, one.talk)), button("Be born here", () => birth({ world: one }), mine.length || home.worlds.length === 1 ? "primary" : ""));
+  };
   page.replaceChildren(
     ...(living.length ? [el("section", { className: "lives" }, el("h1", {}, "Go on with a life"), el("ul", {}, living.map(life)))] : []),
     el("section", { className: "doors" },
@@ -87,7 +93,7 @@ function threshold() {
       el("div", { className: "door-row" },
         el("article", { className: "door open" }, el("div", { className: "gate", ariaHidden: "true" }),
           el("div", { className: "door-text" }, el("h3", {}, `${empire.name}, ${empire.native}`), el("p", {}, empire.line),
-            el("p", { className: "muted" }, `Its trial belongs to the ${empire.sect}.`), button("Be born here", () => birth(), "primary"))),
+            el("p", { className: "muted" }, `Its trial belongs to the ${empire.sect}.`), el("ul", { className: "worlds" }, home.worlds.map(world)))),
         home.regions.slice(1).map(one => el("article", { className: "door" }, el("p", { className: "hanzi", lang: "zh-Hant" }, el("span", {}, one.hanzi)),
           el("div", { className: "door-text" }, el("h3", {}, one.name), el("p", {}, one.line), el("p", { className: "muted" }, "Opens later")))))),
     ...(dead.length ? [el("section", { className: "lives the-dead" }, el("h2", {}, "The dead"), el("ul", {}, dead.map(life)))] : []));
@@ -101,31 +107,31 @@ const COST = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 }, POINTS = 
 const again = id => { location.hash = `again-${id}`; };
 
 /** One drawn life, whose scores the player may buy anew. ``spent``: the scores already bought, kept when only the background changes. ``past``: the dead one whose soul wakes in it. */
-async function birth(background = "", spent = null, past = null) {
-  let { bought, rise, rises, ...life } = await call(`/draw?region=empire${background ? `&background=${encodeURIComponent(background)}` : ""}`);
+async function birth({ world, background = "", spent = null, past = null }) {
+  let { bought, rise, rises, ...life } = await call(`/draw?region=empire&world=${world.number}${background ? `&background=${encodeURIComponent(background)}` : ""}`);
   document.body.dataset.view = "birth";
   const name = el("input", { id: "name", value: life.name, maxLength: 40, autocomplete: "off", spellcheck: false });
   const beside = el("select", { id: "beside" }, el("option", { value: "" }, "Alone"),
-    home.lives.filter(one => one.state !== "dead" && one.trial === "waiting").map(one => el("option", { value: one.party }, `Beside ${one.name}`)));
-  const kinds = el("select", { id: "background", onchange: event => birth(event.target.value, spent, past) }, el("option", { value: "" }, "Any background"),
+    home.lives.filter(one => one.world === world.number && one.state !== "dead" && one.trial === "waiting").map(one => el("option", { value: one.party }, `Beside ${one.name}`)));
+  const kinds = el("select", { id: "background", onchange: event => birth({ world, background: event.target.value, spent, past }) }, el("option", { value: "" }, "Any background"),
     home.backgrounds.map(one => el("option", { value: one, selected: one === background }, one)));
   const wrong = el("p", { className: "wrong", role: "alert" });
   const begin = button(past ? "Open your eyes" : "Begin this life", async () => {
     slip.classList.add("stamped");
     begin.disabled = other.disabled = true;
     try {
-      const [made] = await Promise.all([call("/lives", { life: { ...life, name: name.value.trim() || life.name }, party: Number(beside.value) || null, past: past?.id }), new Promise(done => setTimeout(done, 700))]);
+      const [made] = await Promise.all([call("/lives", { life: { ...life, name: name.value.trim() || life.name }, party: Number(beside.value) || null, past: past?.id, world: world.number }), new Promise(done => setTimeout(done, 700))]);
       location.hash = made.player;
     } catch (problem) { wrong.textContent = problem.message; begin.disabled = other.disabled = false; slip.classList.remove("stamped"); }
   }, "primary");
-  const other = button(past ? "Look for another body" : "Draw another life", () => birth(kinds.value, null, past));
+  const other = button(past ? "Look for another body" : "Draw another life", () => birth({ world, background: kinds.value, past }));
   const field = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
   const slip = el("section", { className: "slip", ariaLabel: "Trial candidate slip" },
     el("div", { className: "slip-name", lang: "zh-Hant", ariaHidden: "true" }, [...life.hanzi].map(one => el("span", {}, one))),
     el("div", { className: "slip-form" },
       el("h2", {}, "Trial candidate slip"),
       el("label", { htmlFor: "name" }, "Name", name), el("p", { className: "slip-meaning" }, `Means ${life.meaning}`),
-      el("dl", {}, field("Age", life.age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field("Reason for climbing", life.reason)),
+      el("dl", {}, field("Age", life.age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field("Reason for climbing", life.reason), field("Dated", `${world.clock.split(",")[0]}, ${world.reign}`)),
       el("div", { className: "seal", lang: "zh-Hant", ariaHidden: "true" }, el("span", {}, "准"), el("span", {}, "考"))));
   if (spent) Object.assign(bought, spent);
   const mod = score => { const bonus = Math.floor((score - 10) / 2); return bonus < 0 ? `−${-bonus}` : `+${bonus}`; };
@@ -623,7 +629,7 @@ async function route() {
   if (player) return play(player);
   home = await call("");
   const past = home.lives.find(one => one.returns && location.hash === `#again-${one.id}`);
-  if (past) return birth("", null, past);
+  if (past) return birth({ world: home.worlds.find(one => one.number === past.world), past });
   threshold();
 }
 await session();

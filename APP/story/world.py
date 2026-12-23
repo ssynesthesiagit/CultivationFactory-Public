@@ -1,7 +1,7 @@
 """The world file: everything that exists, everything that happened, and who knows it.
 
 Records are never deleted. A thing that is lost, broken or dead keeps its row and changes its ``state``; each change is
-kept as a note. All characters share this one world and one clock.
+kept as a note. All characters in a world share its one clock.
 """
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ import time
 HOUR, DAY = 60, 1440
 # How long news takes to reach people elsewhere, by how far it carries. "here" stays with those who saw it.
 NEWS_DELAY = {"town": HOUR, "region": 3 * DAY, "world": 14 * DAY}
+SPAN = 1_000_000  # the things of each world are numbered from here on, so that a number alone says which world it is in
 GONE = {"dead", "destroyed", "used up", "gone"}
 
 SCHEMA = """
@@ -114,7 +115,12 @@ class World:
 
     @property
     def now(self) -> int:
-        return self.setting("clock", 16 * HOUR)
+        return self.setting("clock")
+
+    @property
+    def reign(self) -> str:
+        """Every world has the name of a reign."""
+        return self.one("SELECT name FROM thing WHERE kind='world'")["name"]
 
     # Things
 

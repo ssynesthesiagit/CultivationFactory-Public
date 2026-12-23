@@ -30,6 +30,17 @@ def listed(folder: Path) -> list[dict]:
     return json.loads(own.read_text(encoding="utf-8")) if own.exists() else DEFAULTS
 
 
+def chosen(folder: Path) -> dict:
+    """The game master of all worlds. Until someone chooses, the first local one that is running."""
+    rows, choice = listed(folder), folder / "master"
+    named = choice.read_text(encoding="utf-8") if choice.exists() else ""
+    return next((row for row in rows if row["id"] == named), None) or next((row for row in rows if "url" in row and ready(row)), rows[0])
+
+
+def choose(folder: Path, name: str) -> None:
+    (folder / "master").write_text(name, encoding="utf-8")
+
+
 def _argv(row: dict) -> list[str]:
     from ai_provider.service import ACCOUNT_CLI_PRESETS
     return row.get("argv") or ACCOUNT_CLI_PRESETS[row["account"]][1]

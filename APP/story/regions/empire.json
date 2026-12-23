@@ -108,6 +108,7 @@
     {"name": "Jade Curtain", "about": "The secret police. Officially the inspectorate of post roads."},
     {"name": "Wet Rope", "about": "The lock gang. It hauls, smuggles, lends and drowns, and has a seat at the magistrate's new year dinner."}
   ],
+  "reigns": ["Settled Waters", "Full Granaries", "Quiet Drums", "Obedient Rivers", "Long Autumn", "Clear Mandate", "Ten Thousand Seals", "Mended Sky", "Straight Roads", "Kind Winter", "Answered Prayers", "Even Scales", "Golden Ledgers", "Returned Virtue", "Open Gates", "Still Mountains", "Seven Harvests", "Deep Wells", "White Cranes", "Lasting Calm", "Unbroken Jade", "Heaven Assents", "Swept Courtyards", "Red Sunrise"],
   "year": [
     {"name": "Clear and Bright", "about": "Families sweep the graves and burn paper money, and the smoke lies on the canal. Willow is hung over doors to keep the dead polite.", "skies": ["fine rain all day, warm as breath", "mist until midday, then thin sun", "a clean wind, kites up over the high ground"]},
     {"name": "Grain Rain", "about": "Seedlings go into the lowest terraces. Rain now is worth coin, and people stand in it on purpose.", "skies": ["steady rain from before dawn", "showers, and steam off every roof between them", "low cloud that leaves the terraces out of sight"]},

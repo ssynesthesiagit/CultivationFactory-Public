@@ -7,7 +7,7 @@ from pathlib import Path
 import threading
 
 from . import arts, book, dao, days, fight, gm, mind, models, mortal, realm, souls, standing, trial
-from .world import DAY, GONE, HOUR, World, clock_label
+from .world import DAY, GONE, HOUR, SPAN, World, clock_label
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again
 SETTLED = {
@@ -31,32 +31,34 @@ def ordeal(one: dict):
 
 
 class Table:
-    def __init__(self, folder: Path, bodies):
-        self.world = World(folder)
+    """One world and whoever plays in it. The first one lies in the story's own folder, the others under ``worlds``."""
+    def __init__(self, folder: Path, bodies, number: int = 0):
+        self.number, self.world = number, World(folder / "worlds" / str(number) if number else folder)
         self.world.bodies = bodies  # the character sheets of whoever has awakened
         self.folder = folder
         self.live: dict[int, dict] = {}  # party -> what the browser should show of the turn being played
         self.changed = threading.Condition()
         self.world.shelve(book.pages())
-        self._decide()
+        self._begun()
         self.settle("empire")
         threading.Thread(target=self._wake, daemon=True).start()
         for party, turn in (self.world.setting("playing") or {}).items():  # the game was stopped in the middle of these turns
             self.play(int(party), *turn)
 
-    def _decide(self) -> None:
-        """Settle what is true in this world alone: one answer to each mystery in the world book, drawn once and kept."""
-        truths = self.world.setting("truths") or {}
-        with self.world.saving():
-            self.world.set("truths", {page: " ".join(map(mortal.chance.choice, blocks)) for page, blocks in book.mysteries().items()} | truths)
+    def _begun(self) -> None:
+        """What is true in this world alone: its reign, the day it begins, and one answer to each mystery in the world book, drawn once and kept."""
+        world, land, truths = self.world, mortal.region("empire"), self.world.setting("truths") or {}
+        with world.saving():
+            if not world.setting("clock"):
+                days.begin(world, land)
+            if not world.thing(self.number * SPAN):
+                world.db.execute("INSERT INTO thing(id,kind,name) VALUES(?,'world',?)", (self.number * SPAN, land["reigns"][self.number % len(land["reigns"])]))
+            world.set("truths", {page: " ".join(map(mortal.chance.choice, blocks)) for page, blocks in book.mysteries().items()} | truths)
 
     # Which model runs the game
 
     def model(self) -> dict:
-        """The chosen game master. Until someone chooses, the first local one that is running."""
-        rows = models.listed(self.folder)
-        return next((row for row in rows if row["id"] == self.world.setting("gm")), None) \
-            or next((row for row in rows if "url" in row and models.ready(row)), rows[0])
+        return models.chosen(self.folder)
 
     # Beginning
 
@@ -370,10 +372,12 @@ class Table:
                 return (souls.WAKE if reborn else gm.ARRIVE).format(**first)
             if kind == "fight":
                 return fight.ORDER.format(name=one["name"])
+            if "fight" in scene.party["data"]:
+                return fight.BREATH.format(name=one["name"], foe=self.world.thing(scene.party["data"]["fight"]["foe"])["name"])
             return ((f"If what {one['name']} just tried can go wrong, answer with a CHECK line alone. Talk, looking and quiet work cannot: write the passage. " if kind == "you" and not rolls and not blows else "Write the passage now. ")
                     + (tried.rule(scene, rolls) if tried else
                        f"130 words at most, in two or three paragraphs of full sentences. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
-                    + (fight.STOP if "fight" in scene.party["data"] else fight.RULE.format(name=one["name"]) if fights and not blows else "")
+                    + (fight.RULE.format(name=one["name"]) if fights and not blows else "")
                     + (fate.get(rolls[0]["left"], "") if rolls else ""))
 
         def show(so_far: str) -> bool:
@@ -659,13 +663,19 @@ class Table:
                 "homes": [{"id": home["id"], "way": home["way"], "art": {**arts.art(home["art"]), "name": home["name"]}, "arts": shown(home["arts"])} for home in first["homes"]],
                 "kits": {path: mortal.kits(path) for path in {path for way in ways for path in way["paths"]}}}
 
+    def about(self) -> dict:
+        """This world as the front page shows it, with what people there talk about."""
+        world = self.world
+        talk = world.one("SELECT text FROM event WHERE reach!='here' ORDER BY at DESC, id DESC LIMIT 1")
+        return {"number": self.number, "reign": world.reign, "clock": clock_label(world.now), "season": days.season(mortal.region("empire"), world.now)["name"], "talk": talk and talk["text"]}
+
     def lives(self) -> list[dict]:
         """Every character in this world, the latest played first."""
         world, out = self.world, []
         for row in world.things("kind='player' AND state!='gone' ORDER BY id DESC"):
             place = world.thing(row["place"])
             last = world.one("SELECT text FROM line WHERE party=? AND kind='gm' ORDER BY id DESC LIMIT 1", row["data"]["party"])
-            out.append({"id": row["id"], "party": row["data"]["party"], "name": row["name"], "hanzi": row["data"]["hanzi"], "about": row["about"],
+            out.append({"id": row["id"], "world": self.number, "party": row["data"]["party"], "name": row["name"], "hanzi": row["data"]["hanzi"], "about": row["about"],
                         "background": row["data"]["background"], "state": row["state"], "place": place and place["name"], "region": row["region"],
                         "once": row["data"].get("past", {}).get("name"), "returns": row["state"] == "dead" and souls.free({**row, "body": world.bodies.of(row)}),
                         "trial": row["data"]["trial"], "last": last and last["text"], "played": world.thing(row["data"]["party"])["data"]["last"]})

@@ -11,19 +11,26 @@ from fastapi.staticfiles import StaticFiles
 from . import models, mortal
 from .body import Bodies
 from .table import Table
+from .world import SPAN
 
 STATIC = Path(__file__).parent / "static"
 
 
 def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
-    opened: list[Table] = []
-    lock = Lock()
+    folder, opened, lock = Path(settings.data_dir) / "story", [], Lock()
 
-    def table() -> Table:
+    def worlds() -> list[Table]:
         with lock:
             if not opened:
-                opened.append(Table(Path(settings.data_dir) / "story", Bodies(app.state, tabletop)))
-            return opened[0]
+                opened.extend(_open(number) for number in range(1 + len(list(folder.glob("worlds/*")))))
+            return opened
+
+    def _open(number: int) -> Table:
+        return Table(folder, Bodies(app.state, tabletop), number)
+
+    def table(thing: int) -> Table:
+        """The world that something is in."""
+        return worlds()[thing // SPAN]
 
     app.mount("/story/static", StaticFiles(directory=STATIC), name="story-static")
 
@@ -33,33 +40,35 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
 
     @app.get("/api/story")
     def home() -> dict:
-        game = table()
-        return {"regions": mortal.regions(), "lives": game.lives(), "backgrounds": [row["name"] for row in mortal.backgrounds()]}
+        """The front page. There is always one world that nobody has been born in yet, with a month of its own behind it."""
+        every = worlds()
+        with lock:
+            if all(game.world.things("kind='player'") for game in every):
+                every.append(_open(len(every)))
+        return {"regions": mortal.regions(), "worlds": [game.about() for game in reversed(every)], "lives": [life for game in reversed(every) for life in game.lives()],
+                "backgrounds": [row["name"] for row in mortal.backgrounds()]}
 
     @app.get("/api/story/masters")
     def masters() -> dict:
-        game = table()
-        return {"chosen": game.model()["id"], "masters": [
-            {"id": row["id"], "name": row["name"], "about": row["about"], "local": "url" in row, "ready": models.ready(row)} for row in models.listed(game.folder)]}
+        return {"chosen": models.chosen(folder)["id"], "masters": [
+            {"id": row["id"], "name": row["name"], "about": row["about"], "local": "url" in row, "ready": models.ready(row)} for row in models.listed(folder)]}
 
     @app.put("/api/story/masters")
     def choose(body: dict = Body()) -> dict:
-        game = table()
-        with game.world.saving():
-            game.world.set("gm", body["id"])
-        return {"chosen": game.model()["id"]}
+        models.choose(folder, body["id"])
+        return {"chosen": body["id"]}
 
     @app.get("/api/story/draw")
-    def draw(region: str = "empire", background: str | None = None) -> dict:
-        return mortal.draw(region, background, [row["name"] for row in table().world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")])
+    def draw(region: str = "empire", background: str | None = None, world: int = 0) -> dict:
+        return mortal.draw(region, background, [row["name"] for row in worlds()[world].world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")])
 
     @app.post("/api/story/lives")
     def begin(body: dict = Body()) -> dict:
-        return table().begin(body["life"], body.get("party"), body.get("past"))
+        return worlds()[body["world"]].begin(body["life"], body.get("party"), body.get("past"))
 
     @app.get("/api/story/lives/{player}")
     def see(player: int, before: int | None = None) -> dict:
-        game = table()
+        game = table(player)
         one = game.world.thing(player)
         if not one or one["kind"] != "player" or one["state"] == "gone":
             raise HTTPException(404, "That character is not in this world.")
@@ -67,12 +76,12 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
 
     @app.delete("/api/story/lives/{player}")
     def delete(player: int) -> dict:
-        table().delete(player)
+        table(player).delete(player)
         return {"ok": True}
 
     @app.post("/api/story/lives/{player}/turn")
     def turn(player: int, body: dict = Body()) -> dict:
-        game = table()
+        game = table(player)
         try:
             game.play(game.world.thing(player)["data"]["party"], player, body.get("text", "").strip(), body.get("kind", "you"))
         except ValueError as problem:
@@ -81,12 +90,12 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
 
     @app.get("/api/story/lives/{player}/live")
     def live(player: int, seen: int = 0) -> dict:
-        game = table()
+        game = table(player)
         return game.wait(game.world.thing(player)["data"]["party"], seen)
 
     @app.put("/api/story/things/{thing}/pin")
     def pin(thing: int, body: dict = Body()) -> dict:
-        game = table()
+        game = table(thing)
         with game.world.saving():
             game.world.change(thing, pinned=int(bool(body.get("pinned"))))
         return {"ok": True}
