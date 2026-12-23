@@ -1,4 +1,5 @@
 [
+ {"id": "BRUTE_BASE_SHOVE_ASIDE", "numbers": [2, 3, 4, 6, 10, 15], "reason": "its damage dice are Brutal Shove's, by Realm, 12_brute.md:28"},
  {"id": "DREAMS_BASE_DREAM_SEED", "numbers": [10], "reason": "Drowsy: Speed reduced by 10 feet, 19_dreams.md:21"},
  {"id": "ICE_BASE_CRYSTALLIZE_PATH", "numbers": [5], "reason": "crossing one Lattice space, a 5-foot square, 36_ice.md:21"},
  {"id": "PROTECTION_BASE_WARD", "numbers": [10, 15, 20, 25, 40], "reason": "a Ward is 20 ft wide and 10 ft tall, 25, 30 and 40 ft by Realm, 52_protection.md:22"},
@@ -78,6 +79,7 @@
  {"id": "tianxia.talent.protection.absolute_adaptation_anti_magic_sanctuary#sanctuary_without_borders", "numbers": [15, 20, 25, 30, 40], "reason": "a Ward's radius is 20, 25, 30 and 40 ft by Realm, 52_protection.md:22"},
  {"id": "tianxia.talent.qiweaving.meridian_grammar_counterweave", "numbers": [30], "reason": "60 feet less the 30 it is added to, 54_qiweaving.md:28-29"},
  {"id": "tianxia.talent.scoundrel.sovereign_heists#steal_ongoing_technique", "numbers": [30], "reason": "30 ft with Empty-Sleeve Hand, 59_scoundrel.md:22"},
+ {"id": "tianxia.talent.shield.core_shield_mastery#seal_the_breach", "numbers": [5], "reason": "placed beside the user, and the wall is one 5-foot square thick, 62_shield.md"},
  {"id": "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue", "numbers": [2, 3, 11], "reason": "Active Defense adds +2 AC, +3 from cultivation level 11, 62_shield.md:31"},
  {"id": "tianxia.talent.smoke.incense_calm_bonus_action_1_cp", "numbers": [60], "reason": "an ally in the Smoke Veil, which reaches 60 ft, 63_smoke.md:33"},
  {"id": "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal", "numbers": [30], "reason": "30 ft of the base ability Forge the Bond, which makes a Binding Seal, 69_spirit_companions.md:39"},

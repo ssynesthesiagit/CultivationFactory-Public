@@ -22,6 +22,57 @@ def apply(ctx, row):
                            f'{str(row.get("by_aspect") or "").rsplit(".", 1)[-1].title() or "their"} talents against {target.display_name}.{deadline}'})
 
 
+FACE = 'condition:typed.shield_face'
+EDGES = {'north': (0, -1), 'south': (0, 1), 'west': (-1, 0), 'east': (1, 0)}
+
+
+def face(ctx, row):
+    """A Shield Face: a wall on one edge of the user's space that goes where they go. ``edge`` names it, or faces the attacker."""
+    from .typed_executor import effect_expiry
+    actor = ctx.actor
+    edge = row.get('edge')
+    if edge is None:  # pivoted at whoever attacks
+        dx, dy = ctx.target.position.x - actor.position.x, ctx.target.position.y - actor.position.y
+        edge = ('east' if dx > 0 else 'west') if abs(dx) > abs(dy) else ('south' if dy > 0 else 'north')
+    for key in [key for key, held in actor.conditions.items() if held.condition_id == FACE]:
+        old = actor.conditions[key]
+        old.data = {**old.data, 'edge': edge, 'label': f"Shield Face to the {edge}: Three-Quarters Cover ({old.data['width_ft']} feet wide)"}
+        return
+    ctx.engine._apply_condition(actor, FACE, ctx.source, actor.entity_id, expires_on=effect_expiry(ctx, row, actor, condition=True),
+        data={'edge': edge, 'width_ft': row['width_ft'], 'label': f"Shield Face to the {edge}: Three-Quarters Cover ({row['width_ft']} feet wide)"})
+
+
+def faces(engine):
+    """Every Shield Face raised now: (the bearer's square center, half its space, its direction, half its width), in squares."""
+    out = []
+    for actor in engine.state.actors.values():
+        for held in actor.conditions.values():
+            if held.condition_id == FACE and actor.active:
+                cells = engine._actor_cells(actor)
+                side = len({x for x, _y in cells}) / 2
+                middle = (sum(x for x, _y in cells) / len(cells), sum(y for _x, y in cells) / len(cells))
+                out.append((middle, side, EDGES[held.data['edge']], held.data['width_ft'] / 10))
+    return out
+
+
+def behind_face(raised, start, end):
+    """Whether the line from start to end comes in through one of the raised Shield Faces."""
+    for (x, y), side, (dx, dy), half in raised:
+        ahead, after = (start.x - x) * dx + (start.y - y) * dy, (end.x - x) * dx + (end.y - y) * dy
+        if ahead > side >= after:
+            part = (ahead - side) / (ahead - after)
+            if abs((start.x + part * (end.x - start.x) - x) * dy + (start.y + part * (end.y - start.y) - y) * dx) <= half + 1e-9:
+                return True
+    return False
+
+
+def face_cover(engine, attacker, target):
+    """What a melee attack meets: a Shield Face raised against it, and no other cover."""
+    raised = faces(engine)
+    return 5 if raised and all(behind_face(raised, position(point(a)), position(point(b)))
+                               for a in engine._actor_volume(attacker) for b in engine._actor_volume(target)) else 0
+
+
 def reduction(engine, attacker, target, cover):
     from .shot_geometry import action
     current = action(engine, attacker)
@@ -73,7 +124,8 @@ def ray_bonus(engine, ray, *, deep=False):
 
 
 def terrain_bonus(engine, origins, targets, *, purpose='attack', deep=False):
-    return min((ray_bonus(engine, ray, deep=deep) for _, _, ray in
+    raised = faces(engine)
+    return min((max(ray_bonus(engine, ray, deep=deep), 5 if raised and behind_face(raised, a, b) else 0) for a, b, ray in
                 rays(engine, origins, targets, purpose=purpose)), default=0)
 
 
@@ -88,13 +140,13 @@ def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', ta
     source = engine.state.actors.get(source_actor_id)
     physical = list(rays(engine, origins, targets, purpose='effect'))
     selected = physical if purpose == 'effect' else list(rays(engine, origins, targets))
-    values = []
+    values, raised = [], faces(engine)
     bodies = {cell for actor in engine.state.actors.values()
               if actor.active and actor.entity_id not in (source_actor_id, target.entity_id)
               for cell in engine._actor_volume(actor)} if purpose == 'effect' else set()
     for a, b, ray in selected:
         body = 2 if any(point(cell) in bodies for cell in ray[1:-1]) else 0
-        values.append(max(ray_bonus(engine, ray, deep=True), body))
+        values.append(max(ray_bonus(engine, ray, deep=True), body, 5 if raised and behind_face(raised, a, b) else 0))
     bonus = min(values, default=0)
     # Aura cover is attack-only protection; do not silently broaden it to saves.
     if purpose == 'attack' and source is not None:
@@ -216,18 +268,24 @@ def wall_actions(info: dict[str, Any]) -> list[Any] | None:
                 and not typed.get("variant_of") and not str(typed.get("source") or "").startswith("improvised") and "#" not in row.source_definition_id):
             weapons.append((int(row.parameters.get("expected_damage") or 0), row.source_definition_id, row, typed, attack))
     if weapons:
-        _value, _id, row, typed, attack = max(weapons, key=lambda item: (item[0], item[1]))
-        name = row.display_name[:-len(" attack")] if row.display_name.endswith(" attack") else row.display_name
-        out.append(ActionDefinition(
-            source_definition_id=f"action:typed.{info['short']}.wall_attack", display_name="Attack a wall section", owner_id=row.owner_id,
-            economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="CELL", range_ft=int(row.range_ft or 5),
-            parameters={"typed": {"effects": [{"type": "wall_attack", "attack_kind": attack.get("attack_kind"), "count": int(attack.get("count") or 1),
-                                               "evidence": f"Attack one 5-foot section of a solid wall with {name} (its AC and hit points are its text's)."}],
-                                  # Typed range is projectile delivery; catalog range also stores melee reach.
-                                  "wall_melee": typed.get("range_ft") is None,
-                                  "wall_weapon": dict(typed["weapon"]), "wall_weapon_source": _id, "mundane": typed.get("mundane"), "numbers": dict(typed.get("numbers") or {}),
-                                  "duration": {"kind": "instant"}, "riders": [], "source": "wall_attack"},
-                        "expected_damage": 0, "player_only": True, "any_cell": True, "wall_attack": True}))
+        value, source, row, typed, attack = max(weapons, key=lambda item: (item[0], item[1]))
+        name, reach = row.display_name.removesuffix(" attack"), int(row.range_ft or 5)
+    else:
+        from .factory_compiler import unarmed_strike_weapon
+
+        strength = int(info["mods"].get("STR") or 0)
+        value, source, name, reach, attack = max(1, 1 + strength), "unarmed", "an Unarmed Strike", 5, {"attack_kind": "unarmed"}
+        typed = {"weapon": unarmed_strike_weapon(strength), "numbers": {**info["numbers"], "attack_bonus": info["pb"] + strength}, "mundane": True}
+    out.append(ActionDefinition(
+        source_definition_id=f"action:typed.{info['short']}.wall_attack", display_name="Attack a wall section", owner_id=info["actor_id"],
+        economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="CELL", range_ft=reach,
+        parameters={"typed": {"effects": [{"type": "wall_attack", "attack_kind": attack.get("attack_kind"), "count": int(attack.get("count") or 1),
+                                           "evidence": f"Attack one 5-foot section of a solid wall with {name} (its AC and hit points are its text's)."}],
+                              # Typed range is projectile delivery; catalog range also stores melee reach.
+                              "wall_melee": typed.get("range_ft") is None,
+                              "wall_weapon": dict(typed.get("weapon") or {}), "wall_weapon_source": source, "mundane": typed.get("mundane"), "numbers": dict(typed.get("numbers") or {}),
+                              "duration": {"kind": "instant"}, "riders": [], "source": "wall_attack"},
+                    "expected_damage": value, "any_cell": True, "ai_empty_area_filter": False, "wall_attack": True}))
     owned = info.get("owned_ids") or []
     walls = _wall_names()
     if any(str((info["mechanics"].get(record) or {}).get("name") or "").strip().lower() in walls for record in owned):
@@ -262,11 +320,28 @@ def layout_status_description(engine: Any, holder: Any, row: dict[str, Any], dat
             "handling": "The table stores the selected points; activating the wall still uses its own action, range, cost and duration."}
 
 
+def breach(engine: Any, actor: Any) -> tuple[int, int] | None:
+    """The wall section the built-in AI may strike: when walls shut it off from every enemy it knows of, the one on its way to the nearest."""
+    from .candidate_knowledge import roster
+    from .targeting import line_of_effect
+
+    observed = roster(engine)
+    hostiles = [other for other in (engine.state.actors.values() if observed is None else observed) if other.active and other.team_id != actor.team_id]
+    if not hostiles or any(line_of_effect(engine, actor, target=other) for other in hostiles):
+        return None
+    nearest = min(hostiles, key=lambda other: (engine._distance_actor_to_actor(actor, other), other.entity_id))
+    way = (position(point(cell)) for cell in engine.grid.ray_cells(actor.position, nearest.position)[1:])
+    return next(((cell.x, cell.y) for cell in way if section_at(engine, cell) is not None), None)
+
+
 def wall_candidates(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     parameters = getattr(action, "parameters", None) or {}
     if parameters.get("wall_attack"):
         aim = getattr(candidate, "destination", None)
-        return None if aim is not None and section_at(engine, aim) is not None else False
+        if aim is None or section_at(engine, aim) is None:
+            return False
+        computer = getattr(engine, "typed_control_modes", {}).get(actor.entity_id) in {"LOCAL_AUTO", "API_AUTO"}
+        return None if not computer or breach(engine, actor) == (aim.x, aim.y) else False
     if parameters.get("wall_plan") == "wall_point":
         from . import zones
 

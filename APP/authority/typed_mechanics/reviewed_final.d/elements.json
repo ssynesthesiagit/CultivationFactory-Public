@@ -3394,7 +3394,45 @@
    "target": {
     "text": "Yourself, one weapon you are holding, or one 5-foot space you can see"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "Weapon hit",
+      "requirement": null,
+      "source": "printed_text",
+      "modifies": null,
+      "trigger_reading": {
+       "kind": "own_hit",
+       "where": {
+        "of": [
+         "weapon"
+        ]
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "thunder_charge",
+        "amount": 1
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "lightning"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ]
   }
  }
 }

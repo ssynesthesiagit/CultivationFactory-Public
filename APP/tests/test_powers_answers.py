@@ -2,6 +2,7 @@
 Each row: what the printed text gives when its condition holds, and nothing when it does not."""
 from combat.attack_provenance import resolving_defenses
 from combat import needle, typed_reactions, zones
+from combat.targeting import line_of_effect
 from combat.typed_executor import mark_condition_id
 from tests.foundation_fight import *
 from tests.h1_support import ready, script, use
@@ -359,3 +360,72 @@ def test_more_active_defenses():
             health.append(f.me.current_hp)
         assert [now < was for was, now in zip(health, health[1:])] == hits, name
         assert (f.me.reaction_available, before - f.foe.current_hp, f.pool("focus")) == (left, hurt, 0), name
+
+
+WARDS = "PROTECTION_BASE_AEGIS", "PROTECTION_BASE_WARD"
+
+
+def _walks_in(f, die):
+    """The foe tries to walk to the squares nearest the fighter; where it stands afterwards."""
+    f.e.state.current_actor_id = FOE
+    script(f.e, [die] * 4)
+    step = min((c for c in f.e.legal_candidates() if c.kind == "MOVE" and c.destination), key=lambda c: c.destination.x)
+    use(f.e, step.display_name, actor_id=FOE)
+    return f.foe.position
+
+
+def _ward(f, name):
+    here = f.me.position
+    ready(f.e)
+    ward = next(c for c in f.e.legal_candidates() if c.display_name.startswith(name) and (c.destination.x, c.destination.y) == (here.x, here.y))
+    use(f.e, ward.display_name)
+    return {(cell.x, cell.y) for zone in f.e.state.zones.values() for cell in zone.affected_cells}
+
+
+def test_wards_wall_and_harden():
+    f = Fight([*WARDS, "PROTECTION_BASE_ARMORED_AEGIS"], cl=10, qi=20)
+    ready(f.e)
+    use(f.e, "Aegis: Armored Aegis", ME)
+    assert f.me.armor_class + f.e._ac_modifier(f.me) == 16  # the save DC; 14 without it
+    f = Fight([*WARDS, "PROTECTION_BASE_BARRIER_WARD"], cl=10, qi=20)
+    f.foe.position = f.foe.position.model_copy(update={"x": 10})
+    _ward(f, "Ward: Barrier Ward at")
+    f.e.state.current_actor_id = FOE
+    offered = f.e.legal_candidates()
+    assert any(c.display_name.startswith("Attack a wall section") for c in offered)
+    assert not line_of_effect(f.e, f.foe, target=f.me)
+    assert min(c.destination.x for c in offered if c.kind == "MOVE" and c.destination) > f.me.position.x
+
+
+def test_an_edge_that_takes_a_save_to_cross():
+    protection = T + "protection."
+    for ability, name, kind, die, enters in (
+            ("impedance_aegis_or_ward", "Impedance", "Humanoid", 1, False), ("impedance_aegis_or_ward", "Impedance", "Humanoid", 20, True),
+            ("counter_magic_exclusion_wards#repel_spirit_kin", "Repel Undead", "Undead", 1, False),
+            ("counter_magic_exclusion_wards#repel_spirit_kin", "Repel Undead", "Humanoid", 1, True)):
+        f = Fight([*WARDS, protection + ability], cl=10, qi=20)
+        f.foe.position, f.foe.creature_types = f.foe.position.model_copy(update={"x": 13}), (kind,)
+        inside = _ward(f, f"Ward: {name} at")
+        at = _walks_in(f, die)
+        assert ((at.x, at.y) in inside) is enters, (name, kind, die)
+        if not enters:  # and no other way in is offered this turn
+            assert not any(c.kind == "MOVE" and c.destination and (c.destination.x, c.destination.y) in inside for c in f.e.legal_candidates())
+
+
+def test_shield_face_covers_one_side():
+    shield = T + "shield."
+    cover = shield + "flexible_cover_face_action_bonus_action_if_expending_focus"
+    rampart = shield + "foundation_deflections_rescue_arts#moving_rampart"
+    for owned, dx, dy, pivots, bonus, reaction in (
+            ([], 1, 0, False, 5, False), ([], 1, 1, False, 5, False), ([], 0, -1, False, 0, False),
+            ([], 0, -1, True, 5, False), ([rampart], 0, -1, True, 5, True)):
+        f = Fight([cover, *owned], cl=12, qi=20, focus=1, kit=SWORD_KIT)
+        ready(f.e)
+        use(f.e, "Flexible Cover: East")
+        here = f.me.position
+        f.foe.position = here.model_copy(update={"x": here.x + dx, "y": here.y + dy})
+        f.me.reaction_available = pivots
+        f.e.state.current_actor_id = FOE
+        script(f.e, [17] * 3)
+        rolled = next(e for e in use(f.e, "Unarmed Strike", ME, actor_id=FOE) if e.event_type == "ATTACK_ROLLED")
+        assert (rolled.payload["cover_bonus"], f.me.reaction_available) == (bonus, reaction), (owned, dx, dy)

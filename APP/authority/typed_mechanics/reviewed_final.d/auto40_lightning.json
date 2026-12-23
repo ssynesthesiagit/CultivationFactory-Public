@@ -4,14 +4,18 @@
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_wings_burst": {
    "text_sha256": "8c8d3782655d0a22fbb7b7d829c2a41c66e76d6da55a0d015470f8ee77fc35c1",
    "activation": {
-    "economy": "passive",
-    "source": "reviewed_final",
-    "trigger": "At the start of your turn",
+    "economy": "no_action",
+    "source": "inferred",
+    "trigger": null,
     "trigger_events": [
      {
       "kind": "own_turn_start"
      }
-    ]
+    ],
+    "requirement": null,
+    "trigger_reading": null,
+    "modifies": null,
+    "button": true
    },
    "range": {
     "kind": "self"

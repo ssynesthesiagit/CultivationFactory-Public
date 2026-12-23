@@ -18,7 +18,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed",
+    "modifies": null
    },
    "cost": [],
    "use_limit": null,
@@ -31,14 +32,48 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "FULL",
+   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "b253228fc5a35e23869e7ff50eba3b885245bbf6513dc503ee7d338ddce54b61",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_WARD"
+     ],
+     "options": [
+      {
+       "label": "Impedance",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "impedance",
+           "who": "hostile",
+           "name": "Impedance",
+           "rule": {
+            "save_to_cross": {
+             "ability": "wis",
+             "way": "closer"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.protection.counter_magic_exclusion_wards#repel_spirit_kin": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -57,7 +92,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed",
+    "modifies": null
    },
    "cost": [],
    "use_limit": null,
@@ -77,7 +113,122 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "b4bfc83a4f7aa1b12679461832f52872128620aa89c02aacd693595939d8fd40",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_WARD"
+     ],
+     "options": [
+      {
+       "label": "Repel Celestials",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "repel_celestials",
+           "who": "any",
+           "name": "Repel Celestials",
+           "rule": {
+            "save_to_cross": {
+             "ability": "cha",
+             "way": "in"
+            }
+           },
+           "kinds": [
+            "Celestial"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Repel Fiends",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "repel_fiends",
+           "who": "any",
+           "name": "Repel Fiends",
+           "rule": {
+            "save_to_cross": {
+             "ability": "cha",
+             "way": "in"
+            }
+           },
+           "kinds": [
+            "Fiend"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Repel Fey",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "repel_fey",
+           "who": "any",
+           "name": "Repel Fey",
+           "rule": {
+            "save_to_cross": {
+             "ability": "cha",
+             "way": "in"
+            }
+           },
+           "kinds": [
+            "Fey"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Repel Undead",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "repel_undead",
+           "who": "any",
+           "name": "Repel Undead",
+           "rule": {
+            "save_to_cross": {
+             "ability": "cha",
+             "way": "in"
+            }
+           },
+           "kinds": [
+            "Undead"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.protection.status_passive": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

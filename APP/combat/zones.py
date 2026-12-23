@@ -124,6 +124,13 @@ def _cells(engine: Any, center: Position, spec: dict[str, Any], vertex: Position
     return cells or (center,)
 
 
+def _edge(engine: Any, cells: tuple[Position, ...]) -> tuple[Position, ...]:
+    """The outermost squares of an area, with no gap a diagonal step could slip through."""
+    area = {(cell.x, cell.y) for cell in cells}
+    return tuple(cell for cell in cells if any(
+        beside not in area and engine.grid.in_bounds(beside) for beside in ((cell.x + dx, cell.y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))))
+
+
 def _duration_rounds(duration: dict[str, Any], numbers: dict[str, Any] | None = None) -> int | None:
     kind, amount = str(duration.get("kind") or ""), duration.get("amount")
     from .typed_executor import duration_round_count
@@ -420,14 +427,6 @@ def create(ctx: Any, spec: dict[str, Any]) -> ZoneState | None:
     anchored = anchored_wall(zone, ctx)  # a wall placed against a surface or between solid anchors
     if anchored is not None:
         zone = anchored
-    if wall and (wall.get("object") or {}).get("hp") is not None:
-        from .object_rules import creation_bonus
-        from .effect_cover import stats as wall_stats
-        bonus = creation_bonus(ctx, "barrier")
-        if bonus:
-            base_hp = wall_stats(zone)["hp"]
-            zone.trigger_profile["wall"] = {**zone.trigger_profile["wall"],
-                "object": {**wall["object"], "hp": str(base_hp + bonus)}}
     if wall:
         clear_wall_plan(engine, actor, ctx.source)  # the points it laid out are used up
     engine.state.zones[zone.zone_id] = zone
@@ -461,8 +460,10 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
     # with the zone and participate in the same suppression and terrain rules.
     sized = {**spec, "size_ft": spec_size_ft(spec)}
     cells = (tuple(spec["cells"]) if spec.get("cells") is not None else
-        wall_cells_for(engine, actor, center, spec_size_ft(spec), int(wall.get("thick_ft") or 5)) if wall else
+        wall_cells_for(engine, actor, center, spec_size_ft(spec), int(wall.get("thick_ft") or 5)) if wall and not wall.get("ring") else
         _cells(engine, center, sized, origin))
+    if wall and wall.get("ring"):
+        cells = _edge(engine, cells)
     from . import zone_sources
 
     source_profile = zone_sources.capture(spec.get("source_profile"), ctx.numbers)
@@ -1235,6 +1236,10 @@ def continuous_rule_applies(engine: Any, zone: ZoneState, creature: ActorState, 
     """
     if creature.entity_id in (zone.trigger_profile.get("exempt_ids") or ()):
         return False
+    if rule.get("kinds"):
+        from .creature_types import matches
+        if not matches(creature, rule["kinds"]):
+            return False
     return subject_allowed(engine, zone, creature) and _applies(engine, zone, creature, rule, default_who="any")
 
 
@@ -1836,6 +1841,40 @@ def on_step(engine, mover, start, end, *, forced=False, interrupt_harm=True):
             or (interrupt_harm and (damaged or (mobile_before and not can_move(engine, mover))
             or (not incapacitated and any(row.get("no_actions") for row in condition_rules(mover)))
             or (not prone and any(row.get("ends_on_stand_up") for row in condition_rules(mover))))))
+
+
+def _crosses(engine: Any, mover: ActorState, zone: ZoneState, how: str, start: Position, end: Position) -> bool:
+    """Whether a step enters (or, with how="out", leaves) an area; "closer" also counts each step nearer its center."""
+    was, now = _inside(engine, mover, zone, start), _inside(engine, mover, zone, end)
+    if how == "out":
+        return was and not now
+    return now and (not was or how == "closer" and engine.grid.distance_ft(end, zone.center) < engine.grid.distance_ft(start, zone.center))
+
+
+def edge_save(engine: Any, mover: ActorState, start: Position, end: Position) -> dict[str, Any] | None:
+    """An area edge that takes a save to cross ("inside" rule save_to_cross): one save a turn; a failure stops the step."""
+    for zone in typed_zones(engine):
+        for row in zone.trigger_profile.get("inside") or []:
+            rule = row["rule"].get("save_to_cross")
+            if not rule or not continuous_rule_applies(engine, zone, mover, row) or not _crosses(engine, mover, zone, rule["way"], start, end):
+                continue
+            key = f"edge_save:{row['id']}:{zone.zone_id}"
+            if key not in mover.turn_flags:
+                dc = zone.trigger_profile["numbers"]["save_dc"]
+                roll = engine._roll_save(mover, rule["ability"], dc, zone.source_definition_id)
+                mover.turn_flags[key] = bool(roll and roll.total >= dc)
+            if not mover.turn_flags[key]:
+                return {"stop": True, "source_id": zone.source_definition_id, "label": f"{row['name']}: {mover.display_name} cannot cross the edge this turn."}
+    return None
+
+
+def edges_refused(engine: Any, mover: ActorState) -> Callable[[Position, Position], bool] | None:
+    """Steps a creature already failed its save against this turn, so no route is offered through them."""
+    if not any(key.startswith("edge_save:") and not passed for key, passed in mover.turn_flags.items()):
+        return None
+    rows = [(zone, row["rule"]["save_to_cross"]["way"]) for zone in typed_zones(engine) for row in zone.trigger_profile.get("inside") or []
+            if mover.turn_flags.get(f"edge_save:{row['id']}:{zone.zone_id}") is False]
+    return lambda start, end: any(_crosses(engine, mover, zone, way, start, end) for zone, way in rows)
 
 
 def hazard_test(engine: Any, creature: ActorState, *,

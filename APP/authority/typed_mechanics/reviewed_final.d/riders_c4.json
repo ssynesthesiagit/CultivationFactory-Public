@@ -3979,10 +3979,11 @@
     "text_sha256": "c121ccf15df5bb724919a99080195a2596c3afc5a530cf1fdfb64d60e4669607"
    },
    "activation": {
-    "economy": "action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -4013,14 +4014,37 @@
     "concentration": true
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
+   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "c121ccf15df5bb724919a99080195a2596c3afc5a530cf1fdfb64d60e4669607",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_AEGIS"
+     ],
+     "options": [
+      {
+       "label": "Armored Aegis",
+       "effects": [
+        {
+         "type": "ac_becomes",
+         "base": true,
+         "applies_to": "ally",
+         "formula": "save_dc",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "PROTECTION_BASE_WARD": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4038,7 +4062,7 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed"
    },
    "header_economy": false,
    "cost": [],
@@ -4075,11 +4099,12 @@
      ],
      [
       15,
-      20,
+      40,
       40
      ]
     ],
-    "height_ft": 10
+    "height_ft": 10,
+    "follows_owner": false
    },
    "target": null,
    "duration": {
@@ -4088,7 +4113,7 @@
     "concentration": true
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
+   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -4156,7 +4181,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -4170,109 +4196,242 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
+   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "8bd72461cbdcd30ce4507031b0e67065bf467b8d366fd4de5bca5a7a0fcb3ab4",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Aegis"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "_choice": true,
-    "effects": [],
-    "options": [
-     {
-      "label": "Acid",
-      "effects": [
-       {
-        "type": "resistance",
-        "applies_to": "ally",
-        "damage_types": [
-         "acid"
-        ],
-        "duration": "concentration"
-       }
-      ]
-     },
-     {
-      "label": "Cold",
-      "effects": [
-       {
-        "type": "resistance",
-        "applies_to": "ally",
-        "damage_types": [
-         "cold"
-        ],
-        "duration": "concentration"
-       }
-      ]
-     },
-     {
-      "label": "Fire",
-      "effects": [
-       {
-        "type": "resistance",
-        "applies_to": "ally",
-        "damage_types": [
-         "fire"
-        ],
-        "duration": "concentration"
-       }
-      ]
-     },
-     {
-      "label": "Lightning",
-      "effects": [
-       {
-        "type": "resistance",
-        "applies_to": "ally",
-        "damage_types": [
-         "lightning"
-        ],
-        "duration": "concentration"
-       }
-      ]
-     },
-     {
-      "label": "Radiant",
-      "effects": [
-       {
-        "type": "resistance",
-        "applies_to": "ally",
-        "damage_types": [
-         "radiant"
-        ],
-        "duration": "concentration"
-       }
-      ]
-     },
-     {
-      "label": "Thunder",
-      "effects": [
-       {
-        "type": "resistance",
-        "applies_to": "ally",
-        "damage_types": [
-         "thunder"
-        ],
-        "duration": "concentration"
-       }
-      ]
-     }
-    ]
-   }
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_AEGIS"
+     ],
+     "options": [
+      {
+       "label": "Acid Resistance",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "ally",
+         "damage_types": [
+          "acid"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Cold Resistance",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "ally",
+         "damage_types": [
+          "cold"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Fire Resistance",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "ally",
+         "damage_types": [
+          "fire"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Lightning Resistance",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "ally",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Radiant Resistance",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "ally",
+         "damage_types": [
+          "radiant"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Thunder Resistance",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "ally",
+         "damage_types": [
+          "thunder"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "PROTECTION_BASE_WARD"
+     ],
+     "options": [
+      {
+       "label": "Acid Resistance",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "acid_resistance",
+           "who": "any",
+           "name": "Acid Resistance",
+           "rule": {
+            "damage_resistances": [
+             "ACID"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Cold Resistance",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "cold_resistance",
+           "who": "any",
+           "name": "Cold Resistance",
+           "rule": {
+            "damage_resistances": [
+             "COLD"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Fire Resistance",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "fire_resistance",
+           "who": "any",
+           "name": "Fire Resistance",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Lightning Resistance",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "lightning_resistance",
+           "who": "any",
+           "name": "Lightning Resistance",
+           "rule": {
+            "damage_resistances": [
+             "LIGHTNING"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Radiant Resistance",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "radiant_resistance",
+           "who": "any",
+           "name": "Radiant Resistance",
+           "rule": {
+            "damage_resistances": [
+             "RADIANT"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Thunder Resistance",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "thunder_resistance",
+           "who": "any",
+           "name": "Thunder Resistance",
+           "rule": {
+            "damage_resistances": [
+             "THUNDER"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.protection.protected_health_aegis_or_ward": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4291,7 +4450,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -4304,59 +4464,108 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "resistance",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "poison"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:56",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "poisoned",
-       "sickened"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saves against Poison and Disease"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saves against Poison and Disease",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:56",
-     "origin": "model_v2"
-    }
-   ],
-   "coverage": "CORE_WITH_RIDERS",
+   "effects": [],
+   "coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "8c2f5aeb9fb80ced284a0ba94d34dbbc06be383ea7222bc5f1144e8f76ce70d0",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_AEGIS"
+     ],
+     "options": [
+      {
+       "label": "Protected Health",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "ally",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "poison"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "concentration",
+         "origin": "model_v2"
+        },
+        {
+         "roll_target": {
+          "kind": "save",
+          "next": false,
+          "against": [
+           "poisoned",
+           "sickened"
+          ],
+          "abilities": [],
+          "preview": {
+           "kind": "save",
+           "group": "saves against Poison and Disease"
+          }
+         },
+         "type": "advantage",
+         "applies_to": "ally",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "saves against Poison and Disease",
+         "duration": "concentration",
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "PROTECTION_BASE_WARD"
+     ],
+     "options": [
+      {
+       "label": "Protected Health",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "protected_health",
+           "who": "any",
+           "name": "Protected Health",
+           "rule": {
+            "damage_resistances": [
+             "POISON"
+            ],
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [
+              "poisoned",
+              "disease"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.protection.counter_magic_exclusion_wards#peacebound": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4694,7 +4903,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -4708,13 +4918,36 @@
     "concentration": false
    },
    "effects": [],
-   "coverage": "RIDERS_ONLY",
+   "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "47e6b2da7572e68268650e67a0e843f5caa9b2b4f5fbf6aebce4e9f5300b3bfa"
+   "text_sha256": "47e6b2da7572e68268650e67a0e843f5caa9b2b4f5fbf6aebce4e9f5300b3bfa",
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_AEGIS"
+     ],
+     "options": [
+      {
+       "label": "Shielded",
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "ally",
+         "amount": 2,
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.protection.slippery_aegis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4733,7 +4966,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -4746,64 +4980,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "restrained",
-       "forced_movement",
-       "grappled"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:54",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "restrained",
-       "forced_movement",
-       "grappled"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "restrained",
-     "distance_ft": 0,
-     "on": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:54",
-     "origin": "model"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -4811,50 +4988,50 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "cd0db0fefd27987cf91f07b82e0a3c00039d8ed4f94be7c0fd4928bf382f0d77",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Aegis"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "_choice": true,
-    "effects": [
-     {
-      "roll_target": {
-       "kind": "save",
-       "next": false,
-       "against": [
-        "restrained",
-        "forced_movement",
-        "grappled"
-       ],
-       "abilities": [],
-       "preview": {
-        "kind": "save",
-        "group": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds"
-       }
-      },
-      "type": "advantage",
-      "applies_to": "ally",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds",
-      "duration": "concentration",
-      "origin": "model_v2"
-     }
-    ]
-   }
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_AEGIS"
+     ],
+     "options": [
+      {
+       "label": "Slippery",
+       "effects": [
+        {
+         "roll_target": {
+          "kind": "save",
+          "next": false,
+          "against": [
+           "restrained",
+           "forced_movement",
+           "grappled"
+          ],
+          "abilities": [],
+          "preview": {
+           "kind": "save",
+           "group": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds"
+          }
+         },
+         "type": "advantage",
+         "applies_to": "ally",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds",
+         "duration": "concentration",
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.protection.counter_magic_exclusion_wards#community": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5437,10 +5614,10 @@
   "PROTECTION_BASE_BARRIER_WARD": {
    "text_sha256": "ea260b105679fdfa0bdcecce179612306aee3b06c6cbdcd760ccd006001cdb5a",
    "activation": {
-    "economy": "action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2",
+    "source": "reviewed",
     "modifies": null
    },
    "effects": [],
@@ -5449,7 +5626,46 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "modifier": null,
+   "options": [],
+   "coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_WARD"
+     ],
+     "options": [
+      {
+       "label": "Barrier Ward",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "wall": {
+          "ring": true,
+          "blocks_movement": true,
+          "see_through": true,
+          "height_ft": 10,
+          "material": "glass",
+          "object": {
+           "ac": "save_dc",
+           "hp": "5*cl",
+           "scope": "wall",
+           "immune": [
+            "POISON",
+            "PSYCHIC"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.dark.night_sovereign_incarnation_sovereign_form": {
    "text_sha256": "1916997db7961e4b4188c0726cb3c6f353325cc2825705e7b883dbbf45f2b441",

@@ -248,7 +248,12 @@ def test_free_offers():
     for qi, flying in [(10, True), (0, False)]:
         f = Fight([wings], cl=10, qi=qi)
         pass_to(f, ME)
-        assert ("general_flight" in states(f.me)) == flying and f.me.reaction_available, wings
+        assert f.me.resources.get(CP, 0) == qi and "general_flight" not in states(f.me), wings  # nothing is paid unasked
+        offered = [c for c in mine(f) if c.display_name == "Lightning Wings Burst"]
+        assert bool(offered) == flying, wings
+        if flying:
+            use(f.e, "Lightning Wings Burst", None)
+            assert "general_flight" in states(f.me) and f.me.action_available and f.me.resources[CP] == qi - 1, wings
     counter = CONTROL + "charged_countermeasure"
     rows = Fight([counter], cl=10, qi=10).e.typed_reaction_rows[ME]
     row = next(r for r in rows if r.get("name") == "Charged Countermeasure")

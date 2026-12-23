@@ -1112,6 +1112,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "move_zone": move_zone,
     "skill_check": skill_check,
     "target_cover_ignored": effect_cover.apply,
+    "shield_face": effect_cover.face,
     "reaction_teleport": paid_relocation.reaction_teleport,
     "repair_terrain_square": terrain_patches.repair_square,
     "treasure_consumable_spend": treasure_equipment._spend,

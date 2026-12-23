@@ -88,10 +88,12 @@ def edge_predicate(engine, actor):
     Capture source identities once per query. The grid invokes this only for
     geometrically legal edges; commit still rechecks current fear and sight.
     """
-    sources = fear_sources(engine, actor)
-    if not sources:
+    from .zones import edges_refused
+    sources, refused = fear_sources(engine, actor), edges_refused(engine, actor)
+    if not sources and refused is None:
         return None
-    return lambda previous, destination: blocking_source(engine, actor, previous, destination, sources=sources) is None
+    return lambda previous, destination: (blocking_source(engine, actor, previous, destination, sources=sources) is None
+                                          and not (refused and refused(previous, destination)))
 
 
 def destination_allowed(engine, actor, destination, *, observed=None):

@@ -37,6 +37,7 @@ from typing import Any
 from .resource_costs import as_dict as cost_dict
 from .effect_harm import classify_effect, children as effect_children
 from .typed_amounts import kept_hp, static_bonus
+from .critical_attacks import hits as critical_hits
 from . import motion, unmaking
 from .creature_passage import protection as passage_protection
 from .granted_movement import exempt as granted_movement_exempt
@@ -2488,7 +2489,10 @@ def _ordered_generic_rows(engine: Any, actor_id: str, kind: str, other: Any = No
     on the same event; ``sorted`` is stable, so each group keeps its original order."""
     # A row that "after the triggering event resolves" places a mark (Yang's Force the Rising, after: "event") goes last of all: the mark
     # it applies cannot be spent by another response to the same event.
-    rows = sorted(_generic_rows(engine, actor_id, kind), key=lambda row: (row.get("after") == "event", bool(row.get("free"))))
+    # An ability that may answer free or for the Reaction (Moving Rampart's pivot) goes free first.
+    rows = _generic_rows(engine, actor_id, kind)
+    paid = {row["feature_id"] for row in rows if not row.get("free")}
+    rows = sorted(rows, key=lambda row: (row.get("after") == "event", bool(row.get("free")) and row["feature_id"] not in paid))
 
     # A fresh row carries one price through eligibility, consent and payment (a granted free use waives it).
     # Never change the compiled row: the next trigger may have a different price.
@@ -4140,7 +4144,7 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
             if after_roll:
                 total, natural, armor = rolled
                 bonus = sum(_ac_amount(engine, target, row, e) for e in ac_effects)
-                still_hits = natural >= int(spec.get("critical_threshold", 20)) or total >= armor + bonus
+                still_hits = critical_hits(natural, total, armor + bonus, int(spec.get("critical_threshold", 20)))
                 if still_hits:  # what it takes off this attack's damage
                     reductions = [e for e in row.get("effects") or [] if e.get("type") == "damage_modifier"]
                 if not _asking(engine, target, row) and not reductions and (still_hits or total < armor):

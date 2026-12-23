@@ -121,22 +121,11 @@ def choose_direction(ctx, subject, distance_ft):
     occupied = engine._occupied_volumes_except(actor.entity_id, observed=True,
                                                ignore_actor_ids=(subject.entity_id,))
     occupied.update(engine._actor_volume(actor))
-    directions = DIRECTIONS
-    if request[5] == 'area_path':
-        from .action_geometry import point
-        origin = point(engine, actor)
-        aim = ctx.damage_cache.get('_checkpoint_aim')
-        if aim is None or (aim.x, aim.y) == (origin.x, origin.y):
-            raise ValueError('area_path displacement requires a directed area aim')
-        ax, ay = aim.x - origin.x, aim.y - origin.y
-        # The two lateral headings move away from the travel axis; a creature
-        # on the axis may choose either defended side. Off-axis it moves farther
-        # onto its existing side, never across the path toward another creature.
-        lateral = ((-((ay > 0) - (ay < 0)), (ax > 0) - (ax < 0)),
-                   (((ay > 0) - (ay < 0)), -((ax > 0) - (ax < 0))))
-        side = ax * (here.y - origin.y) - ay * (here.x - origin.x)
-        directions = {name: vector for name, vector in DIRECTIONS.items()
-                      if vector in lateral and (side == 0 or side * (ax * vector[1] - ay * vector[0]) > 0)}
+    away = ((here.x > actor.position.x) - (here.x < actor.position.x),
+            (here.y > actor.position.y) - (here.y < actor.position.y))
+    sideways = request[5] == "sideways"  # to either side of the line from the user to the creature
+    directions = ({name: v for name, v in DIRECTIONS.items() if v in ((-away[1], away[0]), (away[1], -away[0]))}
+                  if sideways else DIRECTIONS)
     options = []
     for name, (dx, dy) in directions.items():
         x, y = here.x + dx, here.y + dy
@@ -150,9 +139,7 @@ def choose_direction(ctx, subject, distance_ft):
     if not options:
         # A constrained heading policy cannot degrade into ordinary away-from-caster movement.
         # The shared forced-movement contract treats (0, 0) as an explicit stop.
-        return (0, 0) if request[5] == 'area_path' else None
-    away = ((here.x > actor.position.x) - (here.x < actor.position.x),
-            (here.y > actor.position.y) - (here.y < actor.position.y))
+        return (0, 0) if sideways else None
     if relative_directions:
         if not set(relative_directions) <= {"away", "toward"}:
             raise ValueError("relative_directions must contain away and/or toward")

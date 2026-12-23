@@ -422,8 +422,6 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
     ac, hp = formula(spec.get("ac"), numbers), formula(spec.get("hp"), numbers)
     if ac is None or hp is None or hp <= 0 or not (instance_ids or zone_ids) or position is None:
         return None
-    from .object_rules import creation_bonus
-    hp += creation_bonus(ctx, str(spec.get("creation_kind") or spec.get("kind") or "object"))
 
     engine = ctx.engine
     name = str(spec.get("name") or "Prison")

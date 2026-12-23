@@ -410,7 +410,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:119",
            "origin": "model_v2"
           }
          ],
@@ -426,13 +425,25 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:119",
            "origin": "model_v2"
           }
          ],
          "origin": "model_v2"
         }
        ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "event_horizon",
+       "who": "hostile",
+       "name": "Event Horizon",
+       "rule": {
+        "save_to_cross": {
+         "ability": "str",
+         "way": "out"
+        }
+       }
       }
      ]
     }
@@ -474,7 +485,9 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL",
+   "coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.gravity.field_arts#falling_line": {
    "text_sha256": "dee96f791c405def5161291c3b84e98f1ccd835bf9dfe4ef22a113de52c98d41",

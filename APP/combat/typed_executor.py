@@ -5520,7 +5520,7 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
     from .paid_relocation import preserve_pending
     preserve_pending(ctx.engine, "_typed_roll_outcome")
     from . import typed_reactions
-    from .ability_checks import ability_modifier, key_modifier, skill_bonus
+    from .ability_checks import printed_modifier
     from .roll_checkpoints import floored
     from .needle import numbers_of
     from .roll_checkpoints import rewrite_d20
@@ -5533,20 +5533,7 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
         sub = replace(ctx, actor=subject, targets=[opponent], target=opponent,
                       typed={**ctx.typed, "numbers": numbers}, check_metadata=dict(spec.get("metadata") or {}))
         ability, skill = str(spec.get("ability") or "").upper(), spec.get("skill")
-        if spec.get("kind") == "cultivation":
-            bonus = published_total(numbers.get("pb") if numbers.get("pb") is not None else getattr(subject, "proficiency_bonus", None), default=2) + int(numbers.get("key_mod") or 0)
-        elif spec.get("kind") == "key_ability":
-            # "its spellcasting ability check": the creature's own Key Ability, which is the
-            # spellcasting ability a aspect talent casts from (combat/ability_checks.py). A
-            # plain ability check carries no Proficiency Bonus, so this is the weaker roll.
-            bonus = key_modifier(ctx.engine, subject, numbers=numbers)
-        else:
-            fallback = (int(subject.dexterity_score) - 10) // 2 if ability == "DEX" else None
-            bonus = ability_modifier(subject, ability, engine=ctx.engine, numbers=numbers, fallback=fallback)
-            if skill:
-                bonus = skill_bonus(ctx.engine, subject, str(skill), bonus)
-            elif spec.get("proficient"):
-                bonus += int(subject.proficiency_bonus)
+        bonus = printed_modifier(ctx.engine, subject, spec, numbers=numbers)
         penalty = _exhaustion_check_penalty(sub, subject)  # Exhaustion
         if isinstance(penalty, int):
             bonus += int(penalty)

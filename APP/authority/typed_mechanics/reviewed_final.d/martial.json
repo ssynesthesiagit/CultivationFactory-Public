@@ -3740,7 +3740,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3758,6 +3758,12 @@
        }
       }
      }
+    },
+    {
+     "of": [
+      "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus"
+     ],
+     "plus_ft": 10
     }
    ]
   },

@@ -101,8 +101,8 @@
    "effects": [],
    "activation": {
     "economy": "action",
-    "requirement": null,
-    "source": "printed_action_type",
+    "requirement": "Wielding a Shield",
+    "source": "reviewed",
     "trigger": null
    },
    "cost": [],
@@ -111,31 +111,216 @@
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "North",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "north",
+       "width_ft": 5,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "South",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "south",
+       "width_ft": 5,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "West",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "west",
+       "width_ft": 5,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "East",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "east",
+       "width_ft": 5,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "Quick, North",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "north",
+       "width_ft": 5,
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "martial_focus",
+        "amount": 1
+       }
+      ]
+     ]
+    },
+    {
+     "label": "Quick, South",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "south",
+       "width_ft": 5,
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "martial_focus",
+        "amount": 1
+       }
+      ]
+     ]
+    },
+    {
+     "label": "Quick, West",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "west",
+       "width_ft": 5,
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "martial_focus",
+        "amount": 1
+       }
+      ]
+     ]
+    },
+    {
+     "label": "Quick, East",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "east",
+       "width_ft": 5,
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "martial_focus",
+        "amount": 1
+       }
+      ]
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When an attack comes from another side than your Shield Face",
+      "requirement": "Wielding a Shield",
+      "source": "reviewed",
+      "trigger_reading": {
+       "kind": "attacked",
+       "where": {
+        "around_face": true
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
+   "coverage": "FULL"
   },
   "tianxia.talent.shield.core_shield_mastery#seal_the_breach": {
    "text_sha256": "a4c6b1c7c224fa3d0ebf0762c9aca08db9ddc5dd448c530b85bcf54e8f9a0980",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "wall": {
+      "blocks_movement": true,
+      "see_through": true,
+      "height_ft": 15,
+      "length_ft": 15,
+      "thick_ft": 5,
+      "material": "glass",
+      "object": {
+       "ac": "save_dc",
+       "hp": "10*cl",
+       "scope": "wall",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      }
+     }
+    }
+   ],
    "activation": {
     "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type",
+    "requirement": "Wielding a Shield",
+    "source": "reviewed",
     "trigger": null
    },
    "cost": [
     [
      {
-      "amount": 1,
-      "resource": "martial_focus"
+      "resource": "martial_focus",
+      "amount": 1
      }
     ]
    ],
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": true,
-    "kind": "minutes"
+    "concentration": true
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "coverage": "CORE_WITH_RIDERS"
   },
   "LIFE_BASE_BORROWED_BREATH": {
    "text_sha256": "feba25803aa81d9b66f9b8b5ba693acd99987d8b2c9281554dd87d232e60fe64",

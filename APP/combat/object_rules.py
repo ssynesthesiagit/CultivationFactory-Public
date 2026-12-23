@@ -217,10 +217,6 @@ def work_out(packets: list[tuple[int, str]], obj: Any, *, ignore_threshold: bool
     return {"total": sum(amount for amount, _kind in taken), "packets": taken, "notes": notes}
 
 
-def creation_bonus(ctx, kind):
-    return 0
-
-
 # --- Spiritual object subjects, folded from APP/combat/ext/object_subjects.py (ENGINLIVE5).
 import copy
 from types import SimpleNamespace
