@@ -1115,12 +1115,6 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:132"
       },
       {
-       "type": "disease_tokens",
-       "applies_to": "target",
-       "count": 10,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:132"
-      },
-      {
        "type": "ongoing",
        "applies_to": "target",
        "condition": "dao_disease",

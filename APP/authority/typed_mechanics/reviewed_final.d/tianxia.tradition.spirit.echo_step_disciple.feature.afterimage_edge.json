@@ -3,12 +3,7 @@
  "mechanics": {
   "tianxia.tradition.spirit.echo_step_disciple.feature.afterimage_edge": {
    "text_sha256": "1054e3c230c7577104e576ba9f4ef59c343c691b4f14f989c042c835e5cadc34",
-   "effects": [
-    {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5872"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -29,7 +24,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

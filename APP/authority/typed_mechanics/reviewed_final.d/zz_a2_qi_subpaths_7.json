@@ -3,12 +3,7 @@
  "mechanics": {
   "tianxia.subpath.qi.hearthfire_cultivator.feature.kindled_hearth": {
    "text_sha256": "04922b35adf5fd51c1a2901a3465d1ee217b01a802be547e3b8998d02ff2a311",
-   "effects": [
-    {
-     "type": "qi_hearth_asset",
-     "applies_to": "self"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -33,7 +28,8 @@
     "amount": 8,
     "concentration": false,
     "kind": "hours"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.qi.hearthfire_cultivator.feature.homefire_recovery": {
    "text_sha256": "61795244aa81d34b624ed4be8ca672a14e51ef1be858dada3135ffde35265391",
@@ -62,12 +58,7 @@
   },
   "tianxia.subpath.qi.hearthfire_cultivator.feature.carry_the_hearth": {
    "text_sha256": "2089a829dbc30ba9548e34cc04941723c02bb3605f2950a1c4e6adac42d0c14b",
-   "effects": [
-    {
-     "type": "qi_carry_hearth",
-     "applies_to": "self"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -88,7 +79,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.qi.paper_cultivator.feature.paper_heaven": {
    "text_sha256": "8c8e4f560483ebf5ce8b31ad714f64fbce6daa243a5a67317c3da54cd2fe7594",

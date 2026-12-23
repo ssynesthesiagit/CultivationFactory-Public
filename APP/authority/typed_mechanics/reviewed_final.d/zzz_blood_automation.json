@@ -4,13 +4,7 @@
  "mechanics": {
   "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#physician_s_pulse": {
    "text_sha256": "beebfb36b0aa3f968e10a9a7ee748c209be9b93dc2cacbbbf5c12eca389f2460",
-   "effects": [
-    {
-     "type": "diagnosis",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:68"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -34,7 +28,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

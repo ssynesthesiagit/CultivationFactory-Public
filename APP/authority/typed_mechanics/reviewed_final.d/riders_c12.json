@@ -921,15 +921,6 @@
       "on_hit_bonus": null,
       "origin": "model_v2",
       "type": "extra_damage"
-     },
-     {
-      "applies_to": "target",
-      "duration": {
-       "kind": "until_start_of_your_next_turn"
-      },
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:56",
-      "origin": "reviewed_final",
-      "type": "sound_equipped_resonance"
      }
     ],
     "extra_cp": 1,
@@ -961,7 +952,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "19328da6b4a5745b1c464dfdab2a35cfe12fa1085e05adec1cd54c49b67aade0"
+   "text_sha256": "19328da6b4a5745b1c464dfdab2a35cfe12fa1085e05adec1cd54c49b67aade0",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#frozen_meridian_bind": {
    "text_sha256": "77b6f7f17fe25ea368d4736aa7e97f9400dde5b582b43f8964a705e2fd6e94e1",

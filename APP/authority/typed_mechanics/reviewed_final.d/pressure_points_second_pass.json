@@ -139,12 +139,7 @@
   },
   "tianxia.talent.pressure_points.counterpoints_diagnostics#pulse_diagnosis": {
    "text_sha256": "6e351fa3d03bf7f8d75dec8d7f182b8ac03689b4d2a0850ebf6f92f69f6cdb12",
-   "effects": [
-    {
-     "type": "pp_diagnosis",
-     "applies_to": "target"
-    }
-   ],
+   "effects": [],
    "target": {
     "text": "One creature"
    },
@@ -163,7 +158,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

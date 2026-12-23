@@ -506,28 +506,7 @@
      "poison",
      "necrotic"
     ],
-    "effects": [
-     {
-      "type": "smoke_if_in_veil",
-      "effects": [
-       {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "on_success": [],
-        "on_fail": [
-         {
-          "type": "healing_reduction",
-          "amount": "none",
-          "applies_to": "target",
-          "duration": "until_start_of_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:93"
-         }
-        ]
-       }
-      ]
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -547,49 +526,10 @@
    },
    "target": null,
    "text_sha256": "b06f0c5a98517712fa7c6ee9a6e70f22772e02bb17437d781656f1786cc07c97",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.smoke.incense_calm_bonus_action_1_cp": {
-   "effects": [
-    {
-     "type": "smoke_calm",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "target",
-       "formula": "text:your proficiency bonus + your key ability modifier",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:59"
-      },
-      {
-       "roll_target": {
-        "kind": "save",
-        "next": true,
-        "against": [
-         "frightened",
-         "poisoned"
-        ],
-        "abilities": [],
-        "preview": {
-         "kind": "save",
-         "group": "their next save"
-        }
-       },
-       "type": "advantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "their next save vs Frightened, Poisoned, or choking",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:59",
-       "origin": "model_v2"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -621,7 +561,8 @@
    "target": {
     "text": "Yourself or one ally inside your Smoke Veil"
    },
-   "text_sha256": "00b930e9ac2ee073dc5557ec00bc25389b78f75b2e89d5c4d2c217d80e008113"
+   "text_sha256": "00b930e9ac2ee073dc5557ec00bc25389b78f75b2e89d5c4d2c217d80e008113",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.smoke.core_incense_smothering_arts#censer_court_method": {
    "effects": [

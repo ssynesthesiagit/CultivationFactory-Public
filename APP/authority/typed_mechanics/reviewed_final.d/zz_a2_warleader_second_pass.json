@@ -9,12 +9,7 @@
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [
-    {
-     "type": "warleader_second_pass",
-     "feature": "tianxia.talent.warleader.layered_orders_tactical_mastery#command_the_gap"
-    }
-   ],
+   "effects": [],
    "options": [],
    "modifier": null,
    "range": null,
@@ -29,7 +24,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.standard-bearer-adept": {
    "text_sha256": "d4ca51525b9a15960fdfbf95bbadd7f8321e38754d3965426f4c2983d12fda57",

@@ -1528,7 +1528,9 @@
          "label": "It loses one held item; choose where it lands",
          "effects": [
           {
-           "type": "scoundrel_area_object"
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "disarmed"
           }
          ]
         },
@@ -1592,7 +1594,7 @@
     }
    ],
    "options": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "activation": {
     "economy": "action",
     "requirement": null,

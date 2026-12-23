@@ -93,22 +93,7 @@
   },
   "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#seven_flavor_furnace": {
    "text_sha256": "60f9fcb9408a7a7818ddf5717c1caa0242f0966ef6eedbf7a50348a7aa52c6c4",
-   "effects": [
-    {
-     "type": "alchemy_seven_flavor_types",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "origin": "reviewed_final",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:146"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "effects": [],
     "group": "Volatile",
@@ -134,7 +119,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

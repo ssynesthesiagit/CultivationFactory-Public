@@ -1393,12 +1393,6 @@
          ],
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:109",
          "formula": "key_ability_modifier"
-        },
-        {
-         "type": "void_pressure",
-         "applies_to": "target",
-         "once_per_turn": false,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:109"
         }
        ],
        "on_miss": []
@@ -1436,7 +1430,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.void.void_sovereign_incarnation_sovereign_form": {
    "text_sha256": "0e18dea2e4f1dda46153b3f8592be67aecd8f2af02c999d65a413a10234384df",

@@ -67,15 +67,6 @@
         "duration": "until_start_of_your_next_turn",
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
         "type": "condition"
-       },
-       {
-        "applies_to": "target",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:65",
-        "fields": [
-         "damage_resistance"
-        ],
-        "type": "void_suppress_benefit",
-        "until": "owner_turn"
        }
       ],
       "on_success": [],
@@ -125,7 +116,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

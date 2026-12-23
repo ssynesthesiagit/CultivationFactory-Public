@@ -831,10 +831,6 @@
       "dust_family": "cloud"
      },
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1212"
-    },
-    {
-     "type": "zone_sight",
-     "team": false
     }
    ],
    "activation": {
@@ -870,7 +866,8 @@
    "target": null,
    "options": null,
    "modifier": null,
-   "min_cl": 3
+   "min_cl": 3,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.dust_cultivator.feature.choking_dust": {
    "text_sha256": "15ff8f949fcf17cbc88bfa013599d2efae5749937edf72792a907845f7177fba",

@@ -47,15 +47,6 @@
      "label": "Tiny Scout",
      "effects": [
       {
-       "type": "monkey_transform",
-       "applies_to": "self",
-       "duration": {
-        "kind": "minutes",
-        "amount": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
-      },
-      {
        "roll_target": {
         "kind": "check",
         "checks": [
@@ -85,15 +76,6 @@
     {
      "label": "Swift Beast",
      "effects": [
-      {
-       "type": "monkey_transform",
-       "applies_to": "self",
-       "duration": {
-        "kind": "minutes",
-        "amount": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
-      },
       {
        "roll_target": {
         "kind": "check",
@@ -125,15 +107,6 @@
      "label": "Climbing Beast",
      "effects": [
       {
-       "type": "monkey_transform",
-       "applies_to": "self",
-       "duration": {
-        "kind": "minutes",
-        "amount": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
-      },
-      {
        "roll_target": {
         "kind": "check",
         "checks": [
@@ -164,15 +137,6 @@
      "label": "Aquatic Beast",
      "effects": [
       {
-       "type": "monkey_transform",
-       "applies_to": "self",
-       "duration": {
-        "kind": "minutes",
-        "amount": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
-      },
-      {
        "type": "rider",
        "applies_to": "self",
        "text": "can breathe underwater",
@@ -184,15 +148,6 @@
     {
      "label": "Powerful Beast",
      "effects": [
-      {
-       "type": "monkey_transform",
-       "applies_to": "self",
-       "duration": {
-        "kind": "minutes",
-        "amount": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
-      },
       {
        "type": "size_change",
        "size": "Large",
@@ -235,15 +190,6 @@
      "label": "Armored Beast",
      "effects": [
       {
-       "type": "monkey_transform",
-       "applies_to": "self",
-       "duration": {
-        "kind": "minutes",
-        "amount": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
-      },
-      {
        "type": "speed",
        "applies_to": "self",
        "flat": -10,
@@ -256,20 +202,6 @@
        },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112",
        "origin": "reviewed_final"
-      }
-     ]
-    },
-    {
-     "label": "Burrowing Beast",
-     "effects": [
-      {
-       "type": "monkey_transform",
-       "applies_to": "self",
-       "duration": {
-        "kind": "minutes",
-        "amount": 10
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:112"
       }
      ]
     }

@@ -927,13 +927,7 @@
     "requirement": null,
     "source": "reviewed"
    },
-   "effects": [
-    {
-     "type": "warleader_soul_standard",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:107"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "cost": [],
    "duration": {
@@ -941,7 +935,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.reactive_position_1_mark": {
    "text_sha256": "0be38e48a0e3ad072ab949b33f061679ffc5bd4c6222c1d1b9c827c48ca2812a",
@@ -951,14 +945,7 @@
     "requirement": null,
     "source": "reviewed"
    },
-   "effects": [
-    {
-     "type": "warleader_reactive_position",
-     "applies_to": "ally",
-     "cost": "1 Momentum Mark",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:51"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "cost": [
     [
@@ -973,7 +960,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.warleader.battlefield_coordination_1_mark": {
    "text_sha256": "7a9b953cc7b7d7671c717f790277909048fda62c63c0dcb7378fc9a78d9bcecd",
@@ -982,21 +969,15 @@
     "requirement": null,
     "source": "reviewed"
    },
-   "effects": [
-    {
-     "type": "warleader_battlefield_coordination",
-     "applies_to": "ally",
-     "cost": "1 Momentum Mark",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:49"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#take_the_blow": {
    "text_sha256": "59bb22b0b4436cf5a381c8be1d51958b7eff9b87013390fb75766c6e824d7358",
@@ -1230,24 +1211,6 @@
      ]
     },
     {
-     "label": "Devotion Release",
-     "effects": [
-      {
-       "type": "devotion_release",
-       "applies_to": "ally",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4772"
-      }
-     ]
-    },
-    {
      "label": "Hold the Heart",
      "effects": [
       {
@@ -1288,36 +1251,6 @@
        "choose_instance": true
       }
      ]
-    },
-    {
-     "label": "Bear It With Me",
-     "effects": [
-      {
-       "type": "transfer_effect",
-       "applies_to": "ally",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "mode": "bear",
-       "conditions": [
-        "frightened",
-        "charmed",
-        "captivated",
-        "grief",
-        "despair",
-        "emotional_wound"
-       ],
-       "select": "hostile",
-       "rounds": 10,
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4772",
-       "choose_instance": true
-      }
-     ]
     }
    ],
    "modifier": null,
@@ -1352,7 +1285,8 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.heartbinder.feature.chain_of_devotion": {
    "text_sha256": "6b369877b77ece51228e6f91afbc6e73f6fd04f28892a33671b5e5bb76b97f39",
@@ -1362,21 +1296,7 @@
     "concentration": true,
     "text": "The scene"
    },
-   "effects": [
-    {
-     "type": "devotion_chain",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4808"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -1395,7 +1315,8 @@
    ],
    "target": {
     "text": "Up to your Proficiency Bonus willing creatures bearing your Vow Mark, including yourself"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.tradition.spirit.heartbinder.feature.unbroken_vow": {
    "text_sha256": "bc93cb704ab6c2217fb07dc32bdd86b7ac6eeee60f97194f4cea4beb0479a078",
@@ -1412,19 +1333,6 @@
      "on": "",
      "duration": "special",
      "keep": 1,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4844"
-    },
-    {
-     "type": "unbroken_vow_delay",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4844"
     }
    ],
@@ -1557,26 +1465,7 @@
       "label": "the creature's Cultivation Save DC"
      },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:118",
-     "on_success": [
-      {
-       "type": "transfer_effect",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "mode": "steal",
-       "select": "beneficial",
-       "rounds": 10,
-       "returns": true,
-       "harmful": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:118"
-      }
-     ],
+     "on_success": [],
      "on_fail": []
     }
    ],
@@ -1598,7 +1487,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.qiweaving.core_unweaving_control#turbulent_backlash": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -459,16 +459,6 @@
          6
         ]
        ]
-      },
-      {
-       "type": "monkey_finish",
-       "finish": "ricochet",
-       "effects": [
-        {
-         "type": "monkey_ricochet"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:51"
       }
      ],
      "on_miss": [],
@@ -499,7 +489,7 @@
    },
    "target": null,
    "text_sha256": "e1cfd27ce551b5d3f478eb3166db3a2d329790ebbe1cc0d5cf3bc2167797dc79",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive#permanent_control": {
    "text_sha256": "7e8f9ab4436f355a3033cfb5987381170024b4777bfd6525741f70feb2bc5d5c",
@@ -560,11 +550,6 @@
      "duration": "instant",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:35",
      "origin": "model_v2"
-    },
-    {
-     "type": "monkey_caper",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:35"
     }
    ],
    "activation": {
@@ -591,12 +576,7 @@
   },
   "tianxia.tradition.spirit.last_inch_palm.feature.nothing_crosses_unanswered": {
    "text_sha256": "d81efae397a1e273244ded7f8ba08295290a4df1cb41206a8a02c2a41ecb0611",
-   "effects": [
-    {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7116"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -624,7 +604,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.tradition.spirit.last_inch_palm.feature.palm_across_emptiness": {
    "text_sha256": "1caaab477688dd38cd37c68acfa49159f9bed43d8e213b8bc36290f39c402f7d",
@@ -759,16 +740,6 @@
           }
          ],
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
-        },
-        {
-         "type": "handspan_protected_save",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
-        },
-        {
-         "type": "handspan_designate",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
         }
        ],
        "on_success": [
@@ -788,11 +759,6 @@
          "duration": "instant",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
          "origin": "model_v2"
-        },
-        {
-         "type": "handspan_designate",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
         }
        ]
       }
@@ -845,11 +811,6 @@
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
          "origin": "model_options",
          "direction": "away"
-        },
-        {
-         "type": "handspan_designate",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
         }
        ],
        "on_success": [
@@ -869,11 +830,6 @@
          "duration": "instant",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
          "origin": "model_v2"
-        },
-        {
-         "type": "handspan_designate",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
         }
        ]
       }
@@ -928,11 +884,6 @@
           "kind": "until_start_of_your_next_turn"
          },
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
-        },
-        {
-         "type": "handspan_designate",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
         }
        ],
        "on_success": [
@@ -952,11 +903,6 @@
          "duration": "instant",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148",
          "origin": "model_v2"
-        },
-        {
-         "type": "handspan_designate",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
         }
        ]
       }
@@ -965,10 +911,6 @@
     {
      "label": "Touch the Spirit, Not the Flesh",
      "effects": [
-      {
-       "type": "handspan_select_touch",
-       "applies_to": "target"
-      },
       {
        "type": "save",
        "ability": "wis",
@@ -987,24 +929,11 @@
           "force"
          ],
          "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
-        },
-        {
-         "type": "handspan_touch",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7148"
-        },
-        {
-         "type": "handspan_designate",
-         "applies_to": "target"
         }
        ],
        "on_success": [
         {
          "type": "half_damage",
-         "applies_to": "target"
-        },
-        {
-         "type": "handspan_designate",
          "applies_to": "target"
         }
        ]
@@ -1045,7 +974,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.lightning.flash_reveal_bonus_action_0_cp": {
    "text_sha256": "3575bb9ca010d79770290152bb2dbc6fbb153af54e17014209f859a845b3db51",

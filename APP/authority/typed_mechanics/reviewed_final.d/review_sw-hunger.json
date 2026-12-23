@@ -773,12 +773,7 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom": {
-   "effects": [
-    {
-     "type": "ice_shatter_bloom",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:66"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -813,7 +808,7 @@
    },
    "target": null,
    "text_sha256": "1413c30fd3581a4d321a89f63266e92597aeb3019792d9e29ac5c4504f498575",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_ICE_THE_WORLD_BECOMES_A_SINGLE_CRYSTAL": {
    "effects": [
@@ -1754,18 +1749,7 @@
      "type": "save",
      "ability": "int",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "illusion_phantom_prison",
-       "pending_effects": [
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "becomes": 0
-        }
-       ]
-      }
-     ],
+     "on_fail": [],
      "on_success": []
     }
    ],
@@ -1800,12 +1784,7 @@
   },
   "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#permanent_illusion": {
    "text_sha256": "630dc7be61132d55e5beac6bc1b4ef176b3ad8cba698e6d7fd290e3598d1fa83",
-   "effects": [
-    {
-     "type": "figment_setup_pick",
-     "field": "permanent"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "linked_modifier",
     "requirement": null,
@@ -1826,7 +1805,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.illusion.high_tier_glamers_control#unreliable_witness": {
    "text_sha256": "e9937c444690b56626a80d872657a642ecd880d21ca3cd0ef0806a4bf05d5980",

@@ -57,12 +57,7 @@
     "economy": "bonus_action",
     "source": "reviewed_final"
    },
-   "effects": [
-    {
-     "type": "insight_cut_snare",
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3424"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "range": null,
@@ -79,7 +74,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.dual-mandate-adept": {
    "text_sha256": "294c42a0602ef7783450450660a296c1341cc9ffb65fa9f7cc77bee3ab36fa2c",

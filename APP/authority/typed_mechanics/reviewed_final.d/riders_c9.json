@@ -361,21 +361,6 @@
      "choice": "move",
      "label": "Move yourself or {spirit} up to 10 feet, without provoking Opportunity Attacks",
      "origin": "reviewed"
-    },
-    {
-     "type": "seal_strain",
-     "applies_to": "self",
-     "flat": -1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:94",
-     "choice": "strain",
-     "label": "Reduce Bond Strain by 1",
-     "origin": "reviewed"
     }
    ],
    "options": null,

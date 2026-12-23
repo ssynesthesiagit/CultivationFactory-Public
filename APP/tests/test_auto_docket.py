@@ -629,10 +629,3 @@ def test_pitch_black_shape_rows_and_raw_offers_match_across_controls_and_player_
 
 
 # ------------------------------------------------------------------------------------------------ 9. reviewed category rows
-def test_distracting_blades_stops_opportunity_attacks_instead_of_making_another_attack():
-    from combat import typed_reactions
-
-    bundle = compile_character(_sheet(["tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#distracting_blades", "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#ankle_strike"], ["tianxia.aspect.the_piercing_needle"], **WEAPON), actor_id=ME)
-    exploits = next(row for row in bundle["typed_passives"] if row["block"] == "exploits")["options"]
-    blades = next(row for row in exploits if row["name"] == "Distracting Blades")
-    assert [e["type"] for e in blades["effects"]] == ["condition"] and blades["effects"][0]["condition"] == "no_opportunity_attacks"

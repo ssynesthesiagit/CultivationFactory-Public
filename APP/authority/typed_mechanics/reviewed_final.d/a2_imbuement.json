@@ -51,14 +51,7 @@
    "text_sha256": "c4f42ad66adc6df39b2f736a721a9d93a35bb1250240ed4dada1c037cf05bc76"
   },
   "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#name_the_army_s_gear": {
-   "effects": [
-    {
-     "type": "army_mandate",
-     "maximum": 10,
-     "load": 3,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:111"
-    }
-   ],
+   "effects": [],
    "options": [],
    "modifier": null,
    "activation": {
@@ -75,7 +68,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

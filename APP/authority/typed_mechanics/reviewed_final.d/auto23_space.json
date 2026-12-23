@@ -286,17 +286,7 @@
   },
   "tianxia.talent.space.short_swap_action_30_ft_1_cp_bonus_action_for_2_cp_at_cl_10": {
    "text_sha256": "f879d7f0fa6110a0f40685b4ea1c74d6df75c61da7556e1ed573ee5cefdc2781",
-   "effects": [
-    {
-     "type": "space_swap",
-     "bonus_action_min_cl": 10,
-     "applies_to": "target",
-     "distance_ft": 30,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:53",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -371,23 +361,7 @@
     "group": "",
     "precondition": "",
     "extra_cp": 1,
-    "effects": [
-     {
-      "type": "folded_weapon_line",
-      "distance_ft": 10,
-      "on_hit": [
-       {
-        "type": "condition",
-        "condition": "reaction_denied",
-        "applies_to": "target",
-        "expires_on": "START_OF_TARGET_NEXT_TURN"
-       }
-      ],
-      "on_miss": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:73",
-      "origin": "reviewed"
-     }
-    ]
+    "effects": []
    },
    "effects": [],
    "activation": {
@@ -403,7 +377,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.space.step_behind_the_sleeve": {
    "text_sha256": "75e45f938bc7fb9f0976921ff43dce2db7101992c995e89146a73f184394eb3a",

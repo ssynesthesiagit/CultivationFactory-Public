@@ -1908,12 +1908,7 @@
    "text_sha256": "440dec0b5bb9fd68d6845b3b05e9edf2d5690a429384b153b904592260800d14",
    "area": null,
    "modifier": null,
-   "effects": [
-    {
-     "type": "guiding_candle_flare",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:117"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "modifies": null,
@@ -1927,7 +1922,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.wax.white_wax_edict_of_stillness_seal_domain": {
    "text_sha256": "a88b46c1b23fc4b3119b043f89057b76066713f0c0560f90bdf5790a6902397c",

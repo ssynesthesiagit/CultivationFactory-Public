@@ -3617,10 +3617,6 @@
           "kind": "until_start_of_your_next_turn"
          },
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:29"
-        },
-        {
-         "type": "ash_remnant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:29"
         }
        ],
        "on_miss": [],
@@ -3701,10 +3697,6 @@
           "kind": "until_start_of_your_next_turn"
          },
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:29"
-        },
-        {
-         "type": "ash_remnant_move",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:29"
         }
        ],
        "on_miss": [],
@@ -3784,10 +3776,6 @@
          "duration": {
           "kind": "until_start_of_your_next_turn"
          },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:29"
-        },
-        {
-         "type": "ash_suppress_temp_hp",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:29"
         }
        ],
@@ -3897,7 +3885,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ash.ash_ward": {
    "text_sha256": "90ad43a0187b3f62fc1fed84dae0de025c6e13478860379afa5a6e231866136c",

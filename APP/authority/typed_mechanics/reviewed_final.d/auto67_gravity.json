@@ -92,14 +92,7 @@
      }
     ]
    ],
-   "effects": [
-    {
-     "type": "gravity_reverse_step",
-     "applies_to": "self",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:77"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,

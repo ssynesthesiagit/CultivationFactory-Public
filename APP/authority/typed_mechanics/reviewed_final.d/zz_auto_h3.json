@@ -94,22 +94,7 @@
   },
   "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus": {
    "text_sha256": "6ead764b9ee24863e4b45e5348d68957577b092d0e36152dbd83ddea18074a9f",
-   "effects": [
-    {
-     "type": "shield_face",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:48",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -122,26 +107,11 @@
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.shield.core_shield_mastery#seal_the_breach": {
    "text_sha256": "a4c6b1c7c224fa3d0ebf0762c9aca08db9ddc5dd448c530b85bcf54e8f9a0980",
-   "effects": [
-    {
-     "type": "shield_barrier",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:90",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -160,7 +130,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "LIFE_BASE_BORROWED_BREATH": {
    "text_sha256": "feba25803aa81d9b66f9b8b5ba693acd99987d8b2c9281554dd87d232e60fe64",

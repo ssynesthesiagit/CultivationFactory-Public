@@ -130,3 +130,11 @@ def unprinted_numbers():
 def test_every_typed_number_is_printed_or_listed_with_a_reason():
     listed = json.loads(Path(__file__).with_name("unprinted_number_allowlist.json").read_text(encoding="utf-8"))
     assert unprinted_numbers() == {row["id"]: row["numbers"] for row in listed}
+
+
+def test_every_typed_effect_has_code_that_reads_it():
+    """An effect no code reads does nothing in a fight, and the ability must not claim it does."""
+    code = "\n".join(path.read_text(encoding="utf-8") for path in (APP / "combat").rglob("*.py"))
+    records = json.loads((APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]
+    kinds = {text for record in records.values() for key, text in strings(record.get("effects") or []) if key == "type"}
+    assert not {kind for kind in kinds if f'"{kind}"' not in code and f"'{kind}'" not in code}

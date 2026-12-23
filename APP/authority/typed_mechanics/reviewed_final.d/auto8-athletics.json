@@ -42,13 +42,6 @@
      "distance_ft": 20,
      "expires_on": "START_OF_SELF_NEXT_TURN",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:87"
-    },
-    {
-     "type": "retarget_attack",
-     "applies_to": "attacker",
-     "die": "d2",
-     "on": "1",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:87"
     }
    ],
    "cost": [],
@@ -265,11 +258,6 @@
      "cost": "martial_focus",
      "economy": "bonus_action",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:77"
-    },
-    {
-     "type": "rope_swing_attach",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:77"
     }
    ],
    "activation": {
@@ -284,7 +272,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution#sparrow_s_path": {
    "text_sha256": "7257cd7bf05581a80bfdc369e84d7758ccaee601269fc394279e1281ea5f31ea",
@@ -332,18 +321,7 @@
   },
   "tianxia.talent.athletics.helicopter_descent_technique": {
    "text_sha256": "b5420765c14d4d05f980a55e66db848f4d5e280cc4fafea85bfaf223f716adc5",
-   "effects": [
-    {
-     "type": "fall_protection",
-     "applies_to": "self",
-     "fall_speed_ft": 60,
-     "fall_damage_immune": 1,
-     "fall_lands_upright": 1,
-     "rounds": "pb",
-     "on": "Spin a polearm, chain, or whip to descend gently",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:109"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "reaction",
     "modifies": null,
@@ -366,7 +344,7 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.athletics.flash_step_motion": {
    "text_sha256": "28302db13fa578a4988e3a84607dffa597352519afcd99b9c7f0ae6c90031c82",

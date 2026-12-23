@@ -142,20 +142,10 @@
   "tianxia.talent.lightning.core_circuit_storm_techniques#fivefold_thunder_circuit": {
    "effects": [
     {
-     "type": "arc_begin",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
-     "origin": "riders-lane1"
-    },
-    {
      "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
      "on_fail": [
-      {
-       "type": "arc_tally",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
-       "origin": "riders-lane1"
-      },
       {
        "type": "damage",
        "applies_to": "target",
@@ -199,74 +189,6 @@
       }
      ],
      "origin": "model_v2"
-    },
-    {
-     "type": "arc",
-     "talent": "fivefold_thunder_circuit",
-     "range_ft": 120,
-     "count": 4,
-     "needs_mark": [
-      "Charged",
-      "Conductive"
-     ],
-     "effects": [
-      {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "arc_tally",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
-         "origin": "riders-lane1"
-        },
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 4,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "lightning"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
-         "origin": "model_v2"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "lightning"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
-         "origin": "model_v2"
-        }
-       ],
-       "origin": "model_v2"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:97",
-     "origin": "riders-lane1"
     }
    ],
    "options": null,
@@ -298,7 +220,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "9fcf0a6cd7c1f01121af80cc4ef6d094956dcdbc8beaa95f53128ad6f917f106"
+   "text_sha256": "9fcf0a6cd7c1f01121af80cc4ef6d094956dcdbc8beaa95f53128ad6f917f106",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.lightning.lightning_god_body_flash_step#flash_step": {
    "effects": [
@@ -3591,10 +3514,6 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:80",
        "origin": "parser",
        "applies_to": "target"
-      },
-      {
-       "type": "metal_severance",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:80"
       }
      ],
      "on_success": [

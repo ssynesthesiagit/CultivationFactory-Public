@@ -82,18 +82,9 @@
        ],
        "who": "any",
        "name": "Fetter Seal",
-       "effects": [
-        {
-         "type": "source_fetter",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:41"
-        }
-       ]
+       "effects": []
       }
      ]
-    },
-    {
-     "type": "source_seal_limit",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:41"
     }
    ],
    "options": null,
@@ -128,7 +119,8 @@
    },
    "target": {
     "text": "mineral objects, stone/metal doors, coffin-stones, or 5-foot mineral squares"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "SOURCE_BASE_SOURCE_PULSE": {
    "text_sha256": "ea6ed450ff248ce5290672b2744df1c5b823742be67ef3eb60144502d3ce69b8",
@@ -643,13 +635,7 @@
   },
   "TAL_DRUNKEN_STYLE_SWAYING_GUARD": {
    "text_sha256": "156690ab5028b9fafcc4c28dea04ed15f8c8e427bb301b6c47aa2f4ccf9666c5",
-   "effects": [
-    {
-     "type": "drunken_swaying_guard",
-     "applies_to": "attacker",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:36"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "reaction",
     "trigger": "A creature you can see makes an attack roll against you",
@@ -665,7 +651,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING": {
    "text_sha256": "26e4af609146e1267149b54d1804c36c1a8b28fb8203446d575a51f126f012bb",
@@ -1020,12 +1007,6 @@
      "origin": "model_v2"
     },
     {
-     "type": "overstrain_watch",
-     "applies_to": "target",
-     "duration": "until_end_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46"
-    },
-    {
      "type": "spend_mark",
      "mark": "Overkindled Mark",
      "applies_to": "target",
@@ -1048,7 +1029,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "WRESTLING_BASE_APPLYING_A_SLAM": {
    "text_sha256": "7085e19b6f76b439802d8b6ccdb87571392d5d0d40db31345fa99fd2b440c185",

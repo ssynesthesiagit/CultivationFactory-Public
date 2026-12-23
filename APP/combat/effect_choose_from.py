@@ -15,13 +15,12 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
     ``chooser``: ``"actor"`` (the creature taking the action; the default) or ``"target"`` (the creature the
     effect landed on). A chooser that is not the actor is asked through the same choice transport as its own
     choices: its controller answers for a player, or its AI decides, exactly as for any other choice.
-    ``options``: static labeled effect bundles, unchanged from choose_effects.
+    ``options``: static labeled effect bundles, unchanged from choose_effects. One with ``costs`` is offered only while the
+    chooser can pay, and pays when picked; ``riders`` options are filled in by factory_compiler.offer_riders.
     ``options_from``: ``{"conditions": [...], "select": "any"}`` builds the menu from the affected creature's
     live state: end_effect.found selects the stored effects it names, and each selected instance is ended. ``count``, ``name``, ``result`` and ``preference_menu`` mean what they did before.
     ``allow_decline``: the printed "may" -- the chooser can pass and take nothing.
-    A static option whose effects are only end_effect rows matching nothing the subject bears is not
-    offered: picking it could only report that there is nothing to end. A chooser that is down
-    (inactive or at 0 HP) is not asked at all.
+    A static option with nothing to act on is not offered. A chooser that is down (inactive or at 0 HP) is not asked at all.
     """
     from .typed_executor import run_effects
     from .needle import CHOICE, ask, checkpoint_id
@@ -37,13 +36,10 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
         return  # a down creature cannot be asked to choose
     entries: dict[str, dict[str, Any]] = {}
     for row in spec.get("options") or []:
-        effects = row.get("effects") or []
-        if effects and all(effect.get("type") == "end_effect" for effect in effects):
-            from .effect_endings import found
-
-            if not any(found(ctx.engine, subject, effect) for effect in effects):
-                continue  # nothing for this option to end on the subject (e.g. Stand from Prone when not Prone)
+        if nothing_to_act_on(ctx, subject, row.get("effects") or []):
+            continue
         entries[str(row["label"])] = dict(row)
+    entries = {label: row for label, row in entries.items() if _affords(chooser, row)}
     if spec.get("options_from"):
         for label, display, instance, effects in live_options(ctx, subject, spec["options_from"]):
             entries[label] = {"label": label, "display_label": display, "effects": effects, "_instance": instance}
@@ -62,13 +58,19 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
     decline = bool(spec.get("allow_decline"))
     picked = ask(ctx.engine, ctx.intent,
         checkpoint_id(ctx.engine, "effect_choices", chooser.entity_id, ctx.source, subject.entity_id),
-        chooser, CHOICE + "effect_choices", list(entries), minimum=0 if decline else count, maximum=count,
+        chooser, CHOICE + "effect_choices", list(entries), minimum=0 if decline else count, maximum=count, default_count=count,
         allow_decline=decline,
         name=name, target_id=subject.entity_id, preferred=preferred,
         labels={label: str(row["display_label"]) for label, row in entries.items() if row.get("display_label")},
         prompt=f"{heading}{against} {moment}. {pick}")
+    used = set()
     for label in picked:
         row = entries[label]
+        if row.get("rider", label) in used or not _affords(chooser, row):
+            continue  # the same talent paid another way, or the first pick spent what this one costs
+        used.add(row.get("rider", label))
+        for resource, amount in row.get("costs") or ():
+            ctx.engine._spend_resource(chooser, resource, amount, row["rider"])
         instance = row.get("_instance")
         if instance is not None:
             from .effect_removal import remove_instance
@@ -77,6 +79,22 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
             remove_instance(ctx, subject, kind, key, item)
         else:
             run_effects(ctx, [dict(effect) for effect in row.get("effects") or []])
+
+
+def nothing_to_act_on(ctx: Any, subject: Any, effects: list[dict[str, Any]]) -> bool:
+    """Whether every effect of a menu option ends something the subject does not bear, or disarms a creature with no weapon in hand."""
+    from .effect_endings import found
+    from .typed_executor import resolve_disarm_weapon
+
+    def idle(effect: dict[str, Any]) -> bool:
+        if effect.get("type") == "end_effect":
+            return not found(ctx.engine, subject, effect)
+        return effect.get("condition") == "disarmed" and resolve_disarm_weapon(ctx.engine, ctx.actor, subject)[1] is None
+    return bool(effects) and all(map(idle, effects))
+
+
+def _affords(chooser: Any, option: dict[str, Any]) -> bool:
+    return all(chooser.resources.get(resource, 0) >= amount for resource, amount in option.get("costs") or ())
 
 
 def live_options(ctx: Any, subject: Any, spec: dict[str, Any]) -> list[tuple[str, str, Any, list[dict[str, Any]]]]:

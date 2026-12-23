@@ -2508,9 +2508,6 @@
   "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#demon_shadow_step": {
    "effects": [
     {
-     "type": "rider_shadow_gate"
-    },
-    {
      "ability": "none",
      "applies_to": "self",
      "condition": "none",
@@ -2617,7 +2614,7 @@
     "targets": [],
     "when": "hit"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#consume_fear_refine_command": {
    "text_sha256": "bcce18127d90f818f006a44107c28ad271ba568844c370fc3ea41755426f9423",
@@ -2632,11 +2629,7 @@
     "when": "failed_save",
     "optional": false,
     "precondition": "If the creature was already Frightened, choose one additional effect after the save resolves.",
-    "effects": [
-     {
-      "type": "rider_consume_fear"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -2651,7 +2644,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite": {
    "text_sha256": "bdbdbdb93d8711f3cab94972771a50e74ac0bedf44a832653a4331e604411d09",
@@ -3291,13 +3284,7 @@
   },
   "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#thousand_hunger_adaptation": {
    "text_sha256": "6864bbb6af62010dd8cedf6ef17eceb09f9f4d262407161b471dbf505596cc8b",
-   "effects": [
-    {
-     "type": "rider_thousand_hunger",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:97",
-     "note": "Resolved by combat/ext/thousand_hunger.py: Seed gate, the 1 Devoured Essence payment, the CL 11 end-of-turn expiry and the CL 17 next-roll bonus are all settled at the table, so no line is left for the GM."
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -3311,7 +3298,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#hell_opens_beneath_the_sect_gate": {
    "text_sha256": "e3fd638245ae0773abb352f8b478bcc8dce3a938807d6a4bc88ae5f4d7f1e6f2",
@@ -5602,16 +5589,18 @@
      "on_fail": [
       {
        "type": "condition",
-       "applies_to": "target",
        "condition": "disarmed",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:49"
+       "applies_to": "target"
       }
      ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:49"
+     "on_success": []
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "passive",
+    "trigger_reading": null
+   }
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike": {
    "text_sha256": "73580ffbae768b37f7077a8bf3192b3727de6ee8f0b209a1eeed08b053ad06ff",
@@ -5658,14 +5647,7 @@
   },
   "TAL_FENCING_READ_FOE": {
    "text_sha256": "9d53e6ee3c62347c3f6e4940c334bfb1f206f9674b85a5b2ab02cfd26b5ee052",
-   "effects": [
-    {
-     "type": "needle_read_foe",
-     "skill": "Insight",
-     "ability": "WIS",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:70"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -5678,7 +5660,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.the_piercing_needle.bind_weapon_guard": {
    "text_sha256": "27a43a8135563c61dae878c7065e4b0e3b32adbf0de2715044c945d639228242",

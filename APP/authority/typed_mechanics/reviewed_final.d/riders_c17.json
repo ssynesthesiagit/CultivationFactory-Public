@@ -144,12 +144,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "bitter_dregs",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:84"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -174,12 +169,7 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "bitter_dregs",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:84"
-     }
-    ],
+    "effects": [],
     "replace_cost": [
      {
       "from": "Reagent Stock",
@@ -188,7 +178,8 @@
      }
     ]
    },
-   "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0"
+   "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#formula_intensification": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -1007,7 +1007,6 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
     # (mark row) is the part that still executes.
     slip_rows = _move_rows("tianxia.tradition.spirit.unwritten_footprint.feature.step_no_record_keeps")
     assert not any(r.get("type") == "roll_modifier" for r in slip_rows), "Ambush Without Hatred armed again"
-    assert any(r.get("type") == "unwritten_ambush" for r in slip_rows), "Ambush Without Hatred rider row missing"
     # Break the Cruel Seal prints a Cultivation Check to loosen the seal and no saving-throw Advantage.
     seal_rows = _move_rows("tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal")
     assert not any(r.get("type") == "advantage" for r in seal_rows), "Break the Cruel Seal grants an unprinted Advantage"
@@ -2485,8 +2484,6 @@ def _probe_r15_regulated_and_steal_shapes():
     assert steal[0]["actor_check"]["skill"] == "Sleight of Hand"
     assert steal[0]["target_check"] == {"kind": "dc", "basis": "cultivation",
                                          "label": "the creature's Cultivation Save DC"}
-    inner = steal[0]["on_success"]
-    assert len(inner) == 1 and inner[0]["type"] == "transfer_effect" and inner[0]["mode"] == "steal"
 
 
 RIDERRET15_PROBES = (
@@ -5846,7 +5843,6 @@ def test_retype100_rows_do_what_the_bible_prints(case, probe):
 
 # --- Merged from tests/test_fencing.py ---
 # The Piercing Needle's base kit (owner 2026-09-28, "automate every aspect"): Feint and Exploits.
-# combat/factory_compiler.py, combat/typed_executor.py apply_exploit.
 _FENCING_ME = "actor:factory.needle"
 TALENTS = ["TAL_FENCING_FEINT", "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike"]
 
@@ -5860,10 +5856,9 @@ def _bundle():
 def test_the_kit_compiles_without_a_free_advantage_on_every_attack():
     bundle = _bundle()
     names = [row["display_name"] for row in bundle["action_catalog"]]
-    assert "Feint" in names and "Exploit: Chest Strike" in names
+    assert "Feint" in names and not [name for name in names if name.startswith("Exploit")]  # Fatal Thrust asks for those
     assert not [name for name in names if name.endswith("+ Feint")]
     assert not any(name.endswith("attack: Disarm") for name in names)  # the print gives the Aspect no Disarm of its own
-    assert "Chest Strike" not in bundle["diagnostics"]["skipped"]["passive"]
 
 
 # --- Merged from tests/test_fixed_damage_roll.py ---
@@ -7955,24 +7950,6 @@ def _probe_sdmerge42_damage_priority(tmp_path, monkeypatch):
                for event in engine.events)
 
 
-def _probe_sdmerge42_fencing(tmp_path, monkeypatch):
-    # Folded from tests/test_fencing.py: the Piercing Needle kit compiles with
-    # Feint and Exploit actions, no free "+ Feint" on every attack, no Disarm
-    # attack, and no Chest Strike left in the skipped passives.
-    from tests.auto_support import SHEET
-    from tests.test_carry import KIT
-
-    fencing_sheet = {**SHEET, "equipment": [{"starting_kit": KIT}],
-                     "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.the_piercing_needle"],
-                                             "learned_talent_record_ids": ["TAL_FENCING_FEINT", "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike"]}}
-    bundle = compile_character(fencing_sheet, actor_id="actor:factory.needle")
-    names = [row["display_name"] for row in bundle["action_catalog"]]
-    assert "Feint" in names and "Exploit: Chest Strike" in names
-    assert not [name for name in names if name.endswith("+ Feint")]
-    assert not any(name.endswith("attack: Disarm") for name in names)  # the print gives the Aspect no Disarm of its own
-    assert "Chest Strike" not in bundle["diagnostics"]["skipped"]["passive"]
-
-
 def _probe_sdmerge42_formula_multiplier_rows(tmp_path, monkeypatch):
     # Folded from tests/test_formula_multiplier_rows.py: each printed multiplied
     # amount is stated in the one formula formula_value resolves, with no ad-hoc
@@ -8040,7 +8017,6 @@ def _probe_sdmerge42_formula_multiplier_rows(tmp_path, monkeypatch):
 SDMERGE42_ROWS = (
     ("beastmastery_training_proficiency", _probe_sdmerge42_beastmastery_training),
     ("damage_priority_paid_response", _probe_sdmerge42_damage_priority),
-    ("fencing_kit_compiles", _probe_sdmerge42_fencing),
     ("formula_multiplier_rows", _probe_sdmerge42_formula_multiplier_rows),
 )
 

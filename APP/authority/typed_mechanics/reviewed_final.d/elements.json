@@ -5,9 +5,6 @@
    "text_sha256": "169da28ee1aa898bf1cead5a9201baea8c815da912c7274c6c5e6d7e6b334e42",
    "effects": [
     {
-     "type": "stars_spark_pick"
-    },
-    {
      "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
@@ -103,7 +100,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.stars.core_stellar_arts#star_piercing_line": {
    "text_sha256": "77745fbc196366b6499f6dcbade9f21825a2a4b39ec35cf2af91847c622bb567",
@@ -988,13 +985,7 @@
          ],
          "who": "ally",
          "per_round": true,
-         "effects": [
-          {
-           "type": "water_cleansing",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:30"
-          }
-         ]
+         "effects": []
         }
        ]
       }
@@ -1069,7 +1060,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.water.cleansing_water_action_30_ft_0_cp": {
    "text_sha256": "e61a446c919ae69aa2a4a3caca90985a6417f7c7aef8d0380955e6dc1ca9fa4e",
@@ -3148,19 +3140,6 @@
      }
     },
     {
-     "label": "Charge Your Weapon",
-     "effects": [
-      {
-       "type": "lightning_charge_weapon",
-       "applies_to": "self",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:35"
-      }
-     ],
-     "range": {
-      "kind": "self"
-     }
-    },
-    {
      "label": "Charge a 5-foot Space",
      "area": {
       "shape": "square",
@@ -3180,12 +3159,7 @@
          ],
          "who": "any",
          "name": "Charged space",
-         "effects": [
-          {
-           "type": "lightning_charge_discharge",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:35"
-          }
-         ]
+         "effects": []
         }
        ]
       }
@@ -3206,7 +3180,8 @@
    },
    "target": {
     "text": "Yourself, one weapon you are holding, or one 5-foot space you can see"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

@@ -242,12 +242,6 @@
          ],
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36",
          "formula": "key_ability_modifier"
-        },
-        {
-         "type": "void_pressure",
-         "choice": "cost_lock",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/77_void.md:36"
         }
        ],
        "on_miss": []
@@ -278,7 +272,8 @@
     "text": "One creature, object, or temporary Barrier"
    },
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.unmaking.first_second_ruin_forms#second_ruin_form_black_palm_vessel": {
    "text_sha256": "a10b4a17872e03d8a4dbce5780e0b83f6cf58a54754ddd3eeaf04d6f901865d6",
@@ -374,10 +369,6 @@
      "name": "First Ruin Form",
      "rounds": 10,
      "type": "stance"
-    },
-    {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:71",
-     "type": "unmaking_form_channel"
     }
    ],
    "activation": {
@@ -400,7 +391,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_UNMAKING_UNBOUND_TRACE": {
    "activation": {
@@ -511,10 +502,6 @@
        "type": "damage",
        "weapon_damage": true,
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:71"
-      },
-      {
-       "type": "iron_form_on_hit",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:71"
       }
      ],
      "on_miss": []
@@ -527,7 +514,8 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "4befc8650499cb6d6738d78a47f18656dff89c84f5e8af48c10c053be2d82ceb",
-   "reviewed_by": "Codex 2026-09-29; RIDERRET17 2026-12-10: iron_bell_on_hit retyped to the Bell-Ringing Body Shot on_event declaration (cause counter_palm)"
+   "reviewed_by": "Codex 2026-09-29; RIDERRET17 2026-12-10: iron_bell_on_hit retyped to the Bell-Ringing Body Shot on_event declaration (cause counter_palm)",
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

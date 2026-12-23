@@ -447,14 +447,7 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "karma_mark",
-       "what": "chain",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:89"
-      }
-     ],
+     "on_fail": [],
      "on_success": [
       {
        "type": "damage",
@@ -502,7 +495,7 @@
     "text": "One creature carrying at least three of your Debt Imprints"
    },
    "text_sha256": "676a3befbbceb26486b9ce6874bde2b6cf219a1b99b080885530bcf1ee11f81b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#debt_written_on_bone": {
    "effects": [],
@@ -517,14 +510,6 @@
        "applies_to": "target",
        "count": 1,
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:68"
-      },
-      {
-       "type": "karma_mark",
-       "harmful": true,
-       "what": "bone",
-       "choice": "Psychic Backlash",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:68"
       }
      ]
     },
@@ -537,14 +522,6 @@
        "mark": "Debt Imprint",
        "applies_to": "target",
        "count": 1,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:68"
-      },
-      {
-       "type": "karma_mark",
-       "harmful": true,
-       "what": "bone",
-       "choice": "Deny Reactions",
-       "applies_to": "target",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:68"
       }
      ]
@@ -887,22 +864,8 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "karma_mark",
-       "what": "trial",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:90"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "karma_mark",
-       "what": "trial_once",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:90"
-      }
-     ]
+     "on_fail": [],
+     "on_success": []
     }
    ],
    "options": null,
@@ -955,12 +918,6 @@
         "psychic",
         "radiant"
        ]
-      },
-      {
-       "type": "karma_mark",
-       "what": "ten",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:113"
       }
      ],
      "on_success": [
@@ -999,7 +956,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "28d22e9e86006bd7b94eaa2bd2ca22961c40287e7841b0357443faa8fc6d58d2"
+   "text_sha256": "28d22e9e86006bd7b94eaa2bd2ca22961c40287e7841b0357443faa8fc6d58d2",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": {
    "effects": [

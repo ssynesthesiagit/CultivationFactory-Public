@@ -3089,18 +3089,6 @@
      "on": "",
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:137"
-    },
-    {
-     "type": "field_formula_dc",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:137"
-    },
-    {
-     "type": "pill_devouring_cost",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:137"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",
@@ -3111,7 +3099,8 @@
    "structure_source": "model_v2",
    "options": [],
    "text_sha256": "d466723cde22b47cfaf42db8eecc1b7ab50ba2e643885223605b4c309bbaf45d",
-   "mode": "FULL"
+   "mode": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.flowers.petal_ward_reaction_30_ft_1_cp": {
    "text_sha256": "6ca7e2109a927b8e4a87590dc0261dfd2e5be3505ca87326884c9fdb6982149d",
@@ -3232,12 +3221,7 @@
      "ability": "cha",
      "dc": "technique_save_dc",
      "applies_to": "target",
-     "on_fail": [
-      {
-       "type": "karma_burdens",
-       "applies_to": "target"
-      }
-     ],
+     "on_fail": [],
      "on_success": [],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:67"
     }

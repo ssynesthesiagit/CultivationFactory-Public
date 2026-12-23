@@ -15,12 +15,7 @@
     "when": "use",
     "optional": false,
     "limit": "none",
-    "effects": [
-     {
-      "type": "wax_medicine",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:98"
-     }
-    ],
+    "effects": [],
     "options": []
    },
    "activation": {
@@ -36,7 +31,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

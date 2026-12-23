@@ -278,9 +278,6 @@
        ]
       },
       {
-       "type": "qi5_clear_concentration"
-      },
-      {
        "type": "condition",
        "applies_to": "target",
        "condition": "deafened",
@@ -336,7 +333,7 @@
    "min_cl": null,
    "weapon_delivery": null,
    "text_sha256": "dfbaaf2889388f635948c899a6246acd360509c1acb0ac126f0c68448d26a378",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.sound_cultivator.feature.requiem_of_the_heavens": {
    "effects": [],

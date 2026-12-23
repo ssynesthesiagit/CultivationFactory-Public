@@ -31,22 +31,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "sand_bank_cover",
-     "applies_to": "ally",
-     "amount": 2,
-     "upgrade": {
-      "min_cl": 11,
-      "amount": 5,
-      "strengths": [
-       "deep",
-       "storming"
-      ]
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:48"
-    }
-   ],
+   "effects": [],
    "coverage": "RIDERS_ONLY",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -54,7 +39,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "f31290963bd6f423a58f32ae11cb4b6a66688614e77068d25477fe920aeb0f6c",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.sand.core_dune_glass_arts#glass_mirage_reflection": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1145,11 +1130,7 @@
       "kind": "cultivation",
       "label": "Cultivation Check"
      },
-     "on_success": [
-      {
-       "type": "void_counter_technique"
-      }
-     ],
+     "on_success": [],
      "on_fail": [
       {
        "type": "condition",
@@ -1170,7 +1151,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "4337fec6a4c97330718d9b91be8e6753664187cdfdab944e5b39f33f6c6216bf"
+   "text_sha256": "4337fec6a4c97330718d9b91be8e6753664187cdfdab944e5b39f33f6c6216bf",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullification_seal": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1992,15 +1974,7 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "ink_stain",
-       "applies_to": "target",
-       "mode": "stain",
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:76"
-      }
-     ],
+     "on_fail": [],
      "on_success": [],
      "origin": "model_v2"
     }
@@ -2893,11 +2867,7 @@
          "type": "attack",
          "attack_kind": "cultivation_ranged",
          "count": 1,
-         "on_hit": [
-          {
-           "type": "dark_pull_weapon"
-          }
-         ],
+         "on_hit": [],
          "on_miss": []
         }
        ]
@@ -2929,11 +2899,7 @@
            }
           ]
          },
-         "on_success": [
-          {
-           "type": "dark_pull_weapon"
-          }
-         ],
+         "on_success": [],
          "on_fail": []
         }
        ]
@@ -2947,7 +2913,8 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "52851f4aa67c89ea3f789612145d7e4918c5a6e4dda34eb084c34d30d87c505c"
+   "text_sha256": "52851f4aa67c89ea3f789612145d7e4918c5a6e4dda34eb084c34d30d87c505c",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.brute.sovereign_weight_incarnation_sovereign_form": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4503,46 +4470,7 @@
     "amount": 1,
     "concentration": true
    },
-   "effects": [
-    {
-     "type": "protection_ward",
-     "talent": "tianxia.talent.protection.absolute_adaptation_anti_magic_sanctuary#sanctuary_without_borders",
-     "applies_to": "self",
-     "triggers": [
-      {
-       "id": "sanctuary_without_borders",
-       "name": "Sanctuary Without Borders",
-       "on": [
-        "enter",
-        "start"
-       ],
-       "roster": "ally",
-       "effects": [
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "conditions": [
-          "frightened",
-          "grappled",
-          "restrained"
-         ],
-         "categories": [
-          "ongoing_damage_or_forced_movement"
-         ],
-         "select": "any",
-         "count": "all"
-        },
-        {
-         "type": "temp_hp",
-         "applies_to": "target",
-         "formula": "pb"
-        }
-       ]
-      }
-     ],
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "coverage": "FULL",
    "min_cl": 12,
    "provenance": {
@@ -4552,7 +4480,7 @@
    "structure_source": "reviewed",
    "text_sha256": "6542e7fdeaa414fccf9bd651181f660fe773489a0719f41a1c38a13737fa134b",
    "options": [],
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.protection.shielded_aegis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4774,19 +4702,6 @@
      "label": "The Empty Road Was Never Empty: when an enemy triggers a trap in the court, chain-snap 1 more trap and make 1 free Opportunist attack (once a round)",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:108",
      "origin": "reviewed"
-    },
-    {
-     "type": "trap_scatter",
-     "count": "pb",
-     "within_ft": 60,
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:108",
-     "origin": "reviewed"
-    },
-    {
-     "type": "trap_capability",
-     "kind": "dual_trigger",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/74_trap.md:108"
     }
    ],
    "coverage": "CORE_WITH_RIDERS",

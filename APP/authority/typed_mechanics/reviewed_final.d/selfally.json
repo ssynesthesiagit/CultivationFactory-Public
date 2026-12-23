@@ -242,12 +242,7 @@
         },
         {
          "label": "Stamina Guard die twice",
-         "effects": [
-          {
-           "type": "bell_strike_die",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:128"
-          }
-         ]
+         "effects": []
         }
        ]
       }
@@ -268,7 +263,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

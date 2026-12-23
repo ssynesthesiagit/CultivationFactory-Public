@@ -41,12 +41,6 @@
           "kind": "until_removed"
          },
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
-        },
-        {
-         "type": "void_touched_empty_palm",
-         "operation": "unravel",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
         }
        ],
        "on_miss": [],
@@ -90,22 +84,8 @@
          "applies_to": "target",
          "ability": "con",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796",
-         "on_fail": [
-          {
-           "type": "void_touched_empty_palm",
-           "operation": "meridian",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "void_touched_empty_palm",
-           "operation": "meridian",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
-          }
-         ]
+         "on_fail": [],
+         "on_success": []
         }
        ],
        "on_miss": [],
@@ -149,22 +129,8 @@
          "applies_to": "target",
          "ability": "cha",
          "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796",
-         "on_fail": [
-          {
-           "type": "void_touched_empty_palm",
-           "operation": "hollow",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "void_touched_empty_palm",
-           "operation": "hollow",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:21796"
-          }
-         ]
+         "on_fail": [],
+         "on_success": []
         }
        ],
        "on_miss": [],
@@ -195,7 +161,7 @@
     "concentration": false
    },
    "use_limit": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

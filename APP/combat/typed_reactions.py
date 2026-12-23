@@ -2261,18 +2261,20 @@ def _generic_context(engine: Any, reactor: Any, other: Any | None, row: dict[str
 
 def _run_generic_effects(engine: Any, reactor: Any, other: Any | None, row: dict[str, Any], effects: list[dict[str, Any]], intent: Any = None,
                          protects: Any = None, recipient: Any = None, attack_spec: dict | None = None,
-                         triggering_action: str | None = None) -> None:
+                         triggering_action: str | None = None, critical: bool = False) -> None:
     """Run accepted reaction effects without suppressing failures. ``protects``: the ally a
     bystander's reaction shields, which its "ally" effects land on (owner playtest 2026-09-29: Bulwark's Resistance went
     to the reactor). ``recipient`` is the protected self/ally for defensive target effects;
     ``other`` remains the triggering source, available to explicit ``attacker`` effects.
     Omitted recipient preserves the existing offensive reaction contract. ``triggering_action`` is the name of
     the attack this rider answers, put on the effect context for the shared prompt reader
-    (combat/reaction_trigger.described), which would otherwise have to infer it from the struck creature."""
+    (combat/reaction_trigger.described), which would otherwise have to infer it from the struck creature.
+    ``critical``: the reactor's own hit being answered is a Critical Hit, so the damage dice it adds are doubled."""
     from .typed_executor import run_effects
 
     with engine._response_consequence(reactor, row["feature_id"], "reaction effects"):
         context = _generic_context(engine, reactor, other, row, intent)
+        context.critical_hit = critical
         from .technique_interception import frame
         declared = frame(engine, reactor.entity_id, row['feature_id']).get('action')
         if declared is not None:
@@ -3002,7 +3004,8 @@ def on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any],
         record_attack_outcome(engine, attacker, faced, spec.get("source_definition_id") or "")
     # EVENTSEAM1: after the Reactions have resolved, so their order is unchanged.
     if hit:  # a miss is published by on_attack_missed, after its own answers
-        on_event(engine, {"kind": "hit", "actor": attacker, "subject": target, "amount": total, "source_id": spec.get("source_definition_id")})
+        on_event(engine, {"kind": "hit", "actor": attacker, "subject": target, "amount": total, "source_id": spec.get("source_definition_id"),
+                          "critical": natural >= int(spec.get("critical_threshold", 20))})
     return faced, hit
 
 
@@ -4464,7 +4467,8 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                     engine._append_event("PASSIVE_TRIGGERED", row["feature_id"], actor_id=owner.entity_id,
                                          target_ids=(subject.entity_id,) if subject is not None else (),
                                          payload={"on_event": str(event.get("kind")), "limit": str(row.get("once") or "")})
-                    _run_generic_effects(engine, owner, subject, row, row.get("effects") or [])
+                    _run_generic_effects(engine, owner, subject, row, row.get("effects") or [],
+                                         critical=bool(event.get("critical")) and owner is event.get("actor"))
                 except Exception as exc:  # a bad row must never end a fight (owner 2026-09-25)
                     _log_bad_row(engine, owner, event.get("subject") or event.get("actor"), row, exc)
     finally:
@@ -4472,7 +4476,7 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
 
 
 def on_own_event(engine: Any, actor: Any, other: Any | None, kind: str, *, ranged: bool | None = None,
-                 accept: Any = None, source_id: str | None = None, action_name: str | None = None, against: Any = None) -> None:
+                 accept: Any = None, source_id: str | None = None, action_name: str | None = None, against: Any = None, critical: bool = False) -> None:
     """The character's own act: "after you
     hit", "when you reduce a creature to 0 HP", "when a creature fails a saving throw against you" -- mostly a
     Aspect's or Foundation's resource generation. Every eligible free row fires (each has its own once-per
@@ -4482,7 +4486,7 @@ def on_own_event(engine: Any, actor: Any, other: Any | None, kind: str, *, range
     from .event_filters import fits
     from .typed_executor import bears_mark, run_watches
 
-    event = {"kind": kind, "actor": actor, "subject": other or actor, "source_id": source_id, "ranged": ranged, "against": against}
+    event = {"kind": kind, "actor": actor, "subject": other or actor, "source_id": source_id, "ranged": ranged, "against": against, "critical": critical}
     _expire_marks(engine)
     run_watches(engine, actor, other, kind)  # later gains registered by an ability's use (Demon Mark's Devoured Essence)
     reacted = False
@@ -4518,7 +4522,7 @@ def on_own_event(engine: Any, actor: Any, other: Any | None, kind: str, *, range
                 if not row.get("free"):
                     spend_reaction(engine, actor, row)
                     reacted = True
-                _run_generic_effects(engine, actor, other, row, row.get("effects") or [])
+                _run_generic_effects(engine, actor, other, row, row.get("effects") or [], critical=critical)
                 engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=actor.entity_id, target_ids=target_ids,
                                      payload={"checkpoint": kind.upper()})
         except Exception as exc:  # a bad generic row must never end a fight (owner 2026-09-25)

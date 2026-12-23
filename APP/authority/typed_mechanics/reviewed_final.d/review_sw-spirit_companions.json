@@ -131,37 +131,6 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74"
       }
      ]
-    },
-    {
-     "label": "+Proficiency Bonus to their AC against the first attack",
-     "effects": [
-      {
-       "type": "spirit_guard",
-       "mode": "ac",
-       "applies_to": "ally",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "the first attack against the protected creature",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74",
-       "nature_bonus": {
-        "temp_hp": "pb",
-        "natures": [
-         "Guardian",
-         "Ancestor",
-         "Shield",
-         "Mountain",
-         "Shrine",
-         "Beast"
-        ],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74"
-       }
-      }
-     ]
     }
    ],
    "modifier": null,
@@ -186,24 +155,10 @@
    },
    "target": null,
    "text_sha256": "588ad79000e1c115357d52f52d02b70b0fe277b88c39b491d879665af2fcecda",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.spirit_companions.spirit_recall_bonus_action_60_ft_120_ft_foundation_300_ft_core": {
-   "effects": [
-    {
-     "type": "spirit_recall",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 60,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:61"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -242,7 +197,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "8c89cbcb1b91c1eef381b3a8976f8b154fecf065ba22c3f1dce8c1b2c8e2bb20"
+   "text_sha256": "8c89cbcb1b91c1eef381b3a8976f8b154fecf065ba22c3f1dce8c1b2c8e2bb20",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "STARS_BASE_STARBOLT": {
    "effects": [

@@ -410,22 +410,6 @@
      "applies_to": "self",
      "group": "predatory_specter",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2007"
-    },
-    {
-     "type": "spirit_tradition",
-     "dice": {
-      "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [
-      "psychic"
-     ],
-     "formula": "none",
-     "flat": 0,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2007"
     }
    ],
    "options": null,
@@ -464,7 +448,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.death.bone_ward_last_breath_witness#bone_ward": {
    "modifier": null,
@@ -1328,10 +1313,6 @@
      "formula": "none",
      "duration": "instant",
      "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:870"
-    },
-    {
-     "type": "marrow_regeneration_choice",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:870"
     }
    ],
    "activation": {
@@ -1354,7 +1335,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "DISEASE_BASE_SOW_THE_FEVER_SEED": {
    "modifier": null,

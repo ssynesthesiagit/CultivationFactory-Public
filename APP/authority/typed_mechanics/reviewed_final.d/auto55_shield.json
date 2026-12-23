@@ -74,21 +74,7 @@
   },
   "tianxia.talent.shield.core_shield_mastery#orbiting_shield_disc": {
    "text_sha256": "9c8f68a28732be152fa1ec38cdf06428d60369b0470dcf6550429b9ae43e90e0",
-   "effects": [
-    {
-     "type": "orbiting_shield_disc",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:88"
-    }
-   ],
+   "effects": [],
    "cost": [],
    "use_limit": null,
    "modifier": null,
@@ -102,7 +88,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.shield.shield_skate_bonus_action_when_dashing_or_moving_downhill": {
    "text_sha256": "4d2b35549f686b3d71718aba71aea965ee3be70426945158af8840c7ab90be30",
@@ -142,21 +129,7 @@
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#riding_the_falling_star": {
    "text_sha256": "267da72803fceda31f211db00e24763071bd9a3bc7fd3406e5f87edc1def6c4c",
-   "effects": [
-    {
-     "type": "riding_falling_star",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "5cl",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:73"
-    }
-   ],
+   "effects": [],
    "cost": [],
    "use_limit": null,
    "modifier": {
@@ -185,25 +158,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#unbroken_rim": {
    "text_sha256": "37a7f2d0f1136a23d6b15f29a2954ed2ff1c92d8f90cc23936369ba18bd79f04",
-   "effects": [
-    {
-     "type": "unbroken_rim",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:72"
-    }
-   ],
+   "effects": [],
    "cost": [
     [
      {
@@ -225,7 +184,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "SHIELD_BASE_SHIELD_TRAINING": {
    "text_sha256": "2855a4aa0de2e6fe1c96ecc372fb247c9a4f481fce264571e03a0e3979af3ed1",

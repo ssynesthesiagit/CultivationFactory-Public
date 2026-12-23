@@ -74,6 +74,6 @@ def test_player_and_ai_recipient_count_is_capped_by_proficiency(tmp_path):
     assert {e.actor_id for e in saves} <= set(enemies)
     assert not engine.state.actors[S.ALLY].conditions
     assert not engine.state.actors[S.THIEF].conditions
-    # The AI's choice for a failed save is the held item, which the GM settles.
-    held=[e for e in engine.events if e.event_type=='GM_RIDER' and 'everything_in_the_wrong_place' in e.source_definition_id]
-    assert held and len(held)==sum(not e.payload['success'] for e in saves)
+    # The victims hold no weapon, so the first result that can happen is the slide.
+    failed={e.actor_id for e in saves if not e.payload['success']}
+    assert failed and failed=={e.actor_id for e in engine.events if e.event_type=='MOVEMENT_COMMITTED' and e.actor_id in enemies}

@@ -1178,7 +1178,7 @@ def command_help(row: dict[str, Any]) -> str | None:
 
 Default-inert; ordinary buffs are not Help. Producers check this before offering
 or delivering assistance, including an ability's specialized Help variant.
-Consumers: needle_feint, spirit_bonds, beastmastery_riders and escape_options.
+Consumers: spirit_bonds, beastmastery_riders and escape_options.
 """
 
 

@@ -275,31 +275,14 @@
    "text_sha256": "d8230dfd6a29a3c0eb2ffcd217629fe97172b805a65dfe7c8bbb459f6fb76fba",
    "effects": [],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Feint"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "from CL 1 onward",
-    "effects": [
-     {
-      "type": "rider"
-     }
-    ],
-    "economy": "bonus_action"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Feint"
+    "modifies": "Feint",
+    "trigger_reading": null
    },
    "range": null,
    "area": null,
@@ -311,7 +294,19 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FENCING_FEINT"
+     ],
+     "set": {
+      "activation": {
+       "economy": "bonus_action"
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#face_strike": {
    "text_sha256": "526373be06521e1402e39d1c88f5b9a3c71f9ea5a16f862d8a97d2b4712c99e0",
@@ -424,23 +419,19 @@
      "distance_ft": 0,
      "on": "the next attack roll you make against that enemy",
      "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md:30",
      "origin": "model_v2"
+    },
+    {
+     "type": "mark",
+     "mark": "Feinted",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_end_of_turn"
+     }
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -448,7 +439,10 @@
     "source": "model_v2",
     "modifies": "Feint"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -458,7 +452,20 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FENCING_FEINT"
+     ],
+     "from_cl": 5,
+     "set": {
+      "activation": {
+       "economy": "bonus_action"
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.the_piercing_needle.fencing_focus_feint": {
    "text_sha256": "d0787d4f1562c287d03e653aeb07f68546c48582725ee193931eb96aa15fbb5f",
@@ -2213,10 +2220,6 @@
       }
      ],
      "origin": "model_v2"
-    },
-    {
-     "type": "force_shockwave_objects",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:51"
     }
    ],
    "options": null,
@@ -2252,7 +2255,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.force.barriers_counters_movement#single_breath_foothold": {
    "text_sha256": "1488684b60674c49269761e8df4820e915250c88259ba44114c8de2dcc1834a0",
@@ -2302,78 +2305,7 @@
   },
   "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#ten_thousand_rebounds": {
    "text_sha256": "b686260e844d6f04624404da5602e7420fa6728be29c7841d07cf282060bd77b",
-   "effects": [
-    {
-     "type": "force_arm_rebounds",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:127",
-     "response": [
-      {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "attacker",
-         "dice": {
-          "count": 6,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "force"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:127",
-         "origin": "model_v2"
-        },
-        {
-         "type": "forced_movement",
-         "applies_to": "attacker",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 15,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:127",
-         "origin": "model_v2",
-         "direction": "away_center",
-         "force_limit": true
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "attacker",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:127",
-         "origin": "model_v2"
-        }
-       ],
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -2400,7 +2332,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.monkey_style.trickster_reversals_stances#borrowed_treasure": {
    "text_sha256": "842658b0026abdb5748b406448596914094688c195ac3b7e4ef51b52b5e95b94",
@@ -6338,13 +6270,7 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [
-     {
-      "type": "shadow_lingering_trace",
-      "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:53"
-     }
-    ],
+    "effects": [],
     "extra_cp": 1
    },
    "activation": {
@@ -6369,7 +6295,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.shadow.shadow_fang": {
    "text_sha256": "1d0b1cbce35ce54da72dfd673011be31c49fe8fd68ab0cd3975faa3b376947bd",

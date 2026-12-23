@@ -90,13 +90,6 @@
    "text_sha256": "2a4aa521a3e8c65ba505132115055fa75525308afca829b9baf427dba6721d31",
    "effects": [
     {
-     "type": "activation_resistance_choice",
-     "damage_types": [
-      "fire"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:164"
-    },
-    {
      "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
@@ -219,7 +212,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

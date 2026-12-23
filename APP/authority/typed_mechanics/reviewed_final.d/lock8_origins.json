@@ -19,12 +19,7 @@
     "group": "",
     "precondition": "",
     "extra_cp": 0,
-    "effects": [
-     {
-      "type": "remote_origin",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:66"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -37,7 +32,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.formations.flow_line_strike_pulse": {
    "text_sha256": "cbcf804b67bea1d37c4c1b961f36abc0b7e13b4c851b3f77f9e8664847623a75",

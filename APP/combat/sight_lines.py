@@ -206,7 +206,7 @@ def _lines(grid):
     lines = known.get('lines')
     if lines is None:
         held = [frozenset(row['cells']) for row in grid.sight_line_sources]
-        lines = known['lines'] = {}
+        lines = {}
         for square, sources in grid.sight_line_cells.items():
             rows = lines[square] = []
             for number, segments in sources.items():
@@ -216,6 +216,7 @@ def _lines(grid):
                     axis = 0 if a[0] == b[0] else 1
                     shapes.append((axis, 2*a[axis], *sorted((2*a[1-axis], 2*b[1-axis]))))
                 rows.append((row['kind'], row['bottom_ft'], row['top_ft'], row.get('scale', 2), held[number], shapes))
+        known['lines'] = lines  # last: the page may read this table while another thread fills it
     return lines
 
 

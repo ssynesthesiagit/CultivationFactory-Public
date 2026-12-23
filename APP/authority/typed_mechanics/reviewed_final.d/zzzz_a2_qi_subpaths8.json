@@ -3,12 +3,7 @@
  "mechanics": {
   "tianxia.subpath.qi.devil_heart_second_furnace.feature.second_furnace_core": {
    "text_sha256": "a0335ce96ccb82eb9348d80c174e91f762abe4bb21596218bd571bea1d76a347",
-   "effects": [
-    {
-     "type": "furnace_core_ownership",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:23978"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "options": null,
    "activation": {
@@ -23,42 +18,12 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.qi.shugenja.feature.elemental_prayer": {
    "text_sha256": "6cea838ae08d72b044cf0f7f97e5c2495de2194cac919d1e89df1a57958a32e2",
-   "effects": [
-    {
-     "type": "shugenja_prayer",
-     "dice": {
-      "count": 2,
-      "sides": 8
-     },
-     "dice_by_cl": [
-      [
-       3,
-       10,
-       2,
-       8
-      ],
-      [
-       11,
-       16,
-       3,
-       8
-      ],
-      [
-       17,
-       20,
-       4,
-       8
-      ]
-     ],
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:465",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "options": null,
    "target": {
@@ -90,16 +55,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.qi.shugenja.feature.terrain_attunement": {
    "text_sha256": "3b91d1b2d31a93c7f50c2796ded7469a70e5466062f797d456266370c35afab7",
-   "effects": [
-    {
-     "type": "shugenja_terrain_ownership",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:491"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "options": null,
    "activation": {
@@ -115,7 +75,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

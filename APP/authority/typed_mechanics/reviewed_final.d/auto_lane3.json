@@ -3,13 +3,7 @@
  "mechanics": {
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze": {
    "text_sha256": "50f90eea524318e04935301e2be077a8faaae296cd17a3cdd5c882f0b47697a4",
-   "effects": [
-    {
-     "type": "analyze_all",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md:131"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -29,7 +23,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.music.echoing_step_bonus_action_1_cp": {
    "text_sha256": "afff5773be6e3dca257f3654138ee0592444b676b123facd7b86813a5cbdc895",
@@ -74,13 +69,7 @@
   },
   "tianxia.subpath.qi.meridian_physician.feature.heaven_returning_nine_needles": {
    "text_sha256": "c7b46c7b5c195fb86f8a8bc45e29ac6fa8a87288d933626bbccb15ba241a1140",
-   "effects": [
-    {
-     "type": "return_the_living",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:15516"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -107,7 +96,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   }
  }
 }

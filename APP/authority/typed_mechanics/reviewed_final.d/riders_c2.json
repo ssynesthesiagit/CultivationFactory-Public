@@ -1012,12 +1012,7 @@
     "group": "",
     "precondition": "",
     "extra_cp": 1,
-    "effects": [
-     {
-      "type": "gravity_share_weight",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:82"
-     }
-    ],
+    "effects": [],
     "cost": [
      [
       {
@@ -1035,7 +1030,8 @@
      ]
     ]
    },
-   "text_sha256": "bd5c84891036648b26c7d622e665f48755bd2339c675eec0eae87ae72f00e65b"
+   "text_sha256": "bd5c84891036648b26c7d622e665f48755bd2339c675eec0eae87ae72f00e65b",
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#weight_of_the_mountain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2430,16 +2426,9 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "wrestling_hold",
-     "hold": "hammerlock",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:44"
-    }
-   ],
+   "effects": [],
    "text_sha256": "953c62bf631ff995b9d04411fd26353881e30203a34f86ebb64d5bf387753268",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#heel_tactics": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2551,13 +2540,7 @@
         {
          "id": "weapon",
          "label": "Disadvantage on weapon attack rolls",
-         "effects": [
-          {
-           "type": "wrestling_hold",
-           "hold": "weapon_disadvantage",
-           "applies_to": "target"
-          }
-         ]
+         "effects": []
         },
         {
          "id": "saves",
@@ -2656,13 +2639,7 @@
         {
          "id": "bonus",
          "label": "It cannot take Bonus Actions",
-         "effects": [
-          {
-           "type": "wrestling_hold",
-           "hold": "no_bonus_action",
-           "applies_to": "target"
-          }
-         ]
+         "effects": []
         },
         {
          "id": "attacks",

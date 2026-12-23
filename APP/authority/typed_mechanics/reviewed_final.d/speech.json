@@ -157,12 +157,6 @@
        "applies_to": "target",
        "becomes": 0,
        "duration": "until_end_of_next_turn"
-      },
-      {
-       "type": "pp_heartbeat_opening",
-       "applies_to": "target",
-       "damage": true,
-       "duration": "until_end_of_next_turn"
       }
      ],
      "on_success": [
@@ -235,7 +229,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

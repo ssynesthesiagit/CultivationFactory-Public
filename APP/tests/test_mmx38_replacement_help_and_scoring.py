@@ -23,9 +23,6 @@ from tests.auto_support import ME, fight  # noqa: E402
 
 BITTER_TRACE = "tianxia.talent.poison.bitter_trace"
 GREATER_MEND = "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#greater_mend"
-FOUNT_OF_LIFE = "tianxia.talent.life.fount_of_life"
-LATENT_HEALING = "tianxia.talent.life.latent_healing"
-REVITALIZING_THREAD = "tianxia.talent.life.revitalizing_thread_conc_1_min"
 
 
 def _variant_row(engine, contains):
@@ -105,7 +102,7 @@ def test_a_mark_rider_is_not_scored_as_damage_the_ai_could_finish_a_wounded_crea
 # ------------------------------------------------ finding 3: healing trades are not saves
 
 
-@pytest.mark.parametrize("talent", [GREATER_MEND, FOUNT_OF_LIFE, LATENT_HEALING, REVITALIZING_THREAD])
+@pytest.mark.parametrize("talent", [GREATER_MEND])
 def test_a_healing_replacement_is_not_explained_as_a_lost_failed_save(talent):
     """Mend the Pulse + Greater Mend replaces ordinary healing, which no failed save ever gave.
 

@@ -262,19 +262,6 @@
            8
           ]
          ]
-        },
-        {
-         "type": "arc",
-         "talent": "lash",
-         "range_ft": 5,
-         "effects": [
-          {
-           "type": "arc_damage",
-           "basis": "pb"
-          }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
-         "origin": "riders-lane1"
         }
        ],
        "on_miss": [],
@@ -302,7 +289,8 @@
    },
    "target": {
     "text": "One creature or unattended object you can see"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_or_unarmed_hit": {
    "text_sha256": "79f5dda595b0ebf3e7c1bf1b56395aba74ea2e406cf68290c86a60d652c2e5bf",
@@ -1091,10 +1079,6 @@
      "duration": "one_minute",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:108",
      "origin": "model_v2"
-    },
-    {
-     "type": "ice_winter_crucible",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:108"
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -1234,13 +1218,7 @@
   },
   "tianxia.talent.lightning.spark_lattice_preservation_spark_instrument_method": {
    "text_sha256": "5dd24bc9687d92fa196e915f63998ca400314b1709480aaccf672469fc5e3135",
-   "effects": [
-    {
-     "type": "spark_instrument_choice",
-     "range_ft": 5,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:59"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1256,14 +1234,7 @@
     "group": "",
     "precondition": "",
     "damage_type": "thunder",
-    "effects": [
-     {
-      "type": "spark_instrument_choice",
-      "range_ft": 5,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:59",
-      "origin": "spark-instrument-review"
-     }
-    ]
+    "effects": []
    },
    "activation": {
     "economy": "passive",
@@ -1282,7 +1253,8 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "EARTH_BASE_SET_FOUNDATION": {
    "target": null,

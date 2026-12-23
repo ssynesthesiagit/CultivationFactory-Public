@@ -493,12 +493,6 @@
       "trigger": "hit"
      },
      "type": "extra_damage"
-    },
-    {
-     "applies_to": "self",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:83",
-     "type": "source_circuit"
     }
    ],
    "options": null,

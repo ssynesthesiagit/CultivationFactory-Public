@@ -638,13 +638,7 @@
       {
        "type": "scoundrel_check",
        "applies_to": "target",
-       "on_success": [
-        {
-         "type": "exploited_opening",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33"
-        }
-       ],
+       "on_success": [],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:33",
        "harmful": true
       }
@@ -667,7 +661,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_SCOUNDREL_STEAL": {
    "text_sha256": "beb161f1a4aa3ecda613cd6a0818a584e4901a55e3055512aa495b35255f5c29",
@@ -878,28 +873,7 @@
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#dissolve_the_seam": {
    "text_sha256": "3aa9214797517bb79a6b2581289b5a65a1ba7d1154d56fdaa1869dd4630bf6ca",
-   "effects": [
-    {
-     "type": "unmaking_object_check",
-     "dice": {
-      "count": 8,
-      "sides": 10
-     },
-     "overdraw_dice": {
-      "count": 6,
-      "sides": 10
-     },
-     "fail_cost": [
-      {
-       "crack": 1
-      },
-      {
-       "strain": 1
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:77"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -926,7 +900,8 @@
    },
    "target": {
     "text": "One object, door, lock, wall section, chain, shield, ward plate, armor plate, formation tile, or temporary barrier"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_FLOWING_RIVER_FLOWING_RESPONSE": {
    "text_sha256": "939b7bbf3f75eb66b2aefeded7dfb836626fefc9821ef761e8a5f35fd11746d3",
@@ -1360,13 +1335,7 @@
     "kind": "any_creature"
    },
    "options": null,
-   "effects": [
-    {
-     "type": "meridian_regulation",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:59"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1390,7 +1359,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.qi.ninpo_adept.feature.shadow_step": {
    "text_sha256": "0f03facd1b2ae607143f1e2d15e4620b24e2effb8200eca71ddf1ed81c02d008",
@@ -1573,12 +1543,6 @@
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
           },
           {
-           "type": "disease_tokens",
-           "applies_to": "target",
-           "count": 1,
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:91"
-          },
-          {
            "type": "condition",
            "applies_to": "target",
            "condition": "sickened",
@@ -1656,7 +1620,7 @@
     "kind": "minutes"
    },
    "min_cl": 10,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_VOID_VOID_TRAINING": {
    "text_sha256": "5579ed6592bd6231153de2a87f6d03bddc42db53166c500295d065dcd700b0c0",

@@ -542,11 +542,6 @@
      "type": "rider_choose_area_recipients"
     },
     {
-     "type": "ink_cloud",
-     "obscured": "light",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:51"
-    },
-    {
      "type": "zone",
      "deferred": true,
      "obscured": "light",
@@ -612,7 +607,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "744c90d1a34ffc2d37c3a0d5c7cfb7e412cbde966313028100be0ad71e75f494"
+   "text_sha256": "744c90d1a34ffc2d37c3a0d5c7cfb7e412cbde966313028100be0ad71e75f494",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ink.ink_domain#ink_domain": {
    "effects": [

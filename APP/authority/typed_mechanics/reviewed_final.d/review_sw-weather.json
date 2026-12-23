@@ -491,11 +491,6 @@
    "modifier": null,
    "effects": [
     {
-     "type": "wrestling_release",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:43"
-    },
-    {
      "type": "forced_movement",
      "applies_to": "target",
      "distance_ft": 10,
@@ -572,28 +567,7 @@
   },
   "tianxia.talent.wrestling.twin_tie_up_action_expend_focus": {
    "text_sha256": "621e5f1ae202f1d89bbc7dd97e5176ef687a09d62391ae9f086f3cd66a14d4af",
-   "effects": [
-    {
-     "type": "wrestling_twin",
-     "save": {
-      "type": "save",
-      "ability": "STR_OR_DEX",
-      "dc": "technique_save_dc",
-      "max_size_larger": 1,
-      "on_fail": [
-       {
-        "type": "condition",
-        "condition": "grappled",
-        "applies_to": "target",
-        "until_escape": true
-       }
-      ],
-      "on_success": [],
-      "target_choice": true,
-      "name": "Twin Tie-Up"
-     }
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -614,7 +588,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.yang.core_noon_supremacy#noon_reveals_the_hidden_work": {
    "text_sha256": "d75b0e7cbc5862bf05ab67670f85a4139afa977c508f97c6fe6ca83de4ece88e",

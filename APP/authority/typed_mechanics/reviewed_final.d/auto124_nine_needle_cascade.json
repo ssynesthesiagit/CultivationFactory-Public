@@ -16,12 +16,7 @@
        "type": "save",
        "ability": "dex",
        "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "shi_pp_apply_numbing",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:102"
-        }
-       ],
+       "on_fail": [],
        "on_success": [],
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:102"
       }

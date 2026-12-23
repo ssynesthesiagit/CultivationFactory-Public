@@ -150,22 +150,7 @@
   },
   "tianxia.talent.beastmastery.meat_shield_bonus_action_0_cp": {
    "text_sha256": "767d9c943428dbc8f46f84af35ee014baa9225a7b6007c6967828988fda2c738",
-   "effects": [
-    {
-     "type": "meat_shield",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_ended",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:47",
-     "origin": "auto_h2"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -179,7 +164,7 @@
     "kind": "special",
     "text": "Until ended"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.retribution.intercepting_strike_guard": {
    "text_sha256": "8b1612708a2c07ebab853865c98abca5b58c03d41b687c780ddcb160deac97c7",

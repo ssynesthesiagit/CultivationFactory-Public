@@ -11,24 +11,13 @@
    },
    "effects": [
     {
-     "type": "river_second_pass",
-     "kind": "drown_the_killing_intent"
-    },
-    {
      "type": "save",
      "applies_to": "target",
      "ability": "wis",
      "basis": "cultivation",
      "advantage_if_immune": "frightened",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117",
-     "on_fail": [
-      {
-       "type": "drown_kill_intent",
-       "applies_to": "target",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117"
-      }
-     ],
+     "on_fail": [],
      "on_success": [
       {
        "type": "attack_bar",

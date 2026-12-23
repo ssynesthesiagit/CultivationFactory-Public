@@ -30,12 +30,7 @@
      "range_ft": 5,
      "target_only": true,
      "allow_hostile_target": true,
-     "effects": [
-      {
-       "type": "weather_sky_mantle",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:35"
-      }
-     ]
+     "effects": []
     }
    ],
    "modifier": null,
@@ -45,7 +40,8 @@
    },
    "target": {
     "text": "One willing creature"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

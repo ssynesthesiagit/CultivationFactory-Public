@@ -4910,23 +4910,7 @@
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "unmaking_max_hp_loss",
-       "applies_to": "target",
-       "dice": {
-        "count": 3,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "key_ability_modifier",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6686",
-       "origin": "reviewed"
-      }
-     ],
+     "on_fail": [],
      "on_success": [],
      "origin": "model_v2"
     }
@@ -4966,7 +4950,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.art_rotation": {
    "text_sha256": "a4ab71eadb0d577c6e7393aa2edba99703e69143e307b4ea26391cbc87794064",

@@ -300,12 +300,7 @@
     "amount": 1,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "bojutsu",
-     "kind": "barrier"
-    }
-   ],
+   "effects": [],
    "text_sha256": "3ad91eedec392371259d542950da55a6f942bce2ce1930f6cf155843b77edb15",
    "modifier": null,
    "coverage": "CORE_WITH_RIDERS",
@@ -315,7 +310,8 @@
    "subpath_id": "tianxia.subpath.body.bojutsu",
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "options": []
+   "options": [],
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.bojutsu.feature.sweeping_strike": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -355,71 +351,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "bojutsu",
-     "kind": "sweep",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "dex",
-       "on_fail": [
-        {
-         "type": "bojutsu_result",
-         "options": [
-          {
-           "label": "Prone",
-           "effects": [
-            {
-             "type": "condition",
-             "condition": "prone",
-             "applies_to": "target",
-             "duration": "special",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:615"
-            }
-           ]
-          },
-          {
-           "label": "Push 10 feet",
-           "effects": [
-            {
-             "type": "forced_movement",
-             "direction": "away",
-             "distance_ft": 10,
-             "applies_to": "target"
-            }
-           ]
-          },
-          {
-           "label": "Reposition within reach",
-           "effects": []
-          },
-          {
-           "label": "No Reactions",
-           "effects": [
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ]
-          }
-         ]
-        }
-       ],
-       "on_success": [
-        {
-         "type": "forced_movement",
-         "direction": "away",
-         "distance_ft": 5,
-         "applies_to": "target"
-        }
-       ]
-      }
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:615"
-    }
-   ],
+   "effects": [],
    "coverage": "CORE_WITH_RIDERS",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
@@ -429,7 +361,7 @@
    "structure_source": "model_v2",
    "text_sha256": "61cdefd64d6e62e0df2ad86d33dfd436ef996f0124bb1f52c737815303471ab7",
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.body.drunken_fist.feature.staggering_blow": {
    "text_sha256": "5790412bb0a7a8717907b471d80f7043d065d51f13d576c2c8d1edab1683d8e6",
@@ -1869,12 +1801,7 @@
   },
   "tianxia.tradition.spirit.mirror_speaker.feature.inverted_glance": {
    "text_sha256": "5421d0100bec005e93f0a6af2c5053fa72216c4b7d1bce4589cb0a74145b1bf7",
-   "effects": [
-    {
-     "type": "spirit_tradition",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4115"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1903,31 +1830,12 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.tradition.spirit.mirror_speaker.feature.borrowed_reflection": {
    "text_sha256": "c14b5d33ba937588899ac8a9b92f036e34840593fa03c449a5945902b2ce1fbb",
-   "effects": [
-    {
-     "type": "mirror_double",
-     "applies_to": "self",
-     "picks_destination": true,
-     "distance_ft": 30,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4142",
-     "dice": {
-      "count": 2,
-      "count_formula": null,
-      "sides": 8,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "damage_types": [
-      "psychic"
-     ],
-     "formula": "none",
-     "flat": 0
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1959,7 +1867,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "weapon_delivery": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.subpath.qi.twin_tide_paired_saber_cultivator.feature.rising_tide_falling_tide": {
    "text_sha256": "217a11366d6e7731e0d62293c6477f62861349f894a6118db65175427d53a8cb",

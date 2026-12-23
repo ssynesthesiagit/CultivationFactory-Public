@@ -2083,19 +2083,8 @@
     "concentration": false
    },
    "target": null,
-   "effects": [
-    {
-     "type": "lattice_spaces",
-     "formula": "pb",
-     "cap_exempt": true,
-     "duration": {
-      "kind": "until_end_of_your_next_turn"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:74",
-     "origin": "charge-review"
-    }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "effects": [],
+   "automation_coverage": "RIDERS_ONLY",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:74",
    "origin": "reviewed"
   },

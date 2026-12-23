@@ -256,15 +256,19 @@ def menu(ctx: Any, spec: dict[str, Any]) -> None:
     from . import typed_executor as te
     from . import needle
     from .choice_presentation import action_context
+    from .effect_choose_from import nothing_to_act_on
 
     for subject in ctx.targets or ([ctx.target] if ctx.target else []):
-        options = spec.get("options") or []
+        options = [row for row in spec.get("options") or [] if not nothing_to_act_on(ctx, subject, row.get("effects") or [])]
         ids = [str(row["id"]) for row in options]
         count = int(spec.get("count") or 1)
         larger = spec.get("count_if_marked") or {}
         prefix = te.MARK_PREFIX + te._mark_slug(str(larger.get("mark") or "")) + "."
         if larger and any(c.condition_id.startswith(prefix) for c in subject.conditions.values()):
             count = int(larger["count"])
+        if not options:
+            continue
+        count = min(count, len(options))
         chosen = needle.ask(ctx.engine, ctx.intent, needle.checkpoint_id(ctx.engine, "rider_menu", subject.entity_id), ctx.actor,
                             needle.CHOICE + str(spec["id"]), ids, labels={row["id"]: _menu_label(row) for row in options},
                             minimum=count, maximum=count, allow_decline=bool(spec.get("optional")), default_count=count,

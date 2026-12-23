@@ -610,9 +610,6 @@
     }
    ]
   },
-  "TAL_FENCING_FEINT": {
-   "block": "already_applied"
-  },
   "tianxia.talent.unmaking.core_unraveling_execution#execution_through_the_fault": {
    "block": "unmaking",
    "kind": "execution"

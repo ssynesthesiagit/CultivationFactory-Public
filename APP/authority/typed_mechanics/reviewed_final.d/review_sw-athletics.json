@@ -226,18 +226,7 @@
   },
   "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz": {
    "text_sha256": "62ccbc1da83f3821740e9d286c18e219c4e152ac03d5a402501e7e909a431d04",
-   "effects": [
-    {
-     "type": "barrage_hit_rule",
-     "rule": "blowback",
-     "hits": 2,
-     "scope": "same_creature_one_barrage",
-     "save": "str",
-     "push_ft": 10,
-     "collision": "prone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:57"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
@@ -272,7 +261,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
    ]
@@ -392,10 +381,6 @@
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146",
         "on_fail": [
          {
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146",
-          "type": "axes_knee_descent"
-         },
-         {
           "applies_to": "target",
           "duration": "until_end_of_next_turn",
           "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146",
@@ -436,10 +421,6 @@
        "ability": "str",
        "dc": "technique_save_dc",
        "on_fail": [
-        {
-         "type": "axes_knee_descent",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:146"
-        },
         {
          "type": "speed",
          "applies_to": "target",
@@ -565,39 +546,9 @@
     "limit": "none",
     "group": "",
     "precondition": "When Hewing Strike hits and you choose Bite",
-    "effects": [
-     {
-      "type": "needle_reposition",
-      "size_category_gate": true,
-      "label": "Bearded Hook Method",
-      "applies_to": "target",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:83",
-      "on_blocked": [
-       {
-        "type": "general_next_opportunity_penalty",
-        "duration": "until_start_of_next_turn",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:83"
-       }
-      ]
-     }
-    ]
+    "effects": []
    },
-   "effects": [
-    {
-     "type": "needle_reposition",
-     "size_category_gate": true,
-     "label": "Bearded Hook Method",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:83",
-     "on_blocked": [
-      {
-       "type": "general_next_opportunity_penalty",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:83"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": "Hewing Strike",
@@ -611,7 +562,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.axes.headsman_s_mandate_execution": {
    "text_sha256": "e3a62fa2ad2b7e51beec7d007012b1ffcc55f94df48f9a510ec532d9f14e32dd",
@@ -1445,13 +1396,7 @@
   "tianxia.talent.axes.law_of_the_falling_tree_biting_wheel_kata_hew": {
    "text_sha256": "02e2a2c653fc89434afd632b5fef0e36d93a3cd5e557d18a27f58714ccdfc161",
    "modifier": null,
-   "effects": [
-    {
-     "type": "axes_falling_tree",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:141"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -1466,7 +1411,8 @@
    },
    "notes": [
     "Not typed in this row: Biting Wheel Kata (authority/bible/02_aspects_of_the_dao/05_axes.md:142)."
-   ]
+   ],
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.axes.headsman_s_calm_work_axe_eye_execution_utility": {
    "text_sha256": "891f88dec432cba12170ec113d61913bd23142987efae9cb96a64dc16047856a",
