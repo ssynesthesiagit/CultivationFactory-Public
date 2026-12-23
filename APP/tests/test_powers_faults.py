@@ -81,29 +81,21 @@ def test_a_refined_hit_point_bonus_of_twice_pb_is_applied():
     assert hp == base + 4
 
 
-@pytest.mark.parametrize("ids,start,cost", [
-    (["SAND_BASE_GATHER_SAND"], "Gather Sand: Action at", 1),
-    (["SAND_BASE_GATHER_SAND", "TAL_SAND_HIDDEN_CACHE_OF_GRAINS"], "Gather Sand: Action at", 0),
-    ([THREAD], "Draw the Line: Pull", 0),
-    ([THREAD], "Draw the Line: Pull (Qi Thread)", 1),
-])
-def test_printed_price_is_charged(ids, start, cost):
-    f = fight(ids)
-    name = button(f, start) if start.endswith(" at") else start  # a placed ability: any square will do
+@pytest.mark.parametrize("name,cost", [("Draw the Line: Pull", 0), ("Draw the Line: Pull (Qi Thread)", 1)])
+def test_printed_price_is_charged(name, cost):
+    f = fight([THREAD])
     script(f.e, [15, 3, 3, 3])
-    f.me_uses(name, FOE if start.startswith("Draw") else None)
+    f.me_uses(name, FOE)
     assert 30 - f.me.resources[QI] == cost
 
 
-@pytest.mark.parametrize("base,talent,shape,plain,shaped", [
-    ("ASH_BASE_ASHFALL", ASH + "smothering_cloud_ashfall_talent", "Shape Ashfall: Smothering Cloud", "Ashfall at", 4),
-    ("FIRE_BASE_CONFLAGRATION", FIRE + "wildfire_trail_conflagration_talent", "Shape Conflagration: Wildfire Trail", "Conflagration at", 3),
+@pytest.mark.parametrize("base,talent,extra,shaped", [
+    ("ASH_BASE_ASHFALL", ASH + "smothering_cloud_ashfall_talent", "Ashfall + Smothering Cloud at", 4),
+    ("FIRE_BASE_CONFLAGRATION", FIRE + "wildfire_trail_conflagration_talent", "Conflagration + Wildfire Trail at", 3),
 ])
-def test_a_shape_adds_its_printed_price(base, talent, shape, plain, shaped):
+def test_an_area_talent_adds_its_printed_price(base, talent, extra, shaped):
     f = fight([base, talent])
-    first = press(f, plain)
-    press(f, shape)
-    assert press(f, plain) == first + shaped
+    assert press(f, extra) == press(f, extra.split(" + ")[0] + " at") + shaped
 
 
 def test_talisman_wall_has_ten_hit_points_for_each_talisman_paid():
@@ -154,7 +146,8 @@ def test_silken_whip_gives_its_attack_once_cast():
 
 
 def test_walking_fortress_rebounds_once_a_round():
-    f = fight(["tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form"], cl=15)
+    f = fight(["tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form"], cl=15,
+              kit={"starting_kit": {"items": [{"item_id": "tianxia.mortal.armor.imperial_plate_battle_dress"}]}})
     press(f, "Walking Fortress Scripture: Fire")
     f.next_round()
     first = lost(f.foe, lambda: f.foe_hits(20))

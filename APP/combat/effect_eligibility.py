@@ -140,6 +140,18 @@ def eligible(ctx, effect, *, include_deferred=False):
     if effect.get('menu') and effect.get('option') and effect.get('type') not in ('menu', 'menu_pick'):
         if not picked(ctx, effect):
             return False
+    # What this use of the technique is: paid for with CP ("a 1+ CP blast"), shaped as an area, aimed at an object, with or without these augments, in this state of its user.
+    if effect.get('paid_cp') and not (ctx.typed.get('numbers') or {}).get('_cp_cost'):
+        return False
+    if effect.get('needs_area') and not ctx.typed.get('area'):
+        return False
+    if effect.get('against_objects') and ctx.damage_cache.get('_object') is None:
+        return False
+    used = set(ctx.typed.get('augments') or ())
+    if used & set(effect.get('unless_augment') or ()) or effect.get('if_augment') and not used & set(effect['if_augment']):
+        return False
+    if effect.get('while_state') and f"condition:typed.state.{effect['while_state']}" not in {held.condition_id for held in ctx.actor.conditions.values()}:
+        return False
     # Printed "if the target is concentrating" clauses (Needle Flick): the row names
     # target_concentrating and runs only against a subject actually concentrating.
     if effect.get('target_concentrating'):
@@ -172,22 +184,25 @@ def denied_types(actor: Any) -> set[str]:
 
 
 def contains_denied(value: Any, denied: set[str]) -> bool:
+    """Whether any row in ``value`` is of a ``denied`` type or, for a state, of that ``effect_kind``."""
     if isinstance(value, dict):
-        return value.get("type") in denied or any(contains_denied(child, denied) for child in value.values())
+        return not denied.isdisjoint((value.get("type"), value.get("effect_kind"))) or any(contains_denied(child, denied) for child in value.values())
     if isinstance(value, list):
         return any(contains_denied(child, denied) for child in value)
     return False
 
 
 def apply(ctx: Any, eff: dict) -> None:
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import _default_subject, effect_expiry, parent_instance_id
 
     if not ctx.typed.get("source") or not eff.get("effect_types"):
         return
     for target in _default_subject(ctx, eff, harmful=True):
+        parent = parent_instance_id(target, eff["parent_condition"], ctx.source, ctx.actor.entity_id) if eff.get("parent_condition") else None
         ctx.engine._apply_condition(target, CONDITION, ctx.source, ctx.actor.entity_id,
             expires_on=effect_expiry(ctx, eff, target, condition=True),
-            data={"effect_types": list(eff["effect_types"]), "label": str(eff.get("evidence") or ctx.action.display_name)})
+            data={"effect_types": list(eff["effect_types"]), "label": str(eff.get("evidence") or ctx.action.display_name),
+                  **({"ends_with_instance": parent} if parent else {})})
 
 
 def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:

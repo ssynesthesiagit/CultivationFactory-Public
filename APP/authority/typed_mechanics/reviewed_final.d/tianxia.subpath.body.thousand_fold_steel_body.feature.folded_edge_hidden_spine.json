@@ -6,10 +6,59 @@
    "modifier": null,
    "effects": [
     {
-     "type": "path_passive",
-     "kind": "steel",
-     "role": "folded",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2833"
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "edge_form",
+     "limit": "once_per_turn",
+     "once_group": "folded_edge_hidden_spine:folded",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Folded Edge",
+       "count": 1,
+       "options": [
+        {
+         "label": "2d8 more damage",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_types": [
+            "slashing",
+            "force"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "AC reduced by 1",
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "target",
+           "flat": -1,
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -23,7 +72,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

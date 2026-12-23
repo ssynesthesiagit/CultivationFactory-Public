@@ -109,7 +109,7 @@ def test_revealing_light_contests_magic_only(theirs, mine, shown):
 def test_a_foes_curse_can_be_ended(power, button, target, dice):
     # The printed Curse tag of the technique decides, whatever condition it left behind.
     e = fight(power, [CURSE])
-    act(e, "Jinxed Name", ME, who=ALLY, dice=(1, 1, 1))
+    act(e, "Jinxed Name", ME, who=ALLY, dice=(1, 1, 1, 1, 1, 1, 20))  # the last: it keeps Concentration through Yang's Overheat Force
     assert bears(e, ME, "jinxed_name")
     e._apply_condition(e.state.actors[ME], mark_condition_id("Kindled Mark", ME), "test", ME, expires_on="UNTIL_REMOVED", data={})  # No Seal's aim
     act(e, button, target, at=(3, 6) if button == "Return the" else None, dice=dice)

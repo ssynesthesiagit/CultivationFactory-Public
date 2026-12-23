@@ -61,6 +61,14 @@ FAMILY_CAPS = {"condition_or_mode": 8, "next_bonus": 6, "movement": 4,
 BRANCH_CHANCE = Fraction(1, 2)
 NEXT_OPPORTUNITY = Fraction(1, 2)
 ACTION_PREPARATION = Fraction(1, 2)
+# What a lasting effect does shows only in later turns, so no single opportunity prices it. Its printed cost does:
+# a little for having it up and more for each point spent, half as much where the Action goes to it instead of an attack.
+LASTING_WORTH = 2
+LASTING_WORTH_PER_POINT = 4
+LASTING_KINDS = frozenset({
+    "ac_becomes", "ac_bonus", "advantage", "choose_effects", "condition", "disadvantage", "extra_targets", "general_flight",
+    "healing_reduction", "immunity", "mark", "on_event", "ongoing", "path_passive", "reaction_denied", "resistance",
+    "rider_damage_state", "roll_modifier", "singleton_benefit", "speed", "stance", "state", "summon", "temp_hp", "zone"})
 _DISABLED = ("inert", "gm_only", "manual", "setting_only", "player_only")
 _NO_STOP: frozenset[str] = frozenset()
 _FRIENDLY_TARGETS = {"SELF", "ALLY_OR_SELF"}
@@ -139,7 +147,7 @@ def _condition_value(effect: dict[str, Any], target_kind: str, rule: dict[str, A
     # These are executable flags. Presentation-only pill_tone/effect_kind and
     # the prose _rule do not demonstrate an implemented combat benefit.
     harm = max((points for key, points in (("no_actions", 8), ("speed_zero", 4), ("no_reactions", 3),
-                ("no_dash", 1), ("no_teleport", 1), ("cant_hear", 1), ("no_cp_regain", 2),
+                ("no_dash", 1), ("no_teleport", 1), ("cant_hear", 1), ("no_cp_regain", 2), ("no_cp_spend", 4),
                 ("healing_halved", 2)) if rule.get(key) is True), default=0)
     benefit = 1 if rule.get("ignore_difficult") is True else 0
     # attacks_others_have is read from the base table only; arbitrary condition
@@ -208,6 +216,48 @@ def _mode_signature(effect: dict[str, Any], aimed: str, source_id: str | None) -
     recipient = _recipient(effect, aimed, defaults_to_target=harmful)
     # The executor applies all outgoing attack-roll wording to NEXT_ATTACK.
     return (recipient, incoming, preview["group"]) if recipient else None
+
+
+def effect_kinds(value: Any) -> set[str]:
+    """The type of every effect row, those inside a save, hit or condition branch included."""
+    if isinstance(value, (list, tuple)):
+        return set().union(*map(effect_kinds, value))
+    if not isinstance(value, dict) or value.get("deferred"):
+        return set()
+    return {value.get("type")}.union(*(effect_kinds(value.get(key)) for key in ("effects", "on_hit", "on_fail", "on_success")))
+
+
+DAMAGE_GATES = frozenset({"if_bloodied", "if_condition", "if_creature_kind", "if_marked"})
+
+
+def damage_against(action: Any, owner_id: str, target: Any) -> int:
+    """An ability's average damage to this one creature: a part that asks for a Construct, a mark, a condition or a
+    Bloodied target counts only where the creature is that."""
+    from .creature_types import matches
+    from .effect_eligibility import is_bloodied
+    from .typed_executor import _mark_names, bears_mark
+
+    def meets(gate: dict[str, Any]) -> bool:
+        if gate["type"] == "if_creature_kind":
+            return matches(target, gate["kinds"])
+        if gate["type"] == "if_marked":
+            return any(bears_mark(target, owner_id, name) for name in _mark_names(gate))
+        if gate["type"] == "if_condition":
+            return f"condition:typed.{gate['condition']}" in {row.condition_id for row in target.conditions.values()}
+        return is_bloodied(target)
+
+    parts = action.parameters.get("gated_damage") or ()
+    return int(action.parameters.get("expected_damage") or 0) - sum(amount for gate, amount in parts if not meets(gate))
+
+
+def lasting_worth(typed: dict[str, Any], costs: Any, damage: int = 0, *, economy: str = "action", target_kind: str = "") -> int:
+    """What an ability that leaves something behind is worth at least, less the damage it is already credited with.
+    What a creature must be willing to take is no use on an enemy."""
+    rows = [row for row in typed.get("effects") or () if not (target_kind == "HOSTILE_ENTITY" and row.get("type") == "choose_willing")]
+    if not typed.get("zone_spec") and not effect_kinds(rows) & LASTING_KINDS:
+        return 0
+    paid = LASTING_WORTH_PER_POINT * sum(int(cost) for _pool, cost in costs)
+    return max(0, LASTING_WORTH + int(paid * (ACTION_PREPARATION if economy == "action" else 1)) - int(damage or 0))
 
 
 def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "action",

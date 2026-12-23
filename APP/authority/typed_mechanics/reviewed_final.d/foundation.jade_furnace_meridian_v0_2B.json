@@ -38,7 +38,8 @@
    },
    "target": {
     "text": "Self resource"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.jade_furnace_meridian_v0_2B.furnace_vent_guard": {
    "text_sha256": "4c35b3f77de4bc1b225ee2673a81377083bfbd07b72882bf5200246fbc194a4f",
@@ -204,7 +205,7 @@
    "modifier": null,
    "effects": [],
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
     "trigger": "Always active after the Foundation is Refined."
@@ -223,30 +224,98 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.jade_furnace_meridian_v0_2B.banked_furnace_expenditure"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "on_event",
+        "event": "technique_paid",
+        "by": "self",
+        "scoped": true,
+        "least": 3,
+        "costs": [
+         {
+          "resource_id": "resource:foundation.furnace_heat",
+          "amount": 1
+         }
+        ],
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "flat": 2,
+          "evidence": "cp"
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "technique_paid",
+        "by": "self",
+        "scoped": true,
+        "least": 2,
+        "costs": [
+         {
+          "resource_id": "resource:foundation.furnace_heat",
+          "amount": 1
+         }
+        ],
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "flat": 1,
+          "evidence": "cp"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "foundation.jade_furnace_meridian_v0_2B.banked_furnace_expenditure": {
    "text_sha256": "22a0acdc7f6111c1771df5abd297b4046b24aa2b549ad4031f053ea055bff58a",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true,
+     "least": 2,
+     "costs": [
+      {
+       "resource_id": "resource:foundation.furnace_heat",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "evidence": "cp"
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "Before you pay CP for a Foundation-aligned technique, refinement, talisman, formation, medicine, purification, or body-as-cauldron method."
+    "trigger": null
    },
    "range": {
     "feet": 0,
     "kind": "self"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Furnace Heat"
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "amount": null,
@@ -256,14 +325,57 @@
    "target": {
     "text": "One qualifying CP expenditure"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "foundation.jade_furnace_meridian_v0_2B.jade_furnace_release": {
    "text_sha256": "40dc726c78e1c091214e470033d49ab3b055f41aba5a92d98361bbe4364d34ea",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "support",
+     "by": "self",
+     "scoped": true,
+     "paid": true,
+     "costs": [
+      {
+       "resource_id": "resource:foundation.furnace_heat",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "add_support",
+       "applies_to": "self",
+       "formula": "pb+key"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
+     "paid": true,
+     "costs": [
+      {
+       "resource_id": "resource:foundation.furnace_heat",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb+key",
+       "inherit_damage_type": true
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type"
    },
@@ -272,14 +384,7 @@
     "kind": "special",
     "text": "Technique range"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Furnace Heat"
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "amount": null,
@@ -288,7 +393,8 @@
    },
    "target": {
     "text": "One affected target or value"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.jade_furnace_meridian_v0_2B.perfected_jade_furnace_meridian_cycle": {
    "text_sha256": "c50a2a696d55b0dfc2de5109aa831e68cf4391665d3581d1b9124d121a3cde68",

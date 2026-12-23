@@ -265,7 +265,6 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
        "flat": 0,
        "formula": "none",
        "on": "",
@@ -278,7 +277,6 @@
        "on_fail": [
         {
          "count": 2,
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
          "name": "Heaven-Breaking Knuckle",
          "options": [
           {
@@ -291,7 +289,6 @@
              "direction": "away",
              "distance_ft": 15,
              "duration": "instant",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
              "flat": 0,
              "formula": "none",
              "on": "",
@@ -310,7 +307,6 @@
              "damage_types": [],
              "distance_ft": 0,
              "duration": "instant",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
              "flat": 0,
              "formula": "none",
              "on": "",
@@ -329,7 +325,6 @@
              "damage_types": [],
              "distance_ft": 0,
              "duration": "until_start_of_next_turn",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
              "flat": 0,
              "formula": "none",
              "on": "",
@@ -344,12 +339,24 @@
             {
              "amount": -2,
              "applies_to": "target",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
              "expires_on": "START_OF_SOURCE_NEXT_TURN",
              "type": "ac_bonus"
             }
            ],
            "label": "Reduce AC"
+          },
+          {
+           "label": "End a Ward, Barrier or Stance",
+           "effects": [
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "select": "beneficial",
+             "defensive_only": true,
+             "count": 1,
+             "source_cl_at_most_mine": true
+            }
+           ]
           }
          ],
          "result": "failed its Constitution saving throw",
@@ -359,7 +366,6 @@
        "on_success": [
         {
          "count": 1,
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
          "family": "heaven_breaking_knuckle",
          "options": [
           {
@@ -372,7 +378,6 @@
              "direction": "away",
              "distance_ft": 15,
              "duration": "instant",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
              "flat": 0,
              "formula": "none",
              "on": "",
@@ -391,7 +396,6 @@
              "damage_types": [],
              "distance_ft": 0,
              "duration": "instant",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
              "flat": 0,
              "formula": "none",
              "on": "",
@@ -410,7 +414,6 @@
              "damage_types": [],
              "distance_ft": 0,
              "duration": "until_start_of_next_turn",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
              "flat": 0,
              "formula": "none",
              "on": "",
@@ -421,7 +424,14 @@
            "label": "No Reactions"
           },
           {
-           "effects": [],
+           "effects": [
+            {
+             "amount": -2,
+             "applies_to": "target",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN",
+             "type": "ac_bonus"
+            }
+           ],
            "label": "Reduce AC"
           }
          ],
@@ -431,7 +441,6 @@
        "type": "save"
       }
      ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2918",
      "kind": "paid_hit",
      "options": [
       {
@@ -450,7 +459,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "edf15dcbb4b23d2c33bb032d09df3267d537089d7f88e697c6d86f6295c8fc46",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.adamant_thunderbolt_body.feature.thunder_runs_through_bone": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -498,16 +507,14 @@
       "count": 2,
       "sides": 10
      },
-     "formula": "con",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2907"
+     "formula": "key_ability_modifier"
     },
     {
      "type": "gain_resource",
      "applies_to": "self",
      "flat": 1,
      "resource_id": "resource:named.thunder_charge",
-     "only_if_zero": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2907"
+     "only_if_zero": true
     },
     {
      "type": "movement",
@@ -521,13 +528,11 @@
      "no_opportunity_attacks": true,
      "only_if_zero": true,
      "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2907"
+     "duration": "instant"
     },
     {
      "type": "path_unarmed_advantage",
-     "only_if_zero": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2907"
+     "only_if_zero": true
     }
    ],
    "provenance": {
@@ -553,10 +558,16 @@
     "text_sha256": "6dc8923bdb8ff21c9b5364f9e35685507e43b15629383d4b9bda9fdd308a1a65"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "reaction",
     "trigger": null,
     "requirement": "While wielding a Staff weapon",
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "range_ft": 5,
+     "includes_self": true,
+     "ranged_only": true
+    }
    },
    "header_economy": false,
    "cost": [
@@ -567,7 +578,7 @@
      }
     ]
    ],
-   "use_limit": null,
+   "use_limit": "once_per_round",
    "range": null,
    "area": null,
    "target": null,
@@ -576,7 +587,63 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "target",
+     "dice": {
+      "count": 2,
+      "sides": 10
+     },
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "disarmed"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "tianxia.subpath.body.bojutsu.feature.staff_of_one",
+     "to_zero": true,
+     "answers_own": true,
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Deflecting Staff",
+       "count": 1,
+       "options": [
+        {
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Half Cover for the protected creature",
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "target",
+           "flat": 2,
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -585,105 +652,8 @@
    "structure_source": "model_v2",
    "text_sha256": "6dc8923bdb8ff21c9b5364f9e35685507e43b15629383d4b9bda9fdd308a1a65",
    "modifier": null,
-   "options": [
-    {
-     "effects": [
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "special",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
-       "flat": 1,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "ac_bonus"
-      },
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "special",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
-       "flat": 0,
-       "formula": "none",
-       "on": "being Disarmed",
-       "origin": "model_v2",
-       "roll_target": null,
-       "type": "advantage"
-      },
-      {
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
-       "on": "Opportunity Attacks made with the Staff",
-       "origin": "parser",
-       "roll_target": null,
-       "type": "advantage"
-      }
-     ],
-     "label": "Deflect Projectile"
-    },
-    {
-     "effects": [
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 5,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_options",
-       "type": "movement"
-      },
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "special",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
-       "flat": 1,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "ac_bonus"
-      },
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "special",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
-       "flat": 0,
-       "formula": "none",
-       "on": "being Disarmed",
-       "origin": "model_v2",
-       "roll_target": null,
-       "type": "advantage"
-      },
-      {
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:631",
-       "on": "Opportunity Attacks made with the Staff",
-       "origin": "parser",
-       "roll_target": null,
-       "type": "advantage"
-      }
-     ],
-     "label": "Move 5 Feet"
-    }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "options": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.bojutsu.feature.flowing_spin": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -699,21 +669,13 @@
     "text_sha256": "5d77504364079f04498312ffeb826ebdf36198188be98ec4222c8f6010e8d998"
    },
    "activation": {
-    "economy": "bonus_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": "You took the Attack action and made at least one Staff attack during the turn.",
     "source": "printed_action_type"
    },
    "header_economy": true,
-   "cost": [
-    [
-     {
-      "resource": "stamina",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "range": null,
    "area": null,
@@ -723,7 +685,27 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "self",
+     "on": "any",
+     "own_turn": true,
+     "with": [
+      "staff"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "staff_in_motion",
+       "label": "Staff in motion",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -732,7 +714,41 @@
    "structure_source": "model_v2",
    "text_sha256": "5d77504364079f04498312ffeb826ebdf36198188be98ec4222c8f6010e8d998",
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Flowing Spin",
+     "state": "staff_in_motion",
+     "economy": "bonus_action",
+     "use_limit": "once_per_turn",
+     "cost": [
+      [
+       {
+        "resource": "stamina",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "strike_with": "weapon",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

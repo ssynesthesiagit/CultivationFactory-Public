@@ -82,6 +82,9 @@ BLOCK = "passive_trait"
 _FIELDS = {
     "forced_movement_reduction": frozenset({"kind", "distance_ft"}),
     "standing_cost": frozenset({"kind", "cost_ft"}),
+    "jump": frozenset({"kind", "standing_times"}),
+    "weapon_as_shield": frozenset({"kind"}),
+    "opportunity_reach": frozenset({"kind", "ft", "group"}),
     "effective_size": frozenset({"kind", "steps", "roles", "purposes"}),
     "grapple_escape_mode": frozenset({"kind", "mode", "checks", "saves"}),
     "movement_speed_grant": frozenset({"kind", "mode", "basis", "numerator", "denominator"}),
@@ -93,6 +96,8 @@ _FIELDS = {
         "climb_without_check", "climb_as_difficult_ground", "requires_owned_ids",
     }),
 }
+# "from_cl": the grant starts at this level; "hover_from_cl": from this level it also Hovers ("hover": settled when compiled).
+_OPTIONAL = {"movement_speed_grant": frozenset({"from_cl", "hover_from_cl", "hover"})}
 _ROLES = frozenset({"act", "resist"})
 _PURPOSES = frozenset({"forced", "shove", "grapple", "prone", "comparison", "brutal_shove", "overrun", "carrying", "wrestling"})
 _MODES = frozenset({"ADVANTAGE", "DISADVANTAGE"})
@@ -107,7 +112,7 @@ def _validated_trait(value: Any, feature_id: str) -> dict[str, Any]:
     kind = value.get("kind")
     if not isinstance(kind, str) or kind not in _FIELDS:
         raise ValueError(f"{prefix}: unsupported kind")
-    if set(value) != _FIELDS[kind]:
+    if set(value) - _OPTIONAL.get(kind, frozenset()) - {"self"} != _FIELDS[kind]:  # "self": a state of event_filters the creature must be in ("focused")
         raise ValueError(f"{prefix}: fields must be {', '.join(sorted(_FIELDS[kind]))}")
     if kind in {"forced_movement_reduction", "standing_cost", "effective_size"}:
         field = {"forced_movement_reduction": "distance_ft", "standing_cost": "cost_ft", "effective_size": "steps"}[kind]
@@ -150,8 +155,8 @@ def _validated_trait(value: Any, feature_id: str) -> dict[str, Any]:
                 or len(set(requires)) != len(requires)):
             raise ValueError(f"{prefix}: requires_owned_ids must be a list of distinct feature ids")
     if kind == "movement_speed_grant":
-        if value["mode"] != "climb" or value["basis"] != "walk":
-            raise ValueError(f"{prefix}: only walking-derived climb is supported")
+        if value["mode"] not in ("climb", "fly", "swim", "burrow") or value["basis"] != "walk":
+            raise ValueError(f"{prefix}: only a walking-derived movement mode is supported")
         if any(type(value[key]) is not int or value[key] <= 0 for key in ("numerator", "denominator")):
             raise ValueError(f"{prefix}: ratio must contain positive integers")
     if kind == "effective_size":
@@ -197,12 +202,17 @@ def _compile_passive_traits(passives: list[dict[str, Any]], info: dict[str, Any]
         traits = spec["passive_traits"]
         if not isinstance(traits, list):
             raise ValueError(f"Invalid passive traits for {feature_id}: expected a list")
-        seen: set[str] = set()
+        seen: set[tuple[str, str | None]] = set()
         for value in traits:
             trait = _validated_trait(value, feature_id)
-            if trait["kind"] in seen:
+            one = (trait["kind"], trait.get("self"), trait.get("mode"))
+            if one in seen:
                 raise ValueError(f"Invalid passive traits for {feature_id}: repeated kind {trait['kind']}")
-            seen.add(trait["kind"])
+            seen.add(one)
+            if trait.get("from_cl", 0) > info["numbers"]["cl"]:
+                continue
+            if "hover_from_cl" in trait:
+                trait = {**trait, "hover": trait["hover_from_cl"] <= info["numbers"]["cl"]}
             requires = trait.get("requires_owned_ids") or []
             if not set(requires).issubset(set(owned_ids)):
                 continue  # a prerequisite clause, checked once here from the owned set
@@ -230,12 +240,16 @@ def _trait_rows(engine: Any, actor: Any) -> Iterator[tuple[str, Any]]:
 
 def _traits(engine: Any, actor: Any, kind: str) -> Iterator[dict[str, Any]]:
     """Read retained passive rows and held-condition traits, never the current source map."""
+    from .event_filters import _in_state
+
     for feature_id, value in _trait_rows(engine, actor):
         if not isinstance(value, dict) or value.get("kind") != kind:
             continue
         # Bundle compilers may add display metadata such as name. Only the
         # documented trait config can affect a query; malformed rows are inert.
-        config = {key: value[key] for key in _FIELDS[kind] if key in value}
+        if value.get("self") and not _in_state(engine, actor, actor, value["self"]):
+            continue
+        config = {key: value[key] for key in _FIELDS[kind] | _OPTIONAL.get(kind, frozenset()) if key in value}
         try:
             yield {**_validated_trait(config, feature_id), "feature_id": feature_id}
         except ValueError:
@@ -284,16 +298,27 @@ def climb_capabilities(engine: Any, actor: Any) -> list[dict[str, Any]]:
 
 def movement_speed_grant(engine: Any, actor: Any) -> dict[str, int] | None:
     """Compose the strongest retained walking-derived climb grant."""
+    return max(speed_grants(engine, actor, ("climb",)), key=lambda row: row["climb_speed_ft"], default=None)
+
+
+def speed_grants(engine: Any, actor: Any, modes: tuple[str, ...]) -> list[dict[str, int]]:
+    """A "Fly Speed equal to your land Speed" and its like, for these ways of moving."""
     from .movement_speeds import land_speed_grant
 
-    grants = [land_speed_grant(engine, actor, row["mode"], row["numerator"], row["denominator"])
-              for row in _traits(engine, actor, "movement_speed_grant")]
-    return max(grants, key=lambda row: row["climb_speed_ft"], default=None)
+    return [{**land_speed_grant(engine, actor, row["mode"], row["numerator"], row["denominator"]),
+             **({"flight_hover": 1} if row.get("hover") else {})}
+            for row in _traits(engine, actor, "movement_speed_grant") if row["mode"] in modes]
 
 
 def forced_distance(engine: Any, mover: Any, source: Any, distance_ft: int) -> int | None:
-    """One standing reduction at every existing on_forced_movement checkpoint."""
+    """One standing change at every existing on_forced_movement checkpoint: the mover's traits, and what its conditions and
+    the areas it stands in say (rule ``forced_movement_ft``: -15 = moved 15 feet less, 5 = 5 feet farther), which leaves the
+    help of its own side alone (a free 5-foot step)."""
+    from .typed_executor import condition_rules
+
     reduction = sum(row["distance_ft"] for row in _traits(engine, mover, "forced_movement_reduction"))
+    if source is None or source.team_id != mover.team_id:
+        reduction -= sum(rule.get("forced_movement_ft") or 0 for rule in condition_rules(mover))
     return reduction or None
 
 

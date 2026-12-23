@@ -130,6 +130,7 @@ def _known_duration_kinds() -> set[str]:
     return (
         set(table.get("durations") or {})
         | set(table.get("duration_turns") or {})
+        | {"scene"}  # lasts the whole fight (factory_compiler)
         | {kind for kind, per_unit in rounds.items() if type(per_unit) is int}
         | set(rounds.get("lasts_the_fight") or ())
     )
@@ -172,6 +173,8 @@ def test_every_bible_duration_header_types_to_a_known_duration_kind():
         checked += 1
         printed = (header.group(1) or header.group(2)).strip().strip("*").strip()
         duration = row.get("duration")
+        if duration is None:
+            continue  # its parts or effects carry it
         kind = duration.get("kind") if isinstance(duration, dict) else duration
         if kind not in known:
             unknown.append(f"{mid}: printed {printed!r}, typed kind {kind!r}")

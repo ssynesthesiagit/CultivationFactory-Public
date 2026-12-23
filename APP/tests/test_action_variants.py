@@ -104,9 +104,9 @@ def test_prefight_options_carry_the_same_family_and_costs():
                                       "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#life_seal_reach"], cl=18), actor_id=OWNER)
     choices = [row for row in bundle["prefight"]["options"]
                if (row.get("variant") or {}).get("base_label") == "Borrowed Breath"]
-    assert len(choices) == 4
     assert len({row["variant"]["base_key"] for row in choices}) == 1
-    assert sorted(sum(cost for pool, cost in row["costs"] if pool == QI) for row in choices) == [0, 0, 1, 1]
+    # Plain and Life-Seal Reach; five conditions to remove and Greater Invigorate; Pulse Array Treatment, alone and with it.
+    assert sorted(sum(cost for pool, cost in row["costs"] if pool == QI) for row in choices) == [0, 0, 1, 1, 1, 1, 1, 1, 2, 3]
     catalog = {row["source_definition_id"]: row for row in bundle["action_catalog"]}
     for row in choices:
         assert row["variant"] == catalog[row["action_id"]]["variant"]

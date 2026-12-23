@@ -5,20 +5,56 @@
   "tianxia.talent.talismans.talisman_affinity_repeatable": {
    "text_sha256": "707f9466f5885b011ab3ac0920e0145338ed6a1c5db5fdec649d51fd614170cd",
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you craft a talisman from that family"
+    "trigger": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman"
+     ],
+     "pick": "healing",
+     "plus": "pb"
+    },
+    {
+     "of": [
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman"
+     ],
+     "pick": "ember",
+     "numbers": {
+      "attack_bonus": 1
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman"
+     ],
+     "pick": "binding",
+     "numbers": {
+      "save_dc": 1
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+     ],
+     "pick": "demon_subduing",
+     "numbers": {
+      "save_dc": 1
+     }
+    }
+   ]
   }
  }
 }

@@ -123,8 +123,6 @@ def technique_of(engine: Any, source_id: str) -> str:
     technique as the ability itself, so casting one again re-shapes it rather than holding a second."""
     action = (getattr(engine, "action_catalog", {}) or {}).get(source_id)
     parameters = (getattr(action, "parameters", None) or {}) if action is not None else {}
-    if parameters.get("meld_talent"):
-        return f"meld:{parameters['meld_talent']}"  # each Meld is its own technique (they all type as the Meld record)
     typed = parameters.get("typed") or {}
     return str(typed.get("option_of") or typed.get("source") or source_id)
 

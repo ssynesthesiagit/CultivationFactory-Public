@@ -23,7 +23,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:214",
    "origin": "reviewed"
   },
@@ -49,7 +49,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:215",
    "origin": "reviewed"
   },
@@ -59,7 +59,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -75,9 +76,67 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:92",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "AIR_BASE_GATHER_CURRENT"
+     ],
+     "options": [
+      {
+       "label": "Clear",
+       "area": {
+        "shape": "cube",
+        "size_ft": 10,
+        "size_ft_by_cl": [
+         [
+          1,
+          4,
+          10
+         ],
+         [
+          5,
+          9,
+          15
+         ],
+         [
+          10,
+          20,
+          20
+         ]
+        ]
+       },
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Air Current: Clear",
+         "distance_ft": 10,
+         "duration": "until_start_of_next_turn",
+         "profile": {
+          "counts_as": "air current"
+         }
+        },
+        {
+         "type": "end_areas",
+         "kinds": [
+          "smoke",
+          "poison",
+          "cloud",
+          "weather"
+         ],
+         "check": {
+          "name": "Air Check"
+         },
+         "until": "start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.air.clear_the_air_flowing_step#flowing_step": {
    "text_sha256": "85f180692c06ed373c26f8e1fa37e37691fedb412ab1217c890807a2b041dab4",
@@ -100,23 +159,65 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "walked_ft": 10,
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "free_feet",
+       "applies_to": "self",
+       "smooth": 5
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:93",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "AIR_BASE_GATHER_CURRENT"
+     ],
+     "zone": {
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "self",
+        "effects": [
+         {
+          "type": "free_feet",
+          "applies_to": "target",
+          "quiet": 5
+         }
+        ],
+        "per_round": true
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.air.gale_command_banner_storm_eye_stillness_domain_cl_10#gale_command_banner": {
    "text_sha256": "4709537495809809b54fe54d309fe72bf19e76f4c23e929b1cdfb1ea316f8586",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "button": true
    },
    "cost": [],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "self"
    },
    "area": null,
    "use_limit": null,
@@ -126,8 +227,14 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "anchor_area",
+     "area": "air current",
+     "applies_to": "self"
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:181",
    "origin": "reviewed"
   },
@@ -137,7 +244,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -152,8 +260,75 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "self": "inside cyclone prison",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Storm-Eye",
+       "distance_ft": 10,
+       "duration": "until_start_of_your_next_turn",
+       "centered_on_self": true,
+       "area": {
+        "shape": "emanation",
+        "size_ft": 10,
+        "centered_on_self": true
+       },
+       "inside": [
+        {
+         "id": "storm_eye",
+         "who": "ally",
+         "name": "Storm-Eye Stillness",
+         "reading": "Difficult terrain costs nothing extra, and your winds do not hinder shots.",
+         "rule": {
+          "ignore_difficult": true,
+          "clear_shot": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "self": "inside court of the four winds",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Storm-Eye",
+       "distance_ft": 10,
+       "duration": "until_start_of_your_next_turn",
+       "centered_on_self": true,
+       "area": {
+        "shape": "emanation",
+        "size_ft": 10,
+        "centered_on_self": true
+       },
+       "inside": [
+        {
+         "id": "storm_eye",
+         "who": "ally",
+         "name": "Storm-Eye Stillness",
+         "reading": "Difficult terrain costs nothing extra, and your winds do not hinder shots.",
+         "rule": {
+          "ignore_difficult": true,
+          "clear_shot": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:182",
    "origin": "reviewed"
   },
@@ -195,7 +370,7 @@
      }
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:79",
    "origin": "reviewed"
   },
@@ -205,25 +380,23 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:120",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.alchemy.batch_enhanced_refinement_refinement#enhanced_pill_effect": {
    "text_sha256": "d3fd908d319f66555b0c8fb8244e4c9eb76f9a03ad8bf1daa69e3eeba1dc5da4",
@@ -231,25 +404,23 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:121",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.alchemy.living_pill_spirit_grand_pill_hall_craft_engine_apex#living_pill_spirit": {
    "text_sha256": "92c0d436f71ea4ef9e13f2863bb0b95484299ff8f9da069c6acf1f1ccff470ea",
@@ -257,51 +428,47 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:157",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.alchemy.living_pill_spirit_grand_pill_hall_craft_engine_apex#grand_pill_hall": {
    "text_sha256": "479d229bd897ef73d1ad3c2485770461eb8dcdccbda7a57723c5cb234b31a9d0",
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:158",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal#ceaseless_ammunition": {
    "text_sha256": "f7b14f1b28ce46534967ed8cf9fa85437ab3479dbebc3f8c50903204910ff650",
@@ -309,7 +476,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "cost": [],
    "range": {
@@ -325,7 +495,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:92",
    "origin": "reviewed"
   },
@@ -335,7 +505,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "cost": [],
    "range": {
@@ -350,8 +523,21 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "effects": [
+      {
+       "type": "recover_weapon",
+       "within_ft": 90,
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:93",
    "origin": "reviewed"
   },
@@ -361,25 +547,82 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:75",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#beast_tamer"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "only_kind": {
+        "kinds": [
+         "aberration",
+         "celestial",
+         "construct",
+         "dragon",
+         "elemental",
+         "fey",
+         "fiend",
+         "giant",
+         "monstrosity",
+         "ooze",
+         "plant",
+         "undead"
+        ],
+        "instinct": true
+       },
+       "on_success": [
+        {
+         "type": "resist_ability",
+         "applies_to": "target",
+         "mode": "immune",
+         "name": "Beast Tamer",
+         "expires_on": "UNTIL_REMOVED"
+        }
+       ],
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "tamed",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "condition_data": {
+          "bar": {
+           "joins_side": true,
+           "fragile": "source_side"
+          },
+          "label": "Tamed: serves its tamer until the tamer or an ally of the tamer harms it"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer#wild_speaker": {
    "text_sha256": "9e02c8db561d215a7374fefad24b5bfabbf2ed41612a2f2c479d5b2252458ff9",
@@ -387,43 +630,33 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:76",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.beauty.heaven_cannot_look_away_thousand_faces_of_the_heart#heaven_cannot_look_away": {
    "text_sha256": "c02cdec9f6e6a5e04bddb95bd8e7c3d6d8b1c16bb7092744474822caef8e4ed5",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": null,
    "range": {
     "kind": "self",
     "feet": 0
@@ -437,38 +670,31 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:173",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "modifier": {
+    "targets": [
+     "Captive Audience",
+     "Face That Halts the Army",
+     "Domain of the Perfect Moment"
+    ],
+    "scope": "named",
+    "when": "failed_save",
+    "optional": true,
+    "extra_cp": 2,
+    "effects": [
+     {
+      "type": "exposed",
+      "benefits": "hidden",
+      "against": "you",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
   },
   "tianxia.talent.beauty.heaven_cannot_look_away_thousand_faces_of_the_heart#thousand_faces_of_the_heart": {
    "text_sha256": "426de9cc2e373133b189137da59883b9336a76f36390071175c1bb1200664b63",
-   "activation": {
-    "economy": "no_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
-   "area": null,
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:174",
-   "origin": "reviewed"
-  },
-  "tianxia.talent.berserker.extended_exertion_executioner_beat_down#extended_exertion": {
-   "text_sha256": "27e4f278b09a4d0b9fd7a796973bbb293d339cc22376347756c490f85821e3ae",
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -489,9 +715,107 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:79",
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:174",
    "origin": "reviewed"
+  },
+  "tianxia.talent.berserker.extended_exertion_executioner_beat_down#extended_exertion": {
+   "text_sha256": "27e4f278b09a4d0b9fd7a796973bbb293d339cc22376347756c490f85821e3ae",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
+   },
+   "cost": [],
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "effects": [
+    {
+     "type": "state",
+     "name": "extended_exertion",
+     "label": "Extended Exertion: your next Batter applies one Exertion more",
+     "applies_to": "self",
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "TAL_BERSERKER_BATTER"
+     ],
+     "limit": "once_per_turn",
+     "while": "extended_exertion",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Exertion",
+       "group": "Exertion",
+       "count": 1,
+       "result": "was hit",
+       "options": [],
+       "free": true
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:79",
+   "origin": "reviewed",
+   "answers": [
+    {
+     "name": "Extended Exertion",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When Batter hits",
+      "trigger_reading": {
+       "kind": "own_hit",
+       "where": {
+        "of": [
+         "TAL_BERSERKER_BATTER"
+        ],
+        "unless": "extended_exertion"
+       }
+      },
+      "modifies": null
+     },
+     "cost": [
+      [
+       {
+        "resource": "martial_focus",
+        "amount": 1
+       }
+      ]
+     ],
+     "free": true,
+     "use_limit": null,
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Exertion",
+       "group": "Exertion",
+       "count": 1,
+       "result": "was hit",
+       "options": [],
+       "free": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.berserker.extended_exertion_executioner_beat_down#advancing_carnage": {
    "text_sha256": "2da242a209166fb72a87f3c3338cd89f8851003fc10edf9cf060a43eac981a8e",
@@ -516,29 +840,66 @@
    "target": null,
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [],
-     "on_miss": [],
-     "origin": "model_v2"
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "state",
+       "name": "carnage_ready",
+       "label": "Advancing Carnage: 1 melee attack as a Bonus Action",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ],
+     "by": "self",
+     "critical": true,
+     "melee": true
+    },
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "effects": [
+      {
+       "type": "state",
+       "name": "carnage_ready",
+       "label": "Advancing Carnage: 1 melee attack as a Bonus Action",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ],
+     "by": "self",
+     "melee": true
     }
    ],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:82",
    "origin": "reviewed",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "Scoring a critical hit or dropping an enemy to 0 HP in melee",
-    "effects": []
-   }
+   "modifier": null,
+   "while_active": [
+    {
+     "state": "carnage_ready",
+     "name": "Advancing Carnage",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#ruinous_tread": {
    "text_sha256": "58cb152b3dcd721db6af19b6795ddeda802d3cb80db0690522cf5937c214b650",
@@ -655,10 +1016,11 @@
   "tianxia.talent.blacksmith.break_the_bad_nail_quench_against_the_grain#quench_against_the_grain": {
    "text_sha256": "5b6cc7e1d4d11add49f44a612874aaf1d25da6111a715f28e8f356f93ce7adcd",
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -674,7 +1036,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:109",
    "origin": "reviewed"
   },
@@ -684,9 +1046,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
-   "cost": [],
+   "cost": null,
    "range": {
     "kind": "self",
     "feet": 0
@@ -700,9 +1063,76 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:98",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "BLACKSMITH_BASE_SET_EDGE"
+     ],
+     "options": [
+      {
+       "label": "Until your next turn",
+       "effects": []
+      },
+      {
+       "label": "Forge-Fitted Weapon (1 minute)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "applies_to": "target",
+           "roll": "attack",
+           "amount": 1,
+           "consume": "until_expiry",
+           "duration": "one_minute",
+           "max_cl": 10
+          },
+          {
+           "type": "roll_modifier",
+           "applies_to": "target",
+           "roll": "attack",
+           "amount": 2,
+           "consume": "until_expiry",
+           "duration": "one_minute",
+           "min_cl": 11
+          },
+          {
+           "type": "roll_modifier",
+           "applies_to": "target",
+           "roll": "damage",
+           "amount": 1,
+           "consume": "until_expiry",
+           "duration": "one_minute",
+           "max_cl": 10
+          },
+          {
+           "type": "roll_modifier",
+           "applies_to": "target",
+           "roll": "damage",
+           "amount": 2,
+           "consume": "until_expiry",
+           "duration": "one_minute",
+           "min_cl": 11
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.blacksmith.forge_fitted_weapon_forge_fitted_armor_temper#forge_fitted_armor": {
    "text_sha256": "7d687608a6fa2d9b5f03782a08d66ba67d09012b8edc2fc6204ded6846624fd8",
@@ -710,9 +1140,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
-   "cost": [],
+   "cost": null,
    "range": {
     "kind": "self",
     "feet": 0
@@ -726,9 +1157,75 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:99",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "BLACKSMITH_BASE_FIT_ARMOR"
+     ],
+     "options": [
+      {
+       "label": "Until your next turn",
+       "effects": []
+      },
+      {
+       "label": "Forge-Fitted Armor (1 minute)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": 1,
+         "duration": "one_minute",
+         "max_cl": 10
+        },
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": 2,
+         "duration": "one_minute",
+         "min_cl": 11
+        },
+        {
+         "type": "damage_reduction",
+         "applies_to": "target",
+         "formula": "pb",
+         "once_per_round": true,
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "saves against Prone",
+         "roll_target": {
+          "kind": "save",
+          "next": false,
+          "against": [
+           "prone"
+          ],
+          "abilities": []
+         },
+         "duration": "one_minute"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.blacksmith.furnace_discipline_two_beat_temper#furnace_discipline": {
    "text_sha256": "ed70f36bf8bded72fd0d86d84312e2e5813ce0e4525a2bb488eca07afbb0d903",
@@ -736,7 +1233,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -752,35 +1250,95 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:103",
    "origin": "reviewed"
   },
   "tianxia.talent.blacksmith.furnace_discipline_two_beat_temper#two_beat_temper": {
    "text_sha256": "de3077b3254e1db483c831820b3cf0c2373eeb7974b55cdce2ee60af8943ce27",
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
    "cost": [],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "touch",
+    "feet": 5
    },
    "area": null,
-   "use_limit": null,
+   "use_limit": "once_per_scene",
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "target": {
+    "kind": "any_creature"
+   },
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Forge Mark",
+     "applies_to": "target",
+     "stacking": "PB",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "mark",
+     "mark": "Forge Mark",
+     "applies_to": "target",
+     "stacking": "PB",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:104",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "BLACKSMITH_BASE_HAMMER_THE_MARK"
+     ],
+     "options": [
+      {
+       "label": "1 Forge Mark",
+       "effects": []
+      },
+      {
+       "label": "2 Forge Marks",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Forge Mark",
+         "applies_to": "target",
+         "stacking": "PB",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.blacksmith.quench_the_army_s_edge_birth_of_the_item_spirit_ten_thousand_temper_armory#quench_the_army_s_edge": {
    "text_sha256": "48affcae4fb669f52b56789fe42f36ea7a9c88e5134fcc8d095e4a2930c39b4a",
@@ -788,7 +1346,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -803,36 +1362,542 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Forge Mark",
+       "applies_to": "target",
+       "stacking": "PB",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ],
+     "by": "team",
+     "to": "actor",
+     "while": "bell_hammer"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Forge Mark",
+       "applies_to": "target",
+       "stacking": "PB",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ],
+     "by": "team",
+     "critical": true,
+     "to": "actor",
+     "while": "bell_hammer"
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:170",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.blacksmith.furnace_court_of_the_thousandfold_temper_domain"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "on_event",
+        "event": "own_turn_start",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "count": 2,
+          "who": "any",
+          "in_my_zone": true,
+          "sight": false,
+          "prefer": "all",
+          "range_ft": 30,
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Forge Mark",
+            "applies_to": "target",
+            "stacking": "PB",
+            "duration": {
+             "kind": "minutes",
+             "amount": 1
+            }
+           }
+          ]
+         }
+        ],
+        "by": "self",
+        "while": "furnace_court"
+       }
+      ],
+      "options": [
+       {
+        "label": "Thousand Spear",
+        "effects": [
+         {
+          "type": "state",
+          "name": "furnace_court",
+          "label": "Furnace Court",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 30,
+          "duration": "one_minute",
+          "follows_owner": true,
+          "triggers": [
+           {
+            "on": [
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "if_marked",
+              "mark": "Forge Mark",
+              "applies_to": "target",
+              "effects": [
+               {
+                "type": "save",
+                "ability": "con",
+                "dc": "technique_save_dc",
+                "applies_to": "target",
+                "on_fail": [
+                 {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                   "count": 3,
+                   "sides": 8
+                  },
+                  "damage_types": [
+                   "fire",
+                   "force"
+                  ]
+                 }
+                ],
+                "on_success": [
+                 {
+                  "type": "half_damage"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "inside": [
+           {
+            "id": "furnace_court",
+            "who": "ally",
+            "is": "marked",
+            "name": "Furnace Court: marked arms",
+            "rule": {
+             "rolls": [
+              {
+               "roll": "damage",
+               "amount": "1d8",
+               "scope": {
+                "weapon": true
+               },
+               "once_per_turn": "furnace_court"
+              }
+             ],
+             "damage_resistance_rules": [
+              {
+               "kind": "reduction",
+               "amount": "pb",
+               "damage_types": [
+                "BLUDGEONING",
+                "PIERCING",
+                "SLASHING",
+                "FIRE"
+               ],
+               "once_per_round": true
+              }
+             ]
+            }
+           },
+           {
+            "id": "thousand_spear",
+            "who": "ally",
+            "name": "Thousand Spear",
+            "rule": {
+             "rolls": [
+              {
+               "roll": "damage",
+               "amount": "2d6",
+               "scope": {
+                "weapon": true
+               },
+               "once_per_turn": "thousand_spear"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Iron Shirt",
+        "effects": [
+         {
+          "type": "state",
+          "name": "furnace_court",
+          "label": "Furnace Court",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 30,
+          "duration": "one_minute",
+          "follows_owner": true,
+          "triggers": [
+           {
+            "on": [
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "if_marked",
+              "mark": "Forge Mark",
+              "applies_to": "target",
+              "effects": [
+               {
+                "type": "save",
+                "ability": "con",
+                "dc": "technique_save_dc",
+                "applies_to": "target",
+                "on_fail": [
+                 {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                   "count": 3,
+                   "sides": 8
+                  },
+                  "damage_types": [
+                   "fire",
+                   "force"
+                  ]
+                 }
+                ],
+                "on_success": [
+                 {
+                  "type": "half_damage"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "on": [
+             "start"
+            ],
+            "who": "ally",
+            "effects": [
+             {
+              "type": "damage_reduction",
+              "applies_to": "target",
+              "amount": "1d10",
+              "formula": "key_ability_modifier",
+              "next": true,
+              "duration": "until_start_of_next_turn"
+             }
+            ]
+           }
+          ],
+          "inside": [
+           {
+            "id": "furnace_court",
+            "who": "ally",
+            "is": "marked",
+            "name": "Furnace Court: marked arms",
+            "rule": {
+             "rolls": [
+              {
+               "roll": "damage",
+               "amount": "1d8",
+               "scope": {
+                "weapon": true
+               },
+               "once_per_turn": "furnace_court"
+              }
+             ],
+             "damage_resistance_rules": [
+              {
+               "kind": "reduction",
+               "amount": "pb",
+               "damage_types": [
+                "BLUDGEONING",
+                "PIERCING",
+                "SLASHING",
+                "FIRE"
+               ],
+               "once_per_round": true
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Bell-Hammer",
+        "effects": [
+         {
+          "type": "state",
+          "name": "bell_hammer",
+          "label": "Bell-Hammer",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         },
+         {
+          "type": "state",
+          "name": "furnace_court",
+          "label": "Furnace Court",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 30,
+          "duration": "one_minute",
+          "follows_owner": true,
+          "triggers": [
+           {
+            "on": [
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "if_marked",
+              "mark": "Forge Mark",
+              "applies_to": "target",
+              "effects": [
+               {
+                "type": "save",
+                "ability": "con",
+                "dc": "technique_save_dc",
+                "applies_to": "target",
+                "on_fail": [
+                 {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                   "count": 3,
+                   "sides": 8
+                  },
+                  "damage_types": [
+                   "fire",
+                   "force"
+                  ]
+                 }
+                ],
+                "on_success": [
+                 {
+                  "type": "half_damage"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "inside": [
+           {
+            "id": "furnace_court",
+            "who": "ally",
+            "is": "marked",
+            "name": "Furnace Court: marked arms",
+            "rule": {
+             "rolls": [
+              {
+               "roll": "damage",
+               "amount": "1d8",
+               "scope": {
+                "weapon": true
+               },
+               "once_per_turn": "furnace_court"
+              }
+             ],
+             "damage_resistance_rules": [
+              {
+               "kind": "reduction",
+               "amount": "pb",
+               "damage_types": [
+                "BLUDGEONING",
+                "PIERCING",
+                "SLASHING",
+                "FIRE"
+               ],
+               "once_per_round": true
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Clean Tool",
+        "effects": [
+         {
+          "type": "state",
+          "name": "furnace_court",
+          "label": "Furnace Court",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 30,
+          "duration": "one_minute",
+          "follows_owner": true,
+          "triggers": [
+           {
+            "on": [
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "if_marked",
+              "mark": "Forge Mark",
+              "applies_to": "target",
+              "effects": [
+               {
+                "type": "save",
+                "ability": "con",
+                "dc": "technique_save_dc",
+                "applies_to": "target",
+                "on_fail": [
+                 {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                   "count": 3,
+                   "sides": 8
+                  },
+                  "damage_types": [
+                   "fire",
+                   "force"
+                  ]
+                 }
+                ],
+                "on_success": [
+                 {
+                  "type": "half_damage"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "inside": [
+           {
+            "id": "furnace_court",
+            "who": "ally",
+            "is": "marked",
+            "name": "Furnace Court: marked arms",
+            "rule": {
+             "rolls": [
+              {
+               "roll": "damage",
+               "amount": "1d8",
+               "scope": {
+                "weapon": true
+               },
+               "once_per_turn": "furnace_court"
+              }
+             ],
+             "damage_resistance_rules": [
+              {
+               "kind": "reduction",
+               "amount": "pb",
+               "damage_types": [
+                "BLUDGEONING",
+                "PIERCING",
+                "SLASHING",
+                "FIRE"
+               ],
+               "once_per_round": true
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.blacksmith.quench_the_army_s_edge_birth_of_the_item_spirit_ten_thousand_temper_armory#birth_of_the_item_spirit": {
    "text_sha256": "ae0e8b660842d14c1ee8bab10809222ab4be5815201853f05a1dcc86f9231b9c",
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:171",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.blacksmith.quench_the_army_s_edge_birth_of_the_item_spirit_ten_thousand_temper_armory#ten_thousand_temper_armory": {
    "text_sha256": "dea884cb4906da3c5e1141b3b841db65f329238682d8187f50271ad62a8f9af5",
@@ -840,25 +1905,23 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:172",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger#spirit_listening_tap": {
    "text_sha256": "e607ca82845e6e522006d33c2fe9d9cddca1da22f7d085c7d98c99e5a5207cf9",
@@ -866,51 +1929,47 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:117",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger#weapon_birth_preparation": {
    "text_sha256": "1fe3e0a014a3f6e6ad65ab31ae319996ec5ffb27b52133430cbd973eb90adf0f",
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:118",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger#sect_armorer_s_ledger": {
    "text_sha256": "db3365babda3bf221af5bc2fc34386b0fc49befeb98ab6201897bc6f14b80a45",
@@ -918,7 +1977,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -933,8 +1993,47 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Forge Mark",
+       "applies_to": "self",
+       "stacking": "PB",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "ally",
+       "choose": false,
+       "sight": false,
+       "range_from_user": false,
+       "exclude_self": true,
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Forge Mark",
+         "applies_to": "target",
+         "stacking": "PB",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        }
+       ]
+      }
+     ],
+     "by": "self"
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:119",
    "origin": "reviewed"
   },
@@ -969,6 +2068,13 @@
    "target": null,
    "effects": [
     {
+     "type": "spend_mark",
+     "mark": "Forge Mark",
+     "applies_to": "self",
+     "within_ft": 5,
+     "count": 1
+    },
+    {
      "type": "object_damage",
      "dice": {
       "count": 7,
@@ -976,8 +2082,7 @@
      },
      "damage_types": [
       "force"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:144"
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -987,36 +2092,26 @@
   "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#ring_test_the_artifact": {
    "text_sha256": "687fb45b354a1bff1e338ff2128de460efb28f9daf869248290f8a8639ab3db6",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:147",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#dragon_bellows_method": {
    "text_sha256": "9af42246ee2f443806ee486ff57cb5b10883d297ebe1ae0f90863557af523dfa",
@@ -1024,7 +2119,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -1039,10 +2135,56 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "fire"
+       ],
+       "min_cl": 12
+      }
+     ],
+     "by": "self",
+     "of": [
+      "BLACKSMITH_BASE_FORGE_STRIKE"
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:148",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "BLACKSMITH_BASE_SET_EDGE"
+     ],
+     "from_cl": 12,
+     "effects": [
+      {
+       "type": "chosen_weapon",
+       "effects": [
+        {
+         "type": "roll_modifier",
+         "applies_to": "target",
+         "roll": "damage",
+         "amount": "2d8",
+         "consume": "next",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#anvil_remembers_the_disciple": {
    "text_sha256": "72601999e52652be3307e2dcd6409f24e87558a07dafbe810d57cff2fb476c0a",
@@ -1050,7 +2192,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -1066,7 +2209,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:149",
    "origin": "reviewed"
   },
@@ -1088,8 +2231,7 @@
     ]
    ],
    "range": {
-    "kind": "feet",
-    "feet": 60
+    "kind": "self"
    },
    "area": null,
    "use_limit": null,
@@ -1099,8 +2241,62 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "state",
+     "name": "shared_veins",
+     "applies_to": "self",
+     "duration": {
+      "kind": "hours",
+      "amount": 8
+     },
+     "label": "Shared Veins"
+    },
+    {
+     "type": "extra_targets",
+     "count": "pb",
+     "who": "ally",
+     "range_ft": 60,
+     "exclude_self": true,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Shared Veins",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "on": "ally",
+     "subject": "marked shared veins",
+     "limit": "once_per_round",
+     "while": "shared_veins",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "ally",
+       "exclude_first": true,
+       "exclude_self": true,
+       "bearing_mark": "Shared Veins",
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:98",
    "origin": "reviewed"
   },
@@ -1134,7 +2330,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:99",
    "origin": "reviewed"
   },
@@ -1160,7 +2356,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:76",
    "origin": "reviewed"
   },
@@ -1186,7 +2382,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:102",
    "origin": "reviewed"
   },
@@ -1220,7 +2416,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:124",
    "origin": "reviewed"
   },
@@ -1281,7 +2477,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:107",
    "origin": "reviewed",
    "free": true
@@ -1292,7 +2488,9 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "range": {
@@ -1307,8 +2505,37 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.destruction"
+     ],
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "target",
+       "zone_spec": {
+        "name": "Hazardous Rubble",
+        "shape": "square",
+        "size_ft": 5,
+        "center": "impact",
+        "difficult": true,
+        "triggers": [],
+        "duration": {
+         "kind": "scene"
+        },
+        "visual": {
+         "material": "rubble"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:107",
    "origin": "reviewed"
   },
@@ -1334,7 +2561,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:140",
    "origin": "reviewed"
   },
@@ -1360,7 +2587,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:141",
    "origin": "reviewed"
   },
@@ -1388,7 +2615,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:105",
    "origin": "reviewed",
    "upgrades": [
@@ -1410,6 +2637,11 @@
           "duration": {
            "kind": "until_start_of_your_next_turn"
           }
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
          }
         ]
        },
@@ -1436,6 +2668,39 @@
         ],
         "label": "Reeling Step",
         "no_oa_from_target": true
+       },
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 20,
+        "range_ft": 5,
+        "exclude_first": true,
+        "allow_decline": true,
+        "choice_name": "whose spaces you passed",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "mark",
+            "mark": "Off-Rhythm",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           },
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ],
+          "on_success": []
+         }
+        ]
        }
       ]
      }
@@ -1528,7 +2793,8 @@
     "requirement": null,
     "source": "printed_action_type",
     "modifies": null,
-    "trigger_reading": null
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "range": {
@@ -1544,7 +2810,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:138",
    "origin": "reviewed"
   },
@@ -1554,7 +2820,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "cost": [],
    "range": {
@@ -1570,7 +2839,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:139",
    "origin": "reviewed"
   },
@@ -1616,7 +2885,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:140",
    "origin": "reviewed"
   },
@@ -1624,14 +2893,22 @@
    "text_sha256": "618d9f0f22e87a0c440a11eabffb9e29a091a6803a8fe09af5ea5d25406c4ca1",
    "activation": {
     "economy": "reaction",
-    "trigger": null,
+    "trigger": "You start falling",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_events": [
+     {
+      "kind": "starts_falling",
+      "includes_self": true,
+      "range_ft": 0
+     }
+    ]
    },
    "cost": [],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "feet",
+    "feet": 5
    },
    "area": null,
    "use_limit": null,
@@ -1641,8 +2918,47 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "soft_fall",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "condition_data": {
+      "label": "Falling Upward: no falling damage",
+      "fall_damage_immune": true,
+      "fall_lands_upright": true
+     }
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": "half_speed"
+    },
+    {
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": 1,
+     "range_ft": 5,
+     "allow_decline": true,
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "unarmed",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        }
+       ],
+       "on_miss": [],
+       "strike_with": "unarmed"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:141",
    "origin": "reviewed"
   },
@@ -1650,9 +2966,29 @@
    "text_sha256": "37ab5341340bfeb47e1eea08f6c13d1fd88883d50b7410127d3db1d95cb51516",
    "activation": {
     "economy": "reaction",
-    "trigger": "Foe moves 30+ ft, Dashes, teleports, or crosses 3+ Foundations",
+    "trigger": "When an enemy moves 30 feet or takes the Dash action",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "moved",
+      "at_step": true,
+      "min_move_ft": 30,
+      "range_ft": 120
+     },
+     {
+      "kind": "creature_acted",
+      "range_ft": 120,
+      "where": {
+       "of": [
+        "system:combat.dash"
+       ]
+      }
+     }
+    ]
    },
    "cost": [
     [
@@ -1680,39 +3016,50 @@
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
-       "type": "condition",
+       "type": "damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "prone",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:133",
-       "origin": "model_v2"
+       "dice": {
+        "count": 8,
+        "sides": 10
+       },
+       "damage_types": [
+        "bludgeoning",
+        "force"
+       ]
       },
       {
        "type": "speed",
        "applies_to": "target",
        "becomes": 0,
        "duration": "until_end_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:133"
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      },
+      {
+       "type": "condition",
+       "condition": "prone",
+       "applies_to": "target"
+      },
+      {
+       "type": "exhaustion",
+       "applies_to": "target",
+       "amount": 1
       }
      ],
      "on_success": [
+      {
+       "type": "half_damage"
+      },
       {
        "type": "speed",
        "applies_to": "target",
        "halved": true,
        "duration": "until_end_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:133"
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
       }
-     ],
-     "origin": "model_v2"
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -1860,7 +3207,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:110",
    "origin": "reviewed"
   },
@@ -1886,7 +3233,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:135",
    "origin": "reviewed"
   },
@@ -1912,7 +3259,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:136",
    "origin": "reviewed"
   },
@@ -1938,7 +3285,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:137",
    "origin": "reviewed"
   },
@@ -1964,7 +3311,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:110",
    "origin": "reviewed"
   },
@@ -1974,7 +3321,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -1990,9 +3340,40 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:89",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.glass.contact_pane_action_touch_conc_1_min_1_cp"
+     ],
+     "set": {
+      "area": {
+       "shape": "cube",
+       "size_ft": 5,
+       "blocks_by_cl": [
+        [
+         1,
+         9,
+         2
+        ],
+        [
+         10,
+         14,
+         3
+        ],
+        [
+         15,
+         20,
+         4
+        ]
+       ],
+       "placed": true
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.glass.projected_panes_mobility_study#hidden_crack_study": {
    "text_sha256": "2ec83f710146954f38a479005eb997338e737d3858149e745400d5fc61218671",
@@ -2016,7 +3397,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:89",
    "origin": "reviewed"
   },
@@ -2107,9 +3488,25 @@
      "applies_to": "self",
      "distance_ft": 1000,
      "where": "beside_ally"
+    },
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": "pb",
+     "range_ft": 1000,
+     "allow_decline": true,
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "distance_ft": 1000,
+       "beside_user": true
+      }
+     ],
+     "choice_name": "who came with you, touching you"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:121",
    "origin": "reviewed"
   },
@@ -2197,28 +3594,26 @@
   "tianxia.talent.harvesting_gathering.field_stewardship_expeditions#medicine_mountain_map": {
    "text_sha256": "101bfadeb643131f05bbc494c06887c71a823a11f780b022d52da52cd5afe022",
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:81",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.harvesting_gathering.field_stewardship_expeditions#living_source_courtesy": {
    "text_sha256": "1a472db8186fb56a863d124a01af2f7be238b35fe14cee75245d0bc417524892",
@@ -2226,25 +3621,23 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:82",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#avalanche_writing": {
    "text_sha256": "aeda8ee986205bf95b7e6000dadbfbb33a5c0d8fadf827b0d8b610534f001b1b",
@@ -2261,7 +3654,23 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "trigger_reading": [
+     {
+      "kind": "condition_gained",
+      "range_ft": 60,
+      "where": {
+       "against": [
+        "prone"
+       ],
+       "on": "enemy"
+      }
+     },
+     {
+      "kind": "forced_moved",
+      "range_ft": 60
+     }
+    ]
    },
    "cost": [
     [
@@ -2284,8 +3693,53 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "target",
+     "zone_spec": {
+      "name": "Frost Lattice",
+      "shape": "cube",
+      "size_ft": 5,
+      "center": "impact",
+      "placed": true,
+      "duration": {
+       "kind": "rounds",
+       "amount": 2
+      },
+      "triggers": [
+       {
+        "id": "lattice",
+        "name": "Frost Lattice",
+        "on": [
+         "enter"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Fracture Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          }
+         }
+        ],
+        "all_areas": true
+       }
+      ],
+      "profile": {
+       "counts_as": "frost lattice"
+      },
+      "visual": {
+       "material": "ice"
+      },
+      "apart": 1,
+      "blocks": "pb"
+     }
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:74",
    "origin": "reviewed"
   },
@@ -2295,7 +3749,15 @@
     "economy": "reaction",
     "trigger": "A creature you can see takes damage while standing on one of your Lattice Spaces",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 120,
+     "where": {
+      "subject": "inside frost lattice"
+     }
+    }
    },
    "cost": [
     [
@@ -2307,8 +3769,8 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "feet",
+    "feet": 120
    },
    "area": null,
    "use_limit": null,
@@ -2322,19 +3784,60 @@
     {
      "type": "damage_modifier",
      "applies_to": "target",
-     "flat": 0,
      "formula": "pb+key",
-     "damage_types": [],
-     "ability": "key_ability_modifier",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:75",
-     "origin": "model_v2"
+     "stance": "helpful"
+    },
+    {
+     "type": "end_space",
+     "applies_to": "target",
+     "area": "frost lattice",
+     "stance": "helpful"
+    },
+    {
+     "type": "zone",
+     "applies_to": "target",
+     "zone_spec": {
+      "name": "Charged Frost Lattice",
+      "shape": "cube",
+      "size_ft": 5,
+      "center": "impact",
+      "placed": true,
+      "duration": {
+       "kind": "rounds",
+       "amount": 10
+      },
+      "triggers": [
+       {
+        "id": "lattice",
+        "name": "Frost Lattice",
+        "on": [
+         "enter"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Fracture Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          }
+         }
+        ],
+        "all_areas": true
+       }
+      ],
+      "profile": {
+       "counts_as": "frost lattice"
+      },
+      "visual": {
+       "material": "ice"
+      }
+     },
+     "stance": "helpful"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:75",
    "origin": "reviewed"
   },
@@ -2368,7 +3871,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:76",
    "origin": "reviewed"
   },
@@ -2436,7 +3939,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:95",
    "origin": "reviewed"
   },
@@ -2470,7 +3973,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:99",
    "origin": "reviewed"
   },
@@ -2504,7 +4007,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:100",
    "origin": "reviewed"
   },
@@ -2538,7 +4041,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:101",
    "origin": "reviewed",
    "options": [
@@ -2559,6 +4062,10 @@
          "count": "all",
          "conditions": [
           "invisible"
+         ],
+         "kinds": [
+          "illusion",
+          "transformation"
          ]
         }
        ]
@@ -2582,6 +4089,10 @@
          "count": "all",
          "conditions": [
           "invisible"
+         ],
+         "kinds": [
+          "illusion",
+          "transformation"
          ]
         },
         {
@@ -2623,7 +4134,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:75",
    "origin": "reviewed"
   },
@@ -2649,7 +4160,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:75",
    "origin": "reviewed"
   },
@@ -2717,7 +4228,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:76",
    "origin": "reviewed"
   },
@@ -2751,7 +4262,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:97",
    "origin": "reviewed"
   },
@@ -2773,8 +4284,8 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "touch",
+    "feet": 5
    },
    "area": null,
    "use_limit": null,
@@ -2783,9 +4294,41 @@
     "amount": 24,
     "concentration": false
    },
-   "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "target": {
+    "kind": "self",
+    "text": "You and your willing allies"
+   },
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Red Thread",
+     "applies_to": "self",
+     "duration": {
+      "kind": "hours",
+      "amount": 24
+     }
+    },
+    {
+     "type": "extra_targets",
+     "count": "any",
+     "who": "ally",
+     "exclude_self": true,
+     "range_ft": 60,
+     "prefer": "allies",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Red Thread",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 24
+       }
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:97",
    "origin": "reviewed"
   },
@@ -2811,7 +4354,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:106",
    "origin": "reviewed"
   },
@@ -2837,7 +4380,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:107",
    "origin": "reviewed"
   },
@@ -2873,8 +4416,7 @@
    "effects": [
     {
      "type": "state",
-     "name": "solar_radiance_form",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:89"
+     "name": "solar_radiance_form"
     },
     {
      "type": "resistance",
@@ -2884,11 +4426,85 @@
       "fire",
       "necrotic"
      ]
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "duration": "concentration"
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 45,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "RADIANCE_BASE_STRIKE"
+     ],
+     "while": "solar_radiance_form",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "damage_types": [
+        "radiant"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "enemy",
+     "on": "self",
+     "melee": true,
+     "by_within_ft": 10,
+     "to": "actor",
+     "while": "solar_radiance_form",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 6
+       }
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:89",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "RADIANCE_BASE_STRIKE"
+     ],
+     "while": "solar_radiance_form",
+     "strike": {
+      "targets": 2,
+      "within_ft": 15
+     }
+    }
+   ]
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#halo_of_the_merciful_sovereign": {
    "text_sha256": "81740388df7071ca671e4dbdb9ccf6b47b79896b15f3aa1ef4d4b6b69784594e",
@@ -2921,14 +4537,19 @@
    "target": null,
    "effects": [
     {
-     "type": "condition",
-     "condition": "merciful_halo",
+     "type": "ac_bonus",
      "applies_to": "target",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:91"
+     "flat": 2,
+     "duration": "concentration"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "flat": 25,
+     "duration": "concentration"
     }
    ],
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:91",
    "origin": "reviewed"
   },
@@ -3101,6 +4722,32 @@
       }
      ],
      "applies_to": "creatures_in_area"
+    },
+    {
+     "type": "if_target_state",
+     "states": [
+      "transformation"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "any",
+         "count": "all",
+         "conditions": [],
+         "kinds": [
+          "transformation"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -3128,36 +4775,58 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "by": "self",
+     "on": "enemy",
+     "kinds": [
+      "unclean"
+     ],
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "resource": "cp",
+       "amount": 2,
+       "applies_to": "self"
+      },
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:96",
    "origin": "reviewed"
   },
   "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#elder_s_mandate": {
    "text_sha256": "8a540cc1cf65eeb12cdfd3dc112d3622036b818d1539b664476ad675f6979926",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:93",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#found_a_branch_hall": {
    "text_sha256": "c07dad2506a82ee688c0c348b3c044759c57ba9f7b733ddaa862144734f6ce6b",
@@ -3165,155 +4834,143 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:94",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#ancestral_writ": {
    "text_sha256": "5dedadd3e08b44c86ef3fe2e716d1be35c58ff5544c0672ea956b1dbcbcd4f3e",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:95",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#ten_thousand_disciples_ledger": {
    "text_sha256": "30bccc19c177cebb43e0ed2f9ab3542fe61ea7cf670b1ec9759b1ce0342bfbf2",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:96",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#secret_realm_charter": {
    "text_sha256": "846dd9c49e28d9fd9cb4bbb3b2de6fd91c8b0d7736e88c106d15a6f37b55e971",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:97",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#open_the_grand_archive": {
    "text_sha256": "1b91319f6860f1d062164f5a4967ce522fb60ff4b34239901991ab1e7111da98",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:98",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#preserve_the_lineage": {
    "text_sha256": "8f80f7cf96a11f3b9751ec23dc982e972a418783951a1f9b5a39208750acd3e3",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:99",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#soundwalk_step": {
    "text_sha256": "c35ff8829f3621520fe19a75db9d9ac638f9d7a138c4ab23dec6eb21d9576724",
@@ -3360,7 +5017,7 @@
      "origin": "model_v2"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:68",
    "origin": "reviewed"
   },
@@ -3438,11 +5095,12 @@
      "conditions": [
       "charmed",
       "frightened",
-      "deafened"
+      "deafened",
+      "confused",
+      "possessed"
      ],
      "count": "pb",
-     "choose_targets": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:70"
+     "choose_targets": true
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -3491,11 +5149,28 @@
        "duration": "until_end_of_next_turn"
       }
      ],
-     "on_success": [],
+     "on_success": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "check",
+        "next": true,
+        "checks": [
+         "Performance",
+         "Persuasion",
+         "Intimidation",
+         "Deception"
+        ]
+       },
+       "on": "its next vocal check",
+       "duration": "one_minute"
+      }
+     ],
      "origin": "model_v2"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:71",
    "origin": "reviewed"
   },
@@ -3705,7 +5380,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:73",
    "origin": "reviewed"
   },
@@ -3731,7 +5406,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:74",
    "origin": "reviewed",
    "modifier": {
@@ -3778,7 +5453,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:75",
    "origin": "reviewed"
   },
@@ -3860,7 +5535,6 @@
       },
       "distance_ft": 0,
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
       "flat": 0,
       "formula": "none",
       "on": "",
@@ -3881,13 +5555,11 @@
         "applies_to": "target",
         "dc": "technique_save_dc",
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
         "on": "",
         "on_fail": [
          {
           "applies_to": "target",
           "duration": "until_start_of_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
           "type": "reaction_denied"
          }
         ],
@@ -3904,14 +5576,12 @@
         "applies_to": "target",
         "dc": "technique_save_dc",
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
         "on": "",
         "on_fail": [
          {
           "applies_to": "target",
           "distance_ft": 10,
           "duration": "until_start_of_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
           "flat": -10,
           "type": "speed"
          }
@@ -3929,13 +5599,11 @@
         "applies_to": "target",
         "dc": "technique_save_dc",
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
         "on": "",
         "on_fail": [
          {
           "applies_to": "target",
           "duration": "until_start_of_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
           "on": "Concentration",
           "roll_target": {
            "kind": "concentration",
@@ -3962,7 +5630,17 @@
     "targets": [
      "Unarmed Strike"
     ],
-    "when": "hit"
+    "when": "hit",
+    "scope_filter": {
+     "weapon_groups": [
+      "melee"
+     ],
+     "attack_flags": [
+      "melee weapon",
+      "unarmed",
+      "cultivation_melee"
+     ]
+    }
    }
   },
   "tianxia.talent.spear.heart_of_the_spear_stance_evolution#hold_the_line": {
@@ -3986,8 +5664,78 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Heart of the Spear",
+       "count": 1,
+       "options": [
+        {
+         "label": "Hold the Line",
+         "effects": [
+          {
+           "type": "state",
+           "name": "hold_the_line",
+           "label": "Hold the Line",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn"
+          },
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn",
+           "roll_target": {
+            "kind": "save",
+            "against": [
+             "forced_movement"
+            ],
+            "abilities": [],
+            "next": false
+           }
+          }
+         ]
+        },
+        {
+         "label": "Pierce the Line",
+         "effects": [
+          {
+           "type": "state",
+           "name": "pierce_the_line",
+           "label": "Pierce the Line",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        }
+       ],
+       "result": "begins its turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "self",
+     "by_within_ft": 10,
+     "melee": true,
+     "while": "hold_the_line",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:57",
    "origin": "reviewed"
   },
@@ -4012,8 +5760,46 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "walked_ft": 10,
+     "limit": "once_per_turn",
+     "weapon": true,
+     "with": [
+      "spear"
+     ],
+     "while": "pierce_the_line",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "on_hit_bonus": null,
+       "inherit_damage_type": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "mark": "Spear Intent",
+     "while": "pierce_the_line",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "label": "Pierce the Line",
+       "no_oa": true
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:58",
    "origin": "reviewed"
   },
@@ -4074,31 +5860,164 @@
      "duration": "one_minute"
     },
     {
+     "type": "choose_effects",
+     "name": "Avatar Hosting: two Resistances",
+     "count": 2,
+     "options": [
+      {
+       "label": "Necrotic",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "necrotic"
+         ],
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Psychic",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "psychic"
+         ],
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Cold",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "cold"
+         ],
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Fire",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "fire"
+         ],
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Lightning",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Radiant",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "radiant"
+         ],
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Poison",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "poison"
+         ],
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Force",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "force"
+         ],
+         "duration": "one_minute"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "saves against mental and spiritual control",
+     "roll_target": {
+      "kind": "save",
+      "against": [
+       "charmed",
+       "frightened",
+       "dominated",
+       "possessed"
+      ]
+     },
+     "duration": "one_minute"
+    },
+    {
      "type": "state",
      "name": "avatar_hosting",
-     "label": "Avatar Hosting"
+     "label": "Avatar Hosting",
+     "applies_to": "self"
     },
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "while": "avatar_hosting",
-     "limit": "once_per_turn",
      "effects": [
       {
        "type": "extra_damage",
        "applies_to": "target",
+       "damage_types": [
+        "necrotic",
+        "psychic",
+        "cold",
+        "fire",
+        "lightning",
+        "radiant",
+        "poison",
+        "force"
+       ],
        "dice": {
         "count": 3,
         "sides": 10
        },
-       "damage_types": [
-        "force",
-        "psychic"
-       ],
        "on_hit_bonus": null
       }
-     ]
+     ],
+     "by": "self",
+     "limit": "once_per_turn",
+     "while": "avatar_hosting"
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -4137,25 +6056,23 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:111",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#ninefold_spirit_court": {
    "text_sha256": "108c81a2a6f20b5115e73ea31310967c4d46a8930aa2a3e2420045bd539e79fe",
@@ -4163,13 +6080,11 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
    "duration": {
@@ -4179,129 +6094,107 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:112",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "modifier": null,
+   "options": null
   },
   "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#rebirth_of_the_broken_spirit": {
    "text_sha256": "bcbcd95da4d5b11d2ef022208dec9c641222d3d52d251bf2b6fb9e2a6e8cf438",
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 5,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:113",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#true_name_mercy": {
    "text_sha256": "1ccf6ce3bbb947650707977bf8a4ddf04df67d0b5b85c6c1f85ad8cde088aee7",
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:114",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#world_root_shrine": {
    "text_sha256": "43620048bf10b387e263c7bc68dc2193b380e84ed38f0c3aa28d3f44b543ca3c",
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:115",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#heaven_sealing_binding": {
    "text_sha256": "89056362c64657d0f4fb5bb29dfdcaad962981cefe7b5e78664499324a8baea0",
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 7,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:116",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps#stable_stellar_mark": {
    "text_sha256": "a304dac075ce5312a2b466d6ae6667f2b2d10ef7b0ff3baa96f2280746855ddd",
@@ -4346,21 +6239,56 @@
        "turn_start_effects": [],
        "duration": "one_minute",
        "mark": "Stellar Mark"
+      },
+      {
+       "type": "condition",
+       "condition": "stable_stellar_mark",
+       "applies_to": "target",
+       "duration": "one_minute"
       }
      ],
      "on_success": [
       {
-       "type": "mark",
-       "mark": "Stellar Mark",
+       "type": "ongoing",
+       "condition": "stable_stellar_mark",
        "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
+       "rule": {},
+       "turn_start_effects": [],
+       "mark": "Stellar Mark",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "condition",
+       "condition": "stable_stellar_mark",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "subject": "stable_stellar_mark",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "damage_types": [
+        "radiant",
+        "force",
+        "cold"
+       ]
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:72",
    "origin": "reviewed"
   },
@@ -4408,7 +6336,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73",
      "origin": "model_v2"
     },
     {
@@ -4432,15 +6359,19 @@
      "distance_ft": 0,
      "on": "involuntary teleportation/displacement",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73",
      "origin": "model_v2"
     },
     {
      "type": "state",
      "name": "constellation_guard",
      "label": "Constellation Guard (seven stars)",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73"
+     "duration": "concentration"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 2,
+     "duration": "concentration"
     }
    ],
    "automation_coverage": "CORE_WITH_RIDERS",
@@ -4511,7 +6442,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:75",
    "origin": "reviewed"
   },
@@ -4546,29 +6477,62 @@
    "target": null,
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:77",
-     "origin": "model_v2",
-     "no_opportunity_attacks": true
+     "type": "zone",
+     "zone_spec": {
+      "name": "Seven-Star Step",
+      "shape": "emanation",
+      "size_ft": 5,
+      "follows_owner": true,
+      "duration": {
+       "kind": "until_end_of_turn"
+      },
+      "profile": {
+       "center_impact": 1,
+       "impact_min_ft": 0,
+       "impact_reach_ft": 5,
+       "impact_pass_within": 1
+      },
+      "triggers": [
+       {
+        "on": [
+         "center_approach"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "if_marked",
+          "mark": "Stellar Mark",
+          "applies_to": "target",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "radiant",
+             "force"
+            ],
+            "dice": {
+             "count": 2,
+             "sides": 6
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
-     "type": "state",
-     "name": "seven_star_step",
-     "label": "Seven-Star Step",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:77"
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 30,
+     "duration": "instant",
+     "no_opportunity_attacks": true,
+     "mode": "fly"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:77",
    "origin": "reviewed"
   },
@@ -4601,49 +6565,66 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "state",
+     "name": "star_drawn",
+     "label": "Star-Drawn Projectile",
+     "duration": "until_end_of_turn",
+     "rule": {
+      "cover_ignored": true
+     },
+     "range_for": {
+      "STARS_BASE_STARBOLT": 150,
+      "tianxia.talent.stars.comets_anchors_seven_star_steps#comet_spear": 210
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "melee": false,
+     "while": "star_drawn",
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Stellar Mark",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "away",
+         "distance_ft": 10
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.star_drawn",
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "melee": false,
+     "while": "star_drawn",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "state.star_drawn",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:78",
    "origin": "reviewed",
-   "modifier": {
-    "add_range_ft": 60,
-    "effects": [
-     {
-      "type": "if_marked",
-      "mark": "Stellar Mark",
-      "applies_to": "target",
-      "effects": [
-       {
-        "ability": "none",
-        "applies_to": "target",
-        "condition": "none",
-        "damage_types": [],
-        "direction": "away",
-        "distance_ft": 10,
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:78",
-        "flat": 0,
-        "formula": "none",
-        "on": "",
-        "origin": "model_v2",
-        "type": "forced_movement"
-       }
-      ]
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Starbolt",
-     "Comet Spear"
-    ],
-    "when": "use"
-   }
+   "modifier": null
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps#astral_bearings": {
    "text_sha256": "f0776f0adaee8e1f007c4f6c5ca48d44e443a807a5195e8d16d0133c17b516ee",
@@ -4675,7 +6656,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:79",
    "origin": "reviewed"
   },
@@ -4703,7 +6684,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:80",
    "origin": "reviewed",
    "modifier": null
@@ -4822,7 +6803,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -4838,9 +6822,181 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:160",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_WAX_MOLD_WAX"
+     ],
+     "options": [
+      {
+       "area": {
+        "shape": "square",
+        "size_ft": 5,
+        "size_ft_by_cl": [
+         [
+          5,
+          9,
+          10
+         ],
+         [
+          10,
+          14,
+          15
+         ],
+         [
+          15,
+          99,
+          20
+         ]
+        ],
+        "source": "text",
+        "printed_recipient_seal": {
+         "inclusive": false,
+         "other_creatures": false,
+         "chosen": false,
+         "payload_scopes": {
+          "200193e1e2c66ed3f3324849b6c9b64b139ee2d3dd0cf844957a9d982f2cc46d": "hostile"
+         },
+         "cues": {
+          "enemy": true,
+          "allies": false,
+          "choice": false,
+          "in_area": false,
+          "self": false
+         }
+        }
+       },
+       "effects": [
+        {
+         "ability": "none",
+         "applies_to": "enemies_in_area",
+         "condition": "none",
+         "difficult": "hostile",
+         "distance_ft": 10,
+         "duration": "concentration",
+         "on": "",
+         "origin": "auto-wax",
+         "triggers": [
+          {
+           "effects": [
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Impressed",
+             "duration": {
+              "kind": "one_minute"
+             },
+             "origin": "reviewed"
+            }
+           ],
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile"
+          }
+         ],
+         "type": "zone",
+         "profile": {
+          "counts_as": "soft wax"
+         },
+         "second_area": {
+          "size_ft_by_cl": [
+           [
+            5,
+            9,
+            10
+           ],
+           [
+            10,
+            14,
+            10
+           ],
+           [
+            15,
+            99,
+            15
+           ]
+          ],
+          "within_ft": 60
+         }
+        }
+       ],
+       "label": "Soft Spread in two areas"
+      },
+      {
+       "label": "Set Shape in two structures",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "duration": "concentration",
+         "wall": {
+          "length_ft": 10,
+          "length_by_cl": [
+           [
+            5,
+            10
+           ],
+           [
+            10,
+            15
+           ],
+           [
+            15,
+            20
+           ]
+          ],
+          "thick_ft": 5,
+          "height_ft": 5,
+          "material": "wax",
+          "blocks_movement": true,
+          "see_through": false,
+          "object": {
+           "ac": "12+pb",
+           "hp": "10+3*cl",
+           "scope": "section",
+           "immune": [
+            "POISON",
+            "PSYCHIC"
+           ],
+           "vulnerable": [
+            "FIRE"
+           ]
+          }
+         },
+         "profile": {
+          "counts_as": "set wax"
+         },
+         "second_area": {
+          "size_ft_by_cl": [
+           [
+            5,
+            9,
+            10
+           ],
+           [
+            10,
+            14,
+            15
+           ],
+           [
+            15,
+            99,
+            20
+           ]
+          ],
+          "within_ft": 60
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.greater_mold_waxen_bulwark_returning_wax_borrowed_countenance#waxen_bulwark": {
    "text_sha256": "0dbb09381e83f9b39cd7c08f61daee586a1b27d63e21b61faac71c1280b637ef",
@@ -4848,7 +7004,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "cost": [],
    "range": {
@@ -4864,17 +7023,77 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:161",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_WAX_MOLD_WAX"
+     ],
+     "wall": {
+      "inside": [
+       {
+        "id": "bulwark",
+        "who": "ally",
+        "beside": true,
+        "name": "Waxen Bulwark",
+        "rule": {
+         "cover": 2
+        },
+        "reading": "Half Cover while beside your rampart."
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": "any",
+       "range_ft": 1000,
+       "sight": false,
+       "choose": false,
+       "exclude_self": false,
+       "requires_state": [
+        "near 10 set wax"
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "2*pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.greater_mold_waxen_bulwark_returning_wax_borrowed_countenance#returning_wax": {
    "text_sha256": "00403dc88c1e30b34fde74da841365773564e8f1cf634c22c89177ff3661970e",
    "activation": {
     "economy": "reaction",
-    "trigger": null,
+    "trigger": "When one of your Wax forms is destroyed by damage",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "structure_destroyed",
+      "range_ft": 1000,
+      "any_subject": true,
+      "includes_self": true,
+      "where": {
+       "on": "self",
+       "of": [
+        "TAL_WAX_MOLD_WAX",
+        "tianxia.talent.wax.waxen_city_of_one_breath_sovereign_mold"
+       ]
+      }
+     }
+    ]
    },
    "cost": [
     [
@@ -4886,8 +7105,8 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "feet",
+    "feet": 1000
    },
    "area": null,
    "use_limit": null,
@@ -4897,8 +7116,69 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Returning Wax",
+     "applies_to": "self",
+     "count": 1,
+     "options": [
+      {
+       "label": "Gain Temporary HP",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      },
+      {
+       "label": "Leave Soft Wax where it stood",
+       "effects": [
+        {
+         "type": "zone",
+         "zone_spec": {
+          "shape": "square",
+          "size_ft": 5,
+          "difficult": "hostile",
+          "profile": {
+           "counts_as": "soft wax"
+          },
+          "duration": {
+           "kind": "one_minute"
+          },
+          "triggers": [
+           {
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "mark",
+              "mark": "Impressed",
+              "applies_to": "target",
+              "duration": {
+               "kind": "one_minute"
+              }
+             }
+            ]
+           }
+          ],
+          "visual": {
+           "material": "wax"
+          },
+          "center": "broken"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:162",
    "origin": "reviewed"
   },
@@ -4924,7 +7204,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:163",
    "origin": "reviewed"
   },
@@ -4950,7 +7230,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:215",
    "origin": "reviewed"
   },
@@ -4984,7 +7264,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:216",
    "origin": "reviewed"
   },
@@ -5010,7 +7290,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:217",
    "origin": "reviewed",
    "modifier": null,
@@ -5022,14 +7302,6 @@
      "options": [
       {
        "label": "Set Shape + Unmelting Scripture",
-       "cost": [
-        [
-         {
-          "resource": "cp",
-          "amount": 2
-         }
-        ]
-       ],
        "effects": [
         {
          "type": "zone",
@@ -5071,8 +7343,19 @@
            ],
            "vulnerable": []
           }
+         },
+         "profile": {
+          "counts_as": "set wax"
          }
         }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
        ]
       }
      ]
@@ -5109,7 +7392,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:218",
    "origin": "reviewed"
   },
@@ -5204,7 +7487,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:172",
    "origin": "reviewed"
   },
@@ -5229,8 +7512,28 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "weapon_method",
+     "by": "self",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:86",
    "origin": "reviewed"
   },
@@ -5256,7 +7559,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:87",
    "origin": "reviewed"
   },
@@ -5318,28 +7621,63 @@
      "duration": "one_minute"
     },
     {
-     "type": "extra_damage",
+     "type": "state",
+     "name": "sovereign_arsenal",
+     "label": "Sovereign Arsenal Incarnation",
      "applies_to": "self",
-     "damage_types": [
-      "force"
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_turn",
+     "of": [
+      "weapon"
      ],
-     "dice": {
-      "count": 3,
-      "sides": 10
-     },
-     "deferred": true,
-     "duration": "one_minute",
-     "on_hit_bonus": {
-      "attach_to_attack": true,
-      "bound": false,
-      "clause": "",
-      "limit": "once_per_turn",
-      "named": false,
-      "trigger": "hit"
-     }
+     "while": "sovereign_arsenal",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 10
+       },
+       "on_hit_bonus": null,
+       "damage_types": "force"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_turn",
+     "of": [
+      "weapon"
+     ],
+     "once_group": "sovereign_arsenal_methods",
+     "while": "sovereign_arsenal",
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Sovereign Arsenal: a Minor Method",
+       "kinds": [
+        "minor"
+       ]
+      },
+      {
+       "type": "choose_method",
+       "name": "Sovereign Arsenal: a Major Method",
+       "kinds": [
+        "major"
+       ]
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:88",
    "origin": "reviewed"
   },
@@ -5364,8 +7702,25 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_turn",
+     "of": [
+      "weapon"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "half_pb_up"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:61",
    "origin": "reviewed"
   },
@@ -5375,7 +7730,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "cost": [],
    "range": {
@@ -5391,9 +7749,10 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:63",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "modifier": null
   },
   "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist": {
    "text_sha256": "8ffcce0e82d4a9de9fc8bdabcc12b098fc96a5ed3f2a9af31cdb75f6947575f0",
@@ -5401,7 +7760,10 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "cost": [],
    "range": {
@@ -5417,9 +7779,10 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:64",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "modifier": null
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#twofold_waning": {
    "text_sha256": "01378a06cf95a6bbf6dd941808bf783fe17b8a3d3e4c412311816375724c439f",
@@ -5473,20 +7836,76 @@
         "kind": "until_end_of_your_next_turn"
        }
       }
+     ],
+     "exclude_first": true
+    },
+    {
+     "type": "condition",
+     "condition": "twofold_waning",
+     "applies_to": "self",
+     "expires_on": "END_OF_SOURCE_NEXT_TURN",
+     "condition_data": {
+      "label": "Twofold Waning: spending one mark moves the other"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "mark": "Waning Mark",
+     "self": "twofold_waning",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "twofold_waning",
+       "applies_to": "self"
+      },
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "bearing_mark": "Waning Mark",
+       "range_ft": 120,
+       "exclude_first": true,
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 1,
+         "who": "hostile",
+         "within_ft_of_first": 30,
+         "range_from_user": false,
+         "exclude_first": true,
+         "allow_decline": true,
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Waning Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           },
+           "move_from": "first"
+          }
+         ]
+        }
+       ]
+      }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:63",
    "origin": "reviewed"
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#silence_receives_the_name": {
    "text_sha256": "9f3213d66072ff2cd37095c9e133cb464325252cbaf7e35532a4ab5e9f076331",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [
     [
@@ -5509,8 +7928,62 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "condition": "quieted",
+     "by": "self",
+     "on": "enemy",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Silence Receives the Name: spend 2 CP",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "silenced",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "condition_data": {
+            "label": "No spoken word leaves it"
+           }
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:65",
    "origin": "reviewed"
   },
@@ -5551,11 +8024,44 @@
      "no_oa": "all",
      "duration": "until_end_of_turn",
      "expires_on": "END_OF_CURRENT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:67",
      "origin": "elements-review"
+    },
+    {
+     "type": "condition",
+     "condition": "yin_sinking_step",
+     "applies_to": "self",
+     "expires_on": "END_OF_CURRENT_TURN",
+     "condition_data": {
+      "label": "Yin Sinking Step: a spent mark carries you through a wall"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "mark": "Waning Mark",
+     "self": "yin_sinking_step",
+     "own_turn": true,
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Yin Sinking Step: glide through the wall",
+       "ways": [
+        []
+       ],
+       "effects": [
+        {
+         "type": "teleport",
+         "applies_to": "self",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:67",
    "origin": "reviewed"
   },
@@ -5695,7 +8201,9 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "range": {
@@ -5710,74 +8218,11 @@
     "concentration": false
    },
    "target": null,
-   "effects": [
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Arcana",
-       "Investigation",
-       "Medicine",
-       "Nature",
-       "Survival"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "examining it"
-      }
-     },
-     "type": "advantage",
-     "on": "examining it",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
-     "origin": "parser"
-    }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "effects": [],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
    "origin": "reviewed",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Moonlit Preservation"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "roll_target": {
-       "kind": "check",
-       "checks": [
-        "Arcana",
-        "Investigation",
-        "Medicine",
-        "Nature",
-        "Survival"
-       ],
-       "preview": {
-        "kind": "check",
-        "group": "examining it"
-       }
-      },
-      "type": "advantage",
-      "applies_to": "ally",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "examining it",
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
-      "origin": "model_v2"
-     }
-    ]
-   }
+   "modifier": null
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#no_dawn_in_the_wound": {
    "text_sha256": "9232b4fafd81209c99e250ff566109e8b09cbd8dab5a85f609d100fd6bb09de3",
@@ -5865,7 +8310,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:80",
    "origin": "reviewed"
   },
@@ -5875,25 +8320,23 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null
    },
-   "cost": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
+   "cost": null,
+   "range": null,
    "area": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:80",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": null,
+   "modifier": null,
+   "after": null
   },
   "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#court_between_breaths": {
    "text_sha256": "9247bd7a19692e6f9c196c49aae7b35b5e80d5d3212ed40dfe7500427fe4b598",
@@ -5956,7 +8399,13 @@
          "applies_to": "target",
          "damage_types": [
           "psychic",
-          "radiant"
+          "radiant",
+          "necrotic",
+          "cold",
+          "fire",
+          "lightning",
+          "poison",
+          "force"
          ],
          "dice": {
           "count": 4,
@@ -6009,7 +8458,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:98",
    "origin": "reviewed"
   },
@@ -6035,7 +8484,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:62",
    "origin": "reviewed"
   }

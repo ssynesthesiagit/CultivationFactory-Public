@@ -96,7 +96,7 @@ def test_construction_is_deterministic_and_within_realm_limits(authority):
 
 
 def test_explicit_design_does_not_invent_optional_components(authority):
-    concept = {"name": "Measured Form", "base_form": "projection", "primary_talent_id": "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark", "secondary_talent_ids": [], "augment_ids": [], "drawback_ids": []}
+    concept = {"name": "Measured Form", "base_form": "projection", "primary_talent_id": "TAL_BRUTE_BREAK_DEFENSES", "secondary_talent_ids": [], "augment_ids": [], "drawback_ids": []}
     for seed in ("explicit-one", "explicit-two", "explicit-three"):
         technique = construct_forged_technique(authority, _request(cl=20, pb=6, seed=seed, concept=concept), generator_version=3)
         assert technique["secondary_aspect_effects"] == []

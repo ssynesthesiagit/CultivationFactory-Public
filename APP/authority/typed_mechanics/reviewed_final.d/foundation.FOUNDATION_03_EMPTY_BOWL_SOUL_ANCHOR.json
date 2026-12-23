@@ -46,6 +46,22 @@
        "reading": "Advantage on saving throws against hunger, deprivation, fear of scarcity, despair, famine aura, devouring, and spiritual consumption"
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "by": "team",
+     "on": "team",
+     "within_ft": 30,
+     "limit": "once_per_round",
+     "while": "Empty Bowl Domain",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
     }
    ],
    "activation": {
@@ -73,7 +89,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.share_the_bowl": {
    "text_sha256": "d8270c14a938de7672f5dfb0c40b564890f7cb981277aa9cebf2cbd131c690f8",
@@ -132,7 +148,7 @@
    "target": {
     "text": "Self or one ally within 30 feet"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

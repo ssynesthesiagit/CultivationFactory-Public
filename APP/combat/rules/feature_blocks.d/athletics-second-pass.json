@@ -5,6 +5,13 @@
       "block": "passive_traits",
       "passive_traits": [
         {
+          "kind": "movement_speed_grant",
+          "mode": "climb",
+          "basis": "walk",
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
           "kind": "climb_capability",
           "climb_virtual_wall": false,
           "climb_virtual_hold_condition": "",
@@ -18,11 +25,12 @@
           "climb_check_abilities": [],
           "climb_check_choice_name": "",
           "climb_check_choice_source": "",
-          "climb_without_check": false,
+          "climb_without_check": true,
           "climb_as_difficult_ground": false,
           "requires_owned_ids": []
         }
-      ]
+      ],
+      "keeps_compiling": true
     }
   }
 }

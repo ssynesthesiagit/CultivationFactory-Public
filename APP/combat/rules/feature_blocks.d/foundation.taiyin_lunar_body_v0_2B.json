@@ -57,7 +57,8 @@
       "WIS"
      ],
      "against": [
-      "unconscious"
+      "unconscious",
+      "paralyzed"
      ]
     }
    ]

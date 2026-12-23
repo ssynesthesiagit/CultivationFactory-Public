@@ -47,22 +47,29 @@
     {
      "type": "hold_at_1hp",
      "keep": "4*cl",
-     "applies_to": "ally",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:134"
+     "applies_to": "ally"
     },
     {
      "type": "movement",
      "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 15,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:134",
-     "origin": "model_v2"
+     "distance_ft": 15
+    },
+    {
+     "type": "zone",
+     "applies_to": "ally",
+     "zone_spec": {
+      "name": "Set Foundation",
+      "shape": "cube",
+      "size_ft": 5,
+      "difficult": "hostile",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "visual": {
+       "material": "stone"
+      }
+     }
     }
    ],
    "options": null,
@@ -112,7 +119,7 @@
    },
    "target": null,
    "text_sha256": "b6b3b9ec24fdb91c87a553d8fa9c7ecfac6f1b84a3cdb613ee4d6c8e0fdf1207",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures": {
    "effects": [
@@ -248,17 +255,25 @@
    "effects": [
     {
      "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 60,
-     "on": "",
+     "applies_to": "area",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:104",
-     "origin": "model_v2"
+     "wall": {
+      "length_ft": 30,
+      "thick_ft": 5,
+      "height_ft": 10,
+      "material": "stone",
+      "blocks_movement": true,
+      "see_through": false,
+      "object": {
+       "ac": 16,
+       "hp": "30+2*cl",
+       "scope": "section",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      }
+     }
     }
    ],
    "options": null,
@@ -271,8 +286,7 @@
    },
    "range": {
     "kind": "feet",
-    "feet": 60,
-    "gm_note": "The table currently offers touch only. The GM may resolve the longer range after checking the printed condition."
+    "feet": 60
    },
    "area": null,
    "cost": [
@@ -291,10 +305,37 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "09c8fd8f4e66d47b3a85755dd35c8c7e00ffcf825d098626d4551bd2dd748d87"
+   "text_sha256": "09c8fd8f4e66d47b3a85755dd35c8c7e00ffcf825d098626d4551bd2dd748d87",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#seal_the_fault_below": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "area",
+     "duration": {
+      "kind": "hours",
+      "amount": 24,
+      "concentration": false
+     },
+     "inside": [
+      {
+       "id": "sealed_fault",
+       "who": "any",
+       "name": "Seal the Fault Below",
+       "rule": {
+        "save_to_cross": {
+         "ability": "str",
+         "way": "any"
+        },
+        "teleport_save": {
+         "ability": "CHA"
+        }
+       }
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -307,7 +348,11 @@
     "kind": "touch",
     "feet": 5
    },
-   "area": null,
+   "area": {
+    "shape": "cube",
+    "size_ft": 20,
+    "centered_on_self": false
+   },
    "cost": [
     [
      {
@@ -324,12 +369,17 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "54c1bd6e3475768c8bc699d2acf0122b874ec301ff95672ef4361a820ae9a0a2"
+   "text_sha256": "54c1bd6e3475768c8bc699d2acf0122b874ec301ff95672ef4361a820ae9a0a2",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#sink_the_wheel_rut": {
    "effects": [
     {
      "type": "zone",
+     "profile": {
+      "counts_as": "set foundation"
+     },
+     "difficult": "hostile",
      "triggers": [
       {
        "on": [
@@ -340,40 +390,26 @@
        "effects": [
         {
          "type": "save",
-         "recipient_text": "enemies entering or starting turn inside save (Strength)",
-         "applies_to": "enemies_in_area",
          "ability": "str",
          "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
            "dice": {
             "count": 4,
-            "count_formula": null,
-            "sides": 6,
-            "bonus": null,
-            "bonus_formula": null
+            "sides": 6
            },
-           "flat": 0,
-           "formula": "none",
            "damage_types": [
             "bludgeoning"
-           ],
-           "duration": "instant",
-           "origin": "reviewed"
+           ]
           },
           {
            "type": "speed",
            "applies_to": "target",
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "origin": "model_v2",
            "halved": true,
+           "duration": "until_start_of_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           },
           {
@@ -381,22 +417,20 @@
            "mark": "Burden Mark",
            "applies_to": "target",
            "duration": {
-            "kind": "until_removed"
+            "kind": "until_end_of_your_next_turn"
            }
           }
          ],
          "on_success": [
           {
-           "type": "half_damage",
-           "origin": "reviewed"
+           "type": "half_damage"
           }
          ],
-         "origin": "model_v2"
+         "recipient_text": "enemies entering or starting turn inside save (Strength)"
         }
        ]
       }
-     ],
-     "difficult": "hostile"
+     ]
     }
    ],
    "options": null,
@@ -459,8 +493,7 @@
    },
    "range": {
     "kind": "feet",
-    "feet": 60,
-    "gm_note": "The table currently offers touch only. The GM may resolve the longer range after checking the printed condition."
+    "feet": 60
    },
    "area": null,
    "cost": [
@@ -479,24 +512,69 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "f2dea9be8eb1206087ae932efb6dac273216dc9f9a6a04ba8d3742ac616c92be"
+   "text_sha256": "f2dea9be8eb1206087ae932efb6dac273216dc9f9a6a04ba8d3742ac616c92be",
+   "automation_coverage": "FULL"
   },
   "TAL_EARTH_THE_WORLD_RESTS_ON_MY_PALM": {
    "effects": [
     {
      "type": "on_event",
      "event": "damaged",
+     "by": "enemy",
      "about": "actor",
-     "on": "enemy",
      "while": "The Burden Returns to the Violent",
      "effects": [
       {
-       "type": "mark",
+       "type": "if_marked",
        "mark": "Burden Mark",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "becomes": 0,
+         "duration": "until_end_of_turn"
+        }
+       ]
+      },
+      {
+       "type": "if_not_marked",
+       "mark": "Burden Mark",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Burden Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "mark": "Burden Mark",
+     "while": "The Burden Returns to the Violent",
+     "effects": [
+      {
+       "type": "damage",
        "applies_to": "target",
-       "duration": {
-        "kind": "until_end_of_your_next_turn"
-       }
+       "dice": {
+        "count": 5,
+        "sides": 10
+       },
+       "damage_types": [
+        "force",
+        "bludgeoning"
+       ]
       }
      ]
     }
@@ -511,7 +589,22 @@
      "area": {
       "shape": "emanation",
       "size_ft": 120,
-      "centered_on_self": true
+      "centered_on_self": true,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "cbbd56a2b7ee5f0dbaef843bfaa789942888965aadbd01c0668d65b47d4c18fc": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": true,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
      },
      "effects": [
       {
@@ -546,12 +639,41 @@
        ]
       },
       {
-       "type": "deny_teleport",
+       "type": "condition",
+       "condition": "nothing_unmoored",
        "applies_to": "enemies_in_area",
        "duration": {
         "kind": "hours",
-        "amount": 1,
-        "concentration": false
+        "amount": 1
+       },
+       "condition_data": {
+        "label": "Nothing Unmoored May Rule: teleporting takes a Charisma save",
+        "rule": {
+         "teleport_save": {
+          "ability": "CHA",
+          "on_success": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 10
+            },
+            "damage_types": [
+             "force"
+            ]
+           },
+           {
+            "type": "mark",
+            "mark": "Burden Mark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ]
+         }
+        }
        }
       }
      ]
@@ -565,7 +687,22 @@
      "area": {
       "shape": "emanation",
       "size_ft": 120,
-      "centered_on_self": true
+      "centered_on_self": true,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "cbbd56a2b7ee5f0dbaef843bfaa789942888965aadbd01c0668d65b47d4c18fc": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": true,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
      },
      "effects": [
       {
@@ -623,6 +760,15 @@
         "amount": 1,
         "concentration": false
        }
+      },
+      {
+       "type": "state",
+       "name": "ground_bears_it",
+       "applies_to": "allies_in_area",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
       }
      ]
     },
@@ -635,7 +781,22 @@
      "area": {
       "shape": "emanation",
       "size_ft": 120,
-      "centered_on_self": true
+      "centered_on_self": true,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "cbbd56a2b7ee5f0dbaef843bfaa789942888965aadbd01c0668d65b47d4c18fc": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": true,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
      },
      "effects": [
       {
@@ -715,7 +876,72 @@
    },
    "target": null,
    "text_sha256": "a9825a569370e696489284bf4201c957174adddcf47df4917867269f80762822",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "The Ground Bears the Innocent",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When you or an ally touching the ground is hurt for the first time in a minute",
+      "trigger_events": null,
+      "trigger_qualifiers": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "ally_damaged",
+        "includes_self": true,
+        "range_ft": 5280,
+        "where": {
+         "subject": [
+          "ground_bears_it",
+          "on_foot"
+         ]
+        }
+       }
+      ]
+     },
+     "free": true,
+     "range": {
+      "kind": "feet",
+      "feet": 5280
+     },
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "dice": {
+        "count": 10,
+        "sides": 10
+       }
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "ally",
+       "condition": "state.ground_bears_it"
+      },
+      {
+       "type": "state",
+       "name": "ground_rests",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "on_expire": [
+        {
+         "type": "state",
+         "name": "ground_bears_it",
+         "applies_to": "self",
+         "duration": {
+          "kind": "hours",
+          "amount": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#tremor_court_hearing": {
    "effects": [],
@@ -773,7 +999,7 @@
     "text": "Self"
    },
    "text_sha256": "20a7e8ffd52263f4dbd0878cf469e59cbe993c8ec4551995cd353491eec2c90a",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#brigandine_robe_scripture": {
    "effects": [
@@ -862,10 +1088,23 @@
     "economy": "reaction",
     "requirement": null,
     "source": "model_v2",
-    "trigger_reading": {
-     "kind": "hit",
-     "ranged_only": true
-    }
+    "trigger_reading": [
+     {
+      "kind": "hit",
+      "ranged_only": true
+     },
+     {
+      "kind": "damaged",
+      "where": {
+       "from_save": [
+        "DEX"
+       ]
+      }
+     }
+    ],
+    "trigger": "Hit by a ranged attack, or you fail a Dexterity save against an area",
+    "modifies": null,
+    "requires_armor": true
    },
    "range": null,
    "area": null,
@@ -885,7 +1124,7 @@
    },
    "target": null,
    "text_sha256": "ef709d8546f0c618def8af754324ac1f98420261d530051a55d610de9ebe1d7e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.equipment.lamellar_flow_guard": {
    "effects": [
@@ -967,26 +1206,40 @@
   "tianxia.talent.equipment.mirror_bright_armor_guard": {
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": "pb",
+     "range_ft": 30,
+     "choice_name": "Mirror-Bright Armor: whom to challenge",
+     "effects": [
       {
-       "type": "creature_bar",
-       "applies_to": "target",
-       "bar": {
-        "penalty": {
-         "mode": "DISADVANTAGE",
-         "vs": "others"
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "creature_bar",
+         "applies_to": "target",
+         "bar": {
+          "penalty": {
+           "mode": "DISADVANTAGE",
+           "vs": "others"
+          }
+         },
+         "duration": "until_start_of_your_next_turn",
+         "label": "Disadvantage on attacks against anyone other than the challenger"
+        },
+        {
+         "type": "mark",
+         "mark": "Mirror-Bright",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
         }
-       },
-       "duration": "until_start_of_your_next_turn",
-       "label": "Disadvantage on attacks against anyone other than the challenger",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:59"
+       ]
       }
-     ],
-     "on_success": [],
-     "origin": "model_v2"
+     ]
     }
    ],
    "options": null,
@@ -995,11 +1248,13 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null,
+    "requires_armor": true
    },
    "range": {
-    "kind": "feet",
-    "feet": 30
+    "kind": "self"
    },
    "area": null,
    "cost": [
@@ -1018,45 +1273,82 @@
    },
    "target": null,
    "text_sha256": "2bb9d1431421c80ac6b2b61e410110a3254552a3f6dee0607eba1cb2eb4af25f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.equipment.mirror_bright_armor_guard"
+     ],
+     "from_cl": 10,
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "attacked",
+       "by": "enemy",
+       "on": "ally",
+       "mark": "Mirror-Bright",
+       "limit": "once_per_turn",
+       "to": "actor",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "radiant",
+          "psychic"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form": {
    "effects": [
     {
-     "type": "mark",
-     "applies_to": "self",
-     "mark": "Walking Fortress",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     }
-    },
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "amount": 2,
-     "duration": "one_minute"
-    },
-    {
-     "type": "resistance",
-     "applies_to": "self",
-     "damage_types": [
-      "bludgeoning",
-      "piercing",
-      "slashing"
-     ],
-     "duration": "one_minute"
-    },
-    {
-     "type": "immunity",
-     "applies_to": "self",
-     "damage_types": [],
-     "conditions": [
-      "prone",
-      "forced_movement",
-      "critical_hit"
-     ],
-     "duration": "one_minute"
+     "type": "on_event",
+     "event": "hit",
+     "by": "enemy",
+     "on": "self",
+     "melee": true,
+     "limit": "once_per_round",
+     "while": "Walking Fortress",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "away"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": [
@@ -1064,13 +1356,11 @@
      "label": "Fire",
      "effects": [
       {
-       "type": "mark",
+       "type": "state",
+       "name": "Walking Fortress",
+       "label": "Walking Fortress",
        "applies_to": "self",
-       "mark": "Walking Fortress",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       }
+       "duration": "one_minute"
       },
       {
        "type": "ac_bonus",
@@ -1084,26 +1374,18 @@
        "damage_types": [
         "bludgeoning",
         "piercing",
-        "slashing"
+        "slashing",
+        "fire"
        ],
        "duration": "one_minute"
       },
       {
        "type": "immunity",
        "applies_to": "self",
-       "damage_types": [],
        "conditions": [
         "prone",
         "forced_movement",
         "critical_hit"
-       ],
-       "duration": "one_minute"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "fire"
        ],
        "duration": "one_minute"
       }
@@ -1113,13 +1395,11 @@
      "label": "Cold",
      "effects": [
       {
-       "type": "mark",
+       "type": "state",
+       "name": "Walking Fortress",
+       "label": "Walking Fortress",
        "applies_to": "self",
-       "mark": "Walking Fortress",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       }
+       "duration": "one_minute"
       },
       {
        "type": "ac_bonus",
@@ -1133,26 +1413,18 @@
        "damage_types": [
         "bludgeoning",
         "piercing",
-        "slashing"
+        "slashing",
+        "cold"
        ],
        "duration": "one_minute"
       },
       {
        "type": "immunity",
        "applies_to": "self",
-       "damage_types": [],
        "conditions": [
         "prone",
         "forced_movement",
         "critical_hit"
-       ],
-       "duration": "one_minute"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "cold"
        ],
        "duration": "one_minute"
       }
@@ -1162,13 +1434,11 @@
      "label": "Lightning",
      "effects": [
       {
-       "type": "mark",
+       "type": "state",
+       "name": "Walking Fortress",
+       "label": "Walking Fortress",
        "applies_to": "self",
-       "mark": "Walking Fortress",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       }
+       "duration": "one_minute"
       },
       {
        "type": "ac_bonus",
@@ -1182,26 +1452,18 @@
        "damage_types": [
         "bludgeoning",
         "piercing",
-        "slashing"
+        "slashing",
+        "lightning"
        ],
        "duration": "one_minute"
       },
       {
        "type": "immunity",
        "applies_to": "self",
-       "damage_types": [],
        "conditions": [
         "prone",
         "forced_movement",
         "critical_hit"
-       ],
-       "duration": "one_minute"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "lightning"
        ],
        "duration": "one_minute"
       }
@@ -1211,13 +1473,11 @@
      "label": "Acid",
      "effects": [
       {
-       "type": "mark",
+       "type": "state",
+       "name": "Walking Fortress",
+       "label": "Walking Fortress",
        "applies_to": "self",
-       "mark": "Walking Fortress",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       }
+       "duration": "one_minute"
       },
       {
        "type": "ac_bonus",
@@ -1231,26 +1491,18 @@
        "damage_types": [
         "bludgeoning",
         "piercing",
-        "slashing"
+        "slashing",
+        "acid"
        ],
        "duration": "one_minute"
       },
       {
        "type": "immunity",
        "applies_to": "self",
-       "damage_types": [],
        "conditions": [
         "prone",
         "forced_movement",
         "critical_hit"
-       ],
-       "duration": "one_minute"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "acid"
        ],
        "duration": "one_minute"
       }
@@ -1260,13 +1512,11 @@
      "label": "Thunder",
      "effects": [
       {
-       "type": "mark",
+       "type": "state",
+       "name": "Walking Fortress",
+       "label": "Walking Fortress",
        "applies_to": "self",
-       "mark": "Walking Fortress",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       }
+       "duration": "one_minute"
       },
       {
        "type": "ac_bonus",
@@ -1280,26 +1530,18 @@
        "damage_types": [
         "bludgeoning",
         "piercing",
-        "slashing"
+        "slashing",
+        "thunder"
        ],
        "duration": "one_minute"
       },
       {
        "type": "immunity",
        "applies_to": "self",
-       "damage_types": [],
        "conditions": [
         "prone",
         "forced_movement",
         "critical_hit"
-       ],
-       "duration": "one_minute"
-      },
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "thunder"
        ],
        "duration": "one_minute"
       }
@@ -1311,7 +1553,10 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null,
+    "requires_armor": true
    },
    "range": null,
    "area": null,
@@ -1331,40 +1576,50 @@
    },
    "target": null,
    "text_sha256": "8c20ef4729b3d131389c742877bbb431d84793d8cdbbab01b46c8b4c2c9afa72",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "answers": [
+   "automation_coverage": "FULL",
+   "answers": null
+  },
+  "tianxia.talent.equipment.circuit_armor_guard": {
+   "effects": [
     {
-     "activation": {
-      "economy": "no_action",
-      "trigger": "A creature hits you with a melee attack"
-     },
-     "requires_self_mark": "Walking Fortress",
-     "use_limit": "once_per_round",
-     "free": true,
+     "type": "state",
+     "name": "Circuit Armor",
+     "label": "Circuit Armor",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "damage_reduction",
+     "applies_to": "self",
+     "formula": "pb+key",
+     "once_per_round": true,
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "enemy",
+     "on": "self",
+     "melee": true,
+     "limit": "once_per_round",
+     "while": "Circuit Armor",
      "effects": [
       {
        "type": "save",
-       "ability": "str",
+       "ability": "con",
        "dc": "technique_save_dc",
-       "applies_to": "target",
        "on_fail": [
         {
          "type": "damage",
          "applies_to": "target",
          "dice": {
-          "count": 4,
-          "sides": 10
+          "count": 2,
+          "sides": 8
          },
+         "formula": "key",
          "damage_types": [
           "force"
          ]
-        },
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 15,
-         "direction": "away",
-         "duration": "instant"
         }
        ],
        "on_success": [
@@ -1375,24 +1630,15 @@
       }
      ]
     }
-   ]
-  },
-  "tianxia.talent.equipment.circuit_armor_guard": {
-   "effects": [
-    {
-     "type": "damage_reduction",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb+key",
-     "damage_types": [],
-     "once_per_round": true,
-     "duration": "one_minute"
-    }
    ],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "bonus_action"
+    "economy": "bonus_action",
+    "trigger": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "requires_armor": true
    },
    "range": {
     "kind": "self",
@@ -1415,7 +1661,7 @@
    },
    "target": null,
    "text_sha256": "b0af307a525c3c4afcdc557b8a08e5fcab04d6aff32cb039ae97092d430cf262",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#chain_of_misfortune": {
    "effects": [
@@ -1541,8 +1787,7 @@
         }
        ]
       }
-     ],
-     "about": "actor"
+     ]
     },
     {
      "type": "on_event",
@@ -1631,7 +1876,7 @@
     "text": "One creature"
    },
    "text_sha256": "a7cda7f5b918b584504e4b47a6dc98f9c1aa0b15e3329b3124a68f279af7cb62",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#consequence_edict": {
    "effects": [
@@ -2049,7 +2294,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "ad1c258176b371a675ea710609d102a46c742e634d9320eb928cd034e574b7a0"
+   "text_sha256": "ad1c258176b371a675ea710609d102a46c742e634d9320eb928cd034e574b7a0",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.fate.words#marked_by_the_ledger": {
    "effects": [
@@ -2455,11 +2701,47 @@
   "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#red_thread_auspice": {
    "effects": [
     {
-     "type": "condition",
-     "condition": "auspice_red_thread",
+     "type": "state",
+     "name": "auspice_red_thread",
      "applies_to": "ally",
-     "expires_on": "CONCENTRATION_END",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:63"
+     "duration": "concentration",
+     "label": "Red Thread"
+    },
+    {
+     "type": "save_bonus",
+     "applies_to": "ally",
+     "allies_within_ft": 5,
+     "duration": "concentration"
+    },
+    {
+     "type": "bearer_action",
+     "state": "auspice_red_thread",
+     "release": true,
+     "name": "Release the Red Thread: swap places",
+     "target": "ally",
+     "range_ft": 30,
+     "effects": [
+      {
+       "type": "swap_places",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "bearer_action",
+     "state": "auspice_red_thread",
+     "release": true,
+     "name": "Release the Red Thread: spend a Hit Die for Temporary HP",
+     "target": "ally",
+     "range_ft": 30,
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "hit_dice": 1,
+       "formula": "key_ability_modifier"
+      }
+     ]
     }
    ],
    "options": null,
@@ -2468,7 +2750,7 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed"
    },
    "range": {
     "kind": "touch",
@@ -2493,7 +2775,8 @@
    "target": {
     "text": "One willing creature"
    },
-   "text_sha256": "4ae44488bf2b16d9e579fff6e837394e5c1c3662b408d5db3708e0a086584bba"
+   "text_sha256": "4ae44488bf2b16d9e579fff6e837394e5c1c3662b408d5db3708e0a086584bba",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#undo_harm_edict": {
    "effects": [

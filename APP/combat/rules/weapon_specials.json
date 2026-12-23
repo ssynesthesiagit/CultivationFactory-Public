@@ -322,6 +322,15 @@
     "improvised",
     "improvised_weapon"
    ],
+   "halberd": [
+    "ji",
+    "guandao_yanyuedao"
+   ],
+   "maul": [
+    "da_chui",
+    "zhan_chui",
+    "liu_xing_chui"
+   ],
    "axe": [
     "fu",
     "ge",
@@ -371,7 +380,7 @@
    "tianxia.subpath.body.white_heron_crescent_body.feature.crescent_body_integration": {
     "group": "polearm"
    },
-   "TAL_DRUNKEN_STYLE_ACCIDENTAL_WEAPON": {
+   "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised": {
     "group": "improvised"
    },
    "AXES_BASE_AXE_TRAINING": {
@@ -381,6 +390,12 @@
     "group": "chain"
    },
    "tianxia.talent.jester.ridiculous_weapon": {
+    "group": "improvised"
+   },
+   "MONKEY_STYLE_BASE_LAUGHING_STAFF": {
+    "group": "staff"
+   },
+   "MONKEY_STYLE_BASE_BORROWED_WEAPON": {
     "group": "improvised"
    }
   }

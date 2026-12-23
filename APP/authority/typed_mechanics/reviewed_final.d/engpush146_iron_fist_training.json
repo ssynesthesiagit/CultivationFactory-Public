@@ -10,14 +10,18 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "modifier": null
   }
  }
 }

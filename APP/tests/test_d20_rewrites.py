@@ -14,7 +14,7 @@ BODY, QI, SPIRIT = "tianxia.subpath.body.", "tianxia.subpath.qi.", "tianxia.trad
 # every save bonus is +2; the DC is 16. (ability, who rolls, ability of the save, what a failure imposes, pools, dice, die that counts, total)
 SAVES = [
     ("tianxia.path.body_refining.feature.indomitable_body", ME, "WIS", None, {"stamina": 3}, [3, 18], 18, 20),  # roll again
-    (QI + "bloodline_cultivator.feature.ancestral_memory_unsealed", ME, "WIS", None, {"resonance": 2}, [3, 11], 11, 17),  # and add PB
+    (QI + "bloodline_cultivator.feature.ancestral_memory_unsealed", ME, "WIS", None, {"ancestral_resonance": 2}, [3, 11], 11, 17),  # and add PB
     ("insight.hard-meridian-breathing", ME, "STR", "prone", {"qi": 1}, [3, 18], 18, 20),  # only against what it names
     (QI + "samsara_wheel_cultivator.feature.wheel_turns_once", ME, "DEX", None, {"qi": 3}, [3, 18], 18, 20),
     (SPIRIT + "candlemaker.feature.candle_against_the_dark", ALLY, "WIS", None, {"resonance": 2}, [3, 18], 18, 20),  # an ally's roll

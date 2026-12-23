@@ -139,12 +139,12 @@ def _candidate_rules():
     if _CANDIDATE_RULES is not None:
         return _CANDIDATE_RULES
     from . import factory_compiler, granted_movement, object_rules
-    from . import alternative_payments, creature_types, movement_budget, speech, targeting
+    from . import alternative_payments, creature_types, event_filters, movement_budget, speech, targeting
     from . import (
         carry, recipients, loadout, prepared_actions, action_text as escape_options,
         critical_attacks as attack_modifiers, effect_cover as docket_walls, ability_checks, attack_reach,
         spatial_areas, posture, action_availability, area_safety, paid_relocation, life_state, relations, mounts,
-        objects, effect_endings, equipment_properties as ammunition,
+        objects, effect_choose_from, equipment_properties as ammunition,
     )
     from . import save_adjustments
     from . import typed_executor
@@ -154,9 +154,11 @@ def _candidate_rules():
     from . import turn_uses as once_per_creature
     from . import typed_executor as restraint_riders
     from . import typed_executor as spatial_absence
+    from . import terrain_materials
     from . import terrain_patches
     from . import technique_interception
     from . import effect_eligibility
+    from . import suppression
     from . import item_uses
     from . import penalty_instances
     from . import physiology
@@ -168,10 +170,12 @@ def _candidate_rules():
         ammunition.projectiles_payable,
         area_safety.only_where_something_is,
         area_safety.centred_on_remains,
+        area_safety.on_own_ground,
         attack_modifiers.enabled_variant,
         attack_modifiers.possessed_setting,
         relations.gate,
         terrain_patches.clear_allowed,
+        terrain_materials.source_in_range,
         creature_types.kind_candidate_allowed,
         creature_types.candidate_allowed,
         technique_interception.candidate_alignment,
@@ -179,7 +183,7 @@ def _candidate_rules():
         dazed_move_blocked,
         docket_walls.wall_candidates,
         effect_eligibility.candidate_allowed,
-        effect_endings.offered_only_against_something_to_end,
+        effect_choose_from.offered_when_it_does_something,
         carry.require_free_hands,
         escape_options._allowed,
         turn_uses._offered_while_the_state_lasts,
@@ -190,12 +194,14 @@ def _candidate_rules():
         lingering_areas.offered,
         prepared_actions.regain_allowed,
         mounts.offered,
+        event_filters.needs_met,
         mounts.fear_allows_saddle_choice,
         voluntary_movement.gate,
         movement_budget.movement_allowed,
         penalty_instances.supported_targets,
         no_bonus_actions,
         no_attacks,
+        no_area_outside,
         summon_requires_command,
         no_dash,
         object_rules.expression_permission,
@@ -216,6 +222,7 @@ def _candidate_rules():
         armour.equip_allowed,
         spatial_absence.candidates,
         action_variants.rest_left,
+        suppression.barred,
         speech.voiceless,
         mark_limits.needs_enough,
         typed_executor.state_range_candidates,
@@ -244,6 +251,7 @@ def _candidate_rules():
         ammunition.projectiles_payable,
         attack_modifiers.enabled_variant,
         attack_modifiers.possessed_setting,
+        terrain_materials.source_in_range,
         terrain_patches.clear_allowed,
         technique_interception.candidate_alignment,
         dazed_one_action,
@@ -647,11 +655,14 @@ def dazed_one_action(engine: Any, actor: Any, candidate: Any, action: Any) -> bo
     A move-or-action Daze (see ``_move_or_action_only``) instead allows only
     its Move or its Action: no Bonus Action, and no Action once it has moved.
     """
-    if action is None or not holds(actor):
+    from .typed_executor import condition_rules
+
+    dazed = holds(actor)
+    if action is None or not dazed and not any(rule.get("one_act") for rule in condition_rules(actor)):  # Creeping Lethargy: that alone
         return None
     economy = str(getattr(getattr(action, "economy", None), "value", getattr(action, "economy", "")) or "")
     if economy.endswith("REACTION"):
-        return False
+        return False if dazed else None
     if _move_or_action_only(engine, actor):
         if economy.endswith("BONUS_ACTION"):
             return False
@@ -693,6 +704,15 @@ def no_attacks(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | N
     from .typed_executor import condition_rules
 
     return False if any(rule.get("no_attacks") for rule in condition_rules(actor)) else None
+
+
+def no_area_outside(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """A creature held so that it reaches nobody (condition rule ``target_within_ft`` 0, Void Prison) strikes no area either."""
+    if action is None or not actor.conditions or not (((action.parameters or {}).get("typed") or {}).get("area") or {}).get("size_ft"):
+        return None
+    from .typed_executor import condition_rules
+
+    return False if any(rule.get("target_within_ft") == 0 for rule in condition_rules(actor)) else None
 
 
 CONDITION = "condition:typed.no_bonus_actions"

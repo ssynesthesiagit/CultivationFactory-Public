@@ -150,6 +150,16 @@
    "text_sha256": "d67f3bb7056af22bf8403c8183314b3670336f8cc84d0adeaf3d863d6f6a3bb0",
    "effects": [
     {
+     "type": "move_then_attack",
+     "distance_ft": "speed",
+     "speed_denominator": 2,
+     "no_oa_from_target": true,
+     "weapon_words": [
+      "saber",
+      "dao"
+     ]
+    },
+    {
      "type": "attack",
      "attack_kind": "cultivation_melee",
      "count": 1,
@@ -157,7 +167,6 @@
       {
        "type": "damage",
        "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:49",
        "origin": "reviewed"
       }
      ],
@@ -195,7 +204,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sabers.wrap_the_head_return_the_edge_parry_reaction_when_melee_attack_misses_you_or_is_reduced_by_guard_cutting_parry_1_momentum": {
    "text_sha256": "05c4c55737550cc1326078bab8bead683efc248051f52935b9b23a3c3c611f60",
@@ -328,6 +338,7 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
        "type": "mark",
@@ -335,18 +346,24 @@
        "applies_to": "target",
        "duration": {
         "kind": "until_start_of_your_next_turn"
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "next": true,
+        "kind": "attack",
+        "vs": true
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:79"
+       "on": "your next saber attack against it",
+       "duration": "until_end_of_turn"
       }
      ],
      "on_success": [
       {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:79",
-       "on": "Opportunity Attacks against you",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "type": "ignore_oa_from_target",
+       "applies_to": "target"
       }
      ]
     }
@@ -364,7 +381,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   }
   },
   "tianxia.talent.sabers.short_saber_infighting_entry": {
    "text_sha256": "e7b7a99b49a881b2f9a2512e6b330fc9c985a72c293095f3f4336161d9698b71",
@@ -558,7 +579,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": null
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#daybreak_seal": {
@@ -572,31 +593,27 @@
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "on Dawnmark",
+    "precondition": "",
     "extra_cp": 2,
     "effects": [
      {
       "type": "if_marked",
       "mark": "Dawnmark",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:67",
       "effects": [
        {
         "type": "save",
         "applies_to": "target",
         "ability": "wis",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:67",
         "on_fail": [
          {
           "type": "deny_teleport",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:67"
+          "duration": "until_end_of_your_next_turn"
          },
          {
           "type": "deny_invisible",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:67"
+          "duration": "until_end_of_your_next_turn"
          }
         ],
         "on_success": []
@@ -619,7 +636,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#dawn_cleansing_wave": {
    "text_sha256": "f18baaa0ab7e704ab05114785324b72f1d316fe1754c206b873c2abd5b1cb93c",
@@ -842,6 +859,10 @@
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#scour_the_unclean": {
    "text_sha256": "58f8df175c5c02be6e5c5cc29b0775417148bfb325cdc639a458bf25cab6ff90",
+   "target": {
+    "text": "A creature bearing your Dawnmark",
+    "requires_mark": "Dawnmark"
+   },
    "effects": [
     {
      "type": "if_marked",
@@ -979,6 +1000,28 @@
          "on_hit_bonus": null
         }
        ]
+      },
+      {
+       "type": "if_target_state",
+       "conditions": [
+        "possessed"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "remove_condition",
+           "condition": "possessed",
+           "applies_to": "target"
+          }
+         ],
+         "on_success": []
+        }
+       ]
       }
      ],
      "on_miss": []
@@ -1008,7 +1051,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.mercy_of_morning_ward_bonus_action_30_ft_1_cp": {
    "effects": [
@@ -1073,7 +1116,8 @@
    "target": {
     "text": "One ally"
    },
-   "text_sha256": "c7045ebf9a66bc8095ce0bb538b585a9d7a94489bd121e5d2d2680bdfeac383e"
+   "text_sha256": "c7045ebf9a66bc8095ce0bb538b585a9d7a94489bd121e5d2d2680bdfeac383e",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#dawnmark_scripture": {
    "text_sha256": "8e2ef9a28cbeaaf5a4f1374c69812cf3790d90455c860ad4e701abf28564e291",
@@ -1177,7 +1221,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp": {
    "text_sha256": "bcab50cbcd09fe2b4798883d61bab11709876f3f0fd29e2e9446be9e5333c3cb",
@@ -1199,8 +1243,25 @@
        8
       ]
      ],
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:48"
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "if_creature_kind",
+     "kinds": [
+      "unclean"
+     ],
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_end_of_next_turn"
+      }
+     ],
+     "applies_to": "attacker"
     }
    ],
    "activation": {
@@ -1242,7 +1303,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#consecrated_boundary": {
    "effects": [
@@ -1326,32 +1387,8 @@
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#mirror_of_clean_dawn": {
    "text_sha256": "f10ede1b7f2888d2494742e86d28b6caebfd4196bb23f4915aab1d872b98ea1c",
-   "effects": [
-    {
-     "type": "advantage",
-     "applies_to": "self",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:72",
-     "roll_target": {
-      "kind": "save",
-      "next": true
-     },
-     "on": "the saving throw against the triggering effect"
-    }
-   ],
-   "modifier": {
-    "effects": [],
-    "extra_cp": 2,
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_save",
-    "source": "model_v2",
-    "targets": [],
-    "when": "use"
-   },
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -1394,7 +1431,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

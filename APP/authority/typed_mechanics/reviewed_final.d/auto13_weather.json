@@ -4,26 +4,13 @@
   "TAL_WEATHER_QUICK_MANTLE": {
    "text_sha256": "b0924c67ef09bc3815a6a63f585952b3f897f61bab4456cbbb09753339b94094",
    "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Sky Mantle"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Sky Mantle",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Cast combat Sky Mantle"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -58,29 +45,7 @@
      "cp": 2
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Sky Mantle",
-     "Cloud Shroud"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [],
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 2
-      }
-     ]
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "no_action",
     "requirement": null,
@@ -94,179 +59,297 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_CLOUD_SHROUD"
+     ],
+     "by_label": {
+      "Wind": {
+       "on_success": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "kept": true,
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 2 passed",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "cloud_shroud_wind"
+            }
+           ]
+          },
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 1 passed",
+           "effects": [
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Persistent Shroud: save 2 passed",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            }
+           ]
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Persistent Shroud: save 1 passed",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Rain": {
+       "on_success": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "kept": true,
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 2 passed",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "cloud_shroud_rain"
+            }
+           ]
+          },
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 1 passed",
+           "effects": [
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Persistent Shroud: save 2 passed",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            }
+           ]
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Persistent Shroud: save 1 passed",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Cold": {
+       "on_success": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "kept": true,
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 2 passed",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "cloud_shroud_cold"
+            }
+           ]
+          },
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 1 passed",
+           "effects": [
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Persistent Shroud: save 2 passed",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            }
+           ]
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Persistent Shroud: save 1 passed",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Heat": {
+       "on_success": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "kept": true,
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 2 passed",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "cloud_shroud_heat"
+            }
+           ]
+          },
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 1 passed",
+           "effects": [
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Persistent Shroud: save 2 passed",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            }
+           ]
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Persistent Shroud: save 1 passed",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Dry": {
+       "on_success": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "kept": true,
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 2 passed",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "cloud_shroud_dry"
+            }
+           ]
+          },
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 1 passed",
+           "effects": [
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Persistent Shroud: save 2 passed",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            }
+           ]
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Persistent Shroud: save 1 passed",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Thunder": {
+       "on_success": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "kept": true,
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 2 passed",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "cloud_shroud_thunder"
+            }
+           ]
+          },
+          {
+           "type": "if_marked",
+           "mark": "Persistent Shroud: save 1 passed",
+           "effects": [
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Persistent Shroud: save 2 passed",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            }
+           ]
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Persistent Shroud: save 1 passed",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.weather.shared_weather_favor_1_cp_on_sky_mantle_2_cp_at_foundation": {
    "text_sha256": "a76f029d4b93237ded51ca38935c1a515e4c9e83b693c74e2f3f096921213c68",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Sky Mantle"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [],
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 1
-      }
-     ]
-    ]
-   },
-   "activation": {
-    "economy": "passive",
-    "modifies": "Sky Mantle",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you place Sky Mantle"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "RIDERS_ONLY"
-  },
-  "tianxia.talent.weather.weatherproof_mantle_repeatable": {
-   "text_sha256": "7bbb5fd0aaf068c405377acbe1897997a0342080bf3a96792262aed151a61cea",
-   "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "options": [
-     {
-      "effects": [
-       {
-        "ability": "none",
-        "applies_to": "self",
-        "condition": "none",
-        "damage_types": [
-         "fire"
-        ],
-        "distance_ft": 0,
-        "duration": "special",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-        "flat": 0,
-        "formula": "none",
-        "on": "",
-        "origin": "model_options",
-        "type": "resistance"
-       }
-      ],
-      "label": "Rain"
-     },
-     {
-      "effects": [
-       {
-        "ability": "none",
-        "applies_to": "self",
-        "condition": "none",
-        "damage_types": [
-         "cold"
-        ],
-        "distance_ft": 0,
-        "duration": "special",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-        "flat": 0,
-        "formula": "none",
-        "on": "",
-        "origin": "model_options",
-        "type": "resistance"
-       }
-      ],
-      "label": "Cold"
-     },
-     {
-      "effects": [
-       {
-        "ability": "none",
-        "applies_to": "self",
-        "condition": "none",
-        "damage_types": [
-         "fire"
-        ],
-        "distance_ft": 0,
-        "duration": "special",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-        "flat": 0,
-        "formula": "none",
-        "on": "",
-        "origin": "model_options",
-        "type": "resistance"
-       }
-      ],
-      "label": "Heat"
-     },
-     {
-      "effects": [
-       {
-        "ability": "none",
-        "applies_to": "self",
-        "condition": "none",
-        "damage_types": [
-         "poison",
-         "necrotic"
-        ],
-        "distance_ft": 0,
-        "duration": "special",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-        "flat": 0,
-        "formula": "none",
-        "on": "",
-        "origin": "model_options",
-        "type": "resistance"
-       }
-      ],
-      "label": "Dry"
-     },
-     {
-      "effects": [
-       {
-        "ability": "none",
-        "applies_to": "self",
-        "condition": "none",
-        "damage_types": [
-         "lightning",
-         "thunder"
-        ],
-        "distance_ft": 0,
-        "duration": "special",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:49",
-        "flat": 0,
-        "formula": "none",
-        "on": "",
-        "origin": "model_options",
-        "type": "resistance"
-       }
-      ],
-      "label": "Thunder"
-     }
-    ],
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Wind",
-     "Rain",
-     "Cold",
-     "Heat",
-     "Dry",
-     "Thunder"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -280,7 +363,206 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "trigger": null,
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_SKY_MANTLE"
+     ],
+     "effects": [
+      {
+       "type": "paid_option",
+       "max_cl": 4,
+       "name": "Shared Weather Favor: 1 more ally",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 1,
+         "who": "ally",
+         "exclude_first": true,
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "same_effects",
+           "of": "itself"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "paid_option",
+       "min_cl": 5,
+       "name": "Shared Weather Favor: 3 more allies",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 3,
+         "who": "ally",
+         "exclude_first": true,
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "same_effects",
+           "of": "itself"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.weather.weatherproof_mantle_repeatable": {
+   "text_sha256": "7bbb5fd0aaf068c405377acbe1897997a0342080bf3a96792262aed151a61cea",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_SKY_MANTLE"
+     ],
+     "by_label": {
+      "Wind": {
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "timed_trait",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Weatherproof Wind Mantle: Resistance to nonmagical ranged attacks",
+          "rule": {
+           "damage_resistance_rules": [
+            {
+             "kind": "resistance",
+             "damage_types": [
+              "BLUDGEONING",
+              "PIERCING",
+              "SLASHING"
+             ],
+             "attack_kinds": [
+              "ranged",
+              "weapon_ranged"
+             ],
+             "mundane_only": true
+            }
+           ]
+          }
+         },
+         "stance": "helpful",
+         "duration": "concentration"
+        }
+       ]
+      },
+      "Rain": {
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "fire"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      },
+      "Heat": {
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "fire"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      },
+      "Cold": {
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "cold"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      },
+      "Dry": {
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "poison",
+          "necrotic"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      },
+      "Thunder": {
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "lightning",
+          "thunder"
+         ],
+         "duration": "concentration"
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "TAL_WEATHER_WEATHER_BACKLASH": {
    "text_sha256": "c5a1a89625f80c599447ed9de6490bb81299aa348919f2e75b92c10ac947e715",
@@ -342,7 +624,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.weather.core_stormlord_arts#pressure_cracking_shroud": {
    "text_sha256": "1048126692a052a491af6d4177b5e73a761771394c94ff0fc03a5ce38172d984",
@@ -396,7 +678,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.weather.foundation_atmospheric_control#lightning_chooses_the_rod": {
    "text_sha256": "e50c1fd7f9c8fc3b5a7954d9f0984204f03384c78b4f9c8f3b108b8742bad1fe",
@@ -428,7 +711,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "WEATHER_BASE_CLOUD_SHROUD": {
    "text_sha256": "7861cf2f21870bab4e358ac7ebedb44236249299745a0cfaeaf898017f8e60be",
@@ -464,6 +747,11 @@
    "options": [
     {
      "label": "Wind (one strike)",
+     "cost": [],
+     "duration": {
+      "kind": "instant",
+      "concentration": false
+     },
      "effects": [
       {
        "type": "save",
@@ -515,18 +803,32 @@
          "applies_to": "target",
          "direction": "away",
          "distance_ft": 5
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "ranged attacks",
+         "duration": "until_start_of_your_next_turn",
+         "roll_target": {
+          "kind": "attack",
+          "attack_kinds": [
+           "ranged"
+          ]
+         }
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Wind"
       }
-     ],
+     ]
+    },
+    {
+     "label": "Rain (one strike)",
      "cost": [],
      "duration": {
       "kind": "instant",
       "concentration": false
-     }
-    },
-    {
-     "label": "Rain (one strike)",
+     },
      "effects": [
       {
        "type": "save",
@@ -584,18 +886,25 @@
          },
          "on": "sight and Perception checks",
          "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "burning"
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Rain"
       }
-     ],
+     ]
+    },
+    {
+     "label": "Cold (one strike)",
      "cost": [],
      "duration": {
       "kind": "instant",
       "concentration": false
-     }
-    },
-    {
-     "label": "Cold (one strike)",
+     },
      "effects": [
       {
        "type": "save",
@@ -647,17 +956,19 @@
          "flat": -10,
          "duration": "until_start_of_your_next_turn"
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Cold"
       }
-     ],
+     ]
+    },
+    {
+     "label": "Heat (one strike)",
      "cost": [],
      "duration": {
       "kind": "instant",
       "concentration": false
-     }
-    },
-    {
-     "label": "Heat (one strike)",
+     },
      "effects": [
       {
        "type": "save",
@@ -717,17 +1028,19 @@
          "on": "its next Str or Con check",
          "duration": "until_start_of_your_next_turn"
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Heat"
       }
-     ],
+     ]
+    },
+    {
+     "label": "Dry (one strike)",
      "cost": [],
      "duration": {
       "kind": "instant",
       "concentration": false
-     }
-    },
-    {
-     "label": "Dry (one strike)",
+     },
      "effects": [
       {
        "type": "save",
@@ -781,17 +1094,19 @@
          "duration": "until_start_of_your_next_turn",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Dry"
       }
-     ],
+     ]
+    },
+    {
+     "label": "Thunder (one strike)",
      "cost": [],
      "duration": {
       "kind": "instant",
       "concentration": false
-     }
-    },
-    {
-     "label": "Thunder (one strike)",
+     },
      "effects": [
       {
        "type": "save",
@@ -843,17 +1158,22 @@
          "applies_to": "target",
          "duration": "until_start_of_your_next_turn"
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Thunder"
       }
-     ],
-     "cost": [],
-     "duration": {
-      "kind": "instant",
-      "concentration": false
-     }
+     ]
     },
     {
      "label": "Wind",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "save",
@@ -905,8 +1225,22 @@
          "applies_to": "target",
          "direction": "away",
          "distance_ft": 5
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "ranged attacks",
+         "duration": "until_start_of_your_next_turn",
+         "roll_target": {
+          "kind": "attack",
+          "attack_kinds": [
+           "ranged"
+          ]
+         }
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Wind"
       },
       {
        "type": "ongoing",
@@ -964,8 +1298,22 @@
            "applies_to": "target",
            "direction": "away",
            "distance_ft": 5
+          },
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "ranged attacks",
+           "duration": "until_start_of_your_next_turn",
+           "roll_target": {
+            "kind": "attack",
+            "attack_kinds": [
+             "ranged"
+            ]
+           }
           }
-         ]
+         ],
+         "on_success": [],
+         "label": "Wind"
         }
        ]
       }
@@ -973,6 +1321,14 @@
     },
     {
      "label": "Rain",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "save",
@@ -1030,8 +1386,15 @@
          },
          "on": "sight and Perception checks",
          "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "burning"
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Rain"
       },
       {
        "type": "ongoing",
@@ -1095,8 +1458,15 @@
            },
            "on": "sight and Perception checks",
            "duration": "until_start_of_your_next_turn"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "burning"
           }
-         ]
+         ],
+         "on_success": [],
+         "label": "Rain"
         }
        ]
       }
@@ -1104,6 +1474,14 @@
     },
     {
      "label": "Cold",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "save",
@@ -1155,7 +1533,9 @@
          "flat": -10,
          "duration": "until_start_of_your_next_turn"
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Cold"
       },
       {
        "type": "ongoing",
@@ -1213,7 +1593,9 @@
            "flat": -10,
            "duration": "until_start_of_your_next_turn"
           }
-         ]
+         ],
+         "on_success": [],
+         "label": "Cold"
         }
        ]
       }
@@ -1221,6 +1603,14 @@
     },
     {
      "label": "Heat",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "save",
@@ -1280,7 +1670,9 @@
          "on": "its next Str or Con check",
          "duration": "until_start_of_your_next_turn"
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Heat"
       },
       {
        "type": "ongoing",
@@ -1346,7 +1738,9 @@
            "on": "its next Str or Con check",
            "duration": "until_start_of_your_next_turn"
           }
-         ]
+         ],
+         "on_success": [],
+         "label": "Heat"
         }
        ]
       }
@@ -1354,6 +1748,14 @@
     },
     {
      "label": "Dry",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "save",
@@ -1407,7 +1809,9 @@
          "duration": "until_start_of_your_next_turn",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Dry"
       },
       {
        "type": "ongoing",
@@ -1467,7 +1871,9 @@
            "duration": "until_start_of_your_next_turn",
            "expires_on": "START_OF_SOURCE_NEXT_TURN"
           }
-         ]
+         ],
+         "on_success": [],
+         "label": "Dry"
         }
        ]
       }
@@ -1475,6 +1881,14 @@
     },
     {
      "label": "Thunder",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "save",
@@ -1526,7 +1940,9 @@
          "applies_to": "target",
          "duration": "until_start_of_your_next_turn"
         }
-       ]
+       ],
+       "on_success": [],
+       "label": "Thunder"
       },
       {
        "type": "ongoing",
@@ -1584,7 +2000,9 @@
            "applies_to": "target",
            "duration": "until_start_of_your_next_turn"
           }
-         ]
+         ],
+         "on_success": [],
+         "label": "Thunder"
         }
        ]
       }

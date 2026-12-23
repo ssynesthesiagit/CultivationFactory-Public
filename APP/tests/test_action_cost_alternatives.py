@@ -153,7 +153,7 @@ def test_a_second_pool_adds_ways_not_abilities_and_the_caps_count_abilities():
         bundle = _bundle(DAEMONIC, DAEMONIC_TALENTS, AXE_KIT, primary=primary, cl=15)
         assert all("capped" not in row for row in bundle["modifiers"]), label
         seen[label] = _augmented(bundle)
-    assert seen["qi"] == seen["stamina"] == seen["both"] and len(seen["both"]) == 12
+    assert seen["qi"] == seen["stamina"] == seen["both"] and len(seen["both"]) == 14  # the needle has two buttons
     both = _ways(_bundle(DAEMONIC, DAEMONIC_TALENTS, AXE_KIT, cl=15), "")
     assert both["Demon Seed"] == [("qi", 1)] and both["Demon Seed (1 Stamina)"] == [("stamina", 1)]
     assert both["Demon Seed + Daemonic Augment: Add +PB damage"] == [("qi", 2)]
@@ -179,7 +179,7 @@ def test_attacks_printed_cp_or_stamina_get_a_row_per_way():
 def test_nullifying_strike_is_paid_2_cp_or_2_stamina_on_every_pressure():
     """Every Void Pressure x Nullifying Strike action keeps both printed prices."""
     two = _ways(_bundle(VOID, ["tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"], AXE_KIT), "Void Needle")
-    rows = {name: paid for name, paid in two.items() if " + Nullifying Strike" in name}
+    rows = {name: paid for name, paid in two.items() if " + Nullifying Strike" in name and "(at a wall)" not in name}
     groups = {}
     for name, paid in rows.items():
         groups.setdefault(re.sub(r" \(2 Stamina\)$", "", name), []).extend(map(tuple, [paid]))

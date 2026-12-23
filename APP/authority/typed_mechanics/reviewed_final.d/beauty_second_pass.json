@@ -2,32 +2,48 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.blade-hesitation-adept": {
-   "text_sha256": "505e442a72eb43e994100f64bced1785fa1d5e342e8631f0d5b72a3382f144be",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "mark": "Beauty Mark",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "options": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "505e442a72eb43e994100f64bced1785fa1d5e342e8631f0d5b72a3382f144be",
+   "automation_coverage": "FULL"
   },
   "insight.poise-tempered-presence": {
-   "text_sha256": "4192e802acfefc4c92b960638a47f7d34e383265b7cb51859cc0f206d3b07c58",
    "effects": [
     {
      "type": "mark",
@@ -55,7 +71,6 @@
      }
     ]
    },
-   "options": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -67,34 +82,57 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "text_sha256": "4192e802acfefc4c92b960638a47f7d34e383265b7cb51859cc0f206d3b07c58",
+   "automation_coverage": "FULL",
    "free": true
   },
   "insight.unbroken-grace": {
-   "text_sha256": "74e48a5c5368b2d2359de0ca7111bf3f1b43ed474659d410f3f7eb028aebad98",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.beauty"
+     ],
+     "mark": "Beauty Mark",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Beauty Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "options": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "74e48a5c5368b2d2359de0ca7111bf3f1b43ed474659d410f3f7eb028aebad98",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#perfect_entrance": {
    "text_sha256": "d4827411acc42a6cbc329edc023f7428558165553b1bf668aeff3349936a1458",
@@ -161,15 +199,15 @@
         "ability": "wis",
         "vs": "source",
         "perception": true,
-        "passes": 1
+        "passes": 1,
+        "remedy": "new_target"
        }
       },
-      "label": "Awe Before Violence: the first time each creature's turn it targets you with an attack, it saves or loses that attack"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:106"
+      "label": "Awe Before Violence: the first time each turn a creature targets you with an attack, it saves or must aim at someone else"
+     }
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "bonus_action",
     "requirement": null,

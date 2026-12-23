@@ -81,6 +81,12 @@ def _excludes(loadout: dict[str, Any], key: str) -> set[str]:
     return set(_augment_row(loadout, key).get("excludes") or ())
 
 
+def _needed(loadout: dict[str, Any], key: str, picked: list[str]) -> bool:
+    """Whether what this augment adds to ("+2 CP on Deepen the Calamity") is chosen, if it adds to one."""
+    needs = _augment_row(loadout, key).get("needs")
+    return not needs or bool(set(needs) & set(picked))
+
+
 def toggle(engine: Any, actor: Any, family: str, augment: str | None, source: str) -> None:
     """Turn one augment on or off for the ability's next uses (None clears them all).
 
@@ -97,6 +103,7 @@ def toggle(engine: Any, actor: Any, family: str, augment: str | None, source: st
         picked = []
     elif augment in picked:
         picked = [key for key in picked if key != augment]
+        picked = [key for key in picked if _needed(loadout, key, picked)]
     else:
         conflict = next((key for key in picked
                          if key in _excludes(loadout, augment) or augment in _excludes(loadout, key)), None)
@@ -105,6 +112,8 @@ def toggle(engine: Any, actor: Any, family: str, augment: str | None, source: st
                       or _augment_row(loadout, conflict).get("exclude_reason")
                       or "These ability improvements cannot be combined.")
             raise ValueError(reason)
+        if not _needed(loadout, augment, picked):
+            raise ValueError(f"{_augment_row(loadout, augment)['name']} adds to another improvement: choose that one first.")
         picked = [*picked, augment]
     names = {row["key"]: row["name"] for row in loadout.get("augments") or []}
     for iid, condition in list(actor.conditions.items()):
@@ -160,6 +169,7 @@ def effect_can_apply(ctx: Any, row: dict[str, Any]) -> bool:
     excluding them here would drop a detached rider (and its payment) entirely.
     """
     from .effect_eligibility import eligible
+    from .mark_limits import count as held_marks
     from .typed_executor import _effect_refused, bears_mark, mark_condition_id, opened_before
 
     if not eligible(ctx, row, include_deferred=True) or _effect_refused(ctx, row):
@@ -174,8 +184,10 @@ def effect_can_apply(ctx: Any, row: dict[str, Any]) -> bool:
     if subject is None:
         return False
     def marked(name):
-        if row.get("type") == "if_marked" and row.get("at") == "hit":
+        if row.get("at") == "hit":
             return bool(ctx.damage_cache.get("_marks_at_hit", {}).get(subject.entity_id, {}).get(name))
+        if row.get("least"):
+            return held_marks(ctx.engine, ctx.actor, subject, name) >= row["least"]
         before = (opened_before(ctx.engine, ctx.actor.entity_id, subject.entity_id)
                   if mark_condition_id(name, ctx.actor.entity_id) == mark_condition_id("Opened", ctx.actor.entity_id) else None)
         return before if before is not None else bears_mark(subject, ctx.actor.entity_id, name)

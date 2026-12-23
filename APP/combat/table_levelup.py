@@ -385,7 +385,12 @@ def _level_view(cl: int, selected: dict[str, str], feature_choices: dict[str, st
 def pending_feature_choices(sheet: dict[str, Any]) -> list[dict[str, Any]]:
     """Owned features that take a build pick but have none recorded (gained before the pick existed). The options are
     the level-up ones; the pick is recorded through the table's feature-pick action (TabletopService.set_feature_picks)."""
-    return feature_menu([{"canonical_id": key, "display_name": feature_name(key)} for key in owed(sheet)])
+    return feature_menu([{"canonical_id": key, "display_name": feature_name(key)}
+                         for key in owed(sheet)], _built(sheet))
+
+
+def _built(sheet: dict[str, Any]) -> dict[str, Any]:
+    return (sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {}
 
 
 def built_levels(sheet: dict[str, Any]) -> list[dict[str, Any]]:
@@ -463,7 +468,7 @@ def menu(sheet: dict[str, Any], talents: list[dict[str, Any]], saved: dict[str, 
     advancement = [row for row in plan["milestones"] if row["feature_kind"] == "advancement_choice"]
     insight_options = insight_menu(preview, insights) if advancement else []
     return {"available": True, "reason": "", "cl": cl, "history": history,
-            "feature_choices": feature_menu(_feature_rows(sheet, cl, _subpaths(sheet), pid)),
+            "feature_choices": feature_menu(_feature_rows(sheet, cl, _subpaths(sheet), pid), _built(sheet)),
             "pending_feature_choices": pending,
             "scores": ta.current_scores(preview), "key_ability": path_keys.sheet_key(preview),
             "path_key_abilities": path_keys.recorded_keys(preview),
@@ -625,8 +630,7 @@ def prepare(sheet: dict[str, Any], saved: dict[str, Any], choices: dict[str, Any
         selected_build = {r["feature_id"]: feature_choices.pop(r["feature_id"])
                           for r in offered if r["feature_id"] in feature_choices}
         talent_answers[key] = build_choices.resolve_acquisition(sheet, key, selected_build)
-    resolve_feature_choices(features, feature_choices,
-                            existing=(sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {})
+    resolve_feature_choices(features, feature_choices, existing=_built(sheet))
     out = copy.deepcopy(saved)
     before = {key: copy.deepcopy(value) for key, value in saved.items() if key not in ("levels", "notes")}
     row = {"cl": cl, "subpaths": dict(selected), "access_confirmed": bool(choices.get("access_confirmed")),

@@ -78,7 +78,31 @@
   },
   "tianxia.talent.scoundrel.core_conceptual_robberies#steal_momentum": {
    "text_sha256": "8c0cf305047ac9ff564e71f530ab5a00abca4e2c82d0983afc137af10b2154b5",
-   "effects": [],
+   "effects": [
+    {
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "check",
+      "ability": "DEX",
+      "skill": "Sleight of Hand",
+      "label": "Scoundrel Check",
+      "opening": true
+     },
+     "target_check": {
+      "kind": "dc",
+      "basis": "cultivation",
+      "label": "Cultivation Save DC"
+     },
+     "on_success": [
+      {
+       "type": "stop_movement"
+      }
+     ],
+     "on_fail": []
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -103,7 +127,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_SCOUNDREL_SCOUNDREL_TRAINING": {
    "text_sha256": "b27857ca02ba34a20f35779b265abb67bf764b33c7da4da4693ce0390c44f0cc",
@@ -127,45 +151,89 @@
    "text_sha256": "3513d8ab29b6f6b0e75dd7e3b50e13a90104f0199a70fa24767d02bfe04867f0",
    "effects": [],
    "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "martial_focus": true,
-    "optional": true,
-    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
+    "source": "reviewed",
     "targets": [
      "Steal"
     ],
-    "when": "use"
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "Worn gear too",
+    "effects": [],
+    "row_set": [
+     {
+      "type": "pick_object",
+      "set": {
+       "worn": true,
+       "deft": true
+      }
+     }
+    ],
+    "martial_focus": true
    },
    "activation": {
     "economy": "passive",
-    "modifies": "Steal",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Steal"
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [
-    [
-     {
-      "amount": 1,
-      "resource": "martial_focus"
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_SCOUNDREL_CLEANED_OUT": {
    "text_sha256": "0fbca58d4b30f30e2e81a14f53f99cd6f3e88444533434e2f6f4737d3fca0a55",
-   "effects": null,
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Steal"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "Trick",
+    "precondition": "One Trick talent on each success",
+    "effects": [],
+    "row_set": [
+     {
+      "type": "pick_object",
+      "set": {
+       "count": 2
+      }
+     }
+    ]
+   },
+   "activation": {
+    "economy": "passive",
+    "modifies": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger": null,
+    "trigger_reading": null
+   },
+   "cost": [],
+   "duration": {
+    "amount": null,
+    "concentration": false,
+    "kind": "instant"
+   },
+   "automation_coverage": "FULL"
+  },
+  "TAL_SCOUNDREL_SWITCHEROO": {
+   "text_sha256": "ae9dffb29e2a02efef0e6162a78aa83abfb1e46f74aa2a06ebcee20538e86334",
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
@@ -180,18 +248,17 @@
     "precondition": "One Trick talent on each success",
     "effects": [
      {
-      "type": "condition",
-      "condition": "disarmed",
-      "applies_to": "target"
+      "type": "plant_object",
+      "name": "Switcheroo"
      }
     ]
    },
    "activation": {
     "economy": "passive",
-    "modifies": "Steal",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you succeed on Steal",
+    "trigger": null,
     "trigger_reading": null
    },
    "cost": [],
@@ -200,39 +267,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
-  },
-  "TAL_SCOUNDREL_SWITCHEROO": {
-   "text_sha256": "ae9dffb29e2a02efef0e6162a78aa83abfb1e46f74aa2a06ebcee20538e86334",
-   "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Steal"
-    ],
-    "when": "success"
-   },
-   "activation": {
-    "economy": "passive",
-    "modifies": "Steal",
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you succeed on Steal"
-   },
-   "cost": [],
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_SCOUNDREL_FANCY_FOOTWORK": {
    "text_sha256": "f615ea98dc5d980db74460971ec45edbb2e8c900de75e15453d21c31776a4a92",
@@ -311,26 +346,35 @@
    "text_sha256": "a99c6dff10164b87d3c45c703bb92cf7f7ee6615a131a65795f4fe3c652986a7",
    "effects": [],
    "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "martial_focus": true,
-    "optional": true,
-    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
+    "source": "reviewed",
     "targets": [
      "Steal"
     ],
-    "when": "use"
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "Ignore how it is fastened or held",
+    "effects": [],
+    "row_set": [
+     {
+      "type": "pick_object",
+      "set": {
+       "deft": true
+      }
+     }
+    ],
+    "martial_focus": true
    },
    "activation": {
     "economy": "passive",
-    "modifies": "Steal",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Steal"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -338,7 +382,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.scoundrel.reliances_reversals#steal_identity": {
    "text_sha256": "35d1a5839fe8d701031e6ed59fab63db2ccfdf8590ca315b5480f254e7b69b55",
@@ -362,33 +406,80 @@
     "group": "",
     "precondition": "",
     "martial_focus": true,
-    "effects": [
+    "effects": [],
+    "options": [
      {
-      "type": "advantage",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "Charisma (Deception) checks made to impersonate that creature",
-      "duration": "one_hour",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:79",
-      "origin": "reviewed",
-      "roll_target": {
-       "kind": "check",
-       "checks": [
-        "Deception"
-       ],
-       "preview": {
-        "kind": "check",
-        "group": "charisma (deception) checks made to impersonate that creature"
+      "label": "Steal its charm for 10 minutes",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "Charisma checks",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Deception",
+          "Intimidation",
+          "Performance",
+          "Persuasion"
+         ]
+        }
        },
-       "inside": {
-        "exclude": true
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "on": "the next Charisma check",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Deception",
+          "Intimidation",
+          "Performance",
+          "Persuasion"
+         ]
+        }
        }
-      }
+      ]
+     },
+     {
+      "label": "Steal its identity for 1 hour",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "Charisma (Deception) checks made to impersonate that creature",
+        "duration": "one_hour",
+        "origin": "reviewed",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Deception"
+         ],
+         "preview": {
+          "kind": "check",
+          "group": "charisma (deception) checks made to impersonate that creature"
+         },
+         "inside": {
+          "exclude": true
+         }
+        }
+       }
+      ]
      }
     ]
    },
@@ -398,7 +489,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

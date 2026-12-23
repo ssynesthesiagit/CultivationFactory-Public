@@ -190,7 +190,7 @@ def test_anchored_soul_does_not_grant_advantage_to_ordinary_save(tmp_path):
 def test_explicit_willing_transport_does_not_prompt_or_spend_anchored_soul(tmp_path):
     combat,table,fight=match(tmp_path,[DISPLACE],foe_mids=[ANCHOR],setup_actions=[{
         'name':'Willing teleport','target':'ANY_CREATURE','effects':[{'type':'teleport','applies_to':'target',
-            'distance_ft':20,'unwilling':False,'choose_subject_destination':True}]}])
+            'distance_ft':20,'unwilling':False}]}])
     prompts=_answered_action(table,fight,'Willing teleport',FOE)
     engine=reload(combat,tmp_path,fight)
     assert not any('anchored_soul' in str(p.get('context')) for p in prompts)

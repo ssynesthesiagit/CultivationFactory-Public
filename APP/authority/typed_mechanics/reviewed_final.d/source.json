@@ -13,12 +13,7 @@
      "condition": "none",
      "distance_ft": 10,
      "on": "",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1,
-      "concentration": true
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84",
+     "duration": "concentration",
      "triggers": [
       {
        "on": [
@@ -40,7 +35,6 @@
          "on": "",
          "duration": "instant",
          "once_per_creature_turn": true,
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84",
          "on_fail": [
           {
            "type": "damage",
@@ -59,24 +53,22 @@
            "condition": "none",
            "distance_ft": 0,
            "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84"
+           "duration": "instant"
           },
           {
            "type": "speed",
            "applies_to": "target",
            "becomes": 0,
            "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:84",
-           "origin": "reviewed"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": []
         }
        ]
       }
-     ]
+     ],
+     "difficult": "hostile"
     }
    ],
    "options": null,
@@ -91,9 +83,8 @@
     "feet": 60
    },
    "area": {
-    "shape": "circle",
-    "radius_ft": 10,
-    "centered_on_self": false
+    "shape": "sphere",
+    "size_ft": 10
    },
    "cost": [
     [
@@ -116,39 +107,53 @@
   "tianxia.talent.source.dragon_vein_mantle_world_nailing_seals#dragon_vein_mantle": {
    "effects": [
     {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:97",
-     "range_ft": 30,
+     "type": "gain_sense",
      "sense": "tremorsense",
-     "type": "gain_sense"
+     "range_ft": 30,
+     "duration": "one_minute"
     },
     {
-     "ability": "none",
+     "type": "ac_bonus",
      "applies_to": "self",
-     "condition": "none",
+     "flat": 2,
+     "duration": "one_minute"
+    },
+    {
+     "type": "resistance",
+     "applies_to": "self",
      "damage_types": [
-      "radiant",
-      "bludgeoning"
+      "bludgeoning",
+      "radiant"
      ],
-     "deferred": true,
-     "dice": {
-      "count": 2,
-      "sides": 8
-     },
-     "distance_ft": 0,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:97",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_hit_bonus": {
-      "attach_to_attack": true,
-      "bound": false,
-      "clause": " with Source Pulse",
-      "limit": "once_per_turn",
-      "named": false,
-      "trigger": "hit"
-     },
-     "type": "extra_damage"
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "dragon_vein_mantle",
+     "label": "Dragon-Vein Mantle",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "while": "dragon_vein_mantle",
+     "of": [
+      "SOURCE_BASE_SOURCE_PULSE"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "formula": "none"
+      }
+     ]
     }
    ],
    "options": null,
@@ -176,7 +181,7 @@
    },
    "target": null,
    "text_sha256": "13e5186dcccac19a6e1ab2ba541fc393eaf5fd8a05ed35dba0984eb41b0c2da1",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#earth_line_snare": {
    "effects": [
@@ -295,7 +300,7 @@
    },
    "target": null,
    "text_sha256": "32f7ef535c533a9b315b0edfc8a37e49d7b48fa51dba16081f4c6573a700d4e9",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.source.grounded_guard_reaction_when_taking_b_p_s_damage_on_a_mineral_surface_1_cp": {
    "effects": [
@@ -369,7 +374,13 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#mine_shelter_reflex": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "half": true
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -377,10 +388,21 @@
     "source": "printed_action_type",
     "trigger": "damage from traps, cave-ins, falling rock, or source-stone discharges",
     "trigger_reading": {
-     "kind": "damaged"
+     "kind": "damaged",
+     "where": {
+      "of": [
+       "system:battlefield.qi_hazard",
+       "system:battlefield.terrain",
+       "system:combat.falling",
+       "system:battlefield.object",
+       "system:object_contact"
+      ]
+     }
     }
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [
     [
@@ -398,7 +420,8 @@
    },
    "target": null,
    "text_sha256": "9921981b1ae1646dd1d185dbb6ec67b9f106d6f27d9b7c464f1b575b51523bd2",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "allow_self_source": true
   },
   "tianxia.talent.source.quarry_walker": {
    "effects": [],
@@ -420,7 +443,7 @@
    },
    "target": null,
    "text_sha256": "034c45a0a10af809249fea4245d9b38dbbaf1eda76720a2e8b4ef7642d78b935",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#seal_burying_palm": {
    "effects": [],
@@ -473,26 +496,35 @@
   "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#source_circuit": {
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "deferred": true,
-     "distance_ft": 0,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:83",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_hit_bonus": {
-      "attach_to_attack": true,
-      "bound": false,
-      "clause": " with Source Pulse",
-      "limit": "once_per_turn",
-      "named": false,
-      "trigger": "hit"
-     },
-     "type": "extra_damage"
+     "type": "state",
+     "name": "source_circuit",
+     "label": "Source Circuit",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "while": "source_circuit",
+     "of": [
+      "SOURCE_BASE_SOURCE_PULSE"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "formula": "pb"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "formula": "none",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
     }
    ],
    "options": null,
@@ -520,18 +552,38 @@
    },
    "target": null,
    "text_sha256": "b0075d95175daf305d033e47e542169a9d26bd9234e8c43b14c08d915c6c91a3",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#source_skin": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
     "source": "printed_action_type",
-    "trigger": "When you take damage from a stone, crystal, sand, earth, or mineral environmental hazard"
+    "trigger": "When you take damage from a stone, crystal, sand, earth, or mineral environmental hazard",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "of": [
+       "system:battlefield.qi_hazard",
+       "system:battlefield.terrain",
+       "system:combat.falling",
+       "system:battlefield.object",
+       "system:object_contact"
+      ]
+     }
+    }
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -542,7 +594,8 @@
    },
    "target": null,
    "text_sha256": "3a19ba7d6abb7639e12d7823b8b67308fefd60390a8d20148bc8c3516c7a5c86",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "allow_self_source": true
   },
   "tianxia.talent.source.stone_bone_source_scripture": {
    "effects": [],
@@ -627,7 +680,53 @@
     "text": "One adjacent ally touching the same stone"
    },
    "text_sha256": "bbde2b581c03b893e47763fd2d99045d98efef24721a30f5ee0aedee2fea0d39",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#mine_shelter_reflex"
+     ],
+     "answers": [
+      {
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "activation": {
+        "economy": "reaction",
+        "trigger_reading": {
+         "kind": "ally_damaged",
+         "range_ft": 5,
+         "where": {
+          "of": [
+           "system:battlefield.qi_hazard",
+           "system:battlefield.terrain",
+           "system:combat.falling",
+           "system:battlefield.object",
+           "system:object_contact"
+          ]
+         }
+        }
+       },
+       "range": {
+        "kind": "feet",
+        "feet": 5
+       },
+       "effects": [
+        {
+         "type": "damage_modifier",
+         "applies_to": "ally",
+         "half": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

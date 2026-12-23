@@ -23,9 +23,7 @@ def _use(engine, name, target=FOE):
 
 def test_scorching_rays_burns_on_second_ray_not_first():
     engine = helpers._engine(helpers._bundle("tianxia.aspect.fire", ["FIRE_TAL_SCORCHING_RAY_ART"], helpers.BOW_KIT), foe_hp=400)
-    rows = [name for name in helpers._legal(engine) if "Scorching Ray Art" in name]
-    assert rows
-    events = _use(engine, rows[0])
+    events = _use(engine, "Scorching Ray Art")
     attacks = [idx for idx, event in enumerate(events) if event.event_type == "ATTACK_ROLLED"]
     burns = [idx for idx, event in enumerate(events) if event.event_type == "CONDITION_APPLIED"
              and (event.payload or {}).get("condition_id") == "condition:typed.burning"]

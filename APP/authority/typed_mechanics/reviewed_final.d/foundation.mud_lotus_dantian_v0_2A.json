@@ -42,7 +42,7 @@
   },
   "foundation.mud_lotus_dantian_v0_2A.humble_medicine_witness": {
    "text_sha256": "150b3478c0ad07832c850a93ec9cc7d5cfeeedf8fc6c4b7b962804b34dcf8f32",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "effects": [
     {
      "ability": "none",
@@ -104,7 +104,7 @@
   },
   "foundation.mud_lotus_dantian_v0_2A.refined_pond_shelter_aura": {
    "text_sha256": "27fb3a5c3d8fea75f0416158917abe70283f84fbf375bb9f287792ede2dc5488",
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "effects": [],
    "activation": {
     "economy": "special",
@@ -130,20 +130,35 @@
   },
   "foundation.mud_lotus_dantian_v0_2A.refined_muddy_filter_dantian": {
    "text_sha256": "4cf02857d942d7da25ffb4b1baa9ef3f60137b90ba98b836ad8551a89e6cd50a",
-   "automation_coverage": "RIDERS_ONLY",
-   "effects": [],
+   "automation_coverage": "FULL",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "condition": "poisoned",
+     "on": "self",
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "poisoned"
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "when a Poison, Disease, Hunger, Alchemy, Medicine, Impurity, Pill Impurity, Poisoned, or Disease consequence would affect you"
+    "trigger": null
    },
    "range": {
     "feet": 0,
     "kind": "self"
    },
    "cost": [],
-   "use_limit": "once_per_long_rest",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
@@ -210,22 +225,25 @@
        "applies_to": "target",
        "formula": "pb"
       }
-     ]
+     ],
+     "once_group": "lotus_recovery_field"
     },
     {
      "type": "on_event",
-     "event": "temp_hp_gained",
+     "event": "support",
      "while": "Lotus Recovery Field",
      "on": "ally",
      "within_ft": 20,
      "limit": "once_per_round",
      "effects": [
       {
-       "type": "temp_hp",
-       "applies_to": "target",
+       "type": "add_support",
+       "applies_to": "self",
        "formula": "pb"
       }
-     ]
+     ],
+     "once_group": "lotus_recovery_field",
+     "support": "temp_hp"
     },
     {
      "type": "on_event",
@@ -248,7 +266,8 @@
        "applies_to": "target",
        "formula": "pb"
       }
-     ]
+     ],
+     "once_group": "lotus_recovery_field"
     }
    ],
    "activation": {
@@ -372,7 +391,8 @@
    },
    "target": {
     "text": "Self, one ally, or qualifying scene event"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.mud_lotus_dantian_v0_2A.mud_lotus_reserve": {
    "text_sha256": "165bd4dcdc2cde07d6050bd8d54e0eeda38a979a82278e9a1ad89752cfbe31d6",
@@ -396,7 +416,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.mud_lotus_dantian_v0_2A.mud_lotus_guard": {
    "text_sha256": "16f6af709fdf23093cf3a7ec30bcc8077d2ed443e4e0fc79877f0eb198b28679",

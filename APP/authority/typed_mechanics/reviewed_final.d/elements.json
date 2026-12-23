@@ -43,8 +43,14 @@
        ]
       },
       {
-       "type": "if_marked",
-       "mark": "Stellar Mark",
+       "type": "if_state",
+       "names": [],
+       "states": [
+        "aligned"
+       ],
+       "target_states": [
+        "marked Stellar Mark"
+       ],
        "effects": [
         {
          "type": "damage",
@@ -182,78 +188,77 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 10
+   "min_cl": 10,
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.yang.summer_pressure_no_shelter_for_stagnation": {
    "text_sha256": "88f27261bba814f68df3e30a8733636ad76dd2d0c2903618e2a7438800acc04a",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "elements-review",
-    "targets": [
-     "Overheat Force",
-     "Overcommit Step",
-     "Overexpose"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:63",
-     "flat": 0,
-     "formula": "pb",
-     "on": "the damage from Overheat Force",
-     "origin": "model",
-     "type": "damage_modifier"
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "on": "self",
+     "mark": "Kindled Mark",
+     "effects": [
+      {
+       "type": "light",
+       "applies_to": "self",
+       "light": "RADIANCE_BASE_GLOW",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
     },
     {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:63",
-     "flat": -10,
-     "formula": "none",
-     "on": "Overcommit Step",
-     "origin": "model",
-     "type": "speed"
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "cause": "TAL_YANG_OVERKINDLED_RESPONSES#overheat_force",
+     "subject": "unmoved",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire",
+        "radiant"
+       ],
+       "formula": "pb"
+      }
+     ]
     },
     {
-     "applies_to": "target",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:63",
-     "mark": "Overkindled Mark",
-     "origin": "structure",
-     "type": "mark"
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "cause": "TAL_YANG_OVERKINDLED_RESPONSES#overcommit_step",
+     "subject": "unmoved",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
     }
    ],
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You apply an Overkindled Mark to a creature that has not willingly moved since the end of its last turn"
+    "trigger": null,
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "WATER_BASE_WATER_LASH": {
    "text_sha256": "4b63289647ac6af12cc9c49c05faea34fa3c2c81f772e81a81d141867e9d089a",
@@ -498,7 +503,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "15-Foot Cone",
@@ -734,7 +739,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "WATER_BASE_WATER_INITIATION": {
    "text_sha256": "68a5572ad3e56606fc5a08d2b3b0977e7fe4a1751fa6fc2b8792ebc72ff91dff",
@@ -751,7 +757,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.living_current_water_pressure#mirror_water_reply": {
    "text_sha256": "fbb3cb5a709a698e6f67ab6e64bd1f664d037d068043b003a9a8a39a2babacb6",
@@ -776,7 +783,6 @@
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:68",
        "origin": "elements-review",
-       "choose_subject_destination": true,
        "destination_requires_sight": false,
        "forced": true,
        "no_opportunity_attacks": true
@@ -790,7 +796,6 @@
        "type": "movement",
        "applies_to": "target",
        "distance_ft": 10,
-       "choose_subject_destination": true,
        "destination_requires_sight": false,
        "no_opportunity_attacks": true,
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:68"
@@ -856,7 +861,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "WATER_BASE_RETURN_THE_FLOW": {
    "text_sha256": "169859d63957a0cbd76b970d99e59398bd1bc7464be56fbfedf607fe48286b65",
@@ -864,14 +869,17 @@
    "options": [
     {
      "label": "Move Water Effect",
+     "range": {
+      "kind": "self"
+     },
      "effects": [
       {
-       "type": "zone",
-       "applies_to": "target",
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area": "water basin",
        "distance_ft": 10,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:31",
-       "origin": "elements-review"
+       "choice": "return_the_flow",
+       "label": "Return the Flow"
       }
      ]
     },
@@ -879,13 +887,22 @@
      "label": "Move an Ally",
      "effects": [
       {
-       "type": "movement",
+       "type": "if_target_state",
        "applies_to": "ally",
-       "flat": 10,
-       "distance_ft": 10,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:31",
-       "origin": "elements-review"
+       "states": [
+        "near water basin",
+        "near court of the endless tide",
+        "near flood the battlefield",
+        "near when the sea forgets the shore"
+       ],
+       "effects": [
+        {
+         "type": "movement",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true,
+         "applies_to": "target"
+        }
+       ]
       }
      ]
     }
@@ -905,7 +922,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "WATER_BASE_SHAPE_CURRENT": {
    "text_sha256": "38a5f97315258f15db4eea55f2e9b442d482ac4a0b155831b255742608b6a074",
@@ -941,7 +959,13 @@
           }
          ]
         }
-       ]
+       ],
+       "name": "Flowing Current",
+       "mark": "Water Basin",
+       "at_once": "pb",
+       "profile": {
+        "counts_as": "water basin"
+       }
       },
       {
        "type": "rider_targets",
@@ -1026,7 +1050,13 @@
           }
          ]
         }
-       ]
+       ],
+       "name": "Mist Basin",
+       "mark": "Water Basin",
+       "at_once": "pb",
+       "profile": {
+        "counts_as": "water basin"
+       }
       }
      ],
      "cost": []
@@ -1110,7 +1140,13 @@
           }
          ]
         }
-       ]
+       ],
+       "name": "Cleansing Basin",
+       "mark": "Water Basin",
+       "at_once": "pb",
+       "profile": {
+        "counts_as": "water basin"
+       }
       }
      ],
      "cost": []
@@ -1165,7 +1201,13 @@
           }
          ]
         }
-       ]
+       ],
+       "name": "Pressure Basin",
+       "mark": "Water Basin",
+       "at_once": "pb",
+       "profile": {
+        "counts_as": "water basin"
+       }
       }
      ],
      "cost": []
@@ -1200,7 +1242,13 @@
           }
          ]
         }
-       ]
+       ],
+       "name": "Flowing Current",
+       "mark": "Water Basin",
+       "at_once": "pb",
+       "profile": {
+        "counts_as": "water basin"
+       }
       },
       {
        "type": "rider_targets",
@@ -1284,7 +1332,13 @@
           }
          ]
         }
-       ]
+       ],
+       "name": "Mist Basin",
+       "mark": "Water Basin",
+       "at_once": "pb",
+       "profile": {
+        "counts_as": "water basin"
+       }
       }
      ]
     },
@@ -1367,7 +1421,13 @@
           }
          ]
         }
-       ]
+       ],
+       "name": "Cleansing Basin",
+       "mark": "Water Basin",
+       "at_once": "pb",
+       "profile": {
+        "counts_as": "water basin"
+       }
       }
      ]
     },
@@ -1421,7 +1481,13 @@
           }
          ]
         }
-       ]
+       ],
+       "name": "Pressure Basin",
+       "mark": "Water Basin",
+       "at_once": "pb",
+       "profile": {
+        "counts_as": "water basin"
+       }
       }
      ]
     }
@@ -1544,28 +1610,39 @@
   },
   "tianxia.talent.water.living_current_water_pressure#drown_the_flame": {
    "text_sha256": "71e8c404f1d727afdf2907b02cc245e51ca9cf1fb7f31d874a517be44540f152",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "elements-review",
-    "targets": [
-     "Basin",
-     "Current"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
-   "effects": [],
+   "modifier": null,
+   "effects": [
+    {
+     "type": "counter_technique"
+    },
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 4,
+      "sides": 8
+     },
+     "damage_types": [
+      "fire"
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "reaction",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "on Basin/Current create or move, or Reaction"
+    "trigger": "A creature within 60 feet uses a Fire ability",
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "where": {
+      "aspects": [
+       "tianxia.aspect.fire"
+      ],
+      "by": "enemy"
+     }
+    }
    },
    "cost": [],
    "duration": {
@@ -1573,29 +1650,39 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "upgrades": [
+    {
+     "of": [
+      "WATER_BASE_SHAPE_CURRENT"
+     ],
+     "zone": {
+      "dispels": {
+       "type": "end_areas",
+       "kinds": [
+        "fire"
+       ],
+       "hostile": true,
+       "spares_secret": true,
+       "check": {
+        "name": "Cultivation Check"
+       }
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.water.living_current_water_pressure": {
    "text_sha256": "3eb7c8da7254cf4b61b51eda11f51fd7f0d19e34e993c8a93023f73a2453c78d",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "elements-review",
-    "targets": [
-     "Water Lash"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Realm Evolution",
-    "precondition": "",
-    "add_range_ft": 60,
-    "effects": []
-   },
+   "modifier": null,
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Return the Flow",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
@@ -1605,7 +1692,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.living_current_water_pressure#crushing_current": {
    "effects": [
@@ -1666,7 +1754,10 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "requires_mark": "Soaked",
+    "text": "1 Soaked foe or enemy in your Basin"
+   },
    "text_sha256": "81f135fa1f8a73258785fdca3f93d553b910ef51a40b49c12bc965b696ab4b57",
    "automation_coverage": "FULL"
   },
@@ -1688,7 +1779,15 @@
       "slashing",
       "bludgeoning"
      ],
-     "ignore_resistance": true
+     "ignore_resistance": true,
+     "then": [
+      {
+       "type": "object_mark",
+       "applies_to": "object",
+       "mark": "Scouring Erosion",
+       "doubles": "water"
+      }
+     ]
     },
     {
      "type": "save",
@@ -1726,7 +1825,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 90
@@ -1736,13 +1835,18 @@
    "text_sha256": "0ee3a266ee47db800a4335f9d39b178976e73d58f99ae0c3d0d7839fde1b853c",
    "effects": [
     {
-     "type": "state",
-     "name": "water_breathing",
-     "label": "Water Breathing",
-     "applies_to": "ally",
-     "duration": "one_hour",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:50",
-     "origin": "reviewed"
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "water_breathing",
+       "label": "Water Breathing",
+       "applies_to": "allies",
+       "duration": "one_hour"
+      }
+     ]
     }
    ],
    "activation": {
@@ -1757,7 +1861,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "EARTH_BASE_WEIGHT_SEEKING_CLOD": {
    "text_sha256": "de5c598182e70287491388eefa75656dd5295c7121700b5945ff235070331d62",
@@ -1771,14 +1876,6 @@
       {
        "type": "damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "key_ability_modifier",
-       "damage_types": [
-        "bludgeoning"
-       ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:28",
-       "origin": "elements-review",
        "dice": {
         "count": 1,
         "sides": 10
@@ -1808,21 +1905,21 @@
          4,
          10
         ]
-       ]
+       ],
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "formula": "key_ability_modifier"
       },
       {
        "type": "mark",
        "mark": "Burden Mark",
        "applies_to": "target",
        "duration": {
-        "kind": "until_removed"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:28",
-       "origin": "elements-review"
+        "kind": "until_end_of_your_next_turn"
+       }
       }
-     ],
-     "on_miss": [],
-     "origin": "elements-review"
+     ]
     }
    ],
    "options": null,
@@ -1849,7 +1946,8 @@
     "text": "One creature or object"
    },
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.earthen_handhold_bonus_action_1_min": {
    "text_sha256": "037e717dc56f04dd698e274ef3721524aef655c4150914e78052093bd6f690cb",
@@ -1892,63 +1990,96 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.earth.furrow_shield_earth_response": {
    "text_sha256": "55f8a64cc9e779ddacdb4ebb6f615356f29fd7a47d6375454516f3fe17d205c0",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "elements-review",
-    "targets": [
-     "Raise the Ridge"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "ac_bonus",
-      "applies_to": "ally",
-      "flat": 5,
-      "on": "against the triggering attack",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:55",
-      "origin": "elements-review"
-     }
-    ]
-   },
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:55",
-     "flat": 1,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "spend_resource"
-    }
-   ],
+   "modifier": null,
+   "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Raise the Ridge",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Raise the Ridge"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "EARTH_BASE_CORE_EARTH_RESPONSES#raise_the_ridge"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "earth_response",
+        "name": "Earth Response",
+        "per": "round",
+        "second_while": "court_of_bearing_ground"
+       },
+       {
+        "type": "ac_bonus",
+        "applies_to": "ally",
+        "flat": 5,
+        "duration": "triggering_attack"
+       },
+       {
+        "type": "spend_mark",
+        "mark": "Burden Mark",
+        "applies_to": "attacker"
+       },
+       {
+        "type": "choose_effects",
+        "name": "Furrow Shield",
+        "applies_to": "ally",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Keep the ridge as a Foundation Space (1 CP)",
+          "cost": [
+           [
+            {
+             "resource": "cp",
+             "amount": 1
+            }
+           ]
+          ],
+          "effects": [
+           {
+            "type": "zone",
+            "applies_to": "ally",
+            "zone_spec": {
+             "name": "Set Foundation",
+             "shape": "cube",
+             "size_ft": 5,
+             "difficult": "hostile",
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             },
+             "visual": {
+              "material": "stone"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.earth.burden_the_blade_the_ground_keeps_score_burden": {
    "text_sha256": "74676996b4291f6c369477749550a10328e46ed1d0d212923d52e987f5f5b396",
@@ -2001,7 +2132,7 @@
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp": {
    "effects": [
@@ -2093,99 +2224,109 @@
   "tianxia.talent.magma.volcanic_control_siege_arts#eruption_strike": {
    "text_sha256": "a63744690bf3285a784ee515e8bddad0164a5a1d989edc5ddccd592c1cbfa40e",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "elements-review",
-    "targets": [
-     "Magma Glob"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 2,
-    "effects": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [
-       "fire",
-       "bludgeoning"
-      ],
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:70",
-      "origin": "elements-review",
-      "dice": {
-       "count": 3,
-       "sides": 8
-      },
-      "dice_by_cl": [
-       [
-        1,
-        9,
-        3,
-        8
-       ],
-       [
-        10,
-        20,
-        4,
-        8
-       ]
-      ]
-     },
-     {
-      "type": "forced_movement",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 10,
-      "on": "",
-      "direction": "away",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:70",
-      "origin": "elements-review"
-     },
-     {
-      "type": "terrain_patch",
-      "terrain": "molten terrain",
-      "duration": {
-       "kind": "until_start_of_next_turn"
-      },
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:70",
-      "origin": "elements-review"
-     }
-    ],
-    "options": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2"
    },
-   "cost": [
-    [
-     {
-      "amount": 2,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": "once_per_turn",
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When you hit with Magma Glob, a melee attack or a Magma attack roll",
+      "trigger_reading": [
+       {
+        "kind": "own_hit",
+        "where": {
+         "aspects": [
+          "tianxia.aspect.magma"
+         ]
+        }
+       },
+       {
+        "kind": "own_hit",
+        "where": {
+         "melee": true
+        }
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "use_limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [
+        "fire",
+        "bludgeoning"
+       ],
+       "duration": "instant",
+       "origin": "elements-review",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         3,
+         8
+        ],
+        [
+         10,
+         20,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "direction": "away",
+       "duration": "instant",
+       "origin": "elements-review"
+      },
+      {
+       "type": "terrain_patch",
+       "terrain": "molten terrain",
+       "duration": {
+        "kind": "until_start_of_next_turn"
+       },
+       "origin": "elements-review"
+      }
+     ],
+     "name": "Eruption Strike"
+    }
+   ]
   },
   "tianxia.talent.magma.volcanic_control_siege_arts#furnace_mantle": {
    "effects": [
@@ -2213,6 +2354,27 @@
        "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "aspects": [
+      "tianxia.aspect.magma"
+     ],
+     "subject": "inside molten terrain|inside obsidian terrain",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "fire"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -2226,7 +2388,7 @@
     "kind": "permanent"
    },
    "text_sha256": "9ecfc002687b2a1d49ca3097a64893ff1e1b48ec166b6b3a30781205a9c270f1",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky": {
    "text_sha256": "70e0c94a863111fef5f07e636dbe97c3cd4d69845b45ec86631ba8fd48be63fd",
@@ -2351,7 +2513,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#glacier_wall": {
    "text_sha256": "c1b12f6d6a6e0ff34e95f54a002962fcc760713e70d6249a16db4ca664eff43d",
@@ -2414,7 +2577,31 @@
         "PSYCHIC"
        ]
       }
+     },
+     "profile": {
+      "counts_as": "blackglass rampart"
      }
+    },
+    {
+     "type": "on_event",
+     "event": "structure_damaged",
+     "by": "enemy",
+     "to": "actor",
+     "melee": true,
+     "of": [
+      "tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart"
+     ],
+     "actor": "near blackglass rampart",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "slashing"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -2441,7 +2628,7 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp": {
    "text_sha256": "31afe93187f056159f29ae023a6ad55bb95bd863e90605e2fcc3e3fd620c5699",
@@ -2505,11 +2692,23 @@
    "effects": [
     {
      "type": "zone",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 30,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:83",
-     "origin": "elements-review"
+     "applies_to": "area",
+     "duration": {
+      "kind": "minutes",
+      "amount": 10,
+      "concentration": false
+     },
+     "inside": [
+      {
+       "id": "stone_lung",
+       "who": "any",
+       "name": "Stone-Lung Shelter",
+       "rule": {
+        "cover": 5
+       },
+       "reading": "Three-Quarters Cover."
+      }
+     ]
     }
    ],
    "activation": {
@@ -2531,6 +2730,12 @@
     "amount": 10,
     "concentration": false,
     "kind": "minutes"
+   },
+   "automation_coverage": "FULL",
+   "area": {
+    "shape": "cube",
+    "size_ft": 10,
+    "centered_on_self": false
    }
   },
   "GLASS_BASE_FAULTLINE_MARKS": {
@@ -2548,7 +2753,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "GLASS_BASE_FAULTLINE_STRIKE": {
    "text_sha256": "a54c10e5daf50d45c5a054a9e5462eed9a1b30a73c864926c74eaa63069fc62f",
@@ -2663,7 +2869,6 @@
         "slashing"
        ],
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:35",
        "origin": "elements-review",
        "dice": {
         "count": 1,
@@ -2703,13 +2908,13 @@
        "duration": {
         "kind": "until_end_of_your_next_turn"
        },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:35",
        "origin": "elements-review",
        "cap_replacement": "owner"
       }
      ],
      "on_miss": [],
-     "origin": "elements-review"
+     "origin": "elements-review",
+     "object_target": "any"
     }
    ],
    "options": null,
@@ -2800,7 +3005,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "free": true
   },
   "TAL_GLASS_GLASS_BONE_GUARD": {
@@ -2843,7 +3048,7 @@
    },
    "target": null,
    "text_sha256": "ef5b8cb614b954475a044abccde5b6dcb9cb6fb595eec2ed62883690b2430848",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2895,14 +3100,59 @@
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#borrowed_consequence": {
    "text_sha256": "8620ac28e6cffe88972bf02d38979670f000274d89c2e963d0a41d30600402ee",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "of": [
+      "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "half_trigger_damage"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "types": [
+      "fire",
+      "radiant",
+      "thunder"
+     ],
+     "by": "self",
+     "of": [
+      "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "parts": [
+        {
+         "formula": "half_trigger_damage"
+        },
+        {
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "typing_status": "checked",
    "structure_source": "reviewed",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You reduce damage with Diminish Force"
+    "trigger": null,
+    "modifies": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -2910,24 +3160,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_WAX_CLINGING_SEAL": {
    "text_sha256": "62a33c0e54768adb9969133d8bda7c7b89383fcc3f1f97ef872a903fece7eaa8",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "elements-review",
-    "targets": [
-     "Press Seal"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -2941,7 +3178,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_WAX_FLOWING_WAX_STEP": {
    "text_sha256": "7881e3a5ad1ada35608405663a1fc82c8b9e784cb9369ddde0f520eef8932682",
@@ -2955,12 +3192,16 @@
    ],
    "effects": [
     {
-     "type": "state",
-     "name": "flowing_wax_step",
-     "duration": "until_end_of_turn",
-     "label": "Flowing Wax Step: your movement through your own Soft Wax does not provoke Opportunity Attacks",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:154",
-     "origin": "auto-wax"
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "ignore_difficult",
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": "speed",
+     "no_opportunity_attacks": true
     }
    ],
    "activation": {
@@ -2975,7 +3216,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.air.gale_push_drawing_breath_vector#drawing_breath": {
    "text_sha256": "89dcf0ab42173df8adea7c5e0e13b1d76e023fd5ddc348154810ccf7e1f73315",
@@ -3210,18 +3451,36 @@
        {
         "type": "forced_movement",
         "applies_to": "target",
-        "direction": "away",
         "distance_ft": 25,
-        "duration": "instant"
+        "direction": "away",
+        "on_collision": [
+         {
+          "type": "damage",
+          "applies_to": "both",
+          "dice": {
+           "count": 3,
+           "sides": 6
+          },
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "collision": "any"
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "both",
+          "collision": "any"
+         }
+        ]
        }
       ],
       "on_success": [
        {
         "type": "forced_movement",
         "applies_to": "target",
-        "direction": "away",
         "distance_ft": 10,
-        "duration": "instant"
+        "direction": "away"
        }
       ]
      }
@@ -3249,18 +3508,36 @@
       {
        "type": "forced_movement",
        "applies_to": "target",
-       "direction": "away",
        "distance_ft": 25,
-       "duration": "instant"
+       "direction": "away",
+       "on_collision": [
+        {
+         "type": "damage",
+         "applies_to": "both",
+         "dice": {
+          "count": 3,
+          "sides": 6
+         },
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "collision": "any"
+        },
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "both",
+         "collision": "any"
+        }
+       ]
       }
      ],
      "on_success": [
       {
        "type": "forced_movement",
        "applies_to": "target",
-       "direction": "away",
        "distance_ft": 10,
-       "duration": "instant"
+       "direction": "away"
       }
      ]
     }
@@ -3278,7 +3555,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting#breath_stealing_palm": {
    "text_sha256": "71fc00feba9ccf86d53db083635c4e80fb9a2822e157e9f308fbfbf9f8ee410f",
@@ -3427,7 +3704,35 @@
   },
   "tianxia.talent.air.wind_borne_body_sky_step_sky_step#wind_borne_body": {
    "text_sha256": "019a136cb5e31211cd9757c4e8b867c62b2c9de63033115d353b13c98945b2ae",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "self": "inside air current",
+     "effects": [
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 30,
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       }
+      },
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 45,
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       },
+       "min_cl": 10
+      }
+     ]
+    }
+   ],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
@@ -3468,7 +3773,7 @@
    },
    "activation": {
     "economy": "passive",
-    "modifies": "Gather Current",
+    "modifies": null,
     "requirement": null,
     "source": "printed_action_type",
     "trigger": null
@@ -3479,7 +3784,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt": {
    "text_sha256": "764e3ccc2fe31f474615daf0dd93fe8712b6762cf7c7692bfe8cd4b24d9896e4",
@@ -3646,13 +3951,13 @@
    "text_sha256": "ff805a731bca87ee04e96ba03f80cc6b084d4fa350dd3db7c750c4a02c757883",
    "effects": [],
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "on Lightning hit",
+    "trigger": null,
     "trigger_reading": [
      {
       "kind": "own_hit"
@@ -3750,7 +4055,22 @@
      "label": "Charge a 5-foot Space",
      "area": {
       "shape": "square",
-      "size_ft": 5
+      "size_ft": 5,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "31de2fc31336f7561d849f695277c93ed3141cfd34011e8a68a7512688ad8d1b": "hostile"
+       },
+       "cues": {
+        "enemy": false,
+        "allies": false,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
      },
      "effects": [
       {
@@ -3884,6 +4204,94 @@
       {
        "type": "state",
        "name": "body_circuit",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "Charge Yourself: Nerve Circuit",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 10
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 15
+      },
+      {
+       "type": "state",
+       "name": "charged_static",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "mark",
+       "mark": "Charged",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      },
+      {
+       "type": "state",
+       "name": "nerve_circuit",
+       "label": "Nerve Circuit: Advantage on one save against lost Speed, Prone or lost Reactions",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "Charge Yourself: Conduction Circuit",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 10
+      },
+      {
+       "type": "gain_resource",
+       "resource_id": "resource:named.thunder_charge",
+       "flat": 1,
+       "min_cl": 15
+      },
+      {
+       "type": "state",
+       "name": "charged_static",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "mark",
+       "mark": "Charged",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      },
+      {
+       "type": "state",
+       "name": "conduction_circuit",
+       "label": "Conduction Circuit: laying a Charge makes you Conductive",
        "duration": "until_start_of_next_turn"
       }
      ]

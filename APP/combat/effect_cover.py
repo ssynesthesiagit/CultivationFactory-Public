@@ -23,27 +23,31 @@ def apply(ctx, row):
 
 
 FACE = 'condition:typed.shield_face'
+TOTAL = 99
 EDGES = {'north': (0, -1), 'south': (0, 1), 'west': (-1, 0), 'east': (1, 0)}
 
 
 def face(ctx, row):
-    """A Shield Face: a wall on one edge of the user's space that goes where they go. ``edge`` names it, or faces the attacker."""
+    """A Shield Face: a wall on one edge of the user's space that goes where they go. ``edge`` names it, or faces the attacker.
+    ``cover`` is what it gives: 5 for Three-Quarters Cover, TOTAL for Total Cover."""
     from .typed_executor import effect_expiry
     actor = ctx.actor
     edge = row.get('edge')
     if edge is None:  # pivoted at whoever attacks
         dx, dy = ctx.target.position.x - actor.position.x, ctx.target.position.y - actor.position.y
         edge = ('east' if dx > 0 else 'west') if abs(dx) > abs(dy) else ('south' if dy > 0 else 'north')
+    cover = row.get('cover', 5)
+    label = 'Total Cover' if cover == TOTAL else 'Three-Quarters Cover'
     for key in [key for key, held in actor.conditions.items() if held.condition_id == FACE]:
         old = actor.conditions[key]
-        old.data = {**old.data, 'edge': edge, 'label': f"Shield Face to the {edge}: Three-Quarters Cover ({old.data['width_ft']} feet wide)"}
+        old.data = {**old.data, 'edge': edge, 'cover': cover, 'label': f"Shield Face to the {edge}: {label} ({old.data['width_ft']} feet wide)"}
         return
     ctx.engine._apply_condition(actor, FACE, ctx.source, actor.entity_id, expires_on=effect_expiry(ctx, row, actor, condition=True),
-        data={'edge': edge, 'width_ft': row['width_ft'], 'label': f"Shield Face to the {edge}: Three-Quarters Cover ({row['width_ft']} feet wide)"})
+        data={'edge': edge, 'cover': cover, 'width_ft': row['width_ft'], 'label': f"Shield Face to the {edge}: {label} ({row['width_ft']} feet wide)"})
 
 
 def faces(engine):
-    """Every Shield Face raised now: (the bearer's square center, half its space, its direction, half its width), in squares."""
+    """Every Shield Face raised now: (the bearer's square center, half its space, its direction, half its width, its cover), in squares."""
     out = []
     for actor in engine.state.actors.values():
         for held in actor.conditions.values():
@@ -51,26 +55,26 @@ def faces(engine):
                 cells = engine._actor_cells(actor)
                 side = len({x for x, _y in cells}) / 2
                 middle = (sum(x for x, _y in cells) / len(cells), sum(y for _x, y in cells) / len(cells))
-                out.append((middle, side, EDGES[held.data['edge']], held.data['width_ft'] / 10))
+                out.append((middle, side, EDGES[held.data['edge']], held.data['width_ft'] / 10, held.data.get('cover', 5)))
     return out
 
 
 def behind_face(raised, start, end):
-    """Whether the line from start to end comes in through one of the raised Shield Faces."""
-    for (x, y), side, (dx, dy), half in raised:
+    """The cover of the raised Shield Face the line from start to end comes in through (0: none)."""
+    for (x, y), side, (dx, dy), half, cover in raised:
         ahead, after = (start.x - x) * dx + (start.y - y) * dy, (end.x - x) * dx + (end.y - y) * dy
         if ahead > side >= after:
             part = (ahead - side) / (ahead - after)
             if abs((start.x + part * (end.x - start.x) - x) * dy + (start.y + part * (end.y - start.y) - y) * dx) <= half + 1e-9:
-                return True
-    return False
+                return cover
+    return 0
 
 
 def face_cover(engine, attacker, target):
     """What a melee attack meets: a Shield Face raised against it, and no other cover."""
     raised = faces(engine)
-    return 5 if raised and all(behind_face(raised, position(point(a)), position(point(b)))
-                               for a in engine._actor_volume(attacker) for b in engine._actor_volume(target)) else 0
+    return min(behind_face(raised, position(point(a)), position(point(b)))
+               for a in engine._actor_volume(attacker) for b in engine._actor_volume(target)) if raised else 0
 
 
 def granted(target):
@@ -79,11 +83,16 @@ def granted(target):
     return max((row.get('cover') or 0 for row in condition_rules(target)), default=0)
 
 
-def reduction(engine, attacker, target, cover):
+def reduction(engine, attacker, target, cover, mode=None):
     from .shot_geometry import action
+    from .typed_reactions import attack_defenses
     current = action(engine, attacker)
-    if current is None or cover > 5:
+    if current is None or not cover or cover > 5:
         return None
+    typed = current.parameters.get('typed') or {}
+    # "Your attacks ignore Half Cover": a "defense" row of kind ignore_cover, its amount the most cover it passes (2 or 5).
+    if any(cover <= row['amount'] for row in attack_defenses(engine, attacker, target, 'ignore_cover', typed, current.source_definition_id, mode)):
+        return 2
     return covered_levels(attacker, target, current, cover)
 
 
@@ -91,7 +100,10 @@ def covered_levels(attacker, target, current, cover):
     """Pure shared query for attack and spatial-save cover consumers."""
     if attacker is None or current is None or cover > 5:
         return None
-    aspect = (current.parameters.get('typed') or {}).get('aspect')
+    typed = current.parameters.get('typed') or {}
+    if cover == 2 and typed.get('ignores_half_cover'):  # the ability's own ("Source Pulse ignores Half Cover")
+        return 1
+    aspect = typed.get('aspect')
     for condition in target.conditions.values():
         if (condition.condition_id == CONDITION and condition.source_actor_id == attacker.entity_id
                 and (not condition.data.get('by_aspect') or condition.data['by_aspect'] == aspect)):
@@ -100,7 +112,15 @@ def covered_levels(attacker, target, current, cover):
     if any((condition.data.get('rule') or {}).get('cover_ignored') and condition.source_actor_id == attacker.entity_id
            for condition in attacker.conditions.values()):
         return 2
-    return None
+    # or it looks past Half Cover, whoever gave it that ("allies ignore Half Cover")
+    if cover == 2 and any((condition.data.get('rule') or {}).get('half_cover_ignored') for condition in attacker.conditions.values()):
+        return 2
+    # or against a creature laid open to everyone (Sovereign Fault: "ignoring all Resistance, Cover ..."), or whose cover is suppressed
+    if any((condition.data.get('rule') or {}).get(word) for condition in target.conditions.values() for word in ('laid_open', 'loses_cover')):
+        return 2
+    # a weapon whose shots step Cover down (rule "cover_steps"; the condition names the weapon)
+    return next((condition.data['rule']['cover_steps'] for condition in attacker.conditions.values()
+                 if (condition.data.get('rule') or {}).get('cover_steps') and condition.data.get('weapon') == current.action_id), None)
 
 
 def rays(engine, origins, targets, *, purpose='attack'):
@@ -135,7 +155,7 @@ def ray_bonus(engine, ray, *, deep=False):
 
 def terrain_bonus(engine, origins, targets, *, purpose='attack', deep=False):
     raised = faces(engine)
-    return min((max(ray_bonus(engine, ray, deep=deep), 5 if raised and behind_face(raised, a, b) else 0) for a, b, ray in
+    return min((max(ray_bonus(engine, ray, deep=deep), behind_face(raised, a, b) if raised else 0) for a, b, ray in
                 rays(engine, origins, targets, purpose=purpose)), default=0)
 
 
@@ -156,7 +176,7 @@ def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', ta
               for cell in engine._actor_volume(actor)} if purpose == 'effect' else set()
     for a, b, ray in selected:
         body = 2 if any(point(cell) in bodies for cell in ray[1:-1]) else 0
-        values.append(max(ray_bonus(engine, ray, deep=True), body, 5 if raised and behind_face(raised, a, b) else 0))
+        values.append(max(ray_bonus(engine, ray, deep=True), body, behind_face(raised, a, b) if raised else 0))
     bonus = max(min(values, default=0), granted(target))
     # Aura cover is attack-only protection; do not silently broaden it to saves.
     if purpose == 'attack' and source is not None:
@@ -216,7 +236,7 @@ def _formula(text: Any, numbers: dict[str, Any]) -> int | None:
 
 def stats(zone: Any) -> dict[str, Any] | None:
     """The wall's AC and hit points (None when the text prints neither, or the wall is not solid)."""
-    rule = (zone.trigger_profile.get("wall") or {}).get("object") or {}
+    rule = (zone.trigger_profile.get("wall") or {}).get("object") or zone.trigger_profile.get("centre_object") or {}
     numbers = zone.trigger_profile.get("numbers") or {}
     ac, hp = _formula(rule.get("ac"), numbers), _formula(rule.get("hp"), numbers)
     if ac is None or hp is None:
@@ -227,19 +247,39 @@ def stats(zone: Any) -> dict[str, Any] | None:
             **({"resist": [str(kind).upper() for kind in rule["resist"]]} if rule.get("resist") else {})}  # plain Resistance (Force Wall; rider lane 10)
 
 
-def defense_stats(ctx: Any, zone: Any) -> dict[str, Any] | None:
-    """Per-hit wall defenses; subscribers qualify defenses without changing the saved base wall."""
-    row = stats(zone)
-    if row is None:
-        return None
-    return row
+WALL_TAGS = {"structure": True, "barrier": True, "temporary_barrier": True}  # what an ability's words call a raised wall
 
 
-def reduced(numbers: dict[str, Any], amount: int, kind: str) -> int:
-    """One packet of a technique's damage after the wall's own Immunity, Resistance and Vulnerability."""
-    if kind in numbers["immune"]:
-        return 0
-    return (amount // 2 if kind in numbers.get("resist", ()) else amount) * (2 if kind in numbers["vulnerable"] else 1)
+class WallSection:
+    """One section of a wall raised by a power, with the fields the object rules read (objects.deal, object_rules.has_tag)."""
+    unattended = flammable = False
+    object_kind = "WALL"
+
+    def __init__(self, zone: Any, section: Any) -> None:
+        numbers = stats(zone)
+        self.zone, self.section, self.object_id = zone, section, zone.zone_id
+        self.ac, self.damage_threshold, self.damage_immunities = numbers["ac"], numbers["threshold"], numbers["immune"]
+        self.component = {"name": zone.trigger_profile.get("name") or "Wall", **WALL_TAGS,
+                          "resist": numbers.get("resist"), "vulnerable": numbers["vulnerable"], "resist_mundane": numbers["resist_mundane"]}
+
+    @property
+    def current_hp(self) -> int:
+        return hit_points_left(self.zone, self.section)
+
+    @property
+    def destroyed(self) -> bool:
+        return not self.zone.active or self.section not in self.zone.affected_cells
+
+    def damaged(self, engine: Any, result: dict[str, Any], source: str) -> dict[str, Any]:
+        """Take one worked-out instance of damage (object_rules.work_out) off this section."""
+        kinds = sorted({kind for _amount, kind in result["packets"]}) or ["UNTYPED"]
+        _damage(engine, self.zone, self.section, int(result["total"]), source, " and ".join(kinds))
+        return {**result, "destroyed": self.destroyed}
+
+
+def sections_of(zone: Any) -> tuple[Any, ...]:
+    """The squares its hit points stand in: a wall's own, or the middle of an area a small placed thing gives (a lantern, an anchor)."""
+    return (zone.center,) if zone.trigger_profile.get("centre_object") else zone.affected_cells
 
 
 def section_at(engine: Any, cell: Any) -> tuple[Any, Any] | None:
@@ -247,10 +287,10 @@ def section_at(engine: Any, cell: Any) -> tuple[Any, Any] | None:
     from . import zones
 
     for zone in zones.typed_zones(engine):
-        if not zone.trigger_profile.get("wall") or stats(zone) is None:
+        if stats(zone) is None:
             continue
         opened = {tuple(row["cell"]) for row in zone.trigger_profile.get("openings") or []}
-        for section in zone.affected_cells:
+        for section in sections_of(zone):
             if (section.x, section.y) == (cell.x, cell.y) and (section.x, section.y) not in opened:
                 return zone, section
     return None
@@ -264,18 +304,28 @@ def hit_points_left(zone: Any, section: Any) -> int:
 
 
 # ------------------------------------------------------------------------------------------------ the actions
-def _wall_names() -> set[str]:
+def _raises_a_wall(record: dict[str, Any]) -> bool:
+    """Whether an ability raises a wall its user lays out (not one that rings its own area)."""
     from . import zones
 
-    return set((zones.terrain_rules().get("walls") or {}))
+    return str(record.get("name") or "").strip().lower() in (zones.terrain_rules().get("walls") or {}) or any(
+        not wall.get("ring") for wall in walls_of(record))
+
+
+def walls_of(rows: Any) -> list[dict[str, Any]]:
+    """Every wall the zone effects in these rows raise."""
+    if isinstance(rows, dict):
+        return [*([rows["wall"]] if rows.get("type") == "zone" and rows.get("wall") else []), *walls_of(list(rows.values()))]
+    return [wall for row in rows for wall in walls_of(row)] if isinstance(rows, list) else []
 
 
 def wall_actions(info: dict[str, Any]) -> list[Any] | None:
     from .gate2_runtime_models import ActionDefinition, EconomyKind
+    from .objects import attack_group, paid_attacks
 
     out = []
     # One "Attack a wall section" with its best weapon (the Attack action's attacks, Extra Attack included). The weapon
-    # rides in "wall_weapon", not "weapon", so nothing that reads weapon attacks (opportunity attacks, masteries) sees it.
+    # rides in "object_weapon", not "weapon", so nothing that reads weapon attacks (opportunity attacks, masteries) sees it.
     weapons = []
     for row in info.get("actions") or []:
         typed = (row.parameters or {}).get("typed") or {}
@@ -286,12 +336,13 @@ def wall_actions(info: dict[str, Any]) -> list[Any] | None:
             weapons.append((int(row.parameters.get("expected_damage") or 0), row.source_definition_id, row, typed, attack))
     if weapons:
         value, source, row, typed, attack = max(weapons, key=lambda item: (item[0], item[1]))
+        group = attack_group(row, typed, attack)
         name, reach = row.display_name.removesuffix(" attack"), int(row.range_ft or 5)
     else:
         from .factory_compiler import unarmed_strike_weapon
 
         strength = int(info["mods"].get("STR") or 0)
-        value, source, name, reach, attack = max(1, 1 + strength), "unarmed", "an Unarmed Strike", 5, {"attack_kind": "unarmed"}
+        value, source, name, reach, attack, group = max(1, 1 + strength), "unarmed", "an Unarmed Strike", 5, {"attack_kind": "unarmed"}, "unarmed"
         typed = {"weapon": unarmed_strike_weapon(strength), "numbers": {**info["numbers"], "attack_bonus": info["pb"] + strength}, "mundane": True}
     out.append(ActionDefinition(
         source_definition_id=f"action:typed.{info['short']}.wall_attack", display_name="Attack a wall section", owner_id=info["actor_id"],
@@ -299,13 +350,13 @@ def wall_actions(info: dict[str, Any]) -> list[Any] | None:
         parameters={"typed": {"effects": [{"type": "wall_attack", "attack_kind": attack.get("attack_kind"), "count": int(attack.get("count") or 1),
                                            "evidence": f"Attack one 5-foot section of a solid wall with {name} (its AC and hit points are its text's)."}],
                               # Typed range is projectile delivery; catalog range also stores melee reach.
-                              "wall_melee": typed.get("range_ft") is None,
-                              "wall_weapon": dict(typed.get("weapon") or {}), "wall_weapon_source": source, "mundane": typed.get("mundane"), "numbers": dict(typed.get("numbers") or {}),
+                              "object_melee": typed.get("range_ft") is None, "object_weapon_group": group,
+                              "object_weapon": dict(typed.get("weapon") or {}), "object_weapon_source": source, "mundane": typed.get("mundane"), "numbers": dict(typed.get("numbers") or {}),
                               "duration": {"kind": "instant"}, "riders": [], "source": "wall_attack"},
                     "expected_damage": value, "any_cell": True, "ai_empty_area_filter": False, "wall_attack": True, "basic": True}))
+    out.extend(paid_attacks(info, out[-1], group))
     owned = info.get("owned_ids") or []
-    walls = _wall_names()
-    if any(str((info["mechanics"].get(record) or {}).get("name") or "").strip().lower() in walls for record in owned):
+    if any(_raises_a_wall(info["mechanics"].get(record) or {}) for record in owned):
         for key, label, kind in (("wall_point", "Wall point", "CELL"), ("wall_clear", "Clear wall points", "SELF")):
             out.append(ActionDefinition(
                 source_definition_id=f"action:typed.{info['short']}.{key}", display_name=label, owner_id=info["actor_id"],
@@ -426,54 +477,14 @@ def wall_clear(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def wall_attack(ctx: Any, eff: dict[str, Any]) -> None:
-    from .gate2_runtime_models import DiceSpec
+    """Swing at (or aim a technique at) the raised wall in the chosen square, by the rules for objects."""
+    from . import objects
 
-    engine, actor = ctx.engine, ctx.actor
-    aim = getattr(ctx.intent, "destination", None)
-    weapon = (ctx.typed or {}).get("wall_weapon") or {}
-    for index in range(int(eff.get("count") or 1)):
-        found = section_at(engine, aim) if aim is not None else None
-        if found is None:
-            if index == 0:
-                ctx.rider("No wall section there to attack.")
-            return
-        zone, section = found
-        row = defense_stats(ctx, zone)
-        roll = engine.roller.d20(
-            modifier=int(ctx.numbers.get('attack_bonus') or 0),
-            actor_id=actor.entity_id,
-            reason=f'ATTACK:{ctx.source}:wall:{index + 1}',
-            mode=engine.direct_attack_mode(actor),
-        )
-        engine._record_roll(roll)
-        natural = int(roll.natural_result or 0)
-        hit = natural != 1 and (natural == 20 or roll.total >= row["ac"])
-        engine._append_event("CHECK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=(),
-                             payload={"actor": roll.model_dump(mode="json"), "dc": row["ac"], "success": hit, "check": "Attack on a wall section",
-                                      "zone_id": zone.zone_id, "cell": [section.x, section.y]})
-        if not hit:
-            continue
-        dice = DiceSpec(**weapon["damage"]) if weapon.get("damage") else DiceSpec(count=1, sides=4, modifier=0)
-        damage = engine.roller.roll(dice, actor_id=actor.entity_id, reason=f"DAMAGE:{ctx.source}:wall:{index + 1}", critical=natural == 20,
-                                    fixed_damage=weapon.get("fixed_damage"))
-        engine._record_roll(damage)
-        from .typed_reactions import _counts_as_mundane as counts_as_mundane
-        kind = str(weapon.get("damage_type") or "UNTYPED").upper()
-        kinds = [kind]
-        if kinds != [kind]:
-            from .typed_executor import choose_damage_type
-            kind = choose_damage_type(ctx, kinds, [])
-        amount = int(damage.total)
-        if kind in row["immune"]:
-            amount = 0
-        elif kind in row.get("resist", ()) or (counts_as_mundane(ctx.engine, ctx.typed or {}, actor.entity_id, ctx.source) and ("ALL" in row["resist_mundane"] or kind in row["resist_mundane"])):
-            amount //= 2  # "Resistances Bludgeoning, Piercing, Slashing" (Force Wall); "Resistance to nonmagical damage" (Lava Wall) / "from noncultivated attacks" (Puzzle Wall)
-        if kind in row["vulnerable"]:
-            amount *= 2
-        amount *= int(row.get("damage_multiplier") or 1)
-        _damage(engine, zone, section, amount, ctx.source, kind)
-        if aim is None or section_at(engine, aim) is None:
-            return  # it broke
+    found = section_at(ctx.engine, ctx.intent.destination)
+    if found is None:
+        ctx.rider("No wall section there to attack.")
+        return
+    objects.at_wall(ctx, eff, WallSection(*found))
 
 
 def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind: str) -> None:
@@ -481,8 +492,6 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
 
     row = stats(zone)
     key = f"{section.x},{section.y}"
-    if amount < row["threshold"]:  # Damage Threshold
-        amount = 0
     if row["scope"] == "wall":
         taken = int(zone.trigger_profile.get(WALL_KEY) or 0) + amount
         zone.trigger_profile = {**zone.trigger_profile, WALL_KEY: taken}
@@ -491,23 +500,37 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
         taken = sections[key] = int(sections.get(key) or 0) + amount
         zone.trigger_profile = {**zone.trigger_profile, SECTION_KEY: sections}
     left = row["hp"] - taken
+    owner, breaker = engine.state.actors.get(zone.owner_id), engine.state.actors.get(engine.state.current_actor_id)
+    told = {"actor": breaker, "subject": owner, "source_id": zone.source_definition_id}
+
+    def tell(kind: str) -> None:
+        """Its owner's answers to this wall being struck, or broken (at ``section``)."""
+        from .typed_reactions import dispatch_creature_reactions, on_event
+
+        if owner is None or breaker is None:
+            return
+        engine._broken_at = section
+        on_event(engine, {"kind": kind, **told})
+        dispatch_creature_reactions(engine, breaker, kind, source_id=zone.source_definition_id, event=told)
+
     engine._append_event("GM_RIDER", source, actor_id=engine.state.current_actor_id,
                          payload={"rider": f"{zone.trigger_profile.get('name') or 'Wall'}: {amount} {kind.lower()} damage to the "
-                                           f"{'wall' if row['scope'] == 'wall' else 'section'} at ({section.x},{section.y}); "
+                                           f"{'thing' if zone.trigger_profile.get('centre_object') else 'wall' if row['scope'] == 'wall' else 'section'} at ({section.x},{section.y}); "
                                            f"{max(0, left)} of {row['hp']} hit points left."})
+    if amount:
+        tell("structure_damaged")
     if left > 0:
         engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
-        return
-    destroyed = zone.affected_cells if row["scope"] == "wall" else tuple(
-        cell for cell in zone.affected_cells if (cell.x, cell.y) == (section.x, section.y))
-    if row["scope"] == "wall":
+    elif row["scope"] == "wall":
         zones.remove(engine, zone, "DESTROYED")
-        return
-    zone.affected_cells = tuple(cell for cell in zone.affected_cells if (cell.x, cell.y) != (section.x, section.y))
-    engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
-    if not zone.affected_cells:
-        zones.remove(engine, zone, "DESTROYED")
-    zones.sync_walls(engine)
+    else:
+        zone.affected_cells = tuple(cell for cell in zone.affected_cells if (cell.x, cell.y) != (section.x, section.y))
+        engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
+        if not zone.affected_cells:
+            zones.remove(engine, zone, "DESTROYED")
+        zones.sync_walls(engine)
+    if left <= 0:
+        tell("structure_destroyed")
 
 
 # ------------------------------------------------------------------------------------------------ the AI raises a wall
@@ -550,6 +573,100 @@ def tactical(engine: Any, actor: Any, action: Any, out: list[Any]) -> list[Any]:
             if index in best else candidate for index, candidate in enumerate(out)]
 
 
+def _shelter(ctx, row, flight, source):
+    from dataclasses import replace
+
+    from .typed_executor import bears_mark, run_effects
+    from .typed_reactions import outmatches
+
+    sheltered = [one for one in flight.targets if one is not None and one.team_id == ctx.actor.team_id and bears_mark(one, ctx.actor.entity_id, row["bearing"])]
+    if not outmatches(ctx, source):
+        for one in sheltered:
+            run_effects(replace(ctx, target=one, targets=[one]), row.get("on_fail") or [])
+        return
+    flight.targets = [one for one in flight.targets if one not in sheltered]
+    ctx.engine._typed_countered = not flight.targets
+
+
+def interpose(ctx, row):
+    """A Barrier raised in the way of the attack or area technique that set off this Reaction.
+
+    The act strikes the Barrier first: it is stopped while the Barrier stands and goes on once the Barrier breaks. The
+    Barrier (``wall``, a zone's wall data) then stays on the map for the ability's duration, where there is a free square
+    in the way. A wall without hit points of its own lets nothing through and leaves nothing behind. ``rebound``: what
+    the stopped act's source then suffers. ``bearing``: no wall in the way, but shelter from the technique for everyone of
+    its side with this mark, wherever they stand; ``on_fail``: what they get instead against a higher Realm that wins through."""
+    from . import object_rules, typed_executor, zones
+    from .gate2_runtime_models import DiceSpec, Position
+    from .paid_relocation import preserve_pending
+
+    engine = ctx.engine
+    attack, flight = getattr(engine, "_typed_pending_attack", None), getattr(engine, "_typed_pending_technique", None)
+    if row.get("bearing"):
+        if flight is not None:  # else it answers the damage itself, which its other rows deal with
+            _shelter(ctx, row, flight["context"], engine.state.actors[flight["actor"]])
+        return
+    source = engine.state.actors[(attack or {}).get("attacker") or flight["actor"]]
+    behind = [engine.state.actors[attack["target"]]] if attack else [t for t in flight["context"].targets if t.team_id == ctx.actor.team_id]
+    protected = min(behind, key=lambda one: engine._distance_actor_to_actor(ctx.actor, one))
+    standing = {(one.position.x, one.position.y) for one in engine.state.actors.values() if one.active}
+    way = [cell for cell in engine.grid.ray_cells(source.position, protected.position)[1:-1] if cell not in standing and cell not in engine.grid.blocked]
+    wall = row["wall"]
+    last = way[-1] if way else (protected.position.x, protected.position.y)
+    cells = zones.wall_cells(engine, source.position, Position(x=last[0], y=last[1]), wall["length_ft"])
+    stands, zone = True, None
+    if wall.get("object"):
+        spec = {"name": ctx.action.display_name, "wall": wall, "cells": cells, "size_ft": wall["length_ft"], "duration": ctx.typed.get("duration")}
+        zone = zones.prospective_zone(ctx, spec, cells[0])
+        numbers = stats(zone)
+        if attack:
+            roll = engine.roller.d20(modifier=attack["bonus"], actor_id=source.entity_id, reason=f"ATTACK:{attack['source_id']}:wall:1",
+                                     mode=engine.direct_attack_mode(source))
+            engine._record_roll(roll)
+            natural = int(roll.natural_result or 0)
+            hit = natural != 1 and (natural == 20 or roll.total >= numbers["ac"])
+            engine._append_event("CHECK_ROLLED", attack["source_id"], actor_id=source.entity_id, target_ids=(),
+                                 payload={"actor": roll.model_dump(mode="json"), "dc": numbers["ac"], "success": hit, "check": f"Attack on {ctx.action.display_name}"})
+            amount, kind = 0, str(attack["damage_type"] or "UNTYPED").upper()
+            if hit and isinstance(attack["damage"], DiceSpec):
+                damage = engine.roller.roll(attack["damage"], actor_id=source.entity_id, reason=f"DAMAGE:{attack['source_id']}:wall:1", critical=natural == 20)
+                engine._record_roll(damage)
+                amount = damage.total
+            elif hit and attack["damage"] is not None:
+                amount = attack["damage"].modifier
+        else:
+            from .objects import technique_damage_row
+
+            first = technique_damage_row(flight["context"].typed.get("effects"))
+            amount, kind = typed_executor._damage_roll(flight["context"], first) if first else (0, "UNTYPED")
+        section = WallSection(zone, cells[0])
+        taken = object_rules.work_out([(int(amount), str(kind).upper())], section)
+        stands = taken["total"] < numbers["hp"]
+        if way:
+            engine.state.zones[zone.zone_id] = zone
+            engine._append_event("ZONE_CREATED", ctx.source, actor_id=ctx.actor.entity_id, payload={"zone": zone.model_dump(mode="json")})
+            if taken["total"]:
+                section.damaged(engine, taken, ctx.source)
+            zones.sync_walls(engine)
+    engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(source.entity_id,), payload={
+        "log": f"{ctx.action.display_name}: the {'attack' if attack else 'technique'} is {'stopped' if stands else 'not stopped: the Barrier breaks'}."})
+    if not stands:
+        return
+    if attack:
+        preserve_pending(engine, "_typed_negated")
+        engine._typed_negated = {*getattr(engine, "_typed_negated", set()), (source.entity_id, protected.entity_id)}
+    else:
+        held = {(cell.x, cell.y) for cell in cells}
+        flight["context"].targets = [one for one in flight["context"].targets
+                                     if one is not protected and held.isdisjoint(engine.grid.ray_cells(source.position, one.position))]
+        if not flight["context"].targets:
+            preserve_pending(engine, "_typed_countered")
+            engine._typed_countered = True
+    typed_executor.run_effects(ctx, row.get("rebound") or [])
+
+
 def damage_section(engine, zone, section, amount, source, kind):
-    """Commit damage against the wall's frozen HP and open only a destroyed section."""
-    _damage(engine, zone, section, amount, source, kind)
+    """One instance of damage to a wall section by its own defenses; only a destroyed section opens."""
+    from . import objects
+
+    objects.deal(engine, None, WallSection(zone, section), [(amount, kind)], source)

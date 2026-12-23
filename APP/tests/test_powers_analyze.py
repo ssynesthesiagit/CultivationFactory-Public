@@ -84,7 +84,8 @@ def test_when_the_foe_acts():
     for ability, mode, ac, focus in [(RESEARCH + "identify_rhythms", "NORMAL", 2, 1), (ARTS + "perfect_counter_read", "DISADVANTAGE", 0, 0)]:
         for analyzed in (True, False):
             f = fight(ability, analyzed=analyzed)
-            roll = next(x.payload for x in press(f, "Unarmed Strike", ME, dice=(12, 12, 1), who=FOE) if x.event_type == "ATTACK_ROLLED")
+            roll = next(x.payload for x in press(f, "Unarmed Strike", ME, dice=(12, 12, 1), who=FOE)
+                        if x.event_type == "ATTACK_ROLLED" and x.payload["actor_id"] == FOE)  # not my strike back
             assert (roll["mode"], roll["target_ac"]) == ((mode, f.me.armor_class + ac) if analyzed else ("NORMAL", f.me.armor_class)), ability
             assert f.me.resources[FOCUS] == (focus if analyzed else 1), ability
     for analyzed, held, walked in ((True, 1, 30), (True, 0, 15), (False, 1, 0)):  # half my Speed, or all of it for Focus

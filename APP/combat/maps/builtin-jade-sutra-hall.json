@@ -5,6 +5,7 @@
  "description": "A 160 by 120 foot sect hall with a broad jade assembly aisle, three north reading rooms and three south meditation rooms. Shelves stand against walls; reading tables leave room to walk around them. Six wooden doors can be opened or destroyed (18 HP, AC 15); the red walls remain solid. Bookcases and screens block their squares until destroyed. Incense stands give +2 AC cover. Rugs, mats and the floor emblem are scenery only. Both sides begin in the assembly aisle, with room to circle the central carpet.",
  "picker_order": 9,
  "natural_haze": false,
+ "places": ["indoors"],
  "width_squares": 32,
  "height_squares": 24,
  "square_size_ft": 5,

@@ -168,34 +168,35 @@
    "text_sha256": "4a15418fca05324a90c5a563f505a4d1a2bed1b30b106638ec81dd3ae25b9171",
    "effects": [
     {
-     "type": "healing",
-     "applies_to": "target",
-     "formula": "pb+key"
+     "type": "on_event",
+     "event": "support",
+     "by": "self",
+     "on": "other",
+     "costs": [
+      {
+       "resource_id": "resource:foundation.spring_dew",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "add_support",
+       "applies_to": "self",
+       "formula": "pb+key"
+      }
+     ]
     }
    ],
    "activation": {
-    "economy": "no_action",
-    "trigger": "You restore Hit Points to a creature other than yourself.",
+    "economy": "passive",
+    "trigger": null,
     "requirement": null,
     "source": "inferred",
-    "trigger_reading": {
-     "kind": "healed",
-     "where": {
-      "by": "self",
-      "on": "other"
-     }
-    }
+    "trigger_reading": null
    },
    "range": null,
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Spring Dew"
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -203,7 +204,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.verdant_returning_spring_v0_2B.refined_dew_returns_outward": {

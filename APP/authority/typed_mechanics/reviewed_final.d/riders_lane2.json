@@ -16,9 +16,12 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you hit a creature with an Unarmed Strike",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": false,
    "cost": [],
@@ -37,22 +40,9 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Unarmed Strike"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "65cc5a63a429989766034368ae4669f66672dd76e77f57deb8ae4a514b0f22f4",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#elbow_in_the_door": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -195,7 +185,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "be3b1ee7df278dfa62ef9eb87f49b7809bac550d24117a52df3fe86c01e323d0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.tiger_crane_alternation_sequence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -233,15 +223,42 @@
      "type": "on_event",
      "event": "own_hit",
      "by": "self",
-     "weapon": "unarmed",
      "limit": "once_per_turn",
+     "of": [
+      "unarmed"
+     ],
      "effects": [
       {
-       "type": "rider_step",
-       "distance_ft": 15,
-       "no_oa": true,
-       "applies_to": "self",
-       "label": "Crane"
+       "type": "choose_effects",
+       "name": "Tiger-Crane Alternation",
+       "count": 1,
+       "options": [
+        {
+         "label": "Tiger: your next Shove or Grapple this turn is harder to resist",
+         "effects": [
+          {
+           "type": "state",
+           "name": "tiger_crane",
+           "label": "Tiger: harder to resist your next Shove or Grapple",
+           "applies_to": "self",
+           "duration": "until_end_of_turn"
+          }
+         ]
+        },
+        {
+         "label": "Crane: move 15 feet",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 15,
+           "no_oa": true,
+           "label": "Crane"
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
       }
      ]
     }
@@ -253,7 +270,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "3eb3f70c5236f332b63eab5810e69ce6a293a0bb41adcafee053839eea169e3a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#world_tempering_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -285,7 +302,23 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "melee": true,
+     "self": "focused",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -293,7 +326,7 @@
    "structure_source": "model_v2",
    "text_sha256": "9f3307b03a92b73994a5656c8f91ada7b72e82903664a8c2cba2df39468c27ef",
    "prerequisite": "Bell-Tower Body, CL 15+",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#heaven_seizing_clinch": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -416,96 +449,11 @@
     ]
    },
    "text_sha256": "b963a4dfc08e57f7dd7a6ac942d966d454032ed5756c27fce3e454ce784740e4",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.axe_kick_descent_form": {
    "text_sha256": "cb7b9a54bc40d2f4054603542d60be30ff7dbfa32d23af6b3710bd1bb157d44b",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [
-      "bludgeoning",
-      "force"
-     ],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 2,
-      "count_formula": null,
-      "sides": 6
-     },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model_v2",
-     "type": "extra_damage",
-     "dice_by_cl": [
-      [
-       5,
-       9,
-       2,
-       6
-      ],
-      [
-       10,
-       14,
-       3,
-       6
-      ],
-      [
-       15,
-       20,
-       4,
-       6
-      ]
-     ]
-    },
-    {
-     "effects": [
-      {
-       "ability": "str",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_fail": [
-        {
-         "ability": "none",
-         "applies_to": "target",
-         "condition": "prone",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "condition"
-        }
-       ],
-       "on_success": [],
-       "origin": "model_v2",
-       "type": "save"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
-     "mark": "Opened",
-     "origin": "structure",
-     "type": "if_marked"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "effects": [
      {
@@ -525,7 +473,6 @@
       },
       "distance_ft": 0,
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
       "flat": 0,
       "formula": "none",
       "on": "",
@@ -562,7 +509,6 @@
         "damage_types": [],
         "distance_ft": 0,
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
         "flat": 0,
         "formula": "none",
         "on": "",
@@ -574,7 +520,6 @@
           "damage_types": [],
           "distance_ft": 0,
           "duration": "instant",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
           "flat": 0,
           "formula": "none",
           "on": "",
@@ -587,7 +532,6 @@
         "type": "save"
        }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:84",
       "mark": "Opened",
       "origin": "structure",
       "type": "if_marked"
@@ -616,88 +560,36 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.bell_tower_body_guard_realm_evolution": {
    "text_sha256": "91c3f997eb3ea12f2d7508e86c917018e8ab267b77f3b88bb484a0e283e5b957",
    "effects": [
     {
-     "type": "resistance",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "bludgeoning",
-      "piercing",
-      "slashing"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:116",
-     "origin": "model_v2"
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "prone"
+     ]
     },
     {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "prone"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saving throws against being knocked prone"
+     "type": "on_event",
+     "event": "hit",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "thunder"
+       ]
       }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against being knocked Prone",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:116",
-     "origin": "model_v2"
-    },
-    {
-     "type": "damage",
-     "applies_to": "attacker",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "bludgeoning"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:116",
-     "origin": "model_v2"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "bludgeoning",
-      "piercing",
-      "slashing"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:116",
-     "origin": "model"
+     "on": "self",
+     "by": "any",
+     "melee": true,
+     "to": "actor"
     }
    ],
    "activation": {
@@ -713,7 +605,7 @@
     "concentration": false
    },
    "prerequisite": "Body Conditioning, CL 10+",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.body_conditioning_guard": {
    "text_sha256": "8a76dbb065661cf59d97a52065415707ca74f4562ee4f4fb33169ab9e98b8430",
@@ -781,7 +673,117 @@
   },
   "tianxia.talent.iron_fist.iron_shirt_practice_unique": {
    "text_sha256": "0c98ec7814b721e5bb6af934c6922a2c8a90fa930a79c587698dafa5b27517ea",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Iron Shirt Practice",
+       "count": 1,
+       "options": [
+        {
+         "label": "Bludgeoning",
+         "effects": [
+          {
+           "type": "state",
+           "name": "iron_shirt_bludgeoning",
+           "label": "Iron Shirt Practice: Bludgeoning",
+           "applies_to": "self",
+           "duration": "scene"
+          }
+         ]
+        },
+        {
+         "label": "Piercing",
+         "effects": [
+          {
+           "type": "state",
+           "name": "iron_shirt_piercing",
+           "label": "Iron Shirt Practice: Piercing",
+           "applies_to": "self",
+           "duration": "scene"
+          }
+         ]
+        },
+        {
+         "label": "Slashing",
+         "effects": [
+          {
+           "type": "state",
+           "name": "iron_shirt_slashing",
+           "label": "Iron Shirt Practice: Slashing",
+           "applies_to": "self",
+           "duration": "scene"
+          }
+         ]
+        }
+       ],
+       "max_cl": 9,
+       "result": "readies"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Iron Shirt Practice",
+       "count": 1,
+       "options": [
+        {
+         "label": "Bludgeoning",
+         "effects": [
+          {
+           "type": "state",
+           "name": "iron_shirt_bludgeoning",
+           "label": "Iron Shirt Practice: Bludgeoning",
+           "applies_to": "self",
+           "duration": "scene"
+          }
+         ]
+        },
+        {
+         "label": "Piercing",
+         "effects": [
+          {
+           "type": "state",
+           "name": "iron_shirt_piercing",
+           "label": "Iron Shirt Practice: Piercing",
+           "applies_to": "self",
+           "duration": "scene"
+          }
+         ]
+        },
+        {
+         "label": "Slashing",
+         "effects": [
+          {
+           "type": "state",
+           "name": "iron_shirt_slashing",
+           "label": "Iron Shirt Practice: Slashing",
+           "applies_to": "self",
+           "duration": "scene"
+          }
+         ]
+        },
+        {
+         "label": "Force",
+         "effects": [
+          {
+           "type": "state",
+           "name": "iron_shirt_force",
+           "label": "Iron Shirt Practice: Force",
+           "applies_to": "self",
+           "duration": "scene"
+          }
+         ]
+        }
+       ],
+       "min_cl": 10,
+       "result": "readies"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -793,7 +795,8 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#sweeping_kick": {
    "effects": [
@@ -920,7 +923,8 @@
        "economy": "bonus_action",
        "costless": true
       }
-     ]
+     ],
+     "jump_times": 3
     },
     {
      "type": "ac_bonus",
@@ -954,13 +958,23 @@
      "label": "Sovereign Iron-Body Zenith"
     },
     {
-     "type": "condition",
-     "applies_to": "self",
-     "condition": "sovereign_iron_body_body",
-     "condition_data": {
-      "jump_times": 3,
-      "label": "Sovereign Iron-Body: triple jumps"
-     }
+     "type": "on_event",
+     "event": "attacked",
+     "by": "self",
+     "of": [
+      "unarmed"
+     ],
+     "while": "sovereign_iron_body",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Opened",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_current_turn"
+       }
+      }
+     ]
     }
    ],
    "activation": {
@@ -1071,16 +1085,16 @@
     "trigger": "When the marked subject makes a saving throw",
     "requirement": null,
     "source": "split",
-    "trigger_events": [
-     {
-      "kind": "creature_d20",
-      "requires_mark": "Kindled Mark",
-      "rolls": [
-       "save"
-      ],
-      "allies": true
-     }
-    ]
+    "trigger_events": null,
+    "trigger_reading": {
+     "kind": "creature_d20",
+     "requires_mark": "Kindled Mark",
+     "rolls": [
+      "save"
+     ],
+     "allies": true,
+     "includes_self": true
+    }
    },
    "range": {
     "kind": "self"
@@ -1099,18 +1113,37 @@
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
    "effects": [
     {
-     "type": "reaction_denied",
-     "applies_to": "target",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "reviewed"
+     "type": "choose_effects",
+     "name": "Overcommit Step",
+     "count": 1,
+     "options": [
+      {
+       "label": "Deny its Reactions",
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "Push it 5 feet farther",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "onward"
+        }
+       ]
+      }
+     ]
     },
     {
      "type": "spend_mark",
      "mark": "Overkindled Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "reviewed"
+     "applies_to": "target"
     }
    ],
    "activation": {
@@ -1129,7 +1162,8 @@
     "amount": null,
     "concentration": false
    },
-   "free": true
+   "free": true,
+   "automation_coverage": "FULL"
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overgrown_recovery": {
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
@@ -1166,7 +1200,8 @@
     "amount": null,
     "concentration": false
    },
-   "free": true
+   "free": true,
+   "automation_coverage": "FULL"
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overexpose": {
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
@@ -1202,17 +1237,43 @@
     "amount": null,
     "concentration": false
    },
-   "free": true
+   "free": true,
+   "automation_coverage": "FULL"
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overstrain_technique": {
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
    "effects": [
     {
+     "type": "condition",
+     "condition": "overstrained",
+     "applies_to": "target",
+     "expires_on": "END_OF_HOLDER_NEXT_TURN",
+     "condition_data": {
+      "label": "Overstrained: the same technique again brands it"
+     }
+    },
+    {
      "type": "spend_mark",
      "mark": "Overkindled Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
-     "origin": "reviewed"
+     "applies_to": "target"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "enemy",
+     "about": "actor",
+     "subject": "overstrained",
+     "repeats": "overstrained",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Overkindled Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "activation": {
@@ -1232,7 +1293,7 @@
     "concentration": false
    },
    "free": true,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_YANG_KINDLED_RESPONSES#complete_force": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
@@ -1240,6 +1301,9 @@
     {
      "type": "damage",
      "applies_to": "target",
+     "damage_types": [],
+     "inherit_damage_type": true,
+     "formula": "key_ability_modifier",
      "dice": {
       "count": 1,
       "sides": 6
@@ -1269,30 +1333,31 @@
        4,
        6
       ]
-     ],
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
-     "origin": "reviewed"
+     ]
     },
     {
      "type": "spend_mark",
      "mark": "Kindled Mark",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40",
-     "origin": "reviewed"
+     "applies_to": "ally"
     }
    ],
    "activation": {
     "economy": "no_action",
-    "trigger": "When a marked subject acts",
+    "trigger": null,
     "requirement": null,
     "source": "split",
     "trigger_reading": {
-     "kind": "own_hit"
-    }
+     "kind": "creature_hit",
+     "where": {
+      "by": "team",
+      "actor": "marked Kindled Mark"
+     }
+    },
+    "trigger_events": null
    },
    "range": {
-    "kind": "self"
+    "kind": "feet",
+    "feet": 120
    },
    "area": null,
    "cost": [],
@@ -1301,14 +1366,19 @@
     "amount": null,
     "concentration": false
    },
-   "free": true
+   "free": true,
+   "automation_coverage": "FULL",
+   "use_limit": "once_per_round",
+   "once": "round",
+   "once_group": "TAL_YANG_SPENDING_A_RISING_MARK",
+   "requires_self_mark": null
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overheat_force": {
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
    "effects": [
     {
      "type": "damage",
-     "applies_to": "attacker",
+     "applies_to": "target",
      "dice": {
       "count": 1,
       "sides": 6
@@ -1344,14 +1414,12 @@
       "fire",
       "radiant"
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
      "origin": "reviewed"
     },
     {
      "type": "spend_mark",
      "mark": "Overkindled Mark",
-     "applies_to": "attacker",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46",
+     "applies_to": "target",
      "origin": "reviewed"
     }
    ],
@@ -1360,9 +1428,15 @@
     "trigger": "After the foe attacks, deals damage, or forces a save",
     "requirement": null,
     "source": "split",
-    "trigger_reading": {
-     "kind": "attacked"
-    }
+    "trigger_reading": [
+     {
+      "kind": "creature_acted",
+      "requires_mark": "Overkindled Mark",
+      "where": {
+       "strikes": true
+      }
+     }
+    ]
    },
    "range": {
     "kind": "self"
@@ -1374,7 +1448,9 @@
     "amount": null,
     "concentration": false
    },
-   "free": true
+   "free": true,
+   "automation_coverage": "FULL",
+   "after": null
   },
   "YIN_BASE_RECEIVE_OVEREXTENSION#receive_overextension": {
    "text_sha256": "0a118bff3e8636bc67a462071bc737b5343b5eff660f6e0f677398f4fe9a0c23",
@@ -1405,6 +1481,10 @@
       "range_ft": 60
      },
      {
+      "kind": "save",
+      "range_ft": 60
+     },
+     {
       "kind": "healed",
       "range_ft": 60
      },
@@ -1416,7 +1496,7 @@
      {
       "kind": "technique_used",
       "range_ft": 60,
-      "min_cost": 1
+      "min_cp_cost": 1
      }
     ]
    },

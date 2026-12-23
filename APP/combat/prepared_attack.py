@@ -90,17 +90,20 @@ def run_held(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def regain_reaction(ctx: Any, row: dict[str, Any]) -> None:
-    ctx.actor.reaction_available = True
+    """``economy`` "action": the same for the Action ("immediately take 1 full Action")."""
+    economy = row.get("economy") or "reaction"
+    setattr(ctx.actor, f"{economy}_available", True)
     ctx.engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id,
-                             payload={"log": f"{ctx.actor.display_name} regains their Reaction."})
+                             payload={"log": f"{ctx.actor.display_name} regains their {economy.title()}."})
 
 
 def with_reaction(ctx: Any, row: dict[str, Any]) -> None:
-    """What the Reaction buys on the spot ("spend your restored Reaction to ...")."""
+    """What the Reaction (or, with ``economy`` "bonus_action", the Bonus Action) buys on the spot ("spend your restored Reaction to ...")."""
     from .typed_executor import run_effects
 
-    if ctx.actor.reaction_available:
-        ctx.actor.reaction_available = False
+    held = row.get("economy", "reaction") + "_available"
+    if getattr(ctx.actor, held):
+        setattr(ctx.actor, held, False)
         run_effects(ctx, row["effects"])
 
 
@@ -129,15 +132,22 @@ def if_acting(ctx: Any, row: dict[str, Any]) -> None:
 
 def fail_act(ctx: Any, row: dict[str, Any]) -> None:
     """The act being answered fails, whatever it is, and what it cost is lost: the technique, the attack, the step, the check, or the
-    act about to begin."""
+    act about to begin. ``refund``: a technique's cost comes back. ``spares: "self"``: a technique fails only against whoever answers it and still reaches its other targets."""
     from .movement_steps import stop_movement
     from .paid_relocation import preserve_pending
+    from .technique_interception import give_back
 
     engine, foe = ctx.engine, ctx.target
     acts = _acting(engine, foe, row.get("of"))
     if "technique" in acts:
-        preserve_pending(engine, "_typed_countered")
-        engine._typed_countered = True
+        reached = engine._typed_pending_technique["context"]
+        if row.get("spares") and len(reached.targets) > 1:
+            reached.targets = [target for target in reached.targets if target is not ctx.actor]
+        else:
+            preserve_pending(engine, "_typed_countered")
+            engine._typed_countered = True
+            if row.get("refund"):
+                give_back(ctx)
     if "attack" in acts:
         attack = engine._typed_pending_attack
         preserve_pending(engine, "_typed_negated")
@@ -145,7 +155,7 @@ def fail_act(ctx: Any, row: dict[str, Any]) -> None:
     if "step" in acts:
         stop_movement(ctx, row)
     if "beginning" in acts:
-        engine._act_beginning = None
+        engine._act_beginning = "kept" if row.get("kept") else None
     if "check" in acts:
         preserve_pending(engine, "_typed_roll_outcome")
         engine._typed_roll_outcome = {**(getattr(engine, "_typed_roll_outcome", None) or {}), foe.entity_id: "failure"}
@@ -154,18 +164,20 @@ def fail_act(ctx: Any, row: dict[str, Any]) -> None:
                              payload={"log": f"{ctx.action.display_name}: what {foe.display_name} was doing fails."})
 
 
-def act_begins(engine: Any, actor: Any, economy: str) -> bool:
-    """A creature is about to take an Action or a Bonus Action (creature_acts). False: it no longer happens."""
+def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None = None) -> bool | None:
+    """A creature is about to take an Action, a Bonus Action or a Reaction (creature_acts). False: it no longer happens, and what it
+    would have cost is lost. None: it no longer happens and costs nothing (fail_act "kept")."""
     from .typed_executor import condition_rules
     from .typed_reactions import dispatch_creature_reactions
 
-    engine._act_beginning, before = actor.entity_id, engine.state.event_sequence
+    outer, engine._act_beginning, before = getattr(engine, "_act_beginning", None), actor.entity_id, engine.state.event_sequence
     try:
-        dispatch_creature_reactions(engine, actor, "creature_acts", accept=lambda row, _watcher: economy in row["economies"])
-        return engine.state.event_sequence == before or engine._act_beginning is not None and actor.active and not any(
+        dispatch_creature_reactions(engine, actor, "creature_acts", accept=lambda row, _watcher: economy in row["economies"],
+                                    event={"actor": actor, "subject": actor, "source_id": source_id})
+        return None if engine._act_beginning == "kept" else engine.state.event_sequence == before or engine._act_beginning is not None and actor.active and not any(
             rule.get("no_actions") for rule in condition_rules(actor))
     finally:
-        engine._act_beginning = None
+        engine._act_beginning = outer
 
 
 def leaving_space(engine: Any, mover: Any, previous: Any, nxt: Any) -> None:

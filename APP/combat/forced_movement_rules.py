@@ -85,9 +85,10 @@ def _rows(engine: Any, actor_id: str) -> list[dict[str, Any]]:
 
 def _own(ctx: Any, subject: Any, row: dict[str, Any], effect: dict[str, Any]) -> bool:
     from .typed_executor import size_width
+    from .event_filters import ready
     from .source_expressions import mechanic_of
 
-    if mechanic_of(ctx.action).split("#")[0] not in set(row.get("abilities") or ()):
+    if row.get("abilities") and mechanic_of(ctx.action).split("#")[0] not in row["abilities"] or not ready(ctx.engine, ctx.actor, row):
         return False
     if row.get("max_size_larger") is not None:
         return size_width(ctx, subject, "subject", effect) <= size_width(ctx, ctx.actor, "actor", effect) + int(row["max_size_larger"])

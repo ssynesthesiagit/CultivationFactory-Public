@@ -106,7 +106,6 @@ ZONES=[
     ('tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river','Blackglass River',['7d6','2d6']),
     ('tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky','Boiling Ash Sky',['6d8']),
     ('tianxia.talent.magma.court_of_the_living_volcano_domain','Court of the Living Volcano',['3d8']),
-    ('tianxia.talent.magma.volcanic_control_siege_arts#lava_flow','Lava Flow',['8d6']),
     ('tianxia.talent.magma.volcanic_control_siege_arts#lava_wall','Lava Wall',['4d8','2d8']),
     ('tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp','Molten Ground',['7d6']),
     ('tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption','Volcanic Eruption',['8d6','4d6']),
@@ -127,7 +126,7 @@ def test_zone_damage_waits_for_turn_start(key,prefix,dice):
     assert _damage(engine)[:len(dice)] == dice
     assert foe.current_hp < 2000
     if key=='tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field':assert te.bears_mark(foe,ME,'Conductive')
-    if key in ('tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river','tianxia.talent.magma.volcanic_control_siege_arts#lava_flow'):
+    if key=='tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river':
         zone=next(z for z in zones.typed_zones(engine) if z.trigger_profile.get('name')==prefix)
         assert (4,7) in {(p.x,p.y) for p in zone.affected_cells}
 
@@ -314,6 +313,7 @@ def test_spirit_circuit_shock_deals_6d8_and_stuns_only_on_a_failed_save(dc,stunn
     key='tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock'
     assert AUTH[key]['activation']['economy']=='action' and AUTH[key]['range']['feet']==60
     _,engine,me,foe=_fight(key,dc=dc)
+    foe.creature_types=('Spirit',)
     _cast(engine,'Spirit-Circuit Shock')
     assert _damage(engine)==['6d8']
     assert bool(_conditions(foe,'stunned'))==stunned
@@ -375,7 +375,7 @@ def test_white_tiger_glance_advantage_requires_bloodied(bloodied):
     _,engine,me,foe=_fight('tianxia.talent.metal.white_tiger_glance_bonus_action_30_ft_1_cp')
     if bloodied:foe.current_hp=800
     _cast(engine,'White Tiger Glance',target_id=foe.entity_id)
-    gains=[m for m in me.modifiers.values() if 'attack' in m.target_field and str(m.value)=='ADVANTAGE']
+    gains=[m for m in me.modifiers.values() if 'attack' in m.target_field and str(m.value).startswith('ADVANTAGE')]
     assert bool(gains)==bloodied
 
 

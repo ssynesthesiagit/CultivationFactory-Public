@@ -207,7 +207,7 @@ def test_a_hit_misses_whoever_teleports_out_of_its_reach():
     for feature, struck in INTO_SMOKE:
         for smoke in (False, True):
             f = Fight([feature, "SMOKE_BASE_SMOKE_VEIL"], qi=20)
-            if smoke: f.me_uses("Smoke Veil at 6,6")
+            if smoke: f.me_uses("Smoke Veil at 4,6")  # over us both
             who, held = f.e.state.actors[struck], f.pool("qi")
             stood, hp = who.position, who.current_hp
             f.foe_hits(20, who=struck)

@@ -67,6 +67,35 @@
        ]
       }
      ]
+    },
+    {
+     "label": "Release",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "disarmed",
+         "applies_to": "target"
+        },
+        {
+         "type": "release_grapple",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {

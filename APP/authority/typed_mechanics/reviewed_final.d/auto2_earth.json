@@ -7,12 +7,23 @@
     {
      "type": "forced_movement",
      "applies_to": "target",
-     "distance_ft": 15,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:53"
+     "distance_ft": 15
     },
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:53"
+     "type": "if_state",
+     "names": [
+      "deep_root_stance"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Burden Mark",
+       "applies_to": "attacker",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "activation": {
@@ -20,22 +31,15 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "when an adjacent willing creature would be moved against its will",
-    "trigger_events": [
+    "trigger": "When an adjacent ally would be moved against its will",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "trigger_reading": [
      {
       "kind": "ally_forced_moved",
       "range_ft": 5
      }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
-    }
+    ]
    },
    "cost": [],
    "duration": {
@@ -43,7 +47,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

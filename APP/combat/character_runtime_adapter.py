@@ -1688,12 +1688,6 @@ class CharacterCombatRuntimeEngine(Gate2Engine):
             blocked = bool(context.get("blocked_by_typed_material"))
             distance = int(context.get("distance_ft", 999))
             result = {"detected": active_energy and not blocked and distance <= 30, "precise_space_revealed": False}
-        elif passive_id == "passive:origin.street_hardened":
-            ordinary = bool(context.get("ordinary_ambush_or_street_threat"))
-            attentive = bool(context.get("awake_mobile_attentive"))
-            excluded = bool(context.get("supernatural_concealment_or_extraordinary_trap"))
-            applies = ordinary and attentive and not excluded
-            result = {"cannot_be_surprised": applies, "initiative_advantage": applies, "perception_advantage": applies}
         elif passive_id == "passive:scoundrel.martial_focus_rules":
             result = {"maximum": 1, "current": actor.resources.get("resource:core.martial_focus", 0), "cannot_spend_when_absent": True}
         elif passive_id == "passive:fire.core_rules":

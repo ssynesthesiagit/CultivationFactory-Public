@@ -82,18 +82,28 @@
    "text_sha256": "afff5773be6e3dca257f3654138ee0592444b676b123facd7b86813a5cbdc895",
    "effects": [
     {
-     "type": "condition",
+     "type": "movement",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "ignore_difficult",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_end_of_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:50",
-     "origin": "reviewed"
+     "distance_ft": 20,
+     "no_opportunity_attacks": true
+    },
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": 1,
+     "range_ft": 15,
+     "exclude_self": true,
+     "sight": false,
+     "automatic_recipients": "allies",
+     "choice_name": "Echoing Step",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -117,6 +127,10 @@
     "concentration": false,
     "kind": "special",
     "text": "Until the end of the current turn"
+   },
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
    }
   },
   "tianxia.subpath.qi.meridian_physician.feature.heaven_returning_nine_needles": {
@@ -203,6 +217,34 @@
        "duration": "one_minute"
       },
       {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "diseased"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "harmful",
+       "count": 1,
+       "choose_instance": true,
+       "by_cl_gap": [
+        [
+         0,
+         "end"
+        ],
+        [
+         -20,
+         1
+        ]
+       ]
+      },
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      },
+      {
        "type": "damage",
        "applies_to": "self",
        "dice": {
@@ -267,6 +309,34 @@
        "duration": "one_minute"
       },
       {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "diseased"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "harmful",
+       "count": 1,
+       "choose_instance": true,
+       "by_cl_gap": [
+        [
+         0,
+         "end"
+        ],
+        [
+         -20,
+         1
+        ]
+       ]
+      },
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      },
+      {
        "type": "exhaustion",
        "applies_to": "self",
        "amount": 2
@@ -316,6 +386,34 @@
        "type": "remove_condition",
        "applies_to": "target",
        "condition": "prone"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "diseased"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "harmful",
+       "count": 1,
+       "choose_instance": true,
+       "by_cl_gap": [
+        [
+         0,
+         "end"
+        ],
+        [
+         -20,
+         1
+        ]
+       ]
+      },
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
       },
       {
        "type": "damage_reduction",

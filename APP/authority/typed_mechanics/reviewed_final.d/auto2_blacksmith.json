@@ -8,8 +8,6 @@
     {
      "type": "on_event",
      "event": "spend_mark",
-     "watcher": "self",
-     "mark": "Forge Mark",
      "effects": [
       {
        "type": "damage_reduction",
@@ -20,8 +18,8 @@
         "lightning",
         "acid"
        ],
-       "once_per_round": true,
-       "duration": "until_start_of_next_turn",
+       "next": true,
+       "duration": "until_start_of_your_next_turn",
        "formula": "pb",
        "max_cl": 9
       },
@@ -34,21 +32,157 @@
         "lightning",
         "acid"
        ],
-       "once_per_round": true,
-       "duration": "until_start_of_next_turn",
+       "next": true,
+       "duration": "until_start_of_your_next_turn",
        "formula": "pb*2",
        "min_cl": 10
       }
      ],
-     "by": "self"
+     "by": "self",
+     "mark": "Forge Mark",
+     "on": "self"
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "effects": [
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "damage_types": [
+        "fire",
+        "cold",
+        "lightning",
+        "acid"
+       ],
+       "next": true,
+       "duration": "until_start_of_your_next_turn",
+       "formula": "pb",
+       "max_cl": 9
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "damage_types": [
+        "fire",
+        "cold",
+        "lightning",
+        "acid"
+       ],
+       "next": true,
+       "duration": "until_start_of_your_next_turn",
+       "formula": "pb*2",
+       "min_cl": 10
+      }
+     ],
+     "by": "self",
+     "mark": "Forge Mark",
+     "on": "enemy"
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "effects": [
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "damage_types": [
+        "fire",
+        "cold",
+        "lightning",
+        "acid"
+       ],
+       "next": true,
+       "duration": "until_start_of_your_next_turn",
+       "formula": "pb",
+       "max_cl": 4
+      },
+      {
+       "type": "choose_effects",
+       "name": "Quench in Breath",
+       "count": 1,
+       "options": [
+        {
+         "label": "The item's wearer",
+         "effects": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "target",
+           "damage_types": [
+            "fire",
+            "cold",
+            "lightning",
+            "acid"
+           ],
+           "next": true,
+           "duration": "until_start_of_your_next_turn",
+           "formula": "pb",
+           "max_cl": 9
+          },
+          {
+           "type": "damage_reduction",
+           "applies_to": "target",
+           "damage_types": [
+            "fire",
+            "cold",
+            "lightning",
+            "acid"
+           ],
+           "next": true,
+           "duration": "until_start_of_your_next_turn",
+           "formula": "pb*2",
+           "min_cl": 10
+          }
+         ]
+        },
+        {
+         "label": "You",
+         "effects": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "self",
+           "damage_types": [
+            "fire",
+            "cold",
+            "lightning",
+            "acid"
+           ],
+           "next": true,
+           "duration": "until_start_of_your_next_turn",
+           "formula": "pb",
+           "max_cl": 9
+          },
+          {
+           "type": "damage_reduction",
+           "applies_to": "self",
+           "damage_types": [
+            "fire",
+            "cold",
+            "lightning",
+            "acid"
+           ],
+           "next": true,
+           "duration": "until_start_of_your_next_turn",
+           "formula": "pb*2",
+           "min_cl": 10
+          }
+         ]
+        }
+       ],
+       "min_cl": 5
+      }
+     ],
+     "by": "self",
+     "mark": "Forge Mark",
+     "on": "ally"
     }
    ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you spend a Forge Mark"
+    "source": "printed",
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -56,37 +190,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.blacksmith.seven_hammer_revision_quench": {
    "text_sha256": "2d0a43d82a9505fae4858a473068a644ef92458708f3d72fc9b519a65a443481",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "key_ability_modifier",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:133",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "effects": [
     {
      "ability": "none",

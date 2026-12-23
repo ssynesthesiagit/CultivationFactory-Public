@@ -137,14 +137,14 @@ def test_sword_in_hand_hit_deals_weapon_damage_plus_1d8_and_marks_sword_intent_u
 
     engine = reload(tmp_path, mid)  # cold commit + reload; asserts the mechanical replay is a PASS
     rolls = {r.expression for r in engine.rolls if str(r.reason).startswith("DAMAGE:")}
-    assert any(e.startswith("1d8") for e in rolls), f"the printed 1d8 was never rolled: {sorted(rolls)}"
+    assert any(e.startswith("3d8") for e in rolls), f"the printed d8s (3 at CL 17) was never rolled: {sorted(rolls)}"
     assert any(e.startswith("1d10") for e in rolls), f"the Sword's own weapon damage was never rolled: {sorted(rolls)}"
 
-    # "Deal normal weapon damage PLUS 1d8": two separate commits, the weapon's own first.
+    # "Deal normal weapon damage PLUS" the d8s: two separate commits, the weapon's own first.
     events = combat._load_session(mid).engine
     damage = [r.expression for r in events.rolls if str(r.reason).startswith("DAMAGE:")]
     assert damage.index(next(e for e in damage if e.startswith("1d10"))) < \
-        damage.index(next(e for e in damage if e.startswith("1d8"))), damage
+        damage.index(next(e for e in damage if e.startswith("3d8"))), damage
 
     # "Apply Sword Intent until the start of your next turn": present after the cold reload, and expiring on the
     # START of the marker's next turn (combat/gate2_engine.py START_OF_MARKER_NEXT_TURN).
@@ -160,8 +160,8 @@ def test_sword_in_hand_hit_deals_weapon_damage_plus_1d8_and_marks_sword_intent_u
     assert damage_rolls[0].expression.startswith("1d10")
     # Roll records spell the zero modifier as +0. Check the die expression
     # separately from its modifier (dice stores rolled values, not die sizes).
-    assert damage_rolls[1].expression in {"1d8", "1d8+0"}
-    assert len(damage_rolls[1].dice) == 1
+    assert damage_rolls[1].expression in {"3d8", "3d8+0"}
+    assert len(damage_rolls[1].dice) == 3
     assert damage_rolls[1].modifier == 0
     assert engine.state.actors[FOE].current_hp == hp_before - sum(amounts)
 
@@ -233,4 +233,4 @@ def test_sword_in_hand_chooses_the_damage_type_that_lands():
     assert types == ["PIERCING", "FORCE"], \
         f"the printed Slashing-or-Force choice ignored the target's Slashing resistance: {types}"
     dealt = [int((getattr(e, "payload", None) or {}).get("reduced_to") or 0) for e in committed]
-    assert sum(dealt) == 12 + 8, f"the extra 1d8 was not dealt at full Force: {dealt}"
+    assert sum(dealt) == 12 + 24, f"the extra 3d8 was not dealt at full Force: {dealt}"

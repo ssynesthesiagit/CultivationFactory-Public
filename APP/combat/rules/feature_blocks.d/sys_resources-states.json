@@ -2,6 +2,7 @@
  "features": {
   "tianxia.tradition.spirit.mercy_flayer.feature.painless_martyr": {
    "block": "d20_rewrite",
+   "keeps_compiling": true,
    "rules": [
     {
      "name": "Carry the Failure",
@@ -17,10 +18,31 @@
        "resonance": 5
       }
      ],
-     "reaction": true
+     "reaction": true,
+     "then": {
+      "always": [
+       {
+        "type": "mark",
+        "mark": "Mercy Scar",
+        "applies_to": "self",
+        "duration": {
+         "kind": "until_removed"
+        }
+       }
+      ],
+      "success": [
+       {
+        "type": "mark",
+        "mark": "Resonance",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
+       }
+      ]
+     }
     }
-   ],
-   "keeps_compiling": true
+   ]
   },
   "tianxia.tradition.spirit.grief_eater.feature.shared_burden": {
    "block": "d20_rewrite",

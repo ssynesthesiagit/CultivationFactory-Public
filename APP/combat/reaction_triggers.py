@@ -48,8 +48,11 @@ RUNNABLE_KINDS = frozenset({
     "technique_targets", "technique_used",
     # The character's own acts (owner 2026-09-26): typed_reactions.on_own_event, mostly resource generation.
     "own_hit", "own_kill", "own_save_failed",
+    # A foe is struck by you or an ally ("where": who struck it); the striker is the reaction's "ally".
+    "creature_hit",
     # R2 (owner 2026-09-26: pushes and throws): being pushed or pulled -- yourself or an ally -- and an ally gaining a condition.
     "forced_moved", "ally_forced_moved", "ally_condition_gained",
+    "push_stopped",  # what always holds it firm left nothing of a push or pull
     # R3-R5 (owner 2026-09-26): actions, reactions and rolls of creatures in range; turn starts, initiative, moving into or
     # out of range and reach; grapples; an ally about to drop to 0; one effect damaging several creatures; own follow-ups.
     "creature_acted", "reaction_used", "own_ability", "creature_d20", "creature_nat", "own_d20_fail", "own_save_succeeded",
@@ -57,7 +60,7 @@ RUNNABLE_KINDS = frozenset({
     "creature_acts", "leaves_space",  # before the act, and before the step (prepared_attack.py)
     "initiative", "grapple_failed", "ally_grapple_succeeded", "multi_damage", "ally_drop_to_zero", "own_action",
     # Step 8 (owner 2026-09-26): another creature moves, drops to 0 HP, saves, or regains HP (typed_reactions.on_creature_event).
-    "moved", "any_drop_to_zero", "creature_save_failed", "creature_save_succeeded", "healed",
+    "moved", "teleported", "any_drop_to_zero", "creature_save_failed", "creature_save_succeeded", "healed",
     # Riders lane 2 (2026-09-29): a creature gains the Hidden or Invisible condition (combat/stealth.py fires it).
     "became_hidden",
     "temp_hp_gained", "cp_restored", "benefit_gained",
@@ -65,13 +68,37 @@ RUNNABLE_KINDS = frozenset({
     # after the mark is removed, so an on_event rider can read "when you spend X Mark".
     "spend_mark",
     # EVENTSEAM2 (Karpal 2026-12-11): a turn ends, a mark is placed, an effect ends. on_event rows only.
-    "turn_end", "mark_applied", "effect_ended",
+    "turn_start", "turn_end", "mark_applied", "effect_ended",
     # A Foundation's or Aspect's pool gains its point (pressure.generate). on_event rows only.
     "pool_gained",
+    # The Way of Unmaking: an Overdraw was made, a Ruin Backlash was suffered (unmaking.py). on_event rows only.
+    "overdraw", "ruin_backlash",
     # A contest is decided, seen from whoever made it (a feint, a disarm, a theft): actor, subject its opponent. on_event rows only.
     "check_won", "check_lost",
+    # Healing, Temporary HP or a damage reduction is about to land (typed_reactions.support_added). on_event rows only.
+    "support",
+    # The actor's push or pull slams the subject into a surface or a creature (Impact Collision). on_event rows only.
+    "collided",
+    # A Weapon Method was used on a hit, and its saving throw failed; the event's "method" names it. on_event rows only.
+    "weapon_method", "method_landed",
+    # A creature (the actor) gets out of a grapple or another hold; the subject held it. on_event rows only.
+    "escaped",
+    # A creature walks past another, through its space or within 5 feet: at each step (typed_reactions.on_passed), actor the walker. on_event rows only.
+    "passed",
+    # A creature walked out of another's reach: the other side of leaves_reach, actor the walker. on_event rows only.
+    "left_reach",
+    # A trap goes off, or only clicks (combat/traps.py).
+    "trap_triggered", "trap_clicked",
+    # A wall is struck, or broken (effect_cover._damage): actor whoever did it, subject the wall's owner.
+    "structure_damaged", "structure_destroyed",
+    # A creature moved through another's space (creature_passage.entered): actor the mover, subject the one passed.
+    "passed_through",
     # A creature starts a fall of 10 feet or more (falling.settle), before it drops.
     "starts_falling",
+    # The character unraveled a pattern, or stopped a technique as it was cast. on_event rows only.
+    "pattern_unwoven", "technique_countered",
+    # A creature comes into an area that is about to do something to it, of the map or of an enemy (zones._fire).
+    "enters_hazard",
 })
 
 _SIGHT_RE = re.compile(r"\b(?:that )?you can (?:see|perceive|hear)\b|\byou are aware of\b|\bthat can (?:see|hear)\b")
@@ -234,7 +261,6 @@ class TriggerMatch:
     mark_on: str = "source"                 # requires_mark is checked on the triggering creature or on the "subject"
     subject_summon_groups: frozenset[str] = frozenset()  # ally_* only: the protected subject must be the reactor's own summon of one of these groups ("your bonded spirit, ..."); empty = any ally
     opportunity_only: bool = False          # an attacked row only for an opportunity attack
-    teleport_only: bool = False
     min_move_ft: int = 0
     at_step: bool = False                   # moved / enters_range: answered at the step that meets it, not after the whole move
     source_within_reach: bool = False       # the damaging creature is within the reactor's reach
@@ -370,8 +396,8 @@ _UNCHECKED_STATE = re.compile(r"\b(?:that|who) (?:is|are|you (?:damaged|hit|stru
 
 READINGS_PATH = Path(__file__).resolve().parents[1] / "authority" / "typed_mechanics" / "trigger_readings.jsonl"
 _READING_FIELDS = {"range_ft", "natural_reach", "melee_reach", "crosses", "melee_only", "ranged_only", "includes_self", "any_subject", "self_only", "mark_on", "opportunity_only",
-                   "teleport_only", "min_move_ft", "source_within_reach", "requires_hearing_technique", "requires_sight", "outcome",
-                   "toward", "needs", "requires_mark", "requires_resource", "action", "source_name", "min_cost", "grappling", "at_step", "where"}
+                   "min_move_ft", "source_within_reach", "requires_hearing_technique", "requires_sight", "outcome",
+                   "toward", "needs", "requires_mark", "requires_zone_los", "requires_resource", "action", "source_name", "min_cost", "grappling", "at_step", "where"}
 
 
 def _match_from_event(event: dict[str, Any], reading: str) -> TriggerMatch:
@@ -392,7 +418,7 @@ CLASSIFICATION = "classification"
 _CLASSIFICATION_FIELDS = frozenset({
     "melee_only", "ranged_only", "requires_sight", "range_ft", "save_abilities", "damage_types", "conditions",
     "requires_resource", "requires_mark", "requires_zone_los", "includes_self", "any_subject", "allies_only",
-    "self_only", "mark_on", "opportunity_only", "teleport_only", "min_move_ft", "source_within_reach",
+    "self_only", "mark_on", "opportunity_only", "min_move_ft", "source_within_reach",
     "requires_hearing_technique", "rolls", "outcome", "toward", "needs", "economies", "natural", "action",
     "source_name", "min_cost", "grappling", "subject_summon_groups", "where"})
 _CLASSIFICATION_SETS = frozenset({"save_abilities", "damage_types", "conditions", "rolls", "economies", "natural",

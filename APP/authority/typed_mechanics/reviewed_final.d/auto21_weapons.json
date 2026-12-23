@@ -3,69 +3,16 @@
  "mechanics": {
   "tianxia.talent.weapons.foundation_arsenal_mastery#break_the_guard": {
    "text_sha256": "381e8a7c3bc260be581ac9e4bea39a4674207a259e08a598d1f04f8d49d73208",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "applies_to": "target",
-     "on_fail": [
-      {
-       "type": "ac_bonus",
-       "applies_to": "target",
-       "amount": -2,
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:71",
-       "origin": "reviewed"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:71",
-     "origin": "reviewed"
-    }
-   ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "str",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:71",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_fail": [],
-      "on_success": [],
-      "origin": "model_v2",
-      "type": "save"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "martial_focus": true,
-    "optional": true,
-    "precondition": "against Shields/Parries/Guard stances",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Breaking Method"
-    ],
-    "when": "hit"
-   },
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Breaking Method",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "against Shields/Parries/Guard stances",
-    "trigger_reading": [
-     {
-      "kind": "own_hit"
-     }
-    ]
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -73,60 +20,51 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.weapons.iron_against_iron": {
    "text_sha256": "ffc3cf0e7f8e0319f5df084a846d75e2d0be4cad4fb28788558c02ca3c9f256d",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "auto21 weapons",
-    "targets": [
-     "Breaking Method"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "against a held weapon/shield",
-    "effects": [
-     {
-      "type": "save",
-      "ability": "str",
-      "dc": "technique_save_dc",
-      "on_fail": [],
-      "on_success": [],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:49",
-      "origin": "reviewed"
-     }
-    ]
-   },
+   "modifier": null,
    "effects": [
     {
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:49",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
-    },
-    {
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:49",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
+     "type": "on_event",
+     "event": "weapon_method",
+     "by": "self",
+     "method": [
+      "Breaking"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "ongoing",
+         "condition": "iron_against_iron",
+         "applies_to": "target",
+         "rule": {
+          "attack_penalty": -2
+         },
+         "turn_start_effects": [],
+         "duration": "instant",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ],
+       "on_success": []
+      }
+     ]
     }
    ],
    "activation": {
     "economy": "passive",
-    "modifies": "Breaking Method",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Breaking Method against a held weapon/shield"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -134,7 +72,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.weapons.soft_weapon_discipline": {
    "text_sha256": "b9b618ee126477fca751e76a4a859f00c53b801dda2bf72f0f496b3279d88da4",
@@ -180,13 +118,75 @@
   },
   "tianxia.talent.weapons.foundation_arsenal_mastery#shifting_grip_scripture": {
    "text_sha256": "78ee7ddd8057fe287a22b01786b68df022abe59a8d83efa797b51b8175816ee4",
-   "effects": [],
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet": 5,
+     "attacks": "melee",
+     "state": "long_grip",
+     "label": "Long Grip"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "self": "wielding versatile,polearm,flexible",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Shifting Grip",
+       "count": 1,
+       "options": [
+        {
+         "label": "Close Grip: no Disadvantage beside an enemy",
+         "effects": [
+          {
+           "type": "state",
+           "name": "close_grip",
+           "label": "Close Grip",
+           "applies_to": "self",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Long Grip: 5 feet more reach",
+         "effects": [
+          {
+           "type": "state",
+           "name": "long_grip",
+           "label": "Long Grip: 5 feet more reach",
+           "applies_to": "self",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Guard Grip: 1 more AC",
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "self",
+           "flat": 1,
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "At the start of your turn, while wielding a Versatile, Polearm, or Flexible weapon"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -194,7 +194,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.weapons.core_formation_cl_10#weapon_breaking_retort": {
    "text_sha256": "8ca58137586366efb4290a2b2837880012b4a22676d382438a3f9f2b72b89540",
@@ -238,7 +238,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

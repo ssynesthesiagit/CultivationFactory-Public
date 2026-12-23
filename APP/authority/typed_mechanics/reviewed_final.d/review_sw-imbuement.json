@@ -47,6 +47,14 @@
         "force"
        ],
        "duration": "instant"
+      },
+      {
+       "type": "mark",
+       "mark": "Frayed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "concentration"
+       }
       }
      ],
      "on_success": [
@@ -97,10 +105,10 @@
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Fray Mandate",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Fray Mandate"
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -113,23 +121,99 @@
    },
    "target": null,
    "text_sha256": "f62b62db8576bedda7cfb911fcdd41cc4d1fac894646dcb961a63bd098f4b63b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Twin Fray: two Fray options",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Twin Fray",
+         "result": "takes the Mandate",
+         "added_to": "IMBUEMENT_BASE_FRAY_MANDATE",
+         "count": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.court_of_ten_thousand_mandates_domain": {
    "effects": [
     {
+     "type": "menu",
+     "id": "court_family",
+     "name": "Mandate family of the Court",
+     "label": "Choose one Mandate family",
+     "count": 1,
+     "cast_only": true,
+     "families_of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE",
+      "IMBUEMENT_BASE_FRAY_MANDATE"
+     ],
+     "options": [],
+     "default": []
+    },
+    {
+     "type": "state",
+     "name": "court_of_mandates",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
      "type": "zone",
+     "name": "Court of Ten Thousand Mandates",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 30,
-     "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:83",
-     "origin": "model_v2"
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "requires_mark": "Frayed",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "force"
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -165,7 +249,126 @@
    },
    "target": null,
    "text_sha256": "4538fa40b75fbfd8102ec28c6618a0e67c899934632f78d64a871f85ea3f55cb",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Court: free Mandate",
+     "state": "court_of_mandates",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {},
+     "requires_inside": "Court of Ten Thousand Mandates",
+     "effects": [],
+     "options": [
+      {
+       "label": "Imbue",
+       "target": {
+        "kind": "ally"
+       },
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Imbued",
+         "applies_to": "ally",
+         "duration": {
+          "kind": "one_minute"
+         }
+        },
+        {
+         "type": "choose_effects",
+         "name": "Court Mandate",
+         "result": "takes the Mandate",
+         "added_to": "IMBUEMENT_BASE_PLACE_MANDATE",
+         "count": 1,
+         "of_menu": "court_family",
+         "lasting": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Fray",
+       "target": {},
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             20,
+             4,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "force"
+           ],
+           "duration": "instant"
+          },
+          {
+           "type": "mark",
+           "mark": "Frayed",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           }
+          },
+          {
+           "type": "choose_effects",
+           "name": "Court Mandate",
+           "result": "takes the Mandate",
+           "added_to": "IMBUEMENT_BASE_FRAY_MANDATE",
+           "count": 1,
+           "of_menu": "court_family",
+           "lasting": "one_minute"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "duration": "instant"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#reverse_the_weight_of_heaven": {
    "effects": [
@@ -245,7 +448,7 @@
     "text": "One creature in each of the ten 10-foot cubes; more creatures standing together share a cube."
    },
    "text_sha256": "e3adde33912ac3b2c4eda4e70c45c09d19f430eea43ed84c32cea4a5f233bd43",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#unmake_the_king_s_armor": {
    "effects": [
@@ -314,29 +517,58 @@
    "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.imbuement.sovereign_of_the_true_name_of_things_sovereign_realm_evolution_form": {
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "state",
-     "name": "sovereign_edict_stance",
-     "label": "Sovereign Edict Stance"
+     "label": "Sovereign Edict Stance",
+     "effects": [
+      {
+       "type": "state",
+       "name": "sovereign_edict_stance",
+       "label": "Sovereign Edict Stance"
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 3,
+       "duration": "one_minute"
+      },
+      {
+       "type": "immunity",
+       "applies_to": "self",
+       "conditions": [
+        "forced_movement",
+        "disarmed"
+       ],
+       "duration": "one_minute"
+      }
+     ]
     },
     {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 3,
-     "duration": "one_minute"
-    },
-    {
-     "type": "immunity",
-     "applies_to": "self",
-     "conditions": [
-      "forced_movement",
-      "disarmed"
+     "label": "Set Mandates for 10 minutes",
+     "economy": "no_action",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 3
+       }
+      ]
      ],
-     "duration": "one_minute"
+     "effects": [
+      {
+       "type": "persist_without_concentration",
+       "name": "Set Mandates",
+       "technique": [
+        "IMBUEMENT_BASE_PLACE_MANDATE",
+        "IMBUEMENT_BASE_FRAY_MANDATE"
+       ],
+       "cp": 0,
+       "rounds": 100
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "model_v2",
@@ -378,7 +610,7 @@
    },
    "target": null,
    "text_sha256": "da394c8a96b84cb37067a2acf86d2a7935d499ab53d15e0a80a4f253eb25a1b2",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -392,8 +624,167 @@
       ],
       "damage_types": [
        "force"
+      ],
+      "on_hit": [
+       {
+        "type": "choose_effects",
+        "name": "Second Mandate",
+        "result": "takes the Mandate",
+        "added_to": "IMBUEMENT_BASE_FRAY_MANDATE",
+        "count": 1
+       }
       ]
      }
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Mandate Without Vessel",
+     "state": "court_of_mandates",
+     "economy": "no_action",
+     "use_limit": "once_per_short_rest",
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self"
+     },
+     "effects": [],
+     "options": [
+      {
+       "label": "All enemy blades are dull",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": "any",
+         "prefer": "all_hostile",
+         "effects": [
+          {
+           "type": "chosen_weapon",
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "roll": "damage",
+             "consume": "until_expiry",
+             "duration": "one_minute",
+             "applies_to": "target",
+             "amount": "-pb",
+             "once_per_turn": "dull"
+            },
+            {
+             "type": "roll_modifier",
+             "roll": "critical",
+             "consume": "until_expiry",
+             "duration": "one_minute",
+             "applies_to": "target",
+             "lowest": 21
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "All enemy armor is brittle",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": "any",
+         "prefer": "all_hostile",
+         "effects": [
+          {
+           "type": "suppress_resistance",
+           "applies_to": "target",
+           "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ],
+           "duration": "one_minute"
+          },
+          {
+           "type": "vulnerability",
+           "applies_to": "target",
+           "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ],
+           "next_only": true,
+           "duration": "one_minute"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "All enemy footsteps ring loudly",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": "any",
+         "prefer": "all_hostile",
+         "effects": [
+          {
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "Stealth"
+            ],
+            "preview": {
+             "kind": "check",
+             "group": "dexterity (stealth) checks"
+            }
+           },
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "Dexterity (Stealth) checks",
+           "duration": "one_minute"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Place two Mandates (Edict Stance)",
+     "state": "sovereign_edict_stance",
+     "economy": "action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "ally"
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 10,
+      "concentration": true
+     },
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Imbued",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "concentration"
+       }
+      },
+      {
+       "type": "choose_effects",
+       "name": "Two Mandates",
+       "result": "takes the Mandate",
+       "added_to": "IMBUEMENT_BASE_PLACE_MANDATE",
+       "count": 2
+      }
+     ]
     }
    ]
   },
@@ -429,7 +820,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:28",
        "origin": "model_v2",
        "dice_by_cl": [
         [
@@ -457,6 +847,15 @@
          8
         ]
        ]
+      },
+      {
+       "type": "mark",
+       "mark": "Ink Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
       }
      ],
      "on_miss": [],
@@ -486,7 +885,8 @@
    "target": {
     "text": "One creature or object you can see."
    },
-   "text_sha256": "a9a7bd6e2a0fc3304d2992cd076663987f097ef990eb34d1e713de1c77e28f3d"
+   "text_sha256": "a9a7bd6e2a0fc3304d2992cd076663987f097ef990eb34d1e713de1c77e28f3d",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.combat_strokes_mobility#brushstroke_shield": {
    "effects": [
@@ -508,7 +908,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:49",
      "origin": "model_v2",
      "dice_by_cl": [
       [
@@ -541,8 +940,11 @@
      "type": "damage_modifier",
      "applies_to": "ally",
      "formula": "pb",
-     "if_protected_marked": "ink_mark",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:49"
+     "protected_if": {
+      "marks": [
+       "Ink Mark"
+      ]
+     }
     }
    ],
    "options": null,
@@ -774,7 +1176,6 @@
          "applies_to": "target",
          "distance_ft": 10,
          "no_opportunity_attacks": true,
-         "choose_subject_destination": true,
          "optional": true
         }
        ]
@@ -926,99 +1327,229 @@
    "text_sha256": "c46d0a6bab3a1bea15a4e12f419350cfba2eb1e6d384fde9e0e824a1e9f6cd0d"
   },
   "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#thousand_brushstrokes": {
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "save",
-     "recipient_text": "enemies only",
-     "applies_to": "enemies_in_area",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "label": "15-foot cone from you",
+     "area": {
+      "shape": "cone",
+      "size_ft": 15,
+      "centered_on_self": false
+     },
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "creatures_in_area",
-       "dice": {
-        "count": 5,
-        "count_formula": null,
-        "sides": 6,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "slashing",
-        "psychic"
+       "type": "save",
+       "recipient_text": "enemies only",
+       "applies_to": "enemies_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "creatures_in_area",
+         "dice": {
+          "count": 5,
+          "count_formula": null,
+          "sides": 6,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "slashing",
+          "psychic"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           5,
+           9,
+           5,
+           6
+          ],
+          [
+           10,
+           14,
+           7,
+           6
+          ],
+          [
+           15,
+           20,
+           9,
+           6
+          ]
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Ink Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "hours",
+          "amount": 1
+         }
+        }
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:65",
-       "origin": "model_v2",
-       "dice_by_cl": [
-        [
-         5,
-         9,
-         5,
-         6
-        ],
-        [
-         10,
-         14,
-         7,
-         6
-        ],
-        [
-         15,
-         20,
-         9,
-         6
-        ]
-       ]
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "creatures_in_area",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           5,
+           9,
+           5,
+           6
+          ],
+          [
+           10,
+           14,
+           7,
+           6
+          ],
+          [
+           15,
+           20,
+           9,
+           6
+          ]
+         ]
+        }
+       ],
+       "origin": "model_v2"
       }
-     ],
-     "on_success": [
+     ]
+    },
+    {
+     "label": "20-foot cone from an Ink Mark",
+     "area": {
+      "shape": "cone",
+      "size_ft": 20,
+      "centered_on_self": false
+     },
+     "effects": [
       {
-       "type": "half_damage",
-       "applies_to": "creatures_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:65",
-       "origin": "model_v2",
-       "dice_by_cl": [
-        [
-         5,
-         9,
-         5,
-         6
-        ],
-        [
-         10,
-         14,
-         7,
-         6
-        ],
-        [
-         15,
-         20,
-         9,
-         6
-        ]
-       ]
+       "type": "origin_choice",
+       "mark": "Ink Mark",
+       "reach_ft": 60,
+       "only": true
+      },
+      {
+       "type": "save",
+       "recipient_text": "enemies only",
+       "applies_to": "enemies_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "creatures_in_area",
+         "dice": {
+          "count": 5,
+          "count_formula": null,
+          "sides": 6,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "slashing",
+          "psychic"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           5,
+           9,
+           5,
+           6
+          ],
+          [
+           10,
+           14,
+           7,
+           6
+          ],
+          [
+           15,
+           20,
+           9,
+           6
+          ]
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Ink Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "hours",
+          "amount": 1
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "creatures_in_area",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2",
+         "dice_by_cl": [
+          [
+           5,
+           9,
+           5,
+           6
+          ],
+          [
+           10,
+           14,
+           7,
+           6
+          ],
+          [
+           15,
+           20,
+           9,
+           6
+          ]
+         ]
+        }
+       ],
+       "origin": "model_v2"
       }
-     ],
-     "origin": "model_v2"
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1027,11 +1558,7 @@
     "source": "printed_action_type"
    },
    "range": null,
-   "area": {
-    "shape": "cone",
-    "size_ft": 15,
-    "centered_on_self": false
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -1049,7 +1576,8 @@
    },
    "target": null,
    "text_sha256": "82a4b593e9da5f471b6f54933a0db539e006c1a824f2895cf6c31a4d43d72a7f",
-   "min_cl": 5
+   "min_cl": 5,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#heaven_sealing_writ": {
    "effects": [
@@ -1187,8 +1715,7 @@
        "halved": true
       }
      ],
-     "origin": "model_v2",
-     "disadvantage_if_marked": "ink_mark"
+     "origin": "model_v2"
     }
    ],
    "options": null,
@@ -1227,6 +1754,84 @@
    "automation_coverage": "FULL"
   },
   "TAL_IRON_FIST_BREATH_EXTENDED_STRIKE": {
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "unarmed",
+     "count": 1,
+     "strike_with": "unarmed",
+     "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true,
+       "damage_types": [
+        "bludgeoning",
+        "force"
+       ],
+       "owner_chooses_type": true
+      }
+     ],
+     "on_miss": []
+    }
+   ],
+   "options": null,
+   "modifier": null,
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": {
+    "kind": "creature",
+    "count": 1
+   },
+   "text_sha256": "a1a5c3de19ad64ffb9d76316666464915ecfde0468acbc92cecf0b88b619dac1",
+   "automation_coverage": "FULL",
+   "act_name": "Breath-Extended Unarmed Strike",
+   "replaces_attack": 1,
+   "upgrades": [
+    {
+     "of": [
+      "TAL_IRON_FIST_BREATH_EXTENDED_STRIKE"
+     ],
+     "from_cl": 10,
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 60
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.iron_fist.the_fist_that_taught_heaven_to_flinch_single_target_martial_execution"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 60
+      }
+     }
+    }
+   ]
+  },
+  "tianxia.talent.iron_fist.internal_hammer_meridian_expend_focus_on_hit_vs_opened_foe": {
    "effects": [],
    "options": null,
    "modifier": {
@@ -1236,75 +1841,8 @@
      "Unarmed Strike"
     ],
     "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "add_range_ft": 25,
-    "effects": [],
-    "add_range_ft_by_cl": [
-     [
-      1,
-      9,
-      25
-     ],
-     [
-      10,
-      20,
-      55
-     ]
-    ]
-   },
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "text_sha256": "a1a5c3de19ad64ffb9d76316666464915ecfde0468acbc92cecf0b88b619dac1"
-  },
-  "tianxia.talent.iron_fist.internal_hammer_meridian_expend_focus_on_hit_vs_opened_foe": {
-   "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:123",
-     "origin": "parser"
-    },
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:123",
-     "origin": "parser"
-    }
-   ],
-   "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Unarmed Strike"
-    ],
-    "scope": "named",
     "when": "hit",
-    "optional": false,
+    "optional": true,
     "limit": "none",
     "group": "",
     "precondition": "",
@@ -1325,7 +1863,6 @@
         "distance_ft": 0,
         "on": "",
         "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:123",
         "origin": "model_v2",
         "on_fail": [
          {
@@ -1336,14 +1873,23 @@
           "choose_instance": true,
           "on_success": "suppress",
           "until": "holder",
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:123",
           "origin": "model_v2"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ]
          }
         ],
         "on_success": []
        }
       ],
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:123",
       "origin": "structure"
      }
     ]
@@ -1364,7 +1910,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "30b418fe53ff48d107968fd765e85aa374e377f7eb6653f071ee2fa9180a51b7"
+   "text_sha256": "30b418fe53ff48d107968fd765e85aa374e377f7eb6653f071ee2fa9180a51b7",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp": {
    "effects": [
@@ -1553,14 +2100,14 @@
        "flat": 0,
        "formula": "key_ability_modifier",
        "damage_types": [
-        "force"
+        "force",
+        "thunder"
        ],
        "ability": "none",
        "condition": "none",
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:145",
        "origin": "model_v2"
       },
       {
@@ -1574,7 +2121,6 @@
        "distance_ft": 30,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:145",
        "origin": "model"
       }
      ],
@@ -1612,7 +2158,8 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "4c896e5c5857fb0ecd3ebbf954674e48969b2830270c9a0e171d4226fdcdc98f"
+   "text_sha256": "4c896e5c5857fb0ecd3ebbf954674e48969b2830270c9a0e171d4226fdcdc98f",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.rooting_stance_bonus_action_0_cp_until_start_of_next_turn": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2150,32 +2697,52 @@
    ]
   },
   "tianxia.talent.ink.seals_scripts#living_seal_script": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "area": {
+      "shape": "square",
+      "size_ft": 5
+     },
+     "center": "impact",
+     "mark": "Ink Mark",
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     }
+    }
+   ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Ink Mark"
-    ],
-    "scope": "named",
-    "when": "success",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When an unwilling creature successfully saves against one of your Ink Marks",
+    "trigger": "A creature resists your Ink Mark",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "creature_save_succeeded",
+     "where": {
+      "of": [
+       "INK_BASE_PRESS_MARK"
+      ],
+      "by": "self"
+     }
+    }
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
    "area": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -2184,7 +2751,40 @@
    },
    "target": null,
    "text_sha256": "e14f39617fd0bd3dd9a98a5cb4bc636246440c020f15784ade13143c3bd292ee",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "INK_BASE_PRESS_MARK"
+     ],
+     "options": [
+      {
+       "label": "Surface, then let the mark crawl 10 feet",
+       "target": {},
+       "range": {
+        "kind": "feet",
+        "feet": 15
+       },
+       "area": {
+        "shape": "square",
+        "size_ft": 5,
+        "placed": true
+       },
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "mark": "Ink Mark",
+         "duration": {
+          "kind": "hours",
+          "amount": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#empty_hand_breaks_the_formation_door": {
    "effects": [],
@@ -2220,7 +2820,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "2e27d722f464cca41060b7ee6f29c74a02dc910b78e5cc06d2fa9ab62951bab5"
+   "text_sha256": "2e27d722f464cca41060b7ee6f29c74a02dc910b78e5cc06d2fa9ab62951bab5",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.iron_fist.stance_of_the_rooted_bell_guard_prereq_rooting_stance_cl_10_passive": {
    "text_sha256": "6c0e89a1146ce35f0e07d6d3a22bf84865e8f62b8632928e9bfc2cfddf09e198",

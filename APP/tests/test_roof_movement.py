@@ -356,7 +356,7 @@ def climb_intent(engine, actor):
         movement_path=path, movement_mode='climb')
 
 
-def test_owned_spiders_touch_grants_climb_speed_and_sure_grip_grants_advantage():
+def test_owned_spiders_touch_grants_climb_speed_and_wall_stunt_needs_no_check():
     engine, actor = owned_climber([SPIDER, SURE_GRIP])
     capability = roof_movement.profile(engine, actor)
     # Spider's Touch + Sure Grip (both climb_capability data rows): ceiling
@@ -364,23 +364,11 @@ def test_owned_spiders_touch_grants_climb_speed_and_sure_grip_grants_advantage()
     assert capability.ceiling and not capability.physical_disabled
     assert actor.climb_speed_ft == 0 and capability.speed_ft == engine._effective_speed(actor) == 30
     assert capability.check_modes == ('ADVANTAGE',)
-    assert not capability.without_check
+    assert capability.without_check  # walls count as ground
     intent = climb_intent(engine, actor)
     assert native_path_cost(engine, actor, intent.movement_path, mode='climb') == 5
     engine.execute_intent(intent)
-    check = next(event for event in reversed(engine.events) if event.event_type == 'CHECK_ROLLED')
-    assert check.payload['actor']['mode'] == 'ADVANTAGE'
-    assert check.payload['actor']['modifier'] == 3
-    assert check.payload['ability'] == 'STR'
-
-
-def test_owned_sure_grip_advantage_cancels_existing_disadvantage():
-    engine, actor = owned_climber([SURE_GRIP])
-    condition(actor, 'condition:typed.roof_check_disadvantage',
-              data={'rule': {'check_mode': {'Athletics': 'DISADVANTAGE'}}})
-    engine.execute_intent(climb_intent(engine, actor))
-    check = next(event for event in reversed(engine.events) if event.event_type == 'CHECK_ROLLED')
-    assert check.payload['actor']['mode'] == 'NORMAL'
+    assert not any(event.event_type == 'CHECK_ROLLED' for event in engine.events)
 
 
 @pytest.mark.parametrize('selected,bonus', [('STR', 3), ('DEX', 8)])

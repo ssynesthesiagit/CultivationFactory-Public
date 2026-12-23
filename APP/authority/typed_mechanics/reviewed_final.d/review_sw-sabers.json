@@ -4,10 +4,72 @@
   "tianxia.talent.sabers.domain_of_the_unanswered_cut_domain_sovereign_stance": {
    "effects": [
     {
+     "type": "state",
+     "name": "domain_of_the_unanswered_cut",
+     "label": "Domain of the Unanswered Cut",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": 20,
+     "duration": "one_minute"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": 3,
+     "duration": "one_minute"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.edge_momentum",
+     "refill": true
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "domain_of_the_unanswered_cut",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.edge_momentum",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "saber"
+     ],
+     "while": "domain_of_the_unanswered_cut",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 10
+       },
+       "damage_types": [
+        "slashing"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
      "type": "zone",
      "name": "Domain of the Unanswered Cut",
      "follows_owner": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:88",
+     "duration": "one_minute",
      "triggers": [
       {
        "on": [
@@ -18,26 +80,47 @@
         {
          "type": "if_target_state",
          "marks": [
-          "Guard Pressured"
+          "Guard Pressured",
+          "Saber Wound"
          ],
          "bloodied": true,
          "effects": [
           {
            "type": "save",
            "ability": "wis",
-           "applies_to": "enemies_in_area",
+           "applies_to": "target",
            "dc": "technique_save_dc",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:88",
+           "on_success": [],
            "on_fail": [
             {
              "type": "condition",
              "condition": "reaction_denied",
              "applies_to": "target",
-             "expires_on": "START_OF_TARGET_NEXT_TURN",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:88"
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            },
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "sides": 10
+             },
+             "damage_types": [
+              "slashing"
+             ]
+            },
+            {
+             "type": "advantage",
+             "applies_to": "self",
+             "duration": "until_start_of_target_next_turn",
+             "roll_target": {
+              "kind": "attack",
+              "vs": true,
+              "next": true
+             },
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
             }
-           ],
-           "on_success": []
+           ]
           }
          ]
         }
@@ -64,8 +147,13 @@
     [
      {
       "resource": "cp",
-      "amount": 8,
-      "amount_formula": null
+      "amount": 8
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 8
      }
     ]
    ],
@@ -76,7 +164,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "9bd18f888009b0f30d440153b01b247aab6ba30f795a195ca922b3027ae8b4a6"
+   "text_sha256": "9bd18f888009b0f30d440153b01b247aab6ba30f795a195ca922b3027ae8b4a6",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#hewing_entry": {
    "effects": [
@@ -180,86 +269,46 @@
   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#rider_s_passing_cut": {
    "effects": [
     {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:69",
-     "origin": "model"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
+     "type": "rider_step",
      "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:69",
-     "origin": "model"
+     "no_oa_from_target": true
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "after moving 20+ ft and hitting",
-    "extra_cp": 1,
-    "effects": [
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 10,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:69",
-      "origin": "model_v2"
-     },
-     {
-      "type": "reaction_denied",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "no Opportunity Attacks from it against you",
-      "duration": "until_end_of_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:69",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "after moving 20+ ft and hitting",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "free": true,
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "weapon": true,
+      "with": [
+       "slashing"
+      ],
+      "walked_ft": 20
+     }
+    }
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -267,117 +316,20 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "ff1e71393493e8a8db8f3373b2df4c09a6169739735f86427c1e915c0a5d02a3"
+   "text_sha256": "ff1e71393493e8a8db8f3373b2df4c09a6169739735f86427c1e915c0a5d02a3",
+   "automation_coverage": "FULL"
   },
   "SAND_BASE_SCOURING_HAND": {
-   "effects": [
-    {
-     "type": "save",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "dex",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:34",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "key_ability_modifier",
-       "damage_types": [
-        "slashing",
-        "bludgeoning"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:34",
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         8
-        ],
-        [
-         5,
-         9,
-         2,
-         8
-        ],
-        [
-         10,
-         14,
-         3,
-         8
-        ],
-        [
-         15,
-         19,
-         4,
-         8
-        ]
-       ]
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "slashing"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:34"
-      }
-     ],
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "options": [
     {
-     "label": "Deny its Opportunity Attacks",
+     "label": "Attack roll: deny its Opportunity Attacks",
      "effects": [
       {
-       "type": "save",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "dex",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:34",
-       "on_fail": [
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
         {
          "type": "damage",
          "applies_to": "target",
@@ -399,7 +351,6 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:34",
          "dice_by_cl": [
           [
            1,
@@ -421,7 +372,7 @@
           ],
           [
            15,
-           19,
+           20,
            4,
            8
           ]
@@ -438,40 +389,14 @@
          "distance_ft": 0,
          "on": "Opportunity Attacks",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:39",
          "origin": "model_options"
         }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [
-          "slashing"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:34"
-        }
-       ],
-       "origin": "model_options"
+       ]
       }
      ]
     },
     {
-     "label": "Reduce the target's Speed by 5 feet",
+     "label": "Dexterity save: deny its Opportunity Attacks",
      "effects": [
       {
        "type": "save",
@@ -484,7 +409,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:34",
        "on_fail": [
         {
          "type": "damage",
@@ -507,7 +431,6 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:34",
          "dice_by_cl": [
           [
            1,
@@ -529,24 +452,23 @@
           ],
           [
            15,
-           19,
+           20,
            4,
            8
           ]
          ]
         },
         {
-         "type": "speed",
+         "type": "reaction_denied",
          "applies_to": "target",
-         "flat": -5,
+         "flat": 0,
          "formula": "none",
          "damage_types": [],
          "ability": "none",
          "condition": "none",
-         "distance_ft": 5,
-         "on": "",
+         "distance_ft": 0,
+         "on": "Opportunity Attacks",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:39",
          "origin": "model_options"
         }
        ],
@@ -570,8 +492,184 @@
          "condition": "none",
          "distance_ft": 0,
          "on": "",
+         "duration": "instant"
+        }
+       ],
+       "origin": "model_options"
+      }
+     ]
+    },
+    {
+     "label": "Attack roll: reduce the target's Speed by 5 feet",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "slashing",
+          "bludgeoning"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:34"
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -5,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 5,
+         "on": "",
+         "duration": "until_start_of_next_turn",
+         "origin": "model_options"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Dexterity save: reduce the target's Speed by 5 feet",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "dex",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "slashing",
+          "bludgeoning"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -5,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 5,
+         "on": "",
+         "duration": "until_start_of_next_turn",
+         "origin": "model_options"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "slashing"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant"
         }
        ],
        "origin": "model_options"
@@ -824,7 +922,10 @@
    "area": {
     "shape": "emanation",
     "size_ft": 30,
-    "centered_on_self": true
+    "centered_on_self": true,
+    "terrain": [
+     "shallow sand terrain"
+    ]
    },
    "cost": [
     [
@@ -843,31 +944,77 @@
    "target": null,
    "text_sha256": "b69e021dc36d9ddd7b7aef93ec61d8343b697a81fb4a6e58141d6c438997cfa4",
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
-     "name": "Storming Sand",
+     "name": "Deepen the Dunes",
      "state": "ten_thousand_dunes",
      "economy": "bonus_action",
      "range": {
-      "kind": "self"
+      "kind": "feet",
+      "feet": 60
      },
-     "effects": [
+     "area": {
+      "shape": "square",
+      "size_ft": 5,
+      "on_own": "court of ten thousand dunes"
+     },
+     "effects": [],
+     "options": [
       {
-       "type": "rider_zone_targets",
-       "area_source": "tianxia.talent.sand.court_of_ten_thousand_dunes_domain",
-       "hostile_only": true,
-       "harmful": true,
+       "label": "To Deep Sand Terrain",
        "effects": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 2,
-          "sides": 8
+         "type": "change_ground",
+         "applies_to": "self",
+         "from": "court of ten thousand dunes",
+         "to": "deep sand terrain",
+         "squares": "pb",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
          },
-         "damage_types": [
-          "slashing"
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_types": [
+            "slashing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "To Storming Sand Terrain",
+       "effects": [
+        {
+         "type": "change_ground",
+         "applies_to": "self",
+         "from": "court of ten thousand dunes",
+         "to": "storming sand terrain",
+         "squares": "pb",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_types": [
+            "slashing"
+           ]
+          }
          ]
         }
        ]
@@ -893,7 +1040,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:113",
        "on_fail": [
         {
          "type": "damage",
@@ -915,14 +1061,12 @@
          "condition": "none",
          "distance_ft": 0,
          "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:113"
+         "duration": "instant"
         },
         {
          "type": "healing_reduction",
          "amount": "none",
          "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:113",
          "duration": "until_start_of_your_next_turn"
         }
        ],
@@ -947,8 +1091,7 @@
          "condition": "none",
          "distance_ft": 0,
          "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:113"
+         "duration": "instant"
         }
        ],
        "origin": "model_options"
@@ -969,7 +1112,6 @@
        "distance_ft": 30,
        "on": "",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:113",
        "origin": "model_options"
       }
      ]
@@ -978,26 +1120,14 @@
      "label": "Desiccate the Object",
      "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
+       "type": "object_damage",
        "dice": {
         "count": 6,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
+        "sides": 8
        },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:113",
-       "origin": "model_options",
-       "deferred": true
+       "damage_types": [
+        "necrotic"
+       ]
       }
      ]
     }
@@ -1032,7 +1162,8 @@
    "target": {
     "text": "One creature, object, area of water, water-based effect, plant mass, ooze, or fluid-bodied creature"
    },
-   "text_sha256": "ad2e2dd6dd2ec14b7b6d2965fe4a49993f0dd3d5ca30767f5017a489494a9fee"
+   "text_sha256": "ad2e2dd6dd2ec14b7b6d2965fe4a49993f0dd3d5ca30767f5017a489494a9fee",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#desert_skin_method": {
    "effects": [
@@ -1049,9 +1180,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:71",
-     "origin": "model_v2",
-     "deferred": true
+     "origin": "model_v2"
     },
     {
      "roll_target": {
@@ -1076,7 +1205,6 @@
      "distance_ft": 0,
      "on": "vs heat/thirst Exhaustion",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:71",
      "origin": "model_v2"
     }
    ],
@@ -1106,7 +1234,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "1e3327df2df322d5fa9f0f328ecd4758791fb0b8a718341c58aeb0414c1321db"
+   "text_sha256": "1e3327df2df322d5fa9f0f328ecd4758791fb0b8a718341c58aeb0414c1321db",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth": {
    "effects": [
@@ -1283,14 +1412,33 @@
    ]
   },
   "tianxia.talent.sand.dune_heart_sand_quicksand_gate#dune_heart_sand": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "move_ground",
+       "applies_to": "self",
+       "name": "Dune-Heart Sand",
+       "from": "sand terrain",
+       "squares": 1,
+       "distance_ft": 10
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -1303,97 +1451,70 @@
    },
    "target": null,
    "text_sha256": "1c20187140912461f6e3e463733e2552604ed5381eb781b5eca71f204802be1d",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.core_dune_glass_arts#dune_sea_advance": {
    "effects": [
     {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "move_ground",
+     "applies_to": "self",
+     "from": "sand terrain",
+     "squares": 6,
+     "distance_ft": 30,
+     "effects": [
       {
-       "type": "damage",
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "dice": {
-        "count": 3,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "bludgeoning",
-        "slashing"
-       ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:88",
-       "origin": "reviewed"
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:88",
-       "origin": "model_v2"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition_data": {
-        "speed_delta": -10,
-        "rule": {
-         "save_against": {
-          "mode": "DISADVANTAGE",
-          "against": [
-           "forced_movement",
-           "prone"
-          ],
-          "abilities": [
-           "DEX"
-          ],
-          "next": false
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning",
+          "slashing"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "away",
+         "distance_ft": 10
+        },
+        {
+         "type": "condition",
+         "condition": "buried",
+         "applies_to": "target",
+         "condition_data": {
+          "speed_delta": -10,
+          "rule": {
+           "save_against": {
+            "mode": "DISADVANTAGE",
+            "against": [
+             "forced_movement",
+             "prone"
+            ],
+            "abilities": [
+             "DEX"
+            ]
+           }
+          }
+         },
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "STR",
+          "when": "end"
          }
         }
-       },
-       "condition": "buried",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:88",
-       "origin": "model_v2"
+       ],
+       "on_success": []
       }
-     ],
-     "on_success": [],
-     "origin": "model_v2",
-     "deferred": true
-    },
-    {
-     "type": "zone",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:88",
-     "origin": "model"
+     ]
     }
    ],
    "options": null,
@@ -1408,11 +1529,7 @@
     "kind": "feet",
     "feet": 90
    },
-   "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "Up to six Sand Terrain squares you control"
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -1430,41 +1547,45 @@
    },
    "target": null,
    "text_sha256": "408f624fd348cd463c1b1b760f2bea9fb4efc00f933a7628e3b0ee03aa50165e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.sand_step_dune_slide#dune_slide": {
    "effects": [
     {
      "type": "movement",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:52",
-     "origin": "model_v2"
+     "min_cl": 1,
+     "max_cl": 4,
+     "no_opportunity_attacks": true,
+     "ignore_difficult_terrain": true
     },
     {
      "type": "movement",
      "applies_to": "self",
      "distance_ft": 15,
-     "min_cl": 5
+     "min_cl": 5,
+     "max_cl": 10,
+     "no_opportunity_attacks": true,
+     "ignore_difficult_terrain": true
     },
     {
      "type": "movement",
      "applies_to": "self",
      "distance_ft": 20,
-     "min_cl": 11
+     "min_cl": 11,
+     "max_cl": 16,
+     "no_opportunity_attacks": true,
+     "ignore_difficult_terrain": true
     },
     {
      "type": "movement",
      "applies_to": "self",
      "distance_ft": 30,
-     "min_cl": 17
+     "min_cl": 17,
+     "max_cl": 20,
+     "no_opportunity_attacks": true,
+     "ignore_difficult_terrain": true
     }
    ],
    "options": null,
@@ -1485,36 +1606,37 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "75597c4af0cc8ec95268ea7535a02a36ea6ce4a2ad48beab873553a5e9c2d775"
+   "text_sha256": "75597c4af0cc8ec95268ea7535a02a36ea6ce4a2ad48beab873553a5e9c2d775",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.core_dune_glass_arts#erosion_scripture": {
    "effects": [],
    "options": [
     {
-     "label": "deal 6d8 Slashing",
+     "label": "Grind an object or Barrier: 6d8 Slashing",
      "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
+       "type": "object_damage",
        "dice": {
         "count": 6,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
+        "sides": 8
        },
-       "flat": 0,
-       "formula": "none",
        "damage_types": [
         "slashing"
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:90",
-       "origin": "model_options"
+       "ignore_resistance": true,
+       "multiplier": 2,
+       "multiplier_for": [
+        [
+         "structure"
+        ],
+        [
+         "barrier"
+        ],
+        [
+         "temporary_barrier"
+        ]
+       ]
       }
      ]
     },
@@ -1532,7 +1654,6 @@
        "flat": 0,
        "formula": "none",
        "on": "",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:90",
        "origin": "model_options",
        "on_fail": [
         {
@@ -1546,7 +1667,6 @@
          "flat": -2,
          "formula": "none",
          "on": "",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:90",
          "origin": "model_options"
         }
        ]
@@ -1584,7 +1704,8 @@
    "target": {
     "text": "Grind stone, armor, weapons, or Barriers"
    },
-   "text_sha256": "27b269601a4014dd330a75f4310edc0cffcbae749ea31026213fa7272ab2e136"
+   "text_sha256": "27b269601a4014dd330a75f4310edc0cffcbae749ea31026213fa7272ab2e136",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sand.sovereign_desert_cataclysms#glass_desert_judgment": {
    "effects": [
@@ -1810,42 +1931,15 @@
   "tianxia.talent.sand.core_dune_glass_arts#sand_clone_decoy": {
    "effects": [
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:91",
-     "origin": "model",
-     "deferred": true
-    },
-    {
      "type": "state",
      "name": "sand_clone_decoy",
      "applies_to": "self",
      "duration": "until_start_of_next_turn",
-     "label": "Sand Clone Decoy: an attack that misses you strikes the decoy instead; you shift 15 feet freely and the decoy bursts into Storming Sand",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:91"
+     "label": "Sand Clone Decoy: an attack that misses you strikes the decoy instead; you shift 15 feet freely and the decoy bursts into Storming Sand"
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "miss",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "the first attack roll against you that misses",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -1873,7 +1967,62 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "6c34c82db7f8c57765f7dcd397051044ae55f366f7f633112f2bdd08d2788c77"
+   "text_sha256": "6c34c82db7f8c57765f7dcd397051044ae55f366f7f633112f2bdd08d2788c77",
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Sand Clone Decoy",
+     "free": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When an attack misses you",
+      "trigger_reading": {
+       "kind": "missed",
+       "where": {
+        "while": "sand_clone_decoy"
+       }
+      }
+     },
+     "range": {
+      "kind": "self"
+     },
+     "area": {
+      "terrain": [
+       "storming sand terrain"
+      ],
+      "shape": "sphere",
+      "size_ft": 5,
+      "centered_on_self": true
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "one_minute"
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 15,
+       "no_oa": true,
+       "label": "Sand Clone Decoy"
+      },
+      {
+       "type": "state",
+       "name": "sand_clone_spent",
+       "applies_to": "self",
+       "duration": "turn",
+       "ends": [
+        "sand_clone_decoy"
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sand.sand_drag_action_60_ft_0_cp": {
    "effects": [
@@ -2053,7 +2202,10 @@
        ]
       }
      ],
-     "exclude_first": true
+     "exclude_first": true,
+     "requires_state": [
+      "near 10 sand terrain"
+     ]
     }
    ],
    "options": null,
@@ -2085,10 +2237,13 @@
     "concentration": false
    },
    "target": {
-    "text": "up to 3 enemies within 10 feet of Sand Terrain"
+    "text": "Up to 3 enemies within 10 feet of your Sand Terrain",
+    "requires_state": [
+     "near 10 sand terrain"
+    ]
    },
    "text_sha256": "be791b737105a76e53c98141bddc15fcf175ef65ce8613bdfa7b56371aa3cff0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.sand_sovereign_incarnation_desert_architect_apex": {
    "min_cl": 15,
@@ -2448,33 +2603,69 @@
    "min_cl": 5,
    "effects": [
     {
-     "roll_target": {
-      "kind": null,
-      "inside": {
-       "exclude": true
-      }
-     },
      "type": "disadvantage",
      "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "its check/save",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:74",
-     "origin": "model_v2"
+     "on": "its check or save",
+     "roll_target": {
+      "kind": "save"
+     }
+    },
+    {
+     "type": "mark",
+     "mark": "Grain Grip",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_end_of_turn"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "on": "enemy",
+     "mark": "Grain Grip",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb+key",
+       "damage_types": [
+        "slashing"
+       ]
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Grain Grip",
+       "applies_to": "target"
+      }
+     ]
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "When a Buried foe tries to escape or move 5+ feet",
+    "trigger": "When a Buried foe tries to escape",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "creature_d20",
+      "rolls": [
+       "save",
+       "check"
+      ],
+      "conditions": [
+       "buried"
+      ],
+      "where": {
+       "by": "enemy",
+       "subject": "buried"
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -2487,7 +2678,7 @@
    },
    "target": null,
    "text_sha256": "191c0dc83b529ba079702460d558deeace241cd1e3aecc34f0e6d5e0c028b03e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.sovereign_desert_cataclysms#thousand_mile_sandstorm_body": {
    "min_cl": 15,
@@ -2609,64 +2800,20 @@
    "text_sha256": "10bba821cd01725eb3f5c1e3d17a4ffdc3d50a6b1c64657cf5a29f82fa703e97"
   },
   "tianxia.talent.scoundrel.reliances_reversals#reliances": {
-   "effects": [
-    {
-     "type": "contest_against",
-     "applies_to": "target",
-     "harmful": true,
-     "actor_check": {
-      "kind": "check",
-      "ability": "DEX",
-      "skill": "Sleight of Hand",
-      "label": "Dexterity (Sleight of Hand)"
-     },
-     "target_check": {
-      "options": [
-       {
-        "kind": "check",
-        "ability": "STR",
-        "skill": "Athletics",
-        "label": "Strength (Athletics)"
-       },
-       {
-        "kind": "check",
-        "ability": "DEX",
-        "skill": "Acrobatics",
-        "label": "Dexterity (Acrobatics)"
-       }
-      ]
-     },
-     "on_success": [
-      {
-       "type": "negate_attack"
-      },
-      {
-       "type": "condition",
-       "condition": "disarmed",
-       "applies_to": "target"
-      }
-     ],
-     "on_fail": []
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "reaction",
-    "trigger": "A creature inside your Empty-Sleeve Hand range attacks you with a handheld weapon",
+    "economy": "passive",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_reading": null
    },
    "range": null,
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "martial_focus",
-      "amount": 1
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -2675,7 +2822,7 @@
    },
    "target": null,
    "text_sha256": "32a2920b04e33535b2c42c735a8f16335e030130b99e0f362eabd03daac18f86",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.scoundrel.empty_sleeve_hand_quick_thievery#empty_sleeve_hand": {
    "effects": [],
@@ -2761,6 +2908,25 @@
        "flat": 1
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "while": "knife_twisted",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 10
+       },
+       "inherit_damage_type": true
+      }
+     ]
     }
    ],
    "options": null,
@@ -2789,7 +2955,7 @@
    },
    "target": null,
    "text_sha256": "73277a0f2df1baa435507b714686de62052fcc2b1f3a375f41eb4a8df72cea11",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.scoundrel.reliances_reversals#steal_voice": {
    "effects": [],
@@ -2948,7 +3114,7 @@
    },
    "target": null,
    "text_sha256": "87b042f5df66c6e1f1e2f790863ac0f3b967867f24e26324f5ef1909b112800e",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

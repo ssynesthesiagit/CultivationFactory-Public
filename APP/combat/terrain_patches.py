@@ -14,27 +14,31 @@ from typing import Any
 from .gate2_runtime_models import ZoneState
 
 
+def ground_profile(zone_id: str, effect: dict[str, Any]) -> dict[str, Any]:
+    """What a named terrain does to whoever is on it, as an area's fields; the effect's own words come before the terrain's.
+    ``light``: it sheds that ability's printed light."""
+    from . import zones
+    from .light_sources import light
+
+    name = str(effect.get("terrain") or "").lower()
+    terrain = zones.terrain_rules()["terrains"].get(name) or {}
+    label = str(effect.get("name") or (name.title() if name else "Difficult terrain"))
+    return {"name": label, "terrain": [name] if terrain else [],
+            "difficult": effect.get("difficult") or terrain.get("difficult"), "obscured": effect.get("obscured") or terrain.get("obscured"),
+            "color": terrain.get("color") or zones.terrain_rules().get("default_color"),
+            "triggers": terrain_triggers(zone_id, label, terrain), "move_through": copy.deepcopy(terrain.get("move_through")),
+            "inside": [], "visual": {"material": terrain.get("material") or "cracked", **({"light": light(effect["light"])} if effect.get("light") else {})}}
+
+
 def create_patch(engine: Any, *, owner_id: str, source: str, center: Any,
                  radius_ft: int, cells: Any, effect: dict[str, Any],
                  numbers: dict[str, Any]) -> ZoneState:
     from . import zones
 
-    name = str(effect.get("terrain") or "").lower()
-    terrain = (zones.terrain_rules().get("terrains") or {}).get(name) or {}
     zone_id = f"zone:typed:{owner_id}:{engine.state.event_sequence + 1}"
-    label = str(effect.get("name") or (name.title() if name else "Difficult terrain"))
     profile = {
-        "kind": zones.KIND, "name": label, "terrain": [name] if terrain else [],
-        "difficult": effect.get("difficult") or terrain.get("difficult"),
-        "obscured": effect.get("obscured") or terrain.get("obscured"),
-        "color": terrain.get("color") or zones.terrain_rules().get("default_color"),
-        "follows_owner": False, "shape": "sphere" if radius_ft else "square",
-        "size_ft": radius_ft or 5,
-        "triggers": terrain_triggers(zone_id, label, terrain),
-        "move_through": copy.deepcopy(terrain.get("move_through")),
-        "talents": [], "inside": [],
-        "visual": {"material": terrain.get("material") or "cracked"},
-        "numbers": dict(numbers),
+        "kind": zones.KIND, **ground_profile(zone_id, effect), "follows_owner": False, "shape": "sphere" if radius_ft else "square",
+        "size_ft": radius_ft or 5, "talents": [], "numbers": dict(numbers),
     }
     if effect.get("becomes"):
         profile["becomes"] = copy.deepcopy(effect["becomes"])
@@ -210,20 +214,17 @@ def repair_square(ctx, row):
 
 def terrain_triggers(source: str, name: str, terrain: dict[str, Any]) -> list[dict[str, Any]]:
     """A named terrain's own enter/start rule (combat/rules/terrain.json), for an area an ability
-    casts, a patch an effect leaves and ground painted on a map: its listed effects, or its save.
+    casts, a patch an effect leaves and ground painted on a map: its listed effects, or its save. Its ``also`` rules
+    name their own moments ("on": "end" of a turn there, "forced" onto it).
 
     An explicit roster keeps the terrain's printed recipients, including its owner.
     """
-    rule = terrain.get("enter_start")
-    if not rule:
-        return []
-    effects = rule.get("effects") or [{
-        "type": "save", "ability": rule.get("ability") or "DEX",
-        "on_fail": rule.get("on_fail") or [], "on_success": rule.get("on_success") or []}]
-    return [{"id": f"{source}:terrain", "name": name, "on": ["enter", "start"],
-             "who": rule.get("who") or "hostile",
+    return [{"id": f"{source}:terrain{index or ''}", "name": name, "on": rule.get("on") or ["enter", "start"], "who": rule.get("who") or "hostile",
              **({"roster": str(rule["who"]).strip().lower()} if rule.get("who") else {}),
-             "effects": copy.deepcopy(effects)}]
+             "effects": copy.deepcopy(rule.get("effects") or [{
+                 "type": "save", "ability": rule.get("ability") or "DEX", "on_fail": rule.get("on_fail") or [],
+                 "on_success": rule.get("on_success") or []}])}
+            for index, rule in enumerate(row for row in (terrain.get("enter_start"), *terrain.get("also", ())) if row)]
 
 
 def veilable(engine: Any, effect: dict[str, Any]) -> list[ZoneState]:
@@ -254,3 +255,141 @@ def veil_zone(ctx: Any, effect: dict[str, Any]) -> None:
                  radius_ft=zone.radius_cells * ctx.engine.grid.square_size_ft, cells=zone.affected_cells,
                  effect={"name": ctx.action.display_name, "obscured": "heavy" if heavy else "light",
                          "duration": {"kind": effect["duration"]}}, numbers=dict(ctx.numbers))
+
+
+def move_ground(ctx: Any, effect: dict[str, Any]) -> None:
+    """Slide up to ``squares`` of the owner's own ground (``from``: its terrain or name) up to ``distance_ft``, all the same way.
+
+    The owner picks where the front square ends; the squares nearest to it go along. ``effects``: what happens to each enemy
+    they pass over or stop on."""
+    from dataclasses import replace
+
+    from . import zones
+    from .gate2_engine import MOVE_QUESTION, _legal_center
+    from .needle import cell_id
+    from .save_context import pick
+    from .spatial_areas import actor_positions
+    from .state_events import record_zone_update
+    from .typed_executor import run_effects
+
+    engine, owner = ctx.engine, ctx.actor
+    reach = effect["distance_ft"] // engine.grid.square_size_ft
+    ways: dict[str, tuple[Any, Any, list[Any]]] = {}  # where the front square ends -> the area, that place, the squares that go
+    for zone in zones.owned(engine, owner, effect["from"]):
+        held = {(cell.x, cell.y) for cell in zone.affected_cells}
+        for front in zone.affected_cells:
+            for cell in engine.grid.cells_in_radius(front, reach):
+                if (cell.x, cell.y) in held or not _legal_center(engine, cell):
+                    continue
+                away = engine.grid.distance_ft(front, cell)
+                known = ways.get(cell_id(cell))
+                if known is None or away < engine.grid.distance_ft(known[2][0], cell):
+                    ways[cell_id(cell)] = (zone, cell, [front])
+    if not ways:
+        return
+
+    def slide(key: str) -> tuple[Any, list[Any], list[Any], set[tuple[int, int]]]:
+        """The area, the squares that go, where they stop, and every square they pass."""
+        zone, end, (front,) = ways[key]
+        going = sorted(zone.affected_cells, key=lambda cell: (engine.grid.distance_ft(front, cell), cell.y, cell.x))[:effect.get("squares", 1)]
+        dx, dy = end.x - front.x, end.y - front.y
+        steps = max(abs(dx), abs(dy))
+        passed = {(cell.x + round(dx * step / steps), cell.y + round(dy * step / steps)) for cell in going for step in range(1, steps + 1)}
+        stops = [cell.model_copy(update={"x": cell.x + dx, "y": cell.y + dy}) for cell in going]
+        return zone, going, [cell for cell in stops if _legal_center(engine, cell)], passed
+
+    def caught(cells: set[tuple[int, int]]) -> list[Any]:
+        return [other for other in sorted(engine.state.actors.values(), key=lambda row: row.entity_id) if other.active
+                and other.team_id != owner.team_id and any((cell.x, cell.y) in cells for cell in actor_positions(engine, other))]
+
+    best = max(sorted(ways), key=lambda key: len(caught(slide(key)[3] if effect.get("effects") else {(cell.x, cell.y) for cell in slide(key)[2]})))
+    name = str(effect.get("name") or ctx.action.display_name)
+    chosen = pick(engine, owner, MOVE_QUESTION + "ground", name, sorted(ways), subject=owner, preferred=[best], optional=True,
+                  labels={key: f"Slide it to {cell.x},{cell.y}" for key, (_zone, cell, _front) in ways.items()},
+                  trigger=f"{name}: slide your ground up to {effect['distance_ft']} feet", prompt_context={"action_name": name})
+    if not chosen:
+        return
+    zone, going, stops, passed = slide(chosen[0])
+    gone = {(cell.x, cell.y) for cell in going}
+    kept = {(cell.x, cell.y): cell for cell in [*(cell for cell in zone.affected_cells if (cell.x, cell.y) not in gone), *stops]}
+    zone.affected_cells = tuple(kept.values())
+    record_zone_update(engine, zone)
+    zones.sync_inside(engine, ctx.source)
+    for other in caught(passed) if effect.get("effects") else ():
+        run_effects(replace(ctx, target=other, targets=[other]), copy.deepcopy(effect["effects"]))
+
+
+def ground_trail(ctx: Any, effect: dict[str, Any]) -> None:
+    """Up to ``squares`` connected 5-foot squares of ``terrain``, each picked next to the owner's ground ``from`` or to the
+    trail so far; the rest is a terrain_patch row's."""
+    from . import zones
+    from .gate2_engine import MOVE_QUESTION, _legal_center
+    from .needle import cell_id
+    from .save_context import pick
+
+    engine, actor = ctx.engine, ctx.actor
+    ground = {(cell.x, cell.y): cell for zone in zones.owned(engine, actor, effect["from"]) for cell in zone.affected_cells}
+    foes = [other.position for other in engine.state.actors.values() if other.active and other.team_id != actor.team_id]
+    name, trail = str(effect.get("name") or ctx.action.display_name), []
+    for number in range(1, effect["squares"] + 1):
+        ways = {cell_id(cell): cell for spot in ground.values() for cell in engine.grid.cells_in_radius(spot, 1)
+                if (cell.x, cell.y) not in ground and _legal_center(engine, cell)}
+        order = sorted(ways, key=lambda key: (min((engine.grid.distance_ft(ways[key], foe) for foe in foes), default=0), key))
+        chosen = pick(engine, actor, MOVE_QUESTION + "ground", name, order, subject=actor, preferred=order[:1], optional=True,
+                      labels={key: f"Carry it to {cell.x},{cell.y}" for key, cell in ways.items()},
+                      trigger=f"{name}: square {number} of up to {effect['squares']}", prompt_context={"action_name": name})
+        if not chosen:
+            break
+        trail.append(ways[chosen[0]])
+        ground[(trail[-1].x, trail[-1].y)] = trail[-1]
+    if trail:
+        create_patch(engine, owner_id=actor.entity_id, source=ctx.source, center=trail[0], radius_ft=0, cells=trail, numbers=ctx.numbers, effect=effect)
+
+
+def change_ground(ctx: Any, effect: dict[str, Any]) -> None:
+    """Turn the owner's own ground at the aimed square into another kind, or use it up.
+
+    ``from``: the ground (its terrain or name). ``to``: the new terrain (a terrain_patch row's fields besides); without it the
+    ground is gone. ``squares``: how many 5-foot squares, nearest to the aim first ("pb"); without it the whole patch, which
+    keeps its time and Concentration unless ``duration`` states another. ``near_ft``: the ground may be this far from the aim. ``effects``: what happens to each creature standing there or within ``within_ft`` of it (``who``: hostile or any). ``set``: only these fields of the area change ({"difficult": "hostile"}).
+    """
+    from dataclasses import replace
+
+    from . import zones
+    from .spatial_areas import actor_positions
+    from .state_events import record_zone_update
+    from .typed_executor import run_effects
+
+    engine, actor = ctx.engine, ctx.actor
+    aim = getattr(ctx.intent, "destination", None) or ctx.damage_cache.get("_checkpoint_aim") or (ctx.target or actor).position
+    zone = next((zone for zone in reversed(zones.owned(engine, actor, effect["from"]))
+                 if any(engine.grid.distance_ft(cell, aim) <= effect.get("near_ft", 0) for cell in zone.affected_cells)), None)
+    if zone is None:
+        return
+    if effect.get("set"):  # the same ground, with these fields of it changed
+        zone.trigger_profile = {**zone.trigger_profile, **effect["set"]}
+        return record_zone_update(engine, zone)
+    cells = sorted(zone.affected_cells, key=lambda cell: (max(abs(cell.x - aim.x), abs(cell.y - aim.y)), abs(cell.x - aim.x) + abs(cell.y - aim.y), cell.x, cell.y))
+    if effect.get("squares"):
+        cells = cells[:ctx.numbers["pb"] if effect["squares"] == "pb" else effect["squares"]]
+    taken = {(cell.x, cell.y) for cell in cells}
+    left = tuple(cell for cell in zone.affected_cells if (cell.x, cell.y) not in taken)
+    afresh = effect.get("to") and (left or effect.get("duration"))
+    if effect.get("to") and not afresh:
+        zone.trigger_profile = {**zone.trigger_profile, "becomes": None, **ground_profile(zone.zone_id, {**effect, "terrain": effect["to"]})}
+        record_zone_update(engine, zone)
+    elif left:
+        zone.affected_cells = left
+        record_zone_update(engine, zone)
+    else:
+        zones.remove(engine, zone, "SPENT")
+    if afresh:
+        rounds = zone.duration_rounds and max(1, zone.duration_rounds - (engine.state.round_number - zone.created_round))
+        create_patch(engine, owner_id=actor.entity_id, source=ctx.source, center=aim, radius_ft=0, cells=cells, numbers=ctx.numbers,
+                     effect={"duration": {"kind": "rounds", "amount": rounds or 10}, **effect, "terrain": effect["to"]})
+    zones.sync_inside(engine, ctx.source)
+    standing = [other for other in sorted(engine.state.actors.values(), key=lambda row: row.entity_id)
+                if other.active and (effect.get("who") == "any" or other.team_id != actor.team_id)
+                and any(engine.grid.distance_ft(cell, spot) <= effect.get("within_ft", 0) for cell in cells for spot in actor_positions(engine, other))]
+    for other in standing:
+        run_effects(replace(ctx, target=other, targets=[other]), copy.deepcopy(effect.get("effects") or []))

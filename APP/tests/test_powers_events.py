@@ -4,9 +4,11 @@ import pytest
 from combat import typed_reactions
 from combat.gate2_runtime_models import ActionIntent, DiceSpec
 from combat.stealth import HIDDEN
+from tests import h1_support
 from tests.foundation_fight import Fight
 from tests.h1_support import ALLY, FOE, ME, ready, script, use
 from tests.test_auto_martial import DAGGER_PAIR_KIT
+from tests.test_powers_answers import SWORD_KIT
 
 T = "tianxia.talent."
 EYE = T + "the_hidden_eye."
@@ -126,21 +128,26 @@ def test_absolute_exposure():
 
 def test_nightmare_feaster():
     f = Fight(["insight.nightmare-feaster", "tianxia.talent.dreams.nightmare_glimpse_nightmare"])
+    mark(f, "Dream Seed")
     press(f, "Nightmare Glimpse", FOE)
     assert f.me.temporary_hp == 4
 
 
 # Answers to what the foe or an ally does.
-def test_burden_the_blade():
-    f = Fight([T + "earth.burden_the_blade_the_ground_keeps_score_burden"])
-    weapon = next(a.source_definition_id for key, a in f.e.action_catalog.items() if key.endswith(".opportunity_attack"))
-    hp = f.me.current_hp
-    f.foe_hits(20, source=weapon)
-    assert hp - f.me.current_hp == 20
-    mark(f, "Burden Mark")
-    hp = f.me.current_hp
-    f.foe_hits(20, source=weapon)
-    assert hp - f.me.current_hp == 10 and not marked(f, "Burden Mark")
+def test_burden_the_blade(monkeypatch):
+    monkeypatch.setattr(h1_support, "foe_bundle", lambda: h1_support.bundle([], actor_id=FOE, cl=10, kit=SWORD_KIT))
+    f = Fight([T + "earth.burden_the_blade_the_ground_keeps_score_burden#burden_the_blade"])
+    lost = []
+    for burdened in (False, True):
+        f.e.state.current_actor_id, f.foe.action_available = FOE, True
+        hp = f.me.current_hp
+        script(f.e, [19, 6])
+        if burdened:
+            mark(f, "Burden Mark")
+            f.e.typed_reaction_rows[ME] = [row for row in f.e.typed_reaction_rows[ME] if "burden_the_blade" in row["feature_id"]]
+        use(f.e, "Jian (Straight Sword) attack", ME, actor_id=FOE)
+        lost.append(hp - f.me.current_hp)
+    assert lost == [lost[0], lost[0] // 2] and lost[0] and not marked(f, "Burden Mark")
 
 
 def test_masters_presence():
@@ -281,8 +288,10 @@ def test_deadly_strike_needs_me_hidden():
     assert 4 in [x.payload["hp_damage"] for x in own(f, "DAMAGE_COMMITTED", "DEADLY_STRIKE")] and [len(dice) for dice in bonus] == [4]
 
 
-def in_darkness(ids, button="Darkness"):
+def in_darkness(ids, button="Darkness", meld=None):
     f = Fight(ids)
+    if meld:
+        f.me_uses(meld, ME)
     f.me.resources["resource:core.qi"] = 5
     f.e.state.current_actor_id = ME
     f.e._append_event("TURN_STARTED", "test", actor_id=ME, payload={})
@@ -294,7 +303,7 @@ def test_dark_slaughter_only_inside_my_darkness_and_once():
     f = Fight(["TAL_DARK_DARK_SLAUGHTER"])
     f.me_hits()
     assert not own(f, "PASSIVE_TRIGGERED", "DARK_SLAUGHTER")
-    f = in_darkness(["TAL_DARK_DARK_SLAUGHTER"])
+    f = in_darkness(["TAL_DARK_DARK_SLAUGHTER", "TAL_DARK_PERSISTENT_DARKNESS"], "Darkness + Persistent Darkness", "Meld: Dark Slaughter")
     f.me_hits()
     assert len(own(f, "PASSIVE_TRIGGERED", "DARK_SLAUGHTER")) == 1
 

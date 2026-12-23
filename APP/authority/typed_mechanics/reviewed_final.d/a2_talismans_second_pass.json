@@ -4,7 +4,7 @@
   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#formula_library": {
    "effects": [],
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "text_sha256": "53daeb8f56670429a45ab3fc6a8bfdff1206c7feabd1bf2b399fef683c38893c",
    "activation": {
     "economy": "passive",
@@ -22,9 +22,6 @@
   },
   "insight.hidden-sleeve-adept": {
    "effects": [],
-   "automation_coverage": "FULL",
-   "text_sha256": "271cb424bb5e2ab17efc54a6cdd93afed3fd5758c6cced69c6b5c2cf42df57f6",
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive"
@@ -40,7 +37,10 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "options": null,
+   "min_cp_cost": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "text_sha256": "271cb424bb5e2ab17efc54a6cdd93afed3fd5758c6cced69c6b5c2cf42df57f6"
   }
  }
 }

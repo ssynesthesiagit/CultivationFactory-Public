@@ -126,6 +126,12 @@
      "type": "hold_at_1hp",
      "applies_to": "ally",
      "keep": "3*cl"
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.heaven_s_notice",
+     "flat": 2
     }
    ],
    "activation": {
@@ -141,7 +147,9 @@
      {
       "kind": "drop_to_zero"
      }
-    ]
+    ],
+    "trigger_reading": null,
+    "modifies": null
    },
    "cost": [
     [
@@ -162,7 +170,50 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A creature within 60 feet suffers a critical hit",
+      "trigger_reading": [
+       {
+        "kind": "hit",
+        "where": {
+         "critical": true
+        }
+       },
+       {
+        "kind": "ally_hit",
+        "range_ft": 60,
+        "where": {
+         "critical": true
+        }
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 15
+       }
+      ]
+     ],
+     "use_limit": "text:1/Week",
+     "effects": [
+      {
+       "type": "negate_attack"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.heaven_s_notice",
+       "flat": 2
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#pulling_chain": {
    "text_sha256": "a6b1034518612019af9ad736a4c60e01e9e9c020fff6b9d7640600e49dd4882a",
@@ -294,7 +345,7 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation#sword_pressure": {
    "text_sha256": "e47ef9e82c350ec6f3eac77ca787fa490ed2789cd92696e03dd5a099028c84a8",
@@ -389,6 +440,31 @@
        },
        "reading": "You and allies inside have Advantage on saves against Frightened."
       }
+     ],
+     "duration": "concentration"
+    },
+    {
+     "type": "state",
+     "name": "sword_pressure",
+     "label": "Sword Pressure",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "ally",
+     "within_ft": 30,
+     "actor": "marked Sword Intent",
+     "while": "sword_pressure",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
      ]
     }
    ],
@@ -429,7 +505,7 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sword.sovereign_sword_arts#one_sword_ten_thousand_cuts": {
    "text_sha256": "aae86719cd6793a4a4540e9c5259f29fbcf26c392609bd70f982071aa6beb2a7",
@@ -820,7 +896,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.animate_minor_vessel_action_30_ft_conc_10_min_2_cp": {
    "text_sha256": "98659581fcf0f65570398e09cb215b6e1fea7740326f94662ea4ae48836000ec",
@@ -859,6 +935,12 @@
      "condition": "ignore_difficult",
      "applies_to": "self",
      "duration": "until_end_of_turn"
+    },
+    {
+     "type": "state",
+     "name": "stars_aligned",
+     "label": "Aligned",
+     "duration": "until_end_of_turn"
     }
    ],
    "activation": {
@@ -885,7 +967,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "STARS_BASE_MARK_THE_DISTANT_STAR": {
    "text_sha256": "fd0fc79d8a510b4eb44c2a5e676acba5d2756341fd883e0a5926b7f8af91d578",
@@ -1127,14 +1209,20 @@
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "You would be hit",
+    "trigger": "When you or an ally in smoke would be hit",
     "requirement": null,
     "source": "reviewed",
-    "trigger_events": [
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
      {
       "kind": "ally_hit",
       "includes_self": true,
-      "range_ft": 60
+      "range_ft": 1000,
+      "where": {
+       "subject": "inside smoke veil"
+      }
      }
     ]
    },
@@ -1148,77 +1236,202 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "feet",
+    "feet": 1000
    },
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Thousand-Chimney Escape: failed Dexterity save",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 5
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When you or an ally in smoke fails a Dexterity save",
+      "trigger_events": null,
+      "trigger_qualifiers": null,
+      "modifies": null,
+      "trigger_reading": [
+       {
+        "kind": "creature_save_failed",
+        "allies": true,
+        "includes_self": true,
+        "range_ft": 1000,
+        "where": {
+         "subject": "inside smoke veil",
+         "abilities": [
+          "DEX"
+         ]
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "ally",
+       "distance_ft": 60,
+       "where": "smoke veil"
+      },
+      {
+       "type": "set_outcome",
+       "outcome": "success",
+       "applies_to": "ally"
+      },
+      {
+       "type": "save_damage_scale",
+       "applies_to": "ally",
+       "on_success": "none",
+       "on_failure": "none"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.smoke.the_last_breath_hides_the_empire": {
    "text_sha256": "ee396146dbff7220e50eae51e5fd49bc22510c747350eb981089cf4ff4f9f783",
    "effects": [
     {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "fire",
-        "poison"
-       ],
-       "formula": "none",
-       "flat": 0,
-       "dice": {
-        "count": 12,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       }
+     "type": "zone",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "zone_spec": {
+      "name": "Silent Ash-Smoke",
+      "shape": "sphere",
+      "size_ft": 60,
+      "centered_on_self": true,
+      "obscured": "heavy",
+      "owner_sees": true,
+      "team_sees": true,
+      "profile": {
+       "counts_as": "smoke veil"
+      },
+      "visual": {
+       "material": "smoke",
+       "obscured": "heavy"
       }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target"
-      }
-     ],
-     "applies_to": "attacker"
+     }
     },
     {
      "type": "disadvantage",
      "applies_to": "attacker",
+     "roll": "triggering_attack",
+     "on": "the triggering attack roll",
+     "duration": "instant",
      "roll_target": {
       "kind": "attack",
-      "next": true
-     },
-     "on": "next attack",
-     "duration": "until_end_of_next_turn"
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     }
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 12,
+        "sides": 10
+       },
+       "damage_types": [
+        "fire",
+        "poison"
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ]
     },
     {
      "type": "condition",
-     "condition": "invisible",
-     "applies_to": "self",
+     "condition": "silenced",
+     "applies_to": "target",
+     "expires_on": "END_OF_TARGET_NEXT_TURN"
+    },
+    {
+     "type": "condition",
+     "condition": "tracked_by_soot",
+     "applies_to": "target",
+     "condition_data": {
+      "label": "Followed by its soot: Hidden and Invisible do not work against whoever follows it",
+      "rule": {
+       "suppress_hide_invisibility_against_source": true
+      }
+     },
      "duration": "one_minute"
+    },
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": 5,
+     "range_ft": 60,
+     "sight": false,
+     "automatic_recipients": "allies",
+     "choice_name": "Hide the Witness",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "invisible",
+       "applies_to": "target",
+       "duration": "one_minute"
+      }
+     ]
     }
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "Any enemy within 120 feet declares an attack",
+    "trigger": "When an enemy within 120 feet declares an attack or a Domain",
     "requirement": null,
     "source": "reviewed",
-    "trigger_events": [
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "range_ft": 120
+     },
      {
       "kind": "ally_attacked",
-      "includes_self": true,
       "range_ft": 120
+     },
+     {
+      "kind": "technique_used",
+      "range_ft": 120,
+      "where": {
+       "by": "enemy",
+       "tagged": [
+        "Domain",
+        "Inheritance"
+       ]
+      }
      }
     ]
    },
@@ -1338,6 +1551,15 @@
    "text_sha256": "5686fc992b06f9c0f5cdc174b40f0d4d7f83e3fe4e3ce3d7f37b0d8e9b18bcbf",
    "effects": [
     {
+     "type": "state",
+     "name": "harvest_clarity",
+     "label": "Sovereign Harvester's Focus",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
      "type": "speed",
      "applies_to": "self",
      "flat": 20,
@@ -1355,23 +1577,60 @@
     },
     {
      "type": "condition",
-     "condition": "ignore_difficult",
      "applies_to": "self",
-     "duration": "one_minute"
+     "condition": "harvester_stride",
+     "duration": "one_minute",
+     "condition_data": {
+      "swim_speed_ft": 50,
+      "passive_traits": [
+       {
+        "kind": "movement_speed_grant",
+        "mode": "climb",
+        "basis": "walk",
+        "numerator": 1,
+        "denominator": 1
+       }
+      ],
+      "rule": {
+       "ignore_difficult": true
+      },
+      "label": "Climb and Swim at full Speed; no Difficult Terrain"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "within_ft": 60,
+     "limit": "once_per_turn",
+     "while": "harvest_clarity"
     }
    ],
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "printed",
+    "modifies": null
    },
    "cost": [
     [
      {
       "resource": "cp",
-      "amount": 8,
-      "amount_formula": null
+      "amount": 8
      }
     ]
    ],
@@ -1385,7 +1644,7 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#20_ft_speed": {
    "text_sha256": "60ae6f3ce6b17dca59a57ac23acd94b75b6bdeaad6dac232d252c9c5ea1524d9",

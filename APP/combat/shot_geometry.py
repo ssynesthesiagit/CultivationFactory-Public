@@ -174,9 +174,9 @@ def source_cells(engine,actor,target):
     return engine._effect_cells(actor)
 
 
-def reduce_cover(engine,actor,target,cover):
+def reduce_cover(engine,actor,target,cover,mode=None):
     from .effect_cover import reduction
-    steps=reduction(engine,actor,target,cover)
+    steps=reduction(engine,actor,target,cover,mode)
     levels=[0,2,5,99]
     if not steps:
         return cover

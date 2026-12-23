@@ -8,7 +8,7 @@
     "unattended",
     "wooden"
    ],
-   "add_pb": true,
+   "multiplier": 2,
    "label": "Work-Axe Eye"
   },
   "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#gate_splitting_blow": {
@@ -71,11 +71,21 @@
    "block": "object_damage",
    "on": "attack",
    "weapon": "unarmed",
-   "needs": [
-    "unattended"
+   "needs_any": [
+    "unattended",
+    "barrier",
+    "temporary_barrier"
    ],
    "multiplier": 2,
-   "label": "Iron Meridian Body"
+   "label": "Iron Meridian Body",
+   "also": [
+    {
+     "block": "magical_strikes",
+     "damage_types": [
+      "FORCE"
+     ]
+    }
+   ]
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#world_tempering_body": {
    "block": "object_damage",
@@ -83,7 +93,14 @@
    "weapon": "unarmed",
    "needs_focus": true,
    "ignore_threshold": true,
-   "label": "World-Tempering Body"
+   "label": "World-Tempering Body",
+   "passive_traits": [
+    {
+     "kind": "forced_movement_reduction",
+     "distance_ft": 15,
+     "self": "focused"
+    }
+   ]
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#unmake_barrier": {
    "block": "object_damage",
@@ -133,17 +150,20 @@
    "double": true,
    "double_for": [
     "structure",
-    "unattended"
+    "unattended",
+    "barrier",
+    "temporary_barrier"
    ],
    "label": "Heaven-Falling Star"
   },
   "tianxia.talent.magma.sovereign_mantle_techniques#heaven_falling_meteor": {
    "block": "object_damage",
    "on": "technique",
-   "double": true,
+   "multiplier": 3,
    "double_for": [
     "structure",
-    "unattended",
+    "barrier",
+    "temporary_barrier",
     "cart"
    ],
    "label": "Heaven-Falling Meteor"
@@ -157,7 +177,7 @@
   "tianxia.talent.sound.sovereign_sound_cataclysms#mountain_cracking_bell": {
    "block": "object_damage",
    "on": "technique",
-   "double": true,
+   "multiplier": 3,
    "label": "Mountain-Cracking Bell"
   },
   "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonant_shatter": {
@@ -166,13 +186,18 @@
    "extra_die": true,
    "extra_die_for": [
     "unattended",
-    "structure"
+    "structure",
+    "barrier",
+    "temporary_barrier",
+    "formation_anchor",
+    "construct"
    ],
    "label": "Resonant Shatter"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note": {
    "block": "object_damage",
    "on": "technique",
+   "double": true,
    "label": "World-Ringing Note"
   },
   "tianxia.talent.spear.sovereign_army_breaking_arts#world_transfixing_point": {
@@ -189,7 +214,8 @@
    "on": "technique",
    "double": true,
    "double_for": [
-    "unattended"
+    "unattended",
+    "temporary_barrier"
    ],
    "label": "World-Breaking Rampage",
    "covers": [
@@ -207,8 +233,8 @@
   "tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami": {
    "block": "object_damage",
    "on": "technique",
-   "label": "Heaven-Falling Tsunami",
-   "scouring_erosion": true
+   "double": true,
+   "label": "Heaven-Falling Tsunami"
   },
   "TAL_BRUTE_MOUNTAIN_MOVING_PALM": {
    "block": "object_damage",
@@ -225,12 +251,21 @@
   "tianxia.talent.axes.falling_mountain_judgment_hew": {
    "block": "object_damage",
    "on": "technique",
+   "double": true,
+   "double_for": [
+    "structure",
+    "barrier",
+    "temporary_barrier"
+   ],
    "needs_any": [
     "unattended",
     "fragile",
     "wooden",
     "bone",
-    "barricade"
+    "barricade",
+    "structure",
+    "barrier",
+    "temporary_barrier"
    ],
    "forbids": [
     "artifact"

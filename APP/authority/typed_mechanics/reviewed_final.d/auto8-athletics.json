@@ -26,7 +26,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.afterimage_motion": {
    "text_sha256": "ede4fc922ed51cb1f302a3691ed443b0cf01fbff924d11c9e0322f7f7f9726f2",
@@ -51,7 +51,7 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.swift_movement_unimpeded_positioning_focus": {
    "text_sha256": "91a8facb23e6b71ae1e18f90ef33a1f5184651661c7f52e05a53ded71185e248",
@@ -91,8 +91,23 @@
     {
      "type": "movement",
      "applies_to": "self",
-     "distance_ft": "speed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:46"
+     "distance_ft": "speed"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "side": "target"
+       },
+       "on": "Opportunity Attacks against you",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
     }
    ],
    "cost": [],
@@ -104,33 +119,85 @@
    "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Mobility (authority/bible/02_aspects_of_the_dao/04_athletics.md:47)."
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.athletics.flash_step_motion"
+     ],
+     "options": [
+      {
+       "label": "with the Dash action",
+       "effects": []
+      },
+      {
+       "label": "with a Bonus Action Dash",
+       "economy": "bonus_action",
+       "effects": []
+      }
+     ]
+    }
    ]
   },
   "tianxia.talent.athletics.court_of_ten_thousand_steps_martial_domain": {
    "text_sha256": "a07bbc277c83ddecb63bb0e3a3a1d24a05b2f82d5a7d98c89edabcb4b45e3ca6",
    "effects": [
     {
-     "type": "stance",
-     "name": "Court of Ten Thousand Steps",
-     "rounds": 10,
-     "hit_riders": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:117"
+     "type": "state",
+     "name": "court_of_ten_thousand_steps",
+     "label": "Court of Ten Thousand Steps",
+     "duration": "one_minute"
     },
     {
      "type": "speed",
      "applies_to": "self",
      "flat": 30,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:120",
-     "origin": "reviewed"
+     "duration": "one_minute"
     },
     {
-     "type": "condition",
-     "applies_to": "self",
-     "condition": "ignore_difficult",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:120",
-     "origin": "reviewed"
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "watcher": "self",
+     "own_turn": true,
+     "walked_ft": 20,
+     "limit": "once_per_turn",
+     "once_group": "court_focus",
+     "while": "court_of_ten_thousand_steps",
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "passed",
+     "by": "self",
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "once_group": "court_strike",
+     "while": "court_of_ten_thousand_steps",
+     "effects": [
+      {
+       "type": "granted_weapon_attack",
+       "melee": true,
+       "at": "target",
+       "on_hit": [
+        {
+         "type": "damage",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -154,7 +221,7 @@
     "kind": "minutes"
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.moving_target_motion": {
    "text_sha256": "29f671e34a919010bd51e150e3fba40d924145fe2ef12fad0f79fb4cb3bfba33",
@@ -162,6 +229,12 @@
     {
      "type": "on_event",
      "event": "moved",
+     "by": "self",
+     "watcher": "self",
+     "own_turn": true,
+     "walked_ft": 20,
+     "limit": "once_per_turn",
+     "once_group": "moving_target_20",
      "effects": [
       {
        "type": "ac_bonus",
@@ -171,6 +244,7 @@
       },
       {
        "type": "save_bonus",
+       "family": "moving_target",
        "applies_to": "self",
        "flat": 2,
        "abilities": [
@@ -178,12 +252,41 @@
        ],
        "duration": "until_start_of_next_turn"
       }
-     ],
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
      "by": "self",
      "watcher": "self",
      "own_turn": true,
-     "walked_ft": 20,
-     "limit": "once_per_turn"
+     "walked_ft": 40,
+     "limit": "once_per_turn",
+     "once_group": "moving_target_40",
+     "costs": [
+      {
+       "resource_id": "resource:core.martial_focus",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 5,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "save_bonus",
+       "family": "moving_target",
+       "applies_to": "self",
+       "flat": 5,
+       "abilities": [
+        "DEX"
+       ],
+       "duration": "until_start_of_next_turn"
+      }
+     ]
     }
    ],
    "activation": {
@@ -191,7 +294,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Moving 20+ feet on your turn"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -199,27 +303,27 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.heaven_treading_body_sovereign_evolution": {
    "text_sha256": "a75ad39a8f573139d7ac714c16b792c9996996f6b54531b53ac09dad427cef2e",
    "effects": [
     {
-     "type": "flight",
-     "applies_to": "self",
-     "flight_hover": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:141"
-    },
-    {
      "type": "ignore_difficult",
      "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:141"
+     "magical": true
     },
     {
      "type": "fall_damage_immune",
-     "applies_to": "self",
-     "flat": 0,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:141"
+     "applies_to": "self"
+    },
+    {
+     "type": "path_passive",
+     "kind": "condition_immunity",
+     "conditions": [
+      "grappled",
+      "restrained"
+     ]
     }
    ],
    "activation": {
@@ -236,36 +340,19 @@
     "kind": "instant"
    },
    "min_cl": 15,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique#polearm_vaulter_rope_swing_adept": {
    "text_sha256": "a2561f0388df8d07afafbf6a0fafee98a5695a5f643264783c36c1cfa8b0c3af",
-   "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 15,
-     "on": "horizontal jump distance",
-     "cost": "martial_focus",
-     "economy": "bonus_action",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:77"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 10,
-     "on": "jump height",
-     "cost": "martial_focus",
-     "economy": "bonus_action",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:77"
-    }
-   ],
+   "effects": [],
    "activation": {
-    "economy": "bonus_action",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When pole vaulting"
+    "trigger": null,
+    "trigger_reading": null,
+    "button": true
    },
    "cost": [],
    "duration": {
@@ -273,7 +360,49 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Pole-vault",
+     "economy": "no_action",
+     "cost": [
+      [
+       {
+        "resource": "martial_focus",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "prepare_next_jump",
+       "applies_to": "self",
+       "feet": 15,
+       "consent": false,
+       "label": "Pole-vault"
+      }
+     ]
+    },
+    {
+     "label": "Rope Swing",
+     "economy": "bonus_action",
+     "cost": [],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 30,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.athletics.air_stunt_sparrow_s_path_realm_evolution#sparrow_s_path": {
    "text_sha256": "7257cd7bf05581a80bfdc369e84d7758ccaee601269fc394279e1281ea5f31ea",
@@ -291,7 +420,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.powerful_wings_technique": {
    "text_sha256": "8178f96d42b77f79e433716a3a5be600cedc61272b5faea14c24d73b7a2c992b",
@@ -317,17 +446,42 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.helicopter_descent_technique": {
    "text_sha256": "b5420765c14d4d05f980a55e66db848f4d5e280cc4fafea85bfaf223f716adc5",
-   "effects": [],
+   "effects": [
+    {
+     "type": "soft_fall",
+     "applies_to": "target",
+     "feet_per_round": 60,
+     "count": "1",
+     "range_ft": 5,
+     "each": {
+      "resource_id": "resource:core.martial_focus",
+      "amount": 1,
+      "name": "Martial Focus"
+     },
+     "duration": {
+      "kind": "rounds",
+      "amount": "pb"
+     }
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "modifies": null,
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": []
+    "trigger_events": [
+     {
+      "kind": "starts_falling",
+      "includes_self": true,
+      "range_ft": 0
+     }
+    ],
+    "trigger": "You start falling",
+    "trigger_reading": null
    },
    "cost": [
     [
@@ -344,7 +498,10 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   }
   },
   "tianxia.talent.athletics.flash_step_motion": {
    "text_sha256": "28302db13fa578a4988e3a84607dffa597352519afcd99b9c7f0ae6c90031c82",
@@ -352,43 +509,30 @@
     {
      "type": "teleport",
      "applies_to": "self",
-     "distance_ft": "dash_reach"
+     "distance_ft": "speed"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "attack",
+      "next": true
+     },
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "granted_weapon_attack",
+     "melee": true
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Dash"
-    ],
-    "when": "use",
-    "cost": [
-     [
-      {
-       "resource": "martial_focus",
-       "amount": 1
-      }
-     ],
-     [
-      {
-       "resource": "cp",
-       "amount": 3
-      }
-     ]
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
-    "modifies": "Dash",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you Dash (Action or Bonus Action)"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [
     [
@@ -410,7 +554,7 @@
     "kind": "instant"
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -521,29 +665,38 @@
     "concentration": false
    },
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#dizzying_tumble": {
    "text_sha256": "902f9e76a068b6168efd64eecd033f1c2bfed3c7e52fac74b48bd2cda17032aa",
    "effects": [
     {
-     "type": "save",
-     "applies_to": "target",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on": "Spending 10 ft of movement as you leave an enemy's reach",
-     "cost": "10 feet of movement",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:54",
-     "on_fail": [
+     "type": "on_event",
+     "event": "left_reach",
+     "by": "self",
+     "own_turn": true,
+     "costs": [
       {
-       "type": "condition",
-       "condition": "dizzy",
-       "applies_to": "target",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:54"
+       "resource_id": "movement",
+       "amount": 10
       }
      ],
-     "on_success": []
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "dizzy",
+         "applies_to": "target",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -551,7 +704,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Spending 10 ft of movement as you leave an enemy's reach"
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -559,31 +713,146 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.meridian_threading_dash_terrain_glide_focus_evolution": {
    "text_sha256": "188759a013f82d4758dc8d0d87c03016f6a6a83f1e0b97aae7d0d94c1c4d66f5",
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When Coordinated Movement restores Martial Focus",
-    "source": "printed"
+    "trigger": null,
+    "source": "printed",
+    "modifies": null,
+    "trigger_reading": null
    },
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 15,
-     "on": "Coordinated Movement restores Martial Focus",
-     "free_of_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:134"
+     "type": "on_event",
+     "event": "own_action",
+     "by": "self",
+     "watcher": "self",
+     "action": "dash",
+     "limit": "once_per_turn",
+     "once_group": "threading_dash",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Meridian-Threading Dash",
+       "count": 2,
+       "free": true,
+       "options": [
+        {
+         "label": "Shift 15 ft without Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 15,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Stand up",
+         "effects": [
+          {
+           "type": "stand_up",
+           "applies_to": "self"
+          }
+         ]
+        },
+        {
+         "label": "Break free of Grappled and Restrained",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "grappled"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "restrained"
+          }
+         ]
+        },
+        {
+         "label": "2 x PB Temporary HP",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "2*pb"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     },
     {
-     "type": "remove_condition",
-     "applies_to": "self",
-     "condition": "condition:typed.grappled",
-     "on": "Coordinated Movement restores Martial Focus",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:134"
+     "type": "on_event",
+     "event": "own_action",
+     "by": "self",
+     "watcher": "self",
+     "action": "disengage",
+     "limit": "once_per_turn",
+     "once_group": "threading_dash",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Meridian-Threading Dash",
+       "count": 2,
+       "free": true,
+       "options": [
+        {
+         "label": "Shift 15 ft without Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 15,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Stand up",
+         "effects": [
+          {
+           "type": "stand_up",
+           "applies_to": "self"
+          }
+         ]
+        },
+        {
+         "label": "Break free of Grappled and Restrained",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "grappled"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "restrained"
+          }
+         ]
+        },
+        {
+         "label": "2 x PB Temporary HP",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "2*pb"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "cost": [],
@@ -592,7 +861,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
    ]
@@ -601,18 +870,95 @@
    "text_sha256": "fe0d3f3e03f9e649797328f49f2936057fb4bb66a2676714a9f3f33af7b1a206",
    "activation": {
     "economy": "passive",
-    "trigger": "When you move 20+ feet toward an enemy on your turn",
-    "source": "printed"
+    "trigger": null,
+    "source": "printed",
+    "modifies": null,
+    "trigger_reading": null
    },
    "effects": [
     {
      "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "watcher": "self",
+     "own_turn": true,
+     "walked_ft": 20,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 60,
+       "choice_name": "Flowing Pursuit",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Flowing Pursuit",
+         "count": 2,
+         "free": true,
+         "options": [
+          {
+           "label": "Ignore its Opportunity Attacks",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "no_opportunity_attacks",
+             "applies_to": "target",
+             "duration": "until_end_of_turn"
+            }
+           ]
+          },
+          {
+           "label": "+2 AC against it",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Pursued",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             }
+            }
+           ]
+          },
+          {
+           "label": "+2d6 on the first hit against it",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Momentum",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_turn"
+             }
+            }
+           ]
+          },
+          {
+           "label": "+10 ft to a jump",
+           "effects": [
+            {
+             "type": "prepare_next_jump",
+             "applies_to": "self",
+             "feet": 10,
+             "consent": false,
+             "label": "Flowing Pursuit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
      "event": "own_hit",
      "by": "self",
-     "walked_ft": 20,
-     "melee": true,
+     "mark": "Momentum",
      "limit": "once_per_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:100",
      "effects": [
       {
        "type": "damage",
@@ -620,11 +966,15 @@
        "dice": {
         "count": 2,
         "sides": 6
-       },
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:100"
+       }
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Momentum",
+       "applies_to": "target"
       }
-     ]
+     ],
+     "once_group": "flowing_pursuit_momentum"
     }
    ],
    "cost": [],
@@ -648,30 +998,86 @@
    ],
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": "speed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:146"
+     "type": "state",
+     "name": "one_breath",
+     "label": "One Breath, Ten Thousand Steps",
+     "duration": "until_end_of_turn"
     },
     {
      "type": "movement",
      "applies_to": "self",
-     "distance_ft": "speed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:146"
+     "distance_ft": "2*speed"
     },
     {
-     "type": "attack",
-     "attack_kind": "weapon",
-     "count": 1,
-     "deferred": true,
-     "on_hit": [
+     "type": "creature_passage",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "no_oa": "all"
+    },
+    {
+     "type": "on_event",
+     "event": "passed",
+     "by": "self",
+     "limit": "once_per_turn",
+     "each_creature": true,
+     "once_group": "one_breath",
+     "while": "one_breath",
+     "effects": [
       {
-       "type": "damage",
-       "weapon_damage": true
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "dice": {
+          "count": 10,
+          "sides": 10
+         },
+         "damage_types": [
+          "bludgeoning",
+          "force"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "away"
+        },
+        {
+         "type": "condition",
+         "condition": "prone"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
       }
-     ],
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:146"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "passed",
+     "by": "self",
+     "limit": "once_per_turn",
+     "once_group": "one_breath_strike",
+     "while": "one_breath",
+     "effects": [
+      {
+       "type": "granted_weapon_attack",
+       "melee": true,
+       "at": "target"
+      }
+     ]
     }
    ],
    "activation": {
@@ -686,7 +1092,8 @@
     "concentration": false,
     "kind": "until_end_of_turn"
    },
-   "min_cl": 15
+   "min_cl": 15,
+   "automation_coverage": "FULL"
   }
  }
 }

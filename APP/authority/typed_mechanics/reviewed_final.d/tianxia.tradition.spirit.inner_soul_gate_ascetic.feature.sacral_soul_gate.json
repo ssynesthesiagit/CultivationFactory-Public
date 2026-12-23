@@ -33,7 +33,79 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Sacral Opening",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "resonance",
+        "amount": 2
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "sacral_opening",
+       "label": "Sacral Opening",
+       "applies_to": "self",
+       "duration": {
+        "kind": "scene"
+       }
+      },
+      {
+       "type": "creature_passage",
+       "applies_to": "self",
+       "duration": "until_end_of_scene",
+       "no_oa": "none",
+       "requires_mark": "Resonance"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "against": [
+         "charmed",
+         "frightened",
+         "emotional_domination"
+        ]
+       },
+       "on": "saves against imposed emotion",
+       "duration": {
+        "kind": "scene"
+       }
+      },
+      {
+       "type": "on_event",
+       "event": "own_save_succeeded",
+       "by": "self",
+       "against": [
+        "charmed",
+        "frightened",
+        "emotional_domination"
+       ],
+       "limit": "once_per_turn",
+       "while": "sacral_opening",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "self",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

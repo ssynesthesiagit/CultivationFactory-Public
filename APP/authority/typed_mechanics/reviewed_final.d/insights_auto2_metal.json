@@ -2,9 +2,7 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.hard-meridian-breathing": {
-   "text_sha256": "9a3f254c4836aaeed77868a02546812093aec06bf1a912c034ad22c416076e78",
    "effects": [],
-   "options": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -19,7 +17,10 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "options": [],
+   "min_cp_cost": null,
+   "text_sha256": "9a3f254c4836aaeed77868a02546812093aec06bf1a912c034ad22c416076e78",
+   "automation_coverage": "FULL"
   }
  }
 }

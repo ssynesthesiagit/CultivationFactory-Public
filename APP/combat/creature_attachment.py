@@ -1,4 +1,7 @@
-"""Recorded contained attachments used by Scale Foe and creature-body consumers.
+"""One creature climbs onto a much bigger one and rides on its body ({"type": "cling", "guarded": true}).
+
+The climber has Advantage on attack rolls against what it clings to; "guarded" also gives that creature Disadvantage on its
+attack rolls against the climber.
 
 Only an explicit receipt waives the carrier/attached creature's mutual collision.
 Native collision against all other creatures remains unchanged. Carried position
@@ -53,9 +56,27 @@ def release_path(engine, actor, other):
     return None
 
 
-def bind(engine, actor, other, source):
+def cling(ctx, row):
+    engine, climber, host = ctx.engine, ctx.actor, ctx.target
+    before = climber.position
+    bind(engine, climber, host, ctx.source, bool(row.get('guarded')))
+    x, y, z = min(engine._actor_volume(host), key=lambda cell: max(abs(cell[0] - before.x), abs(cell[1] - before.y), abs(cell[2] - before.z)))
+    climber.position = before.model_copy(update={'x': x, 'y': y, 'z': z})
+    engine._append_event('MOVEMENT_COMMITTED', ctx.source, actor_id=climber.entity_id, payload={
+        'destination': climber.position.model_dump(mode='json'), 'cost_ft': 0, 'without_provoking': True,
+        'path': [before.model_dump(mode='json'), climber.position.model_dump(mode='json')]})
+
+
+def attack_mode(engine, actor, target):
+    if carrier(engine, actor) is target:
+        return 'ADVANTAGE'
+    if carrier(engine, target) is actor and receipt(target).data['guarded']:
+        return 'DISADVANTAGE'
+
+
+def bind(engine, actor, other, source, guarded=False):
     engine._apply_condition(actor, CONDITION, source, actor.entity_id, expires_on='UNTIL_REMOVED',
-        data={'carrier_id': other.entity_id, 'offset_x': 0, 'offset_y': 0, 'offset_z': 0,
+        data={'carrier_id': other.entity_id, 'guarded': guarded, 'offset_x': 0, 'offset_y': 0, 'offset_z': 0,
               'label': f'Clinging to {other.display_name}; move outside its space or be dislodged to let go.'})
 
 
@@ -63,12 +84,6 @@ def shared(engine, left, right):
     for actor, other in ((left, right), (right, left)):
         if carrier(engine, actor) is other:
             return {'rider_id': actor.entity_id, 'mount_id': other.entity_id, 'contained': True}
-
-
-def carrier_support(engine, actor, position):
-    host = carrier(engine, actor)
-    if host and set(engine._actor_volume(actor, position)) <= set(engine._actor_volume(host)):
-        return True
 
 
 def reconcile(engine, moved):
@@ -98,10 +113,6 @@ def reconcile(engine, moved):
             # thresholds do not. This strict seam preserves transaction pauses.
             from . import zones
             zones.on_moved(engine, actor, before, at, forced=True)
-
-
-def moved_step(engine, actor, previous, destination, intent, forced):
-    reconcile(engine, actor)
 
 
 def committed_position(engine, kind, kwargs):

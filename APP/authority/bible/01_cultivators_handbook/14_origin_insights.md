@@ -206,3 +206,99 @@ Advantage on checks to read burial rites, grave taboos, corpse-handling errors, 
 ### 50. Perfect the Stroke
 **Proficiency:** Calligrapher's Supplies, Painter's Supplies, or one Artisan's Tool.
 Advantage on checks to copy symbols, match handwriting, trace seals, or judge whether a mark was drawn carefully, hurriedly, or under duress. After 1 minute studying a mundane script, seal, or diagram, reproduce its visible shape faithfully (copies appearance only, not magical power).
+
+### 51. Rope and Shoulder
+**Proficiency:** Athletics or Water Vehicles.
+Advantage on checks to haul, lift, tow, or hold a rope. You can drag or carry a Grappled, unconscious, or willing creature of your size or smaller without slowing down.
+
+### 52. Work Song
+**Proficiency:** Performance or Persuasion.
+Advantage on checks to steady, organize, or cheer people at shared labor. While you keep the rhythm, up to ten people hauling, rowing, digging, or building finish an ordinary job in half the usual time.
+
+### 53. Nothing Left to Take
+**Proficiency:** Insight or Investigation.
+Advantage on checks and saves to resist threats, bribes, and blackmail. After talking with someone for 1 minute, you can tell whether they are in debt, are owed a debt, or are hiding one.
+
+### 54. Used to the Collar
+**Proficiency:** Athletics or Acrobatics.
+Advantage on checks and saves to escape being Grappled or Restrained. You can tell at a glance who in a room is a prisoner, a debtor, a servant, or a guard in plain clothes.
+
+### 55. Where the Blade Goes
+**Proficiency:** Medicine or Intimidation.
+Advantage on checks to judge old injuries and tell how a wound was made. After watching a creature for 1 round, you know whether it has more than half its HP, half or less, or is close to death.
+
+### 56. Hold Their Eye
+**Proficiency:** Intimidation or Insight.
+Advantage on Intimidation checks made by staying calm and saying little. When you hold someone's gaze for a moment, you can tell whether they are about to fight, run, or talk.
+
+### 57. Walk the Dead Home
+**Proficiency:** Religion or Survival.
+Advantage on checks to travel by night, follow back roads, or move a body or heavy load without drawing notice. Ordinary animals and restless minor dead leave you alone while you walk with a bell or lamp, unless you disturb them.
+
+### 58. Strong Stomach
+**Proficiency:** Medicine or Survival.
+Advantage on saves against disease, rot, and foul air. After 1 minute with a body, you know roughly how long it has been dead and what killed it.
+
+### 59. Low Center
+**Proficiency:** Athletics or Acrobatics.
+Advantage on checks and saves against being pushed, shoved, or knocked Prone. After seeing someone take a few steps, you know whether they are trained to fight and which leg they favor.
+
+### 60. The Big Pot
+**Proficiency:** Cook's Utensils or Persuasion.
+Advantage on checks to cook, stretch supplies, or win people over with a meal. One day of rations feeds four when you cook it, and anyone who eats with you will share one piece of local gossip.
+
+### 61. Read the Scabbard
+**Proficiency:** History or Insight.
+Advantage on checks to judge a warrior's school, rank, and intent from stance, gear, and manners. After watching a creature fight for 1 round, you know whether its AC and its attack bonus are higher or lower than yours.
+
+### 62. Umbrella Money
+**Proficiency:** Persuasion or one Artisan's Tool.
+Advantage on checks to find day work, sell handmade goods, or live cheaply. In any settlement, one day of honest work covers food and a bed for you and one companion.
+
+### 63. One Long Breath
+**Proficiency:** Athletics or Nature.
+You can hold your breath for ten times the normal duration and see clearly underwater out to 60 feet. Advantage on checks and saves against currents, cold water, and pressure.
+
+### 64. Pearl Eye
+**Proficiency:** Nature or Perception.
+Advantage on checks to pick out something valuable among worthless things: a pearl in a shell bed, ore in gravel, a good herb in a cheap bundle. After handling an ordinary item for 1 minute, you know whether it is genuine and roughly what it sells for.
+
+### 65. Walk Beside Giants
+**Proficiency:** Animal Handling or Athletics.
+Advantage on checks to calm, lead, climb onto, or tumble past creatures larger than you. A Large or bigger beast that isn't already hostile lets you come close enough to touch it.
+
+### 66. Festival Road
+**Proficiency:** Performance or Persuasion.
+Advantage on checks to guide, calm, or part a crowd. You and up to five companions move through any crowd at full Speed and never get separated in it.
+
+### 67. Third Row Stone
+**Proficiency:** Investigation or Mason's Tools.
+Advantage on checks to find pressure plates, hollow walls, hidden doors, and weak floors. After 1 minute in a built space, you know which wall carries the load and whether the layout leaves room for a hidden space.
+
+### 68. Count the Paces
+**Proficiency:** Arcana or Cartographer's Tools.
+You always know the exact distances you have walked and the way back through any building, ruin, or cave. Advantage on checks to draw maps, judge angles, or find your way through a maze.
+
+### 69. Keep the Flame
+**Proficiency:** Religion or Survival.
+Fires you light don't go out in ordinary wind or rain, and you can light one from poor fuel as an Action. Advantage on checks and saves against ordinary heat, smoke, and burning buildings.
+
+### 70. Night Watch
+**Proficiency:** Perception or Religion.
+You need only 4 hours of sleep for a Long Rest. Advantage on Perception checks you make by firelight or lamplight.
+
+### 71. Guest of the Enemy
+**Proficiency:** Insight or Deception.
+Advantage on checks to hide anger, follow foreign customs, or live politely among people who wish you harm. When you enter a home, camp, or hall, you know who there is bound to protect you as a guest and who isn't.
+
+### 72. Broken Arrow
+**Proficiency:** Persuasion or one tribal language.
+Advantage on checks to settle feuds, broker truces, or witness oaths. When someone gives you their word, you can tell whether they mean to keep it (they may contest with Deception vs your Insight).
+
+### 73. Hair on End
+**Proficiency:** Survival or Perception.
+Advantage on Initiative rolls while outdoors and on saves against Lightning and Thunder. You feel a storm coming a full day ahead.
+
+### 74. Should Be Dead
+**Proficiency:** Athletics or Intimidation.
+Advantage on death saving throws. When you show your scars and tell the story, you have Advantage on your next Charisma check to impress or unsettle whoever is listening.

@@ -6,10 +6,10 @@
    "effects": [],
    "modifier": null,
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "requirement": null,
     "source": "split",
-    "trigger": "When a marked subject acts",
+    "trigger": null,
     "trigger_events": [
      {
       "includes_self": false,
@@ -28,7 +28,9 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "modifies": null,
+    "trigger_reading": null
    },
    "range": {
     "kind": "self"
@@ -39,8 +41,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "free": true,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "free": null,
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "once": null,
+   "once_group": null
   },
   "tianxia.talent.yang.furnace_backlash_1_cp_on_overheat_force": {
    "text_sha256": "0d8ed37eed8e94a87afcd55fed2ce95e93f92ac955cbe812db2f1501bb9bb50b",
@@ -104,69 +109,27 @@
   },
   "tianxia.talent.yang.the_completed_action_beneath_heaven": {
    "text_sha256": "66a2073b5b16027fda805aa16d8bb2ea0ddbdccb6a551d1f7984b7138164daf1",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:123",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 18,
-        "sides": 10
-       },
-       "damage_types": [
-        "fire",
-        "radiant",
-        "force"
-       ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:123",
-       "origin": "reviewed"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "stunned",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:123",
-       "origin": "reviewed"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 18,
-        "sides": 10
-       },
-       "damage_types": [
-        "fire",
-        "radiant",
-        "force"
-       ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:123",
-       "origin": "reviewed"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "Any creature, Barrier, Domain, spell, or technique acts within 120 feet.",
+    "trigger": null,
     "classification": {
      "kinds": [
       "technique_used"
      ]
-    }
+    },
+    "trigger_events": [
+     {
+      "kind": "creature_acts",
+      "range_ft": 120,
+      "economies": [
+       "ACTION"
+      ]
+     }
+    ],
+    "trigger_reading": null
    },
    "range": {
     "feet": 120,
@@ -181,13 +144,109 @@
      }
     ]
    ],
-   "use_limit": "text:once per week",
+   "use_limit": "once_per_week",
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "subject_relation": "any",
+   "options": [
+    {
+     "label": "Empower an ally",
+     "who": "ally",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "completed_action",
+       "applies_to": "target",
+       "expires_on": "END_OF_CURRENT_TURN",
+       "condition_data": {
+        "rule": {
+         "highest_dice": true,
+         "ignores_resistance": true
+        },
+        "label": "Its dice show their highest number and ignore Resistance"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Overcomplete an enemy",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "fire",
+          "radiant",
+          "force"
+         ],
+         "dice": {
+          "count": 18,
+          "sides": 10
+         }
+        },
+        {
+         "type": "condition",
+         "condition": "stunned",
+         "applies_to": "target",
+         "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "defensive_only": true,
+         "count": "all"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Its extra Move and Action",
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "trigger_events": null,
+      "trigger_reading": {
+       "kind": "creature_acted",
+       "range_ft": 120,
+       "where": {
+        "subject": "completed_action"
+       }
+      }
+     },
+     "free": true,
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "completed_action",
+       "applies_to": "target"
+      },
+      {
+       "type": "another_action",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ]
   }
  }
 }

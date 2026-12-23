@@ -42,15 +42,84 @@
   },
   "TAL_FLOWING_RIVER_CURRENT_BETWEEN_STEPS": {
    "text_sha256": "861f35837bbf921c547e4997999c9ed2a3182c10a7f70420920eb3c229d78c3d",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "disengage",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 10,
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Current Between Steps",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "on": "self",
+     "to": "actor",
+     "melee": true,
+     "mark": "Current Between Steps",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "expires_on": "END_OF_CURRENT_TURN"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "to": "actor",
+     "melee": true,
+     "mark": "Current Between Steps",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Current Between Steps",
+       "applies_to": "target"
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Current Between Steps"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "options": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger_reading": null,
+    "modifies": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {

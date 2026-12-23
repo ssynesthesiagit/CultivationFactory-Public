@@ -4,33 +4,13 @@
   "tianxia.talent.water.flowing_step_current": {
    "text_sha256": "e87ab16c6b8a5263df4c2406b4a1c55e8444e15292746749f4f425dfa2f6589d",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed_final",
-    "targets": [
-     "Return the Flow: Move an Ally"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Current",
-    "precondition": "Target yourself with Return the Flow",
-    "effects": [
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "distance_ft": 10,
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:46"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Return the Flow",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Target yourself with Return the Flow"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -38,7 +18,53 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "WATER_BASE_RETURN_THE_FLOW"
+     ],
+     "options": [
+      {
+       "label": "Flow Yourself",
+       "range": {
+        "kind": "self"
+       },
+       "effects": [
+        {
+         "type": "movement",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true,
+         "applies_to": "self"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "WATER_BASE_SHAPE_CURRENT"
+     ],
+     "zone": {
+      "inside": [
+       {
+        "id": "flowing_step",
+        "who": "self",
+        "name": "Flowing Step",
+        "reading": "You stand up from Prone for 0 feet of movement here.",
+        "speeds": {
+         "passive_traits": [
+          {
+           "kind": "standing_cost",
+           "cost_ft": 0
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

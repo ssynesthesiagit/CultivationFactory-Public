@@ -64,9 +64,9 @@ PENDING = "condition:typed.damage_taken_bonus.pending"
 
 
 def apply(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import _default_subject, _effect_dice, _roll, effect_expiry
 
-    amount = int(row.get("amount") or 0) + int(ctx.formula(row.get("formula")))
+    amount = _roll(ctx, ctx.dice(_effect_dice(ctx, row), flat=int(row.get("amount") or 0), formula=row.get("formula")), "NEXT_DAMAGE_TAKEN")
     if amount <= 0:
         return
     for target in _default_subject(ctx, row, harmful=True):
@@ -134,7 +134,9 @@ def next_attack_ac_apply(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def armor_class(engine: Any, target: Any) -> int:
-    return sum(int(c.data['amount']) for c in target.conditions.values() if c.condition_id == next_attack_ac_CONDITION)
+    # A next-attack penalty, and what a named state grants while it lasts ("rule": {"ac": 1}).
+    return sum(int(c.data['amount']) if c.condition_id == next_attack_ac_CONDITION else int((c.data.get('rule') or {}).get('ac') or 0)
+               for c in target.conditions.values())
 
 
 def _spend_next_check(engine: Any, actor_id: Any, payload: dict[str, Any]) -> None:

@@ -174,6 +174,7 @@ def entered(engine, mover, previous, intent):
     The first-entry notices run once, when a mover's volume begins overlapping
     a creature it may pass through.
     """
+    from . import typed_reactions
     from .motion import crossed_hostile
     from .movement_routes import consume_crossing
     before, after = set(engine._actor_volume(mover, previous)), set(engine._actor_volume(mover))
@@ -188,6 +189,7 @@ def entered(engine, mover, previous, intent):
             remember_crossing(engine, mover, other, intent)
             crossed_hostile(engine, mover, other, intent)
             consume_crossing(engine, mover, other, intent)
+            typed_reactions.on_event(engine, {"kind": "passed_through", "actor": mover, "subject": other, "source_id": "system:combat.move"})
 
 
 MARK = 'condition:typed.creature_passage'
@@ -237,7 +239,7 @@ def start(ctx, row):
     connected to your Thread Lines", where the connection is the Thread Line
     mark. Rows without the key keep the whole-footprint grant they have today.
     """
-    from .typed_executor import effect_expiry
+    from .typed_executor import default_subjects, effect_expiry
     requires = str(row.get('requires_mark') or '')
     label = ('Pass through creatures bearing your ' + requires + ' and stop in a free square. Passing through a creature costs twice the movement unless you ignore difficult terrain.'
              if requires else
@@ -245,8 +247,9 @@ def start(ctx, row):
     data = {'label': label, 'mode': 'difficult', 'no_oa': row.get('no_oa', 'crossed')}
     if requires:
         data['requires_mark'] = requires
-    ctx.engine._apply_condition(ctx.actor, MARK, ctx.source, ctx.actor.entity_id,
-        expires_on=effect_expiry(ctx, row, ctx.actor, condition=True), data=data)
+    for mover in default_subjects(ctx, row, harmful=False):
+        ctx.engine._apply_condition(mover, MARK, ctx.source, ctx.actor.entity_id,
+            expires_on=effect_expiry(ctx, row, mover, condition=True), data=data)
 
 
 def _scope_met(mover, occupant, data):

@@ -151,7 +151,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113",
        "origin": "model",
        "dice": {
         "count": 7,
@@ -170,7 +169,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113",
        "origin": "model",
        "dice": {
         "count": 2,
@@ -190,7 +188,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113",
        "origin": "model_v2"
       }
      ],
@@ -206,7 +203,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:113",
        "origin": "model_v2"
       }
      ],
@@ -258,7 +254,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.barrage.ten_thousand_projectile_rain_volley": {
    "text_sha256": "5bf24dcfb13a62afde51361bf0195c6fe7c89074167dc17af1abf843c93462b3",
@@ -271,7 +268,6 @@
      "range_ft": 0,
      "sight": false,
      "prefer": "all_hostile",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:142",
      "effects": [
       {
        "type": "save",
@@ -289,7 +285,6 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:142",
          "origin": "model_v2",
          "dice": {
           "count": 14,
@@ -317,7 +312,6 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:142",
          "origin": "model_v2"
         }
        ],
@@ -369,7 +363,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.barrage.ricochet_scripture_splitting_rhythm_stair_shot": {
    "text_sha256": "675b796c956e943826ac7e3ff26c9b8af9d954880a4c3d12ea02a31207cae839",
@@ -433,7 +428,6 @@
      "distance_ft": 25,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:119",
      "origin": "model_v2",
      "triggers": [
       {
@@ -466,7 +460,6 @@
             "slashing"
            ],
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:122",
            "origin": "reviewed"
           },
           {
@@ -475,7 +468,6 @@
            "halved": true,
            "duration": "until_start_of_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:122",
            "origin": "reviewed"
           },
           {
@@ -484,8 +476,17 @@
            "condition": "no_dash",
            "duration": "until_start_of_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:122",
            "origin": "reviewed"
+          },
+          {
+           "type": "condition",
+           "condition": "sky_net_no_climbing",
+           "applies_to": "target",
+           "condition_data": {
+            "cannot_gain_altitude": 1,
+            "label": "Sky-Net Suppression: cannot fly higher"
+           },
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": [
@@ -494,7 +495,6 @@
            "origin": "reviewed"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:122",
          "origin": "reviewed"
         }
        ],
@@ -527,7 +527,7 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

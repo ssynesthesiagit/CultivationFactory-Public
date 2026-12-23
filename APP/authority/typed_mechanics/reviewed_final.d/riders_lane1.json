@@ -5,240 +5,217 @@
   "tianxia.talent.ash.deep_cinder_brand_brand_augment": {
    "effects": [
     {
-     "type": "extra_damage",
-     "applies_to": "target",
-     "dice": {
-      "count": 2,
-      "sides": 6
-     },
-     "dice_by_cl": [
-      [
-       5,
-       9,
-       2,
-       6
-      ],
-      [
-       10,
-       14,
-       3,
-       6
-      ],
-      [
-       15,
-       20,
-       4,
-       6
-      ]
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "aspects": [
+      "tianxia.aspect.ash"
      ],
-     "damage_types": [
-      "fire",
-      "necrotic",
-      "psychic"
-     ],
-     "once_per_turn": "deep_cinder_brand",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:132"
-    },
-    {
-     "type": "rider_menu",
-     "id": "deep_cinder_pressure",
-     "count": 1,
-     "options": [
+     "limit": "once_per_turn_per_target",
+     "effects": [
       {
-       "id": "speed",
-       "label": "Speed reduced by 15 feet",
-       "effects": [
+       "type": "choose_effects",
+       "name": "Deep Cinder Brand",
+       "count": 1,
+       "allow_decline": true,
+       "result": "took Ash damage",
+       "options": [
         {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -15,
-         "damage_types": [],
-         "duration": "until_start_of_your_next_turn"
-        }
-       ]
-      },
-      {
-       "id": "concentration",
-       "label": "Disadvantage on its next Concentration save and attack roll",
-       "effects": [
-        {
-         "roll_target": {
-          "kind": "concentration",
-          "next": true,
-          "preview": {
-           "kind": "save",
-           "group": "its next concentration saving throw"
+         "label": "Speed reduced by 15 feet",
+         "cost": [
+          [
+           {
+            "resource": "cp",
+            "amount": 2
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 6
+           },
+           "dice_by_cl": [
+            [
+             5,
+             9,
+             2,
+             6
+            ],
+            [
+             10,
+             14,
+             3,
+             6
+            ],
+            [
+             15,
+             20,
+             4,
+             6
+            ]
+           ],
+           "damage_types": [
+            "fire",
+            "necrotic",
+            "psychic"
+           ]
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -15,
+           "damage_types": [],
+           "duration": "until_start_of_your_next_turn"
           }
-         },
-         "type": "disadvantage",
-         "applies_to": "target",
-         "on": "its next Concentration saving throw",
-         "duration": "until_start_of_your_next_turn"
+         ]
         },
         {
-         "type": "disadvantage",
-         "applies_to": "target",
-         "on": "its next attack roll",
-         "duration": "until_start_of_your_next_turn",
-         "roll_target": {
-          "kind": "attack",
-          "preview": {
-           "kind": "attack",
-           "group": "attack"
+         "label": "Disadvantage on its next Concentration save and attack roll",
+         "cost": [
+          [
+           {
+            "resource": "cp",
+            "amount": 2
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 6
+           },
+           "dice_by_cl": [
+            [
+             5,
+             9,
+             2,
+             6
+            ],
+            [
+             10,
+             14,
+             3,
+             6
+            ],
+            [
+             15,
+             20,
+             4,
+             6
+            ]
+           ],
+           "damage_types": [
+            "fire",
+            "necrotic",
+            "psychic"
+           ]
           },
-          "next": true
-         }
-        }
-       ]
-      },
-      {
-       "id": "healing",
-       "label": "Healing received is halved",
-       "effects": [
+          {
+           "roll_target": {
+            "kind": "concentration",
+            "next": true,
+            "preview": {
+             "kind": "save",
+             "group": "its next concentration saving throw"
+            }
+           },
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its next Concentration saving throw",
+           "duration": "until_start_of_your_next_turn"
+          },
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its next attack roll",
+           "duration": "until_start_of_your_next_turn",
+           "roll_target": {
+            "kind": "attack",
+            "preview": {
+             "kind": "attack",
+             "group": "attack"
+            },
+            "next": true
+           }
+          }
+         ]
+        },
         {
-         "type": "healing_reduction",
-         "amount": "half",
-         "applies_to": "target",
-         "duration": "until_start_of_your_next_turn"
+         "label": "Healing received is halved",
+         "cost": [
+          [
+           {
+            "resource": "cp",
+            "amount": 2
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 6
+           },
+           "dice_by_cl": [
+            [
+             5,
+             9,
+             2,
+             6
+            ],
+            [
+             10,
+             14,
+             3,
+             6
+            ],
+            [
+             15,
+             20,
+             4,
+             6
+            ]
+           ],
+           "damage_types": [
+            "fire",
+            "necrotic",
+            "psychic"
+           ]
+          },
+          {
+           "type": "healing_reduction",
+           "amount": "half",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
         }
        ]
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:132"
+     ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Cinder Brand",
-     "another Ash talent"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 2,
-    "effects": [
-     {
-      "type": "extra_damage",
-      "applies_to": "target",
-      "dice": {
-       "count": 2,
-       "sides": 6
-      },
-      "dice_by_cl": [
-       [
-        5,
-        9,
-        2,
-        6
-       ],
-       [
-        10,
-        14,
-        3,
-        6
-       ],
-       [
-        15,
-        20,
-        4,
-        6
-       ]
-      ],
-      "damage_types": [
-       "fire",
-       "necrotic",
-       "psychic"
-      ],
-      "once_per_turn": "deep_cinder_brand"
-     },
-     {
-      "type": "rider_menu",
-      "id": "deep_cinder_pressure",
-      "count": 1,
-      "options": [
-       {
-        "id": "speed",
-        "label": "Speed reduced by 15 feet",
-        "effects": [
-         {
-          "type": "speed",
-          "applies_to": "target",
-          "flat": -15,
-          "damage_types": [],
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       },
-       {
-        "id": "concentration",
-        "label": "Disadvantage on its next Concentration save and attack roll",
-        "effects": [
-         {
-          "roll_target": {
-           "kind": "concentration",
-           "next": true,
-           "preview": {
-            "kind": "save",
-            "group": "its next concentration saving throw"
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "its next Concentration saving throw",
-          "duration": "until_start_of_your_next_turn"
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "its next attack roll",
-          "duration": "until_start_of_your_next_turn",
-          "roll_target": {
-           "kind": "attack",
-           "preview": {
-            "kind": "attack",
-            "group": "attack"
-           },
-           "next": true
-          }
-         }
-        ]
-       },
-       {
-        "id": "healing",
-        "label": "Healing received is halved",
-        "effects": [
-         {
-          "type": "healing_reduction",
-          "amount": "half",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "When Cinder Brand or another Ash talent damages a creature",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -246,7 +223,8 @@
    },
    "text_sha256": "e5f438bc0bf79e3f766ffca01bd0f186914e023d0503553ee7f48f01c95eaf55",
    "min_cl": 5,
-   "notes": []
+   "notes": [],
+   "automation_coverage": "FULL"
   },
   "ASH_TAL_ASHEN_BURIAL": {
    "text_sha256": "59927604acd41ab85547eb2f32694bef9eb89946915b93664bfff1d528566b6b",
@@ -255,34 +233,67 @@
      "type": "save",
      "ability": "str",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         5,
+         9,
+         3,
+         8
+        ],
+        [
+         10,
+         14,
+         5,
+         8
+        ],
+        [
+         15,
+         20,
+         7,
+         8
+        ]
+       ],
+       "damage_types": [
+        "fire",
+        "necrotic",
+        "psychic"
+       ]
+      },
       {
        "type": "rider_repeat_group",
        "name": "Ashen Burial",
        "duration": "concentration",
+       "ends_concentration": true,
        "effects": [
         {
          "type": "condition",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
          "condition": "restrained",
-         "distance_ft": 0,
-         "on": "",
+         "applies_to": "target",
          "duration": "concentration",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:158",
-         "origin": "model_v2",
          "repeat_save": {
           "ability": "STR",
           "when": "end"
          }
         },
         {
+         "type": "condition",
+         "condition": "smothered",
+         "applies_to": "target",
+         "duration": "concentration"
+        },
+        {
          "type": "periodic_damage_state",
          "name": "Ashen Burial damage",
-         "label": "Ashen Burial: damaged at the start of each of its turns (3d8, 5d8 at CL 10, 7d8 at CL 15; Fire, Necrotic, or Psychic)",
+         "label": "Ashen Burial: damaged at the start of each of its turns",
          "applies_to": "target",
          "duration": "concentration",
          "requires_condition": "restrained",
@@ -292,28 +303,11 @@
            "applies_to": "target",
            "dice": {
             "count": 3,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
+            "sides": 8
            },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "fire",
-            "necrotic",
-            "psychic"
-           ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:158",
-           "origin": "model_v2",
            "dice_by_cl": [
             [
-             1,
+             5,
              9,
              3,
              8
@@ -330,33 +324,30 @@
              7,
              8
             ]
+           ],
+           "damage_types": [
+            "fire",
+            "necrotic",
+            "psychic"
            ]
           }
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:158"
+         ]
         }
-       ],
-       "ends_concentration": true
+       ]
       }
      ],
      "on_success": [
       {
+       "type": "half_damage"
+      },
+      {
        "type": "speed",
        "applies_to": "target",
        "flat": -15,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:158",
-       "origin": "model_v2",
        "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
-     ],
-     "origin": "model_v2"
+     ]
     }
    ],
    "activation": {
@@ -387,7 +378,7 @@
     "text": "One creature"
    },
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fire.heaven_piercing_flame_lance": {
    "effects": [
@@ -719,7 +710,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:50",
      "origin": "model_v2"
     },
     {
@@ -735,14 +725,14 @@
        "flat": 0,
        "formula": "pb",
        "damage_types": [
-        "slashing"
+        "slashing",
+        "fire"
        ],
        "ability": "none",
        "condition": "none",
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:50",
        "origin": "model_v2"
       }
      ],
@@ -753,14 +743,14 @@
        "flat": 0,
        "formula": "pb",
        "damage_types": [
-        "slashing"
+        "slashing",
+        "fire"
        ],
        "ability": "none",
        "condition": "none",
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:50",
        "origin": "model_v2"
       }
      ]
@@ -791,36 +781,100 @@
    },
    "target": null,
    "text_sha256": "5168aa55b933a3aef511d5f6b943f38867c387d9b77e166ef7c61ba5906e8fc4",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.water.court_of_the_endless_tide_domain": {
    "effects": [
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
+     "name": "Court of the Endless Tide",
      "distance_ft": 60,
      "duration": "concentration",
      "follows_owner": true,
+     "difficult": "hostile",
+     "visual": {
+      "material": "water"
+     },
      "inside": [
       {
        "id": "court_of_the_endless_tide",
        "who": "ally",
        "name": "Court of the Endless Tide",
+       "reading": "Allies inside have +10 ft Speed and Resistance to Fire.",
        "modifiers": [
         {
          "field": "speed_ft",
          "operation": "ADD",
          "value": 10
+        },
+        {
+         "field": "damage_resistance",
+         "value": "FIRE"
         }
+       ]
+      }
+     ],
+     "triggers": [
+      {
+       "on": [
+        "enter"
        ],
-       "reading": "Allies inside have +10 ft Speed."
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Soaked",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ]
+      },
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Soaked",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "bludgeoning",
+            "cold"
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
       }
      ]
     },
     {
      "type": "state",
      "name": "court_of_endless_tide",
-     "duration": "one_minute",
+     "duration": "concentration",
      "cast_only": true,
      "free_use": [
       {
@@ -829,27 +883,13 @@
        ],
        "once": "turn"
       }
-     ]
+     ],
+     "range_for": {
+      "WATER_BASE_WATER_LASH": 120
+     }
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Water Lash",
-     "Return the Flow",
-     "Shape Current",
-     "Basin",
-     "Current"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -878,7 +918,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "0862609e0667283abd2e3911ee1d9a21f3997b198c1ed027570f032bdc891e6d"
+   "text_sha256": "0862609e0667283abd2e3911ee1d9a21f3997b198c1ed027570f032bdc891e6d",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.daemonic_cultivation.thousand_mouth_devouring_art_hunger": {
    "effects": [
@@ -994,130 +1035,7 @@
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#thousand_spark_volley": {
    "text_sha256": "9f621434f3e9aadb88bebfe0052941aeaa381cdf60b9fb0d8f5fe1751482735f",
-   "effects": [
-    {
-     "attack_kind": "cultivation_ranged",
-     "count": 1,
-     "on_hit": [
-      {
-       "ability": "none",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [
-        "lightning"
-       ],
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 3,
-        "count_formula": null,
-        "sides": 8
-       },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_hit_bonus": null,
-       "origin": "model_v2",
-       "type": "extra_damage"
-      },
-      {
-       "applies_to": "target",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
-       "mark": "Charged",
-       "origin": "riders-lane1",
-       "type": "mark"
-      },
-      {
-       "count": "pb",
-       "effects": [
-        {
-         "ability": "dex",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "applies_to": "target",
-           "damage_types": [
-            "lightning"
-           ],
-           "dice": {
-            "count": 2,
-            "sides": 8
-           },
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
-           "flat": 0,
-           "formula": "none",
-           "origin": "riders-lane1",
-           "type": "damage"
-          },
-          {
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
-           "origin": "riders-lane1",
-           "type": "reaction_denied"
-          }
-         ],
-         "on_success": [
-          {
-           "applies_to": "target",
-           "damage_types": [
-            "lightning"
-           ],
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
-           "origin": "riders-lane1",
-           "type": "half_damage"
-          }
-         ],
-         "origin": "riders-lane1",
-         "type": "save"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
-       "origin": "riders-lane1",
-       "range_from_user": false,
-       "range_ft": 20,
-       "sight": false,
-       "type": "extra_targets",
-       "who": "hostile",
-       "within_ft_of_first": 20
-      }
-     ],
-     "on_miss": [
-      {
-       "count": 1,
-       "effects": [
-        {
-         "applies_to": "target",
-         "damage_types": [
-          "lightning"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
-         "formula": "pb",
-         "type": "damage"
-        }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:105",
-       "origin": "riders-lane1",
-       "range_from_user": false,
-       "range_ft": 20,
-       "sight": false,
-       "type": "extra_targets",
-       "who": "hostile",
-       "within_ft_of_first": 20
-      }
-     ],
-     "origin": "model_v2",
-     "type": "attack"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1147,7 +1065,185 @@
     "kind": "ranged",
     "special_attack": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Ranged attack (2 CP)",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "range": {
+      "kind": "weapon"
+     },
+     "effects": [
+      {
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "none",
+         "damage_types": [
+          "lightning"
+         ],
+         "dice": {
+          "bonus": null,
+          "bonus_formula": null,
+          "count": 3,
+          "count_formula": null,
+          "sides": 8
+         },
+         "distance_ft": 0,
+         "duration": "instant",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "on_hit_bonus": null,
+         "origin": "model_v2",
+         "type": "extra_damage"
+        },
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "mark": "Conductive",
+         "origin": "riders-lane1",
+         "type": "mark"
+        },
+        {
+         "count": "pb",
+         "effects": [
+          {
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "applies_to": "target",
+             "damage_types": [
+              "lightning"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             },
+             "duration": "instant",
+             "flat": 0,
+             "formula": "none",
+             "origin": "riders-lane1",
+             "type": "damage"
+            },
+            {
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "origin": "riders-lane1",
+             "type": "reaction_denied"
+            }
+           ],
+           "on_success": [
+            {
+             "applies_to": "target",
+             "damage_types": [
+              "lightning"
+             ],
+             "origin": "riders-lane1",
+             "type": "half_damage"
+            }
+           ],
+           "origin": "riders-lane1",
+           "type": "save"
+          }
+         ],
+         "origin": "riders-lane1",
+         "range_from_user": false,
+         "range_ft": 20,
+         "sight": false,
+         "type": "extra_targets",
+         "who": "hostile",
+         "within_ft_of_first": 20
+        }
+       ],
+       "on_miss": [
+        {
+         "count": 1,
+         "effects": [
+          {
+           "applies_to": "target",
+           "damage_types": [
+            "lightning"
+           ],
+           "formula": "pb",
+           "type": "damage"
+          }
+         ],
+         "origin": "riders-lane1",
+         "range_from_user": false,
+         "range_ft": 20,
+         "sight": false,
+         "type": "extra_targets",
+         "who": "hostile",
+         "within_ft_of_first": 20
+        }
+       ],
+       "origin": "model_v2",
+       "type": "attack"
+      }
+     ]
+    },
+    {
+     "label": "30-foot cone (5 CP)",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 5
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "area": {
+      "shape": "cone",
+      "size_ft": 30
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "creatures_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "piercing",
+          "lightning"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow": {
    "text_sha256": "2a120f529cf5c1b734b40da88001cdcade02016700b5ee7015b088c1bd31cca8",
@@ -1216,7 +1312,27 @@
   },
   "tianxia.talent.lightning.sovereign_thunder_techniques#lightning_wings_of_the_heavenly_body": {
    "text_sha256": "e81c73ab7be2feb25589e456badf8aae6f80258b2339de33f4f0cbeda9d85977",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 15
+      },
+      {
+       "type": "immunity",
+       "applies_to": "self",
+       "conditions": [
+        "paralyzed"
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": {
     "effects": [
      {
@@ -1266,7 +1382,28 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body",
+      "tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle",
+      "tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form"
+     ],
+     "effects": [
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 60,
+       "hover": true,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.lightning.sovereign_thunder_techniques#world_nerve_judgment": {
    "text_sha256": "1ce46b03965861fca00afdb564e293385435563f4c064499b75e3893eda22229",
@@ -1289,14 +1426,14 @@
        "flat": 0,
        "formula": "none",
        "damage_types": [
-        "lightning"
+        "lightning",
+        "thunder"
        ],
        "ability": "none",
        "condition": "none",
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:126",
        "origin": "model_v2"
       },
       {
@@ -1318,11 +1455,11 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:126",
        "origin": "model_v2"
       }
      ],
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "applies_to": "creatures_in_area"
     }
    ],
    "activation": {
@@ -1350,7 +1487,13 @@
     "concentration": false
    },
    "target": {
-    "text": "Call a vertical heavenly pillar (20-ft radius, 120-ft tall)"
+    "text": "Creatures in the pillar"
+   },
+   "automation_coverage": "FULL",
+   "area": {
+    "shape": "cylinder",
+    "size_ft": 20,
+    "centered_on_self": false
    }
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars": {

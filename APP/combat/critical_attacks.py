@@ -150,7 +150,7 @@ def _weapon_fits(ctx: Any, wanted: str | None) -> bool:
 
 
 def own_rows(ctx: Any, target: Any) -> int | None:
-    from .stealth import hidden
+    from .stealth import stalks
     from .typed_executor import bears_mark
 
     best = None
@@ -175,7 +175,7 @@ def own_rows(ctx: Any, target: Any) -> int | None:
                 continue
         if not _weapon_fits(ctx, row.get("weapons")):
             continue
-        if row.get("mark") and not bears_mark(target, ctx.actor.entity_id, row["mark"]) or row.get("hidden") and not hidden(ctx.actor):
+        if row.get("mark") and not bears_mark(target, ctx.actor.entity_id, row["mark"]) or row.get("hidden") and not stalks(ctx.engine, ctx.actor):
             continue
         value = int(row.get("lowest") or 20)
         best = value if best is None else min(best, value)
@@ -218,7 +218,7 @@ CONDITION = "condition:typed.attack_modifiers"
 
 def temporal_prerequisite(row: dict[str, Any]) -> bool | None:
     """Keep hit-time mark gates embedded where the attack samples their marks."""
-    if row.get("type") == "if_marked" and row.get("at") == "hit":
+    if row.get("type") in ("if_marked", "if_not_marked") and row.get("at") == "hit":
         return False
     return None
 
@@ -246,7 +246,7 @@ def capture(base: dict[str, Any]) -> None:
             continue  # sequence declarations retain their original player route
         # Geometry, dice replacements and activation changes need their own
         # pre-attack semantics; never silently treat them as additive riders.
-        if any(modifier.get(k) for k in ("add_range_ft", "range_ft_by_cl", "area_size_ft", "add_area_ft",
+        if any(modifier.get(k) for k in ("add_range_ft", "row_set", "range_ft_by_cl", "area_size_ft", "add_area_ft",
                 "economy", "replaces_effect_slot", "damage_die_steps", "damage_type", "extra_attacks", "target_requires_mark")):
             continue
         key = part["key"]
@@ -661,6 +661,7 @@ def selected_roll_bonus(engine, attacker, target, spec, intent, source):
 
 
 def apply_selected(ctx: Any, target: Any, kind: str, *, roll_groups=None, _groups=None):
+    from .typed_executor import _walk_rows
     if roll_groups is None and ctx.attack_damage_context is not None:
         target = ctx.engine.state.actors[ctx.attack_damage_context.target_id]
     selected = ctx.typed.get("attack_modifier_selected") or {}
@@ -734,13 +735,9 @@ def apply_selected(ctx: Any, target: Any, kind: str, *, roll_groups=None, _group
             damage = select(ctx, target, group, "damage type", {k: k.title() for k in kinds}, damage_choice)
             if damage is None:
                 continue
-            def bind(rows):
-                for row in rows:
-                    if len(row.get("damage_types") or []) > 1 and damage in row["damage_types"]:
-                        row["damage_types"] = [damage]
-                    for field in ("on_hit", "on_fail", "on_success", "effects"):
-                        bind(row.get(field) or [])
-            bind(effects)
+            for row in _walk_rows(effects):
+                if damage in (row.get("damage_types") or []):
+                    row["damage_types"] = [damage]
         if roll_groups is not None:
             bonus_rows = [row for row in effects if is_roll_modifier(row)]
             total += fold_confirmed_rows(ctx, target, bonus_rows)

@@ -65,7 +65,9 @@ def _move(engine, actor, to):
 def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_darkness():
     engine = _fight(_sheet([*DARK, "TAL_DARK_DARKVISION", "tianxia.talent.dark.pure_darkness_pitch_black", "tianxia.talent.dark.pure_darkness_pitch_black"]))
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
-    assert senses.of(engine, me) == {"darkvision": {"range_ft": 60}}
+    _do(engine, "Meld: Darkvision")
+    assert senses.of(engine, me)["darkvision"]["range_ft"] == 60
+    _my_turn(engine)
     assert senses.of(engine, foe) == {}
     _do(engine, "Shape Darkness: plain Darkness")
     _do(engine, "Darkness", at=(10, 6))
@@ -78,6 +80,8 @@ def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_dar
     # The same Darkness made Pure: Darkvision reaches 5 feet inside it.
     engine2 = _fight(_sheet([*DARK, "TAL_DARK_DARKVISION", "tianxia.talent.dark.pure_darkness_pitch_black", "tianxia.talent.dark.pure_darkness_pitch_black"]))
     me2, foe2 = engine2.state.actors[ME], engine2.state.actors[FOE]
+    _do(engine2, "Meld: Darkvision")
+    _my_turn(engine2)
     _do(engine2, "Shape Darkness: Pure Darkness")
     _do(engine2, "Darkness", at=(10, 6))
     assert zones.hidden_from(engine2, me2, foe2) is True
@@ -87,9 +91,8 @@ def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_dar
 
 
 def test_without_darkvision_the_darkness_blinds_its_own_maker_too():
-    engine = _fight(_sheet([*DARK, "TAL_DARK_DARK_SLAUGHTER"]))  # Dark Slaughter is the only Meld, so the starting Meld
+    engine = _fight(_sheet([*DARK, "TAL_DARK_DARK_SLAUGHTER"]))
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
-    assert senses.meld_of(engine, me) == "TAL_DARK_DARK_SLAUGHTER"
     assert senses.of(engine, me) == {}
     _do(engine, "Darkness", at=(10, 6))
     assert zones.attack_mode(engine, me, foe) == "DISADVANTAGE"
@@ -337,10 +340,9 @@ def test_hungry_flame_is_an_augment_on_ignite_against_a_kindled_target_and_a_kil
     base = next(row for row in engine.action_catalog.values() if row.display_name == "Ignite: Bonus vs Kindled")
     assert dict(variant.costs).get(QI, 0) == dict(base.costs).get(QI, 0) + 1  # "Cost: +1 CP"
     on_hit = next(e for e in variant.parameters["typed"]["effects"] if e["type"] == "attack")["on_hit"]
-    assert any(e["type"] == "if_target" and e["condition"] == "kindled" for e in on_hit)
+    [hungry] = [e for e in on_hit if e.get("source_modifier", "").endswith("hungry_flame_ignite_augment")]
     foe = engine.state.actors[FOE]
     ctx = _ctx(engine, "Ignite: Bonus vs Kindled + Hungry Flame")
-    hungry = next(e for e in on_hit if e["type"] == "if_target")
     hp = foe.current_hp
     typed_executor.run_effects(ctx, [hungry])
     assert foe.current_hp == hp  # not Kindled: nothing

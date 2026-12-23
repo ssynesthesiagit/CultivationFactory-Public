@@ -83,7 +83,10 @@ def _capability(engine, actor, excluded):
     suspended = disabled = cannot_ascend = wing_hover = wing_grant = False
     # Independent support: a named condition the caller is about to remove must not
     # count as support for itself.
+    from .source_compilation import speed_grants
+
     rows = [condition.data for iid, condition in actor.conditions.items() if iid not in excluded]
+    rows += speed_grants(engine, actor, ("fly",))
     # A standing area can state in its inside rule that a creature cannot fly
     # there unless it can Hover ("no_fly_unless_hover"). Read that rule pure at
     # the creature's own square (typed zones, membership, hostility), so a
@@ -108,8 +111,8 @@ def _capability(engine, actor, excluded):
             raise ValueError("Fly Speed bonus must be nonnegative integer feet")
         hover |= bool(row.get("flight_hover", 0))
         wing_hover |= bool(row.get('flight_hover_requires_physical_wings', 0))
-        suspended |= bool(row.get("flight_suspended", 0))
         rule = row.get("rule") or {}  # "It cannot fly": the word on a condition's rule; "unless it can Hover" is a zone's, read below
+        suspended |= bool(row.get("flight_suspended", 0) or rule.get("flight_suspended"))  # held aloft
         disabled |= bool(row.get("flight_disabled", 0) or rule.get("flight_disabled") and not rule.get("flight_disabled_unless_hover"))
         cannot_ascend |= bool(row.get("cannot_gain_altitude", 0))
     from .movement_speeds import speed as mode_speed
@@ -932,17 +935,26 @@ def _running_start(engine, actor, path):
 
 
 def jump_score(engine, actor):
-    """The ability score that measures this creature's jump (Strength), and the feet added to its distance.
+    """The ability score that measures this creature's jump (Strength, with what a condition's ``jump_score`` adds: a number
+    or "pb"), and the feet added to its distance.
 
     ``next_jump.bonus`` quotes an accepted next-jump receipt; jump_steps adds those feet after the
     running/standing rule, so a standing start never halves them.
     """
-    return actor.strength_score, bonus(engine, actor)
+    added = [condition.data["jump_score"] for condition in actor.conditions.values() if condition.data.get("jump_score")]
+    return actor.strength_score + sum(actor.proficiency_bonus if one == "pb" else one for one in added), bonus(engine, actor)
 
 
 def jump_times(actor):
     """How many times its usual distance it jumps ("double Jump distance"): the largest ``jump_times`` it has."""
     return max([1, *(condition.data.get("jump_times", 1) for condition in actor.conditions.values())])
+
+
+def standing_share(engine, actor, running):
+    """What a jump keeps of its distance: half from a standing start, or all of it for one who doubles that (trait "jump")."""
+    from .source_compilation import _traits
+
+    return 1 if running else max([1, *(row["standing_times"] for row in _traits(engine, actor, "jump"))]) / 2
 
 
 def jump_base_height(engine, actor, score):
@@ -953,10 +965,7 @@ def jump_base_height(engine, actor, score):
 def jump_distance(engine, actor, base_ft, feet_ft, running):
     """One printed jump distance in feet: the score-derived distance, halved for a standing start, then the
     additive feet, so a standing start never halves a flat extension."""
-    distance = base_ft
-    if not running:
-        distance //= 2
-    return distance + max(0, int(feet_ft))
+    return int(base_ft * standing_share(engine, actor, running)) + max(0, int(feet_ft))
 
 
 def jump_steps(engine, actor, ground_path):
@@ -967,14 +976,19 @@ def jump_steps(engine, actor, ground_path):
     score, next_bonus = jump_score(engine, actor)
     height = jump_distance(engine, actor, jump_base_height(engine, actor, score), 0,
                            _running_start(engine, actor, ground_path))
+    # A condition's rule may let it rise half its Speed.
+    from .typed_executor import condition_rules
+    if any(rule.get("jump_half_speed") for rule in condition_rules(actor, engine=engine)):
+        height = max(height, engine._effective_speed(actor) // 2)
     # Next-jump receipts survive standing reduction.
     return (height + next_bonus) // 5
 
 
 def long_jump_ft(engine, actor, ground_path):
-    """Score-based distance, using native run-up history."""
+    """Score-based distance, using native run-up history, or the printed length of a leap (condition data ``leap_ft``)."""
     score, _ = jump_score(engine, actor)
-    return score * jump_times(actor) // (1 if _running_start(engine, actor, ground_path) else 2)
+    share = standing_share(engine, actor, _running_start(engine, actor, ground_path))
+    return max([int(score * jump_times(actor) * share), *(condition.data.get("leap_ft", 0) for condition in actor.conditions.values())])
 
 
 def valid_jump(engine, actor, path, *, preview=False):
@@ -1142,10 +1156,6 @@ def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
     if grant is None or row.get("applies_to") != "self":
         raise ValueError("A fixed flight grant requires positive integer feet and a self recipient")
     condition = f"{CONDITION_PREFIX}state.{row['state']}" if row.get("state") else FLIGHT_CONDITION
-    duration = row.get("duration") or {}
-    if (not isinstance(duration, dict) or duration.get("kind") not in {"rounds", "minutes", "hours", "days"}
-            or type(duration.get("amount")) is not int or duration["amount"] <= 0):
-        raise ValueError("A fixed flight grant requires a positive counted duration")
     expires = effect_expiry(ctx, row, ctx.actor, condition=True)
     if not expires:
         raise ValueError("A fixed flight grant requires a finite ability duration")
@@ -1239,9 +1249,16 @@ def grant(ctx, row):
 
 
 def bonus(engine, actor):
-    """Pure flat-feet quote. Repeated copies of one source do not stack."""
+    """Pure flat-feet quote. Repeated copies of one source do not stack. A condition's rule ``jump_ft`` (a formula of
+    whoever grants it) lengthens every jump while it lasts."""
+    from .needle import numbers_of
+    from .typed_executor import formula_value
+
     sources = {}
     for held in actor.conditions.values():
+        feet = (held.data.get("rule") or {}).get("jump_ft")
+        if feet:
+            sources[held.source_definition_id] = formula_value(feet, numbers_of(engine, engine.state.actors[held.source_actor_id]))[0]
         if held.condition_id == RECEIPT:
             key = held.source_definition_id
             sources[key] = max(sources.get(key, 0), int(held.data.get("feet") or 0))

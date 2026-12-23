@@ -180,6 +180,9 @@ def escaped(engine: Any, holder: Any, held: Any, how: str, *, by: Any = None, so
     from .save_adjustments import on_repeat_success
 
     on_repeat_success(engine, record)
+    from .typed_reactions import on_event
+
+    on_event(engine, {"kind": "escaped", "actor": holder, "subject": engine.state.actors.get(holds[0]["owner"], holder), "source_id": record["source"]})
 
 
 # ---------------------------------------------------------------------- the engine's own end-of-turn repeat saves

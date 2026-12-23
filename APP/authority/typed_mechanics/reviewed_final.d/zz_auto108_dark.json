@@ -17,54 +17,70 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
-   "target": {
-    "text": "One creature you can see"
-   },
+   "target": null,
    "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": true
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
    },
-   "effects": [
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "blinded",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "concentration",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:68",
-       "origin": "model_v2",
-       "repeat_save": {
-        "ability": "WIS",
-        "when": "end"
-       }
-      }
-     ],
-     "on_success": [],
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "00ade05d689c2fd8e237e5b10364af7ca18f9074c3caecdd3ed2cf46434f5f96",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DARK_MELD",
+      "tianxia.talent.dark.rapid_meld_cl_5"
+     ],
+     "options": [
+      {
+       "label": "Blindfold",
+       "target": {
+        "kind": "creature",
+        "relation": "enemy",
+        "text": "One creature"
+       },
+       "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": true
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "blinded",
+           "applies_to": "target",
+           "duration": "concentration",
+           "repeat_save": {
+            "ability": "WIS",
+            "when": "end"
+           }
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "TAL_DARK_HIDE_IN_DARKNESS": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -83,7 +99,9 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -98,22 +116,32 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Hide action"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "the target remains inside your Darkness",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "5b82ac84c2983d378ce373d515c01ef2f665b1cc8eaf79686f21fddfb529804c",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DARK_MELD",
+      "tianxia.talent.dark.rapid_meld_cl_5"
+     ],
+     "options": [
+      {
+       "label": "Hide in Darkness",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "hide_in_darkness",
+         "applies_to": "ally",
+         "condition_data": {
+          "label": "Hide in Darkness: it may Hide inside the caster's Darkness even while seen"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.dark.feed_on_darkness_conc_10_min": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -130,31 +158,37 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "At the start of each of the target's turns while it remains inside your Darkness",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
    "duration": {
-    "kind": "minutes",
-    "amount": 10,
-    "concentration": true
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
    },
    "effects": [
     {
-     "type": "temp_hp",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "pb+key",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_round",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:71",
-     "origin": "model_v2"
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "watcher": "any_creature",
+     "by": "team",
+     "actor": [
+      "feed_on_darkness",
+      "inside darkness"
+     ],
+     "to": "actor",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb+key"
+      }
+     ]
     }
    ],
    "provenance": {
@@ -163,7 +197,30 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "578905c19b79bf097559b4ee2fae406c89772c7574817f97e8d90ecabfac978a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DARK_MELD",
+      "tianxia.talent.dark.rapid_meld_cl_5"
+     ],
+     "options": [
+      {
+       "label": "Feed on Darkness",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "feed_on_darkness",
+         "applies_to": "ally",
+         "condition_data": {
+          "label": "Feed on Darkness: Temporary HP when its turn starts inside the caster's Darkness"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "TAL_DARK_CONTESTING_LIGHT": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -180,9 +237,11 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "A Light/Radiance talent created inside your Darkness",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null,
+    "trigger_reading": null
    },
    "header_economy": false,
    "cost": [],
@@ -195,14 +254,37 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "area_made",
+     "by": "enemy",
+     "aspects": [
+      "tianxia.aspect.light",
+      "tianxia.aspect.radiance"
+     ],
+     "to": "actor",
+     "effects": [
+      {
+       "type": "end_areas",
+       "kinds": [
+        "darkness"
+       ],
+       "check": {
+        "name": "Cultivation Check"
+       },
+       "roller": "target"
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "2e0768e46df38420afe0c12281688d827ac9bd44f8454a7ad7c17a704b7a726e",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  }
 }

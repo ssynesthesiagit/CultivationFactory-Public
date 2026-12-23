@@ -15,6 +15,7 @@ from .factory_compiler import _expected_damage
 from .relations import ALLY, ENEMY, relation
 from .spatial_areas import zone_contains
 from .speech import can_hear_from
+from .source_expressions import numbers_of
 from .typed_executor import Context, _area_targets, cant_hear, effect_subjects, save_subjects
 
 
@@ -479,8 +480,7 @@ def _section(row: dict[str, Any], cell: Any) -> list[Any] | None:
 
 
 def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
-    from . import typed_executor
-    from . import on_hit_data
+    from . import effect_endings, on_hit_data, typed_executor
 
     engine, actor = ctx.engine, ctx.actor
     cell = getattr(ctx.intent, "destination", None) if ctx.intent is not None else None
@@ -517,40 +517,109 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
     key = f"suppress_area:{zone.zone_id}"
     ctx.damage_cache[key] = {"zone": zone.zone_id, "cells": None if cells is None else [[c.x, c.y] for c in cells]}
     apply = {"type": "suppress_area_apply", "key": key, **({"end": True} if row.get("end") else {})}
-    if row.get("check"):
-        on_hit_data.aspect_check(ctx, {"name": row["check"].get("name") or "Check", "dc": save_dc(engine, zone),
+    if (row.get("check") or {}).get("pattern"):
+        dc = effect_endings.pattern_dc(engine, engine.action_catalog.get(zone.source_definition_id),
+                                       int((zone.trigger_profile.get("numbers") or {}).get("cl") or 1), save_dc(engine, zone))
+        if effect_endings.beats_pattern(ctx, row["check"], dc):
+            typed_executor.run_effects(ctx, [apply])
+            effect_endings.unwoven(ctx, None, engine.state.actors.get(zone.owner_id))
+        else:
+            ctx.rider(f"{ctx.action.display_name}: {_label(engine, zone)} holds.")
+    elif row.get("check"):
+        dc = save_dc(engine, zone)
+        on_hit_data.aspect_check(ctx, {"name": row["check"].get("name") or "Check", "dc": dc, "check": row["check"],
                                          "on_success": [{**apply, "until": row.get("until")}, *copy.deepcopy(row.get("on_success") or [])],
                                          "on_success_by_5": [{**apply, "until": row["until_by_5"], "extend": True}] if row.get("until_by_5") else [],
-                                         "on_failure": copy.deepcopy(row.get("on_failure") or [])})
+                                         "on_failure": [*([{"type": "suppress_area_damage", "key": key, "dice": row["failed_damage"]}] if row.get("failed_damage") else []),
+                                                        *copy.deepcopy(row.get("on_failure") or [])]})
     else:
         typed_executor.run_effects(ctx, [{**apply, "until": row.get("until")}, *copy.deepcopy(row.get("on_success") or [])])
 
 
+def unweave_patterns(ctx: Any, row: dict[str, Any]) -> None:
+    """The ability's own area (or ``radius_ft`` around its user), swept: every pattern there."""
+    cell = getattr(ctx.intent, "destination", None) or ctx.actor.position
+    _sweep(ctx, row, cell)
+
+
 def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
-    """Every area within the ability's radius of the aimed square at once. A printed check is rolled once and measured
-    against each area's own DC; ``aspect`` keeps to areas made by that Aspect."""
+    """Every area within the ability's radius of the aimed square at once, and with ``creatures`` every effect a technique
+    left on those standing there. A printed check is rolled once and measured against each one's own DC (``each``: rolled
+    for each). ``aspect``: only areas made by that Aspect; ``hostile``: only what a foe made; ``count``: the user picks
+    this many; ``on_failure`` "suppress": what holds is quiet for 1 round; ``feedback``: {"dice", "most", "ability",
+    "on_fail"}: what a maker suffers for each of its patterns undone; ``steps`` lowers the Severity of weather by
+    that many and ends what has none left."""
+    from . import effect_endings, typed_executor
     from .on_hit_data import roll_aspect
 
-    engine, actor = ctx.engine, ctx.actor
-    radius = int((ctx.typed.get("area") or {}).get("size_ft") or 0) // engine.grid.square_size_ft
-    found = [zone for zone in zones.typed_zones(engine) if _stored(engine, zone) and zone.active and zone.owner_id != zones.MAP_OWNER
-             and any(max(abs(c.x - cell.x), abs(c.y - cell.y)) <= radius for c in zone.affected_cells)
-             and (not row.get("aspect") or row["aspect"] in _aspect(engine, zone))]
-    if not found:
-        ctx.rider(f"{ctx.action.display_name}: no area there that it can end.")
+    engine, actor, check = ctx.engine, ctx.actor, row.get("check") or {}
+    radius = int(row.get("radius_ft") or (ctx.typed.get("area") or {}).get("size_ft") or 0) // engine.grid.square_size_ft
+    near = lambda c: max(abs(c.x - cell.x), abs(c.y - cell.y)) <= radius
+    pieces = {"select": "any", "kinds": ["any"], "spares_secret": True}
+    patterns: dict[str, dict[str, Any]] = {}
+    for zone in zones.typed_zones(engine):
+        if _stored(engine, zone) and zone.active and zone.owner_id != zones.MAP_OWNER and any(near(c) for c in zone.affected_cells) \
+                and (not row.get("aspect") or row["aspect"] in _aspect(engine, zone)):
+            dc = save_dc(engine, zone)
+            if check.get("pattern"):
+                dc = effect_endings.pattern_dc(engine, engine.action_catalog.get(zone.source_definition_id),
+                                               int((zone.trigger_profile.get("numbers") or {}).get("cl") or 1), dc)
+            patterns[zone.zone_id] = {"zone": zone, "maker": zone.owner_id, "dc": dc, "label": _label(engine, zone)}
+    for holder in engine.state.actors.values() if row.get("creatures") else ():
+        if holder.active and near(holder.position):
+            for kind, _, item in effect_endings.found(engine, holder, pieces):
+                patterns.setdefault(f"{holder.entity_id}:{item.source_definition_id}:{item.source_actor_id}", {
+                    "holder": holder, "item": item, "maker": item.source_actor_id, "dc": effect_endings._dc(ctx, item, check),
+                    "label": f"{effect_endings.name(item, kind)} on {holder.display_name}"})
+    makers = {key: engine.state.actors.get(str(found["maker"])) for key, found in patterns.items()}
+    if row.get("hostile"):
+        patterns = {key: found for key, found in patterns.items() if makers[key] is not None and makers[key].team_id != actor.team_id}
+    if not patterns:
+        ctx.rider(f"{ctx.action.display_name}: nothing there that it can end.")
         return
-    total = None
-    if row.get("check"):
-        name = row["check"].get("name") or "Check"
-        total = roll_aspect(ctx, name, min(save_dc(engine, zone) for zone in found)).total
-    for zone in found:
-        if total is None or total >= save_dc(engine, zone):
-            zones.remove(engine, zone, "UNWOVEN")
+    if row.get("count"):
+        from .needle import CHOICE, ask, checkpoint_id
+        from .target_selection import target_count
 
-
-def _aspect(engine: Any, zone: Any) -> str:
-    action = engine.action_catalog.get(zone.source_definition_id)
-    return str((((getattr(action, "parameters", None) or {}).get("typed") or {}).get("aspect")) or "").lower()
+        most = min(target_count(ctx, row), len(patterns))
+        chosen = ask(engine, ctx.intent, checkpoint_id(engine, "unweave", ctx.source), actor, CHOICE + "unweave", list(patterns),
+                     labels={key: found["label"] for key, found in patterns.items()}, maximum=most, default_count=most,
+                     name=ctx.action.display_name, prompt=f"{ctx.action.display_name}: choose up to {most} patterns to unravel.")
+        patterns = {key: patterns[key] for key in chosen}
+    once = roll_aspect(ctx, check["name"], min(found["dc"] for found in patterns.values()), check).total if check and not row.get("each") else None
+    undone: dict[str, int] = {}
+    for key, found in patterns.items():
+        beaten = not check or (once >= found["dc"] if once is not None else roll_aspect(ctx, check["name"], found["dc"], check).total >= found["dc"])
+        zone, maker = found.get("zone"), makers[key]
+        if not beaten and row.get("on_failure") != "suppress":
+            continue
+        if zone is None:
+            effect_endings.end_pattern(ctx, found["holder"], pieces, found["item"], beaten)
+        elif beaten:
+            profile = zone.trigger_profile.get("profile") or {}
+            left = (profile.get("severity") or 0) - row["steps"] if row.get("steps") else 0
+            if left > 0:
+                zone.trigger_profile = {**zone.trigger_profile, "profile": {**profile, "severity": left}}
+                _save(engine, zone)
+                zones.sync_inside(engine, zone.source_definition_id)
+            else:
+                _dispel(engine, zone)
+            note(engine, ctx.source, actor, f"{actor.display_name} unravels {found['label']}.")
+        else:
+            until, wording = _until(engine, actor, "end_of_your_next_turn")
+            suppress(engine, actor, zone, until, ctx.source, None)
+            note(engine, ctx.source, actor, f"{actor.display_name} suppresses {found['label']} {wording}.")
+        if beaten:
+            undone[found["maker"]] = undone.get(found["maker"], 0) + 1
+            effect_endings.unwoven(ctx, found.get("holder"), maker)
+    back = row.get("feedback")
+    for maker_id, count in undone.items() if back else ():
+        maker = engine.state.actors.get(str(maker_id))
+        if maker is not None and maker.active and maker.team_id != actor.team_id:
+            dice = {**back["dice"], "count": int(back["dice"]["count"]) * min(count, int(back["most"]))}
+            typed_executor.run_effects(replace(ctx, targets=[maker], target=maker), [{
+                "type": "save", "ability": back["ability"], "dc": "technique_save_dc", "on_success": [{"type": "half_damage"}],
+                "on_fail": [{"type": "damage", "dice": dice, "damage_types": back["damage_types"]}, *copy.deepcopy(back.get("on_fail") or [])]}])
 
 
 def suppress_area_apply(ctx: Any, row: dict[str, Any]) -> None:
@@ -563,7 +632,7 @@ def suppress_area_apply(ctx: Any, row: dict[str, Any]) -> None:
     if zone is None or not zone.active:
         return
     if row.get("end"):
-        zones.remove(ctx.engine, zone, "UNWOVEN")
+        _dispel(ctx.engine, zone)
         note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} ends {_label(ctx.engine, zone)}.")
         return
     until, wording = _until(ctx.engine, ctx.actor, row.get("until"))
@@ -586,15 +655,34 @@ def suppress_area_apply(ctx: Any, row: dict[str, Any]) -> None:
          "it does nothing there until then, though its own duration keeps running.")
 
 
+def suppress_area_damage(ctx: Any, row: dict[str, Any]) -> None:
+    """A failed check still hurts an area that has hit points: a wall raised by a power, in the section that was aimed at."""
+    from . import effect_cover
+    from .typed_executor import _roll
+    from .gate2_runtime_models import DiceSpec
+
+    zone, aim = ctx.engine.state.zones[ctx.damage_cache[row["key"]]["zone"]], ctx.intent.destination
+    numbers = effect_cover.stats(zone) if zone.trigger_profile.get("wall") else None
+    if numbers is None:
+        return
+    amount = _roll(ctx, DiceSpec(count=row["dice"]["count"], sides=row["dice"]["sides"], modifier=0), "DAMAGE")
+    section = next(cell for cell in zone.affected_cells if (cell.x, cell.y) == (aim.x, aim.y))
+    effect_cover.damage_section(ctx.engine, zone, section, effect_cover.reduced(numbers, amount, "FORCE"), ctx.source, "FORCE")
+
+
 # ------------------------------------------------------------------------------------------------ dispelling darkness and illusion
 #     {"type": "end_areas", "kinds": ["darkness", "illusion"], "check": {"name": "Cultivation Check"}}
 # ends every magical area of those kinds that touches the ability's own area. The same row under a zone effect's
 # ``dispels`` keeps doing it for as long as that zone stands. ``spares_secret`` leaves a
-# Secret one alone.
+# Secret one alone, ``below_cl`` one whose owner's Cultivation Level is not lower. A kind is "darkness", "cloud" (what hides
+# sight without being darkness), an Aspect ("illusion", "smoke", "poison", "weather") or "any". ``everywhere`` reaches the whole
+# map; with ``until`` the areas are only held quiet, and only where the ability's own area covers them. ``hostile`` leaves the
+# areas of the user's own side, and ``one`` stops after the first.
 def _is_kind(engine: Any, zone: Any, wanted: Any) -> bool:
-    if "darkness" in wanted and (zone.trigger_profile.get("visual") or {}).get("darkness") and zones.scope(engine, zone) != "ordinary":
-        return True
-    return "illusion" in wanted and _aspect(engine, zone).endswith(".illusion")
+    dark = (zone.trigger_profile.get("visual") or {}).get("darkness")
+    return bool("any" in wanted or "darkness" in wanted and dark and zones.scope(engine, zone) != "ordinary"
+                or "cloud" in wanted and zone.trigger_profile.get("obscured") and not dark
+                or _aspect(engine, zone).rsplit(".", 1)[-1] in wanted)
 
 
 def _aspect(engine: Any, zone: Any) -> str:
@@ -613,15 +701,23 @@ def _dispel(engine: Any, zone: Any) -> None:
     zones.remove(engine, zone, "DISPELLED")
 
 
-def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = ()) -> list[str]:
-    """End what ``row`` names on ``cells``; the ids that withstood its check."""
+def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = (), owner_id: str | None = None) -> list[str]:
+    """End what ``row`` names on ``cells`` (only ``owner_id``'s, when given); the ids that withstood its check."""
     from .observer_information import catalog_action, is_secret_inheritance
     from .on_hit_data import roll_aspect
 
-    engine, here, check, held = ctx.engine, {(c.x, c.y) for c in cells}, row.get("check"), []
+    from .source_expressions import numbers_of
+
+    engine, here, check, held = ctx.engine, {(c.x, c.y) for c in cells or ()}, row.get("check"), []
     for zone in zones.typed_zones(engine):
-        if not _stored(engine, zone) or zone.zone_id in withstood or not _is_kind(engine, zone, row["kinds"]) \
-                or not any((c.x, c.y) in here for c in zone.affected_cells):
+        covered = [c for c in zone.affected_cells if cells is None or (c.x, c.y) in here]
+        if not covered or not _stored(engine, zone) or zone.zone_id in withstood or owner_id not in (None, zone.owner_id) or not _is_kind(engine, zone, row["kinds"]):
+            continue
+        if row.get("below_cl") and zone.owner_id in engine.state.actors \
+                and numbers_of(engine, engine.state.actors[zone.owner_id]).get("cl", 0) >= ctx.numbers["cl"]:
+            continue
+        owner = engine.state.actors.get(zone.owner_id)
+        if row.get("hostile") and (owner is None or owner.team_id == ctx.actor.team_id):
             continue
         secret = zones.scope(engine, zone) == "superior" or is_secret_inheritance(catalog_action(engine, zone.source_definition_id))
         if secret and row.get("spares_secret"):
@@ -630,8 +726,13 @@ def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = ()) -
         if check and roll_aspect(ctx, check["name"], dc).total < dc:
             held.append(zone.zone_id)
             continue
-        _dispel(engine, zone)
-        note(engine, ctx.source, ctx.actor, f"{ctx.action.display_name} dispels {_label(engine, zone)}.")
+        if row.get("until"):
+            suppress(engine, ctx.actor, zone, _until(engine, ctx.actor, row["until"])[0], ctx.source, covered)
+        else:
+            _dispel(engine, zone)
+            note(engine, ctx.source, ctx.actor, f"{ctx.action.display_name} dispels {_label(engine, zone)}.")
+        if row.get("one"):
+            break
     return held
 
 
@@ -639,6 +740,21 @@ def end_areas(ctx: Any, row: dict[str, Any]) -> None:
     from .action_geometry import point
     from .typed_executor import area_cells
 
+    if row.get("everywhere"):
+        _end_kinds(ctx, row, None)
+        return
+    if row.get("own"):  # the user takes down its own areas of that name
+        for zone in zones.owned(ctx.engine, ctx.actor, row["own"]):
+            _dispel(ctx.engine, zone)
+        return
+    if row.get("roller") == "target":
+        # The creature that has just made an area here must win the check, or this one's own areas stand.
+        engine, maker = ctx.engine, ctx.target
+        made = next((zone for zone in reversed(engine.state.zones.values()) if zone.active and zone.owner_id == maker.entity_id), None)
+        if made is not None:
+            _end_kinds(replace(ctx, actor=maker, typed={**ctx.typed, "numbers": numbers_of(engine, maker)}), row, made.affected_cells,
+                       owner_id=ctx.actor.entity_id)
+        return
     start = point(ctx.engine, ctx.actor)
     aim = getattr(ctx.intent, "destination", None) or ctx.damage_cache.get("_checkpoint_aim") or start
     _end_kinds(ctx, row, area_cells(ctx.engine, start, aim, ctx.typed["area"]))
@@ -712,6 +828,30 @@ def restore_record(engine: Any, zone: Any, key: str) -> bool:
     return True
 
 
+def is_corpse(other):
+    return other.current_hp <= 0 and other.life_state not in ("DYING", "STABLE")
+
+
+def remains(engine, actor):
+    """Corpses, creatures at 0 HP, undead and the actor's own creatures."""
+    from .creature_types import matches
+
+    return [other for other in engine.state.actors.values() if other is not actor and (
+        other.current_hp <= 0 or other.active and (matches(other, ["undead"]) or (other.summon or {}).get("owner") == actor.entity_id))]
+
+
+def on_own_ground(engine, actor, candidate, action):
+    """An area printed as one of your own squares (``area.on_own``: the terrain or the area's name) is aimed only at such a square."""
+    spec = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("area") or {}
+    area = getattr(candidate, "area", None)
+    if not spec.get("on_own") or area is None or area.center is None:
+        return None
+    from . import zones
+
+    return None if any((cell.x, cell.y) == (area.center.x, area.center.y) for zone in zones.owned(engine, actor, spec["on_own"])
+                       for cell in zone.affected_cells) else False
+
+
 def centred_on_remains(engine, actor, candidate, action):
     """An area printed as centred on a corpse or your servant (``area.on_remains``) is aimed only at such a square."""
     spec = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("area") or {}
@@ -721,8 +861,7 @@ def centred_on_remains(engine, actor, candidate, action):
     from .spatial_areas import actor_positions
 
     for other in engine.state.actors.values():
-        corpse = other.current_hp <= 0 and other.life_state not in ("DYING", "STABLE")
         servant = other.active and (other.summon or {}).get("owner") == actor.entity_id and other.summon.get("command_group") == "death"
-        if (corpse or servant) and any((p.x, p.y) == (area.center.x, area.center.y) for p in actor_positions(engine, other)):
+        if (is_corpse(other) or servant) and any((p.x, p.y) == (area.center.x, area.center.y) for p in actor_positions(engine, other)):
             return None
     return False

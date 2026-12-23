@@ -29,12 +29,10 @@ HERMIT = "tianxia.background.forest_hermit"
 QUICK_HANDS = "tianxia.origin_insight.quick_hands"
 STEADY_HANDS = "tianxia.origin_insight.steady_hands"
 QUICK_HANDS_TEXT = (
-    "You gain proficiency in Sleight of Hand or thieves' tools. "
-    "If you already have proficiency in the chosen option, gain expertise in it."
+    "**Proficiency:** Sleight of Hand or Thieves' Tools."
 )
 STEADY_HANDS_TEXT = (
-    "You gain proficiency in Medicine, herbalism kit, or one artisan's tool. "
-    "If you already have proficiency in the chosen option, gain expertise in it."
+    "**Proficiency:** Medicine, Herbalism Kit, or one Artisan's Tool."
 )
 
 
@@ -103,16 +101,15 @@ def test_one_artisan_s_tool_expands_to_the_registry_artisan_set_and_folds_named_
     row = {
         "record_id": "o.tool_memory",
         "summary": (
-            "You gain proficiency in one artisan's tool, smith's tools, carpenter's tools, or tinker's tools. "
-            "If you already have proficiency in the chosen tool, gain expertise in it."
+            "**Proficiency:** Smith's Tools, Carpenter's Tools, Tinker's Tools, or one Artisan's Tool."
         ),
         "source_evidence": [{"source_path": "x.md", "source_anchor": "a", "source_hash": "0" * 64}],
     }
     entry = _origin_entry("o.tool_memory", row)
     assert entry is not None
-    assert entry["allowed_values"] == tool_proficiency_registry()["artisan_display_names"]
+    assert sorted(entry["allowed_values"]) == sorted(tool_proficiency_registry()["artisan_display_names"])
     assert set(entry["option_kinds"].values()) == {"tool"}
-    assert entry["category_expansions"] == {"one artisan's tool": entry["allowed_values"]}
+    assert list(entry["category_expansions"]) == ["one Artisan's Tool"]
     assert len(entry["allowed_values"]) == len(set(entry["allowed_values"]))
 
 
@@ -130,7 +127,7 @@ def test_tool_pick_becomes_a_tool_proficiency_and_a_background_duplicate_becomes
         "result": "expertise",
     }
     proficiencies = result["normalized_mechanics"]["proficiencies"]
-    assert proficiencies["tools"] == ["thieves' tools"]
+    assert proficiencies["tools"] == ["Thieves' Tools"]
     assert proficiencies["tool_expertise"] == ["thieves' tools"]
     assert proficiencies["expertise"] == []
     assert proficiencies["skills"] == ["Arcana", "Medicine", "Deception", "Sleight of Hand"]
@@ -139,13 +136,13 @@ def test_tool_pick_becomes_a_tool_proficiency_and_a_background_duplicate_becomes
     result = _validate(contract, HERMIT, STEADY_HANDS, "smith's tools", language=None)
     assert result["blockers"] == []
     proficiencies = result["normalized_mechanics"]["proficiencies"]
-    assert proficiencies["tools"] == ["the herbalism kit", "smith's tools"]
+    assert proficiencies["tools"] == ["Herbalism Kit", "smith's tools"]
     assert proficiencies["tool_expertise"] == []
     assert result["normalized_mechanics"]["origin"]["result"] == "proficiency"
     duplicate = _validate(contract, HERMIT, STEADY_HANDS, "herbalism kit", language=None)
     assert duplicate["blockers"] == []
     assert duplicate["normalized_mechanics"]["origin"]["result"] == "expertise"
-    assert duplicate["normalized_mechanics"]["proficiencies"]["tools"] == ["the herbalism kit"]
+    assert duplicate["normalized_mechanics"]["proficiencies"]["tools"] == ["Herbalism Kit"]
     assert duplicate["normalized_mechanics"]["proficiencies"]["tool_expertise"] == ["herbalism kit"]
 
 
@@ -163,17 +160,14 @@ def test_skill_pick_on_a_tool_bearing_origin_keeps_the_v1_mechanics_shape() -> N
 
 LISTEN_WHILE_SERVING = "tianxia.origin_insight.listen_while_serving"
 LISTEN_WHILE_SERVING_TEXT = (
-    "You gain proficiency in Insight, Perception, or one Service Trade. "
-    "If you already have proficiency in the chosen option, gain expertise in it."
+    "**Proficiency:** Insight, Perception, or one Service Trade."
 )
 BREATH_BEFORE_THOUGHT_TEXT = (
-    "You gain proficiency in Insight, Perception, or Meditation/Breath Practice. "
-    "If you already have proficiency in the chosen option, gain expertise in it."
+    "**Proficiency:** Insight, Perception, or Meditation/Breath Practice."
 )
 FAMILY_NAME = "tianxia.origin_insight.family_name"
 FAMILY_NAME_TEXT = (
-    "You gain proficiency in Persuasion, History, or one language tied to your family, clan, or region. "
-    "If you already have proficiency in the chosen option, gain expertise in it."
+    "**Proficiency:** Persuasion, History, or one family/regional language."
 )
 SECT_SERVANT = "tianxia.background.sect_servant"
 
@@ -182,8 +176,9 @@ def test_printed_trade_phrases_and_language_categories_type_the_last_five_origin
     registry = tool_proficiency_registry()
     assert [row["display_name"] for row in registry["trades"]] == ["service trade", "meditation, breath, or discipline practice"]
     assert set(registry["language_categories"]) == {
-        "one court or formal campaign language",
-        "one language tied to your family, clan, or region",
+        "one formal/court language",
+        "one family/regional language",
+        "one tribal language",
     }
     breath = _origin_entry("o.breath", {
         "record_id": "o.breath", "summary": BREATH_BEFORE_THOUGHT_TEXT,
@@ -199,10 +194,10 @@ def test_printed_trade_phrases_and_language_categories_type_the_last_five_origin
         "record_id": "o.family", "summary": FAMILY_NAME_TEXT,
         "source_evidence": [{"source_path": "x.md", "source_anchor": "a", "source_hash": "0" * 64}],
     })
-    assert family["allowed_values"] == ["Persuasion", "History", "ancestral liturgical language", "regional ritual language"]
-    assert family["option_kinds"]["regional ritual language"] == "language"
+    assert family["allowed_values"] == ["Persuasion", "History", "family/regional language"]
+    assert family["option_kinds"]["family/regional language"] == "language"
     assert family["tool_authority"]["language_categories"] == {
-        "one language tied to your family, clan, or region": ["ancestral liturgical language", "regional ritual language"],
+        "one family/regional language": ["family/regional language"],
     }
     assert family["category_expansions"] == family["tool_authority"]["language_categories"]
 
@@ -229,16 +224,16 @@ def test_trade_and_language_picks_become_typed_proficiencies() -> None:
     assert projected["trade_proficiencies"] == ["service trade"]
 
     contract = _build(ORPHAN, FAMILY_NAME, "Family Name", FAMILY_NAME_TEXT)
-    result = _validate(contract, ORPHAN, FAMILY_NAME, "regional ritual language")
+    result = _validate(contract, ORPHAN, FAMILY_NAME, "family/regional language")
     assert result["blockers"] == []
-    assert result["normalized_mechanics"]["origin"]["selected_language"] == "regional ritual language"
-    assert result["normalized_mechanics"]["proficiencies"]["languages"] == ["regional ritual language"]
+    assert result["normalized_mechanics"]["origin"]["selected_language"] == "family/regional language"
+    assert result["normalized_mechanics"]["proficiencies"]["languages"] == ["family/regional language"]
     projected = _project_starting_proficiency_skills(
         result["normalized_mechanics"], path_ids=[PATH_ID], background_id=ORPHAN, origin_id=FAMILY_NAME,
         final_mods={"STR": 0, "DEX": 2, "CON": 1, "INT": 4, "WIS": 3, "CHA": 5}, final_pb=2,
     )
-    assert projected["origin_language"] == "regional ritual language"
-    assert projected["language_proficiencies"] == ["regional ritual language"]
+    assert projected["origin_language"] == "family/regional language"
+    assert projected["language_proficiencies"] == ["family/regional language"]
 
 
 def test_projector_projects_a_tool_pick_as_a_tool_not_a_skill() -> None:
@@ -255,7 +250,7 @@ def test_projector_projects_a_tool_pick_as_a_tool_not_a_skill() -> None:
     assert result["origin_skill"] is None
     assert result["origin_tool"] == "thieves' tools"
     assert result["origin_result"] == "expertise"
-    assert result["tool_proficiencies"] == ["thieves' tools"]
+    assert result["tool_proficiencies"] == ["Thieves' Tools"]
     assert result["tool_expertise"] == ["thieves' tools"]
     assert result["proficient_skills"] == ["Arcana", "Deception", "Medicine", "Sleight of Hand"]
     assert all(multiplier == 1 for multiplier in result["skill_proficiency_multipliers"].values())
@@ -277,5 +272,5 @@ def test_validated_background_duplicate_tool_projects_through_the_projector() ->
     )
     assert result["origin_tool"] == "herbalism kit"
     assert result["origin_result"] == "expertise"
-    assert result["tool_proficiencies"] == ["the herbalism kit"]
+    assert result["tool_proficiencies"] == ["Herbalism Kit"]
     assert result["tool_expertise"] == ["herbalism kit"]

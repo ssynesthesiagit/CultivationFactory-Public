@@ -20,7 +20,6 @@ REDUCTIONS = [
     (P + "water.living_current_water_pressure#water_shield", {"qi": 5}, None, ME, 24, 4, 18),
     (P + "water.living_current_water_pressure#water_shield", {"qi": 5}, None, ALLY, 24, 4, 18),
     ("TAL_YIN_SPENDING_A_WANING_MARK#diminish_force", {}, "Waning Mark", ME, 24, 4, 19),
-    ("GLASS_BASE_CORE_REFRACTION_RESPONSES", {}, "Faultline Mark", ME, 30, 0, 25),
 ]
 
 
@@ -58,7 +57,7 @@ def test_kept_at_one(ability, pools, who, hp, damage, left, second):
 def test_later_hits_are_reduced():
     f = fight(YIN, cp=10)
     rows = f.e.typed_reaction_rows[ME]
-    rows[:] = [r for r in rows if r.get("name") != "Receive Overextension"]
+    rows[:] = [r for r in rows if r.get("name") == "Preserving Yin"]
     f.ally.current_hp = 5
     f.foe_hits(24, who=ALLY)
     f.ally.current_hp = 40

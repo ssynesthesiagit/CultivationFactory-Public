@@ -23,7 +23,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.heaven_devouring_shedding_womb_v0_2B.origin_seizing_blow": {
    "text_sha256": "116e394c68882a06fcfcfe539ccb8f03823edefe3e0eee4fab8ed8d918cf0ffa",
@@ -33,17 +34,20 @@
      "type": "extra_damage",
      "applies_to": "target",
      "formula": "pb+key",
-     "inherit_damage_type": true
+     "inherit_damage_type": true,
+     "on_hit_bonus": null
     },
     {
      "type": "if_target_state",
-     "bloodied": true,
      "effects": [
       {
        "type": "temp_hp",
        "applies_to": "self",
        "formula": "pb"
       }
+     ],
+     "states": [
+      "below_half"
      ]
     }
    ],
@@ -92,6 +96,14 @@
      "type": "damage_modifier",
      "applies_to": "self",
      "formula": "pb+key"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb",
+     "protected_if": {
+      "source": "wounded"
+     }
     }
    ],
    "activation": {
@@ -127,7 +139,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_womb_frame": {
    "text_sha256": "c057648eee5ad5c465ce2a8ba0f7831aba15d58f4e24151ded0a797a6360f927",
@@ -152,7 +164,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "foundation.heaven_devouring_shedding_womb_v0_2B.refined_black_womb_refinement": {
    "text_sha256": "84933b54bb458985e45a130a1afd0f3465aacd4d0936533a2c2a1306bc815df2",
@@ -394,7 +407,9 @@
        "source_corruption",
        "possession",
        "body_suppression",
-       "source_suppression"
+       "source_suppression",
+       "poisoned",
+       "damage:poison"
       ]
      }
     },

@@ -18,25 +18,33 @@
        "result": "is touched",
        "options": [
         {
+         "label": "Spend 1 Hit Die",
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "hit_dice": 1,
+           "formula": "key_ability_modifier"
+          }
+         ]
+        },
+        {
          "label": "End Poisoned, Frightened or Paralyzed",
          "effects": [
           {
            "type": "remove_condition",
            "condition": "poisoned",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:104"
+           "applies_to": "target"
           },
           {
            "type": "remove_condition",
            "condition": "frightened",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:104"
+           "applies_to": "target"
           },
           {
            "type": "remove_condition",
            "condition": "paralyzed",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:104"
+           "applies_to": "target"
           }
          ]
         },
@@ -46,13 +54,11 @@
           {
            "type": "exhaustion",
            "amount": -1,
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:104"
+           "applies_to": "target"
           }
          ]
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/51_pressure_points.md:104"
+       ]
       }
      ]
     }
@@ -91,7 +97,8 @@
    },
    "target": {
     "text": "One willing creature"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

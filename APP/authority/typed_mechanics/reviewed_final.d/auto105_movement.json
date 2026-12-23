@@ -5,18 +5,35 @@
    "text_sha256": "9a76dac5f12cd946529d60cfa4901c4791f1b0c44528a3c794bcbbc3100302eb",
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 5,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:82",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "movement"
+     "type": "on_event",
+     "event": "moved",
+     "by": "any",
+     "own_summon": "puppet_vessel",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "count": 1,
+       "range_from_user": false,
+       "sight": false,
+       "near_summon": {
+        "summon": "puppet_vessel",
+        "within_ft": 5
+       },
+       "prefer": "all",
+       "choice_name": "Threaded Step",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -32,7 +49,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.sleeve_pulling_rebuke_tension_reaction": {
    "text_sha256": "87f76413a37f76a056ca1e0af90b039917de4a7df1d1c2ddeea8efd1fd37eddc",
@@ -40,19 +57,21 @@
     {
      "type": "spend_mark",
      "mark": "Tension Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:61"
+     "applies_to": "target"
     },
     {
+     "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
+     "applies_to": "target",
+     "harmful": true,
      "on_fail": [
       {
        "type": "negate_attack"
       }
      ],
-     "origin": "model_v2",
-     "type": "save"
+     "on_success": [],
+     "mode": "disadvantage"
     }
    ],
    "activation": {
@@ -77,7 +96,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

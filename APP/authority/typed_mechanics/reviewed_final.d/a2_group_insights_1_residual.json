@@ -2,13 +2,102 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.brutal-momentum": {
-   "text_sha256": "0bb81478d7e3991f0480dd2c8816f056f1f6d3e91722599c646f02f09a28064b",
-   "options": null,
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "effects": [
+      {
+       "type": "move_without_provoking",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "optional": true
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "pushed": true,
+     "least": 10,
+     "limit": "once_per_turn",
+     "optional": true
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "effects": [
+      {
+       "type": "move_without_provoking",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "optional": true
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "condition": "prone",
+     "limit": "once_per_turn",
+     "optional": true
+    },
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "effects": [
+      {
+       "type": "move_without_provoking",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "optional": true
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "limit": "once_per_turn",
+     "optional": true
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "effects": [
+      {
+       "type": "move_without_provoking",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "optional": true
+      }
+     ],
+     "on": "self",
+     "condition": "grappled",
+     "limit": "once_per_turn",
+     "optional": true
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "effects": [
+      {
+       "type": "move_without_provoking",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "optional": true
+      }
+     ],
+     "on": "self",
+     "condition": "restrained",
+     "limit": "once_per_turn",
+     "optional": true
+    }
+   ],
    "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": "once_per_turn",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -16,32 +105,38 @@
    },
    "target": "self",
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed_final"
-   },
-   "effects": [
-    {
-     "type": "path_passive",
-     "kind": "brutal_momentum",
-     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:462"
-    }
-   ],
-   "prerequisite": "Body Refining, CL8+"
+   "text_sha256": "0bb81478d7e3991f0480dd2c8816f056f1f6d3e91722599c646f02f09a28064b",
+   "prerequisite": "Body Refining, CL8+",
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "insight.ancestral-bloodline-awakening": {
-   "text_sha256": "a967d3a05886c01e046850672952c14be43de9b97c96ebfe89c68c7035ac5f7b",
    "effects": [
     {
-     "type": "path_passive",
-     "kind": "lineage_gift",
-     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:700"
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "spent": "resource:core.qi",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "on_hit_bonus": null,
+       "damage_types": [
+        "$pick_2"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      }
+     ],
+     "pick": "demon"
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -60,8 +155,138 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "prerequisite": "A recorded bloodline source gained through discovered heritage, absorbed ancestral essence, bloodline event, or another explicit Source Rule"
+   "text_sha256": "a967d3a05886c01e046850672952c14be43de9b97c96ebfe89c68c7035ac5f7b",
+   "prerequisite": "A recorded bloodline source gained through discovered heritage, absorbed ancestral essence, bloodline event, or another explicit Source Rule",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "insight.ancestral-bloodline-awakening"
+     ],
+     "pick": "phoenix",
+     "answers": [
+      {
+       "name": "Phoenix Gift",
+       "free": true,
+       "use_limit": "once_per_scene",
+       "cost": [
+        [
+         {
+          "resource": "qi",
+          "amount": 4
+         }
+        ]
+       ],
+       "activation": {
+        "economy": "no_action",
+        "trigger": "You would be reduced to 0 Hit Points but are not killed outright",
+        "trigger_reading": [
+         {
+          "kind": "drop_to_zero"
+         }
+        ]
+       },
+       "effects": [
+        {
+         "type": "hold_at_1hp",
+         "applies_to": "self",
+         "keep": 1
+        },
+        {
+         "type": "extra_targets",
+         "count": 20,
+         "who": "hostile",
+         "range_ft": 5,
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "$pick_2"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target",
+             "damage_types": [
+              "$pick_2"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "insight.ancestral-bloodline-awakening"
+     ],
+     "pick": "fox",
+     "answers": [
+      {
+       "name": "Fox Gift",
+       "cost": [
+        [
+         {
+          "resource": "qi",
+          "amount": 1
+         }
+        ]
+       ],
+       "activation": {
+        "economy": "reaction",
+        "trigger": "When a creature you can perceive within 30 feet makes an attack roll",
+        "trigger_reading": [
+         {
+          "kind": "attacked",
+          "range_ft": 30
+         },
+         {
+          "kind": "ally_attacked",
+          "range_ft": 30
+         }
+        ]
+       },
+       "effects": [
+        {
+         "type": "disadvantage",
+         "applies_to": "attacker",
+         "roll": "triggering_attack",
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "duration": "instant"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "insight.borrowed-golden-form": {
    "text_sha256": "a847749cda91f65d2dbc219205ce6bc9f98334ff6db2b5e7111b03a689f159a2",

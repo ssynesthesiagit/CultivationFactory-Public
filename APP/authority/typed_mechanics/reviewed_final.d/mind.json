@@ -22,47 +22,30 @@
    "target": {
     "text": "One creature that can perceive you"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Beauty Mark and Captivated",
      "effects": [
       {
+       "type": "save",
        "ability": "wis",
        "dc": "technique_save_dc",
        "on_fail": [
         {
-         "applies_to": "target",
-         "condition": "captivated",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
          "type": "condition",
-         "condition_data": {
-          "bar": {
-           "captivated": true,
-           "declare_save": {
-            "remedy": "choose",
-            "ability": "wis",
-            "vs": "others"
-           },
-           "fragile": "source_side"
-          }
-         },
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         }
+         "condition": "captivated",
+         "duration": "until_end_of_your_next_turn"
         },
         {
+         "type": "mark",
+         "mark": "Beauty Mark",
          "applies_to": "target",
          "duration": {
           "kind": "one_minute"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
-         "mark": "Beauty Mark",
-         "type": "mark"
+         }
         }
        ],
-       "on_success": [],
-       "type": "save",
        "advantage_if_immune": "charmed"
       }
      ]
@@ -71,12 +54,16 @@
      "label": "Also Psychic damage",
      "effects": [
       {
+       "type": "save",
        "ability": "wis",
        "dc": "technique_save_dc",
        "on_fail": [
         {
          "type": "damage",
-         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
          "damage_types": [
           "psychic"
          ],
@@ -106,50 +93,27 @@
            8
           ]
          ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29"
+         "formula": "key_ability_modifier"
         },
         {
-         "applies_to": "target",
-         "condition": "captivated",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
          "type": "condition",
-         "condition_data": {
-          "bar": {
-           "captivated": true,
-           "declare_save": {
-            "remedy": "choose",
-            "ability": "wis",
-            "vs": "others"
-           },
-           "fragile": "source_side"
-          }
-         },
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         }
+         "condition": "captivated",
+         "duration": "until_end_of_your_next_turn"
         },
         {
+         "type": "mark",
+         "mark": "Beauty Mark",
          "applies_to": "target",
          "duration": {
           "kind": "one_minute"
-         },
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:29",
-         "mark": "Beauty Mark",
-         "type": "mark"
+         }
         }
        ],
        "on_success": [
         {
-         "type": "half_damage",
-         "applies_to": "target"
+         "type": "half_damage"
         }
        ],
-       "type": "save",
        "advantage_if_immune": "charmed"
       }
      ]
@@ -285,7 +249,7 @@
     "kind": "special",
     "text": "See text"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -515,32 +479,17 @@
   },
   "tianxia.talent.shadow.long_shadow_step_1_cp": {
    "text_sha256": "4db8d2d16efb69d0c789328a0722f7e3cb276ae000f132ab2d4d2e9828a51e56",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Shadow Step"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 1,
-    "effects": [
-     {
-      "type": "teleport",
-      "applies_to": "self",
-      "distance_ft": "speed",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:55"
-     }
-    ]
-   },
-   "effects": [],
+   "modifier": null,
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": "speed"
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "modifies": "Shadow Step",
+    "economy": "bonus_action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
@@ -548,8 +497,8 @@
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "+1 CP"
+      "resource": "cp",
+      "amount": 2
      }
     ]
    ],

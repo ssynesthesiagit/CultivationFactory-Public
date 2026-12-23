@@ -2,14 +2,57 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.glass-cutting-palm": {
-   "text_sha256": "1d5507a7be36014143eb98c6e991a66d8872eda5aab519d88c9c70963ef7fb96",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "weapon": true,
+     "melee": true,
+     "self": [
+      "inside gather sand"
+     ],
+     "subject": [
+      "inside gather sand"
+     ],
+     "limit": "once_per_turn",
+     "optional": true,
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "on_hit_bonus": null,
+       "damage_types": [
+        "piercing"
+       ],
+       "formula": "pb"
+      },
+      {
+       "type": "if_condition",
+       "condition": "buried",
+       "min_cl": 15,
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "on_hit_bonus": null,
+         "damage_types": [
+          "piercing"
+         ],
+         "formula": "key_ability_modifier"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "trigger": null
    },
-   "modifier": null,
-   "options": [],
    "range": null,
    "area": null,
    "cost": [],
@@ -19,7 +62,10 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "options": [],
+   "min_cp_cost": null,
+   "text_sha256": "1d5507a7be36014143eb98c6e991a66d8872eda5aab519d88c9c70963ef7fb96",
+   "automation_coverage": "FULL"
   }
  }
 }

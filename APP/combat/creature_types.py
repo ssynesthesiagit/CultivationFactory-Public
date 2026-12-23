@@ -30,6 +30,8 @@ undead or constructs"): an action whose targets are all of a listed kind is not 
 and each excluded recipient is skipped through effect_subject_allowed, including mixed-target rows. Extension effects
 use typed_executor.effect_subjects to honor the same recipient filter. ``except_owner_modifier``: when the user compiled that modifier talent (Esoteric
 Vitality: "Mend the Pulse ... can affect undead, constructs ..."), nothing is held back.
+``only_kind`` is the other way round: only creatures of these kinds; with "instinct": true only those that go by instinct
+(Intelligence 4 or lower: a modifier of -3).
 Damage rows may carry ``bonus_if_kind``: {"kinds": [...], "formula": "pb", "once_per_turn": "<key>"} adds that amount to the
 row's damage roll when its single target is of a listed kind -- "add your Proficiency Bonus to one damage roll". A damage
 row of its own uses the ``damage_roll_bonus`` hook (added once to the roll, after dice selection and before defenses; area
@@ -245,8 +247,15 @@ def kind_damage_bonus(ctx: Any, effect: Any, kinds: Any) -> int | None:
     return int(ctx.formula(str(row.get("formula") or "none")) + int(row.get("flat") or 0))
 
 
+def _fits(engine: Any, subject: Any, wanted: Any) -> bool:
+    from .ability_checks import ability_modifier
+
+    kinds, instinct = (wanted["kinds"], wanted.get("instinct")) if isinstance(wanted, dict) else (wanted, False)
+    return matches(subject, kinds) and not (instinct and ability_modifier(subject, "INT", engine=engine) > -3)
+
+
 def _blocked(engine: Any, actor: Any, row: Any, subjects: list[Any]) -> bool:
-    if isinstance(row, dict) and row.get("only_kind") and subjects and all(not matches(subject, row["only_kind"]) for subject in subjects):
+    if isinstance(row, dict) and row.get("only_kind") and subjects and all(not _fits(engine, subject, row["only_kind"]) for subject in subjects):
         return True
     gate = row.get("unless_kind") if isinstance(row, dict) else None
     if not isinstance(gate, dict) or not subjects:

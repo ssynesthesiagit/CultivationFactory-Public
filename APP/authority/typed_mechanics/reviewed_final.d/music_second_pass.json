@@ -69,16 +69,14 @@
    "automation_coverage": "FULL"
   },
   "insight.unshaken-rhythm": {
-   "text_sha256": "7999ad341bf719ca75ea011c883dc00684737e9a648661ecb547558efa5873cb",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -90,7 +88,9 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
+   "text_sha256": "7999ad341bf719ca75ea011c883dc00684737e9a648661ecb547558efa5873cb",
    "automation_coverage": "FULL"
   }
  }

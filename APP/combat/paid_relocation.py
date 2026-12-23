@@ -369,7 +369,7 @@ def activation(engine, actor, source_id, *, independent=True, continuation=False
     opened = _Activation(actor, source_id)
     with _owned(tracker, opened) as view:
         yield view
-    _paid(engine, opened)
+        _paid(engine, opened)
 
 
 def announce(engine):
@@ -377,6 +377,22 @@ def announce(engine):
     tracker = _tracker(engine)
     if tracker is not None:
         _paid(engine, tracker.owner)
+
+
+def paid(engine, actor):
+    """What the running activation has cost this creature, by resource: what it paid, less what was refunded."""
+    tracker = _tracker(engine)
+    owner = tracker and tracker.owner
+    return dict(owner.view().net_payments) if owner and owner.actor is actor else {}
+
+
+def give_back(engine, actor, resource_id, amount, source_id):
+    """"Costs 1 less, minimum 1": returns that much of what the running activation has cost, never the last point."""
+    amount = min(amount, paid(engine, actor).get(resource_id, 0) - 1)
+    if amount > 0:
+        engine._gain_resource(actor, resource_id, amount, source_id)
+        refunds = _tracker(engine).owner.refunds
+        refunds[resource_id] = refunds.get(resource_id, 0) + amount
 
 
 def _paid(engine, owner):
@@ -458,7 +474,7 @@ DESTINATION_CHOICES = ("choice:needle.teleport_destination", "choice:needle.reac
                        "choice:needle.subject_destination")
 
 
-def destinations(engine: Any, actor: Any, feet: int, *, where: str | None = None, action: Any = None,
+def destinations(engine: Any, actor: Any, feet: int, *, where: Any = None, action: Any = None,
                  viewer: Any = None, requires_sight: bool = True,
                  include_altitude: bool = False) -> list[Any]:
     """The picker's query: landings() kept only where the owning candidate restrictions allow the action there."""
@@ -467,7 +483,7 @@ def destinations(engine: Any, actor: Any, feet: int, *, where: str | None = None
             if _candidate_allows(engine, actor, cell, action)]
 
 
-def landings(engine: Any, actor: Any, feet: int, *, where: str | None = None, action: Any = None,
+def landings(engine: Any, actor: Any, feet: int, *, where: Any = None, action: Any = None,
              viewer: Any = None, requires_sight: bool = True,
              include_altitude: bool = False) -> list[Any]:
     """Legal landings for actor's body/origin, visible to viewer (default actor), by landing_allowed alone.
@@ -515,6 +531,13 @@ def landings(engine: Any, actor: Any, feet: int, *, where: str | None = None, ac
     return out
 
 
+def _areas_named(engine: Any, actor: Any, name: str) -> list[Any]:
+    """The areas of that name that ``actor`` or an ally of its owns."""
+    from . import zones
+
+    return [zone for owner in engine.state.actors.values() if owner.team_id == actor.team_id for zone in zones.owned(engine, owner, name)]
+
+
 def landing_cells(engine: Any, actor: Any, action: Any) -> frozenset | None:
     """The finite set of (x, y, z) cells printed anchor rules allow this teleport to land in, or None (no anchor rule).
 
@@ -522,20 +545,59 @@ def landing_cells(engine: Any, actor: Any, action: Any) -> frozenset | None:
     Blood Thread") with the (x, y, z) cells that rule allows, or None; cells past the map edge are dropped here, once. The landing queries then walk only those cells instead
     of every square in reach; several answers intersect.
     """
+    from . import zones
+    from .gate2_runtime_models import Position
+
     typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
-    where = str(teleport_requirement(typed) or "")
-    if not where.startswith("beside:"):
+    where = teleport_requirement(typed) or ""
+    if not isinstance(where, str):  # a list of places: landing_allowed reads each square against it
         return None
+    if where.startswith("next_to:"):  # "a space adjacent to any Bloodied creature": next to one in any of these states
+        from .event_filters import _in_state
+        from .target_knowledge import can_see
+
+        size = engine._footprint(actor)
+        near = [(other.position, engine._footprint(other)) for other in engine.state.actors.values()
+                if other is not actor and can_see(engine, actor, other)
+                and any(_in_state(engine, actor, other, state.strip()) for state in where[8:].split(","))]
+        return frozenset((at.x + dx, at.y + dy, at.z) for at, wide in near
+                         for dx in range(-size.width_cells, wide.width_cells + 1) for dy in range(-size.height_cells, wide.height_cells + 1))
+    if where.startswith("marked:"):  # to one of the mover's marks: its square, or one beside the creature that bears it
+        from .action_geometry import mark_cells
+
+        return frozenset((cell.x + dx, cell.y + dy, cell.z) for cell in mark_cells(engine, actor, where[len("marked:"):])
+                         for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+    if where == "remains":  # next to any of them
+        from .area_safety import remains
+        from .spatial_areas import actor_positions
+        return frozenset((at.x + dx, at.y + dy, at.z) for other in remains(engine, actor) for at in actor_positions(engine, other)
+                         for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+    if where and where not in ("beside_ally", "darkness", "shadowed") and not where.startswith(("beside:", "within_5:")):
+        return frozenset((c.x, c.y, z) for zone in _areas_named(engine, actor, where) for c in zone.affected_cells
+                         for z in standing_levels(engine) if zones._inside(engine, actor, zone, position=Position(x=c.x, y=c.y, z=z)))
+    if not where.startswith(("beside:", "within_5:")):
+        return None
+    from . import summons, zones
+    if where.startswith("within_5:"):  # beside any of these: whoever's ground of that name, a creature in that state or bearing that mark
+        from .event_filters import _in_state
+        from .typed_executor import bears_mark
+
+        creatures = [who for who in engine.state.actors.values() if who.active]
+        near = {(cell.x, cell.y) for name in where[9:].split(",") for owner in engine.state.actors.values()
+                for zone in zones.owned(engine, owner, name) for cell in zone.affected_cells}
+        near |= {(who.position.x, who.position.y) for name in where[9:].split(",") for who in creatures if who is not actor
+                 and (_in_state(engine, actor, who, name) or any(bears_mark(who, owner, name) for owner in engine.state.actors))}
+        return frozenset((x + dx, y + dy, z) for x, y in near for dx in (-1, 0, 1) for dy in (-1, 0, 1) for z in standing_levels(engine))
     # From beside one of the mover's own anchors to beside another. The row's reach is the printed distance between
     # the two anchors plus the 5 feet allowed at each end.
-    from . import summons, zones
     from .typed_executor import teleport_reach
     named = where[7:].replace("_", " ")
     # An area (or a summoned creature) that counts as one of the anchors is an anchor in each of its squares.
     anchors = [cell for zone in zones.owned(engine, actor, named)
                for cell in (zone.affected_cells if (zone.trigger_profile.get("profile") or {}).get("counts_as") else (zone.center,))]
-    anchors += [creature.position for creature in summons.owned_by(engine, actor.entity_id)
-                if creature.active and creature.summon.get("counts_as") == named]
+    anchors += [creature.position for creature in summons.counted_as(engine, actor, named)]
+    from .event_filters import _in_state
+    anchors += [holder.position for holder in engine.state.actors.values() if holder.active and _in_state(engine, actor, holder, where[7:])]
     between = (teleport_reach(engine, actor, action) or 0) - 10
     ends = [second for second in anchors for first in anchors
             if first != second and engine.grid.distance_ft(actor.position, first) <= 5 and engine.grid.distance_ft(first, second) <= between]
@@ -556,7 +618,7 @@ def standing_levels(engine: Any) -> range:
     return range(int(engine.grid.altitude_ceiling_z) + 1)
 
 
-def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: str | None = None,
+def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any = None,
                     action: Any = None, occupied_cells=None, viewer: Any = None, requires_sight: bool = True,
                     volume_checked: bool = False, anchors_checked: bool = False) -> bool:
     """Pure geometry/perception query, without dispatching candidate hooks.
@@ -608,6 +670,17 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: str
             return False
     # The printed destination: "darkness" (from shadow to shadow), "shadowed" (only the landing), or the actor's or its
     # ally's own area of that name ("smoke veil").
+    # A list of them: any one will do. A row {"beside": "ally"|"enemy"|"any", "within_ft": 5, "state": <who counts>,
+    # "while": <the actor's own state>} is a square that near such a creature.
+    if isinstance(where, list):
+        return any(landing_allowed(engine, actor, cell, feet, where=one, volume_checked=True, anchors_checked=True,
+                                   requires_sight=False) for one in where)
+    if isinstance(where, dict):
+        from .event_filters import _in_state, _related
+        return (not where.get("while") or _in_state(engine, actor, actor, where["while"])) and any(
+            other.active and other is not actor and _related(engine, actor, other, where["beside"])
+            and engine._distance_actor_to_cell(other, cell) <= where.get("within_ft", 5)
+            and any(_in_state(engine, actor, other, one) for one in where["state"]) for other in engine.state.actors.values())
     if where == "beside_ally":
         return any(ally.active and ally is not actor and ally.team_id == actor.team_id
                    and engine._distance_actor_to_cell(ally, cell) <= 10 for ally in engine.state.actors.values())
@@ -615,15 +688,14 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: str
         return motion.obscured(engine, actor) and motion.obscured_at(engine, cell)
     if where == "shadowed":
         return motion.obscured_at(engine, cell)
-    if where and where.startswith("beside:"):
+    if where and (where == "remains" or where.startswith(("beside:", "next_to:", "marked:"))):
         return True  # the anchor cells above are the whole rule
     if where:
-        return any(zones._inside(engine, actor, zone, position=cell) for owner in engine.state.actors.values()
-                   if owner.team_id == actor.team_id for zone in zones.owned(engine, owner, where))
+        return any(zones._inside(engine, actor, zone, position=cell) for zone in _areas_named(engine, actor, where))
     return True
 
 
-def destination_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: str | None = None,
+def destination_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any = None,
                         action: Any = None, occupied_cells=None, viewer: Any = None, requires_sight: bool = True,
                         volume_checked: bool = False) -> bool:
     """Single-cell picker query: pure landing rules plus owning candidate restrictions."""
@@ -732,7 +804,7 @@ def hop_reach(ctx: Any, row: dict[str, Any], reach: int) -> int:
     return next(iter(reaches)) if len(reaches) == 1 else reach
 
 
-def teleport_requirement(typed: dict[str, Any]) -> str | None:
+def teleport_requirement(typed: dict[str, Any]) -> Any:
     """Read the bound-menu contract: top-level requirement takes precedence."""
     return typed.get("teleport_where") or next(
         (row.get("where") for row in typed.get("effects") or []
@@ -869,7 +941,7 @@ def reaction_teleport(ctx: Any, row: dict[str, Any]) -> bool:
     actor = ctx.actor
     if not actor.active or feet <= 0:
         return False
-    cells = destinations(ctx.engine, actor, feet, where=row.get("where"))
+    cells = destinations(ctx.engine, actor, feet, where=row.get("where"), requires_sight=row.get("sight") is not False)
     if not cells:
         return False
     away = ctx.target if ctx.target is not None and ctx.target is not actor else None

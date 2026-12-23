@@ -3,22 +3,15 @@
  "mechanics": {
   "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration": {
    "text_sha256": "eeb3eb98d372742705af216af60cc3d5291c05a86388f1f7138b97ad318510ca",
-   "effects": [
-    {
-     "type": "state",
-     "name": "ink_illustration_training",
-     "deferred": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:95"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "options": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Painted Beast",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Each time you create a Painted Beast"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -26,7 +19,86 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast"
+     ],
+     "set": {
+      "effects": [],
+      "options": [
+       {
+        "label": "Tiger",
+        "effects": [
+         {
+          "type": "summon",
+          "group": "illustration_tiger"
+         }
+        ]
+       },
+       {
+        "label": "Crane",
+        "effects": [
+         {
+          "type": "summon",
+          "group": "illustration_crane"
+         }
+        ]
+       },
+       {
+        "label": "Serpent",
+        "effects": [
+         {
+          "type": "summon",
+          "group": "illustration_serpent"
+         }
+        ]
+       },
+       {
+        "label": "Spider",
+        "effects": [
+         {
+          "type": "summon",
+          "group": "illustration_spider"
+         }
+        ]
+       },
+       {
+        "label": "Tortoise",
+        "effects": [
+         {
+          "type": "summon",
+          "group": "illustration_tortoise"
+         },
+         {
+          "type": "zone",
+          "name": "Tortoise Shell",
+          "anchor_id": "summon:illustration_tortoise",
+          "applies_to": "creatures_in_area",
+          "duration": "concentration",
+          "inside": [
+           {
+            "id": "tortoise_shell",
+            "who": "ally",
+            "name": "Tortoise Shell",
+            "rule": {
+             "cover": 2
+            },
+            "reading": "Allies beside the tortoise have Half Cover."
+           }
+          ]
+         }
+        ],
+        "area": {
+         "shape": "emanation",
+         "size_ft": 5
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "insight.living-illustration-adept": {
    "text_sha256": "3acfab1a567cca253e57db90774d8856a71756e2a66307cc788e0c271fc0b308",

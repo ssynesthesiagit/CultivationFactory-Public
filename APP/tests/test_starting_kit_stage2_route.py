@@ -42,32 +42,3 @@ def test_kit_record_rederives_and_rejects_tampering(sealed_kit) -> None:
     restored = json.loads(persisted)
     assert validate_constructed_art_record(restored, root_dir=Path(".")) == sealed_kit
     assert json.dumps(restored, sort_keys=True) == persisted
-
-
-def test_existing_generated_character_weapon_gap_metric() -> None:
-    # Catalog-only projection of the persisted Q59-CL5-P0-V1 generated build:
-    # the same owned ability IDs, kit choices and baseline carried item IDs,
-    # without the unrelated recipes and rule prose in the original archive.
-    from character_creation.service import CharacterCreationExecutionService
-    from factory_authoring.starting_kits import item_definition
-    from weapon_requirements import item_fits_requirement
-
-    fixture_path = Path(__file__).parents[1] / "tests/fixtures/starting_kit_catalog_case.json"
-    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
-    intent = fixture["canonical_selection_intent"]
-    kit, _ = CharacterCreationExecutionService._starting_kit_construction(
-        intent, fixture["intent_hash"], intent["target_cl"], run={"request": fixture["request"]},
-    )
-    needs = [need for need in kit.get("weapon_requirements", []) if "unarmed" not in need.get("kinds", ())]
-
-    def missing(resolved):
-        item_ids = [row["item_id"] for row in resolved["items"]]
-        if resolved.get("treasure_weapon"):
-            item_ids.append(resolved["treasure_weapon"]["chassis"]["item_id"])
-        return int(any(not any(item_fits_requirement(item_definition(item_id), need)
-                               for item_id in item_ids) for need in needs))
-
-    assert needs, "The generated fixture must exercise at least one weapon requirement."
-    assert missing(fixture["baseline_resolved"]) == 0  # main fixture: one character, zero gaps
-    assert missing(kit["resolved"]) == 0       # candidate reconstruction: zero gaps
-

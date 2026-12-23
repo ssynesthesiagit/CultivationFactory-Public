@@ -60,6 +60,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     if rule.get("attacks_have") in mode:
         qualifier = ' while it can see the source of its fear' if rule.get('roll_modes_require_source_visible') else ''
         lines.append(f"Its attack rolls have {mode[rule['attacks_have']]}{qualifier}")
+    if rule.get("attacks_beyond"):
+        lines.append(f"Its attacks at anyone more than {rule['attacks_beyond']['feet']} feet away have {mode[rule['attacks_beyond']['mode']]}")
     if rule.get("attacks_others_have") in mode:
         lines.append(f"Its attacks against anyone but its grappler have {mode[rule['attacks_others_have']]}")
     if rule.get("attacked_with") in mode:
@@ -79,6 +81,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     for ability, how in saves.items():
         if how in mode:
             lines.append(f"{mode[how]} on {_ability(ability)} saving throws")
+    if rule.get("saves_against_it") in mode:
+        lines.append(f"Saving throws against its techniques have {mode[rule['saves_against_it']]}")
     if rule.get("cant_hear"):
         lines.append("It can't hear: effects that need hearing don't reach it")
     if rule.get("ends_on_stand_up"):
@@ -93,6 +97,18 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It can't become Poisoned")
     if rule.get("no_cp_regain"):
         lines.append("It can't regain CP (Qi, Stamina, Resonance)")
+    if rule.get("cost_plus"):
+        plus = rule["cost_plus"]
+        lines.append({"next": "Its next technique costs", "first_each_turn": "The first technique it pays for each turn costs"}.get(
+            plus.get("only"), "Its techniques cost") + f" {abs(plus['amount'])} {'more' if plus['amount'] > 0 else 'fewer'} Cultivation Points")
+    if rule.get("cp_cap"):
+        cap = rule["cp_cap"]
+        lines.append(f"It can't spend more than {cap['most']} Cultivation Points " + ("in one turn" if cap.get("per") == "turn" else "on one technique")
+                     if cap["most"] else "It can't spend Cultivation Points")
+    if rule.get("no_regeneration"):
+        lines.append("It regains no Hit Points from regeneration")
+    if times := rule.get("healing_minus_source_pb"):
+        lines.append(f"It regains fewer Hit Points: {'twice ' if times == 2 else ''}the Proficiency Bonus of whoever caused this is taken off")
     if rule.get("no_cost_reduction"):
         lines.append("It can't reduce what its techniques cost")
     if rule.get("shield_useless"):
@@ -100,24 +116,50 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     if rule.get("cover"):
         lines.append("It has Half Cover (+2 to AC and Dexterity saving throws)" if rule["cover"] == 2
                      else "It has Three-Quarters Cover (+5 to AC and Dexterity saving throws)")
+    if rule.get("no_cp_spend"):
+        from .resource_labels import resource_name
+        pools = "CP" if rule["no_cp_spend"] is True else _listed([resource_name(pool) for pool in rule["no_cp_spend"]])
+        lines.append(f"It can't spend {pools}")
+    if rule.get("fall_damage_immune"):
+        lines.append("It takes no falling damage")
+    if rule.get("no_unseen_advantage"):
+        lines.append("Being unseen gives it no Advantage on attack rolls against whoever caused this or their allies")
+    if rule.get("step_extra_ft"):
+        lines.append(f"Every 5 feet it moves costs {rule['step_extra_ft']} extra feet")
+    if rule.get("searched_from_outside") in mode:
+        lines.append(f"Perception checks to find it from outside the area have {mode[rule['searched_from_outside']]}")
     if rule.get("no_dash"):
         lines.append("It can't benefit from the Dash action")
     if rule.get("escape_checks") in mode:
         lines.append(f"Its checks to escape a Grapple have {mode[rule['escape_checks']]}")
     if rule.get("no_bonus_actions"):
         lines.append("It can't take Bonus Actions")
+    if rule.get("ends_on_damage"):
+        lines.append("Any damage ends it")
+    if rule.get("one_act"):
+        lines.append("It can take an Action or a Bonus Action, not both")
+    if rule.get("searched_beyond"):
+        lines.append(f"{mode[rule['searched_beyond']['mode']]} on Perception checks to find it from {rule['searched_beyond']['feet']} feet or farther")
+    if rule.get("hide_inside"):
+        lines.append(f"It can Hide inside your {_listed(rule['hide_inside']).title()} even while seen")
+    if rule.get("unharmed_by"):
+        lines.append(f"Your {_listed(rule['unharmed_by']).title()} neither harms nor hinders it")
     if rule.get("muffles"):
         lines.append("Disadvantage to hear it; its heavy armor gives no Stealth Disadvantage")
     if rule.get("no_teleport"):
         lines.append("It can't teleport, and can't be teleported or summoned")
     if "target_within_ft" in rule:
-        lines.append(f"It can harm only creatures within {rule['target_within_ft']} feet of it")
+        lines.append(f"It can affect only creatures within {rule['target_within_ft']} feet of it")
     if rule.get("flight_disabled"):
         lines.append("It can't fly" + (" unless it can hover" if rule.get("flight_disabled_unless_hover") else ""))
     if rule.get("teleport_save"):
         lines.append(f"It can't teleport without passing a {_ability(rule['teleport_save']['ability'])} save")
+    if rule.get("holds_fast"):
+        lines.append("It can't be pushed or pulled by anyone whose save DC isn't higher than that of whoever anchored it")
     if rule.get("no_willing_teleport") and not rule.get("no_teleport"):
         lines.append("It can't teleport willingly, but can be teleported against its will")
+    if feet := rule.get("forced_movement_ft"):
+        lines.append(f"Pushes and pulls move it {abs(feet)} feet {'farther' if feet > 0 else 'less'}")
     if rule.get("no_cp_reactions"):
         lines.append("It can't spend CP on Reactions, Counter effects or defensive Aspect effects")
     for skill, how in (rule.get("check_mode") or {}).items():
@@ -131,12 +173,16 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"{mode[rule['save_against']['mode']]} on saving throws against the abilities of whoever caused this")
     if rule.get("healing_halved"):
         lines.append("Hit Points it regains are halved")
+    if rule.get("healing_to_half"):
+        lines.append("It can't regain Hit Points above half its maximum")
     if rule.get("no_disengage"):
         lines.append("It can't take the Disengage action")
     if rule.get("no_invisible"):
         lines.append("It can't turn Invisible")
     if {"visual_concealment", "sound_reliance"} <= set(rule.get("hiding_denied") or ()):
         lines.append("It can't Hide")
+    if rule.get("no_hide_near_source_ft"):
+        lines.append(f"It can't Hide within {rule['no_hide_near_source_ft']} feet of whoever caused this without Total Cover")
     if rule.get("immunity_as_resistance"):
         lines.append("Its damage Immunities count as Resistance")
     if rule.get("no_advantage_against_source"):
@@ -379,7 +425,8 @@ def speed(engine: Any, actor: Any) -> int:
 
 
 def ac(engine: Any, target: Any) -> int:
-    return sum(int((condition.data or {}).get("ac") or 0) for _, condition in _held(target))
+    """Armor Class from what the creature is under: an affliction's parts, or a state of its own that gives some."""
+    return sum(int((condition.data or {}).get("ac") or 0) for condition in target.conditions.values())
 
 
 def periodic(engine: Any, actor: Any) -> None:

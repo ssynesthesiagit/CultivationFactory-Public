@@ -1,5 +1,5 @@
 {
- "note": "Abilities that need their user's own voice (a roar, kiai, shout, chant, song, spoken command or Verbal component): a Silenced creature cannot use them (combat/speech.py). record id -> {name, options (only these options need it)}. Owner-editable. (Sound and Music abilities can be performed without a voice, so they are not listed).",
+ "note": "Abilities that need their user's own voice (a roar, kiai, shout, chant, song, spoken command or Verbal component): a Silenced creature cannot use them (combat/speech.py). record id -> {name, options (only these options need it)}. Owner-editable. (Sound and Music abilities that are not a shout or scream can be performed without a voice, so they are not listed).",
  "needs_voice": {
   "tianxia.talent.air.breath_of_no_distance_world_wind_road_utility#breath_of_no_distance": {
    "name": "Breath of No Distance"
@@ -75,6 +75,15 @@
   },
   "TAL_QIWEAVING_RETURN_THE_TEN_THOUSAND_CURRENTS_TO_ONE_BREATH": {
    "name": "Return the Ten Thousand Currents to One Breath"
+  },
+  "tianxia.talent.sound.thundering_voice_action_15_ft_cone_1_cp": {
+   "name": "Thundering Voice"
+  },
+  "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#name_striking_tone": {
+   "name": "Name-Striking Tone"
+  },
+  "tianxia.talent.sound.sovereign_sound_cataclysms#world_splitting_scream": {
+   "name": "World-Splitting Scream"
   }
  }
 }

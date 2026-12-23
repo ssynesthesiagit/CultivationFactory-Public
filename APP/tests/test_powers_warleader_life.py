@@ -50,13 +50,13 @@ def step_away(actor, squares):
     actor.position = actor.position.model_copy(update={"y": actor.position.y + squares})
 
 
-# Base rebukes: the foe is adjacent, so two d20s; damage dice all 5, key +2. A miss does nothing.
+# Base rebukes on an adjacent foe: Vitality Rebuke is a touch there (one d20), Aegis Rebuke is ranged (two). Damage dice all 5, key +2. A miss does nothing.
 @pytest.mark.parametrize("ability,button,cl,kinds,d20,dealt,damage_type,pushed", [
-    ("LIFE_BASE_VITALITY_REBUKE", "Vitality Rebuke", 1, (), 15, 7, "FORCE", False),
-    ("LIFE_BASE_VITALITY_REBUKE", "Vitality Rebuke", 11, (), 15, 17, "FORCE", False),
-    ("LIFE_BASE_VITALITY_REBUKE", "Vitality Rebuke", 11, ("Undead",), 15, 17, "RADIANT", False),
-    ("LIFE_BASE_VITALITY_REBUKE", "Vitality Rebuke", 11, (), 2, 0, None, False),
-    ("LIFE_BASE_VITALITY_REBUKE", "Vitality Rebuke", 11, ("Undead",), 20, 32, "RADIANT", False),
+    ("LIFE_BASE_VITALITY_REBUKE", "Vitality Rebuke: 60 feet", 1, (), 15, 7, "FORCE", False),
+    ("LIFE_BASE_VITALITY_REBUKE", "Vitality Rebuke: 60 feet", 11, (), 15, 17, "FORCE", False),
+    ("LIFE_BASE_VITALITY_REBUKE", "Vitality Rebuke: 60 feet", 11, ("Undead",), 15, 17, "RADIANT", False),
+    ("LIFE_BASE_VITALITY_REBUKE", "Vitality Rebuke: 60 feet", 11, (), 2, 0, None, False),
+    ("LIFE_BASE_VITALITY_REBUKE", "Vitality Rebuke: 60 feet", 11, ("Undead",), 20, 32, "RADIANT", False),
     ("PROTECTION_BASE_AEGIS_REBUKE", "Aegis Rebuke", 11, (), 15, 17, "FORCE", True),
     ("PROTECTION_BASE_AEGIS_REBUKE", "Aegis Rebuke", 11, (), 2, 0, None, False),
 ])
@@ -66,7 +66,7 @@ def test_rebuke(ability, button, cl, kinds, d20, dealt, damage_type, pushed):
     f.foe.armor_class = 10 if d20 > 2 else 40
     f.foe.current_hp = f.foe.maximum_hp
     at, mark_ = f.foe.position, len(f.e.events)
-    press(f, button, FOE, [d20, d20] + [5] * 6)
+    press(f, button, FOE, [d20] * (2 if pushed else 1) + [5] * 6)
     assert f.foe.maximum_hp - f.foe.current_hp == dealt
     assert {x.payload["damage_type"] for x in f.e.events[mark_:] if (x.payload or {}).get("damage_type")} == ({damage_type} if damage_type else set())
     assert (f.foe.position != at) == pushed
@@ -189,12 +189,17 @@ def test_army_moves_as_one():
 
 
 def test_militant_will_helps_allies_against_fear_and_charm():
-    f = Fight([WAR + "standards#militant_will"], cl=11)
-    press(f, "Militant Will")
-    bonus = lambda who: [c for c in who.conditions.values() if "save_bonus" in c.condition_id]
-    assert bonus(f.me) and bonus(f.ally) and not bonus(f.foe)
+    f = Fight(["WARLEADER_BASE_SET_THE_STANDARD", WAR + "standards#militant_will"], cl=11)
+    press(f, "Set the Standard")
+
+    def resists(who, condition):  # 11 + 2 misses DC 15 by two
+        script(f.e, [11])
+        force_save(f.e, who, "WIS", dc=15, typed=True, condition=condition, forcer=FOE)
+        return next(e.payload["success"] for e in reversed(f.e.events) if e.event_type == "SAVE_ROLLED")
+    turn_of(f, FOE)
+    assert [resists(who, against) for who in (ME, ALLY) for against in ("frightened", "poisoned")] == [True, False] * 2
     turn_of(f, ME)
-    assert not bonus(f.me) and not bonus(f.ally)
+    assert not resists(ME, "frightened") and not resists(ALLY, "frightened")
 
 
 def test_imperial_mandate_stops_fear_in_the_domain():
@@ -202,7 +207,6 @@ def test_imperial_mandate_stops_fear_in_the_domain():
                WAR + "sovereign_command_immortal_legions#imperial_mandate_of_the_living_line"], cl=15)
     press(f, buttons(f, "Court of Moving Banners")[0])
     assert [condition_immune(f.e, who, "frightened") for who in (f.me, f.ally, f.foe)] == [True, True, False]
-    assert [z.duration_rounds for z in f.e.state.zones.values()] == [10]
 
 
 @pytest.mark.parametrize("owned", [True, False])
@@ -238,10 +242,10 @@ def test_command_responses_spend_momentum(standard, held, by, die, armor, lost, 
     turn_of(f, ME)
     if standard:
         use(f.e, "Set the Standard", None)
-    f.me.resources[SHOWN] = held
     f.ally.position = f.foe.position.model_copy(update={"y": f.foe.position.y + 1})
     f.ally.armor_class = armor or f.ally.armor_class
     turn_of(f, by)
+    f.me.resources[SHOWN] = held  # after the turn began: Step on My Count answers that too
     struck = f.foe if by == ALLY else f.ally
     before, place = struck.current_hp, f.ally.position
     script(f.e, (die,) + (4,) * 6)

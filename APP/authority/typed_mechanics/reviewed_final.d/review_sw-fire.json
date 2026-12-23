@@ -108,7 +108,28 @@
      "origin": "model_v2"
     }
    ],
-   "options": null,
+   "options": [
+    {
+     "label": "Lingering Conflagration",
+     "activation": {
+      "economy": "free_action"
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "linger_area",
+       "record": "FIRE_BASE_CONFLAGRATION"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -250,7 +271,6 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29",
          "origin": "model_v2",
          "dice_by_cl": [
           [
@@ -296,15 +316,13 @@
          "distance_ft": 5,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29",
          "origin": "model_options",
          "direction": "away"
         },
         {
          "type": "condition",
          "condition": "burning",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29"
+         "applies_to": "target"
         }
        ],
        "on_miss": []
@@ -340,7 +358,6 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29",
          "origin": "model_v2",
          "dice_by_cl": [
           [
@@ -393,14 +410,12 @@
          "distance_ft": 5,
          "on": "",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29",
          "origin": "model_options"
         },
         {
          "type": "condition",
          "condition": "burning",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29"
+         "applies_to": "target"
         }
        ],
        "on_miss": []
@@ -436,7 +451,6 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29",
          "origin": "model_v2",
          "dice_by_cl": [
           [
@@ -482,8 +496,7 @@
         {
          "type": "condition",
          "condition": "burning",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29"
+         "applies_to": "target"
         }
        ],
        "on_miss": []
@@ -519,7 +532,6 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29",
          "origin": "model_v2",
          "dice_by_cl": [
           [
@@ -556,10 +568,6 @@
         },
         {
          "type": "if_target_state",
-         "conditions": [
-          "burning",
-          "kindled"
-         ],
          "effects": [
           {
            "type": "extra_damage",
@@ -567,15 +575,18 @@
            "formula": "pb",
            "damage_types": [
             "fire"
-           ]
+           ],
+           "on_hit_bonus": null
           }
+         ],
+         "states": [
+          "kindled"
          ]
         },
         {
          "type": "condition",
          "condition": "burning",
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:29"
+         "applies_to": "target"
         }
        ],
        "on_miss": []
@@ -605,6 +616,12 @@
       "damage_types": [
        "fire"
       ]
+     },
+     {
+      "type": "hp_cost",
+      "formula": "pb",
+      "overheat": true,
+      "lands": "use"
      }
     ]
    },
@@ -886,8 +903,18 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:118",
        "origin": "model_v2"
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "fire"
+       ],
+       "modifier_once": "scorching_ray_art",
+       "modifier_once_period": "turn",
+       "on_hit_bonus": null
       }
      ],
      "on_miss": [],
@@ -922,14 +949,32 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:118",
        "origin": "model_v2"
       }
      ]
     }
    ],
-   "options": null,
-   "modifier": null,
+   "options": [],
+   "modifier": {
+    "source": "model_v2",
+    "targets": [
+     "Scorching Ray Art"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "extra_cp": 1,
+    "name": "Overheat",
+    "extra_attacks": 1,
+    "effects": [
+     {
+      "type": "hp_cost",
+      "formula": "pb",
+      "overheat": true,
+      "lands": "use"
+     }
+    ]
+   },
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1013,6 +1058,16 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
+     },
+     "rule": {
+      "burn": {
+       "dice": {
+        "count": 2,
+        "sides": 6
+       }
+      },
+      "overheat": "none",
+      "suppress_hide": true
      }
     },
     {
@@ -1024,69 +1079,10 @@
       "kind": "minutes",
       "amount": 1
      }
-    },
-    {
-     "type": "on_event",
-     "event": "own_hit",
-     "by": "self",
-     "while": "fire_sovereign_form",
-     "of": [
-      "FIRE_BASE_IGNITE"
-     ],
-     "effects": [
-      {
-       "type": "rolled_burn",
-       "name": "Sovereign Burn",
-       "applies_to": "target",
-       "dice": {
-        "count": 2,
-        "sides": 6
-       },
-       "damage_type": "fire",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      }
-     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Ignite"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "damage_modifier",
-      "applies_to": "target",
-      "dice": {
-       "count": 6,
-       "count_formula": null,
-       "sides": 12,
-       "bonus": null,
-       "bonus_formula": null
-      },
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [
-       "fire"
-      ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "one_minute",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:201",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -1111,7 +1107,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1230,8 +1226,13 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:69",
        "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "applies_to": "attacker",
+       "condition": "kindled",
+       "duration": "until_start_of_your_next_turn"
       }
      ]
     }
@@ -1366,7 +1367,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:127",
      "origin": "model_v2"
     },
     {
@@ -1395,7 +1395,6 @@
        "condition": "none",
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:127",
        "origin": "model_v2",
        "dice_by_cl": [
         [
@@ -1411,6 +1410,12 @@
          8
         ]
        ]
+      },
+      {
+       "type": "condition",
+       "condition": "kindled",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
       }
      ]
     },
@@ -1426,7 +1431,6 @@
      "distance_ft": 0,
      "on": "saving throws against extreme cold",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:127",
      "origin": "model_v2"
     }
    ],
@@ -1460,7 +1464,7 @@
     "concentration": true
    },
    "text_sha256": "2c6dece361118355a51cb557c95fc7532a6f5642c3d36fc03c85a965a0054d98",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fire.combustive_step": {
    "text_sha256": "aa71e20896a893719eb4723cba160533a7010679a3a203050085c5dfd6f6415a",
@@ -1498,38 +1502,7 @@
     }
    ],
    "options": null,
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "fire"
-      ],
-      "distance_ft": 0,
-      "duration": "until_end_of_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:80",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Ignite"
-    ],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -1729,7 +1702,26 @@
   },
   "tianxia.talent.fire.searing_brand_ignite_augment": {
    "text_sha256": "141a858426746d78827c879ea23ef9a6687eddb9030717a366c8e3ebfc3530d3",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "by": "enemy",
+     "on": "enemy",
+     "condition": "burning",
+     "mark": "Searing Brand",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "fire"
+       ]
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -1746,28 +1738,39 @@
     "extra_cp": 1,
     "effects": [
      {
-      "type": "rolled_burn",
-      "name": "Searing Brand",
+      "type": "condition",
+      "condition": "burning",
       "applies_to": "target",
-      "dice": {
+      "burn_dice": {
        "count": 1,
        "sides": 6
       },
-      "damage_type": "fire",
-      "duration": "until_start_of_your_next_turn",
       "max_cl": 9
      },
      {
-      "type": "rolled_burn",
-      "name": "Searing Brand",
+      "type": "condition",
+      "condition": "burning",
       "applies_to": "target",
-      "dice": {
+      "burn_dice": {
        "count": 2,
        "sides": 6
       },
-      "damage_type": "fire",
-      "duration": "until_start_of_your_next_turn",
       "min_cl": 10
+     },
+     {
+      "type": "exposed",
+      "applies_to": "target",
+      "benefits": "invisible",
+      "against": "you",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "mark",
+      "mark": "Searing Brand",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
      }
     ]
    },
@@ -1779,14 +1782,7 @@
    },
    "range": null,
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "+1 CP"
-     }
-    ]
-   ],
+   "cost": null,
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -1794,49 +1790,135 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fire.white_hot_focus_overheat_talent": {
    "text_sha256": "85ebbd713a341d6d0e2b6a7100945d0f9c5d2fc2b42ba1b4e5b9a50e5fd97198",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.fire"
+     ],
+     "while": "white_hot_focus",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "formula": "pb",
+       "overheat": true
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.white_hot_focus"
+      }
+     ]
+    }
+   ],
    "options": [
     {
+     "label": "Advantage on one attack",
      "effects": [
       {
        "type": "state",
-       "name": "white_hot_focus_attack",
+       "name": "white_hot_focus",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
        "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:134"
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       }
       }
      ]
     },
     {
+     "label": "One target has Disadvantage on its save",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "any_creature"
+     },
      "effects": [
       {
        "type": "state",
-       "name": "white_hot_focus_resistance",
+       "name": "white_hot_focus",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
        "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:134"
+       "expires_on": "END_OF_CURRENT_TURN",
+       "roll_target": {
+        "kind": "save",
+        "next": true
+       }
       }
      ]
     },
     {
+     "label": "More damage on one Fire damage roll",
      "effects": [
       {
        "type": "state",
-       "name": "white_hot_focus_save_disadvantage",
+       "name": "white_hot_focus",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "2*key",
+       "damage_types": [
+        "fire"
+       ],
        "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:134"
+       "deferred": true,
+       "on_hit_bonus": {
+        "clause": " with fire damage",
+        "limit": "next",
+        "trigger": "damage",
+        "bound": false,
+        "named": false,
+        "attach_to_attack": false
+       }
       }
      ]
     },
     {
+     "label": "Ignore one target's Fire Resistance",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "any_creature"
+     },
      "effects": [
       {
        "type": "state",
-       "name": "white_hot_focus_damage",
-       "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:134"
+       "name": "white_hot_focus",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "target_resistance_ignored",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "attacker_scope": "chooser",
+       "expires_on": "END_OF_CURRENT_TURN"
       }
      ]
     }
@@ -1860,6 +1942,10 @@
     "amount": null,
     "concentration": false,
     "kind": "until_end_of_turn"
+   },
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
    }
   },
   "tianxia.talent.flowers.blossom_of_the_final_breath_life_and_death_garden_miracle": {
@@ -1902,6 +1988,15 @@
       "feet": 90
      },
      "effects": [
+      {
+       "type": "ignore_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "poison",
+        "necrotic"
+       ],
+       "immunity_as_resistance": true
+      },
       {
        "type": "save",
        "applies_to": "target",
@@ -1979,7 +2074,22 @@
      },
      "area": {
       "shape": "sphere",
-      "size_ft": 60
+      "size_ft": 60,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "32c8c64b999b8fd7878c8130b3a00a1b38d5b55963186d2dddd02f39176809ac": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": true,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
      },
      "effects": [
       {
@@ -2074,7 +2184,7 @@
    },
    "target": null,
    "prerequisite": "CL 17+, Garden of Infinite Blossoms, hidden floral scripture",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_FLOWING_RIVER_SOFT_CAPTURE": {
    "text_sha256": "25e1c9cf0c7403e46ec9000b6089ef2e8b41586b2c406fe934347ce2a957442c",
@@ -2137,7 +2247,11 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL",
+   "tags": [
+    "Response"
+   ]
   }
  }
 }

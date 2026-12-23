@@ -13,6 +13,13 @@
    ],
    "effects": [
     {
+     "type": "reaction_move",
+     "applies_to": "self",
+     "direction": "toward",
+     "distance_ft": "speed",
+     "no_opportunity_attacks": true
+    },
+    {
      "attack_kind": "cultivation_melee",
      "count": 1,
      "on_hit": [
@@ -25,7 +32,6 @@
        ],
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1814",
        "flat": 0,
        "formula": "pb",
        "on": "",
@@ -50,7 +56,6 @@
            "direction": "away",
            "distance_ft": 10,
            "duration": "instant",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1814",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -69,7 +74,6 @@
            "damage_types": [],
            "distance_ft": 0,
            "duration": "instant",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1814",
            "flat": 0,
            "formula": "none",
            "on": "",

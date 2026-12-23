@@ -3,7 +3,118 @@
  "mechanics": {
   "tianxia.subpath.body.thousand_fold_steel_body.feature.quench_the_impact": {
    "text_sha256": "0690a9d4094fd1e6687834f5337d4ed5ba32ee74b21053e8056c4f2e4046ae51",
-   "options": null,
+   "options": [
+    {
+     "label": "Edge Quench",
+     "effects": [
+      {
+       "type": "state",
+       "name": "edge_form",
+       "label": "Edge Form",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "ends": [
+        "spine_form",
+        "reed_form"
+       ]
+      },
+      {
+       "type": "state",
+       "name": "edge_quench",
+       "label": "Edge Quench",
+       "applies_to": "self",
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "on_event",
+       "event": "own_hit",
+       "by": "self",
+       "once_group": "edge_quench",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "slashing",
+          "force"
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.edge_quench"
+        }
+       ],
+       "melee": true,
+       "while": "edge_quench",
+       "limit": "once_per_turn"
+      }
+     ]
+    },
+    {
+     "label": "Spine Quench",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "state",
+       "name": "spine_form",
+       "label": "Spine Form",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "ends": [
+        "edge_form",
+        "reed_form"
+       ],
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "prone"
+         ],
+         "abilities": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Reed Quench",
+     "effects": [
+      {
+       "type": "state",
+       "name": "reed_form",
+       "label": "Reed Form",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "ends": [
+        "edge_form",
+        "spine_form"
+       ],
+       "rule": {
+        "escape_checks": "ADVANTAGE"
+       }
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 15,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
    "cost": [
     [
      {
@@ -12,20 +123,16 @@
      }
     ]
    ],
-   "use_limit": null,
-   "effects": [
-    {
-     "type": "path_passive",
-     "kind": "steel",
-     "role": "quench",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2818"
-    }
-   ],
+   "use_limit": "once_per_round",
+   "effects": [],
    "activation": {
     "economy": "reaction",
-    "trigger": null,
+    "trigger": "You take damage.",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
    },
    "modifier": null,
    "duration": {

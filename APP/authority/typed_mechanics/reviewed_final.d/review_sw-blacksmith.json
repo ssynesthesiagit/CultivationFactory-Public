@@ -7,25 +7,47 @@
     {
      "type": "mark",
      "mark": "Forge Mark",
-     "applies_to": "self",
+     "applies_to": "target",
      "stacking": "PB",
      "duration": {
       "kind": "minutes",
       "amount": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:42",
-     "origin": "structure"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Forge Mark",
+       "applies_to": "self",
+       "stacking": "PB",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ],
+     "by": "self",
+     "of": [
+      "weapon",
+      "unarmed",
+      "BLACKSMITH_BASE_FORGE_STRIKE"
+     ],
+     "limit": "once_per_turn"
     }
    ],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "source": "printed",
+    "trigger": null,
+    "modifies": null
    },
    "range": {
-    "feet": 5,
-    "kind": "touch"
+    "kind": "touch",
+    "feet": 5
    },
    "cost": [],
    "duration": {
@@ -34,42 +56,46 @@
     "kind": "instant"
    },
    "target": {
-    "text": "Your current workpiece"
-   }
+    "kind": "any_creature"
+   },
+   "automation_coverage": "FULL"
   },
   "BLACKSMITH_BASE_SET_THE_WORKPIECE": {
    "text_sha256": "b29e105c9177a1e3d4a518dbe06a043ae3a9a2b04839f89e47f6ddc1468e4ed2",
    "effects": [
     {
-     "roll_target": {
-      "kind": null,
-      "inside": {
-       "exclude": true
-      }
-     },
      "type": "advantage",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
      "on": "checks to repair, fit, or inspect it",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:41",
-     "origin": "model_v2"
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Smith's Tools"
+      ]
+     },
+     "duration": "one_minute"
+    },
+    {
+     "type": "mark",
+     "mark": "Forge Mark",
+     "applies_to": "target",
+     "stacking": "PB",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     }
    ],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "source": "printed",
+    "trigger": null,
+    "modifies": null
    },
    "range": {
-    "feet": 5,
-    "kind": "touch"
+    "kind": "touch",
+    "feet": 5
    },
    "cost": [],
    "duration": {
@@ -78,56 +104,135 @@
     "kind": "minutes"
    },
    "target": {
-    "text": "One legal workpiece"
-   }
+    "kind": "any_creature"
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.blacksmith.furnace_court_of_the_thousandfold_temper_domain": {
    "text_sha256": "54f91dc56bcb8afa72a50c549e54a9ba358434ca681119efe12a20c35731190f",
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "creatures_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 30,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:125",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "zone"
+     "type": "state",
+     "name": "furnace_court",
+     "label": "Furnace Court",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
     },
     {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "deferred": true,
-     "distance_ft": 0,
-     "duration": "one_round",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:125",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model_v2",
-     "type": "damage_modifier"
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "distance_ft": 30,
+     "duration": "one_minute",
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "if_marked",
+         "mark": "Forge Mark",
+         "applies_to": "target",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "damage_types": [
+              "fire",
+              "force"
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "furnace_court",
+       "who": "ally",
+       "is": "marked",
+       "name": "Furnace Court: marked arms",
+       "rule": {
+        "rolls": [
+         {
+          "roll": "damage",
+          "amount": "1d8",
+          "scope": {
+           "weapon": true
+          },
+          "once_per_turn": "furnace_court"
+         }
+        ],
+        "damage_resistance_rules": [
+         {
+          "kind": "reduction",
+          "amount": "pb",
+          "damage_types": [
+           "BLUDGEONING",
+           "PIERCING",
+           "SLASHING",
+           "FIRE"
+          ],
+          "once_per_round": true
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 2,
+       "who": "any",
+       "in_my_zone": true,
+       "sight": false,
+       "prefer": "all",
+       "range_ft": 30,
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Forge Mark",
+         "applies_to": "target",
+         "stacking": "PB",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "while": "furnace_court"
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "once_per_round",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Hammer the Mark"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -168,7 +273,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.blacksmith.incarnation_of_the_living_forge_craft_engine_apex": {
    "text_sha256": "fd177831e901d835bcb7fbb0f7cde29e66456698f41171f1798ff89d41cfe5c6",
@@ -176,24 +282,19 @@
     {
      "type": "immunity",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
      "damage_types": [
       "fire"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "origin": "model_v2",
      "conditions": [
-      "forced_movement"
-     ]
+      "forced_movement",
+      "prone"
+     ],
+     "duration": "one_minute"
     },
     {
      "type": "state",
      "name": "incarnation_of_the_living_forge",
+     "label": "Incarnation of the Living Forge",
      "applies_to": "self",
      "duration": {
       "kind": "minutes",
@@ -205,9 +306,8 @@
         "Set Edge",
         "Temper the Tool",
         "Fit Armor",
-        "Hammer the Mark",
-        "Expose the Flaw",
-        "Set the Workpiece"
+        "Close the Crack",
+        "Expose the Flaw"
        ],
        "once": "turn"
       }
@@ -236,15 +336,65 @@
      }
     },
     {
-     "type": "immunity",
-     "applies_to": "self",
-     "conditions": [
-      "prone"
-     ],
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     }
+     "type": "extra_targets",
+     "count": 5,
+     "who": "ally",
+     "range_ft": 60,
+     "sight": false,
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Workpiece",
+       "count": 1,
+       "options": [
+        {
+         "label": "Weapon: +2 and 2d6",
+         "effects": [
+          {
+           "type": "chosen_weapon",
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "roll": "attack",
+             "amount": 2,
+             "consume": "until_expiry",
+             "duration": "one_minute"
+            },
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "roll": "damage",
+             "amount": 2,
+             "consume": "until_expiry",
+             "duration": "one_minute"
+            },
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "roll": "damage",
+             "amount": "2d6",
+             "consume": "until_expiry",
+             "duration": "one_minute"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Armor: +2 AC",
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "target",
+           "flat": 2,
+           "duration": "one_minute"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -269,7 +419,7 @@
     "kind": "minutes"
    },
    "name": "Incarnation of the Living Forge *(Craft Engine Apex — Grounded Master)*",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -290,8 +440,10 @@
         "type": "mark",
         "mark": "Forge Mark",
         "applies_to": "target",
+        "stacking": "PB",
         "duration": {
-         "kind": "until_removed"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ]
@@ -479,7 +631,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "name": "Blood Emperor Incarnation *(Vital-Tide Apex — Blood-Step)*",
    "upgrades": [
     {
@@ -568,7 +720,8 @@
       {
        "type": "teleport",
        "applies_to": "self",
-       "distance_ft": 60
+       "distance_ft": 60,
+       "where": "next_to:bloodied"
       }
      ]
     }
@@ -587,7 +740,6 @@
       "flight_hover": 1,
       "label": "Scarlet Mist Form: Fly Speed 40 feet and Hover while Concentrating, up to 1 minute"
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:118",
      "origin": "model_v2"
     },
     {
@@ -605,7 +757,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:118",
      "origin": "model_v2"
     },
     {
@@ -625,21 +776,19 @@
      "distance_ft": 0,
      "on": "checks made to escape Grappled or Restrained",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:118",
      "origin": "model_v2"
     },
     {
      "type": "state",
      "name": "scarlet_mist_form",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:118"
+     "effect_kind": "transformation"
     },
     {
      "type": "creature_passage",
      "applies_to": "self",
      "duration": "concentration",
-     "no_oa": false,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:118"
+     "no_oa": false
     }
    ],
    "activation": {
@@ -661,7 +810,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.blood.crimson_wave": {
    "area": {
@@ -698,7 +848,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:74",
        "origin": "model_v2",
        "dice_by_cl": [
         [
@@ -720,6 +869,14 @@
          6
         ]
        ]
+      },
+      {
+       "type": "mark",
+       "mark": "Blood Thread",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
       }
      ],
      "on_success": [
@@ -737,7 +894,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:74",
        "origin": "model_v2"
       }
      ],
@@ -772,14 +928,11 @@
     {
      "type": "hold_at_1hp",
      "applies_to": "self",
-     "keep": "5*cl",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:146"
+     "keep": 1
     },
     {
      "type": "condition",
      "condition": "incapacitated",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:146",
-     "origin": "parser",
      "applies_to": "self",
      "duration": "until_start_of_next_turn"
     },
@@ -799,15 +952,47 @@
       "slashing",
       "thunder"
      ],
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:146"
+     "duration": "until_start_of_next_turn"
     },
     {
-     "type": "gain_resource",
+     "type": "state",
+     "name": "blood_cocoon",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "double_pb",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:146"
+     "duration": "until_start_of_next_turn",
+     "label": "Blood Cocoon",
+     "on_expire": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "5*cl"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "formula": "double_pb"
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "hostile",
+       "range_ft": 5,
+       "exclude_self": true,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "necrotic"
+         ],
+         "dice": {
+          "count": 6,
+          "sides": 8
+         }
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -845,7 +1030,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.blood.rivers_run_red": {
    "text_sha256": "f4762d98b248c0c354a632644bccac6f947ca13184d73c4acce1c1ad5ca0b9df",
@@ -861,7 +1046,6 @@
      "distance_ft": 30,
      "on": "",
      "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:138",
      "origin": "sw-blacksmith-review",
      "triggers": [
       {
@@ -869,11 +1053,11 @@
         "enter",
         "start"
        ],
-       "who": "any",
+       "who": "hostile",
        "effects": [
         {
          "type": "save",
-         "applies_to": "creatures_in_area",
+         "applies_to": "enemies_in_area",
          "ability": "con",
          "dc": "technique_save_dc",
          "on_fail": [
@@ -898,7 +1082,6 @@
            "distance_ft": 0,
            "on": "",
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:138",
            "origin": "model_v2"
           },
           {
@@ -912,39 +1095,26 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:138",
            "origin": "model_v2",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
+          },
+          {
+           "type": "mark",
+           "mark": "Blood Thread",
+           "applies_to": "target",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 10,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "necrotic",
-            "piercing"
-           ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:138",
-           "origin": "model_v2"
+           "applies_to": "target"
           }
          ],
-         "origin": "model_v2",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:138"
+         "origin": "model_v2"
         }
        ]
       }
@@ -996,86 +1166,119 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_BRUTE_HEAVEN_CRASHING_THROW": {
    "text_sha256": "64bb9442443126307c8bfe586c1c811ed858296972e1edae345f1ed5f0ae9fa2",
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
+     "type": "contest_against",
+     "applies_to": "target",
+     "harmful": true,
+     "actor_check": {
+      "kind": "check",
+      "ability": "STR",
+      "skill": "Athletics",
+      "label": "Strength (Athletics)"
+     },
+     "target_check": {
+      "options": [
+       {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Acrobatics",
+        "label": "Dexterity (Acrobatics)"
+       }
+      ]
+     },
+     "on_success": [
       {
-       "type": "forced_movement",
+       "type": "directed_forced_movement",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
        "distance_ft": 60,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:122",
-       "origin": "model_v2"
+       "optional_distance_ft": true
       },
       {
        "type": "save",
+       "applies_to": "target",
        "ability": "dex",
        "dc": "technique_save_dc",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:122",
        "on_fail": [
         {
          "type": "damage",
+         "applies_to": "target",
          "dice": {
           "count": 15,
-          "count_formula": null,
-          "sides": 10,
-          "bonus": null,
-          "bonus_formula": null
+          "sides": 10
          },
          "damage_types": [
           "bludgeoning",
           "force"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:122",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "origin": "sw-blacksmith-review"
+         ]
         },
         {
          "type": "condition",
          "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "prone",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:122",
-         "origin": "model_v2"
+         "condition": "prone"
         }
        ],
        "on_success": [
         {
          "type": "half_damage",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:122",
-         "origin": "sw-blacksmith-review"
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "hostile",
+       "exclude_first": true,
+       "range_ft": 80,
+       "within_ft_of_first": 15,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 15,
+            "sides": 10
+           },
+           "damage_types": [
+            "bludgeoning",
+            "force"
+           ]
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
         }
        ]
       }
      ],
-     "on_miss": [],
-     "origin": "model_v2"
+     "on_fail": []
     }
    ],
    "activation": {
@@ -1098,7 +1301,12 @@
     "concentration": false,
     "kind": "instant"
    },
-   "prerequisite": "Mountain-Swing Throw, CL 15+"
+   "prerequisite": "Mountain-Swing Throw, CL 15+",
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "reach",
+    "feet": 5
+   }
   },
   "TAL_BRUTE_THE_HAND_THAT_REPOSITIONED_HEAVEN": {
    "text_sha256": "5ff98a2b77d7dc9f840410f3e9036c798bf185cb4d126808ac89e5d4fac6f3f9",
@@ -1116,7 +1324,6 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:145",
      "origin": "reviewed",
      "on_fail": [
       {
@@ -1140,22 +1347,27 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:145",
        "origin": "reviewed"
       },
       {
-       "type": "forced_movement",
+       "type": "directed_forced_movement",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
        "distance_ft": 100,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:145",
-       "origin": "reviewed"
+       "optional_distance_ft": true,
+       "on_collision": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 10
+         },
+         "damage_types": [
+          "force",
+          "bludgeoning"
+         ]
+        }
+       ]
       },
       {
        "type": "condition",
@@ -1168,7 +1380,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_end_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:145",
        "origin": "reviewed"
       }
      ],
@@ -1194,7 +1405,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:145",
        "origin": "reviewed"
       },
       {
@@ -1208,27 +1418,12 @@
        "distance_ft": 30,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:145",
        "origin": "reviewed"
       }
      ]
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "martial_focus": true,
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Brutal Shove"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1252,7 +1447,9 @@
     "concentration": false,
     "kind": "instant"
    },
-   "prerequisite": "CL 17+, Court of the Moving Mountain, mountain-moving scripture"
+   "prerequisite": "CL 17+, Court of the Moving Mountain, mountain-moving scripture",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "area": null
   },
   "tianxia.talent.brute.court_of_the_moving_mountain_martial_domain": {
    "text_sha256": "61a0e8865fa3881d98c90cfcf524f1552d31ee8f183f7077a040e6aa5ec6cd17",
@@ -1278,59 +1475,72 @@
      "distance_ft": 0,
      "on": "Strength (Athletics) checks",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:95",
      "origin": "model_v2"
-    },
-    {
-     "type": "forced_movement",
-     "applies_to": "target",
-     "flat": 10,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:95",
-     "origin": "model_v2",
-     "deferred": true
     },
     {
      "type": "state",
      "name": "court_of_the_moving_mountain",
+     "label": "Court of the Moving Mountain",
      "applies_to": "self",
-     "duration": "one_minute",
-     "ends_if_incapacitated": true,
-     "label": "Court of the Moving Mountain: forced movement 10 ft shorter, all forced movement +10 ft, +2d6 to Brutal Shove and Hammer collisions",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:95"
+     "duration": "one_minute"
     },
     {
      "type": "condition",
-     "condition": "brute_court_grapple_size",
+     "condition": "court_of_the_moving_mountain_body",
      "applies_to": "self",
+     "duration": "one_minute",
      "condition_data": {
-      "brute_grapple_steps": 1,
-      "label": "Court of the Moving Mountain: counts 1 size larger for Grapple while this ability lasts",
-      "brute_grapple_resist_steps": 1
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:95"
+      "label": "Court of the Moving Mountain: one size larger, moved 10 feet less, ignores difficult terrain",
+      "rule": {
+       "ignore_difficult": true
+      },
+      "passive_traits": [
+       {
+        "kind": "forced_movement_reduction",
+        "distance_ft": 10
+       },
+       {
+        "kind": "effective_size",
+        "steps": 1,
+        "roles": [
+         "act",
+         "resist"
+        ],
+        "purposes": [
+         "shove",
+         "brutal_shove",
+         "grapple",
+         "overrun"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "check_won",
+     "by": "self",
+     "of": [
+      "BRUTE_BASE_BRUTAL_SHOVE"
+     ],
+     "while": "court_of_the_moving_mountain",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "damage_types": [
+        "bludgeoning",
+        "force"
+       ]
+      }
+     ]
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "Martial Domain",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Brutal Shove"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -1350,7 +1560,70 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.brute.hammer_collision"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "collided",
+       "by": "self",
+       "of": [
+        "shove"
+       ],
+       "self": "focused",
+       "while": "court_of_the_moving_mountain",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "both",
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "damage_types": [
+          "bludgeoning",
+          "force"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Court of the Moving Mountain: free Brutal Shove",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An enemy moves within 10 feet of you",
+      "trigger_reading": {
+       "kind": "enters_range",
+       "where": {
+        "range_ft": 10,
+        "while": "court_of_the_moving_mountain"
+       }
+      }
+     },
+     "free": true,
+     "cost": [],
+     "use_limit": "once_per_round",
+     "range": {
+      "kind": "feet",
+      "feet": 10
+     },
+     "effects": [
+      {
+       "type": "same_effects",
+       "of": "BRUTE_BASE_BRUTAL_SHOVE"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.brute.shift_weight_focus_reaction": {
    "text_sha256": "bb5c560a614c9cfd99587ee9248c3f8eb8dba8c5cb13c28b2df2f6232250e8d1",
@@ -1473,7 +1746,11 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "tags": [
+    "Shove"
+   ]
   },
   "tianxia.talent.blood.vital_transfusion": {
    "text_sha256": "e6da57f24cbb3adf15b085442c3cd3788fc88c87b79b04cb6ccf63ab10a35490",
@@ -1538,16 +1815,34 @@
   },
   "tianxia.talent.blacksmith.craft_workshop_mastery#steady_hammer_breathing": {
    "text_sha256": "980b9d0db64fe4540922cd678f60789b17b41e0f39976c9912bc922e8622ad54",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "effects": [
+      {
+       "type": "move_without_provoking",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "optional": true
+      }
+     ],
+     "by": "self",
+     "mark": "Forge Mark",
+     "of": [
+      "BLACKSMITH_BASE_HAMMER_THE_MARK"
+     ]
+    }
+   ],
    "options": [],
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
-    "modifies": "Hammer the Mark",
+    "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you use Hammer the Mark"
+    "source": "printed",
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -1562,32 +1857,48 @@
     {
      "type": "spend_mark",
      "mark": "Forge Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:52"
+     "applies_to": "target"
     },
     {
      "type": "save",
      "ability": "con",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
-       "roll_target": {
-        "kind": "incoming_attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
        "type": "advantage",
        "applies_to": "target",
        "on": "the next attack roll made against it",
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:52"
+       "roll_target": {
+        "kind": "incoming_attack",
+        "next": true
+       },
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "next_damage_taken_bonus",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         1,
+         8
+        ],
+        [
+         10,
+         20,
+         2,
+         8
+        ]
+       ],
+       "duration": "until_start_of_your_next_turn"
       }
-     ],
-     "on_success": [],
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:52"
+     ]
     }
    ],
    "options": null,
@@ -1596,11 +1907,12 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed",
+    "modifies": null
    },
    "range": {
-    "feet": 5,
-    "kind": "touch"
+    "kind": "touch",
+    "feet": 5
    },
    "area": null,
    "cost": [],
@@ -1610,8 +1922,10 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": {
+    "kind": "enemy"
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

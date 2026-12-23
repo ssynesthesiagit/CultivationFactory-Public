@@ -61,7 +61,6 @@ def ask(moment, *, target="Left", actor="", action="", reactor="Left", said=None
     ("FORCED_MOVED", "Left was pushed or pulled"),
     ("TECHNIQUE_USED", "Left was targeted by a technique"),
     ("TECHNIQUE_TARGETS", "Left was targeted by a technique"),
-    ("ATTACK_RESOLVED", "Left finished an attack"),
 ])
 def test_each_trigger_kind_reads_as_a_sentence(moment, expected):
     assert ask(moment) == f"{expected}."

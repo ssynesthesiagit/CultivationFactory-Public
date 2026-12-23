@@ -13,20 +13,16 @@
      "type": "save_bonus",
      "applies_to": "self",
      "flat": 2,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "hours",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:60",
-     "origin": "auto_lane1",
      "against": [
       "charmed",
       "frightened",
-      "category:heart_demon"
-     ]
+      "category:heart_demon",
+      "concentration"
+     ],
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     }
     }
    ],
    "activation": {
@@ -38,7 +34,7 @@
    },
    "cost": [],
    "rarity": "Common.",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman": {
    "text_sha256": "03b9c4fef6d4020e4ecc1aa0ea8773ffe0075976bfa9a1f072f79fb237f0157a",
@@ -62,12 +58,23 @@
        "distance_ft": 0,
        "on": "",
        "duration": "hours",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
        "origin": "auto_lane1",
        "abilities": [
         "STR"
        ],
-       "family": "warding_talisman"
+       "family": "warding_talisman",
+       "flat_by_cl": [
+        [
+         1,
+         10,
+         1
+        ],
+        [
+         11,
+         40,
+         2
+        ]
+       ]
       }
      ]
     },
@@ -85,12 +92,23 @@
        "distance_ft": 0,
        "on": "",
        "duration": "hours",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
        "origin": "auto_lane1",
        "abilities": [
         "DEX"
        ],
-       "family": "warding_talisman"
+       "family": "warding_talisman",
+       "flat_by_cl": [
+        [
+         1,
+         10,
+         1
+        ],
+        [
+         11,
+         40,
+         2
+        ]
+       ]
       }
      ]
     },
@@ -108,12 +126,23 @@
        "distance_ft": 0,
        "on": "",
        "duration": "hours",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
        "origin": "auto_lane1",
        "abilities": [
         "CON"
        ],
-       "family": "warding_talisman"
+       "family": "warding_talisman",
+       "flat_by_cl": [
+        [
+         1,
+         10,
+         1
+        ],
+        [
+         11,
+         40,
+         2
+        ]
+       ]
       }
      ]
     },
@@ -131,12 +160,23 @@
        "distance_ft": 0,
        "on": "",
        "duration": "hours",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
        "origin": "auto_lane1",
        "abilities": [
         "INT"
        ],
-       "family": "warding_talisman"
+       "family": "warding_talisman",
+       "flat_by_cl": [
+        [
+         1,
+         10,
+         1
+        ],
+        [
+         11,
+         40,
+         2
+        ]
+       ]
       }
      ]
     },
@@ -154,12 +194,23 @@
        "distance_ft": 0,
        "on": "",
        "duration": "hours",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
        "origin": "auto_lane1",
        "abilities": [
         "WIS"
        ],
-       "family": "warding_talisman"
+       "family": "warding_talisman",
+       "flat_by_cl": [
+        [
+         1,
+         10,
+         1
+        ],
+        [
+         11,
+         40,
+         2
+        ]
+       ]
       }
      ]
     },
@@ -177,12 +228,23 @@
        "distance_ft": 0,
        "on": "",
        "duration": "hours",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:54",
        "origin": "auto_lane1",
        "abilities": [
         "CHA"
        ],
-       "family": "warding_talisman"
+       "family": "warding_talisman",
+       "flat_by_cl": [
+        [
+         1,
+         10,
+         1
+        ],
+        [
+         11,
+         40,
+         2
+        ]
+       ]
       }
      ]
     }
@@ -199,7 +261,20 @@
     "feet": 5,
     "kind": "touch"
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "prepared_talisman",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "sketched_talisman",
+      "amount": 1
+     }
+    ]
+   ],
    "automation_coverage": "FULL"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#silence_breaking_note": {
@@ -256,7 +331,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#wound_memory_suturing": {
    "text_sha256": "8d86e7ad124e9d049b5689f2e4883ef7aa9963c38a5990b0897dc8bc730ac57f",
@@ -376,34 +452,62 @@
      }
     ]
    ],
-   "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "martial_focus": true,
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Unarmed Strike Grapple option"
-    ],
-    "when": "success"
-   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "STR_OR_DEX",
+     "max_size_larger": 1,
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "until_escape": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "grapple_failed",
+     "on": "self",
+     "by": "enemy",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Last Chance Grapple",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "target": {
+    "text": "The creature that just resisted your Grapple",
+    "requires_mark": "Last Chance Grapple"
+   }
   }
  }
 }

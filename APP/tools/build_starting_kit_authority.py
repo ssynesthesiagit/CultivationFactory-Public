@@ -196,6 +196,61 @@ BACKGROUND_KITS: dict[str, list[tuple[str, str]]] = {
         ("work clothes", TRAVEL), ("one artisan’s tool", "@artisan_tool"), ("chalk/measuring string", "~chalk | String"),
         ("repair kit", "~"), ("half-finished project", "~"), ("debt/promise to teacher", "~"),
     ],
+    "tianxia.background.canal_hauler": [
+        ("patched work clothes", TRAVEL), ("hauling strap", "~"), ("50 feet of rope", "Rope"),
+        ("Gun (staff)", "Gun (Staff)"), ("straw sandals", "~"), ("wage tally", "~"),
+        ("2 days poor rations", "Rations*2"),
+    ],
+    "tianxia.background.registry_debtor": [
+        ("grey debtor's clothes", TRAVEL), ("opened iron collar", "~"), ("copy of the debt with three seals", "~"),
+        ("brush & ink", "Ink Pen + Ink"), ("worn work knife", "Bi Shou (Dagger)"),
+        ("2 days poor rations", "Rations*2"),
+    ],
+    "tianxia.background.executioner_s_child": [
+        ("dark plain clothes", TRAVEL), ("hood", "~"),
+        ("Fu (short axe) or Duan Dao (short saber)", "Fu (Short Axe) | Duan Dao (Short Saber)"),
+        ("whetstone & oil", "~whetstone + Oil"), ("office token", "~"), ("small book of names", "Book"),
+    ],
+    "tianxia.background.corpse_carrier": [
+        ("undyed hemp clothes", TRAVEL), ("face cloth", "~"), ("shoulder pole", "Pole"), ("spade", "Shovel"),
+        ("burial cloth", "~"), ("incense", "~"), ("paper money", "~"), ("small bell", "Bell"),
+    ],
+    "tianxia.background.sumo_stable_novice": [
+        ("mawashi belt", "~"), ("cotton robe", "Robe"), ("wooden clogs", "~"), ("stew pot", "Pot, Iron"),
+        ("pouch of purifying salt", "Pouch"), ("stable token", "~"), ("5 days rations", "Rations*5"),
+    ],
+    "tianxia.background.ronin_s_child": [
+        ("faded house robe with the crest cut out", "Robe"),
+        ("Duan Jian (short sword) in a worn scabbard", "Duan Jian (Short Sword)"), ("whetstone", "~"),
+        ("paper umbrella", "~"), ("letter of dismissal", "~"),
+    ],
+    "tianxia.background.tide_diver": [
+        ("white diving wrap", "~"), ("headcloth", "~"), ("weighted rope", "Rope"),
+        ("Duan Cha (short trident)", "Duan Cha (Short Trident)"), ("shell knife", "Bi Shou (Dagger)"),
+        ("net bag", "~"), ("1 flawed pearl (1 GT)", "~"),
+    ],
+    "tianxia.background.elephant_keeper": [
+        ("cotton wrap", "~"), ("hooked goad", "~"), ("simple weapon", "@simple_weapon"), ("brass bell", "Bell"),
+        ("grooming brush", "~"), ("lamp oil", "Oil"), ("festival paint", "~"), ("flower garland", "~"),
+    ],
+    "tianxia.background.formation_mason": [
+        ("dusty work wrap", "~"), ("Shou Chui (light hammer) & chisel", "Shou Chui (Light Hammer) + ~chisel"),
+        ("measuring cord", "String"), ("chalk", "~"), ("plumb bob", "~"), ("rubbing of a temple floor", "~"),
+        ("chip of a broken stone", "~"),
+    ],
+    "tianxia.background.fire_temple_tender": [
+        ("scorched robe", "Robe"), ("long iron tongs", "~"), ("covered ember pot", "~"), ("tinder", "Tinderbox"),
+        ("lamp oil", "Oil"), ("sandalwood", "~"), ("prayer cord", "~"),
+    ],
+    "tianxia.background.blood_debt_hostage": [
+        ("riding clothes in another clan's colors", TRAVEL), ("half of a broken oath arrow", "~"),
+        ("simple weapon", "@simple_weapon"), ("riding kit", "~"), ("weather cloak", "~"),
+        ("dried meat", "Rations*?"),
+    ],
+    "tianxia.background.storm_struck": [
+        ("weather cloak with a burned hole", "~"), ("travel clothes", TRAVEL), ("charred Gun (staff)", "Gun (Staff)"),
+        ("lump of melted buckle", "~"), ("storm charm", "~"), ("3 days rations", "Rations*3"),
+    ],
 }
 
 # Background wealth: the CL treasure budget is only the
@@ -206,24 +261,6 @@ FORTUNE_ROLL = [  # (lowest d20 result, multiplier, label)
     (1, 0.1, "ruined"), (2, 0.4, "hard times"), (5, 0.7, "lean"), (9, 1.0, "ordinary"),
     (13, 1.3, "fortunate"), (17, 1.8, "prosperous"), (20, 3.0, "windfall"),
 ]
-BACKGROUND_WEALTH = {
-    "tianxia.background.abandoned_orphan": "destitute", "tianxia.background.war_refugee": "destitute",
-    "tianxia.background.sect_servant": "destitute", "tianxia.background.river_child": "destitute",
-    "tianxia.background.criminal_runner": "poor", "tianxia.background.village_child": "poor",
-    "tianxia.background.furnace_laborer": "poor", "tianxia.background.herb_gatherer": "poor",
-    "tianxia.background.monastery_novice": "poor", "tianxia.background.forest_hermit": "poor",
-    "tianxia.background.beast_hunter": "poor", "tianxia.background.military_brat": "modest",
-    "tianxia.background.spirit_medium": "modest", "tianxia.background.dream_touched": "poor",
-    "tianxia.background.cursed_bloodline": "poor", "tianxia.background.puppeteer_s_child": "modest",
-    "tianxia.background.traveling_performer": "poor", "tianxia.background.wandering_healer": "poor",
-    "tianxia.background.artisan_s_child": "modest", "tianxia.background.workshop_apprentice": "modest",
-    "tianxia.background.border_scout": "modest", "tianxia.background.northern_steppe_rider": "poor",
-    "tianxia.background.talisman_apprentice": "modest", "tianxia.background.temple_initiate": "modest",
-    "tianxia.background.ancestral_shrine_keeper": "modest", "tianxia.background.jambudvipan_mystic": "poor",
-    "tianxia.background.shinobi_apprentice": "modest", "tianxia.background.imperial_scholar": "comfortable",
-    "tianxia.background.exiled_noble": "wealthy", "tianxia.background.clan_heir": "rich",
-    "tianxia.background.merchant_clan_scion": "rich",
-}
 
 # Path kits (Book 1 ch.12, Path Starting Kits).  Entries use the same specification language.
 PATH_KITS = {
@@ -353,7 +390,7 @@ def main() -> None:
         background_kits[row["background_id"]] = {
             "display_name": row["display_name"],
             "entries": [resolve_entry(spec, printed, by_name, menus) for printed, spec in entries],
-            "wealth_tier": BACKGROUND_WEALTH[row["background_id"]],
+            "wealth_tier": row["wealth_tier"],
         }
     path_kits = {}
     for path_id, kit in PATH_KITS.items():

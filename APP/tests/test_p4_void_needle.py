@@ -79,8 +79,8 @@ def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, c
         seen_choices.add(source)
         # Printed Hidden Strike: "After applying damage, choose one". Retain
         # the original Sever Awareness outcome; an Exploit may be asked first.
-        if hidden and source == "choice:needle.hidden_strike_rider":
-            picked = "sever"
+        if hidden and source == "choice:needle.effect_choices":
+            picked = next(option["id"] for option in prompt["choice"]["options"] if option["label"].startswith("Sever Awareness"))
         elif source == "choice:needle.attack_modifier":
             picked = "use"
         elif source == "choice:needle.rider_step":  # Centered Breath's step, not under test

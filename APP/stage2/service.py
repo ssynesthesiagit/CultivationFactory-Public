@@ -33,7 +33,7 @@ from stage2.authority_contract import (
 )
 from stage2 import ability_changes
 from stage2.formulas import FormulaError, evaluate_formula
-from stage2.insight_authority import insight_occurrence_index
+from stage2.insight_authority import insight_occurrence_index, insight_resources
 from aspect_component_authority import attach_aspect_automatic_component_receipt, normalize_aspect_automatic_components
 from creation_training_authority import (
     CREATION_TRAINING_CONTRACT_SCHEMA,
@@ -2168,7 +2168,7 @@ class RulesCausalStage2Service:
             resource_id = spec["resource_id"]
             base_value, base_trace = _formula_value(spec["base_formula"], context)
             components = [{"role": "path_base", "record_id": path["record_id"], "record_hash": path["record_hash"], "source_anchor": path["source"]["anchor"], "formula_id": spec["base_formula"]["formula_id"], "value": base_value}]
-            method_delta = foundation_delta = equipment_delta = 0
+            method_delta = foundation_delta = equipment_delta = insight_delta = 0
             role_traces: dict[str, Any] = {"path_base": base_trace}
             for role, rec in (("method_delta", method), ("foundation_delta", foundation)):
                 if not rec:
@@ -2195,7 +2195,17 @@ class RulesCausalStage2Service:
                     components.append({"role": "equipment_delta", "record_id": rec["record_id"], "record_hash": rec["record_hash"], "source_anchor": rec["source"]["anchor"], "formula_id": modifier["formula"]["formula_id"], "value": value})
                     bindings.append(_binding(rec, "equipment_resource_delta", state["record_event_ids"].get(rec["record_id"])))
                     role_traces[f"equipment:{rec['record_id']}"] = t
-            maximum = max(0, base_value + method_delta + foundation_delta + equipment_delta)
+            for taken in state["cultivation_insight_occurrences"]:
+                for modifier in insight_resources().get(taken["record_id"], ()):
+                    if modifier["resource_id"] != resource_id:
+                        continue
+                    rec = self._resolve_record_after_proof(conn, project_id, taken["record_id"])
+                    value, t = _formula_value(modifier["formula"], context)
+                    insight_delta += value
+                    components.append({"role": "insight_delta", "record_id": rec["record_id"], "record_hash": rec["record_hash"], "source_anchor": rec["source"]["anchor"], "formula_id": modifier["formula"]["formula_id"], "value": value})
+                    bindings.append(_binding(rec, "insight_resource_delta", state["record_event_ids"].get(rec["record_id"])))
+                    role_traces[f"insight:{rec['record_id']}"] = t
+            maximum = max(0, base_value + method_delta + foundation_delta + equipment_delta + insight_delta)
             prior = (current_resources or {}).get(resource_id)
             current_before = int(prior.get("current", maximum)) if isinstance(prior, dict) else maximum
             current_after = _resource_current_after(prior, maximum)
@@ -2205,6 +2215,7 @@ class RulesCausalStage2Service:
                 "method_delta": method_delta,
                 "foundation_delta": foundation_delta,
                 "equipment_delta": equipment_delta,
+                "insight_delta": insight_delta,
                 "maximum": maximum,
                 "current": current_after,
                 "current_before": current_before,
@@ -6318,9 +6329,9 @@ class RulesCausalStage2Service:
                         "formula_expression": _formula_trace_text(traces[trace_key]) if trace_key else f"published modifier = {component['value']}",
                         "authority": record_detail(component["record_id"]),
                     })
-                total_terms = [value["base_value"], value["method_delta"], value["foundation_delta"], value["equipment_delta"]]
+                total_terms = [value["base_value"], value["method_delta"], value["foundation_delta"], value["equipment_delta"], value["insight_delta"]]
                 resources[rid] = {
-                    "base_value": value["base_value"], "method_delta": value["method_delta"], "foundation_delta": value["foundation_delta"], "equipment_delta": value["equipment_delta"], "maximum": value["maximum"], "current_before": value["current_before"], "current_after": value["current"], "formula_id": value["formula_id"], "formula_expression": _formula_trace_text(path_trace), "formula_inputs": {"cl": cl, "pb": state["pb"], "key_ability": key_ability, "key_ability_score": state["ability_scores"].get(key_ability) if key_ability else None, "key_ability_modifier": state["ability_modifiers"].get(key_ability) if key_ability else None}, "maximum_arithmetic": f"{' + '.join(str(term) for term in total_terms)} = {value['maximum']}", "modifier_details": modifier_details, "authority_components": value["authority_components"],
+                    "base_value": value["base_value"], "method_delta": value["method_delta"], "foundation_delta": value["foundation_delta"], "equipment_delta": value["equipment_delta"], "insight_delta": value["insight_delta"], "maximum": value["maximum"], "current_before": value["current_before"], "current_after": value["current"], "formula_id": value["formula_id"], "formula_expression": _formula_trace_text(path_trace), "formula_inputs": {"cl": cl, "pb": state["pb"], "key_ability": key_ability, "key_ability_score": state["ability_scores"].get(key_ability) if key_ability else None, "key_ability_modifier": state["ability_modifiers"].get(key_ability) if key_ability else None}, "maximum_arithmetic": f"{' + '.join(str(term) for term in total_terms)} = {value['maximum']}", "modifier_details": modifier_details, "authority_components": value["authority_components"],
                 }
             level_talent = state["level_talents"].get(str(cl), [])
             level_talent_entries = [record_detail(value["record_id"], value["event_id"]) for value in level_talent]
@@ -6971,6 +6982,7 @@ class RulesCausalStage2Service:
                         f"- Method delta: **{resource['method_delta']:+d}**",
                         f"- Foundation delta: **{resource['foundation_delta']:+d}**",
                         f"- Equipment delta: **{resource['equipment_delta']:+d}**",
+                        f"- Insight delta: **{resource['insight_delta']:+d}**",
                         f"- Maximum: **{resource['maximum']}**",
                         f"- Maximum arithmetic: `{resource['maximum_arithmetic']}`",
                         f"- Current: **{resource['current_before']} → {resource['current_after']}**",

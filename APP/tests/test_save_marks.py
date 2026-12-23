@@ -46,7 +46,8 @@ def test_only_cannot_take_reactions_denies_the_users_own_reactions():
     # every present row; the detector controls below prevent vacuous coverage.
     assert all("cannot take" in str(row.get("evidence")).lower() for row in left)
     forge = next(m for m in MECH.values() if m["name"] == "Heart of the Forge")
-    assert any(e.get("type") == "movement" and e.get("no_opportunity_attacks") and e.get("distance_ft") == 10 for e in forge["effects"])
+    assert any(e.get("type") == "movement" and e.get("no_opportunity_attacks") and e.get("distance_ft") == 10
+               for option in forge["options"] for e in option["effects"])
 
 
 def test_dust_to_dust_never_hits_a_creature_with_an_object_form():

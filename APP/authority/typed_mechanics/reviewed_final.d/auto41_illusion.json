@@ -31,7 +31,8 @@
     "amount": 10,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   }
  }
 }

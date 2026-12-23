@@ -4,10 +4,12 @@
   "tianxia.talent.hunger.hundred_flavour_mantle_three_course_battle_body_mantle#hundred_flavour_mantle": {
    "activation": {
     "economy": "passive",
-    "trigger": "When you activate Digestive Mantle",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Digestive Mantle"
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "duration": {
     "kind": "instant",
@@ -19,25 +21,576 @@
    "target": null,
    "cost": [],
    "use_limit": null,
-   "effects": [
-    {
-     "type": "state",
-     "name": "hundred_flavour_mantle",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:80"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "text_sha256": "5512273b6b198e531e24430c03846fb205d18da6a954faf546ef40c89646efc7",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "HUNGER_BASE_DIGESTIVE_MANTLE"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "hundred_flavour",
+       "applies_to": "self",
+       "duration": "until_end_of_current_turn",
+       "label": "Hundred-Flavour: a second benefit is ready"
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "state": "hundred_flavour",
+     "name": "Hundred-Flavour Mantle",
+     "economy": "no_action",
+     "cost": [
+      [
+       {
+        "resource": "resource:named.satiety",
+        "amount": 1
+       }
+      ]
+     ],
+     "options": [
+      {
+       "label": "Beast Strength",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "Athletics and Strength checks",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         },
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Athletics",
+           "STR"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "Athletics and Strength checks"
+          }
+         }
+        },
+        {
+         "type": "stance",
+         "name": "Beast Strength",
+         "rounds": 2,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "weapon",
+            "unarmed"
+           ],
+           "melee_only": true,
+           "once_per_turn": true,
+           "label": "the first melee or unarmed hit each turn deals bonus damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 6
+             },
+             "dice_by_cl": [
+              [
+               1,
+               9,
+               1,
+               6
+              ],
+              [
+               10,
+               14,
+               2,
+               6
+              ],
+              [
+               15,
+               20,
+               3,
+               6
+              ]
+             ],
+             "inherit_damage_type": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Thick Hide",
+       "effects": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "bone_satiety"
+         ],
+         "effects": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "self",
+           "formula": "double_pb",
+           "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ],
+           "duration": {
+            "kind": "rounds",
+            "amount": 2
+           },
+           "once_per_round": true
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "self",
+           "formula": "pb",
+           "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ],
+           "duration": {
+            "kind": "rounds",
+            "amount": 2
+           },
+           "once_per_round": true
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Predator Step",
+       "effects": [
+        {
+         "type": "state",
+         "name": "predator_step",
+         "applies_to": "self",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         },
+         "label": "Predator Step"
+        },
+        {
+         "type": "speed",
+         "applies_to": "self",
+         "flat": 10,
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         }
+        },
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "ignore_difficult",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         }
+        },
+        {
+         "type": "stance",
+         "name": "Predator Step",
+         "rounds": 2,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "after moving at least 10 feet toward the target, one hit each turn adds your Proficiency Bonus",
+           "effects": [
+            {
+             "type": "if_approached",
+             "min_ft": 10,
+             "effects": [
+              {
+               "type": "extra_damage",
+               "applies_to": "target",
+               "formula": "pb",
+               "inherit_damage_type": true
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Venom Belly",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "saving throws against poison and disease",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         },
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "poisoned",
+           "diseased",
+           "disease"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "saving throws against poison and disease"
+          }
+         }
+        },
+        {
+         "type": "stance",
+         "name": "Venom Belly",
+         "rounds": 2,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "the first hit each turn adds Poison or Acid damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "damage_types": [
+              "poison",
+              "acid"
+             ],
+             "dice": {
+              "bonus_formula": "key_ability_modifier"
+             },
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Furnace Belly",
+       "effects": [
+        {
+         "type": "state",
+         "name": "furnace_belly",
+         "applies_to": "self",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         },
+         "label": "Furnace Belly"
+        },
+        {
+         "type": "stance",
+         "name": "Furnace Belly",
+         "rounds": 2,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "the first hit each turn adds Fire or Acid damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "damage_types": [
+              "fire",
+              "acid"
+             ],
+             "dice": {
+              "bonus_formula": "key_ability_modifier"
+             },
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Iron Stomach",
+       "effects": [
+        {
+         "type": "state",
+         "name": "iron_stomach",
+         "applies_to": "self",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         },
+         "label": "Iron Stomach"
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "saving throws against poison and disease",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         },
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "poisoned",
+           "diseased",
+           "disease"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "saving throws against poison and disease"
+          }
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Acid",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "acid"
+         ],
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Cold",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "cold"
+         ],
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Fire",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "fire"
+         ],
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Lightning",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Necrotic",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "necrotic"
+         ],
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Poison",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "poison"
+         ],
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Thunder",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "thunder"
+         ],
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      },
+      {
+       "label": "Deep Nourishment",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "Constitution saving throws against exhaustion",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         },
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "exhaustion"
+          ],
+          "abilities": [
+           "CON"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "Constitution saving throws against exhaustion"
+          }
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hundred_flavour"
+        }
+       ]
+      }
+     ],
+     "effects": []
+    }
+   ]
   },
   "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#maw_of_ten_thousand_courses": {
    "activation": {
     "economy": "passive",
-    "trigger": "When you activate Digestive Mantle",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": null,
+    "trigger_events": null,
+    "modifies": null
    },
    "duration": {
     "kind": "instant",
@@ -49,18 +602,1555 @@
    "target": null,
    "cost": [],
    "use_limit": null,
-   "effects": [
-    {
-     "type": "state",
-     "name": "maw_of_ten_thousand_courses",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/35_hunger.md:91"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "text_sha256": "ab95bfa5f1c80aa31101124ccdfefe14b39455b33dd1d4067645e9255a348e34",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "HUNGER_BASE_DIGESTIVE_MANTLE"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "maw_second",
+       "applies_to": "self",
+       "duration": "until_end_of_current_turn",
+       "label": "Maw: a further course is ready"
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "state": "maw_second",
+     "name": "Maw of Ten Thousand Courses: second course",
+     "economy": "no_action",
+     "cost": [
+      [
+       {
+        "resource": "resource:named.satiety",
+        "amount": 1
+       }
+      ]
+     ],
+     "options": [
+      {
+       "label": "Beast Strength",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "Athletics and Strength checks",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Athletics",
+           "STR"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "Athletics and Strength checks"
+          }
+         }
+        },
+        {
+         "type": "stance",
+         "name": "Beast Strength",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "weapon",
+            "unarmed"
+           ],
+           "melee_only": true,
+           "once_per_turn": true,
+           "label": "the first melee or unarmed hit each turn deals bonus damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 6
+             },
+             "dice_by_cl": [
+              [
+               1,
+               9,
+               1,
+               6
+              ],
+              [
+               10,
+               14,
+               2,
+               6
+              ],
+              [
+               15,
+               20,
+               3,
+               6
+              ]
+             ],
+             "inherit_damage_type": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Thick Hide",
+       "effects": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "bone_satiety"
+         ],
+         "effects": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "self",
+           "formula": "double_pb",
+           "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ],
+           "duration": "one_minute",
+           "once_per_round": true
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "self",
+           "formula": "pb",
+           "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ],
+           "duration": "one_minute",
+           "once_per_round": true
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Predator Step",
+       "effects": [
+        {
+         "type": "state",
+         "name": "predator_step",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Predator Step"
+        },
+        {
+         "type": "speed",
+         "applies_to": "self",
+         "flat": 10,
+         "duration": "one_minute"
+        },
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "ignore_difficult",
+         "duration": "one_minute"
+        },
+        {
+         "type": "stance",
+         "name": "Predator Step",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "after moving at least 10 feet toward the target, one hit each turn adds your Proficiency Bonus",
+           "effects": [
+            {
+             "type": "if_approached",
+             "min_ft": 10,
+             "effects": [
+              {
+               "type": "extra_damage",
+               "applies_to": "target",
+               "formula": "pb",
+               "inherit_damage_type": true
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Venom Belly",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "saving throws against poison and disease",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "poisoned",
+           "diseased",
+           "disease"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "saving throws against poison and disease"
+          }
+         }
+        },
+        {
+         "type": "stance",
+         "name": "Venom Belly",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "the first hit each turn adds Poison or Acid damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "damage_types": [
+              "poison",
+              "acid"
+             ],
+             "dice": {
+              "bonus_formula": "key_ability_modifier"
+             },
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Furnace Belly",
+       "effects": [
+        {
+         "type": "state",
+         "name": "furnace_belly",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Furnace Belly"
+        },
+        {
+         "type": "stance",
+         "name": "Furnace Belly",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "the first hit each turn adds Fire or Acid damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "damage_types": [
+              "fire",
+              "acid"
+             ],
+             "dice": {
+              "bonus_formula": "key_ability_modifier"
+             },
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Iron Stomach",
+       "effects": [
+        {
+         "type": "state",
+         "name": "iron_stomach",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Iron Stomach"
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "saving throws against poison and disease",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "poisoned",
+           "diseased",
+           "disease"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "saving throws against poison and disease"
+          }
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Acid",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "acid"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Cold",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "cold"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Fire",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "fire"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Lightning",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Necrotic",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "necrotic"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Poison",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "poison"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Thunder",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "thunder"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      },
+      {
+       "label": "Deep Nourishment",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "Constitution saving throws against exhaustion",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "exhaustion"
+          ],
+          "abilities": [
+           "CON"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "Constitution saving throws against exhaustion"
+          }
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_second"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.second_course"
+        },
+        {
+         "type": "state",
+         "name": "maw_third",
+         "applies_to": "self",
+         "duration": "until_end_of_current_turn",
+         "label": "Maw: a third course is ready"
+        }
+       ]
+      }
+     ],
+     "effects": []
+    },
+    {
+     "state": "maw_third",
+     "name": "Maw of Ten Thousand Courses: third course",
+     "economy": "no_action",
+     "cost": [
+      [
+       {
+        "resource": "resource:named.satiety",
+        "amount": 1
+       }
+      ]
+     ],
+     "options": [
+      {
+       "label": "Beast Strength",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "Athletics and Strength checks",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Athletics",
+           "STR"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "Athletics and Strength checks"
+          }
+         }
+        },
+        {
+         "type": "stance",
+         "name": "Beast Strength",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "weapon",
+            "unarmed"
+           ],
+           "melee_only": true,
+           "once_per_turn": true,
+           "label": "the first melee or unarmed hit each turn deals bonus damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 6
+             },
+             "dice_by_cl": [
+              [
+               1,
+               9,
+               1,
+               6
+              ],
+              [
+               10,
+               14,
+               2,
+               6
+              ],
+              [
+               15,
+               20,
+               3,
+               6
+              ]
+             ],
+             "inherit_damage_type": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Thick Hide",
+       "effects": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "bone_satiety"
+         ],
+         "effects": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "self",
+           "formula": "double_pb",
+           "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ],
+           "duration": "one_minute",
+           "once_per_round": true
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "self",
+           "formula": "pb",
+           "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+           ],
+           "duration": "one_minute",
+           "once_per_round": true
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Predator Step",
+       "effects": [
+        {
+         "type": "state",
+         "name": "predator_step",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Predator Step"
+        },
+        {
+         "type": "speed",
+         "applies_to": "self",
+         "flat": 10,
+         "duration": "one_minute"
+        },
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "ignore_difficult",
+         "duration": "one_minute"
+        },
+        {
+         "type": "stance",
+         "name": "Predator Step",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "after moving at least 10 feet toward the target, one hit each turn adds your Proficiency Bonus",
+           "effects": [
+            {
+             "type": "if_approached",
+             "min_ft": 10,
+             "effects": [
+              {
+               "type": "extra_damage",
+               "applies_to": "target",
+               "formula": "pb",
+               "inherit_damage_type": true
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Venom Belly",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "saving throws against poison and disease",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "poisoned",
+           "diseased",
+           "disease"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "saving throws against poison and disease"
+          }
+         }
+        },
+        {
+         "type": "stance",
+         "name": "Venom Belly",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "the first hit each turn adds Poison or Acid damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "damage_types": [
+              "poison",
+              "acid"
+             ],
+             "dice": {
+              "bonus_formula": "key_ability_modifier"
+             },
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Furnace Belly",
+       "effects": [
+        {
+         "type": "state",
+         "name": "furnace_belly",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Furnace Belly"
+        },
+        {
+         "type": "stance",
+         "name": "Furnace Belly",
+         "rounds": 10,
+         "hit_riders": [
+          {
+           "attack_kinds": [
+            "any"
+           ],
+           "once_per_turn": true,
+           "label": "the first hit each turn adds Fire or Acid damage",
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "damage_types": [
+              "fire",
+              "acid"
+             ],
+             "dice": {
+              "bonus_formula": "key_ability_modifier"
+             },
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Iron Stomach",
+       "effects": [
+        {
+         "type": "state",
+         "name": "iron_stomach",
+         "applies_to": "self",
+         "duration": "one_minute",
+         "label": "Iron Stomach"
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "saving throws against poison and disease",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "poisoned",
+           "diseased",
+           "disease"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "saving throws against poison and disease"
+          }
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Acid",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "acid"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Cold",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "cold"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Fire",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "fire"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Lightning",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "lightning"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Necrotic",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "necrotic"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Poison",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "poison"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Elemental Gut: Thunder",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "thunder"
+         ],
+         "duration": "one_minute"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Deep Nourishment",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "Constitution saving throws against exhaustion",
+         "duration": "one_minute",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "exhaustion"
+          ],
+          "abilities": [
+           "CON"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "Constitution saving throws against exhaustion"
+          }
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.maw_third"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "demon_beast_satiety",
+          "demon_king_satiety",
+          "golden_core_satiety",
+          "venom_satiety"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "maw_clean",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Three clean courses",
+           "on_expire": [
+            {
+             "type": "spend_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.impurity",
+             "flat": 1
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "effects": []
+    }
+   ]
   },
   "insight.iron-belly-foundation": {
    "effects": [

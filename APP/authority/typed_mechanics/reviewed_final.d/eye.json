@@ -40,7 +40,8 @@
      "type": "zone",
      "attack_mode_removal": {
       "remove": [
-       "ADVANTAGE:flanking"
+       "ADVANTAGE:flanking",
+       "ADVANTAGE:unseen"
       ],
       "who": "hostile",
       "against": "ally"
@@ -97,7 +98,33 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "8fc686bcac03fe3aa0c102727ff983477707e2f42ae881a4c8db59d732bfb7c1",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "while": "Court of the Hidden Eye",
+     "set": {
+      "activation": {
+       "economy": "bonus_action"
+      },
+      "cost": null
+     }
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Search (Court of the Hidden Eye)",
+     "state": "Court of the Hidden Eye",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "search"
+      }
+     ]
+    }
+   ]
   }
  }
 }

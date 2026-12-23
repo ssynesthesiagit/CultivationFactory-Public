@@ -62,7 +62,6 @@ def _authority(path: str) -> Any:
 def _printed_section(record_id: str, name: str) -> str | None:
     """The printed section of a record that the card presenter holds no text for."""
     from canonical_catalog.service import CanonicalCatalogAuthorityService
-    from combat.origin_acquisition import ORIGIN_RECORDS
     from non_aspect_authority.subpath_excerpts import bible_opening_at_line, bible_section_at_line, resolve_bible
 
     if record_id.startswith("tianxia.aspect."):
@@ -70,8 +69,7 @@ def _printed_section(record_id: str, name: str) -> str | None:
         return aspect and bible_opening_at_line(
             aspect["source_provenance"]["source_path"].removeprefix("authority/bible/"),
             aspect["source_provenance"]["source_line"])
-    # Backgrounds and origin Insights: the authority files the installed catalog is built from. The table's sheet
-    # has no catalog database.
+    # Backgrounds: the authority file the installed catalog is built from. The table's sheet has no catalog database.
     if record_id.startswith("tianxia.background."):
         for row in _authority("non_aspect_authority/authority/Background_Core_Authority_v1.json")["backgrounds"]:
             if row["background_id"] == record_id:
@@ -79,8 +77,6 @@ def _printed_section(record_id: str, name: str) -> str | None:
                 return bible_section_at_line(source["path"].removeprefix("authority/bible/"),
                                              int(source["anchor"].removeprefix("line:"))).text
         return None
-    if record_id.startswith("tianxia.origin_insight."):
-        return (_authority(ORIGIN_RECORDS).get(record_id) or {}).get("text")
     resolved = resolve_bible(record_id, name)
     return resolved[0] if resolved else None
 

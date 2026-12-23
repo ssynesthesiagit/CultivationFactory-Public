@@ -14,7 +14,7 @@ def test_background_citation_preserves_starting_kit_identity(tmp_path, monkeypat
     background = tmp_path / builder.BACKGROUND_AUTHORITY_PATH
     background.parent.mkdir(parents=True)
     background.write_text(json.dumps({"backgrounds": [{
-        "background_id": background_id, "display_name": "Test Background",
+        "background_id": background_id, "display_name": "Test Background", "wealth_tier": "modest",
         "starting_equipment": {"raw_authority": "You begin with a token, and a cord."},
         "source": {"path": "before.md", "anchor": "line:1"},
     }]}))

@@ -7,7 +7,7 @@
     "text": "One creature, object, weapon, armor, tool, construct, or special vessel",
     "any_side": true
    },
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "effects": [],
    "activation": {
     "economy": "action",

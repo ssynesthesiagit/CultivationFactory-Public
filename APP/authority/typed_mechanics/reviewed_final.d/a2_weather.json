@@ -10,7 +10,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you gather a Weather Sign"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -18,7 +18,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -28,10 +28,371 @@
       "area": {
        "shape": "sphere",
        "size_ft": 30,
-       "centered_on_self": false,
        "preserve_size": true
       }
-     }
+     },
+     "options": [
+      {
+       "label": "Wind (Severity 2)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 2
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Rain (Severity 2)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Rain Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 2
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Cold (Severity 2)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Cold Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 2
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Heat (Severity 2)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Heat Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 2
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Dry (Severity 2)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Dry Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 2
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Thunder (Severity 2)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Thunder Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 2
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -44,7 +405,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you gather a Weather Sign"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -52,7 +413,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -62,8 +423,1147 @@
       "area": {
        "shape": "sphere",
        "size_ft": 60,
-       "centered_on_self": false,
        "preserve_size": true
+      }
+     },
+     "options": [
+      {
+       "label": "Wind (Severity 3)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 6
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 3
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Rain (Severity 3)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 6
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Rain Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 3
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Cold (Severity 3)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 6
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Cold Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 3
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Heat (Severity 3)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 6
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Heat Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 3
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Dry (Severity 3)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 6
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Dry Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 3
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Thunder (Severity 3)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 6
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Thunder Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 3
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Wind and Rain",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind and Rain Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 1,
+          "counts_as": [
+           "wind weather",
+           "rain weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Wind and Dry",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind and Dry Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 1,
+          "counts_as": [
+           "wind weather",
+           "dry weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Wind and Cold",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind and Cold Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 1,
+          "counts_as": [
+           "wind weather",
+           "cold weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Heat and Dry",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Heat and Dry Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 1,
+          "counts_as": [
+           "heat weather",
+           "dry weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Wind and Rain (Severity 2)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind and Rain Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 2,
+          "counts_as": [
+           "wind weather",
+           "rain weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Wind and Dry (Severity 2)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind and Dry Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 2,
+          "counts_as": [
+           "wind weather",
+           "dry weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Wind and Cold (Severity 2)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind and Cold Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 2,
+          "counts_as": [
+           "wind weather",
+           "cold weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Heat and Dry (Severity 2)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Heat and Dry Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 2,
+          "counts_as": [
+           "heat weather",
+           "dry weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Wind and Rain (Severity 3)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 6
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind and Rain Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 3,
+          "counts_as": [
+           "wind weather",
+           "rain weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Wind and Dry (Severity 3)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 6
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind and Dry Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 3,
+          "counts_as": [
+           "wind weather",
+           "dry weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Wind and Cold (Severity 3)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 6
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Wind and Cold Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 3,
+          "counts_as": [
+           "wind weather",
+           "cold weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Heat and Dry (Severity 3)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 6
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Heat and Dry Weather",
+         "duration": "concentration",
+         "difficult": {
+          "who": "hostile",
+          "from_severity": 2
+         },
+         "profile": {
+          "severity": 3,
+          "counts_as": [
+           "heat weather",
+           "dry weather"
+          ]
+         },
+         "inside": [
+          {
+           "id": "rain_mantle",
+           "who": "ally",
+           "name": "Rain Mantle",
+           "reading": "Fire Resistance in the rain",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           },
+           "is": [
+            "rain_mantle",
+            "inside rain weather"
+           ]
+          },
+          {
+           "id": "cold_mantle",
+           "who": "ally",
+           "name": "Cold Mantle",
+           "reading": "+10 feet of Speed on ice and snow",
+           "modifiers": [
+            {
+             "field": "speed_ft",
+             "operation": "ADD",
+             "value": 10
+            }
+           ],
+           "is": [
+            "cold_mantle",
+            "inside cold weather"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "tianxia.talent.weather.court_of_changing_skies_domain"
+     ],
+     "zone": {
+      "profile": {
+       "severity": 3
       }
      }
     }
@@ -71,14 +1571,139 @@
   },
   "tianxia.talent.weather.foundation_weather_field_storm_birth#storm_birth": {
    "text_sha256": "8bd6d65cd9875f22ef9edd5f824783028201057f92a886894b466b13f2cb72b6",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "aspects": [
+      "tianxia.aspect.weather"
+     ],
+     "subject": [
+      "inside wind weather",
+      "inside rain weather"
+     ],
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "thunder"
+       ]
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "severity 2"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "damage_types": [
+          "thunder"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "severity 3"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "damage_types": [
+          "thunder"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "aspects": [
+      "tianxia.aspect.weather"
+     ],
+     "subject": [
+      "inside wind weather",
+      "inside dry weather"
+     ],
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "thunder"
+       ]
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "severity 2"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "damage_types": [
+          "thunder"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "severity 3"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 6
+         },
+         "damage_types": [
+          "thunder"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When your gathered Wind and gathered Rain or Dry overlap"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -86,7 +1711,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.weather.foundation_atmospheric_control#severe_shroud": {
    "text_sha256": "88296b8bbf1e6e3bd300fdb60a3ee1619cad07be06c67abfd8cbcb003592bbc1",
@@ -94,10 +1719,10 @@
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Cloud Shroud",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you place a Cloud Shroud on a creature standing inside gathered weather of the same sign"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -105,7 +1730,258 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_CLOUD_SHROUD"
+     ],
+     "by_label": {
+      "Wind": {
+       "before": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside wind weather"
+         ],
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its first save against the Shroud",
+           "duration": "turn",
+           "roll_target": {
+            "kind": "save",
+            "next": true
+           }
+          }
+         ]
+        }
+       ],
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside wind weather"
+         ],
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 10,
+           "direction": "away"
+          }
+         ]
+        }
+       ]
+      },
+      "Rain": {
+       "before": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside rain weather"
+         ],
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its first save against the Shroud",
+           "duration": "turn",
+           "roll_target": {
+            "kind": "save",
+            "next": true
+           }
+          }
+         ]
+        }
+       ],
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside rain weather"
+         ],
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      },
+      "Cold": {
+       "before": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside cold weather"
+         ],
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its first save against the Shroud",
+           "duration": "turn",
+           "roll_target": {
+            "kind": "save",
+            "next": true
+           }
+          }
+         ]
+        }
+       ],
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside cold weather"
+         ],
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "timed_trait",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Severe Cold Shroud: Speed 0",
+            "rule": {
+             "speed_zero": true
+            }
+           },
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      },
+      "Heat": {
+       "before": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside heat weather"
+         ],
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its first save against the Shroud",
+           "duration": "turn",
+           "roll_target": {
+            "kind": "save",
+            "next": true
+           }
+          }
+         ]
+        }
+       ],
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside heat weather"
+         ],
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its next attack",
+           "duration": "until_start_of_your_next_turn",
+           "roll_target": {
+            "kind": "attack",
+            "next": true
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Dry": {
+       "before": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside dry weather"
+         ],
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its first save against the Shroud",
+           "duration": "turn",
+           "roll_target": {
+            "kind": "save",
+            "next": true
+           }
+          }
+         ]
+        }
+       ],
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside dry weather"
+         ],
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "blinded",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      },
+      "Thunder": {
+       "before": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside thunder weather"
+         ],
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "its first save against the Shroud",
+           "duration": "turn",
+           "roll_target": {
+            "kind": "save",
+            "next": true
+           }
+          }
+         ]
+        }
+       ],
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside thunder weather"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 6
+           },
+           "damage_types": [
+            "lightning"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.weather.foundation_atmospheric_control#sudden_shift": {
    "text_sha256": "62c4b34c5a02ba04f02ce71e9eb23a83a050a66719a543e859d24415cceb69f2",
@@ -140,7 +2016,15 @@
        "mechanic_ids": [
         "WEATHER_BASE_GATHER_WEATHER"
        ],
-       "name": "Wind Weather"
+       "name": "Wind Weather",
+       "replaces": [
+        "wind weather",
+        "rain weather",
+        "cold weather",
+        "heat weather",
+        "dry weather",
+        "thunder weather"
+       ]
       }
      ]
     },
@@ -153,7 +2037,15 @@
        "mechanic_ids": [
         "WEATHER_BASE_GATHER_WEATHER"
        ],
-       "name": "Rain Weather"
+       "name": "Rain Weather",
+       "replaces": [
+        "wind weather",
+        "rain weather",
+        "cold weather",
+        "heat weather",
+        "dry weather",
+        "thunder weather"
+       ]
       }
      ]
     },
@@ -166,7 +2058,15 @@
        "mechanic_ids": [
         "WEATHER_BASE_GATHER_WEATHER"
        ],
-       "name": "Cold Weather"
+       "name": "Cold Weather",
+       "replaces": [
+        "wind weather",
+        "rain weather",
+        "cold weather",
+        "heat weather",
+        "dry weather",
+        "thunder weather"
+       ]
       }
      ]
     },
@@ -179,7 +2079,15 @@
        "mechanic_ids": [
         "WEATHER_BASE_GATHER_WEATHER"
        ],
-       "name": "Heat Weather"
+       "name": "Heat Weather",
+       "replaces": [
+        "wind weather",
+        "rain weather",
+        "cold weather",
+        "heat weather",
+        "dry weather",
+        "thunder weather"
+       ]
       }
      ]
     },
@@ -192,7 +2100,15 @@
        "mechanic_ids": [
         "WEATHER_BASE_GATHER_WEATHER"
        ],
-       "name": "Dry Weather"
+       "name": "Dry Weather",
+       "replaces": [
+        "wind weather",
+        "rain weather",
+        "cold weather",
+        "heat weather",
+        "dry weather",
+        "thunder weather"
+       ]
       }
      ]
     },
@@ -205,7 +2121,15 @@
        "mechanic_ids": [
         "WEATHER_BASE_GATHER_WEATHER"
        ],
-       "name": "Thunder Weather"
+       "name": "Thunder Weather",
+       "replaces": [
+        "wind weather",
+        "rain weather",
+        "cold weather",
+        "heat weather",
+        "dry weather",
+        "thunder weather"
+       ]
       }
      ]
     }
@@ -243,71 +2167,365 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Wind",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Wind Weather",
        "duration": "concentration",
-       "name": "Wind Weather"
+       "difficult": {
+        "who": "hostile",
+        "from_severity": 2
+       },
+       "profile": {
+        "severity": 1
+       },
+       "inside": [
+        {
+         "id": "rain_mantle",
+         "who": "ally",
+         "name": "Rain Mantle",
+         "reading": "Fire Resistance in the rain",
+         "rule": {
+          "damage_resistances": [
+           "FIRE"
+          ]
+         },
+         "is": [
+          "rain_mantle",
+          "inside rain weather"
+         ]
+        },
+        {
+         "id": "cold_mantle",
+         "who": "ally",
+         "name": "Cold Mantle",
+         "reading": "+10 feet of Speed on ice and snow",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 10
+          }
+         ],
+         "is": [
+          "cold_mantle",
+          "inside cold weather"
+         ]
+        }
+       ]
       }
      ]
     },
     {
      "label": "Rain",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Rain Weather",
        "duration": "concentration",
-       "name": "Rain Weather"
+       "difficult": {
+        "who": "hostile",
+        "from_severity": 2
+       },
+       "profile": {
+        "severity": 1
+       },
+       "inside": [
+        {
+         "id": "rain_mantle",
+         "who": "ally",
+         "name": "Rain Mantle",
+         "reading": "Fire Resistance in the rain",
+         "rule": {
+          "damage_resistances": [
+           "FIRE"
+          ]
+         },
+         "is": [
+          "rain_mantle",
+          "inside rain weather"
+         ]
+        },
+        {
+         "id": "cold_mantle",
+         "who": "ally",
+         "name": "Cold Mantle",
+         "reading": "+10 feet of Speed on ice and snow",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 10
+          }
+         ],
+         "is": [
+          "cold_mantle",
+          "inside cold weather"
+         ]
+        }
+       ]
       }
      ]
     },
     {
      "label": "Cold",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Cold Weather",
        "duration": "concentration",
-       "name": "Cold Weather"
+       "difficult": {
+        "who": "hostile",
+        "from_severity": 2
+       },
+       "profile": {
+        "severity": 1
+       },
+       "inside": [
+        {
+         "id": "rain_mantle",
+         "who": "ally",
+         "name": "Rain Mantle",
+         "reading": "Fire Resistance in the rain",
+         "rule": {
+          "damage_resistances": [
+           "FIRE"
+          ]
+         },
+         "is": [
+          "rain_mantle",
+          "inside rain weather"
+         ]
+        },
+        {
+         "id": "cold_mantle",
+         "who": "ally",
+         "name": "Cold Mantle",
+         "reading": "+10 feet of Speed on ice and snow",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 10
+          }
+         ],
+         "is": [
+          "cold_mantle",
+          "inside cold weather"
+         ]
+        }
+       ]
       }
      ]
     },
     {
      "label": "Heat",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Heat Weather",
        "duration": "concentration",
-       "name": "Heat Weather"
+       "difficult": {
+        "who": "hostile",
+        "from_severity": 2
+       },
+       "profile": {
+        "severity": 1
+       },
+       "inside": [
+        {
+         "id": "rain_mantle",
+         "who": "ally",
+         "name": "Rain Mantle",
+         "reading": "Fire Resistance in the rain",
+         "rule": {
+          "damage_resistances": [
+           "FIRE"
+          ]
+         },
+         "is": [
+          "rain_mantle",
+          "inside rain weather"
+         ]
+        },
+        {
+         "id": "cold_mantle",
+         "who": "ally",
+         "name": "Cold Mantle",
+         "reading": "+10 feet of Speed on ice and snow",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 10
+          }
+         ],
+         "is": [
+          "cold_mantle",
+          "inside cold weather"
+         ]
+        }
+       ]
       }
      ]
     },
     {
      "label": "Dry",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Dry Weather",
        "duration": "concentration",
-       "name": "Dry Weather"
+       "difficult": {
+        "who": "hostile",
+        "from_severity": 2
+       },
+       "profile": {
+        "severity": 1
+       },
+       "inside": [
+        {
+         "id": "rain_mantle",
+         "who": "ally",
+         "name": "Rain Mantle",
+         "reading": "Fire Resistance in the rain",
+         "rule": {
+          "damage_resistances": [
+           "FIRE"
+          ]
+         },
+         "is": [
+          "rain_mantle",
+          "inside rain weather"
+         ]
+        },
+        {
+         "id": "cold_mantle",
+         "who": "ally",
+         "name": "Cold Mantle",
+         "reading": "+10 feet of Speed on ice and snow",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 10
+          }
+         ],
+         "is": [
+          "cold_mantle",
+          "inside cold weather"
+         ]
+        }
+       ]
       }
      ]
     },
     {
      "label": "Thunder",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
      "effects": [
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Thunder Weather",
        "duration": "concentration",
-       "name": "Thunder Weather"
+       "difficult": {
+        "who": "hostile",
+        "from_severity": 2
+       },
+       "profile": {
+        "severity": 1
+       },
+       "inside": [
+        {
+         "id": "rain_mantle",
+         "who": "ally",
+         "name": "Rain Mantle",
+         "reading": "Fire Resistance in the rain",
+         "rule": {
+          "damage_resistances": [
+           "FIRE"
+          ]
+         },
+         "is": [
+          "rain_mantle",
+          "inside rain weather"
+         ]
+        },
+        {
+         "id": "cold_mantle",
+         "who": "ally",
+         "name": "Cold Mantle",
+         "reading": "+10 feet of Speed on ice and snow",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 10
+          }
+         ],
+         "is": [
+          "cold_mantle",
+          "inside cold weather"
+         ]
+        }
+       ]
       }
      ]
     }
@@ -374,121 +2592,18 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "range": {
+    "kind": "sight"
+   }
   },
   "tianxia.talent.weather.scent_of_coming_rain_sky_bound_range_weather_cut": {
    "text_sha256": "674d839e0f5dc1784ba1aaecfe35ab77f687fa20de65110b2272316560679112",
-   "effects": [
-    {
-     "type": "on_event",
-     "event": "damaged",
-     "on": "enemy",
-     "by": "self",
-     "of": [
-      "WEATHER_BASE_CLOUD_SHROUD"
-     ],
-     "limit": "once_per_turn",
-     "effects": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "damage_types": [
-        "slashing"
-       ]
-      }
-     ],
-     "damage_type": "slashing"
-    },
-    {
-     "type": "on_event",
-     "event": "damaged",
-     "on": "enemy",
-     "by": "self",
-     "of": [
-      "WEATHER_BASE_CLOUD_SHROUD"
-     ],
-     "limit": "once_per_turn",
-     "effects": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "damage_types": [
-        "cold"
-       ]
-      }
-     ],
-     "damage_type": "cold"
-    },
-    {
-     "type": "on_event",
-     "event": "damaged",
-     "on": "enemy",
-     "by": "self",
-     "of": [
-      "WEATHER_BASE_CLOUD_SHROUD"
-     ],
-     "limit": "once_per_turn",
-     "effects": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "damage_types": [
-        "fire"
-       ]
-      }
-     ],
-     "damage_type": "fire"
-    },
-    {
-     "type": "on_event",
-     "event": "damaged",
-     "on": "enemy",
-     "by": "self",
-     "of": [
-      "WEATHER_BASE_CLOUD_SHROUD"
-     ],
-     "limit": "once_per_turn",
-     "effects": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "damage_types": [
-        "necrotic"
-       ]
-      }
-     ],
-     "damage_type": "necrotic"
-    },
-    {
-     "type": "on_event",
-     "event": "damaged",
-     "on": "enemy",
-     "by": "self",
-     "of": [
-      "WEATHER_BASE_CLOUD_SHROUD"
-     ],
-     "limit": "once_per_turn",
-     "effects": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "damage_types": [
-        "lightning"
-       ]
-      }
-     ],
-     "damage_type": "lightning"
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Cloud Shroud and Gather Weather",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
@@ -499,30 +2614,270 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
-      "WEATHER_BASE_CLOUD_SHROUD",
       "WEATHER_BASE_GATHER_WEATHER",
-      "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#blizzard_sun_furnace_mandate",
-      "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#typhoon_haboob_gate"
+      "WEATHER_BASE_CLOUD_SHROUD",
+      "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#typhoon_haboob_gate",
+      "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#blizzard_sun_furnace_mandate"
      ],
-     "set": {
-      "range": {
-       "kind": "feet",
-       "feet": 90,
-       "feet_by_cl": [
-        [
-         5,
-         9,
-         120
-        ],
-        [
-         10,
-         40,
-         180
-        ]
+     "plus_range_ft": 30
+    },
+    {
+     "of": [
+      "WEATHER_BASE_GATHER_WEATHER",
+      "WEATHER_BASE_CLOUD_SHROUD",
+      "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#typhoon_haboob_gate",
+      "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#blizzard_sun_furnace_mandate"
+     ],
+     "from_cl": 5,
+     "plus_range_ft": 30
+    },
+    {
+     "of": [
+      "WEATHER_BASE_GATHER_WEATHER",
+      "WEATHER_BASE_CLOUD_SHROUD",
+      "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#typhoon_haboob_gate",
+      "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#blizzard_sun_furnace_mandate"
+     ],
+     "from_cl": 10,
+     "plus_range_ft": 60
+    },
+    {
+     "of": [
+      "WEATHER_BASE_CLOUD_SHROUD"
+     ],
+     "by_label": {
+      "Wind": {
+       "on_fail": [
+        {
+         "type": "if_aspect",
+         "ids": [
+          "tianxia.aspect.weather"
+         ],
+         "once_per_turn": "weather_cut",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "slashing",
+            "bludgeoning"
+           ]
+          },
+          {
+           "type": "if_target_state",
+           "states": [
+            "inside wind weather"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "formula": "pb",
+             "damage_types": [
+              "slashing",
+              "bludgeoning"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Rain": {
+       "on_fail": [
+        {
+         "type": "if_aspect",
+         "ids": [
+          "tianxia.aspect.weather"
+         ],
+         "once_per_turn": "weather_cut",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "cold",
+            "bludgeoning"
+           ]
+          },
+          {
+           "type": "if_target_state",
+           "states": [
+            "inside rain weather"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "formula": "pb",
+             "damage_types": [
+              "cold",
+              "bludgeoning"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Cold": {
+       "on_fail": [
+        {
+         "type": "if_aspect",
+         "ids": [
+          "tianxia.aspect.weather"
+         ],
+         "once_per_turn": "weather_cut",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "cold"
+           ]
+          },
+          {
+           "type": "if_target_state",
+           "states": [
+            "inside cold weather"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "formula": "pb",
+             "damage_types": [
+              "cold"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Heat": {
+       "on_fail": [
+        {
+         "type": "if_aspect",
+         "ids": [
+          "tianxia.aspect.weather"
+         ],
+         "once_per_turn": "weather_cut",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "fire"
+           ]
+          },
+          {
+           "type": "if_target_state",
+           "states": [
+            "inside heat weather"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "formula": "pb",
+             "damage_types": [
+              "fire"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Dry": {
+       "on_fail": [
+        {
+         "type": "if_aspect",
+         "ids": [
+          "tianxia.aspect.weather"
+         ],
+         "once_per_turn": "weather_cut",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "necrotic",
+            "slashing"
+           ]
+          },
+          {
+           "type": "if_target_state",
+           "states": [
+            "inside dry weather"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "formula": "pb",
+             "damage_types": [
+              "necrotic",
+              "slashing"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Thunder": {
+       "on_fail": [
+        {
+         "type": "if_aspect",
+         "ids": [
+          "tianxia.aspect.weather"
+         ],
+         "once_per_turn": "weather_cut",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "lightning",
+            "thunder"
+           ]
+          },
+          {
+           "type": "if_target_state",
+           "states": [
+            "inside thunder weather"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "formula": "pb",
+             "damage_types": [
+              "lightning",
+              "thunder"
+             ]
+            }
+           ]
+          }
+         ]
+        }
        ]
       }
      }

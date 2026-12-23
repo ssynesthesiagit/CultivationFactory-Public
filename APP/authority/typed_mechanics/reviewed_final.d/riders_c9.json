@@ -22,7 +22,34 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "62bcfa849d56ac5cb8fcad58a2261e79c94e264a6029b440eaa6d3c523cf8b37"
+   "text_sha256": "62bcfa849d56ac5cb8fcad58a2261e79c94e264a6029b440eaa6d3c523cf8b37",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "AIR_BASE_GATHER_CURRENT"
+     ],
+     "zone": {
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "self",
+        "effects": [
+         {
+          "type": "free_feet",
+          "applies_to": "target",
+          "quiet": 10
+         }
+        ],
+        "per_round": true
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.air.arrow_turning_breath_guard": {
    "effects": [
@@ -124,10 +151,19 @@
    },
    "target": null,
    "text_sha256": "490f68877a5fa3ea6862f5c161cbf13ddcf99e220a87ca879addf7b5bb9b0fbc",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Breath-Braced Body (authority/bible/02_aspects_of_the_dao/01_air.md:83).",
     "Not typed in this row: Sleeve-Fan Method (authority/bible/02_aspects_of_the_dao/01_air.md:84)."
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "AIR_BASE_GATHER_CURRENT",
+      "AIR_BASE_WIND_LASH"
+     ],
+     "plus_range_ft": 15
+    }
    ]
   },
   "tianxia.talent.air.court_of_the_four_winds_air_domain": {
@@ -135,25 +171,99 @@
     {
      "type": "state",
      "name": "court_of_the_four_winds",
-     "duration": "one_minute",
-     "ends_if_incapacitated": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:145",
-     "applies_to": "self"
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "ends_if_incapacitated": true
     },
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
+     "name": "Court of the Four Winds",
      "distance_ft": 40,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:145",
-     "origin": "model_v2",
-     "difficult": false
+     "duration": "concentration",
+     "centered_on_self": true,
+     "follows_owner": true,
+     "difficult": "hostile",
+     "shots": {
+      "mode": "DISADVANTAGE",
+      "who": "hostile"
+     },
+     "profile": {
+      "counts_as": "air current"
+     },
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "damage_types": [
+            "slashing"
+           ]
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 15,
+           "direction": "away"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "four_winds_allies",
+       "who": "ally",
+       "name": "Court of the Four Winds",
+       "reading": "+15 feet Speed, Fly Speed 30 feet, and Three-Quarters Cover against ranged attacks.",
+       "speeds": {
+        "fly_speed_ft": 30
+       },
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 15
+        },
+        {
+         "field": "armor_class_vs_ranged",
+         "operation": "ADD",
+         "value": 5
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -189,7 +299,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "68c21335ec3db0b4a0130f2f6f4952a023e48ead837b8c36ffaac2304ca1673e"
+   "text_sha256": "68c21335ec3db0b4a0130f2f6f4952a023e48ead837b8c36ffaac2304ca1673e",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations": {
    "effects": [],
@@ -805,56 +916,206 @@
   "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#pact_brother_battle_rhythm": {
    "effects": [
     {
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Pact-Brother Battle Rhythm",
+       "count": 1,
+       "options": [
+        {
+         "label": "Lower Bond Strain by 1",
+         "effects": [
+          {
+           "type": "spend_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.bond_strain",
+           "flat": 1
+          }
+         ]
+        },
+        {
+         "label": "Advantage on the next attack against this foe",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "incoming_attack",
+            "next": true
+           },
+           "on": "the next attack against it",
+           "duration": "next_attack"
+          }
+         ]
+        },
+        {
+         "label": "Shift up to 10 feet",
+         "effects": [
+          {
+           "type": "move_without_provoking",
+           "applies_to": "self",
+           "distance_ft": 10,
+           "exempt_from": "all"
+          }
+         ]
+        },
+        {
+         "label": "Your spirit shifts up to 10 feet",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "spirit",
+           "effects": [
+            {
+             "type": "teleport",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "no_opportunity_attacks": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "pact_rhythm",
+       "label": "Pact-Brother Battle Rhythm (used)",
+       "applies_to": "self",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
-     },
-     "type": "advantage",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "the next attack vs that foe",
-     "duration": "next_attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:94",
-     "choice": "advantage",
-     "label": "The next attack roll against {creature} has Advantage",
-     "origin": "reviewed"
+     ],
+     "by": "self",
+     "on": "enemy",
+     "subject": "marked Spirit's Blow",
+     "unless": "pact_rhythm"
     },
     {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 10,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:94",
-     "choice": "move",
-     "label": "Move yourself or {spirit} up to 10 feet, without provoking Opportunity Attacks",
-     "origin": "reviewed"
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Pact-Brother Battle Rhythm",
+       "count": 1,
+       "options": [
+        {
+         "label": "Lower Bond Strain by 1",
+         "effects": [
+          {
+           "type": "spend_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.bond_strain",
+           "flat": 1
+          }
+         ]
+        },
+        {
+         "label": "Advantage on the next attack against this foe",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "incoming_attack",
+            "next": true
+           },
+           "on": "the next attack against it",
+           "duration": "next_attack"
+          }
+         ]
+        },
+        {
+         "label": "Shift up to 10 feet",
+         "effects": [
+          {
+           "type": "move_without_provoking",
+           "applies_to": "self",
+           "distance_ft": 10,
+           "exempt_from": "all"
+          }
+         ]
+        },
+        {
+         "label": "Your spirit shifts up to 10 feet",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "spirit",
+           "effects": [
+            {
+             "type": "teleport",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "no_opportunity_attacks": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "pact_rhythm",
+       "label": "Pact-Brother Battle Rhythm (used)",
+       "applies_to": "self",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "by": "spirit",
+     "on": "enemy",
+     "subject": "marked Your Blow",
+     "unless": "pact_rhythm"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Your Blow",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ],
+     "on": "enemy",
+     "by": "self"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Spirit's Blow",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ],
+     "on": "enemy",
+     "by": "spirit"
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "1/round when you and a Covenant spirit both damage the same foe",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "modifies": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -863,31 +1124,85 @@
    },
    "target": null,
    "text_sha256": "34e5af56748382f3572dcfa3a66a03a0a126ecc155f9e0e1ad09c8065db2c78a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spirit_companions.spirit_intercession_reaction_within_30_ft": {
    "subject_relation": "own_summon",
    "effects": [
     {
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
-      }
-     },
      "type": "disadvantage",
      "applies_to": "attacker",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 30,
+     "roll_target": {
+      "kind": "attack"
+     },
      "roll": "triggering_attack",
      "on": "the triggering attack roll",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:60"
+     "duration": "instant"
+    },
+    {
+     "type": "mark",
+     "mark": "Interceded",
+     "applies_to": "self",
+     "duration": {
+      "kind": "until_end_of_turn"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Interceded",
+       "applies_to": "self"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Spirit Intercession: the attack still hit",
+       "count": 1,
+       "options": [
+        {
+         "label": "Spend 1 CP",
+         "effects": [
+          {
+           "type": "spend_resource",
+           "applies_to": "self",
+           "resource_id": "cp",
+           "flat": 1
+          }
+         ]
+        },
+        {
+         "label": "Gain 1 Bond Strain",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.bond_strain",
+           "flat": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "enemy",
+     "on": "spirit",
+     "self": "marked Interceded"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Interceded",
+       "applies_to": "self"
+      }
+     ],
+     "by": "enemy",
+     "on": "spirit",
+     "self": "marked Interceded"
     }
    ],
    "options": null,
@@ -913,7 +1228,7 @@
    },
    "target": null,
    "text_sha256": "8ec36c6cdaaf304b0b2e22e849cd515f0a37ab12e3ef3790113f6ddb216d4985",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

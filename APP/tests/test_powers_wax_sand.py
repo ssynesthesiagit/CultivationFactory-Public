@@ -116,8 +116,8 @@ def test_kindle_wax(monkeypatch, option, target, read):
 # Mold Wax walls, plain and with the talents that change them (CL, talents, squares, cover, hit points).
 @pytest.mark.parametrize("cl, talents, option, squares, cover, hp, immune, qi_left", [
     (9, [], "Set Shape", 4, None, "10+3*cl", False, 8),
-    (3, ["wax_rampart_mold_talent"], "Set Shape", 2, True, "10+5*cl", False, 8),
-    (9, ["wax_rampart_mold_talent"], "Set Shape", 4, "three_quarters", "10+5*cl", False, 8),
+    (3, ["wax_rampart_mold_talent"], "Set Shape", 2, True, "10+3*cl+2*cl", False, 8),
+    (9, ["wax_rampart_mold_talent"], "Set Shape", 4, "three_quarters", "10+3*cl+2*cl", False, 8),
     (9, ["palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive#unmelting_scripture"],
      "Set Shape + Unmelting Scripture", 4, None, "10+3*cl", True, 7),
 ])
@@ -184,7 +184,7 @@ def test_dune_bank(monkeypatch, sand, spent, taken):
     pick(monkeypatch)
     f = Fight(["SAND_BASE_GATHER_SAND", BANK], cl=9, qi=9)
     if sand:
-        press(f, "Gather Sand: Action", at=here(f, f.me), target=None)
+        press(f, "Gather Sand: Action, conjured", at=here(f, f.me), target=None)
         f.next_round()
     ready(f.e)
     f.e.state.current_actor_id = FOE

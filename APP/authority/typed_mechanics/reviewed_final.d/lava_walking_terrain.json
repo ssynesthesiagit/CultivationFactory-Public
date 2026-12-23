@@ -2,13 +2,6 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.lava-walking-immortal": {
-   "text_sha256": "b25492701bfd6a33790b892193bba6335b44175979999352c781710627aeb7e4",
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed"
-   },
    "effects": [
     {
      "type": "resistance",
@@ -18,8 +11,13 @@
      ]
     }
    ],
-   "options": [],
    "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
    "range": null,
    "area": null,
    "cost": [],
@@ -31,8 +29,11 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "text_sha256": "b25492701bfd6a33790b892193bba6335b44175979999352c781710627aeb7e4",
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -22,42 +22,44 @@
       "limit": "once_per_turn",
       "named": false,
       "trigger": "damage"
+     }
+    },
+    {
+     "type": "state",
+     "name": "furnace_heart",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:176"
+     "ends_if_incapacitated": true,
+     "rule": {
+      "burn": {
+       "pb": 1
+      },
+      "overheat": "half"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "types": [
+      "fire"
+     ],
+     "while": "furnace_heart",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "formula": "pb"
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Burn"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "damage_modifier",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "pb",
-      "damage_types": [
-       "fire"
-      ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "one_minute",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:176",
-      "origin": "model_v2"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -84,7 +86,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "FIRE_TAL_INCINERATING_LANCE": {
    "text_sha256": "2a4aa521a3e8c65ba505132115055fa75525308afca829b9baf427dba6721d31",
@@ -257,6 +259,7 @@
      {
       "type": "hp_cost",
       "formula": "double_pb",
+      "overheat": true,
       "lands": "use"
      }
     ],

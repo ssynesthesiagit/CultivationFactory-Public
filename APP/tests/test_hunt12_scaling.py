@@ -13,7 +13,10 @@ def test_marrow_keeps_constitution_bonus_through_table_reload(tmp_path, auto, cl
     chosen = candidate(combat, mid, lambda c: c.display_name == "Marrow Regeneration")
     if auto:
         combat.set_controller_mode(mid, actor_id=ME, controller_mode="LOCAL_AUTO")
-    assert send(combat, table, mid, chosen, auto=auto)["status"] == "COMMITTED"
+    result = send(combat, table, mid, chosen, auto=auto)
+    if not auto:  # healed: "choose one" save to repeat, each for 2 Stamina
+        result = send(combat, table, mid, chosen, answers=[{**result["reaction"]["context"], "selection": "DECLINE"}])
+    assert result["status"] == "COMMITTED"
     engine = reload(tmp_path, mid)
     rolls = [e.payload for e in engine.events if e.event_type == "DAMAGE_ROLLED"]
     assert len(rolls) == 1 and rolls[0]["expression"] == f"{count}d10+4"
@@ -33,7 +36,7 @@ def test_scaling_changes_only_count_and_sides(bonus):
 def test_reviewed_needle_flick_keeps_its_aspect_bonus(cl, count, key_mod):
     from tests.h1_support import mechanics
     effect = mechanics()["TAL_METAL_NEEDLE_FLICK"]["effects"][0]["on_hit"][0]
-    ctx = Context(None, None, None, None, {"numbers": {"cl": cl, "key_mod": key_mod}}, [])
+    ctx = Context(None, SimpleNamespace(conditions={}), None, None, {"numbers": {"cl": cl, "key_mod": key_mod}}, [])
     scaled = _effect_dice(ctx, effect)
     # R22 repair 5e7ab80e removed the duplicate dice bonus; the printed Metal
     # modifier remains in the effect formula and must survive every CL band.

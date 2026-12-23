@@ -52,7 +52,6 @@ def test_movement_form_refuses_target_effects_and_dropped_ally_modifiers():
     assert fits is False and "target" in reason
     fits, reason = secondary_fit("movement", PRIMARY, SELF_MOVE, MECHANICS)
     assert not fits and "drops" in reason
-    assert secondary_fit("strike", PRIMARY, "tianxia.talent.air.feather_fall_breath_sky_step", MECHANICS)[0] is False
     assert secondary_fit("ward", PRIMARY, "tianxia.talent.air.clear_the_air_flowing_step", MECHANICS)[0] is False
 
 

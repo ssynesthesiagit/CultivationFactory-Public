@@ -7,8 +7,17 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A hostile creature or meaningful environmental hazard deals Fire damage to you.",
+    "trigger": "A hostile creature or hazard deals Fire damage to you",
     "trigger_events": [
+     {
+      "kind": "damaged",
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ],
+    "modifies": null,
+    "trigger_reading": [
      {
       "kind": "damaged",
       "damage_types": [
@@ -28,18 +37,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "distance_ft": 10,
-     "duration": "instant",
-     "no_opportunity_attacks": true,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1528",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "options": [
     {
      "label": "Bank the Heat",
@@ -47,10 +45,7 @@
       {
        "type": "temp_hp",
        "applies_to": "self",
-       "flat": 0,
-       "formula": "double_pb",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1526",
-       "origin": "reviewed"
+       "formula": "double_pb"
       }
      ]
     },
@@ -60,9 +55,8 @@
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "flat": 1,
-       "evidence": "Regain 1 Qi.",
-       "origin": "reviewed"
+       "resource_id": "resource:core.qi",
+       "flat": 1
       }
      ]
     },
@@ -72,12 +66,8 @@
       {
        "type": "movement",
        "applies_to": "self",
-       "flat": 0,
        "distance_ft": 10,
-       "duration": "instant",
-       "no_opportunity_attacks": true,
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1528",
-       "origin": "reviewed"
+       "no_opportunity_attacks": true
       }
      ]
     },
@@ -87,14 +77,12 @@
       {
        "type": "advantage",
        "applies_to": "self",
+       "on": "attack rolls",
+       "duration": "until_end_of_your_next_turn",
        "roll_target": {
         "kind": "attack",
         "next": true
-       },
-       "on": "your next Cultivation Attack",
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1529",
-       "origin": "reviewed"
+       }
       }
      ]
     },
@@ -108,14 +96,12 @@
         "blinded",
         "poisoned"
        ],
-       "count": "1",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1530",
-       "origin": "reviewed"
+       "count": 1
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch": {
    "text_sha256": "82b0224b904a36b1bb94926e71799fd418d7b1a2db304f483bbb1fa15491cb0d",
@@ -123,7 +109,8 @@
     "economy": "passive",
     "requirement": null,
     "source": "reviewed",
-    "trigger": null
+    "trigger": null,
+    "modifies": null
    },
    "cost": [],
    "duration": {
@@ -138,52 +125,46 @@
      "damage_types": [
       "fire"
      ],
-     "evidence": "Gain Resistance to Fire damage.",
-     "origin": "reviewed"
+     "duration": "until_removed"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "powered": true,
+     "limit": "once_per_turn",
+     "once_group": "cinder_touch",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "formula": "pb"
+      },
+      {
+       "type": "condition",
+       "condition": "revealing_ember",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "condition_data": {
+        "label": "Revealing Ember: cannot benefit from Invisible or hiding",
+        "rule": {
+         "no_benefit_from": [
+          "invisible",
+          "hidden"
+         ]
+        }
+       }
+      }
+     ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [],
-    "scope": "any_aspect_technique",
-    "any_aspect": true,
-    "when": "hit",
-    "optional": false,
-    "limit": "once_per_turn",
-    "target_requires": {
-     "damage_types_any": [
-      "acid",
-      "bludgeoning",
-      "cold",
-      "fire",
-      "force",
-      "lightning",
-      "necrotic",
-      "piercing",
-      "poison",
-      "psychic",
-      "radiant",
-      "slashing",
-      "thunder",
-      "void"
-     ]
-    },
-    "effects": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "pb",
-      "damage_types": [
-       "fire"
-      ],
-      "evidence": "takes additional Fire damage equal to your Proficiency Bonus",
-      "origin": "reviewed"
-     }
-    ]
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "modifier": null,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.barrage.intercepting_shot_guard": {
    "text_sha256": "9c9b8ed1c88b0e9297dbd6ed790ff570a183dcc734cb7640e891a7d98ac2e2de",

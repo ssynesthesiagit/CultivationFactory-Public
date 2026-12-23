@@ -70,23 +70,53 @@
    "automation_coverage": "FULL"
   },
   "insight.severed-thread-recovery": {
-   "text_sha256": "44effca7154d8e97ff21783c6fd7914b7d22b4c4a3856f419fecf93520401cb1",
-   "activation": {
-    "economy": "passive"
-   },
-   "effects": [],
-   "options": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "watcher": "any_creature",
+     "own_summon": "puppet_vessel",
+     "limit": "once_per_scene",
+     "uses": [
+      [
+       1,
+       1
+      ],
+      [
+       15,
+       2
+      ]
+     ],
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "evidence": "cp"
+      }
+     ]
+    }
+   ],
    "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "trigger_kind": null,
+    "requirement": null,
+    "source": "printed",
+    "modifies": null
+   },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant"
-   },
+   "duration": null,
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "44effca7154d8e97ff21783c6fd7914b7d22b4c4a3856f419fecf93520401cb1",
+   "automation_coverage": "FULL"
   }
  }
 }

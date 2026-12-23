@@ -2,26 +2,46 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.debt-collector": {
-   "text_sha256": "37b4d6cb5c02677e64a4f92ce56ff4f5974c44214441a9c7e37aeb310b7ddef3",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "mark": "Debt Imprint",
+     "mark_count": 3,
+     "within_ft": 60,
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "cp",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "source": "reviewed_final"
+    "source": "printed",
+    "trigger": null,
+    "trigger_kind": null,
+    "requirement": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "concentration": false
-   },
+   "duration": null,
    "target": null,
-   "automation_coverage": "RIDERS_ONLY",
    "after": null,
-   "min_cp_cost": null
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "37b4d6cb5c02677e64a4f92ce56ff4f5974c44214441a9c7e37aeb310b7ddef3",
+   "automation_coverage": "FULL"
   },
   "insight.merciless-accountant": {
    "text_sha256": "87365fc9dc08540c2f426e73731625b6b3e5d2445db3fe748e6de4a160ff4ff4",

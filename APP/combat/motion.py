@@ -16,21 +16,24 @@ rows existed has none, so it replays unchanged.
   terrain_immunity  ext/field_rules.py reads named terrain exemptions and their owner and parts
   oa_disadvantage   opportunity attacks against it have Disadvantage
   no_oa_unseen      no opportunity attack against it from a creature that can't see it (Silent Step)
+  no_oa_marked      no opportunity attack against it from a creature bearing its "mark"
   regain_focus      taking one of these as its Action regains Martial Focus (Coordinated Movement: Dash, Disengage;
                     Gather the Current: Dodge, Disengage)
   hide_advantage    Advantage on checks to Hide while obscured (Silent Step)
+  hide_shared       allies within ``range_ft`` that may hide, up to its Proficiency Bonus, share its Stealth roll
+  hide_kept         an attack does not give it away: ``on`` "drop" (it dropped the target) or "miss" (once a turn)
+  hidden_also       what its Stalker talents count beside Hidden (combat/stealth.py stalks)
+  found_worse       a searcher bearing its ``mark`` has Disadvantage to find it
   afterimage        compiled ownership consumed by ext.athletics at committed movement steps; shared condition
                     queries/removal remain here. The legacy moved_ft total is bookkeeping, not image production.
-  disengage_hex     when it Disengages, the first creature whose reach it leaves has Disadvantage on its next melee
-                    attack against it before its next turn (Current Between Steps)
   speed_floor       ordinary effects cannot reduce its Speed below its normal value (Juggernaut): a typed Speed penalty or
                     "halve its Speed" is not applied to it (typed_executor _modifier); an effect that sets its Speed to 0,
                     and the Grappled / Restrained conditions, still work
 
 "While" conditions: "martial_focus" (it holds Martial Focus), "obscured" (it stands in Dim Light or darkness -- an
 unlit square of the map -- or in smoke, fog or an area that is lightly or heavily obscured; FD-19 made the light part
-of that answer, combat/lighting.py) and "condition:<id>" (it bears that condition: Juggernaut's Adrenaline marker,
-"condition:typed.body_adrenaline_juggernaut").
+of that answer, combat/lighting.py), "condition:<id>" (it bears that condition: Juggernaut's Adrenaline marker,
+"condition:typed.body_adrenaline_juggernaut") and "inside <area>" / "near <area>" (event_filters: an area of its own).
 """
 
 from __future__ import annotations
@@ -45,7 +48,6 @@ from .space import point
 
 FOCUS = "resource:core.martial_focus"
 AFTERIMAGE = "condition:typed.afterimage"
-HEX = "condition:typed.current_between_steps"
 ACTIONS = {"system:combat.dash": "dash", "system:combat.disengage": "disengage", "system:combat.dodge": "dodge"}
 
 
@@ -123,6 +125,10 @@ def _holds(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
         return effect_eligibility.holds(actor, need)
     if isinstance(need, str) and need.startswith("condition:"):
         return any(condition.condition_id == need for condition in actor.conditions.values())
+    if need.startswith(("inside ", "near ")):
+        from .event_filters import _in_state
+
+        return _in_state(engine, actor, actor, need)
     return True
 
 
@@ -226,7 +232,7 @@ def speed_bonus(engine: Any, actor: Any) -> int:
 
     if any(condition.condition_id == carry.ENCUMBERED for condition in actor.conditions.values()):
         return 0  # over its carrying capacity: Speed at most 5 feet
-    return sum(int(row.get("ft") or 0) for row in _active(engine, actor, "speed_bonus"))
+    return sum(actor.speed_ft if row["ft"] == "speed" else row["ft"] for row in _active(engine, actor, "speed_bonus"))  # "speed": doubled
 
 
 def ignores_difficult(engine: Any, actor: Any) -> bool:
@@ -484,6 +490,10 @@ def hide_mode(engine: Any, actor: Any) -> str | None:
 
 
 def allows_opportunity_attack(engine: Any, reactor: Any, mover: Any) -> bool:
+    from .typed_executor import bears_mark
+
+    if any(bears_mark(reactor, mover.entity_id, row["mark"]) for row in _rows(engine, mover, "no_oa_marked")):
+        return False
     if not _rows(engine, mover, "no_oa_unseen"):
         return True
     from . import stealth
@@ -533,30 +543,7 @@ def strike_afterimage(engine: Any, target: Any, source: str) -> None:
 
 
 def leaving_reach(engine: Any, mover: Any, previous: Any, nxt: Any) -> None:
-    rows = _rows(engine, mover, "disengage_hex")
-    if not rows or not mover.turn_flags.get("disengaged") or mover.turn_flags.get("hexed"):
-        return
-    from . import typed_reactions
-
-    for other in sorted(engine.state.actors.values(), key=lambda row: row.entity_id):
-        if not other.active or other.team_id == mover.team_id:
-            continue
-        reach = typed_reactions.opportunity_reach(engine, other) or 5
-        if engine.grid.distance_ft(other.position, previous) <= reach < engine.grid.distance_ft(other.position, nxt):
-            mover.turn_flags["hexed"] = True
-            engine._apply_condition(other, HEX, f"passive:{rows[0]['feature_id']}", mover.entity_id, expires_on="START_OF_SOURCE_NEXT_TURN",
-                                    data={"against": mover.entity_id, "label": f"Disadvantage on its next melee attack against {mover.display_name}"})
-            return
-
-
-def attack_mode(engine: Any, attacker: Any, target: Any, *, melee: bool, source: str) -> str | None:
-    """Current Between Steps on the next melee attack (spent)."""
-    if melee:
-        for condition in attacker.conditions.values():
-            if condition.condition_id == HEX and (condition.data or {}).get("against") == target.entity_id:
-                engine._remove_condition(attacker, HEX, source)
-                return "DISADVANTAGE"
-    return None
+    """gate4_engine calls this on every step; no ability needs it."""
 
 
 def opportunity_disadvantage(engine: Any, attacker: Any, target: Any) -> list[dict[str, Any]]:

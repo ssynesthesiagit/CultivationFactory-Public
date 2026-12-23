@@ -51,7 +51,8 @@ def normalize_ambient(value: Any) -> dict[str, Any]:
 
 def merge_ambient(current: dict[str, Any], delta: dict[str, Any]) -> dict[str, Any]:
     """The one merge rule, shared by the live commit and the replay reducer."""
-    return {**current, **{key: delta[key] for key in FIELDS if key in delta}}
+    put_out = [*(current.get("put_out") or ()), *(delta.get("put_out") or ())]  # map lights an ability has put out
+    return {**current, **{key: delta[key] for key in FIELDS if key in delta}, **({"put_out": put_out} if put_out else {})}
 
 
 def validate_ambient_binding(engine: Any, intent: Any, binding: dict[str, Any]) -> dict[str, Any]:

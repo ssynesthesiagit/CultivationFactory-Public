@@ -6,7 +6,19 @@
    "lowest": 19,
    "pair_role": "answer",
    "auto94": true,
-   "covers": []
+   "covers": [],
+   "lowest_by_cl": [
+    [
+     1,
+     14,
+     19
+    ],
+    [
+     15,
+     20,
+     18
+    ]
+   ]
   }
  }
 }

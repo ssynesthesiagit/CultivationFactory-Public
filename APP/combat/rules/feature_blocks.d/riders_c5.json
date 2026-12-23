@@ -5,7 +5,8 @@
    "on": "direct",
    "add_pb": true,
    "after_effects": [
-    "unmaking_cost"
+    "gain_resource",
+    "damage"
    ],
    "label": "Black Trace"
   },
@@ -18,7 +19,7 @@
    "block": "object_damage",
    "on": "technique",
    "dice": {
-    "count": 12,
+    "count": 24,
     "sides": 8
    },
    "label": "Third Ruin Form: Severing Wave"

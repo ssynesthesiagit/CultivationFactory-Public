@@ -18,11 +18,7 @@ in this module). What each sense does here:
 Pure Darkness halves every sense but Darkvision for a creature inside it or looking at one inside it. No sense sees
 through a wall that blocks sight (Total Cover): line of sight is still the grid's.
 
-The Way of Darkness's Melds (Darkvision, Dark Slaughter, Clearsight, Hide in Darkness, Step Through Darkness): several at once
-(owner 2026-09-29 struck the printed "only one Meld talent granted by the same cultivator"). Melds are cast before a fight
-(combat/prefight.py) or in it: "Meld: <talent>" (an Action; Concentration unless Persistent Meld's
-2 CP are paid too; the timed sense grants below). A fight made before pre-fight buffs starts with the first the character
-knows (combat/rules/senses.json melds). ``meld_active`` answers for every Meld.
+A sense an ability gives for a while (gain_sense) is held by whoever it was given to; the Way of Darkness's Meld is one.
 """
 
 from __future__ import annotations
@@ -42,7 +38,6 @@ from .terrain_occlusion import segment_clear
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "senses.json"
 SENSE = "condition:typed.sense"      # a sense for a while (data: sense, range_ft, until_round, source, concentration)
-MELD = "condition:typed.meld_set"    # the Meld it chose in the fight (data: talent, concentration, source)
 MARTIAL_FOCUS = "resource:core.martial_focus"
 
 
@@ -133,8 +128,7 @@ def _range(row: dict[str, Any], cl: int) -> int:
 
 
 def compile_grants(owned_ids: list[str], cl: int) -> dict[str, Any] | None:
-    """The bundle's senses: every always-on (or Martial Focus, or Meld) sense its records give, the Melds it knows and
-    the one it starts with. None when it has none."""
+    """The bundle's senses: every always-on (or Martial Focus) sense its records give. None when it has none."""
     table = rules()
     owned = list(dict.fromkeys(owned_ids))
     rows = []
@@ -145,11 +139,10 @@ def compile_grants(owned_ids: list[str], cl: int) -> dict[str, Any] | None:
         for row in grant.get("senses") or []:
             rows.append({"feature_id": record, "sense": row["sense"], "range_ft": _range(row, cl), "when": grant.get("when") or "always",
                          **({"or_add_ft": int(row["or_add_ft"])} if row.get("or_add_ft") else {})})
-    melds = [talent for talent in (table.get("melds") or {}).get("talents") or [] if talent in owned]
     gm = {record: note for record, note in (table.get("gm") or {}).items() if record in owned}
-    if not rows and not melds and not gm:
+    if not rows and not gm:
         return None
-    return {"rows": rows, "melds": melds, "meld_start": melds[0] if melds else None, **({"gm": gm} if gm else {})}
+    return {"rows": rows, **({"gm": gm} if gm else {})}
 
 
 def _bundle(engine: Any, actor_id: str) -> dict[str, Any]:
@@ -163,39 +156,6 @@ def _bundle(engine: Any, actor_id: str) -> dict[str, Any]:
                            for row in doc.get("summons") or () if row.get("actor_id") == actor_id), None)
         cache[actor_id] = (bundle or {}).get("senses") or {}
     return cache[actor_id]
-
-
-# ------------------------------------------------------------------------------------------------ the Meld
-def melds_of(engine: Any, actor: Any) -> list[str]:
-    """The Melds it benefits from now, most recent last: the one it started with (a fight made without pre-fight buffs),
-    then every one granted in (or before) the fight while its Concentration lasts unless Persistent. Several at once
-    (owner 2026-09-29: the printed "only one Meld talent granted by the same cultivator" is removed)."""
-    granted = sorted((condition for condition in actor.conditions.values() if condition.condition_id == MELD),
-                     key=lambda condition: condition.applied_sequence)
-    start = _bundle(engine, actor.entity_id).get("meld_start")
-    out = [start] if start else []
-    for condition in granted:
-        data = condition.data or {}
-        if data.get("concentration") and not concentrating_on(engine.state.actors.get(data.get("caster_id"), actor), data.get("source")):
-            continue  # its Concentration ended, and the Meld with it (current or held: combat/concentration.py)
-        if data.get("talent") and data["talent"] not in out:
-            out.append(data["talent"])
-    return out
-
-
-def meld_of(engine: Any, actor: Any) -> str | None:
-    """The most recent Meld it benefits from (melds_of has them all)."""
-    melds = melds_of(engine, actor)
-    return melds[-1] if melds else None
-
-
-def meld_active(engine: Any, actor: Any, talent_id: str) -> bool:
-    """Whether a Meld talent works for this fighter now. A fighter whose bundle lists no Melds (compiled before, or a
-    character that is not a Dark cultivator) keeps what it had."""
-    melds = _bundle(engine, actor.entity_id).get("melds") or []
-    if talent_id not in melds:
-        return True
-    return talent_id in melds_of(engine, actor)
 
 
 # ------------------------------------------------------------------------------------------------ its senses now
@@ -221,21 +181,20 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
                            for c in actor.conditions.values())
                 if not live:
                     continue
-            if data.get("concentration") and not concentrating_on(actor, data.get("source")):
+            if data.get("concentration") and not concentrating_on(engine.state.actors.get(condition.source_actor_id, actor), data.get("source")):
                 continue
             source = str(data.get("source") or condition.source_definition_id)
             action = engine.action_catalog.get(source)
             typed_source = ((action.parameters or {}).get("typed") or {}) if action is not None else {}
             rows.append({"feature_id": str(typed_source.get("option_of") or typed_source.get("source") or source),
                          "sense": data.get("sense"), "range_ft": int(data.get("range_ft") or 0), "when": "active",
+                         **({"or_add_ft": int(data["or_add_ft"])} if data.get("or_add_ft") else {}),
                          **({"against_conditions": list(data["against_conditions"])} if data.get("against_conditions") else {})})
     for row in rows:
         if unrestricted_only and row.get("against_conditions"):
             continue
         when = row.get("when") or "always"
         if when == "martial_focus" and actor.resources.get(MARTIAL_FOCUS, 0) < 1:
-            continue
-        if when == "meld" and not meld_active(engine, actor, str(row.get("feature_id") or "")):
             continue
         sense, feet = str(row.get("sense") or ""), int(row.get("range_ft") or 0)
         if not sense or feet <= 0:
@@ -277,6 +236,10 @@ def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
     5 feet and halves the others."""
     if sense == "spiritual_sense" and getattr(seen, "perception_cell", False):
         return 0  # Spiritual Sense perceives creatures, not empty terrain.
+    from .typed_executor import condition_rules
+
+    if seen.conditions and any(rule.get("undetectable") for rule in condition_rules(seen)):
+        return 0  # no sense but ordinary sight has it
     row = of(engine, viewer, unrestricted_only=unrestricted_only, seen=seen).get(sense)
     if not row:
         return 0
@@ -284,6 +247,10 @@ def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
         return 0
     feet = int(row["range_ft"])
     pure = [zone] if zone is not None and _pure(zone) else ([] if zone is not None else _pure_around(engine, viewer, seen))
+    if pure:
+        from .zones import unharmed_by
+
+        pure = [area for area in pure if not unharmed_by(area, viewer)]
     if pure:
         if sense == "darkvision":
             feet = min(feet, int((rules().get("pure") or {}).get("darkvision_ft") or 5))
@@ -861,12 +828,13 @@ def summary(engine: Any, actor: Any) -> list[str]:
 
 # ------------------------------------------------------------------------------------------------ senses for a while
 def _grant(ctx: Any, sense: str, feet: int, *, duration: dict[str, Any], against: list[str] | None = None,
-           requires_condition: str | None = None, requires_condition_data: dict[str, Any] | None = None) -> None:
+           requires_condition: str | None = None, requires_condition_data: dict[str, Any] | None = None,
+           or_add_ft: int = 0, holder: Any = None) -> None:
     from .effect_endings import until_round
 
     if feet <= 0:
         return
-    engine, actor = ctx.engine, ctx.actor
+    engine, actor = ctx.engine, holder or ctx.actor
     for iid, condition in list(actor.conditions.items()):  # using it again renews it
         if condition.condition_id == SENSE and (condition.data or {}).get("source") == ctx.source and (condition.data or {}).get("sense") == sense:
             actor.conditions.pop(iid)
@@ -875,9 +843,10 @@ def _grant(ctx: Any, sense: str, feet: int, *, duration: dict[str, Any], against
     concentration = bool(duration.get("concentration"))
     until = None if concentration else until_round(engine, duration)
     label = f"{sense.replace('_', ' ').title()} {feet} ft"
-    engine._apply_condition(actor, SENSE, ctx.source, actor.entity_id, expires_on="UNTIL_REMOVED",
+    engine._apply_condition(actor, SENSE, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
                             data={"sense": sense, "range_ft": feet, "source": ctx.source, "label": label, "concentration": concentration,
                                   **({"until_round": until} if until is not None else {}),
+                                  **({"or_add_ft": or_add_ft} if or_add_ft else {}),
                                   **({"against_conditions": list(against)} if against else {}),
                                   **({"requires_condition": requires_condition} if requires_condition else {}),
                                   **({"requires_condition_data": dict(requires_condition_data)} if requires_condition_data else {})})
@@ -897,7 +866,8 @@ def sense_while_active(ctx: Any) -> None:
 
 
 def gain_sense(ctx: Any, eff: dict[str, Any]) -> None:
-    """A typed sense for the ability's duration; requires_condition binds it to live owner state."""
+    """A typed sense for the ability's duration, for the user or (applies_to "ally") whoever it is used on;
+    ``or_add_ft``: how much further it reaches for one who has it already; requires_condition binds it to live owner state."""
     if eff.get("expend") == "martial_focus":
         if ctx.actor.resources.get(MARTIAL_FOCUS, 0) < 1:
             ctx.rider("No Martial Focus to expend.")
@@ -906,7 +876,8 @@ def gain_sense(ctx: Any, eff: dict[str, Any]) -> None:
     feet = _range(eff, int((ctx.numbers or {}).get("cl") or 1))
     _grant(ctx, str(eff.get("sense") or ""), feet, duration=dict((ctx.typed or {}).get("duration") or {}),
            requires_condition=str(eff["requires_condition"]) if eff.get("requires_condition") else None,
-           requires_condition_data=eff.get("requires_condition_data"))
+           requires_condition_data=eff.get("requires_condition_data"), or_add_ft=int(eff.get("or_add_ft") or 0),
+           holder=ctx.target if eff.get("applies_to") == "ally" else None)
 
 
 def nominal_senses_end(engine: Any, actor: Any, checkpoint: str) -> None:
@@ -922,7 +893,7 @@ def senses_end(engine: Any, actor: Any) -> None:
             continue
         data = condition.data or {}
         over = data.get("until_round") is not None and engine.state.round_number >= int(data["until_round"])
-        dropped = data.get("concentration") and not concentrating_on(actor, data.get("source"))  # current or held
+        dropped = data.get("concentration") and not concentrating_on(engine.state.actors.get(condition.source_actor_id, actor), data.get("source"))  # current or held
         if over or dropped:
             actor.conditions.pop(iid)
             engine._append_event("CONDITION_REMOVED", str(data.get("source") or "senses"), actor_id=actor.entity_id, target_ids=(actor.entity_id,),

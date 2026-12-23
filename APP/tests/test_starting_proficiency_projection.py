@@ -44,7 +44,7 @@ def _contract() -> dict:
                     "required_count": 1,
                     "allowed_values": ["Deception", "Insight"],
                     "duplicate_result": "expertise",
-                    "source_text": "You gain proficiency in Deception or Insight.",
+                    "source_text": "**Proficiency:** Deception or Insight.",
                     "source_evidence": [{
                         "source_path": "authority/test-origin.md",
                         "source_hash": "b" * 64,

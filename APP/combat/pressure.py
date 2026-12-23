@@ -1,11 +1,11 @@
-"""A Foundation's one-point pool (Severance Edge, Golden Sea Pulse, ...) and body-pressure saves, as data.
+"""A pool that fills during a fight (a Foundation's one point, a subpath's Charges or Beats) and body-pressure saves, as data.
 
 Rows in the character's typed_passives (combat/rules/feature_blocks.d, compiled by typed_reactions.compile_blocks):
 
-  generate    gain 1 of ``resource_id`` (up to ``max``, at most ``per_round`` a round) after an event that one of the
-              ``on`` lines names (combat/event_filters.py). ``refresh``: gaining it again while held renews its time.
+  generate    gain 1 of ``resource_id`` (up to ``max``, once a round, or with "per": "turn" once a turn) after an event that
+              one of the ``on`` lines names (combat/event_filters.py); ``max`` and a line's ``least`` may be "pb". ``refresh``: gaining it again while held renews its time.
               ``expires``: "end_of_next_turn" -- gone at the end of the owner's next turn (one gained on its own turn
-              lasts through the following one). ``exclude_own_spend``: not from an ability this pool paid for
+              lasts through the following one); null keeps it. ``exclude_own_spend``: not from an ability this pool paid for
   save_bonus  +``bonus`` to a save of ``abilities`` against ``against`` (conditions, or "forced_movement"), once a round
 
 What an event gives comes after that event, so it cannot pay for the same event (combat/activation_payments.py).
@@ -34,7 +34,8 @@ def generate(engine: Any, actor: Any, row: dict[str, Any], event: dict[str, Any]
 
     resource = row["resource_id"]
     entry = _clock(engine, actor).get(resource) or {}
-    if resource not in actor.resources or actor.current_hp <= 0 or (row["per_round"] and entry.get("round") == engine.state.round_number):
+    now = f"{engine.state.round_number}:{engine.state.current_actor_id}" if row["per"] == "turn" else engine.state.round_number
+    if resource not in actor.resources or actor.current_hp <= 0 or entry.get("round") == now:
         return
     held = actor.resources[resource] >= row["max"]
     if held and not row["refresh"] or not any(line["event"] == event["kind"] and fits(engine, actor, line, event) for line in row["on"]):
@@ -48,11 +49,12 @@ def generate(engine: Any, actor: Any, row: dict[str, Any], event: dict[str, Any]
     if not held:
         engine._gain_resource(actor, resource, 1, f"passive:{row['feature_id']}")
     schedule_expiry(engine, actor, resource, row["expires"])
-    _clock(engine, actor).setdefault(resource, {})["round"] = engine.state.round_number
+    _clock(engine, actor).setdefault(resource, {})["round"] = now
     if not held:
         from .typed_reactions import on_event
 
-        on_event(engine, {"kind": "pool_gained", "actor": actor, "source_id": row["feature_id"]})
+        cause = next((who for who in (event.get("subject"), event.get("actor")) if who is not None and who is not actor), actor)
+        on_event(engine, {"kind": "pool_gained", "gained_by": event["kind"], "actor": actor, "subject": cause, "source_id": row["feature_id"]})
 
 
 def schedule_expiry(engine: Any, actor: Any, resource: str, expires: str | None,

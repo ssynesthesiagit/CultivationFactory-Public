@@ -363,9 +363,10 @@ def test_printed_bible_area_headers_match_the_typed_rows():
         printed = _printed_area(printed_text)
         typed = _typed_area(mechanic)
         area = mechanic.get("area") or {}
-        qualified_special = (printed == ("special", None)  # the header names no shape: the row repeats its words
-                             and str(area.get("text") or "").startswith(printed_text))
-        if printed != typed and not qualified_special:
+        if not area and (mechanic.get("options") or mechanic["activation"]["economy"] == "ritual"):
+            continue  # each choice carries its own area; a rite before the fight aims at nobody on the map
+        same = {printed, ("emanation", printed[1]) if printed[0] == "sphere" else printed}  # a sphere around its user
+        if typed not in same and printed != ("special", None):  # "special": the header names no shape
             mismatches.append((mechanic_id, printed, typed))
     assert compared, "no pinned Bible entry printed an **Area:** header"
     assert not mismatches, (

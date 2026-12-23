@@ -100,3 +100,9 @@ def compiled_armor_class(project_id: str, tabletop: Any) -> dict[str, Any]:
             _AC_CACHE.pop(next(iter(_AC_CACHE)))
         _AC_CACHE[cache_key] = dict(value)
     return value
+
+
+def type_choice(kinds) -> str:
+    """The damage types of one packet, of which one lands: "bludgeoning, piercing or slashing"."""
+    names = [str(kind).replace("_", " ").lower() for kind in kinds or []]
+    return " or ".join(filter(None, [", ".join(names[:-1]), *names[-1:]]))

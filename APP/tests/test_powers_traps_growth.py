@@ -60,7 +60,7 @@ def foe_walks(f, to, dice):
 def test_traps_spring_when_a_foe_walks_in():
     wire = T + "trap.razor_wire_snare"
     rows = (  # ids, button, the foe's way in, dice, damage at CL 5, prone
-        (["TRAP_BASE_SET_TRAP", "TRAP_BASE_DART_MECHANISM"], "Dart Mechanism", (4, 3, 2), 7, False),
+        (["TRAP_BASE_SET_TRAP", "TRAP_BASE_DART_MECHANISM"], "Dart Mechanism: Dart", (18, 3, 2), 7, False),
         (["TRAP_BASE_SET_TRAP", "TRAP_BASE_TRIPWIRE"], "Tripwire", (1,), 0, True),
         (["TRAP_BASE_SET_TRAP", "TRAP_BASE_TRIPWIRE", wire], "Tripwire", (1, 6, 6), 12, True),
         (["TRAP_BASE_SET_TRAP", "TRAP_BASE_TRIPWIRE", wire], "Tripwire", (20,), 0, False),
@@ -160,7 +160,7 @@ def test_shadow_bolt_adds_a_die_in_darkness():
             f.me_uses("Darkness at 4,7")
             f.me.action_available = True
         hp = f.foe.current_hp
-        script(f.e, [15, 15, 5, 5, 4, 4])
+        script(f.e, [15] * (1 if dark else 2) + [5, 5, 4, 4])  # beside the foe: Disadvantage, but neither sees the other in the dark
         f.me_uses("Shadow Bolt", FOE)
         assert lost(f, hp) == damage, dark
 
@@ -177,7 +177,7 @@ def test_growth_marks_pay_for_responses():
     """Growth Marks within 60 feet, on whoever bears them, pay for one Verdant Response a turn; a mark set beside a Living Claim feeds it."""
     feed, grafts = "TAL_VERDANT_GROWTH_FEED_THE_ROOT", T + "verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#"
     for owned, hits, response, who, damage, ends, speed, defense in (
-            ([], 1, "Thorn", FOE, 2 + 4, 0, 0, (0, 0)), ([], 1, "Root", FOE, 0, 0, 10, (0, 0)), ([], 2, "Bind", FOE, 0, 0, 0, (0, 0)),
+            ([], 1, "Thorn", FOE, 2 + 4, 0, 0, (0, 0)), ([], 1, "Root", FOE, 0, 0, 15, (0, 0)), ([], 2, "Bind", FOE, 0, 0, 0, (0, 0)),
             ([], 1, "Shelter", ALLY, 0, 0, 0, (2, 0)), ([grafts + "shelter_grove_posture"], 1, "Shelter", ALLY, 0, 0, 0, (2, 4))):
         f = Fight([STRIKE, feed, *owned], cl=6)
         name, target = f"Verdant Response: {response}", f.e.state.actors[who]

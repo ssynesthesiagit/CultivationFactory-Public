@@ -1,49 +1,25 @@
 {
   "features": {
     "BEASTMASTERY_BASE_RIDER_PACKAGE": {
-      "block": "mounts",
-      "kind": "rider_package"
-    },
-    "TAL_BEASTMASTERY_MOUNTED_MANEUVERS": {
-      "block": "mounts",
-      "kind": "mounted_maneuvers"
+      "block": "save_damage_scale",
+      "on": "mount",
+      "ability": "dex",
+      "on_success": "none",
+      "on_failure": "half"
     },
     "TAL_BEASTMASTERY_SKIRMISH_RIDER": {
       "block": "mounts",
       "kind": "skirmish_rider"
     },
-    "tianxia.talent.beastmastery.run_down_skirmish_rider": {
-      "block": "mounts",
-      "kind": "run_down"
-    },
-    "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider": {
-      "round_receipt": true,
-      "block": "mounts",
-      "rules": [
-        {
-          "kind": "trampling_line"
-        },
-        {
-          "kind": "saddle_rhythm",
-          "round_receipt": true
-        }
-      ]
-    },
     "tianxia.talent.beastmastery.mounted_offense": {
-      "block": "mounts",
-      "kind": "mounted_offense"
-    },
-    "tianxia.talent.beastmastery.acrobatic_mount": {
-      "block": "mounts",
-      "kind": "acrobatic_mount"
-    },
-    "tianxia.talent.beastmastery.pack_encirclement_shared_guard": {
-      "block": "mounts",
-      "kind": "beastback_relay"
-    },
-    "tianxia.talent.beastmastery.great_beast_charge_rider": {
-      "block": "mounts",
-      "kind": "great_beast_charge"
+      "block": "attack_mode",
+      "melee": true,
+      "self": "mounted",
+      "target": [
+        "unmounted",
+        "under_mount"
+      ],
+      "name": "Mounted Offense"
     }
   }
 }

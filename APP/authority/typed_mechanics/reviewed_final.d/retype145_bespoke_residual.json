@@ -12,19 +12,13 @@
    "effects": [],
    "options": null,
    "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "retype145",
     "targets": [
      "Appraise the Venom"
     ],
     "scope": "named",
     "when": "use",
     "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
     "extra_cp": 1,
-    "effects": [],
     "options": [
      {
       "label": "End Poisoned",
@@ -32,16 +26,7 @@
        {
         "type": "remove_condition",
         "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "poisoned",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
-        "origin": "retype145"
+        "condition": "poisoned"
        }
       ]
      },
@@ -52,11 +37,11 @@
         "type": "repeat_save",
         "applies_to": "target",
         "conditions": [
-         "poisoned"
+         "poisoned",
+         "affliction",
+         "dao_poison"
         ],
-        "count": "1",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
-        "origin": "retype145"
+        "count": "1"
        }
       ]
      },
@@ -66,10 +51,8 @@
        {
         "type": "spend_mark",
         "mark": "Dose Mark",
-        "stacking": "PB",
         "applies_to": "target",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
-        "origin": "retype145"
+        "anyone": true
        }
       ]
      },
@@ -81,9 +64,7 @@
         "kinds": [
          "poison"
         ],
-        "grade": "ordinary",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
-        "origin": "retype145"
+        "grade": "ordinary"
        }
       ]
      },
@@ -91,30 +72,22 @@
       "label": "Advantage vs Poison",
       "effects": [
        {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "the next save against poison",
+        "duration": "one_hour",
         "roll_target": {
          "kind": "save",
          "next": true,
          "against": [
-          "poisoned"
+          "poisoned",
+          "damage:poison"
          ],
-         "abilities": [],
          "preview": {
           "kind": "save",
           "group": "next poison save for 1 hour"
          }
-        },
-        "type": "advantage",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "next poison save for 1 hour",
-        "duration": "one_hour",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:51",
-        "origin": "retype145"
+        }
        }
       ]
      }
@@ -140,7 +113,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

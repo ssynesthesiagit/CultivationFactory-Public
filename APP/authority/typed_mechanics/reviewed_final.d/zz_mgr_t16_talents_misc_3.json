@@ -7,10 +7,11 @@
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Meld",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [],
    "duration": {
@@ -18,7 +19,30 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DARK_MELD",
+      "tianxia.talent.dark.rapid_meld_cl_5"
+     ],
+     "options": [
+      {
+       "label": "Shadowed Mien",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "shadowed_mien",
+         "applies_to": "ally",
+         "condition_data": {
+          "label": "Shadowed Mien: Advantage on Deception and Intimidation; others have Disadvantage on Insight against it"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

@@ -45,39 +45,156 @@
   "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#hosted_battle_form": {
    "effects": [
     {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Nature"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "1 Nature-linked check"
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic",
+        "psychic",
+        "cold",
+        "fire",
+        "lightning",
+        "radiant",
+        "poison",
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "on_hit_bonus": null
       }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "1 Nature-linked check",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:75",
-     "origin": "model_v2"
+     ],
+     "by": "self",
+     "limit": "once_per_turn",
+     "while": "spirit_claws"
     }
    ],
-   "options": null,
+   "options": [
+    {
+     "label": "Claws, horns or bark: +1d6 damage once per turn",
+     "effects": [
+      {
+       "type": "state",
+       "name": "spirit_claws",
+       "label": "Hosted Battle Form",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "label": "Advantage on your next check",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "the next check tied to the spirit's nature",
+       "roll_target": {
+        "kind": "check",
+        "next": true,
+        "checks": [
+         "ALL"
+        ]
+       },
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "label": "Climb Speed equal to your Speed",
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "battle_form_climb",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "condition_data": {
+        "passive_traits": [
+         {
+          "kind": "movement_speed_grant",
+          "mode": "climb",
+          "basis": "walk",
+          "numerator": 1,
+          "denominator": 1
+         }
+        ],
+        "label": "Climbing form"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Swim Speed equal to your Speed",
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "battle_form_swim",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "condition_data": {
+        "passive_traits": [
+         {
+          "kind": "movement_speed_grant",
+          "mode": "swim",
+          "basis": "walk",
+          "numerator": 1,
+          "denominator": 1
+         }
+        ],
+        "label": "Swiming form"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Glide: no damage from falling",
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "battle_form_glide",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "condition_data": {
+        "rule": {
+         "fall_damage_immune": true
+        },
+        "label": "Gliding form"
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "modifies": null
    },
-   "range": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
    "area": null,
    "cost": [
     [
@@ -90,45 +207,76 @@
    "use_limit": null,
    "duration": {
     "kind": "minutes",
-    "amount": 1,
-    "concentration": false
+    "amount": 1
    },
-   "target": null,
+   "target": {
+    "kind": "self"
+   },
    "text_sha256": "d6ff01a9b2c112bc970b1a2abbf5d0307b289408e146c9d668ec51e135cf2af7",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#guardian_spirit_posture": {
-   "effects": [
-    {
-     "type": "disadvantage",
-     "applies_to": "ally",
-     "roll_target": {
-      "kind": "incoming_attack",
-      "preview": {
-       "kind": "attack",
-       "group": "the first attack against the protected creature"
-      }
-     },
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74"
-    }
-   ],
+   "effects": [],
    "options": [
     {
-     "label": "the first attack against them has Disadvantage",
+     "label": "The first attack against it has Disadvantage",
      "effects": [
       {
        "type": "disadvantage",
-       "applies_to": "ally",
+       "applies_to": "target",
        "roll_target": {
         "kind": "incoming_attack",
-        "preview": {
-         "kind": "attack",
-         "group": "the first attack against the protected creature"
-        }
+        "next": true
        },
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74"
+       "on": "the first attack against it",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "The first attack against it has Disadvantage (guardian spirit: also PB temporary Hit Points)",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "incoming_attack",
+        "next": true
+       },
+       "on": "the first attack against it",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "label": "+PB AC",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "formula": "pb",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "+PB AC (guardian spirit: also PB temporary Hit Points)",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "formula": "pb",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
       }
      ]
     }
@@ -136,26 +284,30 @@
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
-    "trigger": "When your bonded spirit is within 10 feet of you or a protected ally",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "printed",
+    "modifies": null,
+    "needs_target": "with 10 spirit"
    },
    "range": {
     "kind": "feet",
-    "feet": 10,
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:74"
+    "feet": 120
    },
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "ally",
+    "self": true
+   },
    "text_sha256": "588ad79000e1c115357d52f52d02b70b0fe277b88c39b491d879665af2fcecda",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spirit_companions.spirit_recall_bonus_action_60_ft_120_ft_foundation_300_ft_core": {
    "effects": [
@@ -185,7 +337,6 @@
          300
         ]
        ],
-       "choose_subject_destination": true,
        "beside_user": true
       }
      ]
@@ -516,8 +667,14 @@
        ]
       },
       {
-       "type": "if_marked",
-       "mark": "Stellar Mark",
+       "type": "if_state",
+       "names": [],
+       "states": [
+        "aligned"
+       ],
+       "target_states": [
+        "marked Stellar Mark"
+       ],
        "effects": [
         {
          "type": "damage",
@@ -564,6 +721,34 @@
      ],
      "origin": "model_v2",
      "all_creatures": true
+    },
+    {
+     "type": "if_state",
+     "names": [],
+     "states": [
+      "aligned"
+     ],
+     "effects": [
+      {
+       "type": "zone",
+       "zone_spec": {
+        "name": "Falling Star Crater",
+        "shape": "sphere",
+        "size_ft": 20,
+        "center": "impact",
+        "difficult": "all",
+        "until_cleared": true,
+        "obscured": null,
+        "duration": {
+         "kind": "permanent"
+        },
+        "triggers": [],
+        "visual": {
+         "material": "crater"
+        }
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -604,7 +789,7 @@
    "target": null,
    "text_sha256": "bd60966c7876f2336a5c8199af2a37691539284767c5df523fd0a0b257d58aa2",
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps#meteor_shower": {
    "effects": [
@@ -636,7 +821,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:76",
        "origin": "model_v2",
        "dice_by_cl": [
         [
@@ -660,6 +844,30 @@
        ]
       },
       {
+       "type": "if_state",
+       "names": [],
+       "states": [
+        "aligned"
+       ],
+       "target_states": [
+        "marked Stellar Mark"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "radiant",
+          "force"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 6
+         }
+        }
+       ]
+      },
+      {
        "type": "reaction_denied",
        "applies_to": "target",
        "flat": 0,
@@ -670,7 +878,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:76",
        "origin": "model_v2"
       }
      ],
@@ -686,7 +893,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:76",
        "origin": "model_v2"
       }
      ],
@@ -731,7 +937,8 @@
    },
    "target": null,
    "text_sha256": "be50c2e4aa36f25cec153bbd11eb371405c7f60548abdeb848fcf912492464ea",
-   "min_cl": 5
+   "min_cl": 5,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.cold_star_mantle_bonus_action_30_ft_conc_1_min_2_cp": {
    "effects": [
@@ -747,8 +954,7 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:60",
+     "duration": "concentration",
      "origin": "model_v2"
     },
     {
@@ -763,8 +969,7 @@
       "force",
       "cold"
      ],
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:60"
+     "duration": "concentration"
     }
    ],
    "options": null,
@@ -807,14 +1012,19 @@
      "applies_to": "target",
      "on_fail": [
       {
-       "type": "ongoing",
+       "type": "condition",
        "condition": "star_name_seal",
        "applies_to": "target",
-       "duration": "concentration",
-       "rule": {
-        "no_teleport": true,
-        "no_invisible": true
+       "condition_data": {
+        "tether_ft": 30,
+        "tether_here": true,
+        "rule": {
+         "no_teleport": true,
+         "no_invisible": true
+        },
+        "label": "Star Name Seal: bound within 30 feet of its spot"
        },
+       "duration": "concentration",
        "repeat_save": {
         "ability": "CHA",
         "when": "end"
@@ -856,7 +1066,7 @@
     "requires_mark": "Stellar Mark"
    },
    "text_sha256": "7e1a5f248c24e9b2c80538957a07bdf8d14cee3ed1fd4c6a4742c340d7ca5b22",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.constellation_that_names_the_unreachable": {
    "effects": [
@@ -975,6 +1185,7 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
        "type": "mark",
@@ -983,17 +1194,72 @@
        "duration": {
         "kind": "until_start_of_your_next_turn"
        }
+      },
+      {
+       "type": "condition",
+       "condition": "guiding_star",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "condition_data": {
+        "label": "Guiding Star: +2 to hit it for each of its foes' next attack"
+       }
+      },
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "ally",
+       "range_ft": 0,
+       "sight": false,
+       "choose": false,
+       "exclude_self": true,
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "led_by_the_star",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "condition_data": {
+          "label": "Guiding Star: +2 to hit on its next attack against the starlit creature"
+         }
+        }
+       ]
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_success": []
     },
     {
-     "type": "state",
-     "name": "guiding_star",
-     "label": "Guiding Star",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:56"
+     "type": "on_event",
+     "event": "hit",
+     "by": "ally",
+     "actor": [
+      "led_by_the_star"
+     ],
+     "subject": "guiding_star",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "led_by_the_star",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "ally",
+     "actor": [
+      "led_by_the_star"
+     ],
+     "subject": "guiding_star",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "led_by_the_star",
+       "applies_to": "target"
+      }
+     ]
     }
    ],
    "options": null,
@@ -1025,7 +1291,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "605ba64e1abff7cfc0eae2a3aefc865d95d7aeb0bd6334a8e31fc56b0945dac9"
+   "text_sha256": "605ba64e1abff7cfc0eae2a3aefc865d95d7aeb0bd6334a8e31fc56b0945dac9",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.night_sight_meridian_bonus_action_1_hour_1_cp": {
    "effects": [
@@ -1075,7 +1342,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "31009410d92eca6209a91717e99381c72b2911c739340b5cdd8959eb8dacdb1a"
+   "text_sha256": "31009410d92eca6209a91717e99381c72b2911c739340b5cdd8959eb8dacdb1a",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp": {
    "effects": [],
@@ -1107,7 +1375,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "2a7eda9010f279115dadc254b5c89eae1349cbad0a5c3551179aae33a440682b"
+   "text_sha256": "2a7eda9010f279115dadc254b5c89eae1349cbad0a5c3551179aae33a440682b",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form#star_sovereign_incarnation": {
    "effects": [
@@ -1334,79 +1603,10 @@
    },
    "target": null,
    "text_sha256": "4438fb1a4598e758b9ccc5df47a9711d4a3f60d5747bc9b2bac619412a1d0501",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain#court_of_the_celestial_compass": {
    "effects": [
-    {
-     "type": "ac_bonus",
-     "applies_to": "ally",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88",
-     "origin": "model_v2"
-    },
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Perception"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "wisdom (perception) checks"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Wisdom (Perception) checks",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88",
-     "origin": "model_v2"
-    },
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 1,
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88"
-    },
-    {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Perception"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "wisdom (perception) checks"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Wisdom (Perception) checks",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88",
-     "origin": "model_v2"
-    },
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
@@ -1509,14 +1709,50 @@
         }
        ]
       }
+     ],
+     "follows_owner": true,
+     "inside": [
+      {
+       "id": "compass_guard",
+       "who": "ally",
+       "name": "Court of the Celestial Compass",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 1
+        }
+       ],
+       "rule": {
+        "check_mode": {
+         "Perception": "ADVANTAGE"
+        }
+       },
+       "reading": "You and allies inside: +1 AC and Advantage on Perception."
+      },
+      {
+       "id": "no_unseen",
+       "who": "hostile",
+       "name": "Court of the Celestial Compass",
+       "rule": {
+        "no_invisible": true
+       },
+       "reading": "Enemies inside cannot turn Invisible."
+      }
      ]
     },
     {
      "type": "state",
      "name": "stars_domain",
      "label": "Stars Domain",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:88"
+     "duration": "concentration"
+    },
+    {
+     "type": "gain_sense",
+     "sense": "darkvision",
+     "range_ft": 60,
+     "applies_to": "self",
+     "duration": "concentration"
     }
    ],
    "options": null,
@@ -1726,7 +1962,6 @@
            },
            "distance_ft": 0,
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:108",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -1740,7 +1975,6 @@
            "duration": {
             "kind": "until_start_of_your_next_turn"
            },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:108",
            "origin": "reviewed"
           }
          ],
@@ -1752,7 +1986,6 @@
            "damage_types": [],
            "distance_ft": 0,
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:108",
            "flat": 0,
            "formula": "none",
            "on": "",
@@ -1773,7 +2006,70 @@
        "who": "hostile"
       }
      ],
-     "type": "zone"
+     "type": "zone",
+     "inside": [
+      {
+       "id": "procession",
+       "who": "ally",
+       "name": "Myriad Sword Procession",
+       "rule": {
+        "cover": 2,
+        "ignore_difficult": true
+       },
+       "reading": "Allies inside have Half Cover and ignore difficult terrain."
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "sword_procession",
+     "applies_to": "self",
+     "duration": "concentration",
+     "label": "Myriad Sword Procession"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "inside": "myriad sword procession",
+     "while": "sword_procession",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Myriad Sword Procession"
+      }
+     ]
+    },
+    {
+     "type": "rider_damage_state",
+     "name": "Myriad Sword Procession selection",
+     "applies_to": "self",
+     "duration": "concentration",
+     "own_turn_start": [
+      {
+       "type": "rider_zone_targets",
+       "count": 1,
+       "hostile_only": true,
+       "requires_mark": "Sword Intent",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "slashing",
+          "force"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -2079,13 +2375,33 @@
        },
        "distance_ft": 0,
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:32",
        "flat": 0,
        "formula": "none",
        "on": "",
        "on_hit_bonus": null,
        "origin": "model_v2",
-       "type": "extra_damage"
+       "type": "extra_damage",
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         16,
+         2,
+         8
+        ],
+        [
+         17,
+         20,
+         3,
+         8
+        ]
+       ],
+       "once_per_turn": "sword_in_hand"
       },
       {
        "applies_to": "target",
@@ -2227,16 +2543,6 @@
      "effects": [
       {
        "applies_to": "target",
-       "deferred": true,
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:56",
-       "mark": "Sword Intent",
-       "type": "mark"
-      },
-      {
-       "applies_to": "target",
        "damage_types": [
         "slashing",
         "force"
@@ -2266,7 +2572,6 @@
          6
         ]
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:56",
        "on_hit_bonus": {
         "attach_to_attack": true,
         "bound": false,
@@ -2287,6 +2592,34 @@
     },
     {
      "type": "limit_concentration_duration"
+    },
+    {
+     "type": "state",
+     "name": "sword_qi_infusion",
+     "label": "Sword-Qi Infusion",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_turn",
+     "weapon": true,
+     "with": [
+      "sword"
+     ],
+     "while": "sword_qi_infusion",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Sword Intent",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -2315,7 +2648,8 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "f230fb99148dce31bd53fdb07e65a94ca85253e3f6d01e78d7d222a3afac5363"
+   "text_sha256": "f230fb99148dce31bd53fdb07e65a94ca85253e3f6d01e78d7d222a3afac5363",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sword.sword_sovereign_incarnation_sovereign_form": {
    "effects": [
@@ -2363,10 +2697,10 @@
      "type": "on_event",
      "event": "own_hit",
      "by": "self",
-     "while": "sword_sovereign_incarnation",
      "of": [
       "SWORD_BASE_SWORD_IN_HAND"
      ],
+     "while": "sword_sovereign_incarnation",
      "effects": [
       {
        "type": "extra_damage",
@@ -2376,8 +2710,8 @@
         "sides": 10
        },
        "damage_types": [
-        "slashing",
-        "force"
+        "force",
+        "slashing"
        ],
        "on_hit_bonus": null
       },
@@ -2390,24 +2724,19 @@
        }
       }
      ]
+    },
+    {
+     "type": "roll_modifier",
+     "applies_to": "self",
+     "roll": "critical",
+     "lowest": 19,
+     "weapon": "sword",
+     "consume": "until_expiry",
+     "duration": "one_minute"
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Sword Intent Strike",
-     "Sword Qi Wave"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -2420,8 +2749,13 @@
     [
      {
       "resource": "cp",
-      "amount": 12,
-      "amount_formula": null
+      "amount": 12
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 12
      }
     ]
    ],
@@ -2446,8 +2780,8 @@
        10
       ],
       "damage_types": [
-       "slashing",
-       "force"
+       "force",
+       "slashing"
       ],
       "attacks": 2,
       "on_hit": [
@@ -2459,84 +2793,16 @@
          "kind": "until_end_of_your_next_turn"
         }
        }
-      ],
-      "effects": [
-       {
-        "type": "ignore_resistance",
-        "applies_to": "target",
-        "damage_types": [
-         "slashing",
-         "force"
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "of": [
-      "SWORD_BASE_SWORD_IN_HAND"
-     ],
-     "while": "sword_sovereign_incarnation",
-     "set": {
-      "effects": [
-       {
-        "type": "ignore_resistance",
-        "applies_to": "target",
-        "damage_types": [
-         "slashing",
-         "force"
-        ]
-       },
-       {
-        "attack_kind": "cultivation_melee",
-        "count": 1,
-        "on_hit": [
-         {
-          "ability": "none",
-          "applies_to": "target",
-          "condition": "none",
-          "damage_types": [
-           "slashing",
-           "force"
-          ],
-          "dice": {
-           "bonus": null,
-           "bonus_formula": null,
-           "count": 1,
-           "count_formula": null,
-           "sides": 8
-          },
-          "distance_ft": 0,
-          "duration": "instant",
-          "flat": 0,
-          "formula": "none",
-          "on": "",
-          "on_hit_bonus": null,
-          "origin": "model_v2",
-          "type": "extra_damage"
-         },
-         {
-          "applies_to": "target",
-          "duration": {
-           "kind": "until_start_of_your_next_turn"
-          },
-          "mark": "Sword Intent",
-          "type": "mark"
-         }
-        ],
-        "on_miss": [],
-        "origin": "model_v2",
-        "type": "attack"
-       }
       ]
      }
     }
    ],
    "answers": [
     {
+     "name": "Sovereign Riposte",
      "activation": {
       "economy": "reaction",
-      "trigger": "When a creature bearing your Sword Intent misses you",
+      "trigger": "When a creature bearing your Sword Intent misses you with an attack",
       "trigger_reading": {
        "kind": "missed",
        "requires_mark": "Sword Intent",
@@ -2545,12 +2811,18 @@
        }
       }
      },
+     "cost": [],
      "use_limit": "once_per_turn",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
      "effects": [
       {
        "type": "attack",
        "attack_kind": "cultivation_ranged",
        "count": 1,
+       "on_miss": [],
        "on_hit": [
         {
          "type": "damage",
@@ -2559,14 +2831,21 @@
           "count": 6,
           "sides": 10
          },
+         "formula": "key_ability_modifier",
          "damage_types": [
-          "slashing",
-          "force"
-         ],
-         "formula": "key_ability_modifier"
+          "force",
+          "slashing"
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Sword Intent",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
         }
-       ],
-       "on_miss": []
+       ]
       }
      ]
     }
@@ -2965,7 +3244,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#sword_rain_descent": {
    "activation": {
@@ -3170,12 +3449,31 @@
      "amount": 1,
      "applies_to": "self",
      "duration": "triggering_attack"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "to": "actor",
+     "answered_with": [
+      "tianxia.talent.sword.edge_against_edge_hand_1_round"
+     ],
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Edge Against Edge"
+      }
+     ]
     }
    ],
    "modifier": null,
    "options": null,
    "text_sha256": "168ac8944f3e66c3660b9eeb73f71b8d74967f577ad0408ea9e216d926a8eea8",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.sword.sword_guard_hand_reaction_when_you_adjacent_ally_takes_damage_from_a_foe_in_reach_1_cp_stamina_or_focus": {
@@ -3183,32 +3481,40 @@
     "economy": "reaction",
     "trigger": "You or one adjacent ally takes damage from a creature within your Sword reach",
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "trigger_events": [
+     {
+      "kind": "ally_damaged",
+      "includes_self": true,
+      "range_ft": 5
+     }
+    ]
    },
    "cost": [
     [
      {
-      "resource": "martial_focus",
+      "resource": "cp",
       "amount": 1
      }
     ],
     [
      {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
+      "resource": "stamina",
+      "amount": 1
      }
     ],
     [
      {
-      "resource": "stamina",
-      "amount": 1,
-      "amount_formula": null
+      "resource": "martial_focus",
+      "amount": 1
      }
     ]
    ],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "reach",
+    "feet": 5
+   },
    "area": null,
    "duration": {
     "kind": "instant",
@@ -3219,19 +3525,28 @@
    "effects": [
     {
      "type": "damage_modifier",
-     "applies_to": "self",
+     "applies_to": "ally",
      "dice": {
       "count": 1,
       "sides": 8
      },
      "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:52",
-     "origin": "reviewed"
+     "duration": "instant"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb",
+     "protected_if": {
+      "source": "marked Sword Intent"
+     },
+     "duration": "instant"
     }
    ],
    "modifier": null,
    "options": null,
-   "text_sha256": "57e84600926e94e8235a7c11628d09ffd1a920b34362869c92cda5636907425b"
+   "text_sha256": "57e84600926e94e8235a7c11628d09ffd1a920b34362869c92cda5636907425b",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation#sword_intent_manifestation": {
    "activation": {
@@ -3451,23 +3766,20 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:73",
      "origin": "model_v2"
     },
     {
-     "roll_target": null,
      "type": "advantage",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "saving throws against forced Disarm",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/71_sword.md:73",
-     "origin": "model_v2"
+     "on": "saves against Disarm",
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "disarmed"
+      ],
+      "abilities": []
+     }
     }
    ],
    "options": null,
@@ -3505,7 +3817,7 @@
    },
    "target": null,
    "text_sha256": "fc256a962a82e69d5095ca604bf1f5f9a9f5d97b836633d4a1943f3158cd8bae",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS"
   }
  }
 }

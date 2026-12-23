@@ -177,7 +177,7 @@
          "type": "damage",
          "applies_to": "target",
          "dice": {
-          "count": 2,
+          "count": 1,
           "sides": 8
          },
          "dice_by_cl": [
@@ -201,7 +201,7 @@
           ],
           [
            15,
-           20,
+           40,
            4,
            8
           ]
@@ -218,8 +218,7 @@
          "applies_to": "target",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
-       ],
-       "on_miss": []
+       ]
       }
      ]
     },
@@ -235,7 +234,7 @@
          "type": "damage",
          "applies_to": "target",
          "dice": {
-          "count": 2,
+          "count": 1,
           "sides": 8
          },
          "dice_by_cl": [
@@ -259,7 +258,7 @@
           ],
           [
            15,
-           20,
+           40,
            4,
            8
           ]
@@ -276,8 +275,7 @@
          "applies_to": "target",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
-       ],
-       "on_miss": []
+       ]
       }
      ]
     },
@@ -293,7 +291,7 @@
          "type": "damage",
          "applies_to": "target",
          "dice": {
-          "count": 2,
+          "count": 1,
           "sides": 8
          },
          "dice_by_cl": [
@@ -317,7 +315,7 @@
           ],
           [
            15,
-           20,
+           40,
            4,
            8
           ]
@@ -331,16 +329,15 @@
         },
         {
          "type": "state",
-         "name": "cost_lock",
          "label": "Cost Lock",
+         "name": "cost lock",
          "applies_to": "target",
          "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "rule": {
           "no_cost_reduction": true
          }
         }
-       ],
-       "on_miss": []
+       ]
       }
      ]
     }
@@ -369,7 +366,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.first_second_ruin_forms#second_ruin_form_black_palm_vessel": {
    "text_sha256": "a10b4a17872e03d8a4dbce5780e0b83f6cf58a54754ddd3eeaf04d6f901865d6",
@@ -448,7 +445,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.first_second_ruin_forms#first_ruin_form_external_vessel_mandate": {
    "text_sha256": "62665fc7af2db02fd8bde8c270134a6b899216cdbe65a87ba419f9cc4f2a444f",
@@ -574,7 +571,6 @@
        "damage_types": [
         "force"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43",
        "bonus_if_kind": {
         "kinds": [
          "construct"
@@ -584,14 +580,13 @@
       }
      ],
      "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+     "object_target": "any"
     },
     {
      "type": "gain_resource",
      "applies_to": "self",
      "resource_id": "resource:named.black_vein_strain",
-     "flat": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:43"
+     "flat": 1
     },
     {
      "type": "damage",
@@ -612,8 +607,7 @@
      "damage_types": [
       "ruin"
      ],
-     "bypass_temporary_hp": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:47"
+     "bypass_temporary_hp": true
     }
    ],
    "cost": [],
@@ -680,8 +674,18 @@
          "duration": "until_end_of_next_turn"
         },
         {
-         "type": "rider",
-         "text": "Disadvantage on form-maintenance saves and command checks until the end of its next turn."
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "Concentration saves",
+         "roll_target": {
+          "kind": "concentration",
+          "next": false,
+          "preview": {
+           "kind": "save",
+           "group": "Concentration saves"
+          }
+         },
+         "duration": "until_end_of_next_turn"
         }
        ]
       }
@@ -718,8 +722,18 @@
          "duration": "until_end_of_next_turn"
         },
         {
-         "type": "rider",
-         "text": "Disadvantage on form-maintenance saves and command checks until the end of its next turn."
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "Concentration saves",
+         "roll_target": {
+          "kind": "concentration",
+          "next": false,
+          "preview": {
+           "kind": "save",
+           "group": "Concentration saves"
+          }
+         },
+         "duration": "until_end_of_next_turn"
         }
        ]
       }
@@ -731,7 +745,7 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Damaging a summon, puppet, clone, or spirit vessel"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -739,7 +753,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.counter_palm_reaction_expend_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

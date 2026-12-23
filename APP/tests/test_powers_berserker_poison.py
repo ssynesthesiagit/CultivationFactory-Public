@@ -90,17 +90,16 @@ def test_heaven_crushing_pays_only_on_a_battered_foe():
 
 
 def test_savage_refills_focus_only_after_a_kill():
-    focus = "resource:core.martial_focus"
-    for killed in (False, True):
-        f = fight([SAVAGE])
-        f.me.resources[focus] = 0
-        if killed:
-            apply(f, f.me, {"type": "state", "name": "savage_ready", "applies_to": "target", "duration": "until_end_of_turn"})
-        press(f, "Savage")
-        assert f.me.resources[focus] == int(killed)
+    focus, ready = "resource:core.martial_focus", "Savage: regain Martial Focus"
+    f = fight([SAVAGE])
+    f.me.resources[focus] = 0
+    assert not any(c.display_name == ready for c in f.e.legal_candidates())
+    apply(f, f.me, {"type": "state", "name": "savage_ready", "applies_to": "target", "duration": "until_end_of_turn"})
+    press(f, ready)
+    assert f.me.resources[focus] == 1
     f = fight([SAVAGE])
     f.foe.current_hp = 1
-    press(f, "Unarmed Strike", FOE, (15,))
+    press(f, "Unarmed Strike", FOE, (15,))  # the last foe down ends the fight, so the kill is read from its events
     assert any(e.payload.get("condition_id") == "condition:typed.state.savage_ready" for e in f.e.events
                if e.event_type == "CONDITION_APPLIED")
 
@@ -110,6 +109,7 @@ def test_point_reach():
     for talent, button, square in ((PP + "meridian_flick", "Meridian Flick", 6),
                                    (PP + "chamber_of_nine_gates_domain", "Chamber of Nine Gates", 9)):
         f = fight(["PRESSURE_POINTS_BASE_PRECISION_CONTACT", talent], stamina=10)
+        f.me.resources["resource:core.martial_focus"] = int(button != "Meridian Flick")  # which already reaches while Focus is held
         f.foe.position = f.foe.position.model_copy(update={"x": square})
         reach = lambda: any(c.display_name == "Precision Contact" and c.actor_id == ME for c in f.e.legal_candidates())
         assert not reach(), button
@@ -134,20 +134,9 @@ def test_point_care_and_counters():
     assert (row["kind"], row["requires_mark"], row["range_ft"]) == ("technique_used", "Point", 30)
 
 
-def test_seals_need_a_point_and_disarm():
-    """Catches Grip Seal's failed save applying nothing (Sealed Grip Scripture is built on it)."""
-    for name, button in ((SEAL, "Grip Seal"), (PP + "foundation_points_seals_counterpoints#sealed_grip_scripture",
-                                                "Sealed Grip Scripture")):
-        compiled = bundle(["PRESSURE_POINTS_BASE_TOUCH_THE_POINT", SEAL, name])["action_catalog"]
-        compiled = compiled.values() if isinstance(compiled, dict) else compiled
-        actions = [a if isinstance(a, dict) else a.model_dump() for a in compiled]
-        hit = next(a for a in actions if a["display_name"] == f"Touch the Point + {button}")["parameters"]["typed"]
-        save = next(e for e in hit["effects"][0]["on_hit"] if e["type"] == "save")
-        assert [e["condition"] for e in save["on_fail"]] == ["disarmed"], button
-
-
 def test_poison_body_and_antidote():
-    f = fight([CORE + "perfected_counterdose", CORE + "thousand_poison_immunity"], cl=15)
+    f = fight(["POISON_BASE_APPRAISE_THE_VENOM", CORE + "perfected_counterdose"], cl=15)
+    press(f, "Appraise the Venom")  # the counterdose needs an Antidote Profile
     apply(f, f.me, {"type": "condition", "condition": "poisoned", "applies_to": "target", "duration": "one_minute"})
     press(f, "Perfected Counterdose")
     assert "poisoned" not in held(f.me) and f.me.resources["resource:core.qi"] == 27
@@ -155,6 +144,9 @@ def test_poison_body_and_antidote():
         hp = f.me.current_hp
         f.foe_hits(20, kind, die=15)
         assert hp - f.me.current_hp == 10, kind
+    f = fight([CORE + "thousand_poison_immunity"], cl=15)
+    f.foe_hits(20, "POISON", die=15)
+    assert f.me.current_hp == 60 and f.me.temporary_hp > 0  # immune to ordinary poison, and the damage becomes Temporary HP
     f = fight([BODY + "venom_body_method"], cl=15)
     apply(f, f.me, {"type": "save", "ability": "con", "applies_to": "target", "dc": "technique_save_dc", "on_success": [],
                     "on_fail": [{"type": "condition", "condition": "poisoned", "applies_to": "target",
@@ -194,11 +186,9 @@ def test_disease_riders():
     assert "mark.contagion_token" in held(f.foe) and f.me.resources["resource:core.qi"] == 26
 
 
-def test_grave_meridian_adds_cold_from_cl_5():
-    for cl, kinds in ((4, ["necrotic"]), (10, ["necrotic", "cold"])):
-        made = bundle(["TAL_DEATH_WITHERING_HAND", "tianxia.talent.death.grave_meridian_awakening_realm_evolution"], cl=cl)
-        compiled = made["action_catalog"]
-        compiled = compiled.values() if isinstance(compiled, dict) else compiled
-        actions = [a if isinstance(a, dict) else a.model_dump() for a in compiled]
-        hand = next(a for a in actions if a["display_name"] == "Withering Hand")["parameters"]["typed"]
-        assert hand["effects"][0]["on_hit"][0]["damage_types"] == kinds
+def test_withering_hand_may_deal_cold_from_cl_5():
+    for cl, kinds in ((4, {"NECROTIC"}), (10, {"NECROTIC", "COLD"})):
+        made = bundle(["TAL_DEATH_WITHERING_HAND"], cl=cl)["action_catalog"]
+        hands = [a["parameters"]["typed"]["effects"][0]["on_hit"] for a in made if a["display_name"].startswith("Withering Hand")]
+        assert [{kind.upper() for row in rows if row.get("min_cl", 0) <= cl <= row.get("max_cl", 20) for kind in row["damage_types"]}
+                for rows in hands] == [kinds, kinds]

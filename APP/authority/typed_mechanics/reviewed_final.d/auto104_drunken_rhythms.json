@@ -47,35 +47,15 @@
   "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#staggering_shove": {
    "text_sha256": "8b5b5b5fc89a4783b6f68c52cc6895c2310ef9ac716bcb2975dbc7e9e15b87f3",
    "modifier": null,
-   "effects": [
-    {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:55",
-     "on": "its saving throw",
-     "origin": "parser",
-     "roll_target": null,
-     "type": "disadvantage"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 5,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:55",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "movement"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Shove",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use the Shove option of Unarmed Strike against an Off-Rhythm creature"
+    "trigger": null,
+    "trigger_reading": null,
+    "trigger_events": null
    },
    "cost": [],
    "duration": {
@@ -83,7 +63,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats": {
    "text_sha256": "0ffed56f5f7a631ee1593905e97038905fa2c5bfdf271e914bce301f155d6062",
@@ -95,16 +75,17 @@
     "source": "model_v2",
     "trigger": null,
     "trigger_reading": null,
-    "modifies": null
+    "modifies": null,
+    "trigger_events": null
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Unreliable Center Stance (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:116).",
     "Not typed in this row: Borrowed Misfortune (Reaction, 60 ft) (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:117).",
