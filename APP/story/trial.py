@@ -25,13 +25,13 @@ FACES = (
 FRAME = """THE TRIAL of the {sect}, in {place}. {about} What it does, known to you alone: {work}
 Until the trial is over these rules outrank the ones above. {name} is "you". {name} does not rest here, and nobody comes to the rescue. A CHECK is only for a thing their body or their nerve could fail at; what they say, ask, give, refuse or walk away from simply happens.
 """
-CAME = "Write what came of what {name} just did, for them and for whoever else was in it, in two or three sentences, 50 words at most. It was their answer, whatever it was, and it is over."
+CAME = "Write what came of what {name} just did, for them and for whoever else was in it, in three or four sentences, 70 words at most. It was their answer, whatever it was, and it is over."
 STAY = " Stop there; you will be asked for the rest."
-NEW = """an event that pulls {pull}. Whichever way {name} goes must cost something they would feel. What stands in front of {name} and wants an answer now: {face}. Tie it to {name}'s own past, to what they did before, or to someone in the RECORDS. Dark, close and concrete, 75 words at most. Never name the two sides, and never say that it is a test. Stop at the moment before they decide."""
+NEW = """an event that pulls {pull}. Whichever way {name} goes must cost something they would feel. What stands in front of {name} and wants an answer now: {face}. Tie it to {name}'s own past, to what they did before, or to someone in the RECORDS. Dark, close and concrete, 110 words at most. Never name the two sides, and never say that it is a test. Stop at the moment before they decide."""
 FIRST = "Write one line of the climb so far, and then " + NEW
 NEXT = "The climb goes on and leaves that behind. Now something else, {moved}: " + NEW + " Only if {name} turned back or gave up, write instead how they are brought down to the {gate}."
-LAST = "Now the end of it, 50 words at most: the watch is over and the light comes, and {host}, is waiting with a brush, a page and a closed face, and says nothing of how it went."
-FAILED = "THE TRIAL of the {sect} ends here, and {name} has failed it. " + CAME + " Then, in 50 words, how they are turned away and brought down to the {gate}, and the one thing said to them there."
+LAST = "Now the end of it, 80 words at most: the watch is over and the light comes, and {host}, is waiting with a brush, a page and a closed face, and says nothing of how it went."
+FAILED = "THE TRIAL of the {sect} ends here, and {name} has failed it. " + CAME + " Then, in 80 words, how they are turned away and brought down to the {gate}, and the one thing said to them there."
 OFFER = """This is the trial. Each of the four settles the moment: something done or said to someone, never a question to learn more. Each is what a different kind of person would do here, for a real reason and at a real cost, and none is hinted to be right."""
 RECORDS = """This was the trial. Only if {name} turned back, gave up or did what no sect could forgive, one more line:
 REFUSED | why"""
