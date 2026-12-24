@@ -138,7 +138,7 @@ def after(scene, stumbles: int) -> list[dict]:
     over, later = lost(one, stumbles), words(scene)["later"]
     climb["stumbles"] += stumbles
     if over:
-        data["trial"] = "refused"
+        data.update(trial="refused", sect=land["key"])
         scene.on_go(marks, land["gate"])
         scene.on_time(marks, "until " + later)
         marks.append({"type": "refused", "text": f"Turned away by the {land['sect']}"})

@@ -170,6 +170,9 @@ The youngest great house. Three generations ago the Yao filled street lamps in t
 - Whoever the light of the Yao has corrected carries a little of the head of the house behind the eyes. > Two reformed thieves on different barges said good morning in one voice. > A released man told his wife what the head of the Yao had for breakfast. > Everybody in a Yao market stopped talking at the same word, and then went on.
 - The light of the Yao burns shadows for fuel. They ran out of their own two generations ago. > Barges bound for Yao country are paying passage to anyone who comes alone. > A porter back from the Yao province throws no shadow at noon and is very tired. > The Yao are buying old mirrors, shade cloth and black dogs.
 
+## People from the islands
+The Empire knows of Yamato that it exists, that it is wet, and that its people write on themselves. On the canal quays there are always a few of them: sailors with cords around the neck, a sword on legs, somebody who sells very good knives and cannot be talked down. They are called ash heads. They have no papers, bow too often, take a joke for a declaration of war, and hold out an arm where one asks for a slip. Mothers say that they eat raw fish out of spite. Bouncers, bodyguards and executioners are gladly taken from there, since they keep their word, and people find it uncanny. A foreigner needs a guarantor in the town, 2 ST and three stamps. Without them he is a guest of the Throne, and those can be put to work.
+
 ## Women, men and work
 Anyone may sign a contract, sit the exam, command a barge or climb a sect's stair. The law says so and families say otherwise. Daughters are promised early and sons are spent on the levy. In the end the person who holds the seal is the head of the house, and there are grandmothers who have buried three heirs to keep it.
 
@@ -278,6 +281,12 @@ A bronze bell taller than a man, green with age, cracked and mended with gold. I
 Signs anyone may notice: needles stuck at one figure, wells tasting of iron, frogs that fall silent together, terraces hanging lower, tired children. Secret: the dragon vein under Baizha has been dying for nine years. The Audit forges the readings, because the town is taxed on the old one. The Granary knows. Neither has told the capital, and three inspectors who meant to are in the wells.
 
 # The White Lotus Cloud Granary
+
+## Sect life
+Outer disciples haul, sweep and copy, and live in dormitories. Inner disciples have a teacher and a room. Core disciples have a future. Elders have factions. Duties earn merit, and merit buys pills, lessons, a night in a spirit chamber. Merit can be stolen, bullied or bought, and a junior who dies on duty leaves theirs to the senior who reports it.
+
+## Those without a sect
+Sectless cultivators learn from scraps: a found manual, a dying stranger, a book bought by weight. They sell charms, guard caravans, hunt spirit beasts and move on when noticed. Sects call them loose, stray or wild. Most die young and alone of something a sect physician could have mended in an afternoon. A few are very old, and those are worth fearing.
 
 ## The Cloud Granary
 The great sect above the town. Doctrine: "Civilisation is the art of feeding bodies without feeding monsters." It grows rice and medicine on terraces that float, and feeds nine cities at fair prices. Its people are mild, practical and never late. It has never needed to threaten anyone. A city that crossed it was sent no grain for one winter, politely, with a letter of regret.

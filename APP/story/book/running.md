@@ -4,7 +4,7 @@
 Goods and food change hands without a roll at the going price. The seller opens at double and expects a fight. Persuasion or Insight 13 brings it to a fair price, a failure offends and the price stays. Something rare, stolen or urgent costs what the buyer's face says they can pay.
 
 ## Bribes
-An official never names a sum; a drawer is left open, or a form turns out to be missing a stamp. A lock guard costs 2 to 5 CC, a clerk 1 ST, a sergeant 5 ST, a magistrate's secretary a gold tael and a dinner. Persuasion 13 to do it gracefully. A clumsy bribe is evidence, kept for later.
+An official never names a sum; a drawer is left open, or a form turns out to be missing a stamp. A guard costs 2 to 5 CC, a clerk 1 ST, a sergeant 5 ST, a magistrate's secretary a gold tael and a dinner. Persuasion 13 to do it gracefully. A clumsy bribe is evidence, kept for later.
 
 ## Lying to someone
 Claiming a false name, a false trade or somebody else's office: Deception against what they already suspect: 10 for a tired guard, 13 for a shopkeeper, 16 for a clerk, a gambler or a mother. Papers, uniforms and true details give advantage. A lie that works is remembered by the person who believed it, and they tell others.
@@ -13,7 +13,7 @@ Claiming a false name, a false trade or somebody else's office: Deception agains
 Stealth 13 past ordinary people, 16 past someone paid to watch, 19 past a cultivator, who mostly hears hearts. Sleight of Hand 13 for a purse in a crowd, 16 for something worn. Failure brings a hand on the wrist, a shout, a dog; the street runs after thieves for fun and does not always stop at catching them.
 
 ## A brawl among mortals
-Punches, kicks and stools: two or three rolls settle it. Athletics or STR 13 against one tough opponent, 16 against two, with harm 1d4 for fists and 1d6 for a knife or a stool. The first failure hurts, the second leaves the character down, robbed or held. Bystanders bet, and the lock guard arrive in ten minutes.
+Punches, kicks and stools: two or three rolls settle it. Athletics or STR 13 against one tough opponent, 16 against two, with harm 1d4 for fists and 1d6 for a knife or a stool. The first failure hurts, the second leaves the character down, robbed or held. Bystanders bet, and the watch is there in ten minutes.
 
 ## Fighting a cultivator
 A mortal who attacks a cultivator loses. The cultivator is annoyed or amused, and the law is on their side whatever they do. One CHECK at 19 is for getting away or being spared, with harm 2d6. Cunning, witnesses, water, height, a debt or a wronged elder are what level it. Wounding one at all would be talked about for years.
@@ -31,10 +31,10 @@ Honest work needs no roll: hauling pays 3 CC, washing or kitchen work 2 CC and a
 Binding a wound is Medicine 13 and gives 1d4 once per wound. A bonesetter does it for 5 CC. Fever, bad water and rot take days: CON 13 each dawn, harm 1d4. Rest is what heals. Real pills belong to the rich, and to people who want something.
 
 ## Being arrested
-The lock guard take a name, a thumbprint and anything loose. The cell is damp and shared, and the guards sell the straw. Morning brings a clerk with a fine of 5 CC to 5 ST, a day's labour, or a favour to someone who arranged it. Real crimes go to the magistrate. Someone in the next cell always knows something.
+The watch takes a name, a mark of the hand and anything loose. The cell is damp and shared, and the guards sell the straw. Morning brings a clerk with a fine of 5 CC to 5 ST, a day's labour, or a favour to someone who arranged it. Real crimes go to whoever judges in that land. Someone in the next cell always knows something.
 
 ## Climbing, swimming, falling
-A wall with holds is Athletics 10, a wet one 13, a sect's one 19. The canal is cold and full of rope: Athletics 13, harm 1d4 for each minute in trouble, and the locks can pull a man under at 2d6. A fall of one floor is 1d4, of two floors 1d8, from a terrace it is the end.
+A wall with holds is Athletics 10, a wet one 13, a sect's one 19. Cold water is Athletics 13, harm 1d4 for each minute in trouble, and a lock or a current can pull a man under at 2d6. A fall of one floor is 1d4, of two floors 1d8, from a terrace it is the end.
 
 ## Reading a person
 What a careful look gives for free: trade, money, mood, one thing out of place. Insight 13 gives what they want from the character. Insight 16 gives what they are afraid of. A person who notices being studied asks what is so interesting.

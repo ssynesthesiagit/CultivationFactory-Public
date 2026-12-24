@@ -8,6 +8,7 @@ opens for one day. Whatever no player takes part in there (great.py) is settled 
 """
 from __future__ import annotations
 
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 import random
@@ -25,6 +26,7 @@ GRACE = 3 * DAY  # how long a promise may be late before it is broken
 GREAT = {3: "sale", 8: "bouts", 13: "opening", 18: "sale", 23: "war", 28: "opening"}  # the days of two seasons on which something is held, or opens, or breaks out
 GROWS = 1 / 20  # how often on a day somebody in the land comes a level further
 WALKS = 1 / 12  # and how often somebody sets out for one of the far places
+COMES = 1 / 10  # how often somebody moves in, as long as a town has fewer people than it began with
 
 MIDST = re.compile(r"(?<=[a-z,;] )The (?=[A-Z])")  # somebody called "The Ash Scholar", in the middle of a sentence
 
@@ -53,7 +55,6 @@ def begin(world: World, land: dict) -> None:
     """A new world begins on some afternoon of the year, and its people have had a month to themselves."""
     today = PAST + mortal.chance.randrange(SEASON * len(land["year"]))
     world.set("clock", today * DAY + 16 * HOUR)
-    world.set("lived", today - PAST)
 
 
 def born(world: World, everybody: list[dict], embed) -> None:
@@ -69,14 +70,15 @@ def born(world: World, everybody: list[dict], embed) -> None:
 
 def go_on(world: World, land: dict, embed) -> None:
     """Let every day happen that has gone by since the last time."""
-    today, lived = world.now // DAY, world.setting("lived")
-    if lived == today:
+    today, lives = world.now // DAY, f"lived {land['key']}"
+    if (lived := world.setting(lives, today - PAST)) == today:
         return
     told: dict[int, list[str]] = {}
     since = range(max(lived, today - PAST) + 1, today + 1)
     with world.saving():
         for day in since:
             spirits.arrive(world, land, day)
+            _comes(world, land, day * DAY)
     born(world, people(world, land), embed)
     with world.saving():
         for one in world.things("kind='person' AND state='' AND json_extract(data,'$.wares')"):  # who deals in odd things has a full counter again in the morning
@@ -94,7 +96,7 @@ def go_on(world: World, land: dict, embed) -> None:
                 _held(world, land, day - 1)
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
             settled(world, late, "broken")
-        world.set("lived", today)
+        world.set(lives, today)
     changed = {person: world.thing(person) for person in told}
     mind.lives([(changed[person], line) for person, lines in told.items() for line in lines], embed)
     with world.saving():
@@ -107,10 +109,24 @@ def people(world: World, land: dict) -> list[dict]:
     return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
 
 
+def _comes(world: World, land: dict, at: int) -> None:
+    """Whoever dies or goes away leaves a room empty, and after some days somebody moves in whom nobody there knows."""
+    town = lambda place: world.town(world.named(place, "place")["id"])
+    here = [one for one in people(world, land) if "spirit" not in one["data"]]
+    now = Counter(world.town(one["place"]) for one in here)
+    for where, lived in Counter(town(one["at"]) for one in land["people"]).items():
+        if now[where] < lived and mortal.chance.random() < COMES:
+            rows = [row.split(" | ") for row in land["newcomers"] if town(row.partition(" | ")[0]) == where]
+            place, what = min(rows, key=lambda row: (sum(one["about"].startswith(row[1]) for one in here), mortal.chance.random()))
+            name, words = mortal.stranger(mortal.chance, land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], mortal.chance.choice((17, 19, 22, 26, 33, 41)))
+            one = world.add("person", name, f"{what}, {words}", place=world.named(place, "place")["id"], region=land["key"])
+            world.happened(f"{name} has come to live in {world.thing(where)['name']}: {what[0].lower()}{what[1:]}.", place=where, region=land["key"], reach="town", about=(one,), at=at)
+
+
 def _signs(world: World, land: dict, day: int) -> None:
     """The next sign of whatever is secretly true, on the days they fall."""
     truths, shown, town = " ".join(world.setting("truths").values()), world.setting("signs") or {}, world.named(land["start"], "place")
-    for answer, signs in book.signs().items():
+    for answer, signs in book.signs(land["key"]).items():
         if answer in truths:
             count, due = shown.setdefault(answer, [0, day + mortal.chance.randint(0, 12)])
             if day >= due and count < len(signs):
@@ -136,7 +152,7 @@ def _meeting(world: World, land: dict, at: int, told: dict[int, list[str]]) -> N
         world.change(one["id"], hidden=f"{one['hidden']} Killed {other['name']}.".strip())
         world.change(other["id"], "Killed, and nobody has been named for it", state="dead")
         world.bodies.end(other)
-        world.happened(text := f"{other['name']} was found dead in the water under the lock wall.", place=one["place"], region=land["key"], reach="town", about=(one["id"], other["id"]), at=at)
+        world.happened(text := f"{other['name']} was found dead at first light, and nobody has seen anything.", place=one["place"], region=land["key"], reach="town", about=(one["id"], other["id"]), at=at)
     else:
         happens(world, dealt := deal(world, one, other), at)
         text = dealt["text"]

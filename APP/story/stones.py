@@ -85,13 +85,13 @@ def _sold(world, day: int) -> list[str]:
 
 
 def _here(scene) -> bool:
-    return scene.place["name"] == scene.land["stones"]["at"]
+    return scene.place["name"] == scene.land.get("stones", {}).get("at")
 
 
 def _near(scene) -> bool:
     """Is the yard in the same town, for somebody who has nothing else to do?"""
     world = scene.world
-    return "errand" not in scene.actor["data"] and world.town(scene.place["id"]) == world.town(world.named(scene.land["stones"]["at"], "place")["id"])
+    return "stones" in scene.land and "errand" not in scene.actor["data"] and world.town(scene.place["id"]) == world.town(world.named(scene.land["stones"]["at"], "place")["id"])
 
 
 def _folk(scene) -> list[dict]:

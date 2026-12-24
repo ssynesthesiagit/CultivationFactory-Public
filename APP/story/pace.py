@@ -96,12 +96,12 @@ LAST = """That is over as well. The others have gone up, and it is quiet. Whoeve
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. One of the CHOICE lines is that they start the climb."
 
-AFTER = {"open": 3, "sleep": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"open": 3, "sleep": 3, "cross": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words start the climb. Whoever has companions leaves them by the button at the gate."""
-    if scene.actor["data"]["trial"] == "waiting" and len(scene.living) == 1 and CLIMBS.search(words) and ask(STARTS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
+    if scene.rank == "waiting" and len(scene.living) == 1 and CLIMBS.search(words) and ask(STARTS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
         return "climb", ""
 
 
@@ -192,7 +192,7 @@ def begins(scene, more: dict) -> None:
 
 def _onward(scene, words: str) -> dict:
     """How many moves the next matter has, and the way to it: when and where it is, and what the game master is asked for."""
-    if scene.actor["data"]["trial"] == "waiting" and not 6 <= scene.world.now % DAY // HOUR < 18:
+    if scene.rank == "waiting" and not 6 <= scene.world.now % DAY // HOUR < 18:
         return {"leap": bell(scene)}
     (at, when), now = _when(scene), scene.world.now
     text, place, more = _matter(scene, words, at)
@@ -216,7 +216,7 @@ def _when(scene) -> tuple[int, str]:
     now, dice = scene.world.now, mortal.chance
     day, hour = now - now % DAY, now % DAY // HOUR
     evening, morning, count = (day + 20 * HOUR, "That evening"), (day + 8 * HOUR + DAY * (hour >= 5), "The next morning"), dice.randint(2, 6)
-    if scene.actor["data"]["trial"] == "waiting":
+    if scene.rank == "waiting":
         return evening
     at, when = dice.choices((evening, morning, (day + count * DAY + dice.choice((9, 14, 19)) * HOUR, f"{LATER[count]} days later")), (2 * (5 <= hour < 17), 4, 4))[0]
     if (coming := great.coming(scene)) and coming["left"] and day + coming["left"] * DAY < at:
@@ -300,4 +300,4 @@ def left(scene, kind: str, told: dict, leapt: bool, comes: str) -> int:
 
 def rung(scene) -> bool:
     """Whether the bell of the trial has been struck, and the character stands before the gate."""
-    return scene.actor["data"]["trial"] == "waiting" and scene.place["name"] == scene.land["gate"] and scene.world.now % DAY // HOUR in (5, 6)
+    return scene.rank == "waiting" and scene.place["name"] == scene.land["gate"] and scene.world.now % DAY // HOUR in (5, 6)

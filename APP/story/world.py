@@ -71,7 +71,7 @@ def plain(name: str) -> str:
     return re.sub(r"\W+", " ", name.lower().removeprefix("the ").removeprefix("a ").removeprefix("an ")).strip()
 
 
-TITLES = set("The Elder Senior Junior Sister Brother Master Mistress Mister Auntie Uncle Granny Old Young Little Doctor Clerk Sergeant Captain Steward Deacon Lord Lady".split())
+TITLES = set("The Elder Senior Junior Sister Brother Master Mistress Mister Auntie Uncle Granny Old Young Little Doctor Clerk Sergeant Captain Steward Deacon Lord Lady Grandmother Mother Reader Smith Bonesetter Diver Notcher Sweeper Keeper Scroll Bath Bellows Bell Ash Second Big".split())
 WORDS = set("He You An Long Sun Song".split())  # family names that are words too
 
 

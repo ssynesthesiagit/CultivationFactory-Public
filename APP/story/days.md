@@ -12,7 +12,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 ## {b} has taken over the corner where {a} earns most.
 - {a} came back before light with a hook and cut every rope {b} had tied.
 - {a} moved to the wet end of the street and earns half.
-- {a} told three people that {b}'s goods come off a plague barge.
+- {a} told three people that {b}'s goods come off a plague boat.
 - {a} works the same corner, elbow to elbow with {b}, and neither says a word.
 
 ## {b} wants {a} to swear to something before the magistrate that never happened.
@@ -22,7 +22,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} went to the magistrate's yard and loudly told the truth to an empty bench.
 
 ## {b} has been reading {a}'s letters.
-- {a} took {b}'s satchel in the open street and threw it into the lock.
+- {a} took {b}'s satchel in the open street and threw it into the water.
 - {a} leaves the letters unsealed now, to save {b} the trouble.
 - {a} writes to a cousin who does not exist, and watches what {b} does about it.
 - {a} stopped writing, and reads the old letters aloud under {b}'s window.
@@ -34,7 +34,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} asked to be struck again, on the other side, and {b} left.
 
 ## {b} has bought up a debt of {a}'s and named a day.
-- {a} came to {b}'s house with two bargemen, and the paper was burned at the table.
+- {a} came to {b}'s house with two carriers, and the paper was burned at the table.
 - {a} has started working the debt off in {b}'s kitchen, from before dawn.
 - {a} sold the same bed to two buyers and paid {b} with the money.
 - {a} wrote back that the day does not suit, and named another year.
@@ -66,7 +66,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} hung it on a nail in the open street, where it still hangs, because everyone thinks it is a trap.
 
 ## {b} has a room with a dry wall, and {a} wants it.
-- {a} put {b}'s bedding in the canal and moved in.
+- {a} put {b}'s bedding out into the rain and moved in.
 - {a} asked for the room, heard about {b}'s cough, and mended {b}'s roof.
 - {a} told {b} about the hanged man who had it before. {b} was out by evening.
 - {a} sleeps outside its door, in the rain, politely.
@@ -158,7 +158,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} went on sweeping.
 
 ## {b} asked {a} to marry a cousin.
-- {a} took the bride money, and the cousin was sent home by the next barge.
+- {a} took the bride money, and the cousin was sent home by the next boat.
 - {a} said yes, for {b}'s sake. The cousin seems kind.
 - {a} said yes, and has found a flaw in the calendar for every day proposed.
 - {a} proposed to {b} instead.

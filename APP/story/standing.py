@@ -30,7 +30,7 @@ KINDS = {
                  "took": "has taken a job from {clerk}", "along": "comes along for a share of their own",
                  "won": "{name} stands before {clerk} at {at}, who asks one dry question and, whatever they make of it, counts out {pay}. If {name} left it undone, {clerk} pays nothing",
                  "lost": "{name} stands before {clerk} at {at}, who asks one dry question and pays nothing"},
-    "refused": {"offers": "OTHER WAYS TO QI THAT PEOPLE AT {at} KNOW OF, and nobody there has heard of any more", "took": "will try this way to qi, now that the sect has turned them away", "along": "is the one who knows it",
+    "refused": {"offers": "OTHER WAYS TO QI THAT PEOPLE AT {at} KNOW OF, and nobody there has heard of any more", "took": "will try this way to qi, now that the trial has turned them away", "along": "is the one who knows it",
                 "won": "the body opens. For the first time a heat in {name} moves when told; it hurts, and nobody could mistake it. If {name} left it undone, the body stays shut instead, and this way closes for good",
                 "lost": "the body stays shut, and this way closes for {name} for good"},
 }
@@ -89,8 +89,8 @@ LEFT | why"""
 
 def of(scene) -> dict | None:
     """What the land and the game have for somebody of this standing: the places, the people, the words and the prices."""
-    trial = scene.actor["data"]["trial"]
-    return {**KINDS[trial], **scene.land["standing"][trial]} if trial in KINDS else None
+    rank = scene.rank
+    return {**KINDS[rank], **scene.land["standing"][rank]} if rank in KINDS else None
 
 
 def rungs(scene) -> range:
@@ -196,9 +196,7 @@ def take(scene, marks: list[dict], title: str) -> str:
     errand, town = every[title], world.town(world.named(kind["at"], "place")["id"])
     if far := "days" in errand:
         kind, place = kind | ROAD, roads.there(world, scene.land["key"], errand)
-        world.set("clock", world.now + errand["days"] * DAY)
-        for each in scene.living:
-            mortal.rest(each, True)
+        scene.passes(world.now + errand["days"] * DAY)
     if errand["who"]:
         mate = world.named(errand["who"], "person")
     else:
@@ -555,7 +553,7 @@ def view(scene) -> dict | None:
     on, here, unit, able = data.get("errand"), home(scene), kind.get("unit"), ripe(one)
     shown = lambda errand: {key: errand[key] for key in ("title", "about", "place", "hours", "danger", "who")} | {"pay": _worth(kind, errand)}
     mine = has(scene)
-    return {"kind": data["trial"], "at": kind["at"], "home": here, "merit": data.get("merit", 0), "heat": data.get("heat", 0), "light": data.get("light", []), "ripe": able and ({"gate": mortal.REALMS[(level + 1) // 5]} if mortal.gate(level) and "open" not in data else scene.world.bodies.ahead(one)),
+    return {"kind": scene.rank, "at": kind["at"], "clerk": kind.get("clerk"), "town": scene.world.thing(scene.world.town(scene.world.named(kind["at"], "place")["id"]))["name"], "home": here, "merit": data.get("merit", 0), "heat": data.get("heat", 0), "light": data.get("light", []), "ripe": able and ({"gate": mortal.REALMS[(level + 1) // 5]} if mortal.gate(level) and "open" not in data else scene.world.bodies.ahead(one)),
             "attained": data.get("attained", 0), "needed": thresholds()[level] if 0 < level < TOP else 0,
             "errand": on and {"title": on["title"], "about": _open(scene)[on["title"]]["about"], "mate": scene.world.thing(on["mate"])["name"], "far": "level" in on},
             "board": [shown(errand) for errand in board(scene)] if here and not on else [], "books": kind.get("books"), "chamber": kind.get("chamber"),

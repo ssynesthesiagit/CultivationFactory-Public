@@ -10,6 +10,7 @@ from functools import lru_cache
 import random
 import re
 
+from character_creation import feature_choices
 from combat import table_advance, table_foundation, table_levelup
 from factory_authoring import path_access
 from factory_authoring.owner_items import OwnerItemStore
@@ -19,6 +20,7 @@ from . import arena, arts, dao, mortal, standing
 
 
 GREAT = ("Legendary", "Mythic")
+ODD = 1 / 30  # so many of the cultivators in a land walk a path that its people do not
 
 
 @lru_cache(maxsize=None)
@@ -28,6 +30,11 @@ def _foundation(key: str) -> dict:
     text = foundation_mechanics.foundation_bible_section(record).text
     return {"id": key, "name": record["display_name"], "grade": record["grade"], "about": arts.plain(foundation_mechanics.foundation_summary(record)), "saying": next(iter(re.findall(r"^> \*(.+)\*$", text, re.M)), ""),
             "does": [{"name": each["name"], "text": arts.plain(each["text"]), "about": arts.short(arts.plain(each["text"]), each["name"])} for each in foundation_mechanics.foundation_bible_features(record) if each["stage"] == "Awakened"]}
+
+
+def _asks(rows: list[dict]) -> list[dict]:
+    """What an art leaves to whoever learns it: one of these."""
+    return [{"id": option["id"], "name": option["name"]} for row in rows for option in row["options"]]
 
 
 class Bodies:
@@ -50,7 +57,7 @@ class Bodies:
                 "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": len(learned),
                 "arts": [*sheet["path_and_subpath"]["path_feature_record_ids"], *held["automatic_aspect_component_record_ids"], *learned],
                 "insights": [(row["name"], row["text"]) for row in table_advance.normalized(self.table.buttons.get(one["data"]["project"]).get("advancement"))["insights"]],
-                "open": self._open(have), "spare": self._spare(have), "foundation": _foundation(sheet["foundation"]["foundation_id"]) if table_foundation.possessed(sheet) else None}
+                "open": (new := self._open(have)), "asks": {key: asks for key in new if (asks := _asks(feature_choices.acquisition_menu(sheet, key)))}, "spare": self._spare(have), "foundation": _foundation(sheet["foundation"]["foundation_id"]) if table_foundation.possessed(sheet) else None}
 
     def _open(self, have: dict) -> list[str]:
         """The arts that somebody who has all this can learn now."""
@@ -126,7 +133,9 @@ class Bodies:
     # Growing
 
     def learn(self, one: dict, art: str) -> None:
-        self.table.add_advancement(one["data"]["project"], "talent", art)
+        """``art``: its key, and "=" and what was chosen for it if it asks for something."""
+        project, (art, _, which) = one["data"]["project"], art.partition("=")
+        self.table.add_advancement(project, "talent", art, feature_choices={row["feature_id"]: which for row in feature_choices.acquisition_menu(self._sheet(project), art)})
         one["body"] = self.of(one)
 
     def _menu(self, project: str) -> dict:
@@ -137,7 +146,7 @@ class Bodies:
         """What the next level brings by itself, and what it lets them choose."""
         menu, have = self._menu(one["data"]["project"]), table_advance.known(self._sheet(one["data"]["project"]))
         able = lambda rows: [row for row in rows if row["legal"]]
-        return {"arts": [arts.art(row["id"]) for row in able(menu["talents"]) if not path_access.blocked(row["id"], have["paths"], owned_ids=have["talents"])],
+        return {"arts": [arts.art(row["id"]) | {"asks": _asks(row["feature_choices"])} for row in able(menu["talents"]) if not path_access.blocked(row["id"], have["paths"], owned_ids=have["talents"])],
                 "schools": [row for group in menu["subpaths"] for row in self._schools(one, group)],
                 "scores": [key for key, score in menu["scores"].items() if score <= menu["ability_rule"]["cap"] - 2] if menu["advancement_choice"] else [],
                 "insights": [{"id": row["id"], "name": row["name"], "text": arts.plain(row["summary"]), "scores": row["ability_rule"]["allowed_abilities"]}
@@ -166,14 +175,15 @@ class Bodies:
 
     def rise(self, one: dict, art: str, school: str = "", insight: str = "", score: str = "", form: str = "") -> None:
         """The next level, with what was chosen for it."""
-        project = one["data"]["project"]
+        project, (art, _, which) = one["data"]["project"], art.partition("=")
         menu = self._menu(project)
+        learned = next(row for row in menu["talents"] if row["id"] == art)
         grown = {"advancement": "insight", "insight_id": insight, "insight_ability": score} if insight else {"advancement": "ability", "changes": {score: 2}} if score else {}
         if form:
             stages = next(row["stage_options"] for row in menu["foundation"]["options"] if row["id"] == form)
             grown |= {"foundation_id": form, "foundation_initial_stage": "Awakened" if "Awakened" in stages else stages[0]}
         self.table.level_up(project, {"cl": menu["cl"], "talent_ids": [art], "subpaths": {group["path_id"]: school for group in menu["subpaths"]}, "access_confirmed": True,
-                                      "feature_choices": {row["feature_id"]: row["options"][0]["id"] for row in menu["feature_choices"]}, **grown})
+                                      "feature_choices": {**{row["feature_id"]: row["options"][0]["id"] for row in menu["feature_choices"]}, **{row["feature_id"]: which for row in learned["feature_choices"]}}, **grown})
         self._settle(project)
         one["body"] = self.of(one)
 
@@ -186,8 +196,8 @@ class Bodies:
         one["body"] = self.of(one)
         while one["body"]["level"] < level:
             ahead, key = self.ahead(one), one["body"]["key"]
-            scores = ahead["scores"]
-            self.rise(one, pick(ahead["arts"])["key"], pick(ahead["schools"][:4])["id"] if ahead["schools"] else "", "", key if key in scores else pick(scores) if scores else "", pick(ahead["foundations"])["id"] if ahead["foundations"] else "")
+            scores, art = ahead["scores"], pick(ahead["arts"])
+            self.rise(one, "=".join([art["key"], *(pick(art["asks"])["id"] for _ in art["asks"][:1])]), pick(ahead["schools"][:4])["id"] if ahead["schools"] else "", "", key if key in scores else pick(scores) if scores else "", pick(ahead["foundations"])["id"] if ahead["foundations"] else "")
         self.state.character_library_archives.archive(one["data"]["project"])  # nobody plays them, so they are not on the list
         return {key: one["data"][key] for key in ("project", "path")}
 
@@ -195,8 +205,10 @@ class Bodies:
         """Their Dao and their past are given, and the dice choose the rest."""
         own, pick = person["data"], mortal.chance.choice
         name, past = own["dao"], own["background"] if own["background"] != "Spirit" else None
-        while not (paths := self.offer((born := past or pick(mortal.backgrounds())["name"]), [name])["ways"][name]):
-            name, past = name if past else pick(list(dao.aspects())), None  # too few arts for their Aspect: another past, then another Aspect
+        odd = {} if mortal.chance.random() < ODD else mortal.region(person["region"])["paths"]
+        opens = lambda born: {path: row for path, row in self.offer(born, [name])["ways"][name].items() if path not in odd}
+        while not (paths := opens(born := past or pick(mortal.backgrounds())["name"])):
+            name, past = name if past else pick(list(dao.aspects())), None  # too few arts for their Aspect, or no path that people here walk: another past, then another Aspect
         path = pick(list(paths))
         project = self._make(person["name"], name, level, {"path": ["tianxia.path." + mortal.slug(path)], "method": [pick(dao.suited(name, path))["id"]], "aspect": [dao.aspects()[name]["record"]],
                                                            "background": ["tianxia.background." + mortal.slug(born)], "background_talent": [pick(paths[path]["homes"])]})

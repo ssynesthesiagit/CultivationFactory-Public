@@ -67,7 +67,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         return {"chosen": body["id"]}
 
     @app.get("/api/story/draw")
-    def draw(region: str = "empire", background: str | None = None, world: int = 0) -> dict:
+    def draw(region: str, background: str | None = None, world: int = 0) -> dict:
         return slip.drawn(worlds()[world].world, region, background)
 
     @app.post("/api/story/who")

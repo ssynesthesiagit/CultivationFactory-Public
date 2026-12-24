@@ -77,7 +77,7 @@ def form(one: dict) -> list[dict]:
 
 
 def open_to(one: dict) -> list[dict]:
-    return [art(key) for key in one["body"]["open"]]
+    return [art(key) | {"asks": one["body"]["asks"].get(key, [])} for key in one["body"]["open"]]
 
 
 def left(one: dict) -> int:
@@ -121,16 +121,16 @@ def sheet(one: dict) -> list[str]:
             *(f"Insight, {name}: {short(plain(text), name)}" for name, text in has["insights"])]
 
 
-def practise(scene, marks: list[dict], name: str) -> tuple[dict, str]:
+def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     """Days of practice, and a roll whether it was enough. Whoever failed needs half as long the next time."""
-    one, data = scene.actor, scene.actor["data"]
+    one, data, (name, _, which) = scene.actor, scene.actor["data"], chosen.partition("=")
     new, halves, has = next(each for each in open_to(one) if each["name"] == name), data.get("halves", {}), one["body"]
     days = halves.get(new["key"]) or max(2, mortal.roll("1d6")[0] + has["pb"] - max(mortal.mod(has["scores"][key]) for key in ("INT", "WIS")))
     scene.on_time(marks, f"{days} days")
     mortal.rest(one, True)
     roll = mortal.check(one, "Cultivation", str(10 + has["learned"]))
     if roll["passed"]:
-        scene.world.bodies.learn(one, new["key"])
+        scene.world.bodies.learn(one, f"{new['key']}={which}")
         level = str(has["level"])
         data["practised"] = {**data.get("practised", {}), level: data.get("practised", {}).get(level, 0) + 1}
         marks.append({"type": "got", "text": f"{one['name']} knows how: {name}"})
