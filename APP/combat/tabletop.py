@@ -1783,10 +1783,9 @@ def attack_to_hit(typed: dict[str, Any]) -> int:
     fight will not roll.
     """
     numbers = typed.get("numbers") or {}
-    bonus = int(numbers.get("attack_bonus") or 0)
     attack = next((row for row in typed.get("effects") or []
-                   if isinstance(row, dict) and row.get("type") == "attack"), None)
-    return bonus + int((attack or {}).get("first_roll_bonus") or 0)
+                   if isinstance(row, dict) and row.get("type") == "attack"), {})
+    return int(attack.get("to_hit") or numbers.get("attack_bonus") or 0) + int(attack.get("first_roll_bonus") or 0)
 
 
 def damage_text(typed: dict[str, Any], cl: int) -> str:
