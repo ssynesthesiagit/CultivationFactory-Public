@@ -65,7 +65,6 @@ from app.models import (
     TabletopSummonsRequest,
     TabletopAbilityRequest,
     TabletopFeaturePicksRequest,
-    TabletopLevelRequest,
     TabletopMethodRequest,
     TabletopInsightRequest,
     TabletopImmortalArtRequest,
@@ -1214,12 +1213,14 @@ def create_app(
     def items_equip(project_id: str, item_uid: str) -> dict[str, Any]:
         return {"project_id": project_id, "items": owner_item_store.equip(project_id, item_uid)}
 
+    from creation.leveling import Leveling, routes as leveling_routes
     from creation.quick import QuickBuilds
     from creation.routes import Creation, routes as creation_routes
 
     app.state.creation = Creation(app.state)
     app.state.quick_builds = quick_builds = QuickBuilds(app.state.creation, settings.data_dir / "quick_builds")
     app.include_router(creation_routes(app.state.creation))
+    app.include_router(leveling_routes(Leveling(app.state.creation)))
 
     @app.get("/api/ai-provider")
     def ai_provider_status() -> dict[str, Any]:
@@ -1575,10 +1576,6 @@ def create_app(
     @app.post("/api/tabletop/characters/{project_id}/advancement/method/undo")
     def tabletop_method_undo(project_id: str) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.undo_method(project_id, primary_method_id=_recorded_method(project_id)))
-
-    @app.post("/api/tabletop/characters/{project_id}/advancement/level")
-    def tabletop_level(project_id: str, body: TabletopLevelRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.level_up(project_id, body.model_dump(), primary_method_id=_recorded_method(project_id)))
 
     @app.post("/api/tabletop/characters/{project_id}/features")
     def tabletop_character_feature(project_id: str, body: TabletopFeatureRequest) -> dict[str, Any]:

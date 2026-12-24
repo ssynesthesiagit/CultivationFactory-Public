@@ -167,7 +167,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 3px s
 .is-closed .option-line { color: var(--cf-gold-text); }
 .is-closed .option-head b { color: var(--cf-muted); }
 .option:not(.is-open) .option-line { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.options:has(> .is-plain) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.options:has(> .is-plain):not(:has(> :not(.is-plain))) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .option.is-plain { contain-intrinsic-size: auto 44px; }
 .option-more { grid-column: 2; padding: 0 var(--space-4) var(--space-4) 0; }
 .option-act { display: flex; gap: var(--space-3); align-items: center; margin-bottom: var(--space-3); }

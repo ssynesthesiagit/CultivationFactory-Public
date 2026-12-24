@@ -70,6 +70,12 @@ class Walk:
         self.subpaths: list[str] = []
         self.built: dict[str, dict[str, str]] = {}
         self.taught: dict[str, list[str]] = {}
+        self.founded = False  # whether the Foundation has been asked for
+        self.made = {"forged": 0, "immortal": 0}  # arts of its own the character has already
+        self.steps()
+
+    def steps(self) -> None:
+        """The whole life of a new character. A level-up walks only the end of it (climb.py)."""
         self.path()
         self.origin()
         self.body()
@@ -217,12 +223,7 @@ class Walk:
         paths = self.have["paths"]
         for path_id in paths:
             if cl == 3:
-                picked = self.slot("path", f"subpath:{path_id}", f"Subpath of {path_keys.path_name(path_id)}", self.menus.subpaths(path_id), level=cl)
-                self.subpaths += picked
-                scar = acquisition_choices.definitions()["void_scar"]
-                if scar["parent_id"] in picked:
-                    marks = scar["prompt"].split("Examples include ")[1].split(". ")[0].replace(" or ", " ").split(", ")
-                    self.slot("path", "scar", "The Void Scar", [{"id": mark, "name": mark[:1].upper() + mark[1:]} for mark in marks], level=cl)
+                self.subpath(path_id, cl)
         for row in level_features(self.rules, paths, self.subpaths, cl) if paths else []:
             self.pick_feature("path", row, cl)
         if cl >= 5 and paths:
@@ -233,6 +234,14 @@ class Walk:
         self.note(cl, (row["id"] for row in self.menus.aspects), self.why_aspect)
         self.note(cl, self.near(), self.why_talent)
         self.talent_slot("arts", f"talent:{cl}", f"Talent of level {cl}", cl)
+
+    def subpath(self, path_id: str, cl: int) -> None:
+        picked = self.slot("path", f"subpath:{path_id}", f"Subpath of {path_keys.path_name(path_id)}", self.menus.subpaths(path_id), level=cl)
+        self.subpaths += picked
+        scar = acquisition_choices.definitions()["void_scar"]
+        if scar["parent_id"] in picked:
+            marks = scar["prompt"].split("Examples include ")[1].split(". ")[0].replace(" or ", " ").split(", ")
+            self.slot("path", "scar", "The Void Scar", [{"id": mark, "name": mark[:1].upper() + mark[1:]} for mark in marks], level=cl)
 
     def pick_feature(self, chapter: str, feature: dict[str, str], cl: int) -> None:
         """A lasting choice printed in something the character has."""
@@ -247,7 +256,8 @@ class Walk:
 
     def foundation(self, cl: int) -> None:
         paths = self.have["paths"]
-        if cl == 5:
+        if not self.founded:
+            self.founded = True
             method_id = (self.choices.get("method") or [""])[0]
             records = verified_foundation_records()
             verdicts = {key: table_foundation.status(record, paths, method_id, self.rules.authority) for key, record in records.items()}
@@ -257,7 +267,7 @@ class Walk:
                 self.one_or_ask("path", "foundation_stage", "Foundation quality", [{"id": stage, "name": stage} for stage in stages], level=cl)
         if self.choices.get("foundation_stage") and stage_at(self.choices["foundation_stage"][0], cl) in ("Refined", "Perfected"):
             key = expression_choice(self.choices["foundation"][0])
-            if key in feature_choices.contracts() and f"pick:{key}" not in self.choices and f"pick:{key}" not in self.missing:
+            if key in feature_choices.contracts() and key not in self.built and f"pick:{key}" not in self.missing:
                 self.pick_feature("path", {"canonical_id": key, "display_name": "Refined expression of the Foundation"}, cl)
 
     def advance(self, cl: int) -> None:
@@ -340,14 +350,17 @@ class Walk:
 
     def craft(self) -> None:
         """What the finished character makes of its arts: Forged Techniques from level 5, Immortal Arts from level 15."""
-        if self.level >= 5:
+        room = self.have["pb"] - self.made["forged"]
+        if self.level >= 5 and room > 0:
             effects = self.menus.forge_effects(self.have["talents"], self.have["aspects"])
-            for effect_id in self.slot("arts", "forged", "Forged Techniques", effects, needs=self.have["pb"], optional=True, level=self.level):
+            for effect_id in self.slot("arts", "forged", "Forged Techniques", effects, needs=room, optional=True, level=self.level):
                 forms = self.menus.forge_forms(effect_id)
                 self.slot("arts", f"forged_form:{effect_id}", f"Form of {next(row['name'] for row in effects if row['id'] == effect_id)}", [row for row in self.menus.forms if row["id"] in forms], level=self.level)
         if self.level >= 15 and self.have["paths"]:
             arts = self.menus.immortal_arts(tuple(self.have["paths"]), self.level)
-            self.slot("arts", "immortal", "Immortal Arts", arts, needs=min(self.level - 14, len(arts)), level=self.level)
+            room = min(self.level - 14, len(arts)) - self.made["immortal"]
+            if room > 0:
+                self.slot("arts", "immortal", "Immortal Arts", arts, needs=room, level=self.level)
 
     def gear(self) -> None:
         if not self.choices.get("background") or not self.have["paths"]:

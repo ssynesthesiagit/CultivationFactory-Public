@@ -403,34 +403,6 @@ class TabletopFeaturePicksRequest(StrictModel):
     picks: dict[str, str] = Field(default_factory=dict, max_length=40)
 
 
-class TabletopLevelChoice(StrictModel):
-    """Only choices, never authored statistics, for the next table level."""
-
-    cl: int = Field(ge=2, le=20)
-    talent_ids: list[str] = Field(default_factory=list, max_length=4)
-    subpaths: dict[str, str] = Field(default_factory=dict, max_length=3)
-    feature_choices: dict[str, str] = Field(default_factory=dict, max_length=40)
-    access_confirmed: bool = False
-    advancement: str = Field(default="", pattern="^(|ability|insight)$")
-    changes: dict[str, int] = Field(default_factory=dict, max_length=6)
-    insight_id: str = Field(default="", max_length=200)
-    insight_ability: str = Field(default="", max_length=3)
-    insight_choice: str = Field(default="", max_length=240)
-    foundation_id: str = Field(default="", max_length=200)
-    foundation_initial_stage: str | None = Field(default=None, max_length=80)
-    add_path_id: str = Field(default="", max_length=200)
-    add_access: str = Field(default="", pattern="^(|primary_method|phb|gm)$")
-    add_source_id: str = Field(default="", max_length=200)
-    add_confirmed: bool = False
-    add_key_ability: str = Field(default="", pattern="^(|STR|DEX|CON|INT|WIS|CHA)$")
-
-
-class TabletopLevelRequest(TabletopLevelChoice):
-    """One or several consecutive levels, committed atomically."""
-
-    levels: list[TabletopLevelChoice] = Field(default_factory=list, max_length=19)
-
-
 class TabletopAdvanceRequest(StrictModel):
     """Learn an Aspect or talent at the table (owner 2026-09-27); ``gm`` adds it past the rules, marked as a GM grant."""
 

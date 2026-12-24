@@ -183,7 +183,7 @@ def test_art_level_and_realm_count_gate_and_remove_frees_slot(tmp_path):
     s = service(tmp_path)
     with pytest.raises(FoundryError, match="15"):
         s.immortal_art(PID, ART)
-    install(tmp_path)
+    install(tmp_path, source=sheet(cl=17))
     for n in range(3):
         design = {**ART, "name": f"Mountain Shelter {n}"}
         pv = s.immortal_art(PID, design)

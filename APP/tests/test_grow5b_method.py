@@ -7,7 +7,7 @@ from app.core import FoundryError
 from combat import table_advance as ta, table_levelup as lu
 from non_aspect_authority.method_mechanics import compile_method_mechanics
 from stage2.formulas import evaluate_formula
-from tests.grow5_support import BODY, QI, PID, ROOT, TALENTS, ASPECT, baseline, install, service, choices, _reach
+from tests.grow5_support import BODY, QI, PID, ROOT, TALENTS, ASPECT, baseline, install, service, ahead, choices, _reach
 
 
 def method_sheet(path=BODY, mid="METHOD-002"):
@@ -67,7 +67,6 @@ def test_preview_commit_cold_reload_keeps_attainment_choices_and_consequences(tm
     assert pv["statistics"]["primary_resource"]["build_state_current"] == pool(before)["max"] - 6
     result = s.change_method(PID, payload(save=True))
     assert result["method_change"]["primary"]["id"] == "METHOD-004"
-    assert result["level_up"]["primary_method"]["id"] == "METHOD-004"
     cold = service(tmp_path, BODY)
     after = cold.combat._factory_owner_sheet(PID)
     assert after["ability_scores_and_statistics"] == pv["statistics"]
@@ -173,7 +172,7 @@ def test_undo_exact_old_primary_and_lifo_across_levels_and_campaign_gains(tmp_pa
     s = start(tmp_path)
     before = s.combat._factory_owner_sheet(PID)
     s.change_method(PID, payload(save=True))
-    s.level_up(PID, choices(s.advancement(PID)))
+    s.level_up(PID, choices(ahead(s)))
     with pytest.raises(FoundryError, match="Undo later levels"):
         s.undo_method(PID)
     s.undo_level(PID)
@@ -188,7 +187,7 @@ def test_undo_exact_old_primary_and_lifo_across_levels_and_campaign_gains(tmp_pa
 
 def test_switch_after_level_requires_method_undo_before_level_undo(tmp_path):
     s = start(tmp_path)
-    s.level_up(PID, choices(s.advancement(PID)))
+    s.level_up(PID, choices(ahead(s)))
     before = s.combat._factory_owner_sheet(PID)
     s.change_method(PID, payload(save=True))
     with pytest.raises(FoundryError, match="after this level"):
@@ -201,35 +200,7 @@ def test_switch_after_level_requires_method_undo_before_level_undo(tmp_path):
 def test_before_grow_switch_creation_authority_still_supplies_current_primary(tmp_path):
     s = start(tmp_path)
     view = s.advancement(PID, primary_method_id="METHOD-003")
-    assert view["level_up"]["primary_method"]["id"] == "METHOD-003"
     assert view["method_change"]["primary"]["id"] == "METHOD-003"
-
-
-def test_future_access_uses_new_primary_even_with_stale_creation_authority(tmp_path):
-    s = start(tmp_path)
-    s.change_method(PID, payload("METHOD-003", save=True))
-    view = s.advancement(PID, primary_method_id="METHOD-002")
-    assert view["level_up"]["primary_method"]["id"] == "METHOD-003"
-    bad = {"cl": view["level_up"]["cl"], "add_path_id": QI,
-           "add_access": "primary_method", "add_source_id": "METHOD-002"}
-    with pytest.raises(FoundryError, match="recorded Primary Method"):
-        s.level_up(PID, bad, primary_method_id="METHOD-002")
-    # At CL2 no Subpath is due yet. Use the actual add template instead of
-    # the CL3+ helper, which assumes a mandatory Subpath group exists.
-    good = {**choices(view, 0), "add_path_id": QI, "add_access": "primary_method", "add_source_id": "METHOD-003",
-            "add_key_ability": "INT"}
-    good["feature_choices"].update({b["feature_id"]: b["options"][0]["id"]
-                                    for b in view["level_up"]["add_templates"][QI]["feature_choices"]})
-    s.level_up(PID, good, primary_method_id="METHOD-002")
-    sheet = service(tmp_path, BODY).combat._factory_owner_sheet(PID)
-    assert set(sheet["identity"]["path_ids"]) == {BODY, QI}
-    view = s.advancement(PID)
-    spirit = "tianxia.path.spirit_awakening"
-    denied = {"cl": view["level_up"]["cl"], "add_path_id": spirit,
-              "add_access": "primary_method", "add_source_id": "METHOD-003"}
-    with pytest.raises(FoundryError, match="does not grant future advancement"):
-        s.level_up(PID, denied)
-    assert sheet["method"]["record_id"] == "METHOD-003"
 
 
 @pytest.mark.parametrize("save", [False, True])
@@ -268,7 +239,7 @@ def test_http_preview_commit_sheet_reload_and_undo(tmp_path, monkeypatch):
         assert client.get(prefix).json()["method_change"]["primary"]["id"] == "METHOD-002"
         response = client.post(prefix + "/method", json=payload(save=True), headers=headers)
         assert response.status_code == 200, response.text
-        assert response.json()["level_up"]["primary_method"]["id"] == "METHOD-004"
+        assert response.json()["method_change"]["primary"]["id"] == "METHOD-004"
         shown = app.state.combat._factory_owner_sheet(PID)
         assert shown["method"]["record_id"] == "METHOD-004"
         assert shown["known_methods"][0]["state"] == "inactive"

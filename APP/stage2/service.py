@@ -3865,8 +3865,6 @@ class RulesCausalStage2Service:
             actual_immortal_arts = len(state.get("immortal_arts", [])) if isinstance(state.get("immortal_arts"), list) else 0
             if actual_immortal_arts < 1 and not causally_none("immortal_arts"):
                 blockers.append(_block("IMMORTAL_ARTS_RESOLUTION_REQUIRED", "/final_state/immortal_arts", "A complete character at Nascent Soul or above requires a causal Immortal Art acquisition or a current causal typed-none resolution.", required=1, actual=actual_immortal_arts))
-            # Immortal Art construction, Step 7 (owner ruling
-            # 2026-09-11): the tier Mandate Threshold caps the refined count.
             tier = immortal_art_tier_for_cl(target_cl)
             ceiling = immortal_art_count_ceiling(target_cl)
             if actual_immortal_arts > ceiling:

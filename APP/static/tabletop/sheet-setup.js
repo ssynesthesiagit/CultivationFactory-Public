@@ -1,5 +1,6 @@
 // The Set up tab: what a player decides before a fight. Every choice saves by itself.
 import {SECTIONS, sectionOf} from "./entries.js?v=tablelook1";
+import {relayed} from "./dom.js?v=tablelook1";
 import {PoweringPicker} from "./powering_picker.js";
 
 const NEXT = "Applies to fights started after this is saved.";
@@ -128,15 +129,15 @@ export function initSetup(page) {
   function character() {
     const appearance = window.TianxiaAppearance;
     const name = h("input", {class: "input", value: sheet().summary.name, "aria-label": "Name at the table"});
-    return part("This character", "An empty name brings back the sheet’s own name. New fights use the new name.",
-      h("form", {class: "setting", onsubmit: event => { event.preventDefault(); void save("name", {display_name: name.value.trim() || null}, "Renamed", "New fights use the new name."); }},
+    return part("This character", relayed() ? "Everything else here is set on the computer the game runs on." : "An empty name brings back the sheet’s own name. New fights use the new name.",
+      !relayed() && h("form", {class: "setting", onsubmit: event => { event.preventDefault(); void save("name", {display_name: name.value.trim() || null}, "Renamed", "New fights use the new name."); }},
         h("span", null, "Name at the table"), name, h("button", {class: "btn"}, "Rename")),
       line("App style", pick("App style (also changes the Factory and the table)", appearance.current().style,
         [["lacquer", "Night Lacquer"], ["celestial", "Celestial Court"], ["ember", "Ember Forge"], ["classic", "Classic light"]], value => appearance.setStyle(value))));
   }
 
   function draw() {
-    root.replaceChildren(...[reactions(), powering(), companions(), buttons(), character()].filter(Boolean));
+    root.replaceChildren(...[...relayed() ? [] : [reactions(), powering(), companions(), buttons()], character()].filter(Boolean));
   }
   let drawn = null;
   return () => { if (drawn !== page.view()) { drawn = page.view(); draw(); } };

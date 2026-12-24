@@ -3,13 +3,12 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from combat import table_advance as ta
+from combat import table_advance as ta, table_levelup as lu
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from stage2.ability_changes import published_path_records
 from stage2.formulas import evaluate_formula
 
-PHB = "Cultivator's Handbook Chapter 3"
 ROOT = Path(__file__).resolve().parents[1]
 PID = "0badc0de-0000-4000-8000-000000000003"
 BODY = "tianxia.path.body_refining"
@@ -67,8 +66,12 @@ def service(root, path=QI):
     return result
 
 
-def choices(view, index=0):
-    options = view["level_up"]
+def ahead(s):
+    """What the next level offers."""
+    return lu.menu(s.combat._factory_owner_sheet(PID), s._catalog_talents(), {}, s._catalog_insights())
+
+
+def choices(options, index=0):
     selected = {g["path_id"]: next(r for r in g["options"] if not r["requires_confirmation"])
                 for g in options["subpaths"]}
     return {"cl": options["cl"], "talent_ids": [TALENTS[index]["canonical_talent_id"]],
@@ -77,29 +80,13 @@ def choices(view, index=0):
                                 for r in selected.values() for b in r.get("build_choices") or []}}
 
 
-def _add_payload(view, path_id, access="phb", source=PHB, index=3, confirmed=False, key_ability="INT"):
-    base = choices(view, index)
-    tmpl = view["level_up"]["add_templates"][path_id]
-    sub = next(r for g in tmpl["subpaths"] for r in g["options"] if not r["requires_confirmation"])
-    feature_choices = {b["feature_id"]: b["options"][0]["id"] for b in sub.get("build_choices") or []}
-    feature_choices.update({b["feature_id"]: b["options"][0]["id"] for b in tmpl.get("feature_choices") or []})
-    payload = {**base, "subpaths": {**base["subpaths"], path_id: sub["id"]},
-               "feature_choices": {**base["feature_choices"], **feature_choices},
-               "add_path_id": path_id, "add_access": access, "add_source_id": source, "access_confirmed": confirmed,
-               # An added Path records its permanent key ability (02_character_creation.md:46); these tests add Qi with INT.
-               "add_key_ability": key_ability}
-    if view["level_up"]["advancement_choice"]:
-        payload.update(advancement="ability", changes={"CON": 2})
-    return payload
-
-
 def _reach(s, cl):
     """Commit levels until the next level to plan is cl (talent i per committed level)."""
     for i in range(cl - 2):
-        view = s.advancement(PID)
-        assert view["level_up"]["cl"] == i + 2
+        view = ahead(s)
+        assert view["cl"] == i + 2
         payload = choices(view, i)
-        if view["level_up"]["advancement_choice"]:
+        if view["advancement_choice"]:
             payload.update(advancement="ability", changes={"CON": 2})
         s.level_up(PID, payload)
 

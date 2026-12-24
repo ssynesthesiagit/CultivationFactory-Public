@@ -72,8 +72,12 @@ def service(root, path=QI):
     return result
 
 
-def choices(view, index=0):
-    options = view["level_up"]
+def ahead(s):
+    """What the next level offers."""
+    return lu.menu(s.combat._factory_owner_sheet(PID), s._catalog_talents(), {}, s._catalog_insights())
+
+
+def choices(options, index=0):
     selected = {g["path_id"]: next(r for r in g["options"] if not r["requires_confirmation"])
                 for g in options["subpaths"]}
     return {"cl": options["cl"], "talent_ids": [TALENTS[index]["canonical_talent_id"]],
@@ -88,13 +92,13 @@ def test_levels_one_two_three_reload_combat_and_exact_undo(tmp_path, path):
     package = tmp_path / "character_sheets" / f"{PID}.json"
     digest = hashlib.sha256(package.read_bytes()).hexdigest()
     one = s.combat._factory_owner_sheet(PID)
-    view = s.advancement(PID)
+    view = ahead(s)
     auth = published_path_records()[path]["compatibility"]["factory"]["stage2_authority"]
-    assert view["level_up"]["cl"] == 2
-    assert view["level_up"]["talent_count"] == 1
-    assert not view["level_up"]["advancement_choice"]
-    assert view["level_up"]["subpaths"] == []
-    assert [r["id"] for r in view["level_up"]["features"]] == auth["progression_by_cl"]["2"]["feature_record_ids"]
+    assert view["cl"] == 2
+    assert view["talent_count"] == 1
+    assert not view["advancement_choice"]
+    assert view["subpaths"] == []
+    assert [r["id"] for r in view["features"]] == auth["progression_by_cl"]["2"]["feature_record_ids"]
     s.level_up(PID, choices(view))
     cold = service(tmp_path, path)
     two = cold.combat._factory_owner_sheet(PID)
@@ -108,12 +112,12 @@ def test_levels_one_two_three_reload_combat_and_exact_undo(tmp_path, path):
         expected = evaluate_formula(auth["resources"][0]["base_formula"]["root"], ta._formula_context(snapshot, SCORES)).value
         assert pool["maximum"] == expected
         assert pool["build_state_current"] == expected - 1
-    view = cold.advancement(PID)
-    assert view["level_up"]["cl"] == 3
-    assert len(view["level_up"]["subpaths"]) == 1
-    assert view["level_up"]["subpaths"][0]["path_id"] == path
-    assert not view["level_up"]["advancement_choice"]
-    assert [r["id"] for r in view["level_up"]["features"]] == auth["progression_by_cl"]["3"]["feature_record_ids"]
+    view = ahead(cold)
+    assert view["cl"] == 3
+    assert len(view["subpaths"]) == 1
+    assert view["subpaths"][0]["path_id"] == path
+    assert not view["advancement_choice"]
+    assert [r["id"] for r in view["features"]] == auth["progression_by_cl"]["3"]["feature_record_ids"]
     cold.level_up(PID, choices(view, 1))
     three_service = service(tmp_path, path)
     three = three_service.combat._factory_owner_sheet(PID)
@@ -149,7 +153,7 @@ def test_levels_one_two_three_reload_combat_and_exact_undo(tmp_path, path):
 def test_invalid_or_stale_choices_are_atomic(tmp_path, mutation):
     s = service(tmp_path)
     before = s.buttons.get(PID).get("advancement")
-    payload = choices(s.advancement(PID))
+    payload = choices(ahead(s))
     mutation(payload)
     with pytest.raises(FoundryError):
         s.level_up(PID, payload)
@@ -158,8 +162,8 @@ def test_invalid_or_stale_choices_are_atomic(tmp_path, mutation):
 
 def test_subpath_is_required_and_wrong_path_is_rejected(tmp_path):
     s = service(tmp_path)
-    s.level_up(PID, choices(s.advancement(PID)))
-    view = s.advancement(PID)
+    s.level_up(PID, choices(ahead(s)))
+    view = ahead(s)
     for picked in ({}, {QI: "tianxia.subpath.body.flesh_crucible"}):
         payload = {**choices(view, 1), "subpaths": picked}
         with pytest.raises(FoundryError):
@@ -170,7 +174,7 @@ def test_subpath_is_required_and_wrong_path_is_rejected(tmp_path):
 @pytest.mark.parametrize("source", ["manual", "jade tablet"])
 def test_learning_source_persists_and_blocks_destructive_undo(tmp_path, source):
     s = service(tmp_path)
-    s.level_up(PID, choices(s.advancement(PID)))
+    s.level_up(PID, choices(ahead(s)))
     s.add_advancement(PID, "talent", TALENTS[2]["canonical_talent_id"], source=source)
     cold = service(tmp_path)
     entry = cold.buttons.get(PID)["advancement"]["talents"][-1]
@@ -182,27 +186,18 @@ def test_learning_source_persists_and_blocks_destructive_undo(tmp_path, source):
     assert service(tmp_path).advancement(PID)["cl"] == 1
 
 
-def test_maximum_level_is_explicit_not_another_pick():
-    sheet = baseline(QI)
-    sheet["identity"]["cultivation_level"] = 20
-    result = lu.menu(sheet, TALENTS, ta.empty())
-    assert not result["available"]
-    assert "20" in result["reason"]
-
-
 def test_ability_milestone_is_available_and_applies_the_printed_increase(tmp_path):
     s = service(tmp_path)
-    s.level_up(PID, choices(s.advancement(PID)))
-    s.level_up(PID, choices(s.advancement(PID), 1))
-    menu = s.advancement(PID)["level_up"]
+    s.level_up(PID, choices(ahead(s)))
+    s.level_up(PID, choices(ahead(s), 1))
+    menu = ahead(s)
     assert menu["cl"] == 4 and menu["advancement_choice"]
-    assert menu["available"]
     s.level_up(PID, {"cl": 4, "talent_ids": [TALENTS[2]["canonical_talent_id"]],
                      "advancement": "ability", "changes": {"CON": 2}})
     assert ta.current_scores(service(tmp_path).combat._factory_owner_sheet(PID))["CON"] == SCORES["CON"] + 2
 
 
-def test_http_level_contract_reload_and_undo(tmp_path, monkeypatch):
+def test_http_reload_and_undo(tmp_path, monkeypatch):
     from app.api import create_app
     from app.core import Settings
     from fastapi.testclient import TestClient
@@ -213,10 +208,7 @@ def test_http_level_contract_reload_and_undo(tmp_path, monkeypatch):
     prefix = f"/api/tabletop/characters/{PID}/advancement"
     with TestClient(app) as client:
         token = {"X-Foundry-Token": client.get("/api/session").json()["token"]}
-        payload = choices(client.get(prefix).json())
-        assert client.post(prefix + "/level", json={**payload, "hp_total": 999}, headers=token).status_code == 422
-        response = client.post(prefix + "/level", json=payload, headers=token)
-        assert response.status_code == 200, response.text
+        s.level_up(PID, choices(ahead(s)))
         assert app.state.combat._factory_owner_sheet(PID)["identity"]["cultivation_level"] == 2
         assert client.post(prefix + "/level/undo", json={}, headers=token).status_code == 200
     assert service(tmp_path).combat._factory_owner_sheet(PID) == s.combat._factory_owner_sheet(PID, apply_table=False)

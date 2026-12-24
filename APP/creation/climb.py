@@ -1,0 +1,221 @@
+"""Levelling up: the walk of creation, begun where a finished character stands and ended one or more levels higher.
+
+A draft of it is {id: the character, level: the level to reach, choices: only what is new}. What it writes are the same rows of
+the growth record that creation writes, so a level can be taken back in the same way however it was gained.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+import path_keys
+from character_creation import feature_choices
+from combat import table_advance, table_foundation, table_growth, table_method
+from combat.table_levelup import entered_subpaths
+from combat.tabletop import sheet_summary
+
+from . import sheet as sheets
+from .dice import Dice
+from .menus import line
+from .walk import Walk, level_features
+
+# What each choice is for, in one sentence. A lasting choice of one feature shows its own printed prompt instead.
+PURPOSE = {
+    "second_path": "A second Path brings its own power, its first features at once, and a pool of its own.",
+    "method": "The Method feeds your Paths, so it has to teach both of them.",
+    "key": "Attacks, saves and power of this Path use this ability.",
+    "subpath": "Your school within the Path. It gives features now and at levels 6, 10, 14 and 18.",
+    "scar": "The mark the void leaves on you.",
+    "foundation": "What your power stands on from now on.",
+    "foundation_stage": "How well the Foundation was laid.",
+    "rise": "Raise one score by 2, two scores by 1, or take an Insight.",
+    "rise_ability": "The Insight raises one score too.",
+    "training": "Up to three more arts, if you trained for them: talents, or a new Aspect.",
+    "bonus": "A new Aspect brings one of its talents.",
+    "talent": "One new talent from an Aspect you know.",
+    "forged": "Techniques of your own, each built on an art you know.",
+    "forged_form": "How the technique reaches its target.",
+    "immortal": "One comes with each level from 15 on.",
+}
+
+
+TIMETABLE = ("subpath_feature", "ability_score_improvement_or_cultivation_insight")  # rows of a Path that only say a choice is due
+FITTING = 16  # so many of the fitting options are told to the AI
+
+
+LABELS = {"rise": "Ability scores or an Insight", "training": "Extra arts", "talent": "A new talent"}  # the level stands beside them
+
+
+class Best(Dice):
+    """Always the option that fits best, so that the same character gets the same advice."""
+
+    def __init__(self) -> None:
+        super().__init__(0)
+
+    def one(self, options: list[dict[str, Any]], weight: Any = lambda row: 1.0) -> dict[str, Any]:
+        return max(options, key=weight)
+
+
+class Climb(Walk):
+    def __init__(self, rules: Any, sheet: dict[str, Any], draft: dict[str, Any], dice: Any = None, quiet: bool = False) -> None:
+        self.sheet, self.rows, self.told = sheet, [], []
+        super().__init__(rules, rules.menus, draft, dice, quiet=quiet)
+
+    def steps(self) -> None:
+        self.stand()
+        first = self.have["cl"] + 1
+        self.unanswered()
+        for cl in range(first, self.level + 1):
+            if cl == first:
+                self.second_path(cl)
+            self.grow(cl)
+        self.craft()
+
+    def stand(self) -> None:
+        """Everything the character has already."""
+        sheet, have = self.sheet, table_advance.known(self.sheet)
+        block, foundation = sheet["aspects_and_talents"], sheet.get("foundation") or {}
+        self.have.update({key: have[key] for key in ("cl", "pb", "paths", "aspects", "talents")})
+        self.scores = dict(table_advance.current_scores(sheet))
+        self.schools = entered_subpaths(sheet)
+        self.subpaths, self.insights = list(self.schools.values()), list(table_growth.insight_ids(sheet))
+        self.built = dict((sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {})
+        fields = {contract["acquisition"]["field"] for contract in feature_choices.contracts().values() if contract.get("acquisition")}
+        self.taught = {field: list(block.get(field) or []) for field in fields}
+        self.made = {"forged": len(have["forged"]), "immortal": len(table_growth.arts_of(sheet))}
+        self.founded = table_foundation.possessed(sheet)
+        self.choices = {"path": list(have["paths"]), "aspect": self.draft["aspect"] or block["aspect_record_ids"][:1], "method": [table_method.primary_id(sheet)],
+                        **{f"key:{path_id}": [path_keys.sheet_key(sheet, path_id)] for path_id in have["paths"]}}
+        if self.founded:
+            self.choices.update(foundation=[foundation["foundation_id"]], foundation_stage=[foundation["stage"]])
+        self.given = dict(self.choices)
+
+    def unanswered(self) -> None:
+        """Lasting choices that something the character has still waits for."""
+        for key in feature_choices.owed(self.sheet):
+            self.pick_feature("path", {"canonical_id": key, "display_name": feature_choices.feature_name(key)}, self.have["cl"])
+        for row in feature_choices.acquisition_menu(self.sheet):
+            self.pick_learning(row["feature_id"], feature_choices.contracts()[row["feature_id"]], self.have["cl"])
+
+    def second_path(self, cl: int) -> None:
+        """Another Path joins by a Method that teaches it beside those the character walks."""
+        paths, method_id = self.have["paths"], self.choices["method"][0]
+        teaches = {row["id"]: set(row["paths"]) for row in self.menus.methods}
+        records = self.rules.authority.methods
+
+        def ways(path_id: str) -> list[dict[str, Any]]:
+            return [row for row in self.menus.methods if teaches[row["id"]] == {*paths, path_id} and table_method.status(self.sheet, records[row["id"]])["legal"]]
+
+        fresh = [row for row in self.menus.paths if row["id"] not in paths and (row["id"] in teaches.get(method_id, ()) or ways(row["id"]))]
+        if not fresh:
+            return
+        for path_id in self.slot("path", "second_path", "Another Path", fresh, optional=True, level=cl):
+            if path_id not in teaches.get(method_id, ()):
+                if not self.one_or_ask("path", "method", "The Method that teaches both", ways(path_id), level=cl):
+                    return
+                self.choices["old_method"] = [method_id]
+            name = path_keys.path_name(path_id)
+            if not self.one_or_ask("path", f"key:{path_id}", f"Key ability for {name}", [{"id": key, "name": path_keys.ABILITY_NAMES[key]} for key in path_keys.key_options(path_id)], level=cl):
+                return
+            self.have["paths"] = [*paths, path_id]
+            entered = len(self.subpaths)
+            if cl > 3:
+                self.subpath(path_id, cl)
+            for earlier in range(1, cl):
+                for row in level_features(self.rules, [path_id], self.subpaths[entered:], earlier):
+                    self.pick_feature("path", row, cl)
+
+    # ------------------------------------------------------------------ as screens
+
+    def one_or_ask(self, chapter: str, name: str, label: str, options: list[dict[str, Any]], **more: Any) -> list[str]:
+        if len(options) == 1:
+            self.told.append({"label": label, "name": options[0]["name"], "level": more.get("level")})
+        return super().one_or_ask(chapter, name, label, options, **more)
+
+    def show(self, chapter: str, name: str, label: str, picked: list[str], options: list[dict[str, Any]], needs: int, why: Any, optional: bool, shared: str | None, **extra: Any) -> list[str]:
+        """One screen: only what may be taken, and what the rules of thumb would take."""
+        super().show(chapter, name, label, picked, options, needs, why, optional, shared, **extra)
+        if self.quiet:
+            return picked
+        row = self.chapters[chapter][-1]
+        for gone in ("list", "more", "group"):
+            row.pop(gone, None)
+        row["options"] = [option for option in options if option["id"] in picked or why(option["id"]) is None]
+        kind = name.split(":")[0]
+        if kind == "rise":
+            row["options"] = [{**option, "group": "Ability scores" if ":" in option["id"] else "Insights"} for option in row["options"]]
+        row["label"] = LABELS.get(kind, label)
+        row.setdefault("line", PURPOSE.get(kind, ""))
+        row.update(self.advice(name, row["options"], needs, optional))
+        self.rows.append(row)
+        return picked
+
+    def advice(self, name: str, options: list[dict[str, Any]], needs: int, optional: bool) -> dict[str, list[str]]:
+        """What the rules of thumb would take, and the first few options in the order they fit."""
+        best, kind = Best(), name.split(":")[0]
+        fitting = options
+        if kind == "rise":
+            plus = best.rise(self, self.scores, [row["id"] for row in options]).partition(":")[2]
+            needs = 2 if plus == "1" else 1
+            options = [row for row in options if row["id"].partition(":")[2] == plus]
+            fitting = sorted((row for row in fitting if row["id"].partition(":")[2] in (plus, "")), key=lambda row: ":" in row["id"])
+        weigh = getattr(best, f"_{kind}", lambda *_: 1.0)
+        return {"best": best.pick(self, name, options, needs, optional) or best.pick(self, name, options, 1, False),
+                "fits": [row["id"] for row in sorted(fitting, key=lambda row: weigh(self, name, row), reverse=True)[:FITTING]]}
+
+    def train(self, cl: int) -> None:
+        at = len(self.rows)
+        super().train(cl)
+        if self.quiet:
+            return
+        row = self.rows.pop()  # asked before the first talent of an Aspect it brings
+        self.rows.insert(at, row)
+        arts = [self.menus.talents[key]["option"] for key in self.near() if self.why_talent(key) is None]
+        aspects = [{**one, "group": "New Aspects"} for one in self.menus.aspects if self.why_aspect(one["id"]) is None]
+        row["options"] = [*(self.option(key) for key in row["picked"]), *sorted(arts, key=lambda one: one["group"]), *aspects]
+        best = Best()
+        arts.sort(key=lambda one: best._talent(self, "", one), reverse=True)
+        aspects.sort(key=lambda one: best._aspect(self, "", one), reverse=True)
+        row["best"] = list(filter(None, [best.train(self, cl)]))
+        row["fits"] = [one["id"] for one in [*arts[:FITTING - 4], *aspects[:4]]]
+
+    def option(self, key: str) -> dict[str, Any]:
+        return self.menus.talents[key]["option"] if key in self.menus.talents else {**next(row for row in self.menus.aspects if row["id"] == key), "group": "New Aspects"}
+
+    # ------------------------------------------------------------------ what came of it
+
+    def new(self) -> dict[str, list[str]]:
+        """What was chosen on the way, without what the character had."""
+        return {name: picks for name, picks in self.choices.items() if self.given.get(name) != picks}
+
+    def record(self) -> dict[str, list[str]]:
+        """What the growth record reads: the new choices, with the Paths and the Method they stand on."""
+        assumed = {name: picks for name, picks in self.assumed.items() if name not in self.choices}
+        made = {**assumed, **{name: self.given[name] for name in ("path", "method")}, **self.new()}
+        if not {*made.get("second_path", ())} <= {*self.have["paths"]}:
+            del made["second_path"]  # it joins once its Method and key ability are known
+        return made
+
+
+def climbed(rules: Any, base: dict[str, Any], saved: dict[str, Any], walk: Climb, owner: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """The character with the new levels, and its growth record. ``base`` is the sheet that record is laid over."""
+    draft = {**walk.draft, "choices": walk.record()}
+    span = range(draft["from"] + 1, draft["level"] + 1)
+    sheet, table = sheets.with_own_arts(rules, draft, owner, base, lambda own: sheets.levels(rules, saved, draft["choices"], span, walk.schools, own))
+    return table_advance.memorized(sheet), table
+
+
+def look(rules: Any, base: dict[str, Any], saved: dict[str, Any], sheet: dict[str, Any], draft: dict[str, Any]) -> dict[str, Any]:
+    """The screens of these levels, and what comes with them by itself."""
+    walk = Climb(rules, sheet, draft)
+    after, table = climbed(rules, base, saved, walk, draft["id"])
+    brings = [{"level": row["cl"], "features": [{"id": each["id"], "name": each["name"], "line": line(rules.menus.text(each["id"])["text"])} for each in row["features"] if not each["id"].endswith(TIMETABLE)]}
+              for row in table["levels"][len(saved["levels"]):]]
+    old, new = sheet_summary(sheet), sheet_summary(after)
+    rises = [["Hit points", old["hit_points"]["maximum"], new["hit_points"]["maximum"]], ["Proficiency bonus", old["proficiency_bonus"], new["proficiency_bonus"]]]
+    return {"steps": walk.rows, "told": walk.told, "missing": walk.missing, "dropped": walk.dropped, "choices": walk.new(), "brings": brings,
+            "rises": [{"label": label, "from": was, "to": now} for label, was, now in rises if was != now]}
+
+
+def fill(rules: Any, sheet: dict[str, Any], draft: dict[str, Any]) -> dict[str, Any]:
+    """Every choice that is still open, made as fits the character best."""
+    return {**draft, "choices": Climb(rules, sheet, draft, Best()).new()}

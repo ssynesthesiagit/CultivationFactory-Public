@@ -4,7 +4,7 @@
 // `actor` is its live state in a fight (live-state.js), or null; press(row, element) runs a button.
 // What each button is, costs and refuses is read in entries.js; DESIGN.md ("Showing a character in a fight") has the rules.
 import {attackSource, attackTally, readAttack} from "./attack-groups.js?v=variants1";
-import {h, icon, put, signed} from "./dom.js?v=tablelook1";
+import {h, icon, put, relayed, signed} from "./dom.js?v=tablelook1";
 import {ASKED, buildEntries, copiesOf, facts, idName, readWay, refuser, SECTIONS, UNSAID, versionsOf} from "./entries.js?v=tablelook1";
 
 const words = text => String(text || "").trim().toLowerCase();
@@ -369,7 +369,8 @@ export function createFight(sheet, {press, presets}) {
   }
 
   function paintSelects(way) {
-    for (const {field, node} of way.selects || []) {
+    for (const {field, node, label} of way.selects || []) {
+      label.hidden = !actor && relayed(); // a choice for the next fight is saved on the game's own computer
       const {id} = way.rows[0], options = selectorOf(id, field)?.options || [];
       const drawn = options.map(o => o.value + o.label).join();
       if (node.drawn !== drawn) { node.drawn = drawn; node.replaceChildren(...options.map(o => h("option", {value: o.value}, o.label))); }

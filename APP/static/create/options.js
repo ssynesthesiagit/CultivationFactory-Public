@@ -11,6 +11,7 @@ const fill = (node, key, build) => { if (node.shown !== key) { node.shown = key;
 const words = text => String(text).toLowerCase(), GOOD = "Suits this character";
 
 export function pinButton(actions, slot, what) {
+  if (!actions.pin) return {node: "", update() {}}; // nothing here changes a choice behind the player's back
   const node = h("button", {type: "button", class: "pin", onclick: () => actions.pin(slot)});
   return {node, update() {
     const on = actions.kept(slot);
@@ -21,7 +22,7 @@ export function pinButton(actions, slot, what) {
   }};
 }
 
-/** A group is {title, hint, options, tabs: [{label, slots}]}: one list, and the places a tap can fill, one tab at a time. */
+/** A group is {title, hint, options, unfolded, tabs: [{label, slots}]}: one list, and the places a tap can fill, one tab at a time. */
 export function createPicker(title, actions) {
   let group = null, slots = [], options = [], choices = {}, byId = new Map(), query = "", does = "", closedToo = false, drawn = "", opened = null, waiting = 0, at = 0, pins = [], pinned = null, together = false, folded = true;
   const rows = new Map(), toggled = new Map(), picks = slot => choices[slot.slot] || [];
@@ -83,8 +84,8 @@ export function createPicker(title, actions) {
         row.head = h("button", {type: "button", class: "option-head", "aria-expanded": "false", onclick: () => open(row)}, face);
         row.node = h("article", {class: "option", dataset: {id: option.id}}, row.ring, row.head);
       } else { // nothing printed to open: a skill, an ability
-        row.ring = h("button", {type: "button", class: "option-head", onclick: () => take(row.option)}, face);
-        row.node = h("article", {class: "option is-plain", dataset: {id: option.id}}, h("span", {class: "ring"}), row.ring);
+        row.ring = h("button", {type: "button", class: "option-head"}, face);
+        row.node = h("article", {class: "option is-plain", dataset: {id: option.id}, onclick: () => row.ring.disabled || take(row.option)}, h("span", {class: "ring"}), row.ring); // the circle takes it too
       }
       rows.set(option.id, row);
     }
@@ -158,7 +159,7 @@ export function createPicker(title, actions) {
     const several = slots.length > 1, need = slots.reduce((n, slot) => n + (slot.optional ? 0 : Math.max(0, slot.needs - picks(slot).length)), 0);
     const mine = slots.flatMap(slot => picks(slot).filter(id => byId.has(id)).map(id => ({slot, option: byId.get(id)}))), many = mine.length > 8;
     const extra = mine.filter(p => p.slot.optional).length, alone = slots.length === 1, extras = alone && slots[0].optional, whole = alone && slots[0].needs > 1 && options.length <= LONG;
-    const shut = folded && alone && !need && options.length > LONG;
+    const shut = folded && !group.unfolded && alone && !need && options.length > LONG;
     node.classList.toggle("is-folded", shut);
     unfold.hidden = !shut;
     put(unfold, mine.length ? "Change" : `Choose from ${options.filter(o => !isClosed(o)).length}`);

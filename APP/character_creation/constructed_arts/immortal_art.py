@@ -43,17 +43,15 @@ _REALM_ALIASES = {"True Immortality": "Immortal"}
 # "Default thresholds", prints one Mandate Threshold per tier (Nascent Soul 3,
 # Immortal 6, ...).  In the text that
 # number is a per-Art Mandate Complexity budget (Heaven Pressure applies above
-# it; see ``construct_immortal_art``).  The owner ruling of 2026-09-11 applies
-# the same tier number as the ceiling on how many refined Immortal Arts a
-# cultivator may hold.  CL 15-19 is Nascent Soul; CL 20 ("True Immortality")
+# it; see ``construct_immortal_art``).  How many Arts a cultivator may hold is
+# printed in 01_cultivators_handbook/02_character_creation.md: one at CL 15 and
+# one more at each CL after it.  CL 15-19 is Nascent Soul; CL 20 ("True Immortality")
 # is the Immortal tier (``standard_cl20_realm_alias`` in the sealed authority).
 IMMORTAL_ART_MINIMUM_CL = 15
 IMMORTAL_ART_COUNT_CEILING_RULE_ID = "tianxia.owner.immortal_art.count_ceiling.mandate_threshold.v1"
 IMMORTAL_ART_COUNT_CEILING_AUTHORITY = (
-    "07_immortal_arts_and_mythic/01_immortal_art_construction.md, Step 7, Default thresholds; "
-    "owner ruling 2026-09-11: refined Immortal Art count <= tier Mandate Threshold"
+    "01_cultivators_handbook/02_character_creation.md: 1 Immortal Art at CL 15 and 1 more at each CL from 15 onward"
 )
-IMMORTAL_ART_COUNT_CEILING_BY_TIER = {"Nascent Soul": 3, "Immortal": 6}
 
 
 def immortal_art_tier_for_cl(cl: Any) -> str | None:
@@ -65,8 +63,7 @@ def immortal_art_tier_for_cl(cl: Any) -> str | None:
 
 def immortal_art_count_ceiling(cl: Any) -> int:
     """Maximum number of refined Immortal Arts a character of this CL may hold (0 below CL 15)."""
-    tier = immortal_art_tier_for_cl(cl)
-    return IMMORTAL_ART_COUNT_CEILING_BY_TIER[tier] if tier else 0
+    return max(0, min(cl, 20) - 14)
 _PATH_KINDS = {"body_refining", "qi_cultivation", "spirit_awakening"}
 _RESOURCE_BY_PATH = {
     "body_refining": "Stamina",

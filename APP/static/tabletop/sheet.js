@@ -27,7 +27,7 @@ async function fetchJson(address, options) {
   try { response = await fetch(address, options); }
   catch { throw new Error(playerError()); }
   const body = await response.json().catch(() => null);
-  if (!response.ok) throw Object.assign(new Error(playerError({code: body?.error?.code, status: response.status})), {body, status: response.status});
+  if (!response.ok) throw Object.assign(new Error(playerError({code: body?.error?.code, status: response.status, path: address, message: body?.error?.message})), {body, status: response.status});
   return body;
 }
 
@@ -71,6 +71,8 @@ function paintName() {
 function paintLive() {
   const s = sheet.summary, held = actor?.equipment_state;
   put($("char-sub"), [`CL ${s.cultivation_level}`, s.path_summary || s.paths?.join(" / ") || s.path, s.realm, s.species, s.size].filter(Boolean).join(", "));
+  $("level-up").href = `/static/level/level.html?project=${encodeURIComponent(projectId)}`;
+  $("level-up").hidden = Boolean(actor) || s.cultivation_level >= 20;
   put($("held"), held ? `In this fight: ${held.left_hand} in the left hand, ${held.right_hand} in the right hand, wearing ${held.worn?.join(", ") || "nothing"}.` : "");
 }
 
