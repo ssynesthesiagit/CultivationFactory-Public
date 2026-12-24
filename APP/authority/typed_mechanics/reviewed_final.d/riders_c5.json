@@ -1537,7 +1537,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c66fb95beef64ff11589b012cb10821d3a4e2b6909f49dcaafb7780e75ff6c87",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1580,7 +1580,7 @@
      ],
      "options": [
       {
-       "label": "Brittle",
+       "label": "Brittle: Vulnerable to the next physical hit",
        "effects": [
         {
          "type": "suppress_resistance",
@@ -1601,6 +1601,47 @@
           "slashing"
          ],
          "next_only": true,
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Brittle: the next hit splinters it",
+       "effects": [
+        {
+         "type": "suppress_resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "duration": "concentration"
+        },
+        {
+         "type": "next_damage_taken_bonus",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           1,
+           8
+          ],
+          [
+           10,
+           40,
+           2,
+           8
+          ]
+         ],
+         "damage_types": [
+          "force"
+         ],
          "duration": "concentration"
         }
        ]
@@ -2019,7 +2060,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c670a6a16f7034eacb88f51bf676ff896310fad424ea66d7fddbedce7e959fc6",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2042,6 +2083,41 @@
             "cover_steps": 1
            }
           }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Venom Retuning: its poison burns as Acid",
+       "effects": [
+        {
+         "type": "ongoing",
+         "condition": "venom_retuned",
+         "condition_label": "Venom Retuning: Acid",
+         "applies_to": "ally",
+         "duration": "concentration",
+         "rule": {
+          "damage_retuned": {
+           "poison": "acid"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "Venom Retuning: its poison is harder to resist",
+       "effects": [
+        {
+         "type": "roll_modifier",
+         "roll": "save_dc",
+         "consume": "until_expiry",
+         "duration": "concentration",
+         "applies_to": "ally",
+         "amount": 2,
+         "against": [
+          "poisoned",
+          "poison",
+          "damage:poison"
          ]
         }
        ]
@@ -2935,30 +3011,89 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "end_effect",
-     "applies_to": "target",
-     "harmful": true,
-     "select": "beneficial",
-     "count": 1,
-     "choose_instance": true,
-     "check": {
-      "name": "Imbuement Check"
-     },
-     "on_success": "suppress",
-     "on_failure": "none",
-     "until": "actor"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "1d900a33efc92de9a3bb62f9393d60e62f42e508272e0b3b5ac24a3f3212c6de",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "options": null
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "A foe's buff, enhancement or Mandate",
+     "target": {
+      "kind": "enemy",
+      "text": "One creature"
+     },
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Imbuement Check"
+       },
+       "on_success": "suppress",
+       "on_failure": "none",
+       "until": "actor",
+       "to_maker": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ],
+         "min_cl": 5
+        }
+       ],
+       "harmful": true
+      }
+     ]
+    },
+    {
+     "label": "A curse or Mandate on you or an ally",
+     "target": {
+      "kind": "ally",
+      "text": "You or an ally"
+     },
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "hostile",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Imbuement Check"
+       },
+       "on_success": "suppress",
+       "on_failure": "none",
+       "until": "actor",
+       "to_maker": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ],
+         "min_cl": 5
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#heavy_light_field": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3043,6 +3178,7 @@
        "triggers": [
         {
          "on": [
+          "enter",
           "start"
          ],
          "who": "hostile",
@@ -3090,7 +3226,7 @@
     }
    ],
    "text_sha256": "a7fa892e4f6f285ba526e9f02a9b9c31260734f93d402c2b6c3f6a34884aed74",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sabers.saber_scare_execution": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4975,7 +5111,7 @@
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "trigger": "You roll your Fate Die for yourself or for a creature within 60 feet",
     "requirement": null,
     "source": "printed_action_type",
@@ -5002,7 +5138,92 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FATE_TWIST_OF_FATE"
+     ],
+     "set": {
+      "options": [
+       {
+        "label": "Twist of Fate",
+        "effects": [
+         {
+          "type": "roll_die",
+          "die": 6,
+          "origin": "reviewed",
+          "die_by_cl": [
+           [
+            1,
+            4,
+            4
+           ],
+           [
+            5,
+            9,
+            6
+           ],
+           [
+            10,
+            14,
+            8
+           ],
+           [
+            15,
+            20,
+            10
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Three Coins in the Sleeve: roll the Fate Die twice",
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 2,
+           "amount_formula": null
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "roll_die",
+          "die": 6,
+          "origin": "reviewed",
+          "die_by_cl": [
+           [
+            1,
+            4,
+            4
+           ],
+           [
+            5,
+            9,
+            6
+           ],
+           [
+            10,
+            14,
+            8
+           ],
+           [
+            15,
+            20,
+            10
+           ]
+          ],
+          "twice": true
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.dreams.dream_mirror_false_awakening#dream_mirror": {
    "text_sha256": "b7a1a07dba8ebb27f065552bcd963f43b0eec17a36aa79e252ecb01b4b7acd64",

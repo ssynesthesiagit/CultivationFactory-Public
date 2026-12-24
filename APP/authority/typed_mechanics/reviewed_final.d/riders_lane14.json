@@ -190,7 +190,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "08a9b04c96fa5b41572bdf9dc253a7edd2cda5f3b05abf2bbf33a6ed6c317e00",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#sabotage_mobility": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -352,7 +352,37 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "self",
+     "self": "stalking",
+     "within_ft": 120,
+     "effects": [
+      {
+       "type": "ongoing",
+       "condition": "shifty_poison",
+       "condition_label": "Disadvantage on saves against the poisoner's poisons and diseases",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "rule": {
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "against": [
+          "disease",
+          "diseased",
+          "poison",
+          "poisoned",
+          "damage:poison"
+         ],
+         "of_source": true
+        }
+       }
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -360,7 +390,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a842ae3eb273af5fcff469f419ab6048c9b876e0af44092c0b436e0ae0a6ce65",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#discern_illusions": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -824,7 +854,8 @@
     {
      "type": "gain_sense",
      "sense": "truesight",
-     "range_ft": 120
+     "range_ft": 120,
+     "duration": "one_minute"
     },
     {
      "type": "advantage",
@@ -856,6 +887,11 @@
          "duration": {
           "kind": "one_minute"
          }
+        },
+        {
+         "type": "target_cover_ignored",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
         }
        ]
       }
@@ -869,7 +905,7 @@
    "structure_source": "model_v2",
    "text_sha256": "133e9a1beddda2771aaf86aaf887396e2b9415d8f6942a514d1c08a5f6d51af7",
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -1221,18 +1257,91 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "006532f552bb77548d68e8ef1927e14988fc06b925ae882ad3750e1de1366c40",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "THE_HIDDEN_EYE_BASE_ANALYZE"
      ],
-     "while": "hidden",
+     "while": "1 of stalking",
      "set": {
       "activation": {
        "economy": "bonus_action"
       }
      }
+    },
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "from_cl": 10,
+     "answers": [
+      {
+       "name": "Uncanny Stalker: Analyze as a Reaction",
+       "activation": {
+        "economy": "reaction",
+        "trigger": "While hidden, when a foe you have not Analyzed starts its turn",
+        "trigger_reading": {
+         "kind": "creature_turn_start",
+         "range_ft": 60,
+         "where": {
+          "by": "enemy",
+          "self": "stalking",
+          "subject": "not marked Analyzed"
+         }
+        }
+       },
+       "cost": [
+        [
+         {
+          "resource": "martial_focus",
+          "amount": 1
+         }
+        ]
+       ],
+       "use_limit": null,
+       "effects": [
+        {
+         "type": "contest_against",
+         "applies_to": "target",
+         "harmful": true,
+         "actor_check": {
+          "best": true,
+          "options": [
+           {
+            "kind": "check",
+            "ability": "INT",
+            "skill": "Investigation",
+            "label": "Intelligence (Investigation)"
+           },
+           {
+            "kind": "check",
+            "ability": "WIS",
+            "skill": "Perception",
+            "label": "Wisdom (Perception)"
+           }
+          ]
+         },
+         "target_check": {
+          "kind": "dc",
+          "basis": "ten_plus_pb",
+          "label": "10 + its Proficiency Bonus"
+         },
+         "on_success": [
+          {
+           "type": "mark",
+           "mark": "Analyzed",
+           "applies_to": "target",
+           "duration": {
+            "kind": "hours",
+            "amount": 24
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1374,7 +1483,7 @@
    "structure_source": "model_v2",
    "text_sha256": "2f25216aee04b029879c4f082a3fe38a28c813fbca91814f8bf198b7621707b1",
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true,
    "options": [
     {
@@ -1542,6 +1651,94 @@
        "duration": "one_hour"
       }
      ]
+    },
+    {
+     "label": "Strip its Darkvision",
+     "effects": [
+      {
+       "type": "ongoing",
+       "condition": "stripped_darkvision",
+       "condition_label": "Stripped of its Darkvision",
+       "applies_to": "target",
+       "duration": "one_hour",
+       "rule": {
+        "loses_senses": [
+         "darkvision"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Strip its Blindsight",
+     "effects": [
+      {
+       "type": "ongoing",
+       "condition": "stripped_blindsight",
+       "condition_label": "Stripped of its Blindsight",
+       "applies_to": "target",
+       "duration": "one_hour",
+       "rule": {
+        "loses_senses": [
+         "blindsight"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Strip its Tremorsense",
+     "effects": [
+      {
+       "type": "ongoing",
+       "condition": "stripped_tremorsense",
+       "condition_label": "Stripped of its Tremorsense",
+       "applies_to": "target",
+       "duration": "one_hour",
+       "rule": {
+        "loses_senses": [
+         "tremorsense"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Strip its Truesight",
+     "effects": [
+      {
+       "type": "ongoing",
+       "condition": "stripped_truesight",
+       "condition_label": "Stripped of its Truesight",
+       "applies_to": "target",
+       "duration": "one_hour",
+       "rule": {
+        "loses_senses": [
+         "truesight"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "-2 on its strongest save",
+     "effects": [
+      {
+       "type": "ongoing",
+       "condition": "strongest_save_broken",
+       "condition_label": "-2 on its strongest save",
+       "applies_to": "target",
+       "duration": "one_hour",
+       "rule": {
+        "save_bonus": {
+         "bonus": -2,
+         "abilities": [
+          "STRONGEST"
+         ]
+        }
+       }
+      }
+     ]
     }
    ]
   },
@@ -1635,7 +1832,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "809831f989da867cdaa8d5d6443d15e25903f4599836e908e6c9f05e52bf3c00",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.cooperative_perception_expend_focus_60_ft_1_hour": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1651,31 +1848,70 @@
     "text_sha256": "bcaaabe980345fdbe105d23034d00ed03fe447380629012f9172b4525884551b"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "source": "reviewed_final"
    },
    "header_economy": false,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "range": {
     "kind": "feet",
     "feet": 60
    },
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "self"
+   },
    "duration": {
     "kind": "hours",
     "amount": 1,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "skill_check",
+     "applies_to": "self",
+     "ability": "WIS",
+     "skill": "Perception",
+     "dc": 0,
+     "on_success": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": "pb",
+       "range_ft": 60,
+       "exclude_self": true,
+       "effects": [
+        {
+         "type": "state",
+         "name": "cooperative_perception",
+         "label": "Cooperative Perception: its ally's Perception roll",
+         "applies_to": "target",
+         "duration": "one_hour",
+         "rule": {
+          "passive_perception": true
+         },
+         "holds": "last_check"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "bcaaabe980345fdbe105d23034d00ed03fe447380629012f9172b4525884551b",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  }
 }

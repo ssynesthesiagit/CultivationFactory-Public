@@ -56,7 +56,33 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "91323a3b10e06680050b255cf9485089c18ffe8f1562cb922c9da405f43b87c6",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Ledger Override: reroll a miss",
+     "state": "fate_sovereign_incarnation",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "once_group": "ledger_override",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "ally",
+      "text": "One ally"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "auspice_empress",
+       "label": "Empress of Hidden Growth: may reroll a missed attack or check",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ]
   }
  }
 }

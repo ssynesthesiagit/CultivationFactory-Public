@@ -240,8 +240,15 @@ def triggered_melee_weapon(engine, actor, *, unarmed=False):
 def own_strike(engine, actor, strike):
     """The attack of the creature's own that a power is made with (an attack row's ``strike_with``): "weapon" its best
     melee attack, "unarmed" its Unarmed Strike, "ranged" its best attack with a ranged or thrown weapon, "other_form" its best
-    melee attack of another Weapon Form than its latest attack this turn, any other word its
+    melee attack of another Weapon Form than its latest attack this turn, "other_weapon" its best with another weapon than its latest hit, "off_hand" that weapon's off-hand attack, "armament" its floating Domain Armament's (with_own_strike), any other word its
     best melee weapon of that kind ("blade"; words of event_filters.weapon_words), or its Unarmed Strike without one."""
+    if strike in ("off_hand", "other_weapon"):
+        from .carry import weapon_allowed
+        from .event_filters import arms_used
+        lead = arms_used(engine, actor)[:1]
+        own = [other for key, action in available_weapons(engine, actor).items() if key not in lead and weapon_allowed(engine, actor, action) is not False
+               for other in [action if strike == "other_weapon" else engine.action_catalog.get(f"{key}#offhand")] if other is not None]
+        return max(own, key=lambda action: int(action.parameters.get("expected_damage") or 0), default=None)
     if strike == "other_form":
         from .carry import weapon_allowed
         from .event_filters import weapon_form

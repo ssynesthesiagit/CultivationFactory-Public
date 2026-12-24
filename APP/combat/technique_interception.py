@@ -277,18 +277,67 @@ def apply(ctx: Any, row: dict) -> None:
 def lessen(ctx: Any, row: dict) -> None:
     """The technique being answered arrives incomplete: without conditions (``no_conditions``) or damage (``no_damage``), for no more than a round
     (``one_round``), easier to resist (``save_mode``), without its effects of these kinds (``without``; ``brief``: only those that
-    last no longer than a round), with half their feet (``half_feet``), or past the creature
-    that this row chose (``spares``)."""
+    last no longer than a round), with half their feet (``half_feet``), past the creature
+    that this row chose (``spares``), not at all when it reaches farther than its range less ``shorter_ft``, over half its area (``half_area``),
+    or only at the start of its user's next turn (``delay``)."""
     if row.get('save_mode'):
         apply(ctx, {'save_mode': row['save_mode']})
     flight = ctx.engine._typed_pending_technique['context']
     if row.get('spares'):
         flight.targets[:] = [t for t in flight.targets if t is not ctx.target]
         return
+    if row.get('shorter_ft') or row.get('half_area') or row.get('delay'):
+        _reshape(ctx.engine, flight, row)
+        return
     incoming = flight.typed
     incoming['effects'] = lessened(incoming.get('effects') or [], row)
     if row.get('one_round'):
         incoming.update(_brief(incoming))
+
+
+DELAYED = 'condition:typed.delayed_technique'
+
+
+def _reshape(engine: Any, flight: Any, row: dict) -> None:
+    from .action_geometry import point
+    from .typed_executor import in_area
+
+    user, typed = flight.actor, flight.typed
+    start = point(engine, user)
+    aim = getattr(flight.intent, 'destination', None) or flight.damage_cache.get('_checkpoint_aim')
+    if row.get('delay'):
+        engine._apply_condition(user, DELAYED, flight.source, user.entity_id, expires_on='START_OF_SOURCE_NEXT_TURN', unavoidable=True,
+                                data={'label': f'{flight.action.display_name} takes effect at the start of its next turn', 'on_expire': typed.get('effects'),
+                                      'technique': typed, 'targets': [t.entity_id for t in flight.targets if t is not None],
+                                      'intent': flight.intent.model_dump(mode='json')})
+        engine._typed_countered = True
+    elif row.get('shorter_ft'):
+        feet = int(typed.get('range_ft') or flight.action.range_ft or 0) - row['shorter_ft']
+        flight.targets[:] = [t for t in flight.targets if t is user or engine._distance_actor_to_actor(user, t) <= feet]
+        engine._typed_countered = bool(aim and engine.grid.distance_ft(start, aim) > feet) or not flight.targets and not aim
+    elif (typed.get('area') or {}).get('size_ft'):
+        typed['area'] = {**typed['area'], 'size_ft': max(5, int(typed['area']['size_ft']) // 2)}
+        typed['effects'] = _half_areas(typed.get('effects') or [])
+        if typed.get('zone_spec'):
+            typed['zone_spec'] = {**typed['zone_spec'], 'size_ft': max(5, int(typed['zone_spec'].get('size_ft') or 5) // 2)}
+        flight.targets[:] = [t for t in flight.targets if in_area(engine, start, aim or start, t.position, typed['area'])]
+
+
+def _half_areas(effects: list) -> list:
+    return [{**effect, 'distance_ft': int(effect['distance_ft']) // 2} if effect.get('type') == 'zone' and effect.get('distance_ft') else effect
+            for effect in effects]
+
+
+def resume(engine: Any, user: Any, held: Any) -> None:
+    """A delayed technique takes effect now, on whoever it was aimed at and still stands."""
+    from .gate2_runtime_models import ActionIntent
+    from .typed_executor import Context, run_effects
+
+    typed = held.data['technique']
+    targets = [engine.state.actors[key] for key in held.data['targets'] if engine.state.actors[key].active]
+    if targets or not held.data['targets']:
+        run_effects(Context(engine, user, engine.action_catalog[held.source_definition_id], ActionIntent(**held.data['intent']), typed,
+                            targets, targets[0] if targets else None, {}), typed.get('effects') or [])
 
 
 def give_back(ctx: Any) -> None:

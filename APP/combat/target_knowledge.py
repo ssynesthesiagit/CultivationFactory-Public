@@ -117,7 +117,7 @@ def _unseen_clause_allows(engine: Any, viewer: Any, target: Any, action: Any) ->
     owner_id = getattr(action, 'owner_id', None)
     if owner_id is not None and owner_id != viewer.entity_id:
         return False
-    if not engine._on_battlefield(viewer) or not engine._on_battlefield(target) or not target_allowed(engine, target):
+    if not engine._looks_on(viewer) or not engine._on_battlefield(target) or not target_allowed(engine, target):
         return False
     mark = clause.get('mark')
     if not mark or clause.get('owner', 'caster') != 'caster':
@@ -155,7 +155,7 @@ def sight_bypassed(engine: Any, viewer: Any, target: Any, action: Any, *, includ
 def knowledge(engine: Any, viewer: Any, target: Any, action: Any = None) -> Knowledge | None:
     if viewer is target:
         return Knowledge('DIRECT', target.position)  # Self-use needs no outside perception.
-    if not engine._on_battlefield(viewer) or not engine._on_battlefield(target) or not target_allowed(engine, target):
+    if not engine._looks_on(viewer) or not engine._on_battlefield(target) or not target_allowed(engine, target):
         return None
     if sight_bypassed(engine, viewer, target, action):
         return Knowledge('DIRECT', target.position)

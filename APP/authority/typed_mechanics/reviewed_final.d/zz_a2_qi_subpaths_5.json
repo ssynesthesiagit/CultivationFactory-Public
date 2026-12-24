@@ -916,9 +916,11 @@
         ]
        },
        "condition_data": {
-        "label": "Chains of Qi: Restrained; no willing teleport, Incorporeal form or possession",
+        "label": "Chains of Qi: Restrained",
         "rule": {
          "no_willing_teleport": true,
+         "no_incorporeal": true,
+         "calls_within_ft": 5,
          "bars_techniques": [
           "possession"
          ]
@@ -1004,7 +1006,7 @@
    "min_cl": null,
    "weapon_delivery": null,
    "text_sha256": "2f1e1c178c7cda0050756cab13816fd69c0df9af4f2b13a598bddbfcda473ace",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.demon_king_behind_the_seal": {
    "effects": [

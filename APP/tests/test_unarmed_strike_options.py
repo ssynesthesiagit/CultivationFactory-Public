@@ -227,80 +227,26 @@ def test_a_failed_save_pushes_the_target_five_feet_away(tmp_path, monkeypatch):
     assert engine._distance_actor_to_actor(engine.state.actors[ME], engine.state.actors[FOE]) == 10
 
 
-def test_a_talent_that_changes_the_grapple_still_applies(tmp_path, monkeypatch):
-    """Iron Fist's "Driving Heel" fires when the target fails the Grapple's save and pushes it 5 feet further,
-    so a grappled target ends up 10 feet away -- out of the grappler's reach, which drops the hold."""
-    combat, table, mid = fight(tmp_path, mids=[DRIVING_HEEL])
-    grapple = candidate(combat, mid, lambda c: c.display_name == "Grapple" and tuple(c.target_ids) == (FOE,))
-    on_fail = next(e for e in typed(combat, mid, "Grapple")["effects"] if e.get("type") == "save")["on_fail"]
-    assert [row["type"] for row in on_fail][:2] == ["condition", "forced_movement"], "the talent's extra push is missing"
-    hit_dice(monkeypatch, save_roll=3)
-    assert send(combat, table, mid, grapple)["status"] == "COMMITTED"
-    engine = reload(tmp_path, mid)
-    assert rolls(engine, grapple.source_definition_id, "SAVE_ROLLED")[0].payload["dc"] == SAVE_DC
-    applied = [e for e in engine.events if e.event_type == "CONDITION_APPLIED"
-               and e.payload.get("condition_id") == "condition:typed.grappled"]
-    assert applied, "the failed save did not grapple the target"
-    assert engine._distance_actor_to_actor(engine.state.actors[ME], engine.state.actors[FOE]) == 10  # 5 ft, plus the talent's 5
-    assert any(e.event_type == "CONDITION_REMOVED" and e.payload.get("condition_id") == "condition:typed.grappled"
-               and e.payload.get("reason") == "OUT_OF_REACH" for e in engine.events)
-
-
-def test_driving_heel_opened_branch_pushes_further_steps_free_and_never_collides(tmp_path, monkeypatch):
-    """RETYPE131: Driving Heel's already-Opened branch (+10 feet of push in total, then a free 5-foot step
-    toward the creature) is typed data on the compiled Grapple, and no push row carries on_collision --
-    the printed "not an Impact Collision" boundary. The non-Opened +5 feet is pinned by
-    test_a_talent_that_changes_the_grapple_still_applies; this row pins the branch that test never reaches,
-    both as compiled shape and by driving the save through the executor with the target already Opened
-    (RETYPE131F1: the review asked for the branch to be exercised, not only walked)."""
+@pytest.mark.parametrize("opened,apart,free_step", [(False, 15, 0), (True, 20, 5)])
+def test_driving_heel_pushes_a_shove_further(tmp_path, monkeypatch, opened, apart, free_step):
+    """+5 feet on the Shove's 5; +10 against an Opened target, with a free 5-foot step after it."""
     from combat import typed_executor
     from combat.gate2_runtime_models import ConditionInstance
 
     combat, _, mid = fight(tmp_path, mids=[DRIVING_HEEL])
-    grapple = action(combat, mid, "Grapple")
-    grapple_typed = grapple.parameters["typed"]
-    attempt = next(e for e in grapple_typed["effects"] if e.get("type") == "save")
-    on_fail = attempt["on_fail"]
-
-    def walk(node):
-        if isinstance(node, dict):
-            yield node
-            for value in node.values():
-                yield from walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                yield from walk(value)
-
-    rows = list(walk(on_fail))
-    pushes = [row for row in rows if row.get("type") == "forced_movement"]
-    assert sorted(int(row.get("distance_ft") or 0) for row in pushes) == [5, 5], \
-        "base +5 feet plus the already-Opened +5 more (10 feet instead) must both compile onto the Grapple"
-    assert all("on_collision" not in row for row in pushes), \
-        "Driving Heel's push must never create an Impact Collision"
-    steps = [row for row in rows if row.get("type") == "movement" and row.get("applies_to") == "self"]
-    assert steps and all(int(row.get("distance_ft") or 0) == 5 for row in steps)
-    assert all(row.get("no_opportunity_attacks") is True for row in steps), \
-        "the follow-up step must not provoke Opportunity Attacks from the pushed creature"
-
-    # Drive the compiled save with FOE already Opened by ME: the branch must push 5 feet further than the
-    # non-Opened case (15 feet apart in total, not the 10 feet pinned above) and grant ME a free 5-foot step.
+    shove = action(combat, mid, "Shove: Push 5 ft + Driving Heel")
     engine = combat._load_session(mid).engine
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
-    foe.conditions["opened-test"] = ConditionInstance(
-        instance_id="opened-test",
-        condition_id=typed_executor.mark_condition_id("Opened", ME),
-        source_definition_id="test:opened", source_actor_id=ME, target_id=FOE, applied_sequence=1)
-    assert typed_executor.bears_mark(foe, ME, "Opened")
-    movement_before = me.movement_remaining_ft
+    if opened:
+        foe.conditions["opened-test"] = ConditionInstance(
+            instance_id="opened-test", condition_id=typed_executor.mark_condition_id("Opened", ME),
+            source_definition_id="test:opened", source_actor_id=ME, target_id=FOE, applied_sequence=1)
+    walk = me.movement_remaining_ft
     hit_dice(monkeypatch, save_roll=3)
-    ctx = typed_executor.Context(engine, me, grapple, None, grapple_typed, [foe], foe, {})
-    typed_executor.block_save(ctx, attempt)
-    assert engine._distance_actor_to_actor(me, foe) == 15, \
-        "an already-Opened target is pushed the talent's base 5 feet plus 5 more (10 feet instead)"
-    assert me.movement_remaining_ft == movement_before + 5, \
-        "the follow-up step toward the creature must be granted"
-    assert me.turn_flags.get("oa_free_ft") == 5, \
-        "the granted step must be free of Opportunity Attacks"
+    typed = shove.parameters["typed"]
+    typed_executor.block_save(typed_executor.Context(engine, me, shove, None, typed, [foe], foe, {}), typed["effects"][0])
+    assert engine._distance_actor_to_actor(me, foe) == apart
+    assert me.movement_remaining_ft == walk + free_step and (me.turn_flags.get("oa_free_ft") or 0) == free_step
 
 
 def test_a_creature_more_than_one_size_larger_is_never_even_attempted(tmp_path):

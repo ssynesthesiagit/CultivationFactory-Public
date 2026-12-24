@@ -2476,7 +2476,6 @@
             "fire"
            ],
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:94",
            "origin": "elements-review",
            "dice": {
             "count": 4,
@@ -2498,17 +2497,10 @@
            ]
           },
           {
-           "type": "state",
+           "type": "forced_movement",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "name": "heat_pressure"
-          },
-          {
-           "type": "deny_invisible",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:94",
-           "origin": "elements-review"
+           "distance_ft": 30,
+           "direction": "down"
           }
          ],
          "on_success": [
@@ -2519,7 +2511,6 @@
            "origin": "elements-review"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:94",
          "origin": "elements-review"
         }
        ]
@@ -2572,7 +2563,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#glacier_wall": {
    "text_sha256": "c1b12f6d6a6e0ff34e95f54a002962fcc760713e70d6249a16db4ca664eff43d",
@@ -2895,7 +2886,11 @@
     "feet": 5,
     "weapon_delivery": {
      "kind": "melee",
-     "unarmed": true
+     "unarmed": true,
+     "also_types": [
+      "SLASHING",
+      "PIERCING"
+     ]
     }
    },
    "cost": [],
@@ -2907,7 +2902,7 @@
    "target": {
     "text": "One creature or object"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "GLASS_BASE_GLASS_SHARD": {
    "text_sha256": "7f50958e7adef0b549d7ed6887f043414534099b7705fa84b42bfd94cf3a9e22",
@@ -3004,50 +2999,9 @@
   },
   "GLASS_BASE_CORE_REFRACTION_RESPONSES": {
    "text_sha256": "cd01e1c925870078e3708c4a527cda28bcdb3f802af358fe320c6f8dea3709ec",
-   "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "dice": {
-      "count": 1,
-      "sides": 10
-     },
-     "dice_by_cl": [
-      [
-       1,
-       4,
-       1,
-       10
-      ],
-      [
-       5,
-       9,
-       2,
-       10
-      ],
-      [
-       10,
-       14,
-       3,
-       10
-      ],
-      [
-       15,
-       20,
-       4,
-       10
-      ]
-     ],
-     "formula": "key_ability_modifier"
-    },
-    {
-     "type": "spend_mark",
-     "mark": "Faultline Mark",
-     "applies_to": "attacker"
-    }
-   ],
+   "effects": [],
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
@@ -3063,8 +3017,9 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true
+   "automation_coverage": "FULL",
+   "free": true,
+   "use_limit": null
   },
   "TAL_GLASS_GLASS_BONE_GUARD": {
    "effects": [

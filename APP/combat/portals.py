@@ -1,7 +1,7 @@
 """Linked portals: one area with two mouths, and whoever stops in one comes out of the other.
 
 ``{"type": "open_far_end", "range_ft": 120}`` runs beside a zone row and gives that area its second mouth, the same shape,
-on a square the user picks: in sight within the range, or with ``"behind_wall": true`` out of sight within it (the other
+on a square the user picks: in sight within the range (``apart_ft``: and no farther than this from the first), or with ``"behind_wall": true`` out of sight within it (the other
 side of a door), or with ``"where": "remains"`` beside a corpse or a servant. ``{"type": "through_portal"}`` is the area's own "enter" trigger. Both mouths are one zone, so one trigger
 a turn, its duration, Concentration and removal are the zone's own.
 
@@ -45,6 +45,8 @@ def open_far_end(ctx: Any, row: dict[str, Any]) -> None:
         for y in range(max(0, start.y - reach), min(engine.grid.height, start.y + reach + 1)):
             aim = zone.center.model_copy(update={"x": x, "y": y})
             cells = shifted(aim)
+            if row.get("apart_ft") and engine.grid.distance_ft(aim, zone.center) > row["apart_ft"]:
+                continue
             if (all(engine.grid.volume_legal(c, occupied_cells=taken) and (c.x, c.y, c.z) not in near for c in cells)
                     and (any((c.x, c.y, c.z) in signs for c in cells) if signs is not None
                          else engine._line_of_sight_actor_to_cell(actor, aim) != bool(row.get("behind_wall")))):

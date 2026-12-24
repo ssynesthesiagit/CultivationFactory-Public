@@ -475,10 +475,64 @@
        },
        "damage_types": [
         "force"
-       ],
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:110",
-       "origin": "model_v2"
+       ]
+      },
+      {
+       "type": "choose_effects",
+       "name": "Unmake the King's Armor",
+       "count": 1,
+       "options": [
+        {
+         "label": "A magic item's property or bonus",
+         "effects": [
+          {
+           "type": "suppress_item",
+           "applies_to": "target",
+           "duration": "one_minute"
+          }
+         ]
+        },
+        {
+         "label": "Its armor's Armor Class",
+         "effects": [
+          {
+           "type": "armor_ac_lost",
+           "applies_to": "target",
+           "duration": "one_minute"
+          }
+         ]
+        },
+        {
+         "label": "Its Shield's Armor Class",
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "shield_named_useless",
+           "condition_label": "Its Shield is only wood",
+           "applies_to": "target",
+           "duration": "one_minute",
+           "rule": {
+            "shield_useless": true
+           }
+          }
+         ]
+        },
+        {
+         "label": "Another defense it bears",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "harmful": true,
+           "select": "beneficial",
+           "defensive_only": true,
+           "choose_instance": true,
+           "on_success": "suppress",
+           "success_rounds": 10
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -514,7 +568,7 @@
     "text": "One creature wearing, wielding, or carrying imbued, magical, spiritual, or artifact-like equipment"
    },
    "text_sha256": "990a725bb4c61107688327bb9709e8a39ce1faaf05b5c0fb99b217bfbf269ae5",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.sovereign_of_the_true_name_of_things_sovereign_realm_evolution_form": {
    "effects": [],
@@ -1828,6 +1882,21 @@
        "feet": 60
       }
      }
+    },
+    {
+     "of": [
+      "tianxia.talent.iron_fist.court_of_one_hundred_forms_martial_domain"
+     ],
+     "effects": [
+      {
+       "type": "path_passive",
+       "kind": "reach_bonus",
+       "feet": 10,
+       "attacks": "unarmed",
+       "state": "court_one_hundred_forms",
+       "label": "Court of One Hundred Forms"
+      }
+     ]
     }
    ]
   },
@@ -2084,6 +2153,19 @@
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#palm_that_moves_the_empty_bell": {
    "effects": [
     {
+     "type": "target_cover_ignored",
+     "applies_to": "target",
+     "expires_on": "END_OF_CURRENT_TURN"
+    },
+    {
+     "type": "shatter_barriers",
+     "area": {
+      "shape": "line",
+      "size_ft": 120,
+      "width_ft": 5
+     }
+    },
+    {
      "type": "attack",
      "attack_kind": "cultivation_ranged",
      "count": 1,
@@ -2109,20 +2191,14 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "owner_chooses_type": true
       },
       {
-       "type": "directed_forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
+       "type": "forced_movement",
        "distance_ft": 30,
-       "on": "",
-       "duration": "instant",
-       "origin": "model"
+       "direction": "away",
+       "applies_to": "target"
       }
      ],
      "on_miss": [],
@@ -2160,7 +2236,8 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "4c896e5c5857fb0ecd3ebbf954674e48969b2830270c9a0e171d4226fdcdc98f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "through_solid": true
   },
   "tianxia.talent.iron_fist.rooting_stance_bonus_action_0_cp_until_start_of_next_turn": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2190,54 +2267,19 @@
    },
    "effects": [
     {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "prone"
-      ],
-      "abilities": [
-       "STR",
-       "DEX"
-      ],
-      "preview": {
-       "kind": "save",
-       "group": "strength and dexterity saving throws against effects that would move you or knock you prone"
-      },
-      "inside": {
-       "saves": [
-        "STR",
-        "DEX"
-       ]
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Strength and Dexterity saving throws against effects that would move you or knock you Prone",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:73",
-     "origin": "model_v2"
-    },
-    {
      "type": "state",
      "name": "rooting_stance",
      "label": "Rooting Stance",
      "effect_kind": "stance",
      "applies_to": "self",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:73"
+     "duration": "until_start_of_your_next_turn"
     },
     {
      "type": "condition",
      "condition": "deep_root",
+     "parent_condition": "state.rooting_stance",
      "applies_to": "self",
-     "duration": "until_start_of_next_turn",
+     "duration": "until_start_of_your_next_turn",
      "condition_data": {
       "passive_traits": [
        {
@@ -2247,14 +2289,14 @@
       ],
       "label": "Rooting Stance"
      },
-     "max_cl": 9,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:73"
+     "max_cl": 9
     },
     {
      "type": "condition",
      "condition": "deep_root",
+     "parent_condition": "state.rooting_stance",
      "applies_to": "self",
-     "duration": "until_start_of_next_turn",
+     "duration": "until_start_of_your_next_turn",
      "condition_data": {
       "passive_traits": [
        {
@@ -2264,8 +2306,29 @@
       ],
       "label": "Rooting Stance"
      },
-     "min_cl": 10,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:73"
+     "min_cl": 10
+    },
+    {
+     "type": "if_state",
+     "states": [
+      [
+       "unarmored",
+       "shieldless"
+      ]
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "rooted_guard",
+       "parent_condition": "state.rooting_stance",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "condition_data": {
+        "ac": 1,
+        "label": "Rooting Stance: +1 Armor Class"
+       }
+      }
+     ]
     }
    ],
    "provenance": {
@@ -2274,7 +2337,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "6f70c0a6398a4f5b8ca686543f3c7d2b1c383a5f339bddddaa971a9b6b9c7d87",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.sky_shattering_axe_kick_form_prereq_axe_kick_descent_action_expend_focus": {
    "effects": [
@@ -2790,20 +2853,7 @@
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#empty_hand_breaks_the_formation_door": {
    "effects": [],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "One-Inch Heavenquake"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": "strikes a temporary Barrier, Formation Anchor, sealed door, or defensive shell",
@@ -2822,7 +2872,35 @@
    },
    "target": null,
    "text_sha256": "2e27d722f464cca41060b7ee6f29c74a02dc910b78e5cc06d2fa9ab62951bab5",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp"
+     ],
+     "effects": [
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 15,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "force"
+       ],
+       "needs_any": [
+        "structure",
+        "barrier",
+        "temporary_barrier",
+        "door",
+        "anchor"
+       ],
+       "shatters": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.iron_fist.stance_of_the_rooted_bell_guard_prereq_rooting_stance_cl_10_passive": {
    "text_sha256": "6c0e89a1146ce35f0e07d6d3a22bf84865e8f62b8632928e9bfc2cfddf09e198",
@@ -2895,7 +2973,113 @@
    "target": null,
    "free": true,
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.iron_fist.rooting_stance_bonus_action_0_cp_until_start_of_next_turn"
+     ],
+     "set": {
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "effects": [
+       {
+        "type": "state",
+        "name": "rooting_stance",
+        "label": "Rooting Stance",
+        "effect_kind": "stance",
+        "applies_to": "self",
+        "duration": "one_minute"
+       },
+       {
+        "type": "condition",
+        "condition": "deep_root",
+        "parent_condition": "state.rooting_stance",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "condition_data": {
+         "passive_traits": [
+          {
+           "kind": "forced_movement_reduction",
+           "distance_ft": 5
+          }
+         ],
+         "label": "Rooting Stance"
+        },
+        "max_cl": 9
+       },
+       {
+        "type": "condition",
+        "condition": "deep_root",
+        "parent_condition": "state.rooting_stance",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "condition_data": {
+         "passive_traits": [
+          {
+           "kind": "forced_movement_reduction",
+           "distance_ft": 10
+          }
+         ],
+         "label": "Rooting Stance"
+        },
+        "min_cl": 10
+       },
+       {
+        "type": "if_state",
+        "states": [
+         [
+          "unarmored",
+          "shieldless"
+         ]
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "rooted_guard",
+          "parent_condition": "state.rooting_stance",
+          "applies_to": "self",
+          "duration": "one_minute",
+          "condition_data": {
+           "ac": 2,
+           "label": "Rooting Stance: +2 Armor Class"
+          }
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "moved",
+        "by": "self",
+        "while": "rooting_stance",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.rooting_stance"
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "forced_moved",
+        "on": "self",
+        "while": "rooting_stance",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.rooting_stance"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

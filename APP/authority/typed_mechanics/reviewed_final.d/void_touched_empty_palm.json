@@ -9,158 +9,285 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Unravel Manifestation",
-     "effects": [
+     "type": "attack",
+     "attack_kind": "cultivation_melee",
+     "count": 1,
+     "on_hit": [
       {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "force",
-          "void"
-         ],
-         "dice": {
-          "count": 4,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
-        },
-        {
-         "type": "mark",
-         "mark": "Void Mark",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_removed"
-         },
-         "stacking": 5
-        },
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "beneficial",
-         "on_success": "suppress",
-         "until": "actor_start",
-         "choose_instance": true,
-         "defensive_only": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Empty the Meridian",
-     "effects": [
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force",
+        "void"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "owner_chooses_type": true
+      },
       {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "force",
-          "void"
-         ],
-         "dice": {
-          "count": 4,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
-        },
-        {
-         "type": "mark",
-         "mark": "Void Mark",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_removed"
-         },
-         "stacking": 5
-        },
-        {
-         "type": "save",
-         "ability": "con",
-         "dc": "technique_save_dc",
-         "applies_to": "target",
-         "on_fail": [
-          {
-           "type": "spend_resource",
-           "applies_to": "target",
-           "resource_id": "cp",
-           "formula": "pb"
-          },
-          {
-           "type": "condition",
-           "condition": "no_cp_regain",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "spend_resource",
-           "applies_to": "target",
-           "resource_id": "cp",
-           "flat": 1
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Hollow the Weapon",
-     "effects": [
+       "type": "mark",
+       "mark": "Void Mark",
+       "applies_to": "target",
+       "stacking": 3,
+       "duration": {
+        "kind": "until_removed"
+       }
+      },
       {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
+       "type": "choose_effects",
+       "name": "Empty Palm",
        "count": 1,
-       "on_hit": [
+       "options": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "force",
-          "void"
-         ],
-         "dice": {
-          "count": 4,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
-        },
-        {
-         "type": "mark",
-         "mark": "Void Mark",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_removed"
-         },
-         "stacking": 5
-        },
-        {
-         "type": "save",
-         "ability": "cha",
-         "dc": "technique_save_dc",
-         "applies_to": "target",
-         "on_fail": [
+         "label": "Unravel Manifestation: an effect on it",
+         "effects": [
           {
            "type": "end_effect",
            "applies_to": "target",
            "select": "beneficial",
-           "on_success": "suppress",
-           "until": "actor_start",
            "choose_instance": true,
-           "defensive_only": true
+           "check": {
+            "name": "Cultivation Check",
+            "ordinary_below_cl": "not_secret"
+           },
+           "on_success": "suppress",
+           "source_cl_at_most_mine": true,
+           "until": "actor_start",
+           "otherwise": [
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "select": "beneficial",
+             "choose_instance": true,
+             "check": {
+              "name": "Cultivation Check",
+              "ordinary_below_cl": "not_secret"
+             },
+             "on_success": "suppress",
+             "source_cl_at_most_mine": false,
+             "until": "actor",
+             "success_rounds": 0
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Unravel Manifestation: an area you touch",
+         "effects": [
+          {
+           "type": "suppress_area",
+           "pick_within_ft": 5,
+           "of": "any",
+           "section": "all",
+           "check": {
+            "name": "Cultivation Check",
+            "ordinary_below_cl": "not_secret"
+           },
+           "by_cl_gap": [
+            [
+             0,
+             "start_of_your_next_turn"
+            ],
+            [
+             -40,
+             "end_of_turn"
+            ]
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Unravel Manifestation: the called creature itself",
+         "while_target": "summoned",
+         "effects": [
+          {
+           "type": "if_state",
+           "target_states": [
+            "lower_cl"
+           ],
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "unraveled",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Its manifestation is suppressed",
+              "rule": {
+               "no_actions": true,
+               "no_reactions": true,
+               "speed_zero": true
+              }
+             },
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "aspect_check",
+             "name": "Cultivation Check",
+             "applies_to": "target",
+             "dc_of": "target_save_dc",
+             "on_success": [
+              {
+               "type": "condition",
+               "condition": "unraveled",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its manifestation is suppressed",
+                "rule": {
+                 "no_actions": true,
+                 "no_reactions": true,
+                 "speed_zero": true
+                }
+               },
+               "duration": "until_start_of_your_next_turn",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              }
+             ],
+             "on_failure": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Empty the Meridian",
+         "effects": [
+          {
+           "type": "if_state",
+           "target_states": [
+            "no_cp"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "force"
+             ],
+             "formula": "double_pb"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "save",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "spend_resource",
+               "applies_to": "target",
+               "resource_id": "cp",
+               "formula": "pb"
+              },
+              {
+               "type": "condition",
+               "condition": "no_cp_regain",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot regain Cultivation Points",
+                "rule": {
+                 "no_cp_regain": true
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "spend_resource",
+               "applies_to": "target",
+               "resource_id": "cp",
+               "flat": 1
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Hollow the Weapon: an item it carries",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "cha",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "suppress_item",
+             "applies_to": "target",
+             "all": true,
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "suppress_item",
+             "applies_to": "target",
+             "duration": "end_of_current_turn"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Hollow the Weapon: its Domain Armament",
+         "while_target": "domain_armament",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "cha",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "armament_hollowed",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Its Domain Armament is inert",
+              "rule": {
+               "suppresses": [
+                "domain_armament"
+               ]
+              }
+             },
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "end_areas",
+             "kinds": [
+              "domain_armament"
+             ],
+             "everywhere": true,
+             "theirs": true,
+             "until": "start_of_your_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "end_areas",
+             "kinds": [
+              "domain_armament"
+             ],
+             "everywhere": true,
+             "theirs": true,
+             "until": "end_of_turn"
+            }
+           ]
           }
          ]
         }
@@ -169,13 +296,13 @@
      ]
     }
    ],
+   "options": null,
    "modifier": null,
    "cost": [
     [
      {
       "resource": "qi",
-      "amount": 3,
-      "amount_formula": null
+      "amount": 3
      }
     ]
    ],
@@ -184,14 +311,15 @@
     "feet": 5
    },
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "enemy"
+   },
    "duration": {
     "kind": "instant",
-    "amount": null,
     "concentration": false
    },
    "use_limit": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -143,6 +143,14 @@ def bundle(mids, actor_id=ME, **kw):
     return compile_character(sheet(mids, **kw), actor_id=actor_id)
 
 
+def finish_direct_setup(engine):
+    """Direct-engine fixtures must finish new initiative tasks before ordinary play."""
+    if engine.state.setup_tasks:
+        candidate = engine.legal_candidates()[0]
+        engine.execute_intent(ActionIntent(intent_id='test:initiative-setup', decision_id=candidate.decision_id,
+            candidate_id=candidate.candidate_id, state_version=candidate.state_version, actor_id=candidate.actor_id))
+
+
 def duel(mids, *, allies=(), foe_team_size=1, seed="H1", primary="Qi", cl=10, ally_mids=None, **kw):
     """ME owns ``mids``; ALLY (optional) owns ``ally_mids``; the Gate 2 sparring foe stands next to ME. Returns the engine, ME's turn open."""
     bundles = [bundle(mids, primary=primary, cl=cl, **kw)]
@@ -153,6 +161,7 @@ def duel(mids, *, allies=(), foe_team_size=1, seed="H1", primary="Qi", cl=10, al
         ROOT, match_seed=seed, typed_bundles=(*bundles, foe_bundle()),
         roster_setup={"primary_actor_ids": [*ids, FOE], "team_by_actor": {**{i: "team:a" for i in ids}, FOE: "team:b"},
                       "starting_positions": {ME: {"x": 3, "y": 6}, **({ALLY: {"x": 3, "y": 7}} if ALLY in ids else {}), FOE: {"x": 4, "y": 6}}})
+    finish_direct_setup(engine)
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
     engine._system_start_turn()

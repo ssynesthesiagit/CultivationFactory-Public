@@ -21,7 +21,7 @@ rows existed has none, so it replays unchanged.
                     Gather the Current: Dodge, Disengage)
   hide_advantage    Advantage on checks to Hide while obscured (Silent Step)
   hide_shared       allies within ``range_ft`` that may hide, up to its Proficiency Bonus, share its Stealth roll
-  hide_kept         an attack does not give it away: ``on`` "drop" (it dropped the target) or "miss" (once a turn)
+  hide_kept         an attack does not give it away: ``on`` "drop" (it dropped the target) or "miss" (once a turn), ``of`` these abilities only
   hidden_also       what its Stalker talents count beside Hidden (combat/stealth.py stalks)
   found_worse       a searcher bearing its ``mark`` has Disadvantage to find it
   afterimage        compiled ownership consumed by ext.athletics at committed movement steps; shared condition
@@ -33,7 +33,7 @@ rows existed has none, so it replays unchanged.
 "While" conditions: "martial_focus" (it holds Martial Focus), "obscured" (it stands in Dim Light or darkness -- an
 unlit square of the map -- or in smoke, fog or an area that is lightly or heavily obscured; FD-19 made the light part
 of that answer, combat/lighting.py), "condition:<id>" (it bears that condition: Juggernaut's Adrenaline marker,
-"condition:typed.body_adrenaline_juggernaut") and "inside <area>" / "near <area>" (event_filters: an area of its own).
+"condition:typed.body_adrenaline_juggernaut"), "inside <area>" / "near <area>" (event_filters: an area of its own) and "holds 1 <pool>".
 """
 
 from __future__ import annotations
@@ -125,7 +125,7 @@ def _holds(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
         return effect_eligibility.holds(actor, need)
     if isinstance(need, str) and need.startswith("condition:"):
         return any(condition.condition_id == need for condition in actor.conditions.values())
-    if need.startswith(("inside ", "near ")):
+    if need.startswith(("inside ", "near ", "holds ")):
         from .event_filters import _in_state
 
         return _in_state(engine, actor, actor, need)
@@ -858,6 +858,7 @@ def strike_passed(ctx, row, squares, first):
     foes = passed_foes(ctx, squares)
     foes.sort(key=lambda foe: (foe.entity_id != first.entity_id, foe.entity_id))
     ctx.targets = foes[:int(ctx.numbers[str(row["strike_passed"])])]
+    ctx.damage_cache["_struck_in_passing"] = {foe.entity_id for foe in ctx.targets}
     ctx.target = None  # the single aimed target would otherwise narrow the attack to one foe
     for foe in ctx.targets if row.get("advantage_each") else ():
         engine._add_modifier(actor, ctx.source, "attack_mode_vs", "SET", f"ADVANTAGE:{foe.entity_id}", "NEXT_ATTACK",

@@ -22,7 +22,19 @@
        "cp": 2
       }
      ],
-     "reaction": true
+     "reaction": true,
+     "then": {
+      "always": [
+       {
+        "type": "mark",
+        "mark": "False Premise",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
     }
    ]
   },
@@ -489,6 +501,7 @@
   },
   "tianxia.subpath.qi.samsara_wheel_cultivator.feature.wheel_turns_once": {
    "block": "d20_rewrite",
+   "keeps_compiling": true,
    "rules": [
     {
      "name": "Turn the Roll",
@@ -504,6 +517,8 @@
      ],
      "reaction": true,
      "limit": "round",
+     "shared": true,
+     "self": "not ten_thousand_lives_domain",
      "then": {
       "always": [
        {
@@ -511,6 +526,21 @@
         "name": "Turn the Roll",
         "count": 1,
         "options": [
+         {
+          "label": "Switch Former-Life Mantles",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "state.the_wheel_turns",
+            "applies_to": "self",
+            "duration": "until_removed",
+            "condition_data": {
+             "label": "The Wheel turns to another life",
+             "rule": {}
+            }
+           }
+          ]
+         },
          {
           "label": "Move 5 feet",
           "effects": [
@@ -547,6 +577,114 @@
             },
             "duration": "until_start_of_next_turn",
             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Move your Domain Armament 10 feet",
+          "while": "domain_armament",
+          "effects": [
+           {
+            "type": "move_typed_area",
+            "applies_to": "self",
+            "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+            "distance_ft": 10,
+            "choice": "domain_armament",
+            "label": "Move your Domain Armament"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Turn the Roll",
+     "rolls": [
+      "save",
+      "attack",
+      "check"
+     ],
+     "costs": [
+      {}
+     ],
+     "reaction": true,
+     "limit": "round",
+     "shared": true,
+     "self": "ten_thousand_lives_domain",
+     "then": {
+      "always": [
+       {
+        "type": "choose_effects",
+        "name": "Turn the Roll",
+        "count": 1,
+        "options": [
+         {
+          "label": "Switch Former-Life Mantles",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "state.the_wheel_turns",
+            "applies_to": "self",
+            "duration": "until_removed",
+            "condition_data": {
+             "label": "The Wheel turns to another life",
+             "rule": {}
+            }
+           }
+          ]
+         },
+         {
+          "label": "Move 5 feet",
+          "effects": [
+           {
+            "type": "movement",
+            "applies_to": "self",
+            "distance_ft": 5,
+            "no_opportunity_attacks": true
+           }
+          ]
+         },
+         {
+          "label": "Temporary Hit Points",
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "self",
+            "formula": "pb"
+           }
+          ]
+         },
+         {
+          "label": "Advantage on your next saving throw",
+          "effects": [
+           {
+            "type": "advantage",
+            "applies_to": "self",
+            "on": "the next saving throw",
+            "roll_target": {
+             "kind": "save",
+             "next": true,
+             "abilities": [],
+             "against": []
+            },
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Move your Domain Armament 10 feet",
+          "while": "domain_armament",
+          "effects": [
+           {
+            "type": "move_typed_area",
+            "applies_to": "self",
+            "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+            "distance_ft": 10,
+            "choice": "domain_armament",
+            "label": "Move your Domain Armament"
            }
           ]
          }
@@ -1729,6 +1867,144 @@
        }
       ]
      }
+    },
+    {
+     "name": "Steal the Auspicious Hour",
+     "rolls": [
+      "save",
+      "attack",
+      "check"
+     ],
+     "who": "enemy",
+     "range_ft": 60,
+     "mode": "ADVANTAGE",
+     "op": "plain",
+     "unwilling": "CHA",
+     "costs": [
+      {
+       "cp": 5
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "always": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "ally",
+        "range_ft": 60,
+        "range_from_user": true,
+        "effects": [
+         {
+          "type": "next_d20_mode",
+          "applies_to": "target",
+          "mode": "ADVANTAGE",
+          "kinds": [
+           "attack",
+           "check",
+           "save"
+          ],
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Steal the Auspicious Hour",
+     "rolls": [
+      "save",
+      "attack",
+      "check"
+     ],
+     "who": "enemy",
+     "range_ft": 60,
+     "mode": "ADVANTAGE",
+     "op": "plain",
+     "unwilling": "CHA",
+     "costs": [
+      {
+       "cp": 5
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "always": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "ally",
+        "range_ft": 60,
+        "range_from_user": true,
+        "effects": [
+         {
+          "type": "next_d20_mode",
+          "applies_to": "target",
+          "mode": "ADVANTAGE",
+          "kinds": [
+           "attack",
+           "check",
+           "save"
+          ],
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Steal the Auspicious Hour",
+     "rolls": [
+      "save",
+      "attack",
+      "check"
+     ],
+     "who": "enemy",
+     "range_ft": 60,
+     "mode": "ADVANTAGE",
+     "op": "plain",
+     "unwilling": "CHA",
+     "costs": [
+      {
+       "cp": 5
+      }
+     ],
+     "reaction": true,
+     "then": {
+      "always": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "ally",
+        "range_ft": 60,
+        "range_from_user": true,
+        "effects": [
+         {
+          "type": "next_d20_mode",
+          "applies_to": "target",
+          "mode": "ADVANTAGE",
+          "kinds": [
+           "attack",
+           "check",
+           "save"
+          ],
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   },
@@ -1802,6 +2078,76 @@
      ],
      "reaction": true
     }
+   ],
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "min_cl": 15,
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Independent Concentration (any technique)",
+       "concentration": true,
+       "op": "bonus",
+       "bonus": [
+        "pb"
+       ],
+       "costs": [
+        {
+         "qi": 1
+        }
+       ],
+       "reaction": true,
+       "limit": "round",
+       "then": {
+        "success": [
+         {
+          "type": "choose_effects",
+          "name": "Independent Concentration",
+          "count": 1,
+          "options": [
+           {
+            "label": "Move 5 feet",
+            "effects": [
+             {
+              "type": "move_without_provoking",
+              "applies_to": "self",
+              "distance_ft": 5,
+              "optional": true
+             }
+            ]
+           },
+           {
+            "label": "Move your Domain Armament 10 feet",
+            "effects": [
+             {
+              "type": "move_typed_area",
+              "applies_to": "self",
+              "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+              "distance_ft": 10,
+              "choice": "independent_armament",
+              "label": "Move your Domain Armament"
+             }
+            ]
+           },
+           {
+            "label": "Temporary Hit Points",
+            "effects": [
+             {
+              "type": "temp_hp",
+              "applies_to": "self",
+              "formula": "pb"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
    ]
   },
   "insight.calm-hands-clear-current": {
@@ -1864,7 +2210,8 @@
       ]
      }
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "insight.legacy-heavens-luck": {
    "block": "d20_rewrite",

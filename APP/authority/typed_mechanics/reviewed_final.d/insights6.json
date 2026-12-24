@@ -264,7 +264,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b02b8db87b0b7d46d48854598a7c23e3e1fcde3ec71ef7ffc41c51da6545aebe",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.logging-breath-body": {
    "effects": [

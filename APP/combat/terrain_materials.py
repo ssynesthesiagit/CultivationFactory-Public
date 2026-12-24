@@ -278,6 +278,8 @@ def terrain_patch(ctx: Any, eff: dict[str, Any]) -> None:
         target = engine.state.actors.get(ctx.typed.get("triggering_source_id") or "", target)
     if target is None:
         return
+    if eff.get("only") == "target":  # hard ground for this creature alone ("closed": it cannot walk in at all)
+        eff = {**eff, "only": [target.entity_id]}
     center = Position.model_validate(eff["center"]) if eff.get("center") else target.position
     if eff.get("two_if_large") and not eff.get("center") and engine._footprint(target).width_cells > 1:
         for cell in engine._actor_cells(target)[:2]:
@@ -314,7 +316,7 @@ def terrain_patch(ctx: Any, eff: dict[str, Any]) -> None:
 
 def free_square(ctx: Any, eff: dict[str, Any], near: Any) -> Any:
     """The empty square the owner picks for a patch: ``within_ft`` of the creature it is about, or ``inside`` one of the owner's
-    areas. ``of_wall``: a square of the map's own walls instead."""
+    areas. ``of_wall``: a square of the map's own walls instead; ``beside_user``: it also lies next to the owner."""
     from . import zones
     from .gate2_engine import MOVE_QUESTION, _legal_center
     from .needle import cell_id
@@ -323,6 +325,8 @@ def free_square(ctx: Any, eff: dict[str, Any], near: Any) -> Any:
     engine, owner = ctx.engine, ctx.actor
     known = [cell for zone in zones.owned(engine, owner, eff["inside"]) for cell in zone.affected_cells] if eff.get("inside") \
         else engine.grid.cells_in_radius(near, eff["within_ft"] // engine.grid.square_size_ft)
+    if eff.get("beside_user"):
+        known = [cell for cell in known if engine.grid.distance_ft(owner.position, cell) <= 5]
     filled = {cell for other in engine.state.actors.values() if other.active for cell in engine._actor_cells(other)}
     mine = {(cell.x, cell.y) for zone in zones.owned(engine, owner, str(eff["name"]).lower()) for cell in zone.affected_cells}
     free = {cell_id(cell): cell for cell in known if (cell.x, cell.y) not in filled | mine

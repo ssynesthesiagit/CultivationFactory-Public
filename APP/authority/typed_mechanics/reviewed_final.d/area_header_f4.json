@@ -3935,56 +3935,552 @@
   "tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.sovereign_soul_contract": {
    "text_sha256": "8ba74b5b2cb932f1afa8c2d641942ba61d805e45226681a3f83df97a0cee67ae",
    "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "40-foot-radius field centered on the Sovereign Anchor"
+    "shape": "sphere",
+    "size_ft": 40,
+    "centered_on_self": true
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Sovereign Contract Anchor",
+     "duration": "one_hour",
+     "centered_on_self": true,
+     "at_once": 1,
+     "follows_owner": false,
+     "centre_object": {
+      "ac": "save_dc+2",
+      "hp": "12*cl",
+      "resist_below_cl": true,
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ],
+      "label": "Sovereign Contract Anchor"
+     },
+     "inside": [
+      {
+       "id": "sealed_territory",
+       "who": "hostile",
+       "is": "sealed_territory",
+       "name": "Sovereign Contract Anchor: it cannot leave",
+       "rule": {
+        "no_leaving": true
+       }
+      }
+     ]
+    },
+    {
+     "type": "extra_targets",
+     "count": 1,
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "contract_sovereign",
+       "applies_to": "target",
+       "condition_data": {
+        "label": "Sovereign Contract: no harm to its maker or the maker's allies",
+        "rule": {}
+       },
+       "duration": "until_removed"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Pledged collateral",
+       "count": 2,
+       "options": [
+        {
+         "label": "Its Cultivation Points",
+         "while_target": "not pledged_qi",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_qi",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: its Cultivation Points",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "One Aspect",
+         "while_target": "not pledged_aspect",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_aspect",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: one Aspect",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Its Domain Armament",
+         "while_target": "not pledged_armament",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_armament",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: its Domain Armament",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "An item it carries",
+         "while_target": "not pledged_item",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_item",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: an item it carries",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Its flight",
+         "while_target": "not pledged_movement",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_movement",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: its flight",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Its Path",
+         "while_target": "not pledged_path",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_path",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: its Path",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Its Subpath",
+         "while_target": "not pledged_subpath",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_subpath",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: its Subpath",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Its Foundation",
+         "while_target": "not pledged_foundation",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_foundation",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: its Foundation",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Its Golden Core",
+         "while_target": "not pledged_golden_core",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_golden_core",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: its Golden Core",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Its Nascent Soul",
+         "while_target": "not pledged_nascent_soul",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_nascent_soul",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: its Nascent Soul",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "A named service",
+         "while_target": "not pledged_service",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "pledged_service",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Pledged: a named service",
+            "rule": {},
+            "lasts_while": "contract_minor|contract_major|contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "who": "hostile",
+     "range_ft": 6000,
+     "sight": false
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Claim",
+       "applies_to": "target",
+       "stacking": 99,
+       "count": "PB",
+       "duration": {
+        "kind": "until_removed"
+       }
+      },
+      {
+       "type": "choose_effects",
+       "name": "Sovereign Penalty",
+       "count": 1,
+       "options": [
+        {
+         "label": "Suppress its pledged cultivation",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Pledged cultivation",
+           "count": 1,
+           "options": [
+            {
+             "label": "Its Cultivation Points",
+             "while_target": "pledged_qi",
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "resource"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ]
+            },
+            {
+             "label": "One Aspect",
+             "while_target": "pledged_aspect",
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "aspect"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ]
+            },
+            {
+             "label": "Its Domain Armament",
+             "while_target": "pledged_armament",
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "domain_armament"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ]
+            },
+            {
+             "label": "Its flight",
+             "while_target": "pledged_movement",
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "flight"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ]
+            },
+            {
+             "label": "Its Path",
+             "while_target": "pledged_path",
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "path"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ]
+            },
+            {
+             "label": "Its Subpath",
+             "while_target": "pledged_subpath",
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "subpath"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ]
+            },
+            {
+             "label": "Its Foundation",
+             "while_target": "pledged_foundation",
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "foundation"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ]
+            },
+            {
+             "label": "Its Golden Core",
+             "while_target": "pledged_golden_core",
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "golden_core"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ]
+            },
+            {
+             "label": "Its Nascent Soul",
+             "while_target": "pledged_nascent_soul",
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "nascent_soul"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ]
+            },
+            {
+             "label": "The powers of its item",
+             "while_target": "pledged_item",
+             "effects": [
+              {
+               "type": "suppress_item",
+               "applies_to": "target",
+               "all": true,
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Seal its movement: it cannot leave the Anchor's ground",
+         "while_target": "inside sovereign contract anchor",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "sealed_territory",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Cannot leave the ground of the Sovereign Contract Anchor",
+            "rule": {},
+            "lasts_while": "contract_sovereign"
+           },
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Collect its Cultivation Points",
+         "while_target": "pledged_qi",
+         "effects": [
+          {
+           "type": "spend_resource",
+           "applies_to": "target",
+           "resource_id": "cp",
+           "formula": "double_pb",
+           "regained_as": "resource:core.qi"
+          }
+         ]
+        },
+        {
+         "label": "Collect its item",
+         "while_target": "pledged_item",
+         "effects": [
+          {
+           "type": "take_object",
+           "applies_to": "target",
+           "name": "Collect the item",
+           "by_owner": true
+          }
+         ]
+        },
+        {
+         "label": "Call it before the Contract Anchor",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 1000,
+           "direction": "toward_area",
+           "area": "Sovereign Contract Anchor"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "enemy",
+     "on": "team",
+     "actor": "contract_sovereign",
+     "to": "actor",
+     "limit": "once_per_scene",
+     "name": "Sovereign breach"
+    },
+    {
+     "type": "on_event",
+     "event": "structure_destroyed",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "conditions": [
+          "contract_sovereign"
+         ],
+         "count": "all"
+        }
+       ],
+       "who": "hostile",
+       "range_ft": 6000,
+       "sight": false,
+       "choose": false,
+       "requires_state": "contract_sovereign"
+      }
+     ],
+     "by": "any",
+     "on": "any",
+     "name": "The Sovereign Contract is broken"
+    }
+   ],
    "activation": {
     "economy": "ritual",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "button": true
    },
    "range": {
-    "feet": null,
-    "kind": "special",
-    "text": "All parties and required Anchors present"
+    "kind": "self"
    },
    "cost": [
     [
      {
-      "amount": 10,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "qi",
+      "amount": 10
      }
     ]
    ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "special",
-    "text": "Indefinite until fulfilled, released, broken, or destroyed"
+    "kind": "days",
+    "amount": 365,
+    "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
-    {
-     "name": "Sovereign Contract: a party breaches it",
-     "economy": "no_action",
-     "range": {
-      "kind": "self"
-     },
-     "effects": [
-      {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "flat": 0,
-       "resource_id": "resource:named.claim",
-       "formula": "pb"
-      }
-     ]
-    },
     {
      "name": "Contract Court",
      "economy": "action",
@@ -3996,15 +4492,14 @@
        }
       ]
      ],
-     "use_limit": "text:once per scene",
+     "use_limit": "once_per_scene",
      "range": {
-      "kind": "feet",
-      "feet": 60
+      "kind": "self"
      },
      "area": {
       "shape": "sphere",
       "size_ft": 40,
-      "placed": true
+      "centered_on_self": true
      },
      "duration": {
       "kind": "minutes",
@@ -4015,7 +4510,9 @@
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
-       "duration": "concentration"
+       "name": "Contract Court",
+       "duration": "concentration",
+       "anchor_id": "area:Sovereign Contract Anchor"
       },
       {
        "type": "state",
@@ -4030,23 +4527,27 @@
      "name": "Final Foreclosure",
      "economy": "no_action",
      "state": "contract_court",
-     "cost": [
-      [
-       {
-        "resource": "claim",
-        "amount": 4
-       }
-      ]
-     ],
-     "use_limit": "text:once per scene",
+     "use_limit": "once_per_scene",
      "range": {
       "kind": "feet",
-      "feet": 80
+      "feet": 6000
      },
      "target": {
-      "text": "One party in Sovereign breach inside the Court"
+      "kind": "enemy",
+      "requires_state": [
+       "contract_sovereign",
+       "marked 4 claim",
+       "inside contract court"
+      ],
+      "text": "One party in Sovereign breach in the Court, 4 Claims"
      },
      "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Claim",
+       "applies_to": "target",
+       "count": 3
+      },
       {
        "type": "save",
        "ability": "cha",
@@ -4054,42 +4555,405 @@
        "applies_to": "target",
        "on_fail": [
         {
-         "type": "spend_resource",
+         "type": "spend_mark",
+         "mark": "Claim",
          "applies_to": "target",
-         "resource_id": "cp",
-         "flat": 999
+         "count": 1
         },
         {
-         "type": "condition",
-         "condition": "no_cp_regain",
-         "applies_to": "target",
-         "duration": "one_minute"
-        },
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "beneficial",
-         "on_success": "suppress",
-         "until": "holder",
-         "choose_instance": true,
-         "defensive_only": true
+         "type": "choose_effects",
+         "name": "Final Foreclosure",
+         "count": 1,
+         "options": [
+          {
+           "label": "Collect All Qi",
+           "while_target": "pledged_qi",
+           "effects": [
+            {
+             "type": "spend_resource",
+             "applies_to": "target",
+             "resource_id": "cp",
+             "flat": 999
+            },
+            {
+             "type": "condition",
+             "condition": "collected_qi",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "It regains no Cultivation Points",
+              "rule": {
+               "no_cp_regain": true
+              }
+             },
+             "duration": "one_hour"
+            }
+           ]
+          },
+          {
+           "label": "Close the Cultivation Collateral",
+           "effects": [
+            {
+             "type": "if_state",
+             "target_states": [
+              "pledged_qi"
+             ],
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "resource"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ],
+             "otherwise": []
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "pledged_aspect"
+             ],
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "aspect"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ],
+             "otherwise": []
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "pledged_armament"
+             ],
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "domain_armament"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ],
+             "otherwise": []
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "pledged_movement"
+             ],
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "flight"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ],
+             "otherwise": []
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "pledged_path"
+             ],
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "path"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ],
+             "otherwise": []
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "pledged_subpath"
+             ],
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "subpath"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ],
+             "otherwise": []
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "pledged_foundation"
+             ],
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "foundation"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ],
+             "otherwise": []
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "pledged_golden_core"
+             ],
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "golden_core"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ],
+             "otherwise": []
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "pledged_nascent_soul"
+             ],
+             "effects": [
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "of": [
+                "nascent_soul"
+               ],
+               "duration": "until_removed",
+               "lasts_while": "contract_minor|contract_major|contract_sovereign"
+              }
+             ],
+             "otherwise": []
+            }
+           ]
+          },
+          {
+           "label": "Collect the Named Price: its item",
+           "while_target": "pledged_item",
+           "effects": [
+            {
+             "type": "take_object",
+             "applies_to": "target",
+             "name": "Collect the item",
+             "by_owner": true
+            }
+           ]
+          },
+          {
+           "label": "Compel Performance",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 1000,
+             "direction": "toward_area",
+             "area": "Sovereign Contract Anchor"
+            },
+            {
+             "type": "condition",
+             "condition": "sealed_territory",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Cannot leave the ground of the Sovereign Contract Anchor",
+              "rule": {}
+             },
+             "duration": "one_hour"
+            }
+           ]
+          }
+         ]
         }
        ],
        "on_success": [
+        {
+         "type": "choose_effects",
+         "name": "Pledged cultivation",
+         "count": 1,
+         "options": [
+          {
+           "label": "Its Cultivation Points",
+           "while_target": "pledged_qi",
+           "effects": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "of": [
+              "resource"
+             ],
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "One Aspect",
+           "while_target": "pledged_aspect",
+           "effects": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "of": [
+              "aspect"
+             ],
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Its Domain Armament",
+           "while_target": "pledged_armament",
+           "effects": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "of": [
+              "domain_armament"
+             ],
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Its flight",
+           "while_target": "pledged_movement",
+           "effects": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "of": [
+              "flight"
+             ],
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Its Path",
+           "while_target": "pledged_path",
+           "effects": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "of": [
+              "path"
+             ],
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Its Subpath",
+           "while_target": "pledged_subpath",
+           "effects": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "of": [
+              "subpath"
+             ],
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Its Foundation",
+           "while_target": "pledged_foundation",
+           "effects": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "of": [
+              "foundation"
+             ],
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Its Golden Core",
+           "while_target": "pledged_golden_core",
+           "effects": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "of": [
+              "golden_core"
+             ],
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Its Nascent Soul",
+           "while_target": "pledged_nascent_soul",
+           "effects": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "of": [
+              "nascent_soul"
+             ],
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "The powers of its item",
+           "while_target": "pledged_item",
+           "effects": [
+            {
+             "type": "suppress_item",
+             "applies_to": "target",
+             "all": true,
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          }
+         ]
+        },
         {
          "type": "spend_resource",
          "applies_to": "target",
          "resource_id": "cp",
          "formula": "double_pb"
-        },
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "beneficial",
-         "on_success": "suppress",
-         "until": "holder",
-         "choose_instance": true,
-         "defensive_only": true
         }
        ]
       }
@@ -4108,96 +4972,131 @@
    },
    "effects": [
     {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "applies_to": "enemies_in_area",
-     "on_fail": [
+     "type": "origin_choice",
+     "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+    },
+    {
+     "type": "piercing_area",
+     "scoped_origin": true,
+     "ignore_threshold": true,
+     "ignore_resistance": true,
+     "equals": "stop",
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "piercing",
-        "force"
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "creatures_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "piercing",
+          "force"
+         ],
+         "dice": {
+          "count": 10,
+          "sides": 8
+         },
+         "owner_chooses_type": true
+        },
+        {
+         "type": "mark",
+         "mark": "Meridian Gate",
+         "applies_to": "target",
+         "stacking": 5,
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "count": 2
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 20,
+         "direction": "away"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "END_OF_TARGET_NEXT_TURN",
+         "duration": "until_end_of_next_turn"
+        }
        ],
-       "dice": {
-        "count": 10,
-        "sides": 8
-       }
-      },
-      {
-       "type": "mark",
-       "mark": "Meridian Gate",
-       "applies_to": "target",
-       "stacking": 5,
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       },
-       "count": 2
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "distance_ft": 20,
-       "direction": "away"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_end_of_next_turn",
-       "expires_on": "END_OF_TARGET_NEXT_TURN"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target"
-      },
-      {
-       "type": "mark",
-       "mark": "Meridian Gate",
-       "applies_to": "target",
-       "stacking": 5,
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       }
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "distance_ft": 5,
-       "direction": "away"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "mark",
+         "mark": "Meridian Gate",
+         "applies_to": "target",
+         "stacking": 5,
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "duration": "until_start_of_next_turn"
+        }
+       ]
       }
      ]
     },
     {
-     "type": "object_damage",
-     "dice": {
-      "count": 10,
-      "sides": 8
-     },
-     "damage_types": [
-      "piercing",
-      "force"
-     ],
-     "multiplier": 2,
-     "attack_roll": false,
-     "ignore_threshold": true,
-     "ignore_resistance": true
-    },
-    {
-     "type": "movement",
+     "type": "choose_effects",
+     "name": "Ride the Spear Road",
+     "count": 1,
+     "allow_decline": true,
      "applies_to": "self",
-     "distance_ft": 60,
-     "no_opportunity_attacks": true
+     "options": [
+      {
+       "label": "Ride it yourself: up to 60 feet",
+       "effects": [
+        {
+         "type": "movement",
+         "distance_ft": 60,
+         "no_opportunity_attacks": true,
+         "beside_area": true,
+         "applies_to": "self"
+        }
+       ]
+      },
+      {
+       "label": "Send a willing creature beside you: up to 60 feet",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 1,
+         "effects": [
+          {
+           "type": "movement",
+           "distance_ft": 60,
+           "no_opportunity_attacks": true,
+           "beside_area": true,
+           "applies_to": "target"
+          }
+         ],
+         "who": "ally",
+         "range_ft": 5,
+         "choice_name": "Ride the Spear Road"
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -4220,7 +5119,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "ignores_cover": true
   },
   "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.fortress_piercing_shot": {
    "text_sha256": "0deb6b457ca6cb273ff7cd2864ddaf22cac7efd0b96f1f592b1120a4fe049d98",
@@ -4232,29 +5132,62 @@
    },
    "effects": [
     {
+     "type": "origin_choice",
+     "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+    },
+    {
      "type": "piercing_area",
+     "scoped_origin": true,
      "object_multiplier": 3,
      "ignore_threshold": true,
-     "ignore_partial_cover": true,
+     "ignore_resistance": true,
+     "equals": "hold",
+     "breach": [
+      {
+       "type": "choose_effects",
+       "name": "Deliver Through the Breach",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Deliver a technique with the arrow",
+         "costs": [
+          [
+           "resource:core.qi",
+           2
+          ]
+         ],
+         "effects": [
+          {
+           "type": "deliver",
+           "by": [
+            "bow"
+           ],
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ],
      "effects": [
       {
        "type": "save",
-       "applies_to": "creatures_in_area",
        "ability": "dex",
        "dc": "technique_save_dc",
+       "applies_to": "creatures_in_area",
        "on_fail": [
         {
          "type": "damage",
          "applies_to": "target",
-         "dice": {
-          "count": 8,
-          "sides": 8
-         },
          "damage_types": [
           "piercing",
           "force"
          ],
-         "duration": "instant",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         },
          "dice_by_cl": [
           [
            1,
@@ -4268,7 +5201,8 @@
            10,
            8
           ]
-         ]
+         ],
+         "owner_chooses_type": true
         },
         {
          "type": "forced_movement",
@@ -4279,7 +5213,8 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "duration": "until_start_of_next_turn"
         }
        ],
        "on_success": [
@@ -4313,7 +5248,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "ignores_cover": true
   },
   "tianxia.talent.ink.ink_domain#painted_law_of_the_scene": {
    "text_sha256": "f71679937f87e0c4e21aaf66f52ad38a33da5668ec8e18d5d637c65d8f179ce6",

@@ -26,7 +26,8 @@ export function createPicker(title, actions) {
   let group = null, slots = [], options = [], choices = {}, byId = new Map(), query = "", does = "", closedToo = false, drawn = "", opened = null, waiting = 0, at = 0, pins = [], pinned = null, together = false, folded = true;
   const rows = new Map(), toggled = new Map(), picks = slot => choices[slot.slot] || [];
   const tally = h("span", {class: "tally"}), headPin = h("span"), hint = h("p", {class: "hint"}), tabs = h("div", {class: "tabs", role: "group", "aria-label": title}), places = h("ul", {class: "places"}), list = h("div", {class: "groups"}), note = h("p", {class: "note", role: "status"});
-  const levels = h("dl"), byLevel = h("details", {class: "by-level", ontoggle: () => drawLevels()}, h("summary", null, "Level by level"), levels);
+  const levels = h("dl"), byLevel = h("details", {class: "by-level", ontoggle: () => drawLevels()}, h("summary", null, "What you have, level by level"),
+    h("button", {type: "button", class: "btn", onclick: () => { actions.clear(slots, id => byId.has(id)); node.focus({preventScroll: true}); }}, "Let all of them go"), levels);
   const search = h("input", {type: "search", class: "input", placeholder: "Search", "aria-label": `Search ${title}`, oninput: () => { query = words(search.value); draw(); }});
   const kinds = h("div", {class: "kinds", role: "group", "aria-label": "What it does"});
   const closed = h("input", {type: "checkbox", onchange: () => { closedToo = closed.checked; draw(); }}), closedText = h("span"), closedLine = h("label", {class: "closed-line"}, closed, closedText);
@@ -109,7 +110,12 @@ export function createPicker(title, actions) {
 
   function fold([name, members], isFirst, few) {
     const isOpen = toggled.get(name) ?? (isFirst || few || Boolean(query));
-    const box = h("div", {class: "options"}), node = h("details", {class: "group", open: isOpen}, h("summary", {onclick: () => toggled.set(name, !node.open)}, h("span", null, name), h("span", {class: "count"}, members.length)), box);
+    const box = h("div", {class: "options"}), node = h("details", {class: "group", open: isOpen}, h("summary", {onclick: () => toggled.set(name, !node.open)}, h("span", null, name), h("span", {class: "count"})), box);
+    node.count = () => {
+      const mine = members.filter(option => holder(option.id)).length, since = group.since?.get(name);
+      put(node.querySelector(".count"), [`${mine ? `${mine} of ${members.length} chosen` : `${members.length} to choose from`}`, since].filter(Boolean).join(", "));
+    };
+    node.count();
     const show = () => { if (node.open && !box.childElementCount) box.append(...members.map(option => rowOf(option).node)); };
     node.addEventListener("toggle", show);
     show();
@@ -165,16 +171,18 @@ export function createPicker(title, actions) {
     if (many) drawLevels();
     const key = heads ? slots[0].slot : mine.map(p => p.slot.slot + p.option.id).join();
     if (key !== pinned) { pinned = key; pins = []; headPin.replaceChildren(...heads ? [pinOf(slots[0], title)] : []); places.replaceChildren(...places.hidden ? [] : mine.map(({slot, option}) =>
-      h("li", {class: "place"}, h("button", {type: "button", class: "place-name", onclick: () => reveal(option)}, h("b", null, option.name), h("span", null, several && slot.level ? `Level ${slot.level}` : option.line)), pinOf(slot, option.name), h("button", {type: "button", class: "icon-btn", "aria-label": `Let go of ${option.name}`, onclick: () => { take(option); node.focus({preventScroll: true}); }}, icon("close"))))); }
+      h("li", {class: "place"}, h("button", {type: "button", class: "place-name", onclick: () => reveal(option)}, h("b", null, option.name), h("span", null, several && slot.level ? `Level ${slot.level}` : option.line)), pinOf(slot, option.name), letGo(option)))); }
     pins.forEach(pin => pin.update());
   }
+
+  const letGo = option => h("button", {type: "button", class: "icon-btn", "aria-label": `Let go of ${option.name}`, onclick: () => { take(option); node.focus({preventScroll: true}); }}, icon("close"));
 
   function drawLevels() {
     if (!byLevel.open) return;
     const at = new Map();
     for (const slot of slots) at.set(slot.level, [...at.get(slot.level) || [], slot]);
     levels.replaceChildren(...[...at].sort(([a], [b]) => a - b).map(([level, own]) => h("div", null, h("dt", null, `Level ${level}`), h("dd", null, own.flatMap(slot => [
-      ...picks(slot).map(id => byId.has(id) ? h("button", {type: "button", tip: () => ({ability: {name: byId.get(id).name, text: actions.known(id)?.text || byId.get(id).line}}), onclick: () => reveal(byId.get(id))}, byId.get(id).name) : h("span", null, actions.name(id))),
+      ...picks(slot).map(id => byId.has(id) ? h("button", {type: "button", tip: () => ({ability: {name: byId.get(id).name, text: actions.known(id)?.text || byId.get(id).line}}), onclick: () => reveal(byId.get(id))}, byId.get(id).name) : h("span", null, actions.name(id))).map((name, i) => h("span", {class: "had"}, name, letGo({id: picks(slot)[i], name: name.textContent}))),
       !slot.optional && picks(slot).length < slot.needs && h("span", {class: "is-empty"}, "One to choose")])))));
   }
 
@@ -205,7 +213,10 @@ export function createPicker(title, actions) {
     if (most) both.checked = together ||= picks(tab.slots[0]).length > 1;
     slots = most && together ? [{...tab.slots[0], needs: most, optional: true}] : tab.slots;
     put(hint, tab.hint ?? group.hint ?? "");
-    if (now !== drawn) { drawn = now; rows.forEach((row, id) => byId.has(id) || rows.delete(id)); redraw(); } else rows.forEach(row => { row.option = byId.get(row.option.id); paintRow(row); });
+    if (now !== drawn) { drawn = now; rows.forEach((row, id) => byId.has(id) || rows.delete(id)); redraw(); } else {
+      rows.forEach(row => { row.option = byId.get(row.option.id); paintRow(row); });
+      for (const box of list.children) box.count?.();
+    }
     drawTabs();
     drawPlaces();
   }

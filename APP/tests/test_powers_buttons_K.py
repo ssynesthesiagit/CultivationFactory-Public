@@ -100,7 +100,7 @@ def test_attack_with_dice_and_its_rider():
     """The attack, its dice and what the save imposes are one printed package."""
     f = fight("star_piercing_greatbow_cultivator.feature.star_piercing_catastrophe")
     press(f, "Star-Piercing Catastrophe: Kill the Star", target=FOE)
-    assert hurt(f) == 26 and has(f, FOE, "teleport_bound") and has(f, FOE, "reaction_denied")
+    assert hurt(f) == 26 and has(f, FOE, "star_bound") and has(f, FOE, "reaction_denied")
 
 
 def test_ending_an_effect_pays_its_pool_only_on_success():
@@ -116,15 +116,15 @@ def test_ending_an_effect_pays_its_pool_only_on_success():
 
 
 def test_chosen_stances_replace_each_other():
-    """Only the picked mantles are offered and two of them never stack."""
+    """The first picked mantle is worn from the start; the others are offered, and two never stack."""
     ability = Q + "samsara_wheel_cultivator.feature.echoes_of_former_lives"
     f = fight("samsara_wheel_cultivator.feature.echoes_of_former_lives", picks={ability: "warrior+saint+wanderer"})
     offered = sorted({c.display_name for c in buttons(f, "Echoes of Former Lives: ")})
-    assert len(offered) == 3
-    for name in offered[:2]:
+    assert len(offered) == 2
+    for name in offered:
         actor(f, ME).bonus_action_available = actor(f, ME).action_available = True
         press(f, name)
-    assert len([c for c in actor(f, ME).conditions.values() if "stance" in c.condition_id]) == 1
+    assert len([c for c in actor(f, ME).conditions.values() if ".mantle_" in c.condition_id]) == 1
 
 
 def test_pool_buttons_start_full_and_heal():

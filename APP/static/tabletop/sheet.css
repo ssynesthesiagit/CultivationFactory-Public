@@ -206,8 +206,10 @@ details.grow-row { display: block; }
 /* ---------- Character list and messages ---------- */
 .character-list { display: grid; grid-row: 1 / -1; gap: var(--space-3); align-content: start; width: min(100%, 560px); margin: 0 auto; padding: var(--space-6) 0; overflow-y: auto; }
 .character-list h1 { font: 700 var(--text-xl)/1.2 var(--cf-font-display); }
-.character-list a { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--cf-line); color: var(--cf-link); text-decoration: none; }
-.character-list a:hover b { text-decoration: underline; }
+.character-list .elsewhere { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.character-list .elsewhere a { color: inherit; text-decoration: none; }
+.character-list li a { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--cf-line); color: var(--cf-link); text-decoration: none; }
+.character-list li a:hover b { text-decoration: underline; }
 .character-list span { color: var(--cf-muted); }
 .toasts { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 60; display: grid; gap: var(--space-2); width: min(380px, calc(100vw - 32px)); pointer-events: none; }
 .toast { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: start; padding: var(--space-3); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: var(--cf-panel-2); box-shadow: 0 8px 24px color-mix(in srgb, var(--cf-shadow) 35%, transparent); pointer-events: auto; animation: toast-in .2s ease-out; }
@@ -232,6 +234,7 @@ details.grow-row { display: block; }
 @media (max-width: 860px) {
   .sheet, .main { display: block; height: auto; }
   .portrait { width: 48px; height: 48px; }
+  .portrait-gen { display: none; } /* it would lie over the portrait, which opens the same tools */
   .numbers { margin-inline: calc(-1 * var(--space-2)); }
   #numbers { width: 100%; }
   .state { gap: var(--space-1) var(--space-3); padding-bottom: 0; font-size: var(--text-xs); }

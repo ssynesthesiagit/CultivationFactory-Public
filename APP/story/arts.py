@@ -25,7 +25,7 @@ TOLD = {  # the arts that a path brings by itself, in the words of a story
     "soul_gaze": "They look at somebody and see how strong they are and how badly hurt, what they feel, and any curse, haunting or altered memory on them."}
 PRACTISED = 3  # arts that practice can add at each level
 NO_ART = re.compile(r"Training|Initiation|Affinity|Stat Block|Limits?$|DC$|Package|illing Creature|[:(]")  # headings among the arts of an Aspect that are none
-TABLE = re.compile(r".*\||(Action|Bonus Action|Reaction|Range|Area|Cost|Duration|Target|Use Limit|Limit|Prerequisite|Mortal|Foundation|Core Formation|Nascent Soul|Immortal|CL \d+)\b(.* / |[^.]*$)")  # what is printed above and below what an art does
+TABLE = re.compile(r".*\||(Requires|Concentration|Use limit):|(Action|Bonus Action|Reaction|Range|Area|Cost|Duration|Target|Use Limit|Limit|Prerequisite|Mortal|Foundation|Core Formation|Nascent Soul|Immortal|CL \d+)\b(.* / |[^.]*$)")  # what is printed above and below what an art does
 SAID = 45  # words the game master gets for an art
 
 
@@ -54,6 +54,12 @@ def short(text: str, name: str) -> str:
             break
         out.append(sentence)
     return re.sub(r"[\s,;:]*\b(or|and)?[\s.,;:]*$", "", " ".join(out)) + "."
+
+
+def gist(about: str) -> str:
+    """The first sentence of it, or as many as it takes until they say something."""
+    said = re.split(r"(?<=[.;]) ", about)
+    return next(start for end in range(1, len(said) + 1) if len((start := " ".join(said[:end])).split()) >= 8 or end == len(said))
 
 
 # What this character has
@@ -110,7 +116,7 @@ def sheet(one: dict) -> list[str]:
     """What the game master has to know."""
     has, now = one["body"], left(one)
     return [f"{has['pool']} {now} of {has['most']}." + ("" if now or not has["most"] else " It is spent: nothing that costs any will come before they have rested."),
-            "Arts, which is all that they can do with qi (whoever offers the player one as a choice calls it by its name): " + " ".join(f"{each['name']}{' (costs ' + str(each['cost']) + ')' if each['cost'] else ''}: {each['about']}" for each in known(one)),
+            "Arts, which is all that they can do with qi, each in short (whoever offers the player one as a choice calls it by its name): " + " ".join(f"{each['name']}{' (costs ' + str(each['cost']) + ')' if each['cost'] else ''}: {gist(each['about'])}" for each in known(one)),
             *([f"Their Foundation, the {has['foundation']['name']}: {has['foundation']['about']} " + " ".join(f"{each['name']}: {each['about']}" for each in form(one))] if has["foundation"] else []),
             *(f"Insight, {name}: {short(plain(text), name)}" for name, text in has["insights"])]
 

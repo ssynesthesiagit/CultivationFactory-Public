@@ -81,7 +81,10 @@ def test_silver_buys_what_it_can_pay_for(catalog_environment):
 def test_a_rolled_fighter_leaves_at_home_what_it_cannot_carry(catalog_environment):
     state = create_app(catalog_environment["settings"]).state
     rules, table = state.creation.rules(), state.agent_seats.table
-    draft = core.fill(rules, {"id": "x", "level": 8, "power": "heroic", "choices": {"path": ["tianxia.path.body_refining"]}}, seed=2)
+    news = "tianxia.treasure.consumable.146.news_sheet_dated_tomorrow"  # counted in sheets; its unit is no filler text
+    choices = {"path": ["tianxia.path.body_refining"], "aspect": ["tianxia.aspect.scoundrel"], "training:1": ["tianxia.aspect.fire"], "consumables": [news]}
+    draft = core.fill(rules, {"id": "x", "level": 8, "power": "heroic", "choices": choices}, seed=2)
+    assert all(draft["choices"][slot][:1] == picks for slot, picks in choices.items())
     made = state.creation.make(draft)
     carried = equipment_list(table.combat._factory_owner_sheet(made))
     home = table.buttons.get(made)["left_behind"]
@@ -97,4 +100,12 @@ def test_the_dice_choose_listed_chapters_anew_and_leave_what_the_player_keeps(ca
     assert again["choices"]["path"] == first["choices"]["path"] and again["name"] != first["name"]
     assert again["choices"]["aspect"] != first["choices"]["aspect"] and not Walk(rules, rules.menus, again).missing
     gear = core.fill(rules, first, ["gear"], seed=3)
+    # The arts of the first Aspect do not hold it when only the Dao is rolled; one the player keeps does.
+    assert {tuple(core.fill(rules, first, ["dao"], seed=seed)["choices"]["aspect"]) for seed in range(6)} != {tuple(first["choices"]["aspect"])}
+    kept = {**first, "kept": ["aspect_talent"]}
+    assert all(core.fill(rules, kept, ["dao"], seed=seed)["choices"]["aspect_talent"] == first["choices"]["aspect_talent"] for seed in range(6))
     assert gear["name"] == first["name"] and gear["choices"]["aspect"] == first["choices"]["aspect"]
+    news = ["tianxia.treasure.consumable.146.news_sheet_dated_tomorrow"]  # dearer than a tenth of what an orphan owns
+    poor = {"id": "x", "level": 8, "power": "heroic", "choices": {"background": ["tianxia.background.abandoned_orphan"], "consumables": news}, "kept": ["background", "consumables"]}
+    orphan = core.fill(rules, poor, seed=4)
+    assert orphan["choices"]["consumables"] == news and orphan["choices"]["wondrous"] and not Walk(rules, rules.menus, orphan).dropped

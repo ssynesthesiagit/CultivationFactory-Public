@@ -161,16 +161,16 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
     return path, blocked
 
 
-def to_nearest_space(engine, actor, source, *, by, avoid=frozenset()):
+def to_nearest_space(engine, actor, source, *, by, avoid=frozenset(), near=None):
     """Move a creature to the nearest space it fits in, however it gets there: out of a wall, or out of a charge's way.
-    ``avoid``: ground squares that do not count."""
+    ``avoid``: ground squares that do not count. ``near``: the space nearest to that place, not to where it stands."""
     from . import zones
     from .terrain_materials import placement_legal
     from .typed_reactions import on_event
 
     start = actor.position
     spaces = sorted((start.model_copy(update={'x': x, 'y': y}) for x in range(engine.grid.width) for y in range(engine.grid.height)),
-                    key=lambda cell: (engine.grid.distance_ft(start, cell), cell != start, cell.x, cell.y))
+                    key=lambda cell: (engine.grid.distance_ft(near or start, cell), cell != (near or start), cell.x, cell.y))
     spot = next((cell for cell in spaces if not avoid & {(c[0], c[1]) for c in engine._actor_cells(actor, cell)}
                  and placement_legal(engine, actor, cell, 'walk')), start)
     if spot == start:

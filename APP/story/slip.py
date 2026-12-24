@@ -9,15 +9,16 @@ CLERK = "You fill in a slip from what a player says about a character. You write
 FORM = """A player says who they want to play, somebody who comes to climb in the trial of the {sect}:
 "{text}"
 
-Fill in the slip of this character from the player's words. Write these seven lines and nothing else:
+Fill in the slip of this character from the player's words. Write these eight lines and nothing else:
 NAME | the name that the player gives them, or none
 SEX | woman or man, or none if the words do not tell
 AGE | a number that fits the words, also where they only say young or old, or none if they do not tell
 TRADE | the one that the words call for, or none if they do not tell: {trades}
 FROM | the place they come from, or what kind of place it is, or none if the words do not tell
 REASON | why they climb, in one sentence that begins with a verb and has no name in it, like "{reason}", or none if the words do not tell
-FAMILY | every relative of theirs that the words tell of, one short sentence for each, and also if they have none; or none if the words tell of no family"""
-SHAPE = """root ::= "NAME | " cell "\\nSEX | " ("woman" | "man" | "none") "\\nAGE | " ([1-9] [0-9] | "none") "\\nTRADE | " ({trades} | "none") "\\nFROM | " cell "\\nREASON | " (one | "none") "\\nFAMILY | " (one (" " one)* | "none")
+FAMILY | every relative of theirs that the words tell of, called by their name where the words give one, a short sentence for each, and also if they have none; or none if the words tell of no family
+NAMES | the own name of each of these relatives, without title and without the places and houses they belong to, with commas between; or none"""
+SHAPE = """root ::= "NAME | " cell "\\nSEX | " ("woman" | "man" | "none") "\\nAGE | " ([1-9] [0-9] | "none") "\\nTRADE | " ({trades} | "none") "\\nFROM | " cell "\\nREASON | " (one | "none") "\\nFAMILY | " (one (" " one)* | "none") "\\nNAMES | " cell
 cell ::= [^|\\n]+""" + gm.ONE
 WHO = """A player is making the character they will play: somebody who comes to climb in the trial of the {sect}. On their slip stands: {name}, {sex} of {age}, {trade}, from {home}. {reason} Their family, and there is nobody else: {kin} They carry: {carries}.
 {said}
@@ -45,8 +46,8 @@ def _filled(model: dict, life: dict, text: str, world) -> dict:
     if (name := said.get("NAME", "")) and name.lower() in text.lower():  # a name of the model's own would only lose the one on the slip
         life = {**life, "name": name, "hanzi": "", "meaning": ""}
     if "FAMILY" in said:  # some of the drawn homes and reasons tell of a family of their own
-        life = {**life, **{key: mortal.chance.choice([one for one in land[f"{key}s"] if one not in land["kin"]]) for key in ("home", "reason") if life[key] in land["kin"]}}
-    return {**life, "lean": {"woman": "f", "man": "m"}.get(said.get("SEX"), life["lean"]), "age": int(said.get("AGE", life["age"])), "home": said.get("FROM", life["home"]), "reason": said.get("REASON", life["reason"]), "kin": said.get("FAMILY", life["kin"])}
+        life = {**life, "kin": said["FAMILY"], "kin_names": [name.strip() for name in said.get("NAMES", "").split(",") if name], **{key: mortal.chance.choice([one for one in land[f"{key}s"] if one not in land["kin"]]) for key in ("home", "reason") if life[key] in land["kin"]}}
+    return {**life, "lean": {"woman": "f", "man": "m"}.get(said.get("SEX"), life["lean"]), "age": int(said.get("AGE", life["age"])), "home": said.get("FROM", life["home"]), "reason": said.get("REASON", life["reason"])}
 
 
 def written(model: dict, life: dict, text: str, world) -> dict:

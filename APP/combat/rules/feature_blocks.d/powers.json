@@ -2,13 +2,21 @@
  "features": {
   "insight.legacy-iron-bones": {
    "block": "defense",
-   "text_sha256": "c6b78a59fe3657e2028d02b78b1e80b58aa0f8e5b9ebbe2d4806758e5cf82ff1",
+   "keeps_compiling": true,
    "defenses": [
     {
      "kind": "resistance",
      "damage_types": [
       "BLUDGEONING"
      ]
+    },
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "BLUDGEONING"
+     ],
+     "amount": "pb",
+     "beside_resistance": true
     }
    ]
   },
@@ -474,7 +482,8 @@
       "disarmed"
      ]
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "insight.legacy-dao-anchor": {
    "block": "foundations3_vessel",
@@ -494,8 +503,33 @@
    "against": [
     "unwilling_spatial_transport",
     "banishment",
-    "planar_transport"
-   ]
+    "planar_transport",
+    "void",
+    "spatial_erasure",
+    "forced_teleport",
+    "void",
+    "spatial_erasure",
+    "forced_teleport",
+    "void",
+    "spatial_erasure",
+    "forced_teleport",
+    "void",
+    "spatial_erasure",
+    "forced_teleport",
+    "void",
+    "spatial_erasure",
+    "forced_teleport",
+    "void",
+    "spatial_erasure",
+    "forced_teleport",
+    "void",
+    "spatial_erasure",
+    "forced_teleport",
+    "void",
+    "spatial_erasure",
+    "forced_teleport"
+   ],
+   "keeps_compiling": true
   },
   "insight.formation-collapse-survivor": {
    "block": "foundations3_vessel",
@@ -553,8 +587,78 @@
       "indestructible"
      ],
      "label": "Formation-Smasher Palm"
+    },
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "weapon": "unarmed",
+     "needs_any": [
+      "temporary_barrier",
+      "formation_anchor"
+     ],
+     "forbids": [
+      "artifact",
+      "immortal",
+      "immortal_material",
+      "secret_protection",
+      "world_law_barrier",
+      "indestructible"
+     ],
+     "needs_condition": "condition:typed.state.formation_breaker",
+     "once_per_turn": true,
+     "ignore_threshold": true,
+     "ignore_resistance": true,
+     "add_cl": 3,
+     "label": "Formation-Breaking Blow"
+    },
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "weapon": "unarmed",
+     "needs_any": [
+      "temporary_barrier",
+      "formation_anchor"
+     ],
+     "forbids": [
+      "artifact",
+      "immortal",
+      "immortal_material",
+      "secret_protection",
+      "world_law_barrier",
+      "indestructible"
+     ],
+     "needs_condition": "condition:typed.state.formation_breaker",
+     "once_per_turn": true,
+     "ignore_threshold": true,
+     "ignore_resistance": true,
+     "add_cl": 3,
+     "label": "Formation-Breaking Blow"
+    },
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "weapon": "unarmed",
+     "needs_any": [
+      "temporary_barrier",
+      "formation_anchor"
+     ],
+     "forbids": [
+      "artifact",
+      "immortal",
+      "immortal_material",
+      "secret_protection",
+      "world_law_barrier",
+      "indestructible"
+     ],
+     "needs_condition": "condition:typed.state.formation_breaker",
+     "once_per_turn": true,
+     "ignore_threshold": true,
+     "ignore_resistance": true,
+     "add_cl": 3,
+     "label": "Formation-Breaking Blow"
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "insight.legacy-sword-spirit-companion": {
    "block": "d20_rewrite",
@@ -609,6 +713,15 @@
      "damage_types": [
       "$pick"
      ]
+    },
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "$pick"
+     ],
+     "amount": "pb",
+     "beside_resistance": true,
+     "once_per_round": true
     }
    ]
   },
@@ -702,6 +815,8 @@
      ],
      "reaction": true,
      "limit": "round",
+     "shared": true,
+     "self": "not ultimate_unity",
      "then": {
       "success": [
        {
@@ -710,113 +825,257 @@
         "count": 1,
         "options": [
          {
-          "label": "Move 10 ft",
+          "label": "One benefit",
           "effects": [
            {
-            "type": "movement",
-            "applies_to": "self",
-            "distance_ft": 10,
-            "no_opportunity_attacks": true
+            "type": "choose_effects",
+            "name": "Reversal: one benefit",
+            "count": 1,
+            "options": [
+             {
+              "label": "Move up to 10 feet",
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "self",
+                "distance_ft": 10,
+                "no_opportunity_attacks": true
+               }
+              ]
+             },
+             {
+              "label": "Temporary Hit Points",
+              "effects": [
+               {
+                "type": "temp_hp",
+                "applies_to": "self",
+                "formula": "pb*2"
+               }
+              ]
+             },
+             {
+              "label": "End Frightened or Charmed",
+              "effects": [
+               {
+                "type": "end_effect",
+                "applies_to": "self",
+                "conditions": [
+                 "frightened",
+                 "charmed"
+                ],
+                "select": "any",
+                "count": 1,
+                "source_cl_at_most_mine": true
+               }
+              ]
+             },
+             {
+              "label": "Change your Current",
+              "effects": [
+               {
+                "type": "if_state",
+                "names": [
+                 "yin_current"
+                ],
+                "applies_to": "self",
+                "effects": [
+                 {
+                  "type": "remove_condition",
+                  "applies_to": "self",
+                  "condition": "state.yin_current"
+                 },
+                 {
+                  "type": "state",
+                  "name": "yang_current",
+                  "label": "Yang Current",
+                  "applies_to": "self",
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                 }
+                ],
+                "otherwise": [
+                 {
+                  "type": "remove_condition",
+                  "applies_to": "self",
+                  "condition": "state.yang_current"
+                 },
+                 {
+                  "type": "state",
+                  "name": "yin_current",
+                  "label": "Yin Current",
+                  "applies_to": "self",
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "Gain 1 Harmony",
+              "effects": [
+               {
+                "type": "if_state",
+                "names": [
+                 "harmony_gained"
+                ],
+                "applies_to": "self",
+                "effects": [],
+                "otherwise": [
+                 {
+                  "type": "gain_resource",
+                  "applies_to": "self",
+                  "resource_id": "resource:named.harmony",
+                  "flat": 1
+                 },
+                 {
+                  "type": "state",
+                  "name": "harmony_gained",
+                  "label": "Harmony gained this turn",
+                  "applies_to": "self",
+                  "duration": "turn"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
            }
           ]
          },
          {
-          "label": "Temporary HP",
+          "label": "Two different benefits (1 Harmony)",
+          "costs": [
+           [
+            "resource:named.harmony",
+            1
+           ]
+          ],
           "effects": [
            {
-            "type": "temp_hp",
+            "type": "state",
+            "name": "harmony_spent",
+            "label": "You spent Harmony",
             "applies_to": "self",
-            "formula": "pb*2"
-           }
-          ]
-         },
-         {
-          "label": "End Frightened or Charmed",
-          "effects": [
+            "duration": "turn"
+           },
            {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "conditions": [
-             "frightened",
-             "charmed"
-            ],
-            "count": 1
-           }
-          ]
-         },
-         {
-          "label": "Gain 1 Harmony",
-          "effects": [
-           {
-            "type": "gain_resource",
-            "applies_to": "self",
-            "flat": 1,
-            "resource_id": "resource:named.harmony"
+            "type": "choose_effects",
+            "name": "Reversal: two different benefits",
+            "count": 2,
+            "options": [
+             {
+              "label": "Move up to 10 feet",
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "self",
+                "distance_ft": 10,
+                "no_opportunity_attacks": true
+               }
+              ]
+             },
+             {
+              "label": "Temporary Hit Points",
+              "effects": [
+               {
+                "type": "temp_hp",
+                "applies_to": "self",
+                "formula": "pb*2"
+               }
+              ]
+             },
+             {
+              "label": "End Frightened or Charmed",
+              "effects": [
+               {
+                "type": "end_effect",
+                "applies_to": "self",
+                "conditions": [
+                 "frightened",
+                 "charmed"
+                ],
+                "select": "any",
+                "count": 1,
+                "source_cl_at_most_mine": true
+               }
+              ]
+             },
+             {
+              "label": "Change your Current",
+              "effects": [
+               {
+                "type": "if_state",
+                "names": [
+                 "yin_current"
+                ],
+                "applies_to": "self",
+                "effects": [
+                 {
+                  "type": "remove_condition",
+                  "applies_to": "self",
+                  "condition": "state.yin_current"
+                 },
+                 {
+                  "type": "state",
+                  "name": "yang_current",
+                  "label": "Yang Current",
+                  "applies_to": "self",
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                 }
+                ],
+                "otherwise": [
+                 {
+                  "type": "remove_condition",
+                  "applies_to": "self",
+                  "condition": "state.yang_current"
+                 },
+                 {
+                  "type": "state",
+                  "name": "yin_current",
+                  "label": "Yin Current",
+                  "applies_to": "self",
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "Gain 1 Harmony",
+              "effects": [
+               {
+                "type": "if_state",
+                "names": [
+                 "harmony_gained"
+                ],
+                "applies_to": "self",
+                "effects": [],
+                "otherwise": [
+                 {
+                  "type": "gain_resource",
+                  "applies_to": "self",
+                  "resource_id": "resource:named.harmony",
+                  "flat": 1
+                 },
+                 {
+                  "type": "state",
+                  "name": "harmony_gained",
+                  "label": "Harmony gained this turn",
+                  "applies_to": "self",
+                  "duration": "turn"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
            }
           ]
          }
         ]
-       },
-       {
-        "type": "choose_effects",
-        "name": "Reversal: 1 Harmony for a second benefit",
-        "count": 1,
-        "options": [
-         {
-          "label": "Move 10 ft",
-          "effects": [
-           {
-            "type": "movement",
-            "applies_to": "self",
-            "distance_ft": 10,
-            "no_opportunity_attacks": true
-           }
-          ],
-          "costs": [
-           [
-            "resource:named.harmony",
-            1
-           ]
-          ]
-         },
-         {
-          "label": "Temporary HP",
-          "effects": [
-           {
-            "type": "temp_hp",
-            "applies_to": "self",
-            "formula": "pb*2"
-           }
-          ],
-          "costs": [
-           [
-            "resource:named.harmony",
-            1
-           ]
-          ]
-         },
-         {
-          "label": "End Frightened or Charmed",
-          "effects": [
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "conditions": [
-             "frightened",
-             "charmed"
-            ],
-            "count": 1
-           }
-          ],
-          "costs": [
-           [
-            "resource:named.harmony",
-            1
-           ]
-          ]
-         }
-        ],
-        "allow_decline": true
        }
       ]
      }
@@ -837,6 +1096,8 @@
      ],
      "reaction": true,
      "limit": "round",
+     "shared": true,
+     "self": "not ultimate_unity",
      "then": {
       "success": [
        {
@@ -845,23 +1106,301 @@
         "count": 1,
         "options": [
          {
-          "label": "Move 10 ft",
+          "label": "One benefit",
+          "effects": [
+           {
+            "type": "choose_effects",
+            "name": "Reversal: one benefit",
+            "count": 1,
+            "options": [
+             {
+              "label": "Move up to 10 feet",
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "target",
+                "distance_ft": 10,
+                "no_opportunity_attacks": true,
+                "choose_subject_destination": true
+               }
+              ]
+             },
+             {
+              "label": "Temporary Hit Points",
+              "effects": [
+               {
+                "type": "temp_hp",
+                "applies_to": "target",
+                "formula": "pb*2"
+               }
+              ]
+             },
+             {
+              "label": "End Frightened or Charmed",
+              "effects": [
+               {
+                "type": "end_effect",
+                "applies_to": "target",
+                "conditions": [
+                 "frightened",
+                 "charmed"
+                ],
+                "select": "any",
+                "count": 1,
+                "source_cl_at_most_mine": true
+               }
+              ]
+             },
+             {
+              "label": "Change your Current",
+              "effects": [
+               {
+                "type": "if_state",
+                "names": [
+                 "yin_current"
+                ],
+                "applies_to": "self",
+                "effects": [
+                 {
+                  "type": "remove_condition",
+                  "applies_to": "self",
+                  "condition": "state.yin_current"
+                 },
+                 {
+                  "type": "state",
+                  "name": "yang_current",
+                  "label": "Yang Current",
+                  "applies_to": "self",
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                 }
+                ],
+                "otherwise": [
+                 {
+                  "type": "remove_condition",
+                  "applies_to": "self",
+                  "condition": "state.yang_current"
+                 },
+                 {
+                  "type": "state",
+                  "name": "yin_current",
+                  "label": "Yin Current",
+                  "applies_to": "self",
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "Gain 1 Harmony",
+              "effects": [
+               {
+                "type": "if_state",
+                "names": [
+                 "harmony_gained"
+                ],
+                "applies_to": "self",
+                "effects": [],
+                "otherwise": [
+                 {
+                  "type": "gain_resource",
+                  "applies_to": "self",
+                  "resource_id": "resource:named.harmony",
+                  "flat": 1
+                 },
+                 {
+                  "type": "state",
+                  "name": "harmony_gained",
+                  "label": "Harmony gained this turn",
+                  "applies_to": "self",
+                  "duration": "turn"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Two different benefits (1 Harmony)",
+          "costs": [
+           [
+            "resource:named.harmony",
+            1
+           ]
+          ],
+          "effects": [
+           {
+            "type": "state",
+            "name": "harmony_spent",
+            "label": "You spent Harmony",
+            "applies_to": "self",
+            "duration": "turn"
+           },
+           {
+            "type": "choose_effects",
+            "name": "Reversal: two different benefits",
+            "count": 2,
+            "options": [
+             {
+              "label": "Move up to 10 feet",
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "target",
+                "distance_ft": 10,
+                "no_opportunity_attacks": true,
+                "choose_subject_destination": true
+               }
+              ]
+             },
+             {
+              "label": "Temporary Hit Points",
+              "effects": [
+               {
+                "type": "temp_hp",
+                "applies_to": "target",
+                "formula": "pb*2"
+               }
+              ]
+             },
+             {
+              "label": "End Frightened or Charmed",
+              "effects": [
+               {
+                "type": "end_effect",
+                "applies_to": "target",
+                "conditions": [
+                 "frightened",
+                 "charmed"
+                ],
+                "select": "any",
+                "count": 1,
+                "source_cl_at_most_mine": true
+               }
+              ]
+             },
+             {
+              "label": "Change your Current",
+              "effects": [
+               {
+                "type": "if_state",
+                "names": [
+                 "yin_current"
+                ],
+                "applies_to": "self",
+                "effects": [
+                 {
+                  "type": "remove_condition",
+                  "applies_to": "self",
+                  "condition": "state.yin_current"
+                 },
+                 {
+                  "type": "state",
+                  "name": "yang_current",
+                  "label": "Yang Current",
+                  "applies_to": "self",
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                 }
+                ],
+                "otherwise": [
+                 {
+                  "type": "remove_condition",
+                  "applies_to": "self",
+                  "condition": "state.yang_current"
+                 },
+                 {
+                  "type": "state",
+                  "name": "yin_current",
+                  "label": "Yin Current",
+                  "applies_to": "self",
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "Gain 1 Harmony",
+              "effects": [
+               {
+                "type": "if_state",
+                "names": [
+                 "harmony_gained"
+                ],
+                "applies_to": "self",
+                "effects": [],
+                "otherwise": [
+                 {
+                  "type": "gain_resource",
+                  "applies_to": "self",
+                  "resource_id": "resource:named.harmony",
+                  "flat": 1
+                 },
+                 {
+                  "type": "state",
+                  "name": "harmony_gained",
+                  "label": "Harmony gained this turn",
+                  "applies_to": "self",
+                  "duration": "turn"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Reversal",
+     "who": "self",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {}
+     ],
+     "reaction": true,
+     "limit": "round",
+     "shared": true,
+     "self": "ultimate_unity",
+     "then": {
+      "success": [
+       {
+        "type": "choose_effects",
+        "name": "Reversal: two different benefits",
+        "count": 2,
+        "options": [
+         {
+          "label": "Move up to 10 feet",
           "effects": [
            {
             "type": "movement",
-            "applies_to": "ally",
+            "applies_to": "self",
             "distance_ft": 10,
-            "choose_subject_destination": true,
             "no_opportunity_attacks": true
            }
           ]
          },
          {
-          "label": "Temporary HP",
+          "label": "Temporary Hit Points",
           "effects": [
            {
             "type": "temp_hp",
-            "applies_to": "target",
+            "applies_to": "self",
             "formula": "pb*2"
            }
           ]
@@ -870,13 +1409,57 @@
           "label": "End Frightened or Charmed",
           "effects": [
            {
-            "type": "remove_condition",
-            "applies_to": "target",
+            "type": "end_effect",
+            "applies_to": "self",
             "conditions": [
              "frightened",
              "charmed"
             ],
-            "count": 1
+            "select": "any",
+            "count": 1,
+            "source_cl_at_most_mine": true
+           }
+          ]
+         },
+         {
+          "label": "Change your Current",
+          "effects": [
+           {
+            "type": "if_state",
+            "names": [
+             "yin_current"
+            ],
+            "applies_to": "self",
+            "effects": [
+             {
+              "type": "remove_condition",
+              "applies_to": "self",
+              "condition": "state.yin_current"
+             },
+             {
+              "type": "state",
+              "name": "yang_current",
+              "label": "Yang Current",
+              "applies_to": "self",
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             }
+            ],
+            "otherwise": [
+             {
+              "type": "remove_condition",
+              "applies_to": "self",
+              "condition": "state.yang_current"
+             },
+             {
+              "type": "state",
+              "name": "yin_current",
+              "label": "Yin Current",
+              "applies_to": "self",
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             }
+            ]
            }
           ]
          },
@@ -884,76 +1467,167 @@
           "label": "Gain 1 Harmony",
           "effects": [
            {
-            "type": "gain_resource",
+            "type": "if_state",
+            "names": [
+             "harmony_gained"
+            ],
             "applies_to": "self",
-            "flat": 1,
-            "resource_id": "resource:named.harmony"
+            "effects": [],
+            "otherwise": [
+             {
+              "type": "gain_resource",
+              "applies_to": "self",
+              "resource_id": "resource:named.harmony",
+              "flat": 1
+             },
+             {
+              "type": "state",
+              "name": "harmony_gained",
+              "label": "Harmony gained this turn",
+              "applies_to": "self",
+              "duration": "turn"
+             }
+            ]
            }
           ]
          }
         ]
-       },
+       }
+      ]
+     }
+    },
+    {
+     "name": "Reversal",
+     "who": "ally",
+     "range_ft": 30,
+     "see": true,
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {}
+     ],
+     "reaction": true,
+     "limit": "round",
+     "shared": true,
+     "self": "ultimate_unity",
+     "then": {
+      "success": [
        {
         "type": "choose_effects",
-        "name": "Reversal: 1 Harmony for a second benefit",
-        "count": 1,
+        "name": "Reversal: two different benefits",
+        "count": 2,
         "options": [
          {
-          "label": "Move 10 ft",
+          "label": "Move up to 10 feet",
           "effects": [
            {
             "type": "movement",
-            "applies_to": "ally",
+            "applies_to": "target",
             "distance_ft": 10,
-            "choose_subject_destination": true,
-            "no_opportunity_attacks": true
+            "no_opportunity_attacks": true,
+            "choose_subject_destination": true
            }
-          ],
-          "costs": [
-           [
-            "resource:named.harmony",
-            1
-           ]
           ]
          },
          {
-          "label": "Temporary HP",
+          "label": "Temporary Hit Points",
           "effects": [
            {
             "type": "temp_hp",
             "applies_to": "target",
             "formula": "pb*2"
            }
-          ],
-          "costs": [
-           [
-            "resource:named.harmony",
-            1
-           ]
           ]
          },
          {
           "label": "End Frightened or Charmed",
           "effects": [
            {
-            "type": "remove_condition",
+            "type": "end_effect",
             "applies_to": "target",
             "conditions": [
              "frightened",
              "charmed"
             ],
-            "count": 1
+            "select": "any",
+            "count": 1,
+            "source_cl_at_most_mine": true
            }
-          ],
-          "costs": [
-           [
-            "resource:named.harmony",
-            1
-           ]
+          ]
+         },
+         {
+          "label": "Change your Current",
+          "effects": [
+           {
+            "type": "if_state",
+            "names": [
+             "yin_current"
+            ],
+            "applies_to": "self",
+            "effects": [
+             {
+              "type": "remove_condition",
+              "applies_to": "self",
+              "condition": "state.yin_current"
+             },
+             {
+              "type": "state",
+              "name": "yang_current",
+              "label": "Yang Current",
+              "applies_to": "self",
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             }
+            ],
+            "otherwise": [
+             {
+              "type": "remove_condition",
+              "applies_to": "self",
+              "condition": "state.yang_current"
+             },
+             {
+              "type": "state",
+              "name": "yin_current",
+              "label": "Yin Current",
+              "applies_to": "self",
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Gain 1 Harmony",
+          "effects": [
+           {
+            "type": "if_state",
+            "names": [
+             "harmony_gained"
+            ],
+            "applies_to": "self",
+            "effects": [],
+            "otherwise": [
+             {
+              "type": "gain_resource",
+              "applies_to": "self",
+              "resource_id": "resource:named.harmony",
+              "flat": 1
+             },
+             {
+              "type": "state",
+              "name": "harmony_gained",
+              "label": "Harmony gained this turn",
+              "applies_to": "self",
+              "duration": "turn"
+             }
+            ]
+           }
           ]
          }
-        ],
-        "allow_decline": true
+        ]
        }
       ]
      }
@@ -1329,6 +2003,7 @@
   },
   "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": {
    "block": "d20_rewrite",
+   "keeps_compiling": true,
    "rules": [
     {
      "name": "Karma-Sovereign: +3 AC against a debtor",
@@ -1342,6 +2017,34 @@
      "op": "bonus",
      "bonus": [
       3
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "reaction_economy",
+     "name": "Karma-Sovereign Incarnation",
+     "grants": [
+      {
+       "grant": "free",
+       "covers": {
+        "features": [
+         "TAL_KARMA_RECORD_THE_DEED"
+        ]
+       },
+       "while_state": "karma_sovereign_form",
+       "use": 1
+      },
+      {
+       "grant": "free",
+       "covers": {
+        "features": [
+         "TAL_KARMA_RECORD_THE_DEED"
+        ]
+       },
+       "while_state": "karma_sovereign_form",
+       "use": 2
+      }
      ]
     }
    ]
@@ -2160,15 +2863,13 @@
    "block": "d20_rewrite",
    "rules": [
     {
-     "name": "Stable Core Refinement",
+     "name": "Stable Core Refinement (Perfected)",
      "op": "bonus",
      "bonus": [
       "pb"
      ],
      "costs": [
-      {
-       "qi": 1
-      }
+      {}
      ],
      "reaction": true,
      "against": [
@@ -2179,7 +2880,31 @@
       "pressure:origin_theft",
       "category:meridian_sealing",
       "category:qi_theft"
-     ]
+     ],
+     "limit": "round",
+     "self": "perfected_stable_core"
+    },
+    {
+     "name": "Stable Core Refinement (Perfected)",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {}
+     ],
+     "reaction": true,
+     "against": [
+      "drain",
+      "pressure:drain",
+      "category:drain",
+      "origin_theft",
+      "pressure:origin_theft",
+      "category:meridian_sealing",
+      "category:qi_theft"
+     ],
+     "limit": "round",
+     "self": "perfected_stable_core"
     }
    ],
    "keeps_compiling": true
@@ -2209,15 +2934,24 @@
   },
   "insight.lightning-scarred-meridians": {
    "block": "defense",
+   "keeps_compiling": true,
    "defenses": [
     {
      "kind": "resistance",
      "damage_types": [
       "LIGHTNING"
      ]
+    },
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "LIGHTNING"
+     ],
+     "amount": "pb",
+     "beside_resistance": true,
+     "once_per_round": true
     }
-   ],
-   "keeps_compiling": true
+   ]
   },
   "insight.legacy-shadow-meld": {
    "block": "motion",
@@ -2329,7 +3063,17 @@
        10
       ]
      ],
-     "limit": "fight"
+     "limit": "fight",
+     "then": {
+      "natural_20": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.heaven_s_notice",
+        "flat": 1
+       }
+      ]
+     }
     }
    ],
    "keeps_compiling": true
@@ -2390,6 +3134,30 @@
       "DISADVANTAGE:obscured"
      ],
      "while_state": "one_breath_obscured",
+     "keeps_compiling": true
+    },
+    {
+     "block": "attack_mode_removal",
+     "remove": [
+      "DISADVANTAGE:close"
+     ],
+     "while_state": "one_breath_close",
+     "keeps_compiling": true
+    },
+    {
+     "block": "attack_mode_removal",
+     "remove": [
+      "DISADVANTAGE:close"
+     ],
+     "while_state": "one_breath_close",
+     "keeps_compiling": true
+    },
+    {
+     "block": "attack_mode_removal",
+     "remove": [
+      "DISADVANTAGE:close"
+     ],
+     "while_state": "one_breath_close",
      "keeps_compiling": true
     }
    ]
@@ -2471,9 +3239,14 @@
       "paralyzed"
      ],
      "op": "advantage",
-     "limit": "fight"
+     "limit": "fight",
+     "self": [
+      "focused",
+      "not heavy_armor"
+     ]
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "insight.legacy-dao-bound-weapon": {
    "block": "foundations3_vessel",
@@ -2510,7 +3283,52 @@
    "block": "mark_caps",
    "caps": {
     "Karmic Mark": "pb"
-   }
+   },
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Karmic Ledger: +1d4",
+       "rolls": [
+        "save"
+       ],
+       "who": "ally",
+       "range_ft": 60,
+       "op": "bonus",
+       "dice_by_cl": [
+        [
+         1,
+         40,
+         1,
+         4
+        ]
+       ],
+       "spend_mark": "Karmic Mark"
+      },
+      {
+       "name": "Karmic Ledger: -1d4",
+       "rolls": [
+        "save"
+       ],
+       "who": "enemy",
+       "range_ft": 60,
+       "op": "bonus",
+       "dice_by_cl": [
+        [
+         1,
+         40,
+         1,
+         4
+        ]
+       ],
+       "spend_mark": "Karmic Mark"
+      }
+     ]
+    }
+   ]
   },
   "insight.heaven-s-scar": {
    "block": "resistance",
@@ -2720,7 +3538,8 @@
     "construct",
     "formation_anchor"
    ],
-   "label": "Resonance Breaker"
+   "label": "Resonance Breaker",
+   "keeps_compiling": true
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#formation_splitting_bolt": {
    "block": "object_damage",
@@ -2754,7 +3573,19 @@
     "temporary_barrier",
     "formation_anchor"
    ],
-   "label": "Long Dragon Thrust"
+   "label": "Dragon Through the Ranks",
+   "also": [
+    {
+     "block": "passive_traits",
+     "passive_traits": [
+      {
+       "kind": "turn_reach",
+       "ft": 5,
+       "group": "spear"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.spear_meridian_cultivator.feature.heaven_piercing_spear_road": {
    "block": "object_damage",
@@ -3155,6 +3986,41 @@
     {
      "kind": "speed_bonus",
      "ft": 10
+    },
+    {
+     "kind": "terrain_immunity",
+     "names": [
+      "wind",
+      "rain",
+      "shallow water",
+      "water",
+      "mud",
+      "storm debris",
+      "storm"
+     ],
+     "owner": "any",
+     "parts": [
+      "difficult"
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "passive_traits",
+     "passive_traits": [
+      {
+       "kind": "forced_movement_reduction",
+       "distance_ft": 10,
+       "aspects": [
+        "tianxia.aspect.air",
+        "tianxia.aspect.weather"
+       ]
+      },
+      {
+       "kind": "fall_damage_less",
+       "per_cl": 5
+      }
+     ]
     }
    ]
   },
@@ -3175,16 +4041,472 @@
      ],
      "reaction": true,
      "limit": "round",
+     "once": "round",
+     "once_group": "furnace_response",
+     "shared": true,
      "costs": [
       {
-       "calamity charge": 2
+       "resource:named.calamity_charge": 2
       }
-     ]
+     ],
+     "self": "not walking_tribulation",
+     "then": {
+      "always": [
+       {
+        "type": "use_kept",
+        "resource_id": "resource:named.calamity_charge",
+        "count": "paid",
+        "or": "general"
+       }
+      ],
+      "success": [
+       {
+        "type": "use_kept",
+        "resource_id": "scarred",
+        "count": "all"
+       },
+       {
+        "type": "keep_kind",
+        "resource_id": "resource:named.calamity_charge",
+        "from": "technique",
+        "as": {
+         "fire": [
+          "flame"
+         ],
+         "cold": [
+          "frost"
+         ],
+         "lightning": [
+          "lightning"
+         ],
+         "thunder": [
+          "storm"
+         ],
+         "force": [
+          "force"
+         ],
+         "necrotic": [
+          "blood",
+          "shadow"
+         ],
+         "psychic": [
+          "spirit"
+         ],
+         "ice": [
+          "frost"
+         ],
+         "weather": [
+          "storm"
+         ],
+         "air": [
+          "storm"
+         ],
+         "gravity": [
+          "gravity"
+         ],
+         "blood": [
+          "blood"
+         ],
+         "shadow": [
+          "shadow"
+         ],
+         "dark": [
+          "shadow"
+         ],
+         "dreams": [
+          "spirit"
+         ]
+        },
+        "or": "general",
+        "into": "scarred"
+       },
+       {
+        "type": "state",
+        "name": "tribulation_scar",
+        "label": "Tribulation Scar",
+        "applies_to": "self",
+        "duration": "until_long_rest"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.scar_1"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.scar_2"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.scar_3"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.scar_4"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.scar_5"
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "cl above 1"
+        ],
+        "applies_to": "attacker",
+        "effects": [
+         {
+          "type": "state",
+          "name": "scar_1",
+          "label": "Tribulation Scar: +1",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "ends": [
+           "scar_2",
+           "scar_3",
+           "scar_4",
+           "scar_5"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "cl above 2"
+        ],
+        "applies_to": "attacker",
+        "effects": [
+         {
+          "type": "state",
+          "name": "scar_2",
+          "label": "Tribulation Scar: +2",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "ends": [
+           "scar_1",
+           "scar_3",
+           "scar_4",
+           "scar_5"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "cl above 3"
+        ],
+        "applies_to": "attacker",
+        "effects": [
+         {
+          "type": "state",
+          "name": "scar_3",
+          "label": "Tribulation Scar: +3",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "ends": [
+           "scar_1",
+           "scar_2",
+           "scar_4",
+           "scar_5"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "cl above 4"
+        ],
+        "applies_to": "attacker",
+        "effects": [
+         {
+          "type": "state",
+          "name": "scar_4",
+          "label": "Tribulation Scar: +4",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "ends": [
+           "scar_1",
+           "scar_2",
+           "scar_3",
+           "scar_5"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "cl above 5"
+        ],
+        "applies_to": "attacker",
+        "effects": [
+         {
+          "type": "state",
+          "name": "scar_5",
+          "label": "Tribulation Scar: +5",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "ends": [
+           "scar_1",
+           "scar_2",
+           "scar_3",
+           "scar_4"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Reverse the Save",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "when": "failed",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "reaction": true,
+     "limit": "round",
+     "once": "round",
+     "once_group": "furnace_response",
+     "shared": true,
+     "costs": [
+      {
+       "resource:named.calamity_charge": 1
+      }
+     ],
+     "self": "walking_tribulation",
+     "then": {
+      "always": [
+       {
+        "type": "use_kept",
+        "resource_id": "resource:named.calamity_charge",
+        "count": "paid",
+        "or": "general"
+       }
+      ],
+      "success": [
+       {
+        "type": "use_kept",
+        "resource_id": "scarred",
+        "count": "all"
+       },
+       {
+        "type": "keep_kind",
+        "resource_id": "resource:named.calamity_charge",
+        "from": "technique",
+        "as": {
+         "fire": [
+          "flame"
+         ],
+         "cold": [
+          "frost"
+         ],
+         "lightning": [
+          "lightning"
+         ],
+         "thunder": [
+          "storm"
+         ],
+         "force": [
+          "force"
+         ],
+         "necrotic": [
+          "blood",
+          "shadow"
+         ],
+         "psychic": [
+          "spirit"
+         ],
+         "ice": [
+          "frost"
+         ],
+         "weather": [
+          "storm"
+         ],
+         "air": [
+          "storm"
+         ],
+         "gravity": [
+          "gravity"
+         ],
+         "blood": [
+          "blood"
+         ],
+         "shadow": [
+          "shadow"
+         ],
+         "dark": [
+          "shadow"
+         ],
+         "dreams": [
+          "spirit"
+         ]
+        },
+        "or": "general",
+        "into": "scarred"
+       },
+       {
+        "type": "state",
+        "name": "tribulation_scar",
+        "label": "Tribulation Scar",
+        "applies_to": "self",
+        "duration": "until_long_rest"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.scar_1"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.scar_2"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.scar_3"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.scar_4"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.scar_5"
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "cl above 1"
+        ],
+        "applies_to": "attacker",
+        "effects": [
+         {
+          "type": "state",
+          "name": "scar_1",
+          "label": "Tribulation Scar: +1",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "ends": [
+           "scar_2",
+           "scar_3",
+           "scar_4",
+           "scar_5"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "cl above 2"
+        ],
+        "applies_to": "attacker",
+        "effects": [
+         {
+          "type": "state",
+          "name": "scar_2",
+          "label": "Tribulation Scar: +2",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "ends": [
+           "scar_1",
+           "scar_3",
+           "scar_4",
+           "scar_5"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "cl above 3"
+        ],
+        "applies_to": "attacker",
+        "effects": [
+         {
+          "type": "state",
+          "name": "scar_3",
+          "label": "Tribulation Scar: +3",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "ends": [
+           "scar_1",
+           "scar_2",
+           "scar_4",
+           "scar_5"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "cl above 4"
+        ],
+        "applies_to": "attacker",
+        "effects": [
+         {
+          "type": "state",
+          "name": "scar_4",
+          "label": "Tribulation Scar: +4",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "ends": [
+           "scar_1",
+           "scar_2",
+           "scar_3",
+           "scar_5"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "cl above 5"
+        ],
+        "applies_to": "attacker",
+        "effects": [
+         {
+          "type": "state",
+          "name": "scar_5",
+          "label": "Tribulation Scar: +5",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "ends": [
+           "scar_1",
+           "scar_2",
+           "scar_3",
+           "scar_4"
+          ]
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   },
   "tianxia.subpath.qi.yin_yang_cultivator.feature.taiji_field": {
    "block": "d20_rewrite",
+   "keeps_compiling": true,
    "rules": [
     {
      "name": "Yang Rotation",
@@ -3192,7 +4514,6 @@
       "save"
      ],
      "who": "enemy",
-     "scoped": true,
      "op": "bonus",
      "dice_by_cl": [
       [
@@ -3202,8 +4523,9 @@
        4
       ]
      ],
-     "limit": "round",
-     "while": "yang_rotation"
+     "limit": "target_turn",
+     "roller": "inside yang rotation",
+     "other": "friend"
     }
    ]
   },
@@ -3246,6 +4568,19 @@
       "damage:poison"
      ],
      "limit": "fight"
+    },
+    {
+     "name": "Furnace-Heart Discipline: Concentration",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "op": "advantage",
+     "concentration": true,
+     "against": [
+      "damage:fire",
+      "damage:cold"
+     ]
     }
    ]
   },
@@ -3396,7 +4731,12 @@
       "Stealth"
      ],
      "op": "reroll",
-     "limit": "fight"
+     "limit": "fight",
+     "plus": {
+      "inside dampen sound|inside true silence": [
+       "pb"
+      ]
+     }
     }
    ]
   },
@@ -13104,6 +14444,1222 @@
     }
    ],
    "keeps_compiling": true
+  },
+  "insight.black-vein-initiate": {
+   "block": "unmaking",
+   "kind": "first_strain"
+  },
+  "insight.borrowed-merit": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Borrowed Merit",
+     "rolls": [
+      "attack",
+      "check",
+      "save"
+     ],
+     "who": "team",
+     "roller": "marked grace imprint",
+     "range_ft": 1000,
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       20,
+       1,
+       4
+      ]
+     ],
+     "spend_mark": "Grace Imprint",
+     "mark_near_ft": 30,
+     "limit": "round"
+    }
+   ]
+  },
+  "insight.brute-body-adept": {
+   "block": "forced_movement_bonus",
+   "ft": 5,
+   "while": "brute_push",
+   "once_per_turn": true
+  },
+  "insight.burden-bearing-companion": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Shared Foundation",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "when": "before",
+     "who": "beast_ally",
+     "range_ft": 1000,
+     "roller": "inside set foundation",
+     "against": [
+      "prone",
+      "forced_movement"
+     ],
+     "op": "advantage"
+    }
+   ]
+  },
+  "insight.elemental-mastery": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "$pick"
+     ],
+     "where": {
+      "powered": true
+     },
+     "min_cl": 12
+    },
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "$pick"
+     ],
+     "immunity_as_resistance": true,
+     "where": {
+      "powered": true
+     },
+     "min_cl": 18
+    }
+   ]
+  },
+  "insight.flash-step-duelist": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Flash-Step Duelist",
+     "rolls": [
+      "attack"
+     ],
+     "who": "self",
+     "op": "advantage",
+     "when": "before",
+     "while": "flash_duel",
+     "other": "marked charged|marked conductive",
+     "weapon": [
+      "melee"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "insight.flowing-river-adept": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Flowing-River Adept",
+     "rolls": [
+      "check"
+     ],
+     "who": "self",
+     "op": "advantage",
+     "when": "before",
+     "while": "flow_step",
+     "of": [
+      "TAL_FLOWING_RIVER_CURRENT_BETWEEN_STEPS",
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE",
+      "TAL_FLOWING_RIVER_FLOWING_RIVER_TRAINING",
+      "TAL_FLOWING_RIVER_GATHER_THE_CURRENT",
+      "TAL_FLOWING_RIVER_HAND_ON_THE_WRIST",
+      "TAL_FLOWING_RIVER_LOW_RIVER_STANCE",
+      "TAL_FLOWING_RIVER_SOFT_CAPTURE",
+      "TAL_FLOWING_RIVER_THE_RIVER_THAT_RETURNS_THE_BLADE_BEFORE_IT_IS_DRAWN",
+      "TAL_FLOWING_RIVER_TURNING_GUARD",
+      "TAL_FLOWING_RIVER_TURN_THE_FOOT",
+      "TAL_FLOWING_RIVER_WATER_WEARS_STONE",
+      "insight.body-like-water",
+      "insight.double-current-method",
+      "insight.river-without-edges",
+      "insight.student-of-the-returning-current",
+      "tianxia.talent.flowing_river.bend_the_blade_response_redirection",
+      "tianxia.talent.flowing_river.circular_throw_return_the_grip_response",
+      "tianxia.talent.flowing_river.court_of_returning_water_martial_domain",
+      "tianxia.talent.flowing_river.draw_past_redirection",
+      "tianxia.talent.flowing_river.empty_step_footwork",
+      "tianxia.talent.flowing_river.no_center_under_heaven_absolute_deflection_apex",
+      "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus",
+      "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies",
+      "tianxia.talent.flowing_river.river_breaks_the_charge_borrowed_momentum",
+      "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents",
+      "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion",
+      "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "insight.formation-apprentice": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Formation Apprentice",
+     "rolls": [
+      "check"
+     ],
+     "who": "self",
+     "op": "bonus",
+     "bonus": [
+      2
+     ],
+     "of": [
+      "FORMATIONS_BASE_BASIC_PATTERNS",
+      "FORMATIONS_BASE_COLLAPSE_ARRAY",
+      "FORMATIONS_BASE_COMBAT_ARRAY",
+      "FORMATIONS_BASE_KILLING_LINE",
+      "FORMATIONS_BASE_LOCKING_GATE",
+      "FORMATIONS_BASE_NOURISHING_CYCLE",
+      "FORMATIONS_BASE_PREPARED_ARRAY",
+      "FORMATIONS_BASE_PULSE_ARRAY",
+      "FORMATIONS_BASE_SENSING_EYE",
+      "FORMATIONS_BASE_SET_ARRAY",
+      "FORMATIONS_BASE_SUPPRESSING_VEIN",
+      "FORMATIONS_BASE_VEILED_ROAD",
+      "tianxia.talent.formations.additional_pattern_repeatable",
+      "tianxia.talent.formations.awakened_array_scripture_automatic_realm_evolution_at_cl_5",
+      "tianxia.talent.formations.collapsing_exit_gate",
+      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+      "tianxia.talent.formations.expanded_geometry_node_up_to_2",
+      "tianxia.talent.formations.flow_line_strike_pulse",
+      "tianxia.talent.formations.formation_compass_disrupt_node_breaking",
+      "tianxia.talent.formations.formation_compass_disrupt_node_breaking#disrupt_node",
+      "tianxia.talent.formations.formation_compass_disrupt_node_breaking#formation_compass",
+      "tianxia.talent.formations.formation_compass_disrupt_node_breaking#formation_compass_disrupt_node",
+      "tianxia.talent.formations.gate_keeper_gate",
+      "tianxia.talent.formations.gate_pulse_prepared_mastery",
+      "tianxia.talent.formations.gate_pulse_prepared_mastery#array_repair",
+      "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_step",
+      "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_thread_relay",
+      "tianxia.talent.formations.gate_pulse_prepared_mastery#reflecting_gate",
+      "tianxia.talent.formations.gate_pulse_prepared_mastery#self_sustaining_circuit",
+      "tianxia.talent.formations.gate_pulse_prepared_mastery#shifting_gates",
+      "tianxia.talent.formations.gate_pulse_prepared_mastery#vein_tapping_anchors",
+      "tianxia.talent.formations.grand_infrastructure_nascent_soul",
+      "tianxia.talent.formations.grand_infrastructure_nascent_soul#formation_spirit",
+      "tianxia.talent.formations.grand_infrastructure_nascent_soul#heavenly_grand_formation",
+      "tianxia.talent.formations.grand_infrastructure_nascent_soul#star_vein_astrolabe",
+      "tianxia.talent.formations.grandmaster_array_soul_automatic_realm_evolution_at_cl_15",
+      "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+      "tianxia.talent.formations.hidden_nodes_triggered_array_borrowed_geometry_prepared",
+      "tianxia.talent.formations.line_array_node",
+      "tianxia.talent.formations.master_of_nine_palaces_automatic_realm_evolution_at_cl_10",
+      "tianxia.talent.formations.new_pattern_layers_layering",
+      "tianxia.talent.formations.new_pattern_layers_layering#binding_array",
+      "tianxia.talent.formations.new_pattern_layers_layering#elemental_killing_array",
+      "tianxia.talent.formations.new_pattern_layers_layering#harmonized_pulse",
+      "tianxia.talent.formations.new_pattern_layers_layering#layered_pattern",
+      "tianxia.talent.formations.new_pattern_layers_layering#sealing_gate_pattern",
+      "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal",
+      "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#array_that_swallows_the_attack",
+      "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#mountain_sealing_great_array",
+      "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#nine_palaces_killing_array",
+      "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#turn_the_battlefield_inside_out",
+      "tianxia.talent.formations.node_mastery_sect_infrastructure",
+      "tianxia.talent.formations.node_mastery_sect_infrastructure#eye_of_the_formation_master",
+      "tianxia.talent.formations.node_mastery_sect_infrastructure#hidden_world_gate",
+      "tianxia.talent.formations.node_mastery_sect_infrastructure#linked_formation_network",
+      "tianxia.talent.formations.node_mastery_sect_infrastructure#sect_formation_design",
+      "tianxia.talent.formations.rapid_array_node",
+      "tianxia.talent.formations.reinforced_nodes_node",
+      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
+      "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze",
+      "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#array_within_array",
+      "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#formation_devours_technique",
+      "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#formation_maze",
+      "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#sovereign_pulse",
+      "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#spirit_lock_array"
+     ]
+    },
+    {
+     "name": "Formation Apprentice",
+     "rolls": [
+      "check"
+     ],
+     "who": "self",
+     "op": "bonus",
+     "bonus": [
+      2
+     ],
+     "against": [
+      "aspect:tianxia.aspect.formations"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "insight.grounded-rod-body": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "lightning"
+     ],
+     "requires_self": "grounded"
+    }
+   ]
+  },
+  "insight.ice-sure-footwork": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "terrain_immunity",
+     "names": [
+      "mundane ice",
+      "mundane snow",
+      "ice",
+      "snow"
+     ],
+     "parts": [
+      "difficult"
+     ],
+     "owner": "any"
+    }
+   ]
+  },
+  "insight.legacy-formation-anchor": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Formation Anchor",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "concentration": "ormation"
+    }
+   ]
+  },
+  "insight.legacy-pill-connoisseur": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "impurity",
+      "category:impurity",
+      "aspect:alchemy"
+     ]
+    }
+   ]
+  },
+  "insight.loaded-destiny": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Loaded Destiny",
+     "op": "set",
+     "stored": "loaded_destiny",
+     "when": "before",
+     "rolls": [
+      "attack",
+      "check",
+      "save"
+     ],
+     "who": "self",
+     "limit": "fight"
+    }
+   ]
+  },
+  "insight.clean-severance-scholar": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Clean Severance",
+     "op": "advantage",
+     "rolls": [
+      "check"
+     ],
+     "who": "self",
+     "when": "before",
+     "of": [
+      "tianxia.talent.unmaking.core_unraveling_execution#lattice_unraveling",
+      "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#dissolve_the_seam"
+     ],
+     "costs": [
+      {
+       "cp": 1
+      }
+     ],
+     "then": {
+      "failure": [
+       {
+        "type": "damage",
+        "applies_to": "self",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "damage_types": [
+         "ruin"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "insight.legacy-dao-companion": {
+   "block": "aura",
+   "radius_ft": 30,
+   "name": "Dao Companion",
+   "keeps_compiling": true,
+   "inside": [
+    {
+     "id": "dao_companion_self",
+     "who": "self",
+     "name": "Dao Companion",
+     "while": "by 30 dao companion",
+     "reading": "+1 AC and +1 to saving throws while the two are within 30 feet of each other.",
+     "rule": {
+      "ac": 1,
+      "save_bonus": {
+       "bonus": 1
+      }
+     }
+    },
+    {
+     "id": "dao_companion_ally",
+     "who": "ally",
+     "name": "Dao Companion",
+     "subject": "marked dao companion",
+     "reading": "+1 AC and +1 to saving throws while the two are within 30 feet of each other.",
+     "rule": {
+      "ac": 1,
+      "save_bonus": {
+       "bonus": 1
+      }
+     }
+    }
+   ]
+  },
+  "insight.mandate-breaker": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Mandate Breaker",
+     "op": "none",
+     "rolls": [
+      "check"
+     ],
+     "who": "self",
+     "when": "before",
+     "of": [
+      "IMBUEMENT_BASE_COUNTER_MANDATE"
+     ],
+     "limit": "fight",
+     "then": {
+      "success_by_5": [
+       {
+        "type": "state",
+        "name": "mandate_breaker",
+        "label": "Mandate Breaker: place the opposite Mandate at once, free",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "free_use": [
+         {
+          "of": [
+           "Place Mandate",
+           "Fray Mandate"
+          ],
+          "once": "turn",
+          "costless": true,
+          "keep_economy": true
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "insight.quiet-after-the-shot": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "hide_kept",
+     "on": "miss",
+     "of": [
+      "TAL_SNIPER_SNIPER_TRAINING"
+     ]
+    }
+   ]
+  },
+  "insight.sand-born-footwork": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "terrain_immunity",
+     "names": [
+      "shallow sand terrain",
+      "deep sand terrain",
+      "sand terrain",
+      "dune terrain"
+     ],
+     "owner": "source",
+     "parts": [
+      "difficult"
+     ]
+    }
+   ]
+  },
+  "insight.scripture-breaker": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Scripture-Breaker",
+     "op": "advantage",
+     "rolls": [
+      "check"
+     ],
+     "who": "self",
+     "when": "before",
+     "of": [
+      "insight.scripture-breaker"
+     ]
+    }
+   ]
+  },
+  "insight.seal-breaker": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Seal-Breaker",
+     "op": "advantage",
+     "rolls": [
+      "check"
+     ],
+     "who": "self",
+     "when": "before",
+     "of": [
+      "insight.seal-breaker"
+     ]
+    }
+   ]
+  },
+  "insight.siege-magma-adept": {
+   "block": "object_damage",
+   "on": "upgrade",
+   "aspect": "tianxia.aspect.magma",
+   "once_per_turn": true,
+   "needs_condition": "condition:typed.state.siege_magma_strong",
+   "label": "Siege-Magma Adept",
+   "keeps_compiling": true,
+   "add_pb": true,
+   "also": [
+    {
+     "block": "object_damage",
+     "on": "upgrade",
+     "aspect": "tianxia.aspect.magma",
+     "once_per_turn": true,
+     "needs_condition": "condition:typed.state.siege_magma_double",
+     "label": "Siege-Magma Adept",
+     "keeps_compiling": true,
+     "double": true,
+     "needs_any": [
+      "unattended",
+      "structure"
+     ]
+    },
+    {
+     "block": "object_damage",
+     "on": "upgrade",
+     "aspect": "tianxia.aspect.magma",
+     "once_per_turn": true,
+     "needs_condition": "condition:typed.state.siege_magma_soft",
+     "label": "Siege-Magma Adept",
+     "keeps_compiling": true,
+     "ignore_threshold": true,
+     "ignore_resistance": true
+    }
+   ]
+  },
+  "insight.vessel-body-scripture": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Hold the Mandate",
+     "op": "succeed",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "concentration": "imbuement",
+     "limit": "fight",
+     "then": {
+      "always": [
+       {
+        "type": "hp_cost",
+        "applies_to": "self",
+        "formula": "pb_x_cl",
+        "untested": true
+       },
+       {
+        "type": "state",
+        "name": "hold_the_mandate",
+        "label": "The Mandate holds until the end of your next turn",
+        "applies_to": "self",
+        "duration": "until_end_of_your_next_turn",
+        "on_expire": [
+         {
+          "type": "lose_concentration",
+          "applies_to": "self"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "insight.water-walking-immortal": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "walk_on_liquids"
+    }
+   ]
+  },
+  "insight.wind-line-archer": {
+   "block": "attack_mode_removal",
+   "keeps_compiling": true,
+   "remove": [
+    "DISADVANTAGE:long_range"
+   ],
+   "ranged": true,
+   "path_near": {
+    "area": "air current",
+    "feet": 0
+   }
+  },
+  "tianxia.subpath.qi.spear_meridian_cultivator.feature.nine_gate_exploitation": {
+   "block": "aura",
+   "keeps_compiling": true,
+   "radius_ft": 60,
+   "while": "not hidden",
+   "name": "Gate Pressure",
+   "inside": [
+    {
+     "id": "gate_pressure_4",
+     "who": "hostile",
+     "is": "marked 4 meridian gate",
+     "name": "Gate Pressure: no Cultivation Points regained",
+     "rule": {
+      "no_cp_regain": true
+     }
+    }
+   ],
+   "also": [
+    {
+     "block": "aura",
+     "radius_ft": 300,
+     "name": "Gate Pressure",
+     "inside": [
+      {
+       "id": "gate_pressure_2",
+       "who": "hostile",
+       "is": "marked 2 meridian gate",
+       "name": "Gate Pressure: its first technique each turn costs 1 more",
+       "rule": {
+        "cost_plus": {
+         "amount": 1,
+         "only": "first_each_turn"
+        }
+       }
+      },
+      {
+       "id": "gate_pressure_3",
+       "who": "hostile",
+       "is": "marked 3 meridian gate",
+       "name": "Gate Pressure: -1d4 on its first save each turn against your spear",
+       "rule": {
+        "rolls": [
+         {
+          "roll": "save",
+          "amount": "-1d4",
+          "once_per_turn": "gate_pressure",
+          "scope": {
+           "source": [
+            "tianxia.subpath.qi.spear_meridian_cultivator",
+            "tianxia.talent.spear",
+            "SPEAR_BASE",
+            "TAL_SPEAR",
+            "#conducted_spear",
+            "#conducted_thrown_spear",
+            "#conducted_domain_armament"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING",
+        "FORCE",
+        "FIRE",
+        "COLD",
+        "ACID",
+        "LIGHTNING",
+        "THUNDER",
+        "POISON",
+        "NECROTIC",
+        "RADIANT",
+        "PSYCHIC"
+       ],
+       "attack_kinds": [
+        "weapon"
+       ],
+       "where": {
+        "with": [
+         "spear"
+        ],
+        "subject": "marked 5 meridian gate"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.subpath.qi.spirit_bow_cultivator.feature.spirit_bow": {
+   "block": "natural_weapon",
+   "keeps_compiling": true,
+   "name": "Spirit Bow",
+   "damage": "1d8",
+   "damage_types": [
+    "FORCE",
+    "PIERCING"
+   ],
+   "made": {
+    "state": "projected_bow",
+    "family": "bow",
+    "reach_ft": 5,
+    "range_ft": 120,
+    "long_range_ft": 480,
+    "properties": "Two-Handed"
+   },
+   "also": [
+    {
+     "block": "made_weapon",
+     "own": "bow",
+     "ability": "key",
+     "while": "empowered_bow",
+     "name": "Empowered"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.spirit_bow_cultivator.feature.seeking_arrow": {
+   "block": "attack_mode_removal",
+   "keeps_compiling": true,
+   "remove": [
+    "DISADVANTAGE:long_range"
+   ],
+   "while": "far_seeking"
+  },
+  "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.brace_the_heavens": {
+   "block": "attack_mode_removal",
+   "keeps_compiling": true,
+   "remove": [
+    "DISADVANTAGE:long_range"
+   ],
+   "while": "braced_firing_position",
+   "ranged": true
+  },
+  "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.fortress_piercing_shot": {
+   "block": "attack_mode_removal",
+   "keeps_compiling": true,
+   "remove": [
+    "DISADVANTAGE:weather"
+   ],
+   "while": "braced_firing_position",
+   "ranged": true
+  },
+  "tianxia.subpath.qi.tribulation_vessel.feature.walking_tribulation": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Heaven Strikes Twice",
+     "rolls": [
+      "save"
+     ],
+     "who": "enemy",
+     "op": "reroll",
+     "of": [
+      "tianxia.subpath.qi.tribulation_vessel.feature.tribulation_release"
+     ],
+     "self": "walking_tribulation",
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.tea_sage_cultivator.feature.precision_infusions": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Spearpoint Red Tea: +1 to the attack roll",
+     "rolls": [
+      "attack"
+     ],
+     "who": "team",
+     "roller": [
+      "tea_red",
+      "acting"
+     ],
+     "range_ft": 1000,
+     "op": "bonus",
+     "bonus": [
+      1
+     ],
+     "limit": "turn",
+     "once_group": "spearpoint"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.tea_sage_cultivator.feature.corrective_pour": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Corrective Pour: Turn the Bitter Current",
+     "rolls": [
+      "save"
+     ],
+     "who": "team",
+     "range_ft": 30,
+     "see": true,
+     "reaction": true,
+     "limit": "target_turn",
+     "op": "advantage",
+     "other": "not cl above 1",
+     "costs": [
+      {
+       "infusion_cup": 1
+      },
+      {
+       "qi": 2
+      }
+     ]
+    },
+    {
+     "name": "Corrective Pour: Turn the Bitter Current",
+     "rolls": [
+      "save"
+     ],
+     "who": "team",
+     "range_ft": 30,
+     "see": true,
+     "reaction": true,
+     "limit": "target_turn",
+     "op": "reroll",
+     "other": "cl above 1",
+     "costs": [
+      {
+       "infusion_cup": 1
+      },
+      {
+       "qi": 2
+      }
+     ]
+    },
+    {
+     "name": "Corrective Pour: Turn the Bitter Current",
+     "rolls": [
+      "save"
+     ],
+     "who": "team",
+     "range_ft": 30,
+     "see": true,
+     "reaction": true,
+     "limit": "round",
+     "op": "advantage",
+     "other": "not cl above 1",
+     "while": "one_cup_beneath_heaven",
+     "costs": [
+      {}
+     ]
+    },
+    {
+     "name": "Corrective Pour: Turn the Bitter Current",
+     "rolls": [
+      "save"
+     ],
+     "who": "team",
+     "range_ft": 30,
+     "see": true,
+     "reaction": true,
+     "limit": "round",
+     "op": "reroll",
+     "other": "cl above 1",
+     "while": "one_cup_beneath_heaven",
+     "costs": [
+      {}
+     ]
+    }
+   ]
+  },
+  "tianxia.subpath.qi.void_touched_cultivator.feature.law_of_nonexistence": {
+   "passive_traits": [
+    {
+     "kind": "crosses_creatures",
+     "self": "law_of_nonexistence"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.sigil_scribe.feature.living_sigil": {
+   "block": "trap_rules",
+   "kind": "sigil",
+   "limit": 3,
+   "while": "array_awakening"
+  },
+  "tianxia.subpath.qi.storm_soul_cultivator.feature.lightning_reflexes": {
+   "block": "initiative",
+   "where": null,
+   "keeps_compiling": true
+  },
+  "tianxia.subpath.qi.samsara_wheel_cultivator.feature.echoes_of_former_lives": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Forgotten Scholar",
+     "rolls": [
+      "check"
+     ],
+     "skills": [
+      "Cultivation Check",
+      "Arcana",
+      "History",
+      "Investigation",
+      "Nature",
+      "Religion"
+     ],
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       40,
+       1,
+       4
+      ]
+     ],
+     "limit": "turn",
+     "while": "mantle_scholar"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.venomous_poison_cultivator.feature.poisoned_meridian_scripture": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Muddled Meridian",
+     "rolls": [
+      "check"
+     ],
+     "skills": [
+      "cultivation check"
+     ],
+     "who": "enemy",
+     "roller": [
+      "affliction_muddled"
+     ],
+     "range_ft": 1000,
+     "op": "disadvantage",
+     "limit": "target_turn"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.venomous_poison_cultivator.feature.venomous_incarnation": {
+   "passive_traits": [
+    {
+     "kind": "crosses_creatures",
+     "self": "venomous_incarnation"
+    }
+   ]
+  },
+  "tianxia.subpath.qi.venomous_poison_cultivator.feature.myriad_venom_sovereign": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "POISON"
+     ],
+     "immunity_as_resistance": true
+    }
+   ]
+  },
+  "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#fragrant_mirage": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Fragrant Mirage",
+     "rolls": [
+      "check"
+     ],
+     "skills": [
+      "Stealth"
+     ],
+     "who": "self",
+     "self": [
+      "fragrant_mirage",
+      "obscured"
+     ],
+     "op": "advantage"
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "TAL_FLOWING_RIVER_THE_RIVER_THAT_RETURNS_THE_BLADE_BEFORE_IT_IS_DRAWN": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "The River That Returns the Blade",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "abilities": [
+      "STR",
+      "DEX",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained"
+     ],
+     "op": "succeed",
+     "reaction": true,
+     "limit": "fight",
+     "once_group": "river_returns_the_blade",
+     "costs": [
+      {
+       "focus": 1
+      }
+     ],
+     "then": {
+      "always": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "hostile",
+        "range_ft": 30,
+        "choice_name": "The River That Returns the Blade",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 14,
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "distance_ft": 30,
+          "direction": "away",
+          "applies_to": "target"
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.talent.gravity.weight_arts#falling_hammer": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "safe_fall",
+     "distance_ft": 30,
+     "first": true
+    }
+   ]
+  },
+  "TAL_THE_HIDDEN_EYE_EXPEDITED_CUNNING": {
+   "block": "initiative",
+   "where": "hidden"
+  },
+  "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#walking_dream_sentinel": {
+   "block": "condition_immunity",
+   "conditions": [
+    "cursed_sleep",
+    "dream_sleep"
+   ]
+  },
+  "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#assault_analysis": {
+   "block": "attack_ability",
+   "abilities": [
+    "INT",
+    "WIS"
+   ],
+   "weapon": [
+    "finesse",
+    "ranged"
+   ],
+   "mark": "Analyzed"
+  },
+  "TAL_ILLUSION_MISDIRECTION_RESPONSES": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Misdirection: Wrong Angle",
+     "rolls": [
+      "check"
+     ],
+     "who": "enemy",
+     "range_ft": 60,
+     "op": "disadvantage",
+     "self": "not misdirected",
+     "spend_mark": "False Premise",
+     "then": {
+      "always": [
+       {
+        "type": "state",
+        "name": "misdirected",
+        "label": "A Misdirection Response used",
+        "applies_to": "self",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.talent.iron_fist.iron_fist_flurry_sequence_focus": {
+   "block": "follow_up_attack",
+   "name": "Iron Fist Flurry",
+   "with": "unarmed",
+   "after": "unarmed",
+   "ability_damage": true,
+   "focus": true,
+   "count": 2
+  },
+  "tianxia.talent.iron_fist.rooting_stance_bonus_action_0_cp_until_start_of_next_turn": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Rooting Stance",
+     "rolls": [
+      "save"
+     ],
+     "abilities": [
+      "STR",
+      "DEX"
+     ],
+     "against": [
+      "prone",
+      "forced_movement"
+     ],
+     "op": "advantage",
+     "while": "rooting_stance"
+    }
+   ]
+  },
+  "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop": {
+   "block": "reaction_economy",
+   "keeps_compiling": true,
+   "grant": "free",
+   "covers": {
+    "punchline": true
+   },
+   "while_state": "too_proud_to_stop",
+   "name": "Too Proud to Stop"
+  },
+  "tianxia.talent.karma.court_of_cause_and_effect_karma_domain": {
+   "block": "reaction_economy",
+   "keeps_compiling": true,
+   "name": "Court of Cause and Effect",
+   "grant": "free",
+   "covers": {
+    "features": [
+     "TAL_KARMA_RECORD_THE_DEED"
+    ]
+   },
+   "while_state": "karma_court"
+  },
+  "tianxia.talent.life.vital_court_field_life_domain": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Vital Court Field: undead falter",
+     "rolls": [
+      "save"
+     ],
+     "who": "enemy",
+     "when": "before",
+     "op": "disadvantage",
+     "of": [
+      "LIFE_BASE_VITALITY_REBUKE",
+      "LIFE_BASE_PURIFY_THE_PULSE"
+     ],
+     "roller": [
+      "kind undead",
+      "inside vital court field"
+     ],
+     "while": "vital_court"
+    }
+   ]
+  },
+  "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#current_beyond_the_skin": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10,
+     "while": "holds 1 thunder_charge"
+    }
+   ]
   }
  }
 }

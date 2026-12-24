@@ -183,8 +183,6 @@ class Table:
                         scene.actor["data"].update(trial="offered", offer=offer)
                         scene.keep()
                     return self._show(party_id, busy=False)
-                if kind == "sleep" and scene.actor["data"].get("dao"):
-                    self._dream(party_id, scene, model)
                 if kind == "fight" and not (text := self._board(scene, text)):
                     return self._show(party_id, busy=False)
                 mercy = dropped = None
@@ -192,9 +190,11 @@ class Table:
                     mercy = scene.actor["data"].pop("mercy", None)
                     dropped = None if "ring" in scene.actor["data"] else scene.party["data"].pop("fight", None)  # in the ring they wait
                 free = kind == "you" and not ordeal(scene.actor) and not scene.actor["data"].get("dying")
-                said, meant = text, kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene)))
+                said, meant = text, kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and pace.sleeps(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene)))
                 if meant:
                     kind, text = meant
+                if kind == "sleep" and scene.actor["data"].get("dao"):
+                    self._dream(party_id, scene, model)
                 if kind not in ("open", "you", "ask"):
                     with world.saving():
                         if meant:
@@ -240,7 +240,7 @@ class Table:
                         errand = kind in ("you", "errand") and scene.actor["data"].get("errand")
                         settled = tried.SETTLED if tried else ["TIME", "REST", "GO", "FIGHT"] if leap else SETTLED.get(kind, [])
                         scene.party["data"]["scene"] = pace.left(scene, kind, beat, bool(leap), comes)
-                        scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "asked": asked, "stumbles": trial.failed(rolls), "errand": bool(errand), "mercy": mercy,
+                        scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "next": beat.get("next", player_id), "asked": asked, "stumbles": trial.failed(rolls), "errand": bool(errand), "mercy": mercy,
                                                               "settled": settled + (["TIME", "REST"] if errand else []) + (["COIN"] if great.busy(scene) or errand and standing.pays(errand) else []) + (["HEAL"] if used else [])}
                     scene.keep()
                     self._playing(party_id)
@@ -271,7 +271,7 @@ class Table:
         """Four things to do next under the last passage. The player has each one as soon as it is written."""
         world = self.world
         owed = world.thing(party_id)["data"]["unrecorded"]
-        scene = gm.Scene(world, party_id, owed["who"])
+        scene = gm.Scene(world, party_id, owed["next"])
         one, offered = scene.actor, []
         tried = ordeal(one)
         if one["state"] == "dead" or one["data"].get("dying") or tried and not tried.lost(one, owed["stumbles"]) and tried.last(one):
@@ -283,11 +283,11 @@ class Table:
                 offered[:] = choices
                 pulls = {row[0].lower(): row[1] for row in choices if row[0] != "CHOICE"}  # which of them the Dao offers, and which its shadow
                 with world.saving():
-                    world.db.execute("UPDATE line SET data=? WHERE id=?", (json.dumps({"who": owed["who"], "choices": [row[1] for row in choices], **pulls}), owed["line"]))
+                    world.db.execute("UPDATE line SET data=? WHERE id=?", (json.dumps({"who": one["id"], "choices": [row[1] for row in choices], **pulls}), owed["line"]))
                 self._show(party_id, offered=len(offered))
 
         four, shape = dao.four(one, not (tried or owed["errand"] or great.busy(scene)))
-        question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + ("\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER if pace.rung(scene) else "")
+        question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + ("\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER if pace.rung(scene) else "\n" + pace.ANSWERS.format(name=one["name"]) if one["id"] != owed["who"] else "")
         show(models.ask(model, scene.system(), [*self._told(owed), question], show, heat=0.5, shape=shape) + "\n")
 
     def _record(self, party_id: int, model: dict) -> None:
@@ -415,9 +415,9 @@ class Table:
         def sound(passage: str) -> str:
             return roots.right(one, self.world.notes(one["id"], "fact", 8), passage, self._judge)
 
-        talk = []
+        talk, others = [], "" if kind == "ask" else "".join(pace.OTHERS.format(other=other["name"]) for other in pace.others(scene))
         while True:
-            last = order() + gm.PLAINLY * (kind != "ask")
+            last = order() + others + gm.PLAINLY * (kind != "ask")
             asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + last
             talk = [*talk, f"({rolls[0]['text']})\n\n{last}"] if talk else [asked]  # it has to see its own CHECK answered, or it wants to write it once more and loses the thread
             shape = gm.answer(scene) if kind == "ask" else gm.ARRIVED if kind == "open" else gm.TOLD if kind != "you" or rolls or blows else gm.TOLD_OR_CHECK
@@ -429,7 +429,7 @@ class Table:
                         tried.then(scene, rolls) if tried else standing.then(scene, rolls) if kind == "you" else "")
                 if then:
                     told = passage + "\n\n" + (f"{leap['head']}\n\n" if leap and leap["head"] else "")
-                    passage = told + sound(gm.split(models.ask(model, scene.system(), [*talk, passage, then], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0])
+                    passage = told + sound(gm.split(models.ask(model, scene.system(), [*talk, passage, then + others], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0])
                 return asked, passage, called, rolls, leap
             call = next((row for row in called if row[0] == "CHECK"), None)
             if rolls or blows or not call:

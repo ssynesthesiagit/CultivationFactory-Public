@@ -151,6 +151,8 @@ def has_tag(obj: Any, tag: str) -> bool:
     """A word an ability's text names: "wooden", "stone", "structure", "unattended", "barrier", ...."""
     component = getattr(obj, "component", None) or {}
     tag = tag.lower()
+    if tag == "object":
+        return True
     if tag == "unattended":
         return bool(obj.unattended)
     if tag == "wooden":

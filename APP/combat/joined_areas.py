@@ -4,6 +4,8 @@
                                      joined by a line. "enclosed <area>" (event_filters) is a creature the lines close in;
                                      the event "line_crossed" is a creature stepping over one ("line": one of its ends is
                                      an area of this name).
+  zone field "parts": 3              the area is divided into three by three parts; a creature stepping from one part into another
+                                     is a "line_crossed" too ("line": a name of the area).
   zone field "closed_in": "<area>"   this area is the ground those lines close in: it changes with them and ends when they are broken.
   zone field "facets": {"name": "Shape", "count": 1, "of": [{"label", "inside", "triggers", "difficult", "visual"}, ...]}
                                      what its maker chooses for this one area; a chosen label is also one of the area's
@@ -87,11 +89,35 @@ def _closes(joined: dict[str, list[Any]], at: Any) -> bool:
     return False
 
 
+def part_at(zone: Any, at: Any) -> tuple[int, int] | None:
+    """Which part of a divided area a square is in: the column and the row."""
+    if not any((cell.x, cell.y) == (at.x, at.y) for cell in zone.affected_cells):
+        return None
+    return tuple(_band(zone, axis, getattr(at, axis)) for axis in "xy")
+
+
+def _band(zone: Any, axis: str, value: int) -> int:
+    every, parts = [getattr(cell, axis) for cell in zone.affected_cells], zone.trigger_profile["parts"]
+    return (value - min(every)) * parts // (max(every) - min(every) + 1)
+
+
+def part_centres(zone: Any) -> list[Any]:
+    """The middle square of each part of a divided area."""
+    squares: dict[Any, list[Any]] = {}
+    for cell in zone.affected_cells:
+        squares.setdefault(tuple(_band(zone, axis, getattr(cell, axis)) for axis in "xy"), []).append(cell)
+    return [sorted(cells, key=lambda cell: (cell.x, cell.y))[len(cells) // 2] for _, cells in sorted(squares.items())]
+
+
 def stepped(engine: Any, mover: Any, start: Any, end: Any) -> None:
     """One step of a creature: it crosses a line when it comes onto it, or over it from one side to the other."""
     from .typed_reactions import on_event
     from .zones import ground_names, typed_zones
 
+    for zone in [zone for zone in typed_zones(engine) if zone.trigger_profile.get("parts")]:
+        was, now = part_at(zone, start), part_at(zone, end)
+        if was and now and was != now:
+            on_event(engine, {"kind": "line_crossed", "actor": mover, "subject": mover, "line_owner": zone.owner_id, "line": sorted(ground_names(zone))})
     owners = {zone.owner_id: zone.trigger_profile["name"] for zone in typed_zones(engine) if zone.trigger_profile.get("joins")}
     for owner_id, name in owners.items():
         owner = engine.state.actors[owner_id]

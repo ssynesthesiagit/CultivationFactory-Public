@@ -3,7 +3,7 @@ from combat.canonical import canonical_sha256
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
-from tests.h1_support import ROOT, sheet
+from tests.h1_support import ROOT, finish_direct_setup, sheet
 from tests.persistence_support import replays
 
 A, D, F = 'actor:factory.h24-attacker', 'actor:factory.h24-defender', 'actor:factory.h24-foe'
@@ -26,15 +26,6 @@ def capture(tmp_path):
     events = [e.model_dump(mode='json') for e in loaded.engine.events]
     return steps, events
 
-
-
-def finish_direct_setup(engine):
-    """Direct-engine fixtures must finish new initiative tasks before ordinary play."""
-    from combat.gate2_runtime_models import ActionIntent
-    if engine.state.setup_tasks:
-        candidate = engine.legal_candidates()[0]
-        engine.execute_intent(ActionIntent(intent_id='test:initiative-setup', decision_id=candidate.decision_id,
-            candidate_id=candidate.candidate_id, state_version=candidate.state_version, actor_id=candidate.actor_id))
 
 
 def table_fight(tmp_path, talents=(), *, primary='Qi', prepare=None, foes=1, ally=False, enemy_out_of_range=False):

@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 
 # Qwen 4 sometimes copies old text out of a long prompt. This makes ten words in a row that were already there less and less likely.
 QWEN = {"chat_template_kwargs": {"enable_thinking": False}, "dry_multiplier": 0.8, "dry_allowed_length": 10, "dry_penalty_last_n": 16384,
-        "logit_bias": [[" user", False]]}  # with this word it now and then begins to think aloud in the middle of a passage
+        "logit_bias": [[" user", False], [248069, False]]}  # with this word, or the mark that ends its thinking, it now and then begins to think aloud in the middle of a passage
 
 DEFAULTS = [
     {"id": "inkling", "name": "Inkling", "about": "Local, on Tabik", "url": "http://127.0.0.1:11447/v1", "model": "inkling-dm",

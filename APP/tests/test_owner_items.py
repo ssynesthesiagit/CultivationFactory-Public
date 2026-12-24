@@ -89,6 +89,16 @@ def test_given_weapons_and_armour_fight(tmp_path):
     assert view["match_id"]
 
 
+def test_bought_and_given_consumables_are_uses_of_one_button():
+    talisman = O.pick_listed("consumable", "Firebolt Talisman")
+    sheet = {**SHEET, "equipment": [{"starting_kit": {"items": [], "resolved_treasure_purchases": {"wondrous": [], "consumables": [talisman]}}}]}
+    fighter = compile_character(sheet, actor_id="actor:factory.t", owner_items=[{"kind": "consumable", "name": talisman["name"], "record": talisman}])
+    uses = next(row for row in fighter["actor_template"]["resources"] if row["resource_id"] == "resource:item.firebolt_talisman")
+    assert uses["maximum"] == uses["initial"] == 2 * talisman["batch_quantity"]
+    button = next(row for row in fighter["action_catalog"] if row["display_name"] == "Firebolt Talisman")
+    assert [list(cost) for cost in button["costs"]] == [["resource:item.firebolt_talisman", 1]]
+
+
 def test_custom_items_can_be_made_or_imported_and_given(tmp_path):
     """Owner 2026-09-24: an open library of wondrous items an AI GM can write and the owner imports."""
     library = O.CustomItemLibrary(tmp_path / "custom_items")

@@ -186,7 +186,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.chains.drag_the_mountain_gate": {
    "text_sha256": "55d0b22b9c3ae23eb5bea7c2b91f575be30f3e6515e6325d61404aeb86beffb7",

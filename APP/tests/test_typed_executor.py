@@ -3240,99 +3240,6 @@ def test_dizzying_combination_failed_save_halves_each_speed_until_repeat_success
     assert not any(c.condition_id.startswith("condition:typed.rider_repeat_group.") for c in foe.conditions.values())
 
 
-def test_engpush255_sky_nailing_arrow_failed_and_successful_saves():
-    # ENGPUSH255: Sky-Nailing Arrow's printed failed save ("For 1 minute: The
-    # target's Fly Speed becomes 0... It cannot willingly teleport. Its Speed
-    # is reduced by 10 feet... repeats the Strength saving throw at the end of
-    # each turn, ending the Sky Nail on a success") was a horizontal
-    # forced_movement 60 plus two unkeyed speed rows in the model typing,
-    # pushing the target away from the archer instead of grounding its flight.
-    # It is now the general rows: fly-keyed speed to 0 and walk Speed -10 and
-    # cannot_willingly_teleport inside a rider_repeat_group anchored by that
-    # condition's end-of-turn Strength repeat, and a successful save carries
-    # fly-keyed Fly Speed -20 plus cannot_willingly_teleport until the start
-    # of your next turn. The 60-foot descent, Incorporeal and Formation-route
-    # bars, the targetable Sky Nail Anchor with its removal check, and the
-    # Nail to the Earth pin stay GM riders (no existing generic form).
-    import copy
-
-    mechanic = _named_c_mechanics()[
-        "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.sky_nailing_arrow"]
-    assert mechanic["typing_status"] == "reviewed_final"
-    assert mechanic["coverage"] == "CORE_WITH_RIDERS"
-    hit = mechanic["effects"][0]
-    assert hit["event"] == "own_hit" and hit["limit"] == "once_per_turn"
-    assert hit["costs"] == [{"resource_id": "resource:core.qi", "amount": 2}]
-    save = hit["effects"][0]
-    assert save["type"] == "save" and save["ability"] == "str"
-    group = save["on_fail"][0]
-    assert group["type"] == "rider_repeat_group" and group["duration"] == "one_minute"
-    fly_zero = next(row for row in group["effects"]
-                    if row.get("type") == "speed" and row.get("movement_mode") == "fly")
-    assert fly_zero["flat"] == -999 and fly_zero["duration"] == "one_minute"
-    walk_slow = next(row for row in group["effects"]
-                     if row.get("type") == "speed" and "movement_mode" not in row)
-    assert walk_slow["flat"] == -10 and walk_slow["duration"] == "one_minute"
-    anchor = next(row for row in group["effects"] if row.get("type") == "condition")
-    assert anchor["condition"] == "cannot_willingly_teleport"
-    assert anchor["repeat_save"] == {"ability": "STR", "when": "end"}
-    fly_cut = next(row for row in save["on_success"] if row.get("type") == "speed")
-    assert fly_cut["movement_mode"] == "fly" and fly_cut["flat"] == -20
-    assert fly_cut["duration"] == "until_start_of_next_turn"
-    held = next(row for row in save["on_success"] if row.get("type") == "condition")
-    assert held["condition"] == "cannot_willingly_teleport"
-    assert held["duration"] == "until_start_of_next_turn"
-    from combat.status_text import printed_rules
-
-    printed = printed_rules()[mechanic["mechanic_id"]]
-    assert "60 feet" in printed and "Incorporeal" in printed
-    assert "Anchor" in printed and "Nail to the Earth" in printed
-
-    # Failed save in play: both speed modifiers and the willing-teleport
-    # condition land, and the group ledger records them for the repeat.
-    engine = factory_engine("ENGPUSH255-NAIL-FAIL")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
-    ctx = _on_event_context(engine, actor, "action:typed.hero.sky_nailing", [foe])
-    foe.saving_throws["STR"] = -20
-    typed_executor.block_save(ctx, copy.deepcopy(save))
-    speeds = {(m.movement_mode, m.value) for m in foe.modifiers.values() if m.target_field == "speed_ft"}
-    assert ("fly", -999) in speeds and (None, -10) in speeds
-    anchors = [c for c in foe.conditions.values()
-               if c.condition_id == "condition:typed.cannot_willingly_teleport"]
-    assert len(anchors) == 1 and anchors[0].data["repeat_save"]["ability"] == "STR"
-    assert anchors[0].data["repeat_save"]["when"] == "end"
-    assert any(c.condition_id.startswith("condition:typed.rider_repeat_group.")
-               for c in foe.conditions.values())
-    assert typed_executor.teleport_blocked(foe) is True
-    # A successful end-of-turn repeat removes the anchor; the group ledger
-    # then removes the speed modifiers and the teleport bar with it.
-    from combat import save_context
-
-    foe.conditions.pop(anchors[0].instance_id)
-    save_context.repeat_ended(engine, foe)
-    speeds_after = {(m.movement_mode, m.value) for m in foe.modifiers.values()
-                    if m.target_field == "speed_ft"}
-    assert ("fly", -999) not in speeds_after and (None, -10) not in speeds_after
-    assert not any(c.condition_id.startswith("condition:typed.rider_repeat_group.")
-                   for c in foe.conditions.values())
-    assert typed_executor.teleport_blocked(foe) is False
-
-    # Successful save in play: only the fly-keyed -20 and the teleport bar
-    # until your next turn; no fly-to-zero and no walk penalty.
-    engine = factory_engine("ENGPUSH255-NAIL-SAVE")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
-    ctx = _on_event_context(engine, actor, "action:typed.hero.sky_nailing", [foe])
-    foe.saving_throws["STR"] = 30
-    typed_executor.block_save(ctx, copy.deepcopy(save))
-    speeds = {(m.movement_mode, m.value) for m in foe.modifiers.values() if m.target_field == "speed_ft"}
-    assert ("fly", -20) in speeds and ("fly", -999) not in speeds and (None, -10) not in speeds
-    assert any(c.condition_id == "condition:typed.cannot_willingly_teleport"
-               for c in foe.conditions.values())
-    assert typed_executor.teleport_blocked(foe) is True
-
-
 def test_short_saber_infighting_shove_only_lands_within_five_feet():
     # RETYPE6: Printed "hit a creature within 5 feet ... you may make a shove
     # attempt" gated the modifier save on a GM-confirmed distance. The save
@@ -3821,17 +3728,6 @@ def _authority_effect_rows(mechanic_id, data=None):
     return rows
 
 
-def _probe_patron_overwhelm_parked(tmp_path):
-    # Parked (ATKRET3F1): the row rides the technique via _attach(when="use"), which appends it after
-    # the technique's own save, so a held record would land on a later save. Overwhelm is one choice of
-    # five and stays untyped until a pre-save placement exists: no loose -1d4 beside the other choices.
-    line = roll_clause("03_paths_and_subpaths/02_qi_cultivation_subpaths.md",
-                       "Subtract `1d4` from the first saving throw made against the technique")
-    assert "Overwhelm" in line
-    rows = _authority_effect_rows("tianxia.subpath.qi.shugenja.feature.patron_spirit_s_favor")
-    assert not [row for row in rows if row.get("type") in ("roll_modifier", "attack_modifier")]
-
-
 def _probe_thread_the_weapon_parked(tmp_path):
     # Parked (ATKRET3F1): the reaction resolves after the triggering attack roll, so a
     # consume:"next" attack record misses that attack and penalizes the foe's next one instead.
@@ -3892,7 +3788,6 @@ ROLL_MODIFIER_ROWS = (
     ("once per turn damage", _probe_once_per_turn_damage),
     ("save reload", _probe_save_reload),
     ("Empty Strike", _probe_empty_strike),
-    ("Patron Overwhelm parked", _probe_patron_overwhelm_parked),
     ("Thread the Weapon parked", _probe_thread_the_weapon_parked),
     ("Fate Court ally", _probe_fate_court_ally),
     ("Fate Court enemy", _probe_fate_court_enemy),

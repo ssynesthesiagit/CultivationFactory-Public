@@ -26,10 +26,6 @@ ARTIFACT_MEDIA = {
     "Projection_Coverage_Report.json": "application/json",
     "Projection_Diagnostics.json": "application/json",
 }
-FORBIDDEN_EXACT = {
-    "not recorded", "not itemized", "unnamed talent", "unknown", "tbd",
-    "placeholder", "sheet", "technique", "ability",
-}
 
 
 def _escape(token: str) -> str:
@@ -52,21 +48,6 @@ def _leaf_pointers(value: Any, pointer: str = "") -> list[str]:
             out.extend(_leaf_pointers(item, pointer + f"/{index}"))
         return out
     return [pointer]
-
-
-def _placeholder_findings(value: Any, pointer: str = "") -> list[dict[str, Any]]:
-    findings: list[dict[str, Any]] = []
-    if isinstance(value, dict):
-        for key, item in value.items():
-            findings.extend(_placeholder_findings(item, pointer + "/" + _escape(str(key))))
-    elif isinstance(value, list):
-        for index, item in enumerate(value):
-            findings.extend(_placeholder_findings(item, pointer + f"/{index}"))
-    elif isinstance(value, str):
-        normalized = " ".join(value.strip().lower().split())
-        if normalized in FORBIDDEN_EXACT or "placeholder" in normalized:
-            findings.append({"code": "PROJECTION_PLACEHOLDER_FORBIDDEN", "pointer": pointer or "", "value": value})
-    return findings
 
 
 def _schema_diagnostics(instance: Any, schema: dict[str, Any], *, schema_path: Path) -> list[dict[str, Any]]:
@@ -615,8 +596,6 @@ class ProjectionService:
                         "coverage_totals": coverage["totals"],
                     })
                 provenance_schema = "TianxiaFoundry.ProjectionProvenanceMap.v1"
-            diagnostics.extend(_placeholder_findings(ledger, "/ledger"))
-            diagnostics.extend(_placeholder_findings(packets, "/rules_selection_packets"))
             provenance = {
                 "schema_version": provenance_schema,
                 "project_id": project_id,

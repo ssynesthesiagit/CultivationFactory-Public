@@ -11,7 +11,7 @@ grant covers the whole footprint outright, and a voxel several grants cover
 keeps the cheapest cost.
 """
 from .motion import passage
-from .movement_passage import passable
+from .movement_passage import free_through, passable
 from .movement_routes import route_permission
 
 
@@ -29,7 +29,7 @@ def grants(engine, mover, occupant, *, preview=False):
     """
     out = []
     if passable(engine, mover, occupant):
-        out.append(('difficult', None))
+        out.append(('free' if free_through(engine, mover, occupant) else 'difficult', None))
     for reply in (named_through(engine, mover, occupant), through(engine, mover, occupant),
                   passage(engine, mover, occupant), route_permission(engine, mover, occupant)):
         if reply is not None:

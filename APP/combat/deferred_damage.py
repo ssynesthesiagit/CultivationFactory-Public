@@ -7,9 +7,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from .typed_executor import CONDITION_PREFIX, active
+from .typed_executor import CONDITION_PREFIX, active, effect_expiry
 
 CONDITION = CONDITION_PREFIX + "deferred_damage"
+RESERVED = CONDITION_PREFIX + "held_harm_reserved"
 
 
 def _waiting(actor: Any) -> list[Any]:
@@ -31,7 +32,27 @@ def capacity(engine: Any, actor: Any) -> tuple[str | None, int]:
     size = sum(row["per_cl"] * row["cl"] for row in rows if "per_cl" in row)
     for row in rows:
         size *= row.get("times", 1)
-    return base["feature_id"], size
+    return base["feature_id"], size - sum(row.data["amount"] for row in actor.conditions.values() if row.condition_id == RESERVED)
+
+
+def reservable(engine: Any, actor: Any, effects: list[dict[str, Any]], numbers: dict[str, Any]) -> bool:
+    """Whether the empty part of its store is as large as what an answer sets aside."""
+    asked = [effect for effect in effects if effect.get("type") == "reserve_held_harm"]
+    if not asked:
+        return True
+    keeper, size = capacity(engine, actor)
+    return keeper is not None and size - held(actor, keeper) >= sum(_reserve(effect, numbers) for effect in asked)
+
+
+def _reserve(effect: dict[str, Any], numbers: dict[str, Any]) -> int:
+    return effect.get("flat", 0) + effect.get("per_pb", 0) * int(numbers["pb"])
+
+
+def reserve(ctx: Any, effect: dict[str, Any]) -> None:
+    """Set aside part of the user's empty store until the end of its next turn."""
+    amount = _reserve(effect, ctx.numbers)
+    ctx.engine._apply_condition(ctx.actor, RESERVED, ctx.source, ctx.actor.entity_id, expires_on=effect_expiry(ctx, {"duration": "until_end_of_your_next_turn"}, ctx.actor, condition=True),
+                                data={"amount": amount, "label": f"{amount} of its Held Harm set aside"}, unavoidable=True)
 
 
 def store(engine: Any, target: Any, pending: int, source_id: str, source_actor_id: str) -> int:

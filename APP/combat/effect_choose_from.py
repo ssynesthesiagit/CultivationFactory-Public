@@ -183,6 +183,12 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
         return not bears_mark(subject, actor.entity_id, effect["mark"]) or all(idle(engine, actor, subject, row) for row in effect["effects"])
     if kind == "choose_effects":
         return effect.get("options") == [] and not effect.get("options_from")
+    if kind == "deliver":
+        from .effect_kinds import deliverable
+        return not deliverable(engine, actor, effect)
+    if kind == "spring_trap":
+        from .traps import reaching
+        return not reaching(engine, actor, subject, effect)
     if kind == "choose_system":
         return not _choices(engine, subject, effect)
     if kind == "strip_temp_hp":
@@ -192,6 +198,9 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
     if kind == "suppress_area" and effect.get("pick_within_ft"):
         from .area_safety import raised_near
         return not raised_near(engine, actor, effect["pick_within_ft"], effect.get("of", "wall"))
+    if kind == "handle_item":
+        from .carry import handling
+        return not handling(engine, actor if effect.get("applies_to") == "self" else subject, effect)
     if kind == "suppress_item":
         from .item_uses import carried_properties
         return not any("members" not in prop for item in carried_properties(engine, subject) for prop in item["properties"])
@@ -218,7 +227,9 @@ def offered_when_it_does_something(engine: Any, actor: Any, candidate: Any, acti
     if not rows:
         return None
     paid = {resource for resource, _ in action.costs}
-    subjects = [engine.state.actors[t] for t in candidate.target_ids or () if t in engine.state.actors] or [actor]
+    subjects = [engine.state.actors[t] for t in candidate.target_ids or () if t in engine.state.actors]
+    if not subjects:  # an area is offered while it can change something for anyone in the fight
+        subjects = [other for other in engine.state.actors.values() if other.active] if candidate.area is not None else [actor]
     return False if all(row.get("resource_id") not in paid and all(idle(engine, actor, subject, row) for subject in subjects)
                         for row in rows) else None
 

@@ -181,6 +181,7 @@
   },
   "tianxia.talent.iron_fist.bell_tower_body_guard_realm_evolution": {
    "block": "defense",
+   "keeps_compiling": true,
    "defenses": [
     {
      "kind": "reduction",
@@ -195,6 +196,25 @@
      "requires": [
       "martial_focus",
       "no_heavy_armor"
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Bell-Tower Body",
+       "rolls": [
+        "save"
+       ],
+       "against": [
+        "prone"
+       ],
+       "op": "advantage",
+       "self": "focused"
+      }
      ]
     }
    ]
@@ -309,6 +329,207 @@
       "POISON"
      ],
      "immune_below_source_cl": true
+    }
+   ],
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "condition_immunity",
+     "conditions": [
+      "poisoned"
+     ],
+     "source_below_cl": true
+    },
+    {
+     "block": "mark_caps",
+     "grows": {
+      "frost venom stage": [
+       [
+        1,
+        {
+         "speed_delta": -5
+        }
+       ],
+       [
+        2,
+        {
+         "speed_delta": -5
+        }
+       ],
+       [
+        3,
+        {
+         "speed_delta": -5
+        }
+       ]
+      ],
+      "blood venom stage": [
+       [
+        1,
+        {
+         "rule": {
+          "healing_minus_source_pb": 1
+         }
+        }
+       ],
+       [
+        2,
+        {
+         "rule": {
+          "healing_minus_source_pb": 2
+         }
+        }
+       ],
+       [
+        3,
+        {
+         "rule": {
+          "healing_minus_source_pb": 3
+         }
+        }
+       ]
+      ],
+      "mind venom stage": [
+       [
+        1,
+        {
+         "rule": {
+          "save_bonus": {
+           "bonus": -1,
+           "against": [
+            "concentration"
+           ]
+          }
+         }
+        }
+       ],
+       [
+        2,
+        {
+         "rule": {
+          "save_bonus": {
+           "bonus": -2,
+           "against": [
+            "concentration"
+           ]
+          }
+         }
+        }
+       ],
+       [
+        3,
+        {
+         "rule": {
+          "save_bonus": {
+           "bonus": -3,
+           "against": [
+            "concentration"
+           ]
+          }
+         }
+        }
+       ]
+      ],
+      "spirit venom stage": [
+       [
+        1,
+        {
+         "rule": {
+          "suppress_hide_invisibility_against_source": true
+         }
+        }
+       ],
+       [
+        2,
+        {
+         "rule": {
+          "cost_plus": {
+           "amount": 1,
+           "named": [
+            "possession",
+            "possess",
+            "incorporeal",
+            "spirit projection",
+            "soul projection"
+           ]
+          }
+         }
+        }
+       ]
+      ],
+      "bone venom stage": [
+       [
+        2,
+        {
+         "ac": -1,
+         "ac_least": 10
+        }
+       ],
+       [
+        3,
+        {
+         "ac": -2,
+         "ac_least": 10
+        }
+       ]
+      ],
+      "dream venom stage": [
+       [
+        1,
+        {
+         "rule": {
+          "save_bonus": {
+           "bonus": -1,
+           "against": [
+            "dream",
+            "illusion",
+            "charmed",
+            "frightened",
+            "sleep",
+            "unconscious"
+           ]
+          }
+         }
+        }
+       ],
+       [
+        2,
+        {
+         "rule": {
+          "save_bonus": {
+           "bonus": -2,
+           "against": [
+            "dream",
+            "illusion",
+            "charmed",
+            "frightened",
+            "sleep",
+            "unconscious"
+           ]
+          }
+         }
+        }
+       ],
+       [
+        3,
+        {
+         "rule": {
+          "save_bonus": {
+           "bonus": -3,
+           "against": [
+            "dream",
+            "illusion",
+            "charmed",
+            "frightened",
+            "sleep",
+            "unconscious"
+           ]
+          }
+         }
+        }
+       ]
+      ]
+     }
     }
    ]
   },

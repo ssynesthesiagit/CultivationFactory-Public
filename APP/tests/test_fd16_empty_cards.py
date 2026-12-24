@@ -13,9 +13,8 @@ buttons their own words. This test keeps the hole closed:
 * every compiled button in the table's own card inventory must resolve a body;
 * a body made only of the shared "This button picks: X." filler is not a body;
 
-The inventory compiles one synthetic character that owns every typed record (the same authoring tool the
-lane used: tools/empty_card_inventory.py): the authoritative full sheet. Every guard in this file reads
-that one compile. The compile takes minutes, so this file is marked slow.
+The inventory (tools/empty_card_inventory.py) compiles synthetic characters that together own every typed
+record, a few hundred records each. Every guard in this file reads that one inventory.
 """
 from __future__ import annotations
 
@@ -29,7 +28,6 @@ from combat.action_text import _outcome
 from tools.empty_card_inventory import inventory
 
 
-# The one full-sheet compile below takes minutes; this file runs nightly only.
 pytestmark = pytest.mark.slow
 
 
@@ -60,11 +58,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture(scope="module")
 def full_cards() -> list[dict]:
-    """The one authoritative sheet: a single synthetic character owning every typed record, compiled once.
-
-    Every guard in this file reads this one compile. If the sheet cannot compile, the inventory raises
-    and the tests fail instead of checking a partial inventory.
-    """
+    """The cards of every typed record. A record that cannot compile raises here and fails the tests."""
     return inventory()
 
 

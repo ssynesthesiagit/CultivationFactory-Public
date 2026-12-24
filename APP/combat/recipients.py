@@ -88,8 +88,9 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
     if action.parameters.get('target_mark_count'):
         from .mark_limits import count
         mark, number = action.parameters['typed']['target_requires_mark'], action.parameters['target_mark_count']
-        if count(engine, actor, target, mark) < number:
-            return reject('TARGET_CONDITION', f'The target must bear {number} of your {mark}s.')
+        marks = [mark] if isinstance(mark, str) else mark
+        if sum(count(engine, actor, target, one) for one in marks) < number:
+            return reject('TARGET_CONDITION', f'The target must bear {number} of your {" or ".join(marks)}s.')
     if action.parameters.get('target_requires_state'):
         from .event_filters import _in_state
         if not _in_state(engine, actor, target, action.parameters['target_requires_state']):

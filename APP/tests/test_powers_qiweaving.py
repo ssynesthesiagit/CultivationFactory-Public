@@ -46,13 +46,12 @@ def test_false_premise_loop():
         act(f, "Plant False Premise", FOE, save)
         assert has(f, FOE, "mark.false_premise") == (save < 10)
         assert not has(f, FOE, "reaction_denied")
-        before = qi(f)
+        before, feet = qi(f), f.foe.movement_remaining_ft
         events = act(f, "Unarmed Strike", target, 15, 3, 4, 4, who=FOE)
         assert modes(events) == [mode], (option, ids, target, save)
         assert has(f, FOE, "false_premise") == keeps and before - qi(f) == price, (option, ids)
         assert has(f, FOE, "reaction_denied") == (option == 1)
-        slowed = [m for m in f.e.state.actors[FOE].modifiers if "MISDIRECTION" in m]
-        assert bool(slowed) == (option in (2, 3))
+        assert feet - f.foe.movement_remaining_ft == (15 if option == 2 else 0)
         if option == 3:
             assert modes(act(f, "Unarmed Strike", FOE, 9, 3, 4, 4, who=ALLY)) == ["ADVANTAGE"]
 

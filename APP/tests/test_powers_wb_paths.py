@@ -52,7 +52,7 @@ def test_an_only_techniques_rider_skips_plain_weapon_hits():
     f.me_uses("Three Foundation Mantras: Mantra of Flame"); f.me_hits()
     assert "FIRE" not in kinds(f)
     f.me.resources["resource:named.calamity_charge"] = 3
-    script(f.e, [1]); f.me_uses("Tribulation Release")
+    script(f.e, [1]); f.me_uses("Tribulation Release: Dexterity save")
     assert "FIRE" in kinds(f)
 
 

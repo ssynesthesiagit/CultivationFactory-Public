@@ -187,14 +187,13 @@ def test_only_a_fight_that_can_still_be_finished_blocks_deletion(fresh_db, saved
         (match / "MatchLock.json").write_text(json.dumps(docs["MatchLock.json"]))
     preserved = capture_preserved(fresh_db)
     request(fresh_db)
-    result = ProjectDeletionQueue(fresh_db).process_at_startup()[0]
-    assert result["status"] == ("deleted" if complete else "failed")
+    queue = ProjectDeletionQueue(fresh_db)
+    assert [done["status"] for done in queue.process_at_startup()] == (["deleted"] if complete else [])
+    assert [card["deletion_status"] for card in queue.hidden_cards()] == ([] if complete else ["queued"])  # it goes through after the fight
     assert project_matches(fresh_db, {PID})[PID] == [("scratch-fight", complete)]
     for relative, digest in preserved[1].items():
         if relative.startswith("Combat/"):
             assert hashlib.sha256((fresh_db.settings.data_dir / relative).read_bytes()).hexdigest() == digest
-    if not complete:
-        assert "Finish" in failure_reason(fresh_db)
 
 
 def test_hidden_card_api_and_undo_no_duplicate_archive(fresh_db, monkeypatch, persisted_bindings):

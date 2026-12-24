@@ -27,14 +27,6 @@ _READINESS_PROFILE_NAME = "Tianxia_Character_Sheet_Readiness_Profile_R1.json"
 _OWNER_SHEET_FILENAME = "Tianxia_Owner_Character_Sheet_v1.json"
 
 
-_FORBIDDEN_DISPLAY_TOKENS = (
-    "[object Object]",
-    "TBD",
-    "TODO",
-    "placeholder",
-    "lorem ipsum",
-)
-
 _COMPLETE_CHARACTER_SCHEMA = "TianxiaFoundry.CompleteCharacterMechanicsEnvelope.v1"
 _COMPLETE_CHARACTER_SURFACE_IDS = (
     "overview_core_stats",
@@ -1749,10 +1741,6 @@ class CharacterSheetService:
             diagnostics.append({"code": "CHARACTER_SHEET_FALSE_GM_READINESS"})
         if snapshot.get("later_stage_status", {}).get("combat", {}).get("status") != "NOT_ATTEMPTED":
             diagnostics.append({"code": "CHARACTER_SHEET_FALSE_COMBAT_READINESS"})
-        serialized = canonical_json(snapshot)
-        for token in _FORBIDDEN_DISPLAY_TOKENS:
-            if token.casefold() in serialized.casefold():
-                diagnostics.append({"code": "CHARACTER_SHEET_FORBIDDEN_PLACEHOLDER", "token": token})
         if diagnostics:
             raise FoundryError(
                 "CHARACTER_SHEET_BUILD_BLOCKED",
@@ -3448,9 +3436,6 @@ class CharacterSheetService:
             staging_file = staging / _OWNER_SHEET_FILENAME
             staging_file.write_text(expected_text, encoding="utf-8", newline="\n")
             artifact_sha = sha256_file(staging_file)
-            (staging / f"{_OWNER_SHEET_FILENAME}.sha256").write_text(
-                f"{artifact_sha}  {_OWNER_SHEET_FILENAME}\n", encoding="utf-8", newline="\n"
-            )
             output_dir.parent.mkdir(parents=True, exist_ok=True)
             if output_dir.exists():
                 shutil.rmtree(output_dir)

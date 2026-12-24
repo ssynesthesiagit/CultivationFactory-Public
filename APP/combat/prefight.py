@@ -72,11 +72,10 @@ def options(actions: list[Any], actor_id: str) -> list[dict[str, Any]]:
         presentation = {"variant": action.variant.model_dump(mode="json")} if action.variant is not None else {}
         if parameters.get("player_only") or parameters.get("inert"):
             continue  # a free choice toggle, or an ability combat runs nothing for
-        place = parameters.get("before_fight") and typed.get("zone_spec")  # a rite too long for a fight may ready the ground around its user
-        if action.target_kind not in ("SELF", "ALLY", "ALLY_OR_SELF") or not place and (typed.get("area") or typed.get("zone_spec")):
+        rite = parameters.get("before_fight")  # too long for a fight: it may ready the ground around its user, or bind a foe beforehand
+        if action.target_kind not in ("SELF", "ALLY", "ALLY_OR_SELF") or not rite and (typed.get("area") or typed.get("zone_spec")):
             continue
-        harmful = _HARMFUL - {"zone"} if place else _HARMFUL
-        if not _long(typed.get("duration")) or any(effect.get("type") in harmful for effect in _walk(typed.get("effects"))):
+        if not _long(typed.get("duration")) or not rite and any(effect.get("type") in _HARMFUL for effect in _walk(typed.get("effects"))):
             continue
         # Before a fight the time an action takes is nothing: a quicker way to the same buff (Rapid Meld) is not a second choice.
         does = (typed.get("effects"), typed.get("duration"))
@@ -89,7 +88,7 @@ def options(actions: list[Any], actor_id: str) -> list[dict[str, Any]]:
                     "description": _description(action, typed, parameters), "gives": _gives(typed.get("effects"))})
         # Keep legal player choices; equipment changes and combat-disabling
         # forms require a deliberate choice rather than an automatic buff.
-        if any(e.get('type') in {'drop_item', 'take_weapon', 'pickup_item', 'recover_weapon', 'equipment_grip'}
+        if any(e.get('type') in {'drop_item', 'take_weapon', 'pickup_item', 'recover_weapon', 'equipment_grip', 'handle_item'}
                or (e.get('type') == 'condition' and str(e.get('condition', '')).split('.')[-1]
                    in {'disarmed', 'unconscious', 'incapacitated'})
                or (e.get('state') and rules()['conditions'].get(f"state.{e['state']}", {}).get('no_attacks'))

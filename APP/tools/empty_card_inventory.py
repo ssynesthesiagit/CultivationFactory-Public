@@ -17,7 +17,7 @@ that is the command which reproduces the shipped before/after table, while --out
 lists what is still empty today.
 
 Read-only: it compiles in memory and never writes a fight, character or service
-file. It is an authoring tool, not a test (a full compile takes minutes).
+file. It is an authoring tool, not a test (a full inventory takes about 40 s).
 """
 from __future__ import annotations
 
@@ -229,12 +229,22 @@ def _kind(row: dict) -> str:
     return "action"
 
 
-def inventory(*, listed_only: bool = True) -> list[dict]:
+def inventory(*, listed_only: bool = True, owned: int = 240) -> list[dict]:
+    """The cards of characters that own ``owned`` records each, until every record has been owned once."""
     mechanics = _mechanics()
-    by_name, literals = _source_lines()
-    bundle = compile_character(_sheet(list(mechanics), mechanics),
-                               actor_id="actor:factory.card-inventory")
+    sources = _source_lines()
     rows: dict[str, dict] = {}
+    ids = list(mechanics)
+    for at in range(0, len(ids), owned):
+        _add_cards(rows, compile_character(_sheet(ids[at:at + owned], mechanics), actor_id="actor:factory.card-inventory"), sources, listed_only)
+    order = {"escape action": 0, "action": 1, "granted action": 2, "reaction": 3,
+             "free choice": 4, "setting/toggle": 5, "basic action": 6}
+    return sorted(rows.values(), key=lambda row: (order.get(row["kind"], 9), row["body_origin"] != "none",
+                                                  row["name"].casefold(), row["id"]))
+
+
+def _add_cards(rows: dict[str, dict], bundle: dict, sources: tuple, listed_only: bool) -> None:
+    by_name, literals = sources
     owned_ids = frozenset(str(key).split(".", 2)[-1] for key in
                           [row.get("source_definition_id") for row in bundle.get("action_catalog") or []])
     for row in bundle.get("action_catalog") or []:
@@ -259,10 +269,6 @@ def inventory(*, listed_only: bool = True) -> list[dict]:
             "typed_source": typed.get("source") or "",
             "effects": ",".join(str(effect.get("type")) for effect in typed.get("effects") or []),
         }
-    order = {"escape action": 0, "action": 1, "granted action": 2, "reaction": 3,
-             "free choice": 4, "setting/toggle": 5, "basic action": 6}
-    return sorted(rows.values(), key=lambda row: (order.get(row["kind"], 9), row["body_origin"] != "none",
-                                                  row["name"].casefold(), row["id"]))
 
 
 def _card_text(enabled: bool) -> None:

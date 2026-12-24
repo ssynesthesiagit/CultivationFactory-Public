@@ -35,9 +35,9 @@ NEUTRAL = "neutral"        # grey: a note for play, not a change to the creature
 # The three kinds of rule field, because "Advantage" means opposite things depending on who rolls.
 # Being set is itself the loss: no actions, Speed 0, no Reactions, halved healing and so on.
 # combat/effect_endings.py keeps its own list of the same names.
-_SELF_LOSS = ("speed_zero", "speed_halved", "no_actions", "no_reactions", "no_dash", "no_teleport", "teleport_save", "flight_disabled", "no_cp_regain",
+_SELF_LOSS = ("speed_zero", "speed_halved", "no_actions", "no_reactions", "no_dash", "no_teleport", "no_summoning", "teleport_save", "flight_disabled", "no_cp_regain",
               "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "blind_to_source", "loses_senses", "no_advantage_against_source",
-              "no_cp_reactions", "cant_hear", "no_save_advantage", "no_disengage", "held_to_nearest_foe", "bars_named", "bars_system", "no_harm_to", "no_crossing", "mistakes", "healing_halved", "healing_to_half")
+              "no_cp_reactions", "temp_hp_halved", "cant_hear", "no_save_advantage", "no_disengage", "held_to_nearest_foe", "bars_named", "bars_system", "immunity_lost", "no_draw", "no_incorporeal", "calls_within_ft", "no_harm_to", "weapon_damage_halved", "structures_bare", "no_crossing", "mistakes", "healing_halved", "healing_to_half")
 # Modes on the bearer's own rolls: Disadvantage (or an automatic failure) costs it, Advantage helps it.
 _SELF_MODE = ("attacks_have", "ranged_attacks_have", "attacks_others_have", "save_mode", "check_mode", "save_against",
               "check_against", "concentration_mode", "death_save_mode")

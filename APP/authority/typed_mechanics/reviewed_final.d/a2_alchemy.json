@@ -49,15 +49,13 @@
    "automation_coverage": "FULL"
   },
   "insight.medicine-saint": {
-   "text_sha256": "1ad1a268150f0603f7bbd792baf8aa8015a4276c344ca3019f94fa6d1d5333d4",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -69,8 +67,87 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "1ad1a268150f0603f7bbd792baf8aa8015a4276c344ca3019f94fa6d1d5333d4",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.alchemy.healing_pill_common_bonus_action"
+     ],
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "CON"
+        ]
+       },
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "of": [
+      "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#pill_of_restoration"
+     ],
+     "set": {
+      "activation": {
+       "economy": "bonus_action"
+      }
+     },
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "CON"
+        ]
+       },
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "of": [
+      "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill",
+      "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#calming_heart_pill",
+      "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#qi_infusion_pill",
+      "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#stamina_boiling_pill"
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "CON"
+        ]
+       },
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    }
+   ]
   }
  }
 }

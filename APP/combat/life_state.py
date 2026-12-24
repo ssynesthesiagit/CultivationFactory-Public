@@ -253,6 +253,9 @@ def _rise(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
 def zero_hp(engine: Any, target: Any, source_id: str, intent: Any) -> str | None:
     stable = any(rule.get("stable") for rule in typed_executor.condition_rules(target))  # an effect on it keeps it stable
+    if any(rule.get("fights_at_zero") for rule in typed_executor.condition_rules(target)):
+        _set_record(target, 0, 0)
+        return "CONSCIOUS"
     if not stable and not wants_dying(engine, target):
         return None
     _set_record(target, 0, 0)
@@ -264,6 +267,10 @@ def zero_hp(engine: Any, target: Any, source_id: str, intent: Any) -> str | None
 def fall_unconscious(engine: Any, target: Any, source_id: str) -> None:
     """End a conscious-at-zero window without discarding accrued damage failures."""
     if not target.active or target.life_state != "CONSCIOUS" or target.current_hp > 0 or is_dead(target):
+        return
+    if not wants_dying(engine, target):
+        engine._defeat(target, source_id, final=True)
+        engine._check_victory()
         return
     if not any(c.condition_id == UNCONSCIOUS for c in target.conditions.values()):
         engine._apply_condition(target, UNCONSCIOUS, source_id, target.entity_id, expires_on="UNTIL_REMOVED",
@@ -376,10 +383,10 @@ def _cp_pool(actor: Any) -> str | None:
     return next((pool for pool in typed_executor.CP_POOLS if pool in actor.resources), None)
 
 
-def _linger(engine: Any, target: Any, source_id: str, *, window: int, label: str, seal: bool = False, lamp: bool = False) -> None:
+def _linger(engine: Any, target: Any, source_id: str, *, window: int, label: str, seal: bool = False, lamp: bool = False, returns: bool = False) -> None:
     round_now, slot_now = _now(engine)
     engine._apply_condition(target, SOUL, source_id, target.entity_id, expires_on="UNTIL_REMOVED",
-                            data={"round": round_now, "slot": slot_now, "window": window, "seal": seal, "lamp": lamp, "label": label})
+                            data={"round": round_now, "slot": slot_now, "window": window, "seal": seal, "lamp": lamp, "returns": returns, "label": label})
     note(engine, source_id, target, f"{target.display_name} is dead; {label}")
 
 
@@ -492,6 +499,19 @@ def _lamp(engine: Any, target: Any, cause: str, source_id: str) -> bool:
 
 
 @handler
+def _returns(engine: Any, target: Any, cause: str, source_id: str) -> bool:
+    """A state's rule ``returns_from_death``: its bearer comes back with 1 Hit Point when its next turn comes, and the state is spent."""
+    held = next(((iid, c) for iid, c in target.conditions.items() if ((c.data or {}).get("rule") or {}).get("returns_from_death")), None)
+    if held is None:
+        return False
+    del target.conditions[held[0]]
+    turns = engine.state.initiative_order
+    ahead = (turns.index(target.entity_id) - _now(engine)[1]) % len(turns) or len(turns)
+    _linger(engine, target, held[1].source_definition_id, window=(ahead - 0.5) / len(turns), returns=True, label="it returns to life at the start of its next turn")
+    return True
+
+
+@handler
 def _teammate(engine: Any, target: Any, cause: str, source_id: str) -> bool:
     farthest = max((reach(engine, other) for other in returners(engine, target)), default=0)
     if farthest <= 0:
@@ -501,7 +521,9 @@ def _teammate(engine: Any, target: Any, cause: str, source_id: str) -> bool:
 
 
 def _end_of_window(engine: Any, dead: Any, condition: Any) -> None:
-    """The window is closed: a lamp gets its Constitution save, everything else is final."""
+    """The window is closed: a lamp gets its Constitution save, a promised return comes, everything else is final."""
+    if condition.data.get("returns") and _revive(engine, dead, 1, condition.source_definition_id, exhaustion=0):
+        return
     if condition.data.get("lamp"):
         for iid, held in list(dead.conditions.items()):
             if held is condition:
@@ -531,7 +553,7 @@ def _prune(engine: Any) -> None:
         condition = soul_of(dead)
         if condition is None or not dead.active:
             continue
-        if rounds_since(engine, condition) > float(condition.data.get("window") or 0) or (not condition.data.get("lamp") and not can_return(engine, dead, condition)):
+        if rounds_since(engine, condition) > float(condition.data.get("window") or 0) or (not condition.data.get("lamp") and not condition.data.get("returns") and not can_return(engine, dead, condition)):
             _end_of_window(engine, dead, condition)
 
 
@@ -554,7 +576,7 @@ def heal_to(engine: Any, target: Any, amount: int, source_id: str, actor_id: str
     if target.current_hp > before:
         from . import typed_reactions
 
-        typed_reactions.on_creature_event(engine, target, "healed", by=engine.state.actors.get(actor_id), source_id=source_id)
+        typed_reactions.on_creature_event(engine, target, "healed", by=engine.state.actors.get(actor_id), source_id=source_id, rose=not before)
     restored = _healing_event(engine, target, amount, source_id, actor_id, before)
     if restored == 0:
         note(engine, source_id, target, f"{target.display_name} regains no Hit Points.")
@@ -1118,19 +1140,32 @@ def soul_seal(ctx: Any, eff: dict[str, Any]) -> None:
 
 def death_save_now(ctx: Any, eff: dict[str, Any]) -> None:
     """Quiet Burial: "let one dying creature within reach immediately make a death saving throw with Advantage". ``result``:
-    "failure": it fails one without a roll; "erase": its latest failure is ignored."""
+    "failure": it fails one without a roll; "erase": its latest failure is ignored; "success": the save it just failed succeeds instead. ``plain``: without the Advantage."""
     for subject in typed_executor._default_subject(ctx, eff, harmful=False):
         if subject is not None and eff.get("result"):
             if eff["result"] == "failure":
                 add_failed_death_save(ctx.engine, subject, ctx.source)
+            elif eff["result"] == "success":
+                _pass_failed_save(ctx.engine, subject, ctx.source)
             else:
                 erase_failed_death_save(ctx.engine, subject, ctx.source, ctx.actor.entity_id)
             continue
         if subject is None or subject.life_state != "DYING" or is_dead(subject):
             continue
-        ctx.engine._apply_condition(subject, MODE, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
-                                    data={"rule": {"death_save_mode": {"mode": "ADVANTAGE", "first": True}}, "label": "Advantage on the next death saving throw"})
+        if not eff.get("plain"):
+            ctx.engine._apply_condition(subject, MODE, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
+                                        data={"rule": {"death_save_mode": {"mode": "ADVANTAGE", "first": True}}, "label": "Advantage on the next death saving throw"})
         death_save(ctx.engine, subject, ctx.source)
+
+
+def _pass_failed_save(engine: Any, actor: Any, source: str) -> None:
+    natural = next(event.payload["actor"]["natural_result"] for event in reversed(engine.events)
+                   if event.event_type == "CHECK_ROLLED" and event.actor_id == actor.entity_id and event.payload.get("skill") == "Death Saving Throw")
+    record = _record(actor)
+    _set_record(actor, record["ok"] + 1, record["bad"] - (2 if natural == 1 else 1))
+    note(engine, source, actor, f"{actor.display_name}'s failed death saving throw is a success instead ({record['ok'] + 1}/{SUCCESSES}).")
+    if record["ok"] + 1 >= SUCCESSES:
+        stabilize(engine, actor, source)
 
 
 def reduce_to_zero(ctx: Any, eff: dict[str, Any]) -> None:

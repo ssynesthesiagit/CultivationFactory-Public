@@ -302,7 +302,8 @@ export const CONDITION_READINGS = {
     "Disadvantage on Perception checks."
   ],
   "formation_spirit_locked": [
-    "It can't teleport, and can't be teleported or summoned."
+    "It can't teleport, and can't be teleported or summoned.",
+    "It can't summon anything."
   ],
   "formation_weak_con": [
     "Disadvantage on Constitution saving throws."

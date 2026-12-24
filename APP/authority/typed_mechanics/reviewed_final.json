@@ -772,7 +772,16 @@
     "economy": "reaction",
     "trigger": "A creature within reach misses you with a melee attack",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "missed",
+      "melee_only": true,
+      "where": {
+       "by_within_ft": "reach"
+      }
+     }
+    ]
    },
    "header_economy": true,
    "cost": [
@@ -798,12 +807,20 @@
      "attack_kind": "unarmed",
      "count": 1,
      "strike_with": "unarmed",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:71",
      "on_hit": [
       {
        "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:71"
+       "weapon_damage": true
+      },
+      {
+       "type": "choose_effects",
+       "name": "One Form talent",
+       "count": 1,
+       "options": [],
+       "free": true,
+       "allow_decline": true,
+       "group": "Form",
+       "aspect": "tianxia.aspect.iron_fist"
       }
      ],
      "on_miss": []
@@ -816,7 +833,7 @@
    "structure_source": "model_v2",
    "text_sha256": "4befc8650499cb6d6738d78a47f18656dff89c84f5e8af48c10c053be2d82ceb",
    "reviewed_by": "Codex 2026-09-29; RIDERRET17 2026-12-10: iron_bell_on_hit retyped to the Bell-Ringing Body Shot on_event declaration (cause counter_palm)",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

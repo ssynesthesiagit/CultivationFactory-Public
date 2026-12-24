@@ -6243,9 +6243,9 @@ def treasure_next_step(request: Any, envelope: Any, committed: Any) -> str | Non
         if not armor.get("done") and enhancement_options(armor["chassis_id"], armor["material_id"], armor_info["grade"], chosen):
             return f"treasure_armor_enhancement:{len(chosen) + 1}"
     plan = treasure_plan(context["target_cl"], context["background_id"], context["path_id"])
-    for key, kind, options in (("wondrous", "treasure_wondrous", wondrous_options), ("consumables", "treasure_consumable", consumable_options)):
+    for key, kind, options, other in (("wondrous", "treasure_wondrous", wondrous_options, "consumables"), ("consumables", "treasure_consumable", consumable_options, "wondrous")):
         bought = list(context[key].get("ids") or [])
-        if not context[key].get("done") and options(plan, bought):
+        if not context[key].get("done") and options(plan, bought, context[other].get("ids") or []):
             return f"{kind}:{len(bought) + 1}"
     return None
 
@@ -6389,7 +6389,7 @@ def build_treasure_consumable_menu(request, envelope, committed=None, *, step_id
     bought = list(context["consumables"].get("ids") or [])
     candidates = [
         _Candidate((row["consumable_id"],), f"{row['grade']} {row['family']}: {row['name']} x{row['batch_quantity']} {row['batch_unit']}"[:MAX_CUE_LENGTH])
-        for row in _best_first(consumable_options(plan, bought))
+        for row in _best_first(consumable_options(plan, bought, context["wondrous"].get("ids") or []))
     ]
     return _treasure_menu(request, envelope, committed, step_id, "treasure_consumable", candidates, ordinal=ordinal, page=page,
                           finish_cue="Buy no more consumables" if bought else None)

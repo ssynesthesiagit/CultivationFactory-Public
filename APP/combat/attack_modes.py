@@ -369,8 +369,13 @@ def owned_modes(engine, attacker, target, ranged):
     ``target`` (event_filters)."""
     from .event_filters import _in_state, _related
     from .roll_reasons import effect_name, source
+    from .typed_executor import condition_rule_instances
 
     rows = []
+    for held, rule in condition_rule_instances(attacker):  # {"state": "not crowded 5", "mode": "ADVANTAGE"}: its attacks on a creature in that state
+        if rule.get('attacks_against') and _in_state(engine, attacker, target, rule['attacks_against']['state']):
+            mode = rule['attacks_against']['mode']
+            rows.append((mode, '', source(engine, mode, effect=(held.data or {}).get('label') or '', owner=attacker)))
     for owner in engine.state.actors.values():
         for row in getattr(engine, 'typed_passive_rows', {}).get(owner.entity_id, ()):
             if (row.get('block') == MODE and owner.active and _related(engine, owner, attacker, row.get('by', 'self'))
@@ -384,17 +389,31 @@ def owned_modes(engine, attacker, target, ranged):
 
 BLOCK = 'attack_mode_removal'
 MODE = 'attack_mode'
+ABILITY = 'attack_ability'  # {"abilities", "weapon": words, "mark"}: those weapons may use one of these abilities instead
 
 
 def compile_removal(block, spec, row, numbers):
-    if block in (BLOCK, MODE, 'save_damage_scale') and numbers['cl'] >= spec.get('from_cl', 0):  # the last: typed_reactions._offer_save_damage_scale
+    if block in (BLOCK, MODE, ABILITY, 'save_damage_scale') and numbers['cl'] >= spec.get('from_cl', 0):  # the last: typed_reactions._offer_save_damage_scale
         return [{**row, **{key: value for key, value in spec.items() if key not in {'why', 'resource'}},
                  'keeps_compiling': True}]
 
 
+def other_ability(ctx, target):
+    """How much better the best ability an "attack_ability" row offers is than the one this weapon attack uses."""
+    from .ability_checks import ability_modifier
+    from .event_filters import suits
+    from .typed_executor import bears_mark
+
+    weapon = ctx.typed.get("weapon")
+    offered = [ability_modifier(ctx.actor, ability, engine=ctx.engine) for row in ctx.engine.typed_passive_rows.get(ctx.actor.entity_id, ())
+               if row.get("block") == ABILITY and weapon and suits(ctx.typed, set(row["weapon"]))
+               and bears_mark(target, ctx.actor.entity_id, row["mark"]) for ability in row["abilities"]]
+    return max(0, max(offered) - int(weapon["ability_modifier"])) if offered else 0
+
+
 def _live(engine, attacker, target, ranged):
     """The removal rows of both sides that hold for this attack."""
-    from .event_filters import _in_state
+    from .event_filters import _in_state, path_near
     from .typed_executor import active, bears_mark
     for owner, defensive in ((attacker, False), (target, True)):
         for row in getattr(engine, 'typed_passive_rows', {}).get(owner.entity_id, ()):
@@ -416,6 +435,8 @@ def _live(engine, attacker, target, ranged):
                 continue
             if row.get('self') and not _in_state(engine, owner, owner, row['self']):
                 continue
+            if row.get('path_near') and not path_near(engine, owner, attacker, target, row['path_near']):
+                continue
             if row.get('subject') and not _in_state(engine, owner, target, row['subject']):  # "against a target inside your ..."
                 continue
             if row.get('mark') and not bears_mark(attacker if defensive else target, owner.entity_id, row['mark']):
@@ -435,12 +456,16 @@ def used(engine, attacker, target, ranged, token):
 def owned_removals(engine, attacker, target, ranged, attack=None):
     from .typed_executor import condition_rule_instances
     tokens = [token for row in _live(engine, attacker, target, ranged) for token in row.get('remove') or ()]
+    if ((attack or ('', {}))[1] or {}).get('ignores_disadvantage'):  # this one attack says so itself
+        tokens.append('DISADVANTAGE')
     if target is not None and any(row.get('no_advantage_against_source') and held.source_actor_id == target.entity_id
                                   for held, row in condition_rule_instances(attacker)):
         tokens.append('ADVANTAGE')
     if target is not None and any(row.get('no_unseen_advantage') and held.source_actor_id in engine.state.actors
                                   and engine.state.actors[held.source_actor_id].team_id == target.team_id
                                   for held, row in condition_rule_instances(attacker)):
+        tokens.append('ADVANTAGE:unseen')
+    if target is not None and any(row.get('unseen_foes_gain_nothing') for _held, row in condition_rule_instances(target)):
         tokens.append('ADVANTAGE:unseen')
     return tokens or None
 

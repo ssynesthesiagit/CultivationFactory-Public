@@ -46,16 +46,18 @@ SCHOOL = " From now on they belong to a school, {name}: {about} Show who or what
 TAKES = """You read what a player says their character does and answer one question: which of these things does the character take on, buy or do by it? NOTHING if they only ask about it, look at it, think about it, steal it, or do something else.
 
 """ + "\n\n".join(f"The things: {things}\nWhat they do: {does}\nAnswer: {answer}" for things, does, answer in (
-    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I tell the clerk I'll count the lamps", "Count the lamps on Reed Street"),
-    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I ask what happened to the widow", "NOTHING"),
-    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I put the money down and take the vane", "Copper Weather Vane"),
-    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I sign for the night with the widow", "Sit with the widow until morning"),
-    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I walk to Reed Street to look at the lamps", "NOTHING"),
-    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I ask who bought the last weather vane", "NOTHING"),
-    ("Count the lamps on Reed Street; Sit with the widow until morning; Copper Weather Vane", "I slip the vane up my sleeve while nobody looks", "NOTHING"),
-    ("Count the lamps on Reed Street; Copper Weather Vane; The Lantern Races", "I go to the races", "The Lantern Races"),
-    ("Count the lamps on Reed Street; Copper Weather Vane; Sell Jade Comb; Sell Horn Lantern", "I sell the comb for whatever it brings", "Sell Jade Comb"),
-    ("Count the lamps on Reed Street; Copper Weather Vane; Sell Jade Comb; Sell Horn Lantern", "I ask what it would bring if I sold the lantern", "NOTHING")))
+    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I tell the clerk I'll count the lamps", "Count the lamps on Reed Street"),
+    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I ask what happened to the widow", "NOTHING"),
+    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I put the money down and take the vane", "Copper Weather Vane"),
+    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I sign for the night with the widow", "Sit with the widow until morning"),
+    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I look at the board and take the duty that brings the most", "Sit with the widow until morning"),
+    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I read what is on the duty board", "NOTHING"),
+    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I walk to Reed Street to look at the lamps", "NOTHING"),
+    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I ask who bought the last weather vane", "NOTHING"),
+    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I slip the vane up my sleeve while nobody looks", "NOTHING"),
+    ("Count the lamps on Reed Street (pays 3 merit); Copper Weather Vane (costs 12 merit); The Lantern Races", "I go to the races", "The Lantern Races"),
+    ("Count the lamps on Reed Street (pays 8 GT); Copper Weather Vane (costs 30 GT); Sell Jade Comb (brings 4 GT); Sell Horn Lantern (brings 6 GT)", "I sell the comb for whatever it brings", "Sell Jade Comb"),
+    ("Count the lamps on Reed Street (pays 8 GT); Copper Weather Vane (costs 30 GT); Sell Jade Comb (brings 4 GT); Sell Horn Lantern (brings 6 GT)", "I ask what it would bring if I sold the lantern", "NOTHING")))
 SELLS = re.compile(r"\b(?:sell|sold|trade|pawn|barter)", re.I)
 RECORDS = """{name} was in the middle of this: {title}. Only if {name} gave it up, ran off from it or betrayed it, one more line:
 LEFT | why"""
@@ -88,9 +90,9 @@ def opening(scene, at: int) -> dict:
 
 
 def home(scene) -> bool:
-    """Is the character in the town where such errands are given out?"""
+    """Is the character near enough to where such errands are given out? The land's town and the sect above it are one neighbourhood."""
     world = scene.world
-    return world.town(scene.place["id"]) == world.town(world.named(of(scene)["at"], "place")["id"])
+    return world.town(scene.place["id"]) in {world.town(world.named(place, "place")["id"]) for place in (of(scene)["at"], scene.land["start"])}
 
 
 def board(scene) -> list[dict]:
@@ -119,15 +121,16 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     kind = of(scene)
     if not kind or not home(scene) or scene.actor["data"].get("errand"):
         return None
-    every = {one["title"]: ("errand", f"{one['title']} {one['place']} duty job errand") for one in board(scene)}
+    every = {one["title"]: ("errand", f"{one['title']} {one['place']} duty job errand board", "pay" in kind and f"pays {_worth(kind, one)}") for one in board(scene)}
     if "unit" in kind:
-        every |= {one["name"]: ("buy", f"{one['name']} buy") for one in shelf(scene) if one["cost"] <= has(scene)}
-        every |= {f"Sell {item['name']}": ("sell", item["name"]) for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
+        every |= {one["name"]: ("buy", f"{one['name']} buy", f"costs {says(scene, one['cost'])}") for one in shelf(scene) if one["cost"] <= has(scene)}
+        every |= {f"Sell {item['name']}": ("sell", item["name"], f"brings {says(scene, _half(scene, item))}") for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
     every |= more
     said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and"}
-    if not (every := {one: (turn, names) for one, (turn, names) in every.items() if said & set(re.findall(r"\w+", names.lower()))}):
+    if not (every := {one: row for one, row in every.items() if said & set(re.findall(r"\w+", row[1].lower()))}):
         return None  # only what they have named can be meant
-    name = ask(TAKES, f"The things: {'; '.join(every)}\nWhat they do: {words}\nAnswer:", "root ::= " + " | ".join(json.dumps(one, ensure_ascii=False) for one in ("NOTHING", *every)))
+    things = "; ".join(f"{one} ({worth})" if worth else one for one, (_, _, worth) in every.items())
+    name = ask(TAKES, f"The things: {things}\nWhat they do: {words}\nAnswer:", "root ::= " + " | ".join(json.dumps(one, ensure_ascii=False) for one in ("NOTHING", *every)))
     return (every[name][0], name.removeprefix("Sell ")) if name in every else None
 
 
@@ -136,7 +139,7 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
 def take(scene, marks: list[dict], title: str) -> str:
     """Send the character off with somebody. Returns what the game master is told."""
     world, one, kind, every = scene.world, scene.actor, of(scene), _open(scene)
-    errand, town = every[title], world.town(scene.place["id"])
+    errand, town = every[title], world.town(world.named(kind["at"], "place")["id"])
     if errand["who"]:
         mate = world.named(errand["who"], "person")
     else:

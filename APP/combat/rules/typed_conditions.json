@@ -215,7 +215,7 @@
   "formation_unlit": {},
   "formation_dim": {"check_mode": {"Perception": "DISADVANTAGE"}},
   "formation_weak_con": {"save_mode": {"CON": "DISADVANTAGE"}},
-  "formation_spirit_locked": {"no_teleport": true},
+  "formation_spirit_locked": {"no_teleport": true, "no_summoning": true},
   "illusion_sovereign": {"effect_kind": "benefit"},
   "glamer_unending": {"effect_kind": "benefit"},
   "violence_word": {},

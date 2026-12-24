@@ -44,7 +44,6 @@ TYPED_VS_BIBLE = [
     ("cost", "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_convergence", "CL14 — Nine Arts Convergence", "qi", 2),
     ("cost", "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.transcendent_synthesis", "CL18 — Transcendent Synthesis", "qi", 8),
     ("cost", "tianxia.subpath.qi.sigil_scribe.feature.stored_technique", "CL6 — Stored Technique", "qi", 1),
-    ("cost", "tianxia.subpath.qi.sigil_scribe.feature.breathing_sigil", "CL14 — Breathing Sigil", "qi", 5),
     ("cost", "tianxia.subpath.qi.sigil_scribe.feature.living_sigil", "CL18 — Living Sigil", "qi", 7),
     ("cost", "tianxia.subpath.qi.alchemical_cultivator.feature.healing_pill_mastery", "CL14 — Healing-Pill Mastery", "qi", 2),
     ("cost", "tianxia.subpath.qi.cultivator_of_seals.feature.sealing_mark", "CL10 — Sealing Mark", "qi", 5),

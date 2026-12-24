@@ -921,7 +921,7 @@ class TabletopTokenRequest(StrictModel):
 class TabletopTokenGenerateRequest(StrictModel):
     """Make a portrait with the owner's local Anima Studio: their own words for the look, and an optional seed."""
 
-    look: str | None = Field(default=None, max_length=300)
+    look: str | None = Field(default=None, max_length=500)
     seed: int | None = Field(default=None, ge=0, le=2**31 - 1)
     framing: str = Field(default="portrait", pattern="^(portrait|upper|full)$")
 

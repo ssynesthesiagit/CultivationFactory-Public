@@ -27,7 +27,62 @@
    "automation_coverage": "RIDERS_ONLY"
   },
   "insight.standard-bearer-adept": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "limit": "once_per_round",
+     "once_group": "standard_bearer",
+     "by": "ally",
+     "actor": "standard_bearer",
+     "on": "enemy",
+     "self": "standard_press_the_opening|standard_marked_objective|standard_legion_unending|standard_coordinated_reflexes",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.momentum_mark",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "limit": "once_per_round",
+     "once_group": "standard_bearer",
+     "by": "ally",
+     "actor": "standard_bearer",
+     "walked_ft": 5,
+     "self": "standard_couriers_dash",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.momentum_mark",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "limit": "once_per_round",
+     "once_group": "standard_bearer",
+     "by": "enemy",
+     "on": "ally",
+     "subject": "standard_bearer",
+     "self": "standard_shieldbrothers|standard_ironclad_line|standard_fortifying_phalanx|standard_militant_will",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.momentum_mark",
+       "flat": 1
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -49,7 +104,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "d4ca51525b9a15960fdfbf95bbadd7f8321e38754d3965426f4c2983d12fda57",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -57,14 +112,24 @@
      ],
      "effects": [
       {
-       "type": "choose_willing",
-       "applies_to": "ally",
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "count": 1,
        "range_ft": 60,
+       "choice_name": "Standard Bearer Adept",
        "effects": [
         {
          "type": "temp_hp",
          "applies_to": "target",
          "formula": "pb"
+        },
+        {
+         "type": "state",
+         "name": "standard_bearer",
+         "label": "Standard bearer",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
         }
        ]
       }
@@ -73,7 +138,36 @@
    ]
   },
   "insight.voice-that-carries": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "voice_that_carries",
+       "label": "Voice That Carries",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "seen_shouts": [
+         "WARLEADER_BASE_FIERCE_SHOUT",
+         "tianxia.talent.warleader.call_attention_shout",
+         "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry",
+         "tianxia.talent.warleader.core_shouts_morale_miracles#recall_spirit",
+         "tianxia.talent.warleader.core_shouts_morale_miracles#thunder_banner_cry",
+         "tianxia.talent.warleader.focusing_cry_shout_expend_focus",
+         "tianxia.talent.warleader.frightful_roar_shout_expend_focus",
+         "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue",
+         "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rallying_speech",
+         "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rousing_claxon"
+        ]
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -95,7 +189,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "8c75f0dde79715b3473521235a981270ce2cd8e237785b4b64b113fcf377bb21",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -151,29 +245,53 @@
    ]
   },
   "insight.iron-captain": {
-   "text_sha256": "23fe5517f2371072325669546535004e6ae3fc6b67ddb92e0c8444b349c75e94",
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed_final"
-   },
-   "effects": [],
-   "options": [],
+   "effects": [
+    {
+     "type": "critical_becomes_normal"
+    }
+   ],
    "modifier": null,
-   "automation_coverage": "RIDERS_ONLY",
-   "range": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "A Commanded ally beside another Commanded ally is hit by a critical hit",
+    "requirement": null,
+    "source": "reviewed_final",
+    "trigger_reading": [
+     {
+      "kind": "ally_critical_hit",
+      "where": {
+       "within_ft": 30,
+       "subject": "in_line"
+      }
+     }
+    ]
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
    "area": null,
-   "use_limit": null,
-   "target": null,
-   "after": null,
-   "min_cp_cost": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "resource:named.momentum_mark",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": "once_per_scene",
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
-   }
+   },
+   "target": null,
+   "after": null,
+   "options": [],
+   "min_cp_cost": null,
+   "text_sha256": "23fe5517f2371072325669546535004e6ae3fc6b67ddb92e0c8444b349c75e94",
+   "automation_coverage": "FULL",
+   "free": true
   }
  }
 }

@@ -271,19 +271,21 @@ def printed_recipient_seal(effects, text, area, source_id=None, *, reviewed=Fals
 def seal_mechanic_areas(mechanic, text):
     """Authority build, last step: seal each harmful area of a mechanic against its FINAL rows.
 
-    The area of the mechanic and of each option is sealed from its own effects.
+    An option's area is sealed from the option's effects; the mechanic's from its own and those of the options without an area.
     Run after every rewrite (CL dice, option splits, repeat saves, owner edits): the seal's keys are
     content hashes of the rows, so a seal taken before a later rewrite no longer matches the row the
     compiler reads, and the scope silently falls back to the default (CL-scaled damage lost "all").
     A stale seal is removed when the area no longer has a harmful payload the print describes to seal.
     """
-    trees = [mechanic, *(mechanic.get("options") or [])]
-    for tree in trees:
+    options = mechanic.get("options") or []
+    shared = [row for option in options if not option.get("area") for row in option.get("effects") or []]
+    for tree in [mechanic, *options]:
         area = tree.get("area")
         if not isinstance(area, dict):
             continue
         area = {key: value for key, value in area.items() if key != "printed_recipient_seal"}
-        seal = printed_recipient_seal(tree.get("effects") or [], text or "", area, mechanic.get("mechanic_id"),
+        effects = [*(tree.get("effects") or []), *(shared if tree is mechanic else ())]
+        seal = printed_recipient_seal(effects, text or "", area, mechanic.get("mechanic_id"),
                                       reviewed=mechanic.get("typing_status") == "reviewed_final")
         tree["area"] = {**area, "printed_recipient_seal": seal} if seal is not None else area
 
@@ -424,10 +426,6 @@ def scoped_area(area, effects, text="", *, typed=None):
         # is read from the text supplied (compile-time rules text, or nothing).
         phrase = _harmful_recipient_phrase(effects, text or str(area.get("text") or ""), source_id)
         chosen = _unrestricted_choice(phrase)
-        # Sealed choice metadata is only a fallback when no recipient prose remains.
-        # Recomputing a qualified or mixed action must discard an obsolete wide choice.
-        if not text and not _printed_scope(phrase):
-            chosen = bool(area.get("chosen_harmful_recipients"))
         inclusive = (any(isinstance(row, dict) and row.get("all_creatures") is True for row in effects or ())
                      or bool(re.search(
                          r"\b(?:each|all|every|any) (?:other )?creatures?\b|\bincluding (?:you|yourself)\b", phrase, re.I)))
@@ -461,7 +459,12 @@ def scoped_area(area, effects, text="", *, typed=None):
             area = {key: value for key, value in area.items() if key not in {
                 "recipients", "harmful_recipients", "harmful_recipient_override",
                 "include_self", "exclude_self"}}
-    if harmful and not forged_delivery and (inclusive or chosen):
+    if harmful and not forged_delivery and chosen:  # "each creature you choose": harm goes to the user's enemies
+        area = {key: value for key, value in area.items() if key not in {
+            "harmful_payload_scopes", "explicit_harmful_recipients", "chosen_harmful_recipients"}}
+        return {**area, "recipients": "all" if beneficial_payload else "hostile", "harmful_recipients": "hostile",
+                "harmful_recipient_override": "hostile", "include_self": beneficial_payload, "exclude_self": not beneficial_payload}
+    if harmful and not forged_delivery and inclusive:
         policies, roots = _payload_scopes(effects, text or str(area.get("text") or ""),
                                          area.get("harmful_payload_scopes") or {},
                                          sealed=(seal or {}).get("payload_scopes") if seal is not None else None,
@@ -474,9 +477,7 @@ def scoped_area(area, effects, text="", *, typed=None):
                 "include_self": beneficial_payload or "all" in roots,
                 "exclude_self": not beneficial_payload and "all" not in roots,
                 **({"harmful_recipient_override": "all"} if common else {}),
-                **({"chosen_harmful_recipients": True} if chosen else
-                   {"explicit_harmful_recipients": "other_creatures" if other_creatures else "every_creature"}
-                   if common else {})}
+                **({"explicit_harmful_recipients": "other_creatures" if other_creatures else "every_creature"} if common else {})}
     if harmful and area.get("surface_bound"):
         # A hazard on a surface is the battlefield itself, not an aim: every
         # creature the ground covers is affected, its creator included. The

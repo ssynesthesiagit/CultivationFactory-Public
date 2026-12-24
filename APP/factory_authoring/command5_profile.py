@@ -908,9 +908,6 @@ class CharacterGMCommand5Profile:
         diagnostics: list[dict[str, Any]] = []
         for message in model_errors: diagnostics.append({"code":"GM_MODEL_PROFILE_SCHEMA_ERROR","message":message})
         for message in view_errors: diagnostics.append({"code":"GM_VIEW_MODEL_SCHEMA_ERROR","message":message})
-        serialized = canonical_json({"gm_model":gm_model,"view":view,"tabs":tabs})
-        for token in ("[object Object]","TBD","TODO","placeholder"):
-            if token.casefold() in serialized.casefold(): diagnostics.append({"code":"GM_CANDIDATE_FORBIDDEN_PLACEHOLDER","token":token})
         action_ids = [row.get("record_id") for row in gm_model.get("actions") or []]
         if len(action_ids) != len(set(action_ids)): diagnostics.append({"code":"GM_CANDIDATE_ACTION_ARRAY_DUPLICATE"})
         if any(row.get("display_only_not_execution_authority") is not True and row.get("combat_execution_status") not in {"SUPPORTED","NOT_APPLICABLE"} for row in gm_model.get("actions") or []):

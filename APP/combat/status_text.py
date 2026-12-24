@@ -44,6 +44,8 @@ def zone_sight_text(profile: dict[str, Any], rules: dict[str, Any]) -> str:
         name = profile.get("name") or "this area"
         parts.append("Heavily obscured: creatures inside cannot see out, but creatures outside can see in."
                      if visual.get("sees") == "inward" else
+                     f"Heavily obscured from outside ({name}): creatures outside can't see into it; those inside see normally."
+                     if visual.get("sees") == "outward" else
                      f"Heavily obscured ({name}): you can't see into it. Creatures inside cannot be seen from outside or by others inside.")
     elif light:
         parts.append("Lightly obscured: creatures inside are still visible.")

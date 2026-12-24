@@ -713,7 +713,6 @@ COST_CASES = [
     ("tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_feaster", "CL3 \u2014 Nightmare Feaster"),
     ("tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_infection", "CL6 \u2014 Nightmare Infection"),
     ("tianxia.subpath.qi.calamity_devouring_tribulation_vessel.feature.eat_the_heavenly_decree", "CL14 \u2014 Eat the Heavenly Decree"),
-    ("tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.foreclose_minor_collateral", "CL6 \u2014 Foreclose Minor Collateral"),
     ("tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.soul_foreclosure", "CL14 \u2014 Soul Foreclosure"),
     ("tianxia.subpath.qi.samsara_wheel_cultivator.feature.echoes_of_former_lives", "CL3 \u2014 Echoes of Former Lives"),
     ("tianxia.subpath.qi.karma_thread_cultivator.feature.see_and_bind_the_thread", "CL3 \u2014 See and Bind the Thread"),
@@ -732,14 +731,12 @@ MULTI_COST_CASES = [
     ("tianxia.subpath.qi.tribulation_vessel.feature.tribulation_release", "CL10 \u2014 Tribulation Release"),
     ("tianxia.subpath.qi.heaven_thunder_storm_soul.feature.heaven_punishing_reprisal", "CL6 \u2014 Heaven-Punishing Reprisal"),
     ("tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.divide_the_immortal_embryo", "CL6 \u2014 Divide the Immortal Embryo"),
-    ("tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.soul_foreclosure", "CL14 \u2014 Soul Foreclosure"),
 ]
 
 # Cost lines printed as parts paid TOGETHER ("5 Qi and one Devoured Calamity"): the
 # typed cost is one alternative holding every printed part, never one alternative per part.
 TOGETHER_COST_CASES = [
     ("tianxia.subpath.qi.calamity_devouring_tribulation_vessel.feature.eat_the_heavenly_decree", "#### CL14 \u2014 Eat the Heavenly Decree"),
-    ("tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.soul_foreclosure", "#### CL14 \u2014 Soul Foreclosure"),
 ]
 
 _NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}

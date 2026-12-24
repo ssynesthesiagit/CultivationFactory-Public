@@ -181,7 +181,7 @@ def put_out_lights(ctx: Any, row: dict[str, Any]) -> None:
     for zone in list(zones.typed_zones(engine)):
         light = (zone.trigger_profile.get("visual") or {}).get("light")
         if zone.zone_id in engine.state.zones and isinstance(light, dict) and any(lit_here(cell.x, cell.y) for cell in zone.affected_cells):
-            end = lambda zone=zone: area_safety._dispel(engine, zone)  # noqa: E731
+            end = lambda zone=zone: area_safety.end_area(engine, zone)  # noqa: E731
             if light.get("magical") is True:
                 magical.append((zone.owner_id, end))
             else:

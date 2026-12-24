@@ -677,7 +677,13 @@
    "effects": [
     {
      "type": "target_cover_ignored",
-     "applies_to": "target"
+     "applies_to": "target",
+     "expires_on": "END_OF_CURRENT_TURN"
+    },
+    {
+     "type": "deny_reactions_against",
+     "applies_to": "target",
+     "expires_on": "END_OF_CURRENT_TURN"
     },
     {
      "applies_to": "self",
@@ -717,7 +723,8 @@
         "sides": 10
        },
        "duration": "instant",
-       "formula": "2*key"
+       "formula": "2*key",
+       "owner_chooses_type": true
       },
       {
        "ability": "con",
@@ -775,7 +782,8 @@
      ],
      "strike_with": "unarmed",
      "type": "attack",
-     "no_damage": true
+     "no_damage": true,
+     "ignores_disadvantage": true
     },
     {
      "type": "object_damage",
@@ -792,7 +800,8 @@
      "ignore_resistance": true,
      "forbids": [
       "artifact"
-     ]
+     ],
+     "shatters": true
     }
    ],
    "options": null,
@@ -816,14 +825,14 @@
      }
     ]
    ],
-   "use_limit": "text:once per week",
+   "use_limit": "once_per_week",
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.disease.epidemic_surge_symptom_cascade_plague_eruption#symptom_cascade": {
    "text_sha256": "dd65247f74d8a37f8e463ee83c4afcfa91f177c4df1405f7de81ab7b3475861f",

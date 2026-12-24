@@ -199,7 +199,37 @@
   },
   "tianxia.subpath.qi.shugenja.feature.avatar_of_the_element": {
    "text_sha256": "2001939f511c24362a75632811e2e06c2025317e0720f5790e516fb4bdcfd1e8",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "state",
+       "name": "avatar_thrift",
+       "label": "One Patron technique this turn costs 1 Qi less",
+       "applies_to": "self",
+       "duration": "turn",
+       "rule": {
+        "cost_cut": {
+         "aspect": "$element",
+         "sources": [
+          "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+         ],
+         "pools": [
+          "resource:core.qi"
+         ],
+         "amount": 1,
+         "minimum": 1
+        }
+       }
+      }
+     ],
+     "by": "self",
+     "self": "avatar_of_the_element",
+     "name": "Avatar of the Element"
+    }
+   ],
    "area": {
     "shape": "emanation",
     "size_ft": 10,
@@ -227,7 +257,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "pick_of": "tianxia.subpath.qi.shugenja.feature.elemental_prayer",
    "range": {
     "kind": "self"
@@ -243,14 +273,23 @@
        "label": "Elemental Form: Air",
        "applies_to": "self",
        "duration": "one_minute",
-       "rule": {
-        "damage_immunities": [
-         "THUNDER"
-        ],
-        "move_through": true
-       },
        "fly_speed_ft": 40,
-       "flight_hover": 1
+       "flight_hover": 1,
+       "passive_traits": [
+        {
+         "kind": "crosses_creatures"
+        }
+       ],
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "immunity",
+          "damage_types": [
+           "thunder"
+          ]
+         }
+        ]
+       }
       },
       {
        "type": "advantage",
@@ -259,7 +298,6 @@
        "roll_target": {
         "kind": "save",
         "next": false,
-        "abilities": [],
         "against": [
          "forced_movement"
         ]
@@ -268,8 +306,19 @@
       },
       {
        "type": "state",
+       "name": "patron_type_0",
+       "label": "Your Qi-powered techniques may deal Thunder damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "thunder"
+       }
+      },
+      {
+       "type": "state",
        "name": "avatar_of_the_element",
-       "label": "Avatar Of The Element",
+       "label": "Avatar of the Element",
        "applies_to": "self",
        "duration": "one_minute"
       },
@@ -292,9 +341,31 @@
        "duration": "one_minute"
       },
       {
+       "type": "state",
+       "name": "avatar_thrift",
+       "label": "One Patron technique this turn costs 1 Qi less",
+       "applies_to": "self",
+       "duration": "turn",
+       "rule": {
+        "cost_cut": {
+         "aspect": "$element",
+         "sources": [
+          "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+         ],
+         "pools": [
+          "resource:core.qi"
+         ],
+         "amount": 1,
+         "minimum": 1
+        }
+       }
+      },
+      {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Patron Aura",
        "duration": "one_minute",
+       "follows_owner": true,
        "triggers": [
         {
          "who": "hostile",
@@ -302,6 +373,7 @@
           "enter",
           "start"
          ],
+         "per_turn": true,
          "effects": [
           {
            "type": "save",
@@ -334,11 +406,9 @@
             }
            ]
           }
-         ],
-         "per_round": true
+         ]
         }
-       ],
-       "follows_owner": true
+       ]
       }
      ]
     },
@@ -352,11 +422,34 @@
        "label": "Elemental Form: Cold",
        "applies_to": "self",
        "duration": "one_minute",
+       "passive_traits": [
+        {
+         "kind": "crosses_creatures"
+        },
+        {
+         "kind": "walk_on_liquids"
+        }
+       ],
        "rule": {
-        "damage_immunities": [
-         "COLD"
+        "damage_resistance_rules": [
+         {
+          "kind": "immunity",
+          "damage_types": [
+           "cold"
+          ]
+         }
         ],
-        "move_through": true
+        "terrain_immunity": {
+         "names": [
+          "mundane ice",
+          "ice",
+          "snow",
+          "mundane snow",
+          "frost lattice"
+         ],
+         "owner": "any"
+        },
+        "climb_without_check": true
        }
       },
       {
@@ -366,7 +459,6 @@
        "roll_target": {
         "kind": "save",
         "next": false,
-        "abilities": [],
         "against": [
          "forced_movement"
         ]
@@ -375,8 +467,19 @@
       },
       {
        "type": "state",
+       "name": "patron_type_0",
+       "label": "Your Qi-powered techniques may deal Cold damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "cold"
+       }
+      },
+      {
+       "type": "state",
        "name": "avatar_of_the_element",
-       "label": "Avatar Of The Element",
+       "label": "Avatar of the Element",
        "applies_to": "self",
        "duration": "one_minute"
       },
@@ -399,9 +502,31 @@
        "duration": "one_minute"
       },
       {
+       "type": "state",
+       "name": "avatar_thrift",
+       "label": "One Patron technique this turn costs 1 Qi less",
+       "applies_to": "self",
+       "duration": "turn",
+       "rule": {
+        "cost_cut": {
+         "aspect": "$element",
+         "sources": [
+          "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+         ],
+         "pools": [
+          "resource:core.qi"
+         ],
+         "amount": 1,
+         "minimum": 1
+        }
+       }
+      },
+      {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Patron Aura",
        "duration": "one_minute",
+       "follows_owner": true,
        "triggers": [
         {
          "who": "hostile",
@@ -409,6 +534,7 @@
           "enter",
           "start"
          ],
+         "per_turn": true,
          "effects": [
           {
            "type": "save",
@@ -442,11 +568,9 @@
             }
            ]
           }
-         ],
-         "per_round": true
+         ]
         }
-       ],
-       "follows_owner": true
+       ]
       }
      ]
     },
@@ -460,11 +584,27 @@
        "label": "Elemental Form: Earth",
        "applies_to": "self",
        "duration": "one_minute",
+       "passive_traits": [
+        {
+         "kind": "crosses_creatures"
+        },
+        {
+         "kind": "forced_movement_reduction",
+         "distance_ft": 15
+        }
+       ],
        "rule": {
-        "damage_immunities": [
-         "BLUDGEONING"
-        ],
-        "move_through": true
+        "damage_resistance_rules": [
+         {
+          "kind": "immunity",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "aspects": [
+           "$element"
+          ]
+         }
+        ]
        }
       },
       {
@@ -474,7 +614,6 @@
        "roll_target": {
         "kind": "save",
         "next": false,
-        "abilities": [],
         "against": [
          "forced_movement"
         ]
@@ -483,8 +622,37 @@
       },
       {
        "type": "state",
+       "name": "patron_type_0",
+       "label": "Your Qi-powered techniques may deal Bludgeoning damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "bludgeoning"
+       }
+      },
+      {
+       "type": "state",
+       "name": "patron_type_1",
+       "label": "Your Qi-powered techniques may deal Force damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "force"
+       }
+      },
+      {
+       "type": "gain_sense",
+       "applies_to": "self",
+       "sense": "tremorsense",
+       "range_ft": 30,
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
        "name": "avatar_of_the_element",
-       "label": "Avatar Of The Element",
+       "label": "Avatar of the Element",
        "applies_to": "self",
        "duration": "one_minute"
       },
@@ -507,9 +675,31 @@
        "duration": "one_minute"
       },
       {
+       "type": "state",
+       "name": "avatar_thrift",
+       "label": "One Patron technique this turn costs 1 Qi less",
+       "applies_to": "self",
+       "duration": "turn",
+       "rule": {
+        "cost_cut": {
+         "aspect": "$element",
+         "sources": [
+          "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+         ],
+         "pools": [
+          "resource:core.qi"
+         ],
+         "amount": 1,
+         "minimum": 1
+        }
+       }
+      },
+      {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Patron Aura",
        "duration": "one_minute",
+       "follows_owner": true,
        "triggers": [
         {
          "who": "hostile",
@@ -517,6 +707,7 @@
           "enter",
           "start"
          ],
+         "per_turn": true,
          "effects": [
           {
            "type": "save",
@@ -549,11 +740,9 @@
             }
            ]
           }
-         ],
-         "per_round": true
+         ]
         }
-       ],
-       "follows_owner": true
+       ]
       }
      ]
     },
@@ -567,13 +756,31 @@
        "label": "Elemental Form: Fire",
        "applies_to": "self",
        "duration": "one_minute",
+       "speed_delta": 15,
+       "passive_traits": [
+        {
+         "kind": "crosses_creatures"
+        }
+       ],
        "rule": {
-        "damage_immunities": [
-         "FIRE"
+        "damage_resistance_rules": [
+         {
+          "kind": "immunity",
+          "damage_types": [
+           "fire"
+          ]
+         }
         ],
-        "move_through": true
-       },
-       "speed_delta": 15
+        "terrain_immunity": {
+         "names": [
+          "fire terrain",
+          "burning",
+          "molten terrain",
+          "lava lake"
+         ],
+         "owner": "any"
+        }
+       }
       },
       {
        "type": "advantage",
@@ -582,7 +789,6 @@
        "roll_target": {
         "kind": "save",
         "next": false,
-        "abilities": [],
         "against": [
          "forced_movement"
         ]
@@ -591,8 +797,19 @@
       },
       {
        "type": "state",
+       "name": "patron_type_0",
+       "label": "Your Qi-powered techniques may deal Fire damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "fire"
+       }
+      },
+      {
+       "type": "state",
        "name": "avatar_of_the_element",
-       "label": "Avatar Of The Element",
+       "label": "Avatar of the Element",
        "applies_to": "self",
        "duration": "one_minute"
       },
@@ -615,9 +832,31 @@
        "duration": "one_minute"
       },
       {
+       "type": "state",
+       "name": "avatar_thrift",
+       "label": "One Patron technique this turn costs 1 Qi less",
+       "applies_to": "self",
+       "duration": "turn",
+       "rule": {
+        "cost_cut": {
+         "aspect": "$element",
+         "sources": [
+          "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+         ],
+         "pools": [
+          "resource:core.qi"
+         ],
+         "amount": 1,
+         "minimum": 1
+        }
+       }
+      },
+      {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Patron Aura",
        "duration": "one_minute",
+       "follows_owner": true,
        "triggers": [
         {
          "who": "hostile",
@@ -625,6 +864,7 @@
           "enter",
           "start"
          ],
+         "per_turn": true,
          "effects": [
           {
            "type": "save",
@@ -646,8 +886,8 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
             }
            ],
            "on_success": [
@@ -657,11 +897,9 @@
             }
            ]
           }
-         ],
-         "per_round": true
+         ]
         }
-       ],
-       "follows_owner": true
+       ]
       }
      ]
     },
@@ -675,13 +913,23 @@
        "label": "Elemental Form: Lightning",
        "applies_to": "self",
        "duration": "one_minute",
+       "speed_delta": 30,
+       "passive_traits": [
+        {
+         "kind": "crosses_creatures",
+         "hostile": "free"
+        }
+       ],
        "rule": {
-        "damage_immunities": [
-         "LIGHTNING"
-        ],
-        "move_through": true
-       },
-       "speed_delta": 30
+        "damage_resistance_rules": [
+         {
+          "kind": "immunity",
+          "damage_types": [
+           "lightning"
+          ]
+         }
+        ]
+       }
       },
       {
        "type": "advantage",
@@ -690,7 +938,6 @@
        "roll_target": {
         "kind": "save",
         "next": false,
-        "abilities": [],
         "against": [
          "forced_movement"
         ]
@@ -699,8 +946,19 @@
       },
       {
        "type": "state",
+       "name": "patron_type_0",
+       "label": "Your Qi-powered techniques may deal Lightning damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "lightning"
+       }
+      },
+      {
+       "type": "state",
        "name": "avatar_of_the_element",
-       "label": "Avatar Of The Element",
+       "label": "Avatar of the Element",
        "applies_to": "self",
        "duration": "one_minute"
       },
@@ -723,9 +981,31 @@
        "duration": "one_minute"
       },
       {
+       "type": "state",
+       "name": "avatar_thrift",
+       "label": "One Patron technique this turn costs 1 Qi less",
+       "applies_to": "self",
+       "duration": "turn",
+       "rule": {
+        "cost_cut": {
+         "aspect": "$element",
+         "sources": [
+          "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+         ],
+         "pools": [
+          "resource:core.qi"
+         ],
+         "amount": 1,
+         "minimum": 1
+        }
+       }
+      },
+      {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Patron Aura",
        "duration": "one_minute",
+       "follows_owner": true,
        "triggers": [
         {
          "who": "hostile",
@@ -733,6 +1013,7 @@
           "enter",
           "start"
          ],
+         "per_turn": true,
          "effects": [
           {
            "type": "save",
@@ -754,13 +1035,12 @@
             {
              "type": "disadvantage",
              "applies_to": "target",
-             "on": "the next attack roll",
+             "on": "its next attack roll",
              "roll_target": {
               "kind": "attack",
               "next": true
              },
-             "duration": "until_end_of_next_turn",
-             "expires_on": "END_OF_TARGET_NEXT_TURN"
+             "duration": "one_minute"
             }
            ],
            "on_success": [
@@ -770,11 +1050,9 @@
             }
            ]
           }
-         ],
-         "per_round": true
+         ]
         }
-       ],
-       "follows_owner": true
+       ]
       }
      ]
     },
@@ -788,12 +1066,30 @@
        "label": "Elemental Form: Metal",
        "applies_to": "self",
        "duration": "one_minute",
+       "passive_traits": [
+        {
+         "kind": "crosses_creatures"
+        },
+        {
+         "kind": "movement_speed_grant",
+         "mode": "climb",
+         "basis": "walk",
+         "numerator": 1,
+         "denominator": 1
+        }
+       ],
        "rule": {
-        "damage_immunities": [
-         "SLASHING"
-        ],
-        "move_through": true,
-        "ac": 2
+        "damage_resistance_rules": [
+         {
+          "kind": "immunity",
+          "damage_types": [
+           "slashing"
+          ],
+          "aspects": [
+           "$element"
+          ]
+         }
+        ]
        }
       },
       {
@@ -803,7 +1099,6 @@
        "roll_target": {
         "kind": "save",
         "next": false,
-        "abilities": [],
         "against": [
          "forced_movement"
         ]
@@ -812,8 +1107,37 @@
       },
       {
        "type": "state",
+       "name": "patron_type_0",
+       "label": "Your Qi-powered techniques may deal Slashing damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "slashing"
+       }
+      },
+      {
+       "type": "state",
+       "name": "patron_type_1",
+       "label": "Your Qi-powered techniques may deal Force damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "force"
+       }
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 2,
+       "on": "weapon attacks",
+       "duration": "one_minute"
+      },
+      {
+       "type": "state",
        "name": "avatar_of_the_element",
-       "label": "Avatar Of The Element",
+       "label": "Avatar of the Element",
        "applies_to": "self",
        "duration": "one_minute"
       },
@@ -836,9 +1160,31 @@
        "duration": "one_minute"
       },
       {
+       "type": "state",
+       "name": "avatar_thrift",
+       "label": "One Patron technique this turn costs 1 Qi less",
+       "applies_to": "self",
+       "duration": "turn",
+       "rule": {
+        "cost_cut": {
+         "aspect": "$element",
+         "sources": [
+          "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+         ],
+         "pools": [
+          "resource:core.qi"
+         ],
+         "amount": 1,
+         "minimum": 1
+        }
+       }
+      },
+      {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Patron Aura",
        "duration": "one_minute",
+       "follows_owner": true,
        "triggers": [
         {
          "who": "hostile",
@@ -846,6 +1192,7 @@
           "enter",
           "start"
          ],
+         "per_turn": true,
          "effects": [
           {
            "type": "save",
@@ -869,7 +1216,7 @@
              "applies_to": "target",
              "flat": -1,
              "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
             }
            ],
            "on_success": [
@@ -879,11 +1226,9 @@
             }
            ]
           }
-         ],
-         "per_round": true
+         ]
         }
-       ],
-       "follows_owner": true
+       ]
       }
      ]
     },
@@ -897,13 +1242,25 @@
        "label": "Elemental Form: Water",
        "applies_to": "self",
        "duration": "one_minute",
+       "swim_speed_ft": 60,
+       "passive_traits": [
+        {
+         "kind": "crosses_creatures"
+        }
+       ],
        "rule": {
-        "damage_immunities": [
-         "BLUDGEONING"
-        ],
-        "move_through": true
-       },
-       "swim_speed_ft": 60
+        "damage_resistance_rules": [
+         {
+          "kind": "immunity",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "aspects": [
+           "$element"
+          ]
+         }
+        ]
+       }
       },
       {
        "type": "advantage",
@@ -912,7 +1269,6 @@
        "roll_target": {
         "kind": "save",
         "next": false,
-        "abilities": [],
         "against": [
          "forced_movement"
         ]
@@ -921,8 +1277,30 @@
       },
       {
        "type": "state",
+       "name": "patron_type_0",
+       "label": "Your Qi-powered techniques may deal Bludgeoning damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "bludgeoning"
+       }
+      },
+      {
+       "type": "state",
+       "name": "patron_type_1",
+       "label": "Your Qi-powered techniques may deal Cold damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "cold"
+       }
+      },
+      {
+       "type": "state",
        "name": "avatar_of_the_element",
-       "label": "Avatar Of The Element",
+       "label": "Avatar of the Element",
        "applies_to": "self",
        "duration": "one_minute"
       },
@@ -945,9 +1323,31 @@
        "duration": "one_minute"
       },
       {
+       "type": "state",
+       "name": "avatar_thrift",
+       "label": "One Patron technique this turn costs 1 Qi less",
+       "applies_to": "self",
+       "duration": "turn",
+       "rule": {
+        "cost_cut": {
+         "aspect": "$element",
+         "sources": [
+          "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+         ],
+         "pools": [
+          "resource:core.qi"
+         ],
+         "amount": 1,
+         "minimum": 1
+        }
+       }
+      },
+      {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Patron Aura",
        "duration": "one_minute",
+       "follows_owner": true,
        "triggers": [
         {
          "who": "hostile",
@@ -955,6 +1355,7 @@
           "enter",
           "start"
          ],
+         "per_turn": true,
          "effects": [
           {
            "type": "save",
@@ -974,10 +1375,33 @@
              }
             },
             {
-             "type": "forced_movement",
-             "applies_to": "target",
-             "distance_ft": 10,
-             "direction": "away"
+             "type": "choose_effects",
+             "name": "Avatar of the Element",
+             "count": 1,
+             "options": [
+              {
+               "label": "Push 10 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 10,
+                 "direction": "away"
+                }
+               ]
+              },
+              {
+               "label": "Pull 10 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 10,
+                 "direction": "toward"
+                }
+               ]
+              }
+             ]
             }
            ],
            "on_success": [
@@ -987,11 +1411,9 @@
             }
            ]
           }
-         ],
-         "per_round": true
+         ]
         }
-       ],
-       "follows_owner": true
+       ]
       }
      ]
     },
@@ -1005,11 +1427,24 @@
        "label": "Elemental Form: Wood",
        "applies_to": "self",
        "duration": "one_minute",
+       "climb_speed_ft": 40,
+       "passive_traits": [
+        {
+         "kind": "crosses_creatures"
+        }
+       ],
        "rule": {
-        "damage_immunities": [
-         "PIERCING"
-        ],
-        "move_through": true
+        "damage_resistance_rules": [
+         {
+          "kind": "immunity",
+          "damage_types": [
+           "piercing"
+          ],
+          "aspects": [
+           "$element"
+          ]
+         }
+        ]
        }
       },
       {
@@ -1019,7 +1454,6 @@
        "roll_target": {
         "kind": "save",
         "next": false,
-        "abilities": [],
         "against": [
          "forced_movement"
         ]
@@ -1027,22 +1461,31 @@
        "duration": "one_minute"
       },
       {
-       "type": "on_event",
-       "event": "own_turn_start",
-       "by": "self",
-       "while": "elemental_form",
-       "effects": [
-        {
-         "type": "healing",
-         "applies_to": "self",
-         "formula": "pb"
-        }
-       ]
+       "type": "state",
+       "name": "patron_type_0",
+       "label": "Your Qi-powered techniques may deal Piercing damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "piercing"
+       }
+      },
+      {
+       "type": "state",
+       "name": "patron_type_1",
+       "label": "Your Qi-powered techniques may deal Poison damage",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "swap_types": {
+        "qi_powered": true,
+        "type": "poison"
+       }
       },
       {
        "type": "state",
        "name": "avatar_of_the_element",
-       "label": "Avatar Of The Element",
+       "label": "Avatar of the Element",
        "applies_to": "self",
        "duration": "one_minute"
       },
@@ -1065,9 +1508,31 @@
        "duration": "one_minute"
       },
       {
+       "type": "state",
+       "name": "avatar_thrift",
+       "label": "One Patron technique this turn costs 1 Qi less",
+       "applies_to": "self",
+       "duration": "turn",
+       "rule": {
+        "cost_cut": {
+         "aspect": "$element",
+         "sources": [
+          "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+         ],
+         "pools": [
+          "resource:core.qi"
+         ],
+         "amount": 1,
+         "minimum": 1
+        }
+       }
+      },
+      {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Patron Aura",
        "duration": "one_minute",
+       "follows_owner": true,
        "triggers": [
         {
          "who": "hostile",
@@ -1075,6 +1540,7 @@
           "enter",
           "start"
          ],
+         "per_turn": true,
          "effects": [
           {
            "type": "save",
@@ -1098,7 +1564,7 @@
              "condition": "restrained",
              "applies_to": "target",
              "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
             }
            ],
            "on_success": [
@@ -1108,11 +1574,9 @@
             }
            ]
           }
-         ],
-         "per_round": true
+         ]
         }
-       ],
-       "follows_owner": true
+       ]
       }
      ]
     }
@@ -1123,284 +1587,10 @@
       "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
      ],
      "while": "avatar_of_the_element",
-     "set": {
-      "options": [
-       {
-        "pick": "air",
-        "label": "Air Prayer",
-        "effects": [
-         {
-          "type": "attack",
-          "attack_kind": "cultivation_ranged",
-          "count": 1,
-          "on_hit": [
-           {
-            "type": "damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 6,
-             "sides": 8
-            },
-            "formula": "key_ability_modifier",
-            "damage_types": [
-             "thunder"
-            ]
-           },
-           {
-            "type": "forced_movement",
-            "applies_to": "target",
-            "distance_ft": 5,
-            "direction": "away"
-           }
-          ],
-          "on_miss": []
-         }
-        ]
-       },
-       {
-        "pick": "lightning",
-        "label": "Lightning Prayer",
-        "effects": [
-         {
-          "type": "attack",
-          "attack_kind": "cultivation_ranged",
-          "count": 1,
-          "on_hit": [
-           {
-            "type": "damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 6,
-             "sides": 8
-            },
-            "formula": "key_ability_modifier",
-            "damage_types": [
-             "lightning"
-            ]
-           },
-           {
-            "type": "reaction_denied",
-            "applies_to": "target",
-            "duration": "until_start_of_next_turn"
-           }
-          ],
-          "on_miss": []
-         }
-        ]
-       },
-       {
-        "pick": "metal",
-        "label": "Metal Prayer",
-        "effects": [
-         {
-          "type": "target_cover_ignored",
-          "applies_to": "target",
-          "duration": "this_attack"
-         },
-         {
-          "type": "attack",
-          "attack_kind": "cultivation_ranged",
-          "count": 1,
-          "on_hit": [
-           {
-            "type": "damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 6,
-             "sides": 8
-            },
-            "formula": "key_ability_modifier",
-            "damage_types": [
-             "slashing",
-             "force"
-            ]
-           }
-          ],
-          "on_miss": []
-         }
-        ]
-       },
-       {
-        "pick": "cold",
-        "label": "Cold Prayer",
-        "effects": [
-         {
-          "type": "save",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "on_fail": [
-           {
-            "type": "damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 6,
-             "sides": 8
-            },
-            "formula": "key_ability_modifier",
-            "damage_types": [
-             "cold"
-            ]
-           },
-           {
-            "type": "speed",
-            "applies_to": "target",
-            "amount": -10,
-            "duration": "until_start_of_next_turn"
-           }
-          ],
-          "on_success": [
-           {
-            "type": "half_damage",
-            "applies_to": "target"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "pick": "earth",
-        "label": "Earth Prayer",
-        "effects": [
-         {
-          "type": "save",
-          "ability": "dex",
-          "dc": "technique_save_dc",
-          "on_fail": [
-           {
-            "type": "damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 6,
-             "sides": 8
-            },
-            "formula": "key_ability_modifier",
-            "damage_types": [
-             "bludgeoning",
-             "force"
-            ]
-           },
-           {
-            "type": "condition",
-            "applies_to": "target",
-            "condition": "prone",
-            "duration": "special"
-           }
-          ],
-          "on_success": [
-           {
-            "type": "half_damage",
-            "applies_to": "target"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "pick": "fire",
-        "label": "Fire Prayer",
-        "effects": [
-         {
-          "type": "save",
-          "ability": "dex",
-          "dc": "technique_save_dc",
-          "on_fail": [
-           {
-            "type": "damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 6,
-             "sides": 8
-            },
-            "formula": "key_ability_modifier",
-            "damage_types": [
-             "fire"
-            ]
-           },
-           {
-            "type": "reaction_denied",
-            "applies_to": "target",
-            "duration": "until_start_of_next_turn"
-           }
-          ],
-          "on_success": [
-           {
-            "type": "half_damage",
-            "applies_to": "target"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "pick": "water",
-        "label": "Water Prayer",
-        "effects": [
-         {
-          "type": "save",
-          "ability": "str",
-          "dc": "technique_save_dc",
-          "on_fail": [
-           {
-            "type": "damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 6,
-             "sides": 8
-            },
-            "formula": "key_ability_modifier",
-            "damage_types": [
-             "bludgeoning",
-             "cold"
-            ]
-           },
-           {
-            "type": "forced_movement",
-            "applies_to": "target",
-            "distance_ft": 5,
-            "direction": "away"
-           }
-          ],
-          "on_success": [
-           {
-            "type": "half_damage",
-            "applies_to": "target"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "pick": "wood",
-        "label": "Wood Prayer",
-        "effects": [
-         {
-          "type": "save",
-          "ability": "dex",
-          "dc": "technique_save_dc",
-          "on_fail": [
-           {
-            "type": "damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 6,
-             "sides": 8
-            },
-            "formula": "key_ability_modifier",
-            "damage_types": [
-             "piercing",
-             "poison"
-            ]
-           }
-          ],
-          "on_success": [
-           {
-            "type": "half_damage",
-            "applies_to": "target"
-           }
-          ]
-         }
-        ]
-       }
+     "strike": {
+      "dice": [
+       6,
+       8
       ]
      }
     }

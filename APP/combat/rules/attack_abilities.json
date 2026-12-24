@@ -20,6 +20,7 @@
       "attack_kind": "weapon",
       "weapon_group": "any",
       "key_of": "own"
-    }
+    },
+    {"owner": "insight.soul-shackles", "scope": "tianxia.aspect.chains", "source_prefix": ["CHAINS_BASE_", "TAL_CHAINS_", "tianxia.talent.chains."], "attack_kind": "technique", "abilities": ["WIS"]}
   ]
 }

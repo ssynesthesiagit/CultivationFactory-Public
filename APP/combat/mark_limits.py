@@ -146,9 +146,10 @@ def _mark(owner: Any, subject: Any, name: str) -> Any | None:
 
 
 def count(engine: Any, owner: Any, subject: Any, name: str) -> int:
+    """How many of the owner's marks of this name it bears; the name of a shared pool counts every mark in that pool."""
     mark = _mark(owner, subject, name)
     if mark is None:
-        return 0
+        return _pool(owner, subject, name) if subject else 0
     return max(1, int((mark.data or {}).get("count") or owner.turn_flags.get(_key(name, subject)) or 1))
 
 
@@ -163,7 +164,7 @@ def _grown(engine: Any, owner: Any, name: str, number: int) -> dict[str, Any] | 
     held: dict[str, Any] = {"rule": {}, "speed_delta": 0}
     for least, data in steps:
         if number >= least:
-            held = {"rule": {**held["rule"], **data.get("rule", {})}, "speed_delta": held["speed_delta"] + data.get("speed_delta", 0)}
+            held = {**held, **data, "rule": {**held["rule"], **data.get("rule", {})}, "speed_delta": held["speed_delta"] + data.get("speed_delta", 0)}
     return held
 
 
@@ -174,13 +175,13 @@ def _set(engine: Any, owner: Any, subject: Any, name: str, number: int, source: 
     old = _mark(owner, subject, name)
     lifetime = expires if expires is not None else old.expires_on if old else "UNTIL_REMOVED"
     kept = {**(data if data is not None else (old.data or {}) if old else {}), **(_grown(engine, owner, name, number) or {})}
-    if old is not None:
-        remove_instance(engine, subject, old.instance_id, source)
     owner.turn_flags.pop(_key(name, subject), None)
     if number > 0:
         origin = source if expires is not None or old is None else old.source_definition_id
         engine._apply_condition(subject, _mark_id(name, owner.entity_id), origin, owner.entity_id, expires_on=lifetime,
                                 data={**kept, "label": f"{number} {name}{'s' if number > 1 else ''} ({owner.display_name})", "count": number})
+    if old is not None:  # the new number first: what lasts while it bears the mark never sees it without
+        remove_instance(engine, subject, old.instance_id, source)
 
 
 def add(engine: Any, owner: Any, subject: Any, name: str, number: int, source: str) -> None:
@@ -192,6 +193,11 @@ def spend(engine: Any, owner: Any, subject: Any, name: str, source: str, number:
     held = count(engine, owner, subject, name)
     if held < number or number <= 0:
         return False
+    if _mark(owner, subject, name) is None:  # a shared pool: whichever of its marks there are most of
+        for _ in range(number):
+            most = max(_pooled(owner, subject, name), key=lambda mark: mark.data["count"])
+            _set(engine, owner, subject, most.data["mark"], most.data["count"] - 1, source)
+        return True
     _set(engine, owner, subject, name, held - number, source)
     return True
 
@@ -205,7 +211,7 @@ def lift(ctx: Any, row: dict[str, Any], subjects: list[Any]) -> None:
             held = count(ctx.engine, owner, subject, name)
             taken = held if left is None else min(left, held)
             if taken:
-                _set(ctx.engine, owner, subject, name, held - taken, ctx.source)
+                spend(ctx.engine, owner, subject, name, ctx.source, taken)
                 left = None if left is None else left - taken
 
 
@@ -218,11 +224,13 @@ def _declared(stacking: Any) -> tuple[Any, str | None]:
     return stacking, None
 
 
-def _pool(owner: Any, subject: Any, shared: str, *, exclude: str) -> int:
+def _pooled(owner: Any, subject: Any, shared: str) -> list[Any]:
+    return [c for c in subject.conditions.values() if str((c.data or {}).get("shared") or "").lower() == shared.lower() and c.data.get("owner") == owner.entity_id]
+
+
+def _pool(owner: Any, subject: Any, shared: str, *, exclude: str = "") -> int:
     """How many of the owner's marks in the pool the subject holds, not counting the mark ``exclude``."""
-    held = [c for c in subject.conditions.values() if c.condition_id != exclude]
-    return sum(max(1, int((c.data or {}).get("count") or 1)) for c in held
-               if (c.data or {}).get("shared") == shared and (c.data or {}).get("owner") == owner.entity_id)
+    return sum(max(1, int(c.data.get("count") or 1)) for c in _pooled(owner, subject, shared) if c.condition_id != exclude)
 
 
 def placed(ctx: Any, effect: dict[str, Any], subject: Any, expires: str, data: dict[str, Any] | None) -> bool | None:
@@ -247,14 +255,14 @@ def placed(ctx: Any, effect: dict[str, Any], subject: Any, expires: str, data: d
     # A full pool leaves the held mark as it is; True still answers the caller, so the mark is not placed as an ordinary one.
     if number > count(ctx.engine, ctx.actor, subject, name):
         _set(ctx.engine, ctx.actor, subject, name, number, ctx.source, expires=expires,
-             data={**(data or {}), "shared": shared, "owner": ctx.actor.entity_id})
+             data={**(data or {}), "shared": shared, "owner": ctx.actor.entity_id, "mark": name})
     return True
 
 
 def _counted(owner: Any, subject: Any, name: str) -> bool:
     """Whether the mark on the subject is a counted one (placed with a stacking declaration)."""
     mark = _mark(owner, subject, name)
-    return mark is not None and ("count" in (mark.data or {}) or _key(name, subject) in owner.turn_flags)
+    return bool(_pooled(owner, subject, name)) if mark is None else ("count" in (mark.data or {}) or _key(name, subject) in owner.turn_flags)
 
 
 def spent(ctx: Any, effect: dict[str, Any], subject: Any) -> bool | None:

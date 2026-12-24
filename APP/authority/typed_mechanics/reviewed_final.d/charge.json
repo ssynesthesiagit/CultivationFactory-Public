@@ -1602,22 +1602,7 @@
      ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Gather Charge",
-     "Lightning Lash",
-     "Arc"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": "Charge",
@@ -1631,7 +1616,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ice.immortal_winter_crucible_glacial_architect_apex": {
    "text_sha256": "15987132a982c7e3893c5d7e3e8551ee43c2262427e00463f53e9ab4da553146",

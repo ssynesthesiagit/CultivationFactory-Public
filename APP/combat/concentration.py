@@ -60,7 +60,7 @@ def rules_for_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
     return bundle.get("concentration_rules") or _LEGACY_RULES
 
 
-def limit(engine: Any, actor: Any) -> int:
+def limit(engine: Any, actor: Any, starting: str | None = None) -> int:
     """Integer admission bound for the locked engine's next activation.
 
     In unlimited mode (an explicitly selected rules mode, not the default) the next technique always fits: the bound
@@ -86,6 +86,13 @@ def limit(engine: Any, actor: Any) -> int:
         return 1  # a sealed sample / roster fighter without a Factory bundle keeps one slot, also in mixed fights
     configured = rules_for_bundle(bundle)
     capacity = limit_for_cl(int(bundle.get("cl") or 1), configured)
+    if capacity is not None:
+        # One technique of this Aspect takes no slot (rule key "free_concentration").
+        from .typed_executor import condition_rules
+        from .typed_reactions import _aspect
+
+        held_aspects = {_aspect(technique_of(engine, source)) for source in (*sources(actor), *([starting] if starting else []))}
+        capacity += sum(rule.get("free_concentration") in held_aspects for rule in condition_rules(actor))
     return max(2, len(sources(actor)) + 1) if capacity is None else capacity
 
 

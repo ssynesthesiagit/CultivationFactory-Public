@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any
 
 
@@ -204,15 +205,32 @@ def answerable(engine: Any, reactor: Any, attacker: Any, spec: dict[str, Any], r
 
 
 def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
-    """The attack that hit its user strikes this creature instead, with the same roll, if it could have been aimed at it."""
+    """The attack that hit its user strikes this creature instead, with the same roll, if it could have been aimed at it.
+    ``range_ft``: a foe of the user's choice this near the user, whoever attacked it among them, and ``then`` befalls it; ``sure``: it hits."""
     engine, spec = ctx.engine, ctx.typed["triggering_attack_spec"]
     attacker = engine.state.actors[ctx.typed["triggering_source_id"]]
-    if spec.get("turned") or not legal_target(engine, attacker, ctx.target, spec.get("range_ft") or spec.get("reach_ft")):
+    if spec.get("turned"):
+        return
+    if effect.get("range_ft"):
+        from .needle import CHOICE, ask, checkpoint_id
+
+        foes = {attacker.entity_id: attacker, **{foe.entity_id: foe for foe in engine.state.actors.values()
+                                                 if foe.team_id != ctx.actor.team_id and legal_target(engine, ctx.actor, foe, effect["range_ft"])}}
+        picked = ask(engine, ctx.intent, checkpoint_id(engine, "TURN", ctx.source), ctx.actor, CHOICE + "redirect_hit", list(foes),
+                     labels={key: foe.display_name for key, foe in foes.items()}, name=ctx.action.display_name,
+                     prompt=f"{ctx.action.display_name}: choose who the attack strikes instead.") if len(foes) > 1 else []
+        target = foes[(picked or [attacker.entity_id])[0]]
+        ctx = replace(ctx, target=target, targets=[target])
+    elif not legal_target(engine, attacker, ctx.target, spec.get("range_ft") or spec.get("reach_ft")):
         return
     engine._typed_negated = {*engine._typed_negated, (attacker.entity_id, ctx.actor.entity_id)}
     spec["turned_on"] = {**effect, "foes": [ctx.target.entity_id]}
     engine._append_event("ATTACK_RETARGETED", ctx.source, actor_id=attacker.entity_id, target_ids=(ctx.target.entity_id,),
         payload={"original_target_id": ctx.actor.entity_id, "attack_source_id": spec.get("source_definition_id"), "cover_bonus": 0})
+    if effect.get("then"):
+        from .typed_executor import run_effects
+
+        run_effects(ctx, effect["then"])
 
 
 def redirect_miss(ctx: Any, effect: dict[str, Any]) -> None:
