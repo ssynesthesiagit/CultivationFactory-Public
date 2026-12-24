@@ -513,7 +513,7 @@ TEMPERS = ("patient", "greedy", "vain", "tender", "stubborn", "merry", "bitter",
 
 def imagine(rules: Any, draft: dict, tell: Callable[[dict], Any], *, model: dict | None = None, chapters: list[str] | None = None, wish: str = "") -> dict:
     """Design the character of this draft, or these chapters of it. ``tell`` hears of every choice when it is made."""
-    one = Character(rules, draft, tell, model or models.DEFAULTS[2], chapters, wish)
+    one = Character(rules, draft, tell, model or models.qwen(), chapters, wish)
     one.direct()
     one.arts()
     one.person()
@@ -524,7 +524,7 @@ def warm(rules: Any) -> None:
     """Let the model read what there is to choose from while the player still thinks: the first words then come seven seconds sooner."""
     def read() -> None:
         with suppress(OSError):
-            models.ahead(models.DEFAULTS[2], lists(rules)["system"], DIRECTION[:20])
+            models.ahead(models.qwen(), lists(rules)["system"], DIRECTION[:20])
 
     Thread(target=read, daemon=True).start()
 

@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, roots, routes, slip, souls, standing, stones, table, treasures, trial, war
+from story import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, realm, roots, routes, slip, souls, standing, stones, table, treasures, trial, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -64,9 +64,6 @@ class Sheets:
     def actor(self, one):
         return one["data"]["project"]
 
-    def grounds(self):
-        return {"YARD": "A yard."}
-
     def fight(self, sides, ground):
         how = Future()
         how.set_result(self.fought(sides, self.match(sides, ground, False)))
@@ -74,7 +71,7 @@ class Sheets:
 
     def match(self, sides, ground, by_hand=True):
         assert all(self.of(one) for side in sides for one in side)
-        self.fights.append((*([one["name"] for one in side] for side in sides), ground, by_hand))
+        self.fights.append((*([one["name"] for one in side] for side in sides), ground["plan"]["name"], by_hand))
         return f"MATCH-{len(self.fights)}"
 
     def over(self, match):
@@ -133,6 +130,7 @@ def play(tmp_path, monkeypatch):
     monkeypatch.setattr(models, "ask", ask)
     monkeypatch.setattr(models, "ahead", lambda *_: None)
     monkeypatch.setattr(table.Table, "_embed", no_embedding)
+    monkeypatch.setattr(ground, "ask", lambda words: {"place": "meadow", "lights": "few"})
     monkeypatch.setattr(days, "begin", lambda world, land: (world.set("clock", 16 * 60), world.set("lived", -1)))  # the first afternoon, nothing before it
     monkeypatch.setattr(pace, "left", lambda *_: 99)  # a matter comes to its end only where a test wants it to
 
@@ -763,11 +761,13 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     who, world = disciple(play, coin=500)
     sheets, blows = play.game.world.bodies, ("Kuang Ren swings at you.", "TIME | 1 minute\nPERSON | Kuang Ren | a tall disciple, twenty-two | | here\nFIGHT | Kuang Ren | you | blood")
-    my = world.thing(who["player"])["name"]
+    my, yard = world.thing(who["player"])["name"], "Disciples' Terrace"
     seen = play.act(who, *blows)
     assert "FIGHT | who" in play.asked[-1] and (seen["fight"]["sides"][0], seen["fight"]["mine"], seen["fight"]["match"]) == ("Kuang Ren, level 2", 1, None)
     seen = play.act(who, kind="fight", text="board")  # the player fights it themselves, and nothing is told before it is over
-    assert sheets.fights == [(["Kuang Ren"], [my], "YARD", by_hand) for by_hand in (False, True)] and seen["fight"]["match"] == "MATCH-2"
+    assert sheets.fights == [(["Kuang Ren"], [my], yard, by_hand) for by_hand in (False, True)] and seen["fight"]["match"] == "MATCH-2"
+    day, night = (ground.now(world.named(yard, "place"), mortal.region("empire"), hour * 60)["plan"] for hour in (12, 23))  # the place keeps its ground
+    assert (day["place"], day["time"], day["lights"], night["place"], night["time"], night["lights"]) == ("meadow", "day", "few", "meadow", "night", "many")
     ren, pill = world.named("Kuang Ren", "person"), {"kind": "consumable", "item_name": "Nine-Breath Recovery Pill"}
     with world.saving():
         mine, more, his = (treasures.lay(world, treasures.made(pill, uses), holder, "empire") for uses, holder in ((1, who["player"]), (3, who["player"]), (2, ren["id"])))
@@ -797,14 +797,14 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert seen["fight"]["mine"] is None and seen["fight"]["joins"] and seen["fight"]["names"][1] == "Kuang Ren and Lu Shan"
     three = seen["fight"]["sides"][0].split(", ")[::2]
     seen = play.act(who, "YES", "The three go down.", "TIME | 1 minute", text="I stand back and watch.")  # it has been fought while the story was read
-    assert sheets.fights[-1] == (three, ["Kuang Ren", "Lu Shan"], "YARD", False) and not seen["fight"] and seen["you"]["hp"] == 3
+    assert sheets.fights[-1] == (three, ["Kuang Ren", "Lu Shan"], yard, False) and not seen["fight"] and seen["you"]["hp"] == 3
     assert "while" in play.asked[-2] and "takes no part in it" in play.asked[-2] and all(world.named(name, "person")["data"]["fought"] for name in three)
     later()
     play.act(who, "Lu Shan spits at him.", "TIME | 1 minute\nFIGHT | Lu Shan | Kuang Ren | blood")
     seen = play.act(who, kind="fight", text="1")  # the player steps in, beside Kuang Ren
     assert seen["fight"]["mine"] == 1
     seen = play.act(who, "She is down.", "TIME | 1 minute", kind="fight", text="")
-    assert sheets.fights[-1] == (["Lu Shan"], [my, "Kuang Ren"], "YARD", False) and world.thing(who["player"])["data"]["mercy"] == [world.named("Lu Shan", "person")["id"]]
+    assert sheets.fights[-1] == (["Lu Shan"], [my, "Kuang Ren"], yard, False) and world.thing(who["player"])["data"]["mercy"] == [world.named("Lu Shan", "person")["id"]]
     play.act(who, "She lets go of it.", "TIME | 1 minute", text="I take the sword out of her hand.")
     assert "CHECK line" not in play.asked[-2]  # whoever lies beaten can hinder nobody
     later()
@@ -825,7 +825,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert "It comes to blows between" in play.asked[-2] and "FIGHT | who" not in play.asked[-1] and seen["fight"]["sides"][1] == "Kuang Ren, level 2"
     sheets.goes, robs = {"won": 1}, 2
     seen = play.act(who, "Dark.", "TIME | 1 minute", kind="fight", text="")
-    assert sheets.fights[-1] == ([my], ["Kuang Ren"], "YARD", False) and "is gone with it" in play.asked[-2]
+    assert sheets.fights[-1] == ([my], ["Kuang Ren"], yard, False) and "is gone with it" in play.asked[-2]
     me = world.thing(who["player"])["data"]
     assert me["coin"] == 0 and me["dying"] == {"good": 0, "bad": 0}
 

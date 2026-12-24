@@ -205,11 +205,7 @@ class Bodies:
     def actor(self, one: dict) -> str:
         return arena.actor(one)
 
-    def grounds(self) -> dict[str, str]:
-        """The battle maps, each with what one sees there."""
-        return {row["arena_id"]: f"{row['display_name']}. {row['description'].partition('. ')[0]}." for row in self.state.combat.tabletop_maps.list() if row.get("description")}
-
-    def match(self, sides: list[list[dict]], ground: str | None) -> str:
+    def match(self, sides: list[list[dict]], ground: dict) -> str:
         """Both sides on the board, for the player to fight there."""
         return arena.begin(self.state.combat, sides, ground, True)
 
@@ -220,6 +216,6 @@ class Bodies:
         """What is left of a fight on the board is played out."""
         return arena.play(self.state.combat, self.table, sides, match)
 
-    def fight(self, sides: list[list[dict]], ground: str | None) -> Future:
+    def fight(self, sides: list[list[dict]], ground: dict) -> Future:
         """A fight that nobody plays by hand."""
         return self.arena.fight(sides, ground)

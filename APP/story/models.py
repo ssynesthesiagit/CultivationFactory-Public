@@ -57,6 +57,11 @@ def ready(row: dict) -> bool:
         return False
 
 
+def qwen() -> dict:
+    """The Qwen 4 that is running: the one on Tabik, otherwise the one on Swarmlord."""
+    return next((row for row in DEFAULTS[1:3] if ready(row)), DEFAULTS[2])
+
+
 def silent(row: dict) -> str:
     return f"{row['name']} is not answering. Start it, or choose another game master."
 

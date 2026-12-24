@@ -9,7 +9,7 @@ import threading
 
 from combat.busy import busy
 
-from . import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, roots, souls, standing, stones, treasures, trial, war
+from . import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, realm, roots, souls, standing, stones, treasures, trial, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -47,7 +47,7 @@ class Table:
         self.folder = folder
         self.live: dict[int, dict] = {}  # party -> what the browser should show of the turn being played
         self.changed = threading.Condition()
-        self.tailor, self.made = ThreadPoolExecutor(1), {}  # sheets for whoever is about to fight, one after the other: person -> what it adds to them
+        self.tailor, self.made = ThreadPoolExecutor(1), {}  # sheets for whoever is about to fight, one after the other, and the ground they fight on: person or place -> what it adds to them
         self.arena, self.booked = ThreadPoolExecutor(8), {}  # fights that go on while the story is read: party -> who against whom -> how it goes
         self.world.shelve(book.pages())
         self._begun()
@@ -501,11 +501,11 @@ class Table:
         world, now = self.world, scene.party["data"]["fight"]
         self._prepare(scene)
         if how == "board":
-            for one in sum(now["sides"], []):
+            for one in [scene.place["id"], *sum(now["sides"], [])]:
                 if one in self.made:
                     self.made[one].result()
             self._keep_sheets()
-            now["match"] = world.bodies.match(self._people(scene), self._ground(scene.place))
+            now["match"] = world.bodies.match(self._people(scene), ground.now(world.thing(scene.place["id"]), scene.land, world.now))
         elif how.startswith("bet"):
             now["bet"], how = [int(number) for number in how.split()[1:]], ""
         elif how:
@@ -536,14 +536,16 @@ class Table:
         return str([sides, *([one["data"].get(key) for key in ("hurt", "spent", "bears")] for one in scene.players if one["id"] in sum(sides, []))])
 
     def _book(self, scene: gm.Scene, sides: list[list[int]]) -> Future:
-        """Everybody in a fight gets their sheet, and then it is fought."""
+        """The place gets its ground and everybody in a fight their sheet, and then it is fought."""
         sides = [[{**one, "data": {**one["data"]}} for one in fight.fighters(scene, side)] for side in sides]
-        others = [one for side in sides for one in side if one["kind"] == "person"]
+        others, place = [one for side in sides for one in side if one["kind"] == "person"], self.world.thing(scene.place["id"])
+        if "ground" not in place["data"] and place["id"] not in self.made:
+            self.made[place["id"]] = self.arena.submit(ground.laid, place, sum(map(len, sides)))
         days.born(self.world, others, self._embed)  # a sheet is made from a life
         for one in others:
             if one["id"] not in self.made:
                 self.made[one["id"]] = self.tailor.submit(self._sheet, one, treasures.among(self.world.things("kind='item' AND holder=? AND state='' ORDER BY id", one["id"])))
-        return self.arena.submit(self._fight_out, sides, {one["id"]: self.made[one["id"]] for one in others}, scene.place)
+        return self.arena.submit(self._fight_out, sides, {one["id"]: self.made[one["id"]] for one in [place, *others] if one["id"] in self.made}, place, scene.land, self.world.now)
 
     def _sheet(self, one: dict, carries: list[dict]) -> dict:
         """Whoever has never fought gets a character of their own, and everybody has on them what they carry."""
@@ -557,26 +559,18 @@ class Table:
             for one in [one for one, sheet in self.made.items() if sheet.done()]:
                 self.world.change(one, data=self.world.thing(one)["data"] | self.made.pop(one).result())
 
-    def _fight_out(self, sides: list[list[dict]], sheets: dict[int, Future], place: dict) -> list[dict]:
+    def _fight_out(self, sides: list[list[dict]], sheets: dict[int, Future], place: dict, land: dict, at: int) -> list[dict]:
         """More than two sides go against each other two by two until one is left, and every fight on the way is there, the last one last."""
         fights = []
-        for one in (one for side in sides for one in side if one["id"] in sheets):
+        for one in (one for one in [place, *sum(sides, [])] if one["id"] in sheets):
             one["data"] |= sheets[one["id"]].result()
+        here = ground.now(place, land, at)
         while len(sides) > 1:
-            pairs = [(pair, self.world.bodies.fight(pair, self._ground(place))) for pair in map(list, zip(sides[::2], sides[1::2]))]
+            pairs = [(pair, self.world.bodies.fight(pair, here)) for pair in map(list, zip(sides[::2], sides[1::2]))]
             went = [{"sides": pair, **how.result()} for pair, how in pairs]
             sides = [each["sides"][each["won"] or 0] for each in went]
             fights += went
         return fights
-
-    def _ground(self, place: dict) -> str | None:
-        """The battle map that is most like this place."""
-        grounds = self.world.bodies.grounds()
-        try:
-            here, *seen = mind.meanings([f"{place['name']}: {place['about']}", *grounds.values()], self._embed)
-        except OSError:
-            return None
-        return max(zip(grounds, seen), key=lambda row: sum(a * b for a, b in zip(here, row[1])))[0]
 
     # What the game settles by itself, and then has told
 
