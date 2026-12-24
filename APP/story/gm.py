@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, book, days, fight, great, mind, mortal, roads, roots, souls, standing, stones, treasures
+from . import arts, book, crossing, days, fight, great, mind, mortal, roads, roots, souls, standing, stones, treasures
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -50,7 +50,7 @@ PLAINLY = """ Say what people do and never what they do not do. No sentence has 
 ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write four paragraphs, 190 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, the town as {name} walks into it, beginning with {first}: what kind of town it is, who lives off it, and what a newcomer sees, hears and smells first. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why they came.
-Then, in two or three, what they came for, the trial of the {sect}: what kind of sect that is, what it gives those who pass, that most who climb fail, and that the climb begins at the {gate} when the bell is struck at dawn.
+Then, in two or three, what they came for, the trial of the {sect}: what kind of {order} that is, what it gives those who pass, that most who climb fail, and that the climb begins at the {gate} when the bell is struck at dawn.
 Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
 FIRST = ("a sound", "a smell", "the people in the street", "the water and what is on it", "the weather", "something that is for sale on the first corner", "the road that ends here")  # left to itself, the model begins every story with the same sentence
@@ -115,6 +115,7 @@ ME = "You are {name}, {age}, from {home}."  # stands in the shape word for word:
 HAPPENS = """root ::= one (gap one){3,8}\ngap ::= " " | "\\n\\n\"""" + ONE
 BODILY = ["Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))]  # only these can hurt
 HOPELESS = "21"
+TONGUE = 60 * DAY  # after so long among them, a stranger speaks as people do in a land
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
     f"\n{kind} ::= " + " | ".join(f'"{name}"' for name in names) for kind, names in (("bodily", BODILY), ("other", [name for name in (*mortal.SKILLS, "Intelligence", "Wisdom", "Charisma") if name not in BODILY])))
 CHECK = TOLD_OR_CHECK.replace("root ::= prose | ", "root ::= ")
@@ -156,9 +157,9 @@ PRESENT = """You read a passage of a story that is told to "you" and answer one 
     ("Mu Qing", "The yard is full of steam. Two women wring out a sheet, and one of them is Mu Qing.", "YES")))
 YES = 'root ::= "YES" | "NO"'
 RANKED = """You read a passage of a story and answer one question about somebody in it who was a mortal until now: what are they when it ends?
-new disciple: a sect has taken them in. Their name was read out, they were given its robe, or they live and work there as one of its own.
-loose cultivator: it comes out that they have qi, and they belong to no sect.
-mortal: anything else. They only hope for it, or have failed; they work for a sect or sell to it; somebody else is a disciple; or nothing is said of it.
+new disciple: a sect or a clan has taken them in. Their name was read out, they were given its robe, or they live and work there as one of its own.
+loose cultivator: it comes out that they have qi, and they belong to no sect or clan.
+mortal: anything else. They only hope for it, or have failed; they work for a sect or a clan or sell to it; somebody else is a disciple; or nothing is said of it.
 
 """ + "\n\n".join(f"Who: {who}\nPassage: {passage}\nAnswer: {answer}" for who, passage, answer in (
     ("Hu Lan", "Hu Lan counts the coppers twice. \"Your disciples drink on credit,\" she says, \"and the sect pays when it likes.\"", "mortal"),
@@ -284,6 +285,10 @@ class Scene:
         self.sought: int | None = None  # what the errand of this passage leads to, once it has come up, for treasures.passed()
 
     @property
+    def rank(self) -> str:
+        return mortal.rank(self.actor, self.land)
+
+    @property
     def ids(self) -> list[int]:
         return [one["id"] for one in self.players]
 
@@ -322,15 +327,19 @@ class Scene:
         return [self.place, *self.living, *self.people(), *([self.began, *self.people(self.began)] if self.began["id"] != self.place["id"] else [])]
 
     def elsewhere(self, text: str) -> list[dict]:
-        """Whoever a text names, and who is not here by the records."""
-        return [one for one in self.world.things("kind='person' AND state='' AND region=? AND place IS NOT ?", self.party["region"], self.place["id"]) if one["name"][0].isupper() and named(one["name"], text)]
+        """Whoever a text names, and who is not here by the records. A part of a name means whoever is here or has the full name in the text, before anybody else who shares it."""
+        there = [one for one in self.world.things("kind='person' AND state='' AND region=? AND place IS NOT ?", self.party["region"], self.place["id"]) if one["name"][0].isupper() and named(one["name"], text)]
+        full = [one for one in there if plain(one["name"]) in plain(text)]
+        taken = {word for one in (*self.living, *self.people(), *full) for word in one["name"].split()}
+        rest = " ".join(word for word in re.findall(r"\w+", text) if word not in taken)
+        return [one for one in there if one in full or named(one["name"], rest)]
 
     def items(self, holder: int) -> list[dict]:
         return self.world.things("kind='item' AND holder=? AND state='' ORDER BY id", holder)
 
     def promises(self) -> list[dict]:
-        ids = ",".join(map(str, self.ids))
-        return self.world.things(f"kind='promise' AND state='' AND holder IN ({ids}) ORDER BY id")
+        """What is open between them and the people of this land."""
+        return self.world.things("kind='promise' AND state='' AND region=? AND holder IN (SELECT value FROM json_each(?)) ORDER BY id", self.party["region"], str(self.ids))
 
     def offered(self) -> dict:
         """The choices under the last passage."""
@@ -353,9 +362,8 @@ class Scene:
     def sheet(self, one: dict) -> str:
         data, has, things = one["data"], one["body"], self.items(one["id"])
         scores = " ".join(f"{key} {mortal.signed(mortal.mod(score))}" for key, score in has["scores"].items())
-        means = self.land["standing"].get(data["trial"], {}).get("is")
-        belongs = f"woken without a sect ({data['way']}), an untaxed root with no papers for it" if "way" in data else f"{means}; {data.get('merit', 0)} merit in the sect's ledger"
-        stands = (f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}; {belongs}" if has["level"] else ", ".join(filter(None, ["a mortal without qi", means])))
+        is_ = f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}" if has["level"] else "a mortal without qi"
+        stands = "; ".join([is_, *self.stands(one)])
         lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, {stands}. "
                  f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
                  *roots.settled(one),
@@ -372,6 +380,19 @@ class Scene:
         if known := self.world.notes(one["id"], "fact", 8):
             lines.append("Known: " + "; ".join(known))
         return "\n".join(lines)
+
+    def stands(self, one: dict) -> list[str]:
+        """What somebody is in the eyes of this land, and what it makes of where they come from."""
+        data, rank, home = one["data"], mortal.rank(one, self.land), mortal.region(one["data"]["region"])
+        out = [f"woken without having passed a trial ({data['way']})"] if "way" in data else [f"a disciple of the {mortal.region(data['sect'])['sect']} at home, which counts for nothing here"] if rank != data["trial"] == "disciple" else []
+        if means := self.land["standing"].get(rank, {}).get("is"):
+            out.append(means + f"; {data.get('merit', 0)} merit to their name there" * (rank == "disciple"))
+        if data.get("path") in self.land["paths"]:
+            out.append(f"on the path of {data['path']}. {self.land['paths'][data['path']]}")
+        if home["key"] != self.land["key"]:
+            learned = {*self.land["speech"]} & {*data["trained"]} or self.world.now - data.get("came", 0) > TONGUE
+            out.append(f"a stranger here, from {home['name']}, " + ("who has learned to speak as people do in this land" if learned else "who follows most of what is said here and answers in broken sentences, which people hear before they hear anything else"))
+        return out
 
     def goods(self, one: dict) -> str:
         """What somebody has, and what each treasure among it is worth and does. Whoever deals in such things has them for sale."""
@@ -418,7 +439,7 @@ class Scene:
         with_them = [one for one in there if named(one["name"], self.last)]
         self.apart = [one for one in there if one not in with_them][:8]  # they have no part in it so far
 
-        reborn, life = "past" in self.actor["data"], self.land["standing"].get(self.actor["data"]["trial"], {}).get("page")
+        reborn, life = "past" in self.actor["data"], self.land["standing"].get(self.rank, {}).get("page")
         sure = [book.ref(self.books[-1], name) for name in (place["name"], *[one["name"] for one in with_them][:2], life) if name] + [book.ref("everywhere", "Reincarnation")] * reborn
         pages = self.pages([*sure, *world.recall(self.last, meaning, self.books)], PAGES)
         out = ["FROM THE WORLD BOOK: what is true in this land. The RECORDS outrank it. Use what the moment calls for, in your own words. "
@@ -441,7 +462,7 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (standing.offers(self), great.page(self), stones.page(self), roads.page(self)))
+        out += filter(None, (standing.offers(self), great.page(self), stones.page(self), roads.page(self), crossing.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -456,7 +477,7 @@ class Scene:
         away = world.now - self.party["data"].get("last", world.now)
         if away > DAY:
             here.append(f"{away // DAY} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
-        if self.actor["data"]["trial"] == "waiting":
+        if self.rank == "waiting":
             here.append(f"The trial bell at the {self.land['gate']} rings at dawn, in about {minutes('until dawn', world.now) // HOUR} hours. "
                         f"The trial itself is no part of this scene: {self.actor['name']} has not set foot on the stair yet, and does not before the player says so.")
         out.append("WHERE AND WHEN\n" + "\n".join(here))
@@ -534,7 +555,7 @@ class Scene:
     def _who(self, name: str) -> dict | None:
         """A character in the party by their name or a part of it, or "you". Whoever shares only a family name with them is somebody else."""
         words = set(CALLED.sub("", plain(name)).split())
-        if words & {"you", "player", "character", "me"}:
+        if words & {"you", "me"} or words and words <= {"player", "character"}:  # a puppet player is somebody else
             return self.actor
         return next((one for one in self.players if words and (words <= (own := set(plain(one["name"]).split())) or own <= words)), None)
 
@@ -562,7 +583,14 @@ class Scene:
             if "project" in one["data"]:
                 self.world.bodies.bears(one, treasures.among(self.items(one["id"])))
         for one in (*self.players, self.party):
-            self.world.change(one["id"], data=one["data"], place=self.place["id"])
+            self.world.change(one["id"], data=one["data"], place=self.place["id"], region=self.party["region"])
+
+    def passes(self, until: int) -> None:
+        """Days go by for everybody here on their way somewhere."""
+        self.world.set("clock", until)
+        self.party["data"]["last"] = until
+        for one in self.living:
+            mortal.rest(one, True)
 
     def wound(self, one: dict, dice: str) -> tuple[str, str]:
         """Hurt a character. Returns how it left them, in a word and in a sentence. It counts once the turn is saved."""
@@ -645,7 +673,7 @@ class Scene:
         """What the passage has taken out of the purse of whoever is acting, or put into it. ``ask`` puts that question by itself."""
         marks, one, (heard, before), passage = [], self.actor, self.before(), passage.partition("\n\n◇")[0]  # where the story has gone on, money is only spoken of
         heard = " ".join(part for part in re.split(r'(?<=[.!?])["”]? +|\n+', heard) if COINS.search(part))
-        purse, merit = mortal.coins(one["data"]["coin"]), one["data"]["trial"] == "disciple" and "merit" in f"{before} {passage}".lower()
+        purse, merit = mortal.coins(one["data"]["coin"]), self.rank == "disciple" and "merit" in f"{before} {passage}".lower()
         said = f"{heard} {before} {passage}" + f" {purse}" * bool(re.search(r"\b(purse|everything|all)\b", passage, re.I))
         kinds = [kind for kind, words in KINDS.items() if re.search(words, said, re.I) and (merit or kind != "merit")]
         if kinds and MONEY.search(f"{before} {passage}"):  # no other kind of coin can have changed hands

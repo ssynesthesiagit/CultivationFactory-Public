@@ -36,7 +36,7 @@ def years(stage: str) -> list[tuple[str, list[str]]]:
 
 def arrive(world: World, land: dict, day: int) -> None:
     """On some days one more comes to town, and if there is no room, one that no player has dealings with moves on."""
-    due = world.setting("spirits")
+    due = world.setting(f"spirits {land['key']}")
     if due is not None and day < due:
         return
     town = world.named(land["start"], "place")["place"]
@@ -50,4 +50,4 @@ def arrive(world: World, land: dict, day: int) -> None:
     free = [one for one in here if not world.one("SELECT 1 FROM bond JOIN thing t ON t.id=toward WHERE person=? AND t.kind='player'", one["id"])]
     if len(here) > ROOM and free:
         world.change(free[0]["id"], "Moved on", place=None)
-    world.set("spirits", day + mortal.chance.randint(8, 20))
+    world.set(f"spirits {land['key']}", day + mortal.chance.randint(8, 20))

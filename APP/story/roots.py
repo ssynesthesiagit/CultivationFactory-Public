@@ -8,8 +8,6 @@ from __future__ import annotations
 
 import re
 
-from factory_authoring import names
-
 from . import mortal
 
 KIN = "father|mother|parents?|brothers?|sisters?|sons?|daughters?|child|children|wife|husband|cousins?|uncles?|aunts?|grand(?:father|mother|parents?|son|daughter)|family|kin|orphan|widow|widower"
@@ -99,12 +97,12 @@ def settled(one: dict) -> list[str]:
             *([f"In the player's own words, which are true wherever the lines above say otherwise: {data['who']}"] if data.get("who") else [])]
 
 
-def right(one: dict, known: list[str], passage: str, ask) -> str:
+def right(land: dict, one: dict, known: list[str], passage: str, ask) -> str:
     """The passage, with nothing in it that gives the character another past than theirs. ``ask`` puts a question by itself."""
     slip = " ".join([f"{one['name']}, {'woman' if one['data']['lean'] == 'f' else 'man'} of {one['data']['age']}.", *settled(one), *known])
     for name in one["data"].get("kin_names", []):
         if re.search(rf"\b{name}\b", passage) and (who := ask(NAMESAKE, LENT.format(settled=slip, passage=passage, name=name), WHO)) != "KIN":
-            passage = re.sub(rf"\b{name}\b", names.generate(mortal.chance.randrange(2**40), style="double", lean="f" if who == "ANOTHER WOMAN" else "m")["name"].split()[-1], passage)
+            passage = re.sub(rf"\b{name}\b", mortal.called(land, mortal.chance, "f" if who == "ANOTHER WOMAN" else "m")["name"].split()[-1], passage)
     parts = passage.split("\n\n")
     for at, part in enumerate(parts):
         for _ in range(2 * any(YOU.search(said) and TOUCHED.search(TITLE.sub("", said)) for said in SENTENCE.split(part))):  # now and then it leaves half of it standing

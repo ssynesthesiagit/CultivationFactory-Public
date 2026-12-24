@@ -13,6 +13,7 @@ from weapon_requirements import owned_weapon_requirements
 APP = Path(__file__).resolve().parents[1]
 BOOK = APP / "authority" / "bible" / "01_cultivators_handbook"
 REGIONS = Path(__file__).parent / "regions"
+LANDS = ("empire", "yamato")  # where somebody can be born; everybody counts the years by the first of them
 ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
 SKILLS = {
     "Athletics": "STR", "Acrobatics": "DEX", "Sleight of Hand": "DEX", "Stealth": "DEX", "Arcana": "INT", "History": "INT",
@@ -95,9 +96,14 @@ def plain(rows: list[list[str]]) -> str:
 
 
 def regions() -> list[dict]:
-    empire = region("empire")
-    shown = {key: empire[key] for key in ("key", "name", "native", "hanzi", "line", "open", "sect")}
-    return [shown, *json.loads((REGIONS / "others.json").read_text(encoding="utf-8"))]
+    """For the front page: the lands that are open, and those that nobody has written yet."""
+    return [{key: region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "open", "sect")} for land in LANDS] + json.loads((REGIONS / "others.json").read_text(encoding="utf-8"))
+
+
+def rank(one: dict, land: dict) -> str:
+    """What somebody is in this land. The robe of another land's sect counts for nothing here, and whoever was turned away there may still climb."""
+    stands = one["data"]["trial"]
+    return stands if one["data"]["sect"] == land["key"] else {"disciple": "sectless", "refused": "waiting"}.get(stands, stands)
 
 
 def mod(score: int) -> int:
@@ -117,16 +123,17 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     scores = {key: bought[key] + 2 * (key == first[0]) for key in ABILITIES}
     known = insights()
     insight = known[chance.choice([name for name in past["origins"] if name in known] or list(known))]
-    trades = _trades(past["trades"])
+    land = region(region_key)
+    trades = [land["learned"] if one in land["speech"] and "learned" in land else one for one in _trades(past["trades"])]  # nobody has to learn what they were born to
     trained = [*past["skills"], *trades]
     trained.append(_settled(chance.choice([one for one in insight["training"] if one not in trained] or insight["training"])))
     lean = chance.choice("fm")
-    name = names.generate(chance.randrange(2**40), style=chance.choice(("classic", "double", "double", "compound")), lean=lean, avoid=taken)
+    name = called(land, chance, lean, taken, ("classic", "double", "double", "compound"))
     count, sides, worth = PURSE[past["wealth"]]
     printed = re.search(r"purse.*?\((\S+) (\w+)\)", "; ".join(past["equipment"]))  # two backgrounds bring a purse of their own
     return {
         "region": region_key, "name": name["name"], "hanzi": name["hanzi"], "meaning": name["meaning"], "lean": lean,
-        "age": chance.randint(16, 24), **_born(births(region_key, past["name"])),
+        "age": chance.randint(16, 24), **_born(land, births(region_key, past["name"]), name["name"].split()[-1]),
         "background": past["name"], "wealth": past["wealth"], "abilities": scores,
         "bought": bought, "rise": first[0], "rises": past["abilities"],  # what the birth page needs to spend the points anew
         "trained": list(dict.fromkeys(trained)),
@@ -134,19 +141,29 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
         "coin": roll(printed[1])[0] * COINS[printed[2]] if printed else roll(f"{count}d{sides}")[0] * worth}
 
 
-def _born(fits: dict) -> dict:
+def called(land: dict, dice: random.Random, lean: str, taken=(), styles=("double",)) -> dict:
+    """A name as people in this land have it, the family's first."""
+    if "names" not in land:
+        return names.generate(dice.randrange(2**40), style=dice.choice(styles), lean=lean, avoid=taken)
+    house, given = next(pair for pair in iter(lambda: (dice.choice(land["names"]["houses"]), dice.choice(land["names"][lean])), None) if f"{pair[0][0]} {pair[1][0]}" not in taken)
+    return {key: join.join((house[at], given[at])) for at, (key, join) in enumerate((("name", " "), ("hanzi", ""), ("meaning", ", ")))}
+
+
+def _born(land: dict, fits: dict, own: str) -> dict:
     """Where they come from, why they climb, and everybody they have, alive or dead, by name, so that nobody has to make them up later."""
     home, *here = chance.choice(fits["home"])
     reason, *told = chance.choice([one for one in fits["reason"] if not here or len(one) == 1])
     text = chance.choice(told or here or [one for one, in fits["kin"]])
-    given = {key: names.generate(chance.randrange(2**40), style="double", lean=lean)["name"].split()[-1] for key, lean in (("man", "m"), ("woman", "f"), ("boy", "m"), ("girl", "f"))}
+    given = {}
+    for key, lean in (("man", "m"), ("woman", "f"), ("boy", "m"), ("girl", "f")):  # no two of a family have the same
+        given[key] = next(name for name in iter(lambda: called(land, chance, lean)["name"].split()[-1], None) if name not in (own, *given.values()))
     return {"home": home, "reason": reason, "kin": text.format(**given), "kin_names": [name for key, name in given.items() if f"{{{key}}}" in text]}
 
 
 def stranger(dice: random.Random, land: dict, taken: list[str], age: int) -> tuple[str, str]:
     """Somebody nobody has met: a name, and what one sees of them and what they want."""
     lean, kin = dice.choice("fm"), {name.split()[0] for name in taken[-12:]}  # those who come together are not all of one family
-    name = next(name for name in iter(lambda: names.generate(dice.randrange(2**40), style=dice.choice(("classic", "double", "double")), lean=lean, avoid=taken)["name"], None) if name.split()[0] not in kin)
+    name = next(name for name in iter(lambda: called(land, dice, lean, taken, ("classic", "double", "double"))["name"], None) if name.split()[0] not in kin)
     return name, f"{'woman' if lean == 'f' else 'man'}, aged {age}, {dice.choice(land['quirks'])}, {dice.choice(land['wants'])}"
 
 
@@ -243,7 +260,7 @@ def key(data: dict) -> str:
 
 def body(data: dict) -> dict:
     """What somebody without qi is."""
-    return {"level": 0, "pb": 0, "hp": max(1, 6 + mod(data["abilities"]["CON"])), "die": 6, "pool": "", "most": 0, "key": "", "scores": data["abilities"], "skills": {}, "arts": [], "open": []}
+    return {"level": 0, "pb": 0, "hp": max(1, 6 + mod(data["abilities"]["CON"])), "die": 6, "pool": "", "most": 0, "key": "", "scores": data["abilities"], "skills": {}, "arts": [], "open": [], "asks": {}}
 
 
 def trained(one: dict) -> list[str]:

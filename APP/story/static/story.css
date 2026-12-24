@@ -68,7 +68,7 @@ dt { color: var(--cf-muted); }
 [data-view="threshold"] #page, [data-view="birth"] #page { display: grid; gap: var(--space-7); align-content: start; width: 100%; max-width: 1240px; padding: var(--space-7) var(--space-6); }
 [data-view="threshold"] h1, .birth h1 { font-size: var(--text-2xl); }
 .doors, .lives { display: grid; gap: var(--space-5); }
-.door-row { display: grid; grid-template-columns: minmax(0, 2.4fr) repeat(3, minmax(0, 1fr)); gap: var(--space-5); align-items: stretch; }
+.door-row { display: grid; grid-template-columns: repeat(2, minmax(0, 2fr)) repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: stretch; }
 .door { display: grid; grid-template-rows: 340px auto; gap: var(--space-4); }
 .door > .hanzi { display: grid; place-items: center; border: 1px solid var(--cf-line); border-radius: var(--cf-radius); background: linear-gradient(90deg, transparent calc(50% - 1px), var(--cf-line) 0 calc(50% + 1px), transparent 0), var(--cf-panel); color: var(--cf-muted); font-size: 3.25rem; line-height: 1.25; }
 .door > .hanzi span { padding: .15em 0; background: var(--cf-panel); letter-spacing: .1em; writing-mode: vertical-rl; }
@@ -76,6 +76,8 @@ dt { color: var(--cf-muted); }
 .gate::before, .gate::after { content: ""; position: absolute; background: var(--cf-shell); animation: catch-light 1.2s cubic-bezier(.16, 1, .3, 1) backwards; }
 .gate::before { inset: 0; mask: var(--cf-gate) center / contain no-repeat; }
 .gate::after { inset: 46% 34% 13%; mask: var(--cf-scene) bottom / contain no-repeat; animation-delay: .35s; }
+.gate.yamato::before { mask-image: url("gate-yamato.svg"); }
+.gate.yamato::after { display: none; }
 @keyframes catch-light { from { opacity: 0; } }
 .door-text { display: grid; gap: var(--space-2); align-content: start; justify-items: start; }
 .worlds { justify-self: stretch; margin-top: var(--space-2); }
@@ -260,7 +262,7 @@ button.row:hover strong { color: var(--cf-link-hover); }
 .back { justify-self: start; min-height: 0; }
 
 @media (max-width: 1180px) {
-  .door-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .door-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .door { grid-template-rows: 180px auto; }
   .door > .hanzi { font-size: 2.5rem; }
   .door.open { grid-column: 1 / -1; grid-template: 340px / minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; }

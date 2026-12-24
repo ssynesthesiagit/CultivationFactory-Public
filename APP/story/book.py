@@ -49,7 +49,7 @@ def mysteries() -> dict[str, list[list[str]]]:
             for file, title, text in _written() if (blocks := ANSWERS.findall(text))}
 
 
-@lru_cache(maxsize=1)
-def signs() -> dict[str, list[str]]:
-    """The answers that show themselves in time, and how."""
-    return {answer: shown for _, _, text in _written() for line in re.findall(r"^- ([^\n]+)", text, re.M) for answer, *shown in [line.split(" > ")] if shown}
+@lru_cache(maxsize=4)
+def signs(region: str) -> dict[str, list[str]]:
+    """The answers that show themselves in this land in time, and how."""
+    return {answer: shown for file, _, text in _written() if file in books(region) for line in re.findall(r"^- ([^\n]+)", text, re.M) for answer, *shown in [line.split(" > ")] if shown}

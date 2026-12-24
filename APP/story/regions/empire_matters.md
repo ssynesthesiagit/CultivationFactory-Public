@@ -372,6 +372,40 @@ drawn, and comes out when the matter turns.
 - Somebody has told {name}'s home that {name} is dead, and has been keeping the larger part of the money.
 - There is somebody in the grave. They came here before {name} did, for the same reason, and the name was given to them for the journey.
 
+# Ashore
+
+## The clerk at the customs house has filled in four forms about {name} and none of them fits. A person without a registration slip cannot be let in, and cannot be sent back either, since for that one has to have been let in. There is a bench for such cases. {who} has been sitting on it for eleven years, has a cushion, and moves up. They know a fifth form. It asks for the name of a dead person who will vouch for one, and {who} has a list, and would like {name} to take one letter into the town for it.
+- The letter is addressed to the clerk's superior and says that the clerk died nine years ago and goes on working.
+- Whoever takes a name from the list takes over its taxes. {who} has been living off the rebate.
+
+## {name} held out a bare arm at the gate, as one does at home, and the whole queue has laughed. A man in a fine coat did not laugh. He has read what is on it, slowly, line by line, in a whisper, and has offered eight gold for the arm: a copy will do, he says, and that he draws well. {who}, who sells buns there, shakes their head very slightly behind his back. Two porters have put down the poles of a closed litter beside {name}.
+- He is a collector. He has eleven arms at home behind glass, and only the first two were copies.
+- He comes from the islands himself, has had his own skin changed, and has found on {name}'s arm the debt that his family still owes to theirs.
+
+## An examiner of the Granary is testing foreigners on the quay, one after the other, and has put a stamp on {name}'s hand: unclassified. Until the matter is settled nobody may sell {name} food, for reasons of purity. {who} has the same stamp, and has had it since spring. They live on what falls off barges. They say that the stamp comes off with vinegar and somebody else's spit, and that by evening the examiner is always drunk. He has the other stamp in his left sleeve.
+- The other stamp says "fit for the high terraces", and those who have it are fetched the same night.
+- The examiner stamps as he is told to by a needle in his palm. It pointed at {name} and swung round twice.
+
+## {name} has been given a receipt by a friendly young official, with a red seal, and has bowed for it. {who}, an old woman from the islands who has a noodle stall here, has read it and has stopped stirring. It is a receipt for {name}. Somebody has bought {name}, at the usual price, from the captain, and will be along at the hour of the rooster with a rope. The official is still standing at the corner, counting. {who} says that in this country everything is true that has a seal on it, and that she has a potato, and a knife.
+- With a second seal the paper could also say that {name} is the buyer. The official would be the only thing for sale on the quay.
+- She sold her own son that way, without knowing what she put her thumb to, and has had the stall here ever since, to read other people's papers.
+
+## In the street a man has fallen down, and lies there. People go round him, politely, and look at the sky. {name} has stopped, and now everybody has stopped, at a little distance, and looks at {name}. {who} hisses out of a doorway to come away at once: whoever touches a man like that has done it, says the law here, and pays for the coffin. The man has opened one eye. He has said something, very low, in the speech of the islands.
+- He does that every day at the same corner, and lives on coffins. His partner is the one in the doorway.
+- He came over on a ship like {name}'s, and what he said was a warning: he has been followed since the quay by somebody who does not have a shadow, and it has stopped as well.
+
+## A troupe that plays "The Savages of the Grey Isles" has lost its savage, and the manager has seen {name} come off the ship. It is one evening, for two silver: growl, eat a raw fish and be beaten by the general. All of the tickets are sold. {who} plays the general, badly, and is in despair. They ask {name}, behind their hand, whether people over there really hit as hard as one hears, because the magistrate is going to sit in the first row. The last savage said something from the stage that was not in the play.
+- He said how the magistrate's father got his money, and the troupe wants it said again, by somebody who does not know what they are saying.
+- The magistrate has asked for real blood. {who} has been given a real sword, and has not dared to tell anybody.
+
+## Before {name} has found an inn, {who} has found {name}: they belong to the Society for the Welcome of Foreigners, have a banner, and are alone. There is a bed, a hot supper and a book in which one enters one's name, the names of one's family, and what each of them is worth. {who} is so glad that somebody has come. They have cooked for twelve. Across the street a man in a green cap has unfolded a newssheet, and it is upside down.
+- The book goes to the green caps every tenth day. {who} thinks that it is kept in the archive because it is so beautiful.
+- Eleven came, one after the other, since autumn, and all of them left in the night without saying goodbye. They are still in the house.
+
+## A child has been walking behind {name} since the quay, and does everything that {name} does: stops, looks up, scratches its neck. It wears a paper sash that says "official guide". It costs a copper an hour and answers each question with the truth, since it is too young for a licence to lie. {who}, who has the licence, is angry. They want the child gone and offer {name} a very cheap room for it. The child has just said, in its clear voice, what is the matter with that room.
+- The child is a hundred and forty years old and has a stamp from the last dynasty but one. It attaches itself to those who will be of consequence, or who will not live long.
+- {who} is its mother, and the quarrel is their business. The room is fine, and the two split the coppers.
+
 # In a stone
 
 ## A man in a robe that nobody has worn since before the Empire steps out of the stone, thin, polite and covered in dust, and asks {name}, whose stone it was, what year it is. He takes {name} for the one who was to wake him, and holds out a ring for the trouble. {who} has already sent for the Audit, which pays two gold for whatever comes out of a stone alive. Until they come he has to be somewhere else, and he knows nobody else here.
