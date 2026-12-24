@@ -468,6 +468,7 @@ _KNOWN_BIBLE_RANGE_MISMATCHES = {
     "tianxia.subpath.qi.tea_sage_cultivator.feature.ceremony_of_honest_steam",  # a ritual laid before the fight, around its user
     "tianxia.subpath.qi.venomous_poison_cultivator.feature.venomous_incarnation",  # a form of its user; the 30 feet belong to Venom Possession inside it
     "tianxia.subpath.qi.yin_yang_cultivator.feature.balanced_flow",  # a stance; Touch belongs to Restorative Palm inside it
+    "tianxia.talent.wax.hundred_seal_conflagration_wick_talent",  # its seals burn within the printed 90 feet of its user, who sets them off
     "tianxia.tradition.spirit.candlemaker.feature.thousand_year_lantern",  # measured from the Lantern, which its user carries
 }
 

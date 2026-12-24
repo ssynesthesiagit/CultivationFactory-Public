@@ -722,7 +722,7 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
     left on those standing there. A printed check is rolled once and measured against each one's own DC (``each``: rolled
     for each). ``aspect``: only areas made by that Aspect; ``hostile``: only what a foe made; ``count``: the user picks
     this many; ``on_failure`` "suppress": what holds is quiet for 1 round; ``feedback``: {"dice", "most", "ability",
-    "on_fail"}: what a maker suffers for each of its patterns undone; ``steps`` lowers the Severity of weather by
+    "on_fail", "on_success"}: what a maker suffers for each of its patterns undone; ``steps`` lowers the Severity of weather by
     that many and ends what has none left."""
     from . import effect_endings, typed_executor
     from .on_hit_data import roll_aspect
@@ -793,7 +793,7 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
         if maker is not None and maker.active and maker.team_id != actor.team_id:
             dice = {**back["dice"], "count": int(back["dice"]["count"]) * min(count, int(back["most"]))}
             typed_executor.run_effects(replace(ctx, targets=[maker], target=maker), [{
-                "type": "save", "ability": back["ability"], "dc": "technique_save_dc", "on_success": [{"type": "half_damage"}],
+                "type": "save", "ability": back["ability"], "dc": "technique_save_dc", "on_success": [{"type": "half_damage"}, *copy.deepcopy(back.get("on_success") or [])],
                 "on_fail": [{"type": "damage", "dice": dice, "damage_types": back["damage_types"]}, *copy.deepcopy(back.get("on_fail") or [])]}])
 
 
@@ -960,7 +960,7 @@ def end_areas(ctx: Any, row: dict[str, Any]) -> None:
         return
     start = point(ctx.engine, ctx.actor)
     aim = getattr(ctx.intent, "destination", None) or ctx.damage_cache.get("_checkpoint_aim") or start
-    _end_kinds(ctx, row, area_cells(ctx.engine, start, aim, ctx.typed["area"]))
+    _end_kinds(ctx, row, area_cells(ctx.engine, start, aim, row.get("area") or ctx.typed["area"]))
 
 
 def standing_dispels(engine: Any) -> None:

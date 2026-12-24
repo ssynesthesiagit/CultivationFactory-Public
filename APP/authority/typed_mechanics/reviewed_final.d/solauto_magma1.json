@@ -109,7 +109,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.magma.volcanic_smoke_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
    "text_sha256": "45dbc057fd8b77f25ec6405a4a1f3f664ecdd0779b0385b4abc24f67f932fbda",

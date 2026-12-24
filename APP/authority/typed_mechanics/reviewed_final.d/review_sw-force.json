@@ -1568,7 +1568,10 @@
    },
    "target": null,
    "text_sha256": "63635d4ea868aa879d0c220c593058474b892fc17681fc12f7e479c1df80de21",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.force.one_finger_holds_back_heaven": {
    "effects": [
@@ -1687,7 +1690,10 @@
    "duration": null,
    "target": null,
    "text_sha256": "01037cc38469077225a4263227ead76a412b4f14c1703a1f6fd1a35168e76b88",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.force.barriers_counters_movement#pressure_step": {
    "effects": [
@@ -2198,6 +2204,10 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#break_the_proud_weapon": {
@@ -2945,6 +2955,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.glass.lens_of_the_honest_crack_bonus_action_60_ft": {
@@ -3201,6 +3214,11 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Projected",
+    "Palace Lens Array",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#lens_of_stored_pressure": {

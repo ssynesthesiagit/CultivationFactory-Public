@@ -213,6 +213,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#pulling_chain": {
@@ -345,7 +348,10 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation#sword_pressure": {
    "text_sha256": "e47ef9e82c350ec6f3eac77ca787fa490ed2789cd92696e03dd5a099028c84a8",
@@ -854,6 +860,10 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Reach",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#vein_draw": {
@@ -1196,7 +1206,10 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.smoke.sovereign_smoke_arts#thousand_chimney_escape": {
    "text_sha256": "340314500495152349b1904865a3f14c507ce71d4a537a535b9fecd3626dcf0f",
@@ -1305,6 +1318,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.smoke.the_last_breath_hides_the_empire": {
@@ -1383,7 +1399,12 @@
      "condition_data": {
       "label": "Followed by its soot: Hidden and Invisible do not work against whoever follows it",
       "rule": {
-       "suppress_hide_invisibility_against_source": true
+       "suppress_hide_invisibility_against_source": true,
+       "traced": 1000,
+       "no_benefit_from": [
+        "invisible",
+        "hidden"
+       ]
       }
      },
      "duration": "one_minute"
@@ -1401,14 +1422,51 @@
        "type": "condition",
        "condition": "invisible",
        "applies_to": "target",
-       "duration": "one_minute"
+       "duration": "one_minute",
+       "condition_data": {
+        "label": "Hidden Witness: invisible until it attacks or leaves the smoke",
+        "lasts_while": "inside silent ash-smoke"
+       }
       }
      ]
+    },
+    {
+     "type": "pending_technique_result",
+     "applies_to": "self",
+     "shelters": true,
+     "save_mode": "ADVANTAGE"
+    },
+    {
+     "type": "extra_targets",
+     "count": "any",
+     "effects": [
+      {
+       "type": "pending_technique_result",
+       "applies_to": "target",
+       "shelters": true,
+       "save_mode": "ADVANTAGE"
+      }
+     ],
+     "who": "ally",
+     "range_ft": 1000,
+     "sight": false,
+     "automatic_recipients": "allies"
+    },
+    {
+     "type": "displace_object",
+     "name": "Carry the Evidence",
+     "size": [
+      "tiny",
+      "small",
+      "medium"
+     ],
+     "distance_ft": 120,
+     "within_ft": 60
     }
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "When an enemy within 120 feet declares an attack or a Domain",
+    "trigger": "An enemy within 120 feet declares an attack, a Domain, an Inheritance or an escape",
     "requirement": null,
     "source": "reviewed",
     "trigger_events": null,
@@ -1431,6 +1489,17 @@
        "tagged": [
         "Domain",
         "Inheritance"
+       ]
+      }
+     },
+     {
+      "kind": "technique_used",
+      "range_ft": 120,
+      "where": {
+       "by": "enemy",
+       "carries": [
+        "teleport",
+        "swap_places"
        ]
       }
      }
@@ -1456,7 +1525,10 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.dual_wielding.mirror_parry_reversal_guard": {
    "text_sha256": "7a375cb49ac77d6cc1a85661a4ddc2009b49b7309e5cff29b396203f22f1c8a2",
@@ -1651,7 +1723,11 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Realm Evolutions",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#20_ft_speed": {
    "text_sha256": "60ae6f3ce6b17dca59a57ac23acd94b75b6bdeaad6dac232d252c9c5ea1524d9",
@@ -1692,7 +1768,16 @@
      "type": "state",
      "name": "venom_sovereign",
      "applies_to": "self",
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "trail": {
+      "name": "Venomous trail",
+      "terrain": "venomous trail",
+      "difficult": "all",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
     }
    ],
    "activation": {
@@ -1720,7 +1805,7 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1765,6 +1850,9 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   }
  }

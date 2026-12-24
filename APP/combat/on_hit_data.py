@@ -367,7 +367,8 @@ def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = Non
 
     engine, actor, numbers, check = ctx.engine, ctx.actor, ctx.numbers or {}, check or {}
     pb = int(numbers.get("pb") or 0)
-    bonus = pb + int(numbers.get("key_mod") or 0) + sum(int(x) for x in (_exhaustion_check_penalty(ctx, actor),) if isinstance(x, int))
+    bonus = int(check["fixed"]) if check.get("fixed") is not None else pb + int(numbers.get("key_mod") or 0)  # a printed "+7"
+    bonus += sum(int(x) for x in (_exhaustion_check_penalty(ctx, actor),) if isinstance(x, int))
     bonus += int(check.get("bonus") or 0)
     if check.get("double_pb_from_cl") and int(numbers.get("cl") or 0) >= int(check["double_pb_from_cl"]):
         bonus += 2 * pb

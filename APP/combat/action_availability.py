@@ -439,11 +439,12 @@ def named_with(action: Any, words: Any) -> bool:
 
 def _technique_barred(actor: Any, action: Any) -> bool:
     """Condition or area rules: ``bars_techniques`` is true for every Aspect technique, or names the effect kinds it keeps from being
-    used ("weapon": delivered with one); ``bars_system``: whole systems (combat/chosen_system.py); ``bars_named``: abilities of any kind
+    used ("weapon": delivered with one; "somatic": worked with the hands, so neither a weapon's attack nor a spoken one); ``bars_system``: whole systems (combat/chosen_system.py); ``bars_named``: abilities of any kind
     with one of these words in their name or tags ("rage"); ``bars_damage_types`` stops a technique whose only damage type is one of these.
     ``no_concentration`` stops whatever needs Concentration. ``bars_features`` stops any feature that is one of these: "any" (of a cultivation system),
     "harmful", "field" (it lays an area), or has an effect of this kind."""
     from .area_safety import builtin_harmful_effect
+    from .speech import needs_voice
     from .typed_executor import condition_rules, walk_effects
 
     typed = (action.parameters or {}).get("typed") or {}
@@ -470,6 +471,8 @@ def _technique_barred(actor: Any, action: Any) -> bool:
     types = {str(kind).lower() for row in rows if row.get("type") == "damage" for kind in row.get("damage_types") or ()}
     for rule in rules:
         bar = rule.get("bars_techniques")
+        if bar and bar is not True and "somatic" in bar and not typed.get("weapon") and not needs_voice(action):
+            return True
         if bar is True or bar and ("weapon" in bar and typed.get("delivered_by") or any(row.get("type") in bar or "weapon" in bar and row.get("strike_with") == "weapon" for row in rows)):
             return True
         if len(types) == 1 and types <= set(rule.get("bars_damage_types") or ()):

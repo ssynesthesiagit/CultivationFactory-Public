@@ -2915,7 +2915,10 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.formations.reinforced_nodes_node": {
    "text_sha256": "d9ddf5658359fa6cf7da90af6c244cb7494ccc7d3e3d60f9004753e1fd5c67cb",
@@ -3314,7 +3317,7 @@
         "Suppressing Vein",
         "Killing Line",
         "Binding Array",
-        "Sealing Gate"
+        "Sealing Gate Pattern"
        ],
        "once": "turn"
       },
@@ -3327,7 +3330,7 @@
         "Suppressing Vein",
         "Killing Line",
         "Binding Array",
-        "Sealing Gate"
+        "Sealing Gate Pattern"
        ],
        "once": "turn"
       },
@@ -3340,7 +3343,7 @@
         "Suppressing Vein",
         "Killing Line",
         "Binding Array",
-        "Sealing Gate"
+        "Sealing Gate Pattern"
        ],
        "once": "turn",
        "state": "third_layer"
@@ -3440,6 +3443,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#sovereign_pulse": {
@@ -3461,7 +3467,7 @@
         "Suppressing Vein",
         "Killing Line",
         "Binding Array",
-        "Sealing Gate"
+        "Sealing Gate Pattern"
        ],
        "once": "turn"
       }
@@ -3609,7 +3615,10 @@
     "kind": "self",
     "text": "One Formation Array you control"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.formations.rapid_array_node": {
    "text_sha256": "ebc5b3ff510c09c4569ea855a01a88b701548f05240b4a9663dc83be5d165093",
@@ -5061,6 +5070,18 @@
               "ability": "CHA",
               "when": "end"
              }
+            },
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "select": "beneficial",
+             "count": "all",
+             "fed_by": "resource:core.stamina",
+             "spares_secret": true,
+             "on_success": "suppress",
+             "success_rounds": 10,
+             "until": "holder",
+             "quiet": true
             }
            ]
           },
@@ -5083,6 +5104,18 @@
               "ability": "CHA",
               "when": "end"
              }
+            },
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "select": "beneficial",
+             "count": "all",
+             "fed_by": "resource:core.qi",
+             "spares_secret": true,
+             "on_success": "suppress",
+             "success_rounds": 10,
+             "until": "holder",
+             "quiet": true
             }
            ]
           },
@@ -5105,6 +5138,18 @@
               "ability": "CHA",
               "when": "end"
              }
+            },
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "select": "beneficial",
+             "count": "all",
+             "fed_by": "resource:core.resonance",
+             "spares_secret": true,
+             "on_success": "suppress",
+             "success_rounds": 10,
+             "until": "holder",
+             "quiet": true
             }
            ]
           }
@@ -5208,7 +5253,10 @@
     "text": "one creature"
    },
    "preparation_time": "30 days",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.talismans.talisman_god_body_heavenly_seals#talisman_reflection": {
    "text_sha256": "c05f4c5b0a63407b5b5f77c30c3c8930c6b4c2e82f02e472cae623afb4774bb8",
@@ -5269,11 +5317,20 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_wall": {
    "text_sha256": "d29eede136665d0e51f61e8ea3e7e10fd77d25f16fc769b7cfa6b892b5f9a66b",
    "effects": [
+    {
+     "type": "spend_resource",
+     "applies_to": "self",
+     "resource_id": "cp",
+     "formula": "pool_spent-1"
+    },
     {
      "type": "zone",
      "applies_to": "area",
@@ -5287,7 +5344,7 @@
       "see_through": false,
       "object": {
        "ac": 15,
-       "hp": "10",
+       "hp": "10*pool_spent",
        "scope": "wall"
       }
      }
@@ -5309,6 +5366,11 @@
      {
       "resource": "cp",
       "amount": 1
+     },
+     {
+      "resource": "prepared_talisman",
+      "amount": 1,
+      "amount_max": 14
      }
     ]
    ],
@@ -5319,15 +5381,37 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit": {
    "text_sha256": "51f05674f4fc73b41ef69fdaa5856c1483be82c1bca2601102c8260f0cd5361c",
    "effects": [
     {
      "type": "summon",
-     "group": "talisman_spirit",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:91"
+     "group": "talisman_spirit"
+    },
+    {
+     "type": "mark",
+     "mark": "Carried Talisman",
+     "applies_to": "self",
+     "count": 1,
+     "stacking": 3,
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     }
+    },
+    {
+     "type": "mark",
+     "mark": "Carried Talisman",
+     "applies_to": "self",
+     "count": 2,
+     "stacking": 3,
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     },
+     "only_with": "tianxia.talent.talismans.talisman_god_body_heavenly_seals#living_scripture_servitor"
     }
    ],
    "activation": {
@@ -5356,7 +5440,51 @@
    "target": {
     "text": "a prepared talisman"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "state": [
+      "with 5000 talisman_spirit",
+      "marked carried talisman"
+     ],
+     "name": "Talisman Spirit: trigger the talisman it carries",
+     "economy": "no_action",
+     "cost": [],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Carried Talisman",
+       "applies_to": "self",
+       "count": 1
+      },
+      {
+       "type": "state",
+       "name": "spirit_carries",
+       "label": "Your next talisman starts from your Talisman Spirit",
+       "applies_to": "self",
+       "duration": "turn",
+       "lends_origin": {
+        "type": "origin_choice",
+        "summon": "talisman_spirit",
+        "of": [
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman",
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+         "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+         "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman",
+         "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+         "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+        ]
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#ancestral_battle_dress": {
    "text_sha256": "cabd336984dc8b6e3e0ec3507911e514afc4b390dc66740984955041a05eca9a",
@@ -6863,7 +6991,10 @@
    "automation_coverage": "FULL",
    "modifier": null,
    "options": null,
-   "answers": null
+   "answers": null,
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.jester.punchlines_prop_counters#thrown_slipper_rebuke": {
    "text_sha256": "340c9f2248a52e23a812774181a5d9f1dd983cf244513207acbe4cf84e642e5c",
@@ -9472,7 +9603,11 @@
    "target": {
     "text": "up to PB enemies (or one boss)"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Supreme Narrative Illusion",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.illusion.sensory_aura_tactical_illusions": {
    "text_sha256": "1394a8eb44f84aa536ab3722731b100ab0c1e99eaba85ec0f7ec6ada843269d0",
@@ -10339,7 +10474,61 @@
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#moving_rampart": {
    "text_sha256": "67b748edb4b0abba264a732c1eda60db9097ca78f6ed96536eec667486ae9457",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Behind the Wall",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
+        }
+       ],
+       "who": "ally",
+       "range_ft": 5,
+       "sight": false,
+       "automatic_recipients": "allies"
+      }
+     ],
+     "by": "self"
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "effects": [
+        {
+         "type": "teleport",
+         "applies_to": "target",
+         "distance_ft": 120,
+         "no_opportunity_attacks": true,
+         "beside_user": true
+        }
+       ],
+       "who": "ally",
+       "requires_mark": "Behind the Wall",
+       "range_ft": 120,
+       "sight": false,
+       "allow_decline": true,
+       "choice_name": "Moving Rampart: carry allies"
+      }
+     ],
+     "by": "self",
+     "own_turn": true,
+     "self": "shield_face"
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -10358,7 +10547,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -10466,6 +10655,79 @@
        }
       ]
      }
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Moving Rampart: turn the Shield Face",
+     "activation": {
+      "needs": "shield_face"
+     },
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Turn the Shield Face",
+       "count": 1,
+       "options": [
+        {
+         "label": "North",
+         "effects": [
+          {
+           "type": "shield_face",
+           "applies_to": "self",
+           "edge": "north",
+           "width_ft": 5,
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "South",
+         "effects": [
+          {
+           "type": "shield_face",
+           "applies_to": "self",
+           "edge": "south",
+           "width_ft": 5,
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "West",
+         "effects": [
+          {
+           "type": "shield_face",
+           "applies_to": "self",
+           "edge": "west",
+           "width_ft": 5,
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "East",
+         "effects": [
+          {
+           "type": "shield_face",
+           "applies_to": "self",
+           "edge": "east",
+           "width_ft": 5,
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -10635,6 +10897,15 @@
     {
      "type": "on_event",
      "event": "missed",
+     "effects": [
+      {
+       "type": "state",
+       "name": "second_answer",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "label": "Second Answer: the next attack meets an echo of your Shield"
+      }
+     ],
      "on": "self",
      "by": "enemy",
      "watcher": "any_creature",
@@ -10643,19 +10914,20 @@
       "TAL_SHIELD_COVER_ALLY"
      ],
      "limit": "once_per_round",
-     "effects": [
-      {
-       "type": "ac_bonus",
-       "applies_to": "self",
-       "flat": 3,
-       "next": true,
-       "duration": "until_start_of_your_next_turn"
-      }
-     ]
+     "once_group": "second_answer"
     },
     {
      "type": "on_event",
      "event": "missed",
+     "effects": [
+      {
+       "type": "state",
+       "name": "second_answer",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "label": "Second Answer: the next attack meets an echo of your Shield"
+      }
+     ],
      "on": "ally",
      "by": "enemy",
      "watcher": "any_creature",
@@ -10664,15 +10936,7 @@
       "TAL_SHIELD_COVER_ALLY"
      ],
      "limit": "once_per_round",
-     "effects": [
-      {
-       "type": "ac_bonus",
-       "applies_to": "target",
-       "flat": 3,
-       "next": true,
-       "duration": "until_start_of_your_next_turn"
-      }
-     ]
+     "once_group": "second_answer"
     }
    ],
    "modifier": null,
@@ -10695,7 +10959,73 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "stands_for": "SHIELD_BASE_ACTIVE_DEFENSE",
+   "answers": [
+    {
+     "name": "The echo answers",
+     "free": true,
+     "after": "roll",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "The next attack against you while you bear the echo",
+      "trigger_reading": [
+       {
+        "kind": "attacked",
+        "where": {
+         "self": "second_answer"
+        }
+       }
+      ]
+     },
+     "stands_for": "SHIELD_BASE_ACTIVE_DEFENSE",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 3,
+       "duration": "triggering_attack"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.second_answer"
+      }
+     ]
+    },
+    {
+     "name": "The echo answers",
+     "free": true,
+     "after": "roll",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "The next attack against an ally who bears the echo",
+      "trigger_reading": [
+       {
+        "kind": "ally_attacked",
+        "range_ft": 1000,
+        "where": {
+         "subject": "second_answer"
+        }
+       }
+      ]
+     },
+     "stands_for": "SHIELD_BASE_ACTIVE_DEFENSE",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "ally",
+       "flat": 3,
+       "duration": "triggering_attack"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "ally",
+       "condition": "state.second_answer"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.shield.smashing_counter_deflect_counter": {
    "text_sha256": "0a5a8b5f74e394d3ce0b9575cdec079acfa5ba856e3ccb0479f90b3ff6cc4be8",
@@ -10801,13 +11131,16 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus"
      ],
-     "plus_ft": 15
+     "shield_face": {
+      "slows_ft": 20,
+      "width_ft": 30
+     }
     },
     {
      "of": [
@@ -11120,6 +11453,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster#calamity_finds_a_path": {
@@ -11281,7 +11617,10 @@
    "target": {
     "text": "One creature"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#execration_word": {
    "text_sha256": "cd3d5d64a6b6719dbdf1c431d93418c516c2d2bafabbc10f29a64863bc33bad6",
@@ -12076,7 +12415,10 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.fate.words#subvert_harm": {
    "text_sha256": "3d0a8c4307a87480f67b6d07b1f539583e317926d4764958bec913b1da83c927",
@@ -13202,7 +13544,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -13228,7 +13570,8 @@
             "applies_to": "target"
            }
           ],
-          "on_success": []
+          "on_success": [],
+          "advantage_if_state": "not hurried"
          }
         ],
         "all_areas": true
@@ -14089,6 +14432,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#judgment_writ": {
@@ -15131,6 +15477,10 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation": {

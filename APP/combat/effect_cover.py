@@ -29,7 +29,7 @@ EDGES = {'north': (0, -1), 'south': (0, 1), 'west': (-1, 0), 'east': (1, 0)}
 
 def face(ctx, row):
     """A Shield Face: a wall on one edge of the user's space that goes where they go. ``edge`` names it, or faces the attacker.
-    ``cover`` is what it gives: 5 for Three-Quarters Cover, TOTAL for Total Cover."""
+    ``cover`` is what it gives: 5 for Three-Quarters Cover, TOTAL for Total Cover. ``slows_ft``: forced movement across it is that much shorter."""
     from .typed_executor import effect_expiry
     actor = ctx.actor
     edge = row.get('edge')
@@ -43,11 +43,11 @@ def face(ctx, row):
         old.data = {**old.data, 'edge': edge, 'cover': cover, 'label': f"Shield Face to the {edge}: {label} ({old.data['width_ft']} feet wide)"}
         return
     ctx.engine._apply_condition(actor, FACE, ctx.source, actor.entity_id, expires_on=effect_expiry(ctx, row, actor, condition=True),
-        data={'edge': edge, 'cover': cover, 'width_ft': row['width_ft'], 'label': f"Shield Face to the {edge}: {label} ({row['width_ft']} feet wide)"})
+        data={'edge': edge, 'cover': cover, 'width_ft': row['width_ft'], 'slows_ft': row.get('slows_ft', 0), 'label': f"Shield Face to the {edge}: {label} ({row['width_ft']} feet wide)"})
 
 
-def faces(engine):
-    """Every Shield Face raised now: (the bearer's square center, half its space, its direction, half its width, its cover), in squares."""
+def faces(engine, gives='cover'):
+    """Every Shield Face raised now: (the bearer's square center, half its space, its direction, half its width, its cover or its ``slows_ft``), in squares."""
     out = []
     for actor in engine.state.actors.values():
         for held in actor.conditions.values():
@@ -55,7 +55,7 @@ def faces(engine):
                 cells = engine._actor_cells(actor)
                 side = len({x for x, _y in cells}) / 2
                 middle = (sum(x for x, _y in cells) / len(cells), sum(y for _x, y in cells) / len(cells))
-                out.append((middle, side, EDGES[held.data['edge']], held.data['width_ft'] / 10, held.data.get('cover', 5)))
+                out.append((middle, side, EDGES[held.data['edge']], held.data['width_ft'] / 10, held.data.get(gives, 5)))
     return out
 
 
@@ -70,6 +70,12 @@ def behind_face(raised, start, end):
     return 0
 
 
+def slowed_ft(engine, start, end):
+    """How many feet a Shield Face between these squares takes off forced movement."""
+    raised = faces(engine, 'slows_ft')
+    return max(behind_face(raised, start, end), behind_face(raised, end, start)) if raised else 0
+
+
 def face_cover(engine, attacker, target):
     """What a melee attack meets: a Shield Face raised against it, and no other cover."""
     raised = faces(engine)
@@ -77,11 +83,15 @@ def face_cover(engine, attacker, target):
                for a in engine._actor_volume(attacker) for b in engine._actor_volume(target)) if raised else 0
 
 
-def granted(target, ranged=False):
-    """Cover a condition gives against everything, wherever it comes from (rule "cover": 2 for Half, 5 for Three-Quarters), or
-    against ranged attacks only ("cover_vs_ranged")."""
+def granted(engine, attacker_id, target, ranged=False):
+    """Cover a condition gives against everything, wherever it comes from (rule "cover": 2 for Half, 5 for Three-Quarters, 99
+    for Total: no attack hits and no harmful effect from outside takes hold), or against ranged attacks only
+    ("cover_vs_ranged"). "body_shield": as much, from a creature it is grappling, against anyone else."""
+    from .hold_position import grappled_by
     from .typed_executor import condition_rules
-    return max((max(row.get('cover') or 0, ranged and row.get('cover_vs_ranged') or 0) for row in condition_rules(target)), default=0)
+    shielded = any(held.entity_id != attacker_id for held in grappled_by(engine, target))
+    return max((max(row.get('cover') or 0, ranged and row.get('cover_vs_ranged') or 0, shielded and row.get('body_shield') or 0)
+                for row in condition_rules(target)), default=0)
 
 
 def reduction(engine, attacker, target, cover, mode=None):
@@ -184,7 +194,7 @@ def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', ta
     for a, b, ray in selected:
         body = 2 if any(point(cell) in bodies for cell in ray[1:-1]) else 0
         values.append(max(ray_bonus(engine, ray, deep=True), body, behind_face(raised, a, b) if raised else 0))
-    bonus = max(min(values, default=0), granted(target, purpose == 'attack'))
+    bonus = max(min(values, default=0), granted(engine, source_actor_id, target, purpose == 'attack'))
     if source is not None and purpose == 'effect' and point(source.position) in origins:  # an effect that comes from its user over an area's edge
         from .attack_modes import crossing_cover
         bonus = max(bonus, crossing_cover(engine, source, target)[0])
@@ -245,15 +255,18 @@ def _formula(text: Any, numbers: dict[str, Any]) -> int | None:
 
 
 def stats(zone: Any) -> dict[str, Any] | None:
-    """The wall's AC and hit points (None when the text prints neither, or the wall is not solid)."""
-    rule = (zone.trigger_profile.get("wall") or {}).get("object") or zone.trigger_profile.get("centre_object") or {}
+    """The wall's AC and hit points (None when the text prints neither, or the wall is not solid), or those
+    of each square of a field that can be cut open (zone field "sections")."""
+    rule = (zone.trigger_profile.get("wall") or {}).get("object") or zone.trigger_profile.get("centre_object") or zone.trigger_profile.get("sections") or {}
     numbers = zone.trigger_profile.get("numbers") or {}
     ac, hp = _formula(rule.get("ac"), numbers), _formula(rule.get("hp"), numbers)
     if ac is None or hp is None:
         return None
+    if zone.trigger_profile.get("cracked"):  # any hit breaks it
+        rule, hp = {**rule, "threshold": 0, "resist": [], "resist_below_cl": False}, 1
     hp = max(1, hp - int(zone.trigger_profile.get("weakened_by") or 0))
     ac += int(zone.trigger_profile.get("reinforced") or 0)
-    return {"ac": ac, "hp": hp, "posts": int(rule.get("posts") or 0), "falls_at": int(rule.get("falls_at") or 1), "scope": rule.get("scope") or "section", "threshold": _formula(rule.get("threshold"), numbers) or 0, "immune": [str(kind).upper() for kind in rule.get("immune") or []],
+    return {"ac": ac, "hp": hp, "posts": int(rule.get("posts") or 0), "falls_at": int(rule.get("falls_at") or 1), "scope": rule.get("scope") or "section", "threshold": (_formula(rule.get("threshold"), numbers) or 0) + int(zone.trigger_profile.get("reinforced_threshold") or 0), "immune": [str(kind).upper() for kind in rule.get("immune") or []],
             "panel_ft": rule.get("panel_ft"),
             "resist_below_cl": bool(rule.get("resist_below_cl")),  # Resistance to everything a creature of a lower Cultivation Level deals to it
             "spared_while": rule.get("spared_while"),  # while its owner is in this state such a creature does not damage it at all
@@ -284,7 +297,8 @@ class WallSection:
         self.ac, self.damage_threshold, self.damage_immunities = numbers["ac"], numbers["threshold"], numbers["immune"]
         self.component = {"name": zone.trigger_profile.get("name") or "Wall", **WALL_TAGS,
                           "resist": numbers.get("resist"), "vulnerable": numbers["vulnerable"], "resist_mundane": numbers["resist_mundane"],
-                          "resist_below_cl": numbers["resist_below_cl"], "spared_while": numbers["spared_while"]}
+                          "resist_below_cl": numbers["resist_below_cl"], "spared_while": numbers["spared_while"],
+                          "damage_marks": zone.trigger_profile.get("damage_marks") or {}}
 
     @property
     def current_hp(self) -> int:
@@ -335,6 +349,16 @@ def weaken_barrier(ctx: Any, eff: dict[str, Any]) -> None:
     zone = raised_barrier(ctx.engine, ctx.target)
     less = _roll(ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers), formula=eff.get("formula")), "DAMAGE")
     zone.trigger_profile = {**zone.trigger_profile, "weakened_by": less}
+
+
+def crack(engine: Any, zone: Any, *, broken: bool = False) -> None:
+    """A Cracked barrier: any hit breaks it. ``broken``: it falls at once."""
+    from . import zones
+
+    zone.trigger_profile = {**zone.trigger_profile, "cracked": True}
+    if broken:
+        zones.remove(engine, zone, "SHATTERED")
+        zones.sync_walls(engine)
 
 
 def hit_points_left(zone: Any, section: Any) -> int:
@@ -652,32 +676,40 @@ def _hurt(zone: Any) -> int:
 
 
 def reinforce(ctx: Any, eff: dict[str, Any]) -> None:
-    """{"ac": n}: one of the user's areas that can be attacked, which they pick, has that much more AC; 0 takes it from all of them."""
+    """{"ac": n}: one of the user's areas that can be attacked, which they pick (``within_ft``: or one of an ally, that near), has
+    that much more AC and ``threshold`` more Damage Threshold, and does what the rows ``inside`` say; 0 takes it from all of them."""
     from . import zones
     from .effect_kinds import republish
     from .gate2_engine import _area_label
     from .save_context import pick
 
-    mine = {zone.zone_id: zone for zone in zones.typed_zones(ctx.engine) if zone.owner_id == ctx.actor.entity_id and stats(zone)}
+    engine, me, reach = ctx.engine, ctx.actor, eff.get("within_ft")
+    mine = {zone.zone_id: zone for zone in zones.typed_zones(engine) if stats(zone) and (
+        zone.owner_id == me.entity_id if not reach else engine.state.actors[zone.owner_id].team_id == me.team_id
+        and min(engine._distance_actor_to_cell(me, cell) for cell in zone.affected_cells) <= reach)}
     if eff["ac"] and len(mine) > 1:
-        chosen = pick(ctx.engine, ctx.actor, "choice:reinforce", ctx.action.display_name, list(mine), subject=ctx.actor, preferred=list(mine)[:1],
+        chosen = pick(engine, me, "choice:reinforce", ctx.action.display_name, list(mine), subject=me, preferred=list(mine)[:1],
                       labels={key: _area_label(zone, where=True) for key, zone in mine.items()}, trigger=f"{ctx.action.display_name}: which gains +{eff['ac']} AC?")
         mine = {key: mine[key] for key in chosen}
     for zone in mine.values():
-        if int(zone.trigger_profile.get("reinforced") or 0) != eff["ac"]:
-            zone.trigger_profile = {**zone.trigger_profile, "reinforced": eff["ac"]}
-            republish(ctx.engine, zone, ctx.source)
+        profile = zone.trigger_profile
+        if int(profile.get("reinforced") or 0) != eff["ac"]:
+            zone.trigger_profile = {**profile, "reinforced": eff["ac"], "reinforced_threshold": _formula(eff.get("threshold"), ctx.numbers) or 0,
+                                    "inside": [*(row for row in profile.get("inside") or [] if not row.get("reinforced")),
+                                               *({**row, "reinforced": True} for row in eff.get("inside") or [])]}
+            republish(engine, zone, ctx.source)
 
 
 def repair(ctx: Any, eff: dict[str, Any]) -> None:
     """Hit points for a structure: the one about to break when this answers that moment, else a damaged one in reach that the
-    user picks (``of``: "barrier" only walls raised by powers, "own" only the user's). ``blow``: "none" turns the breaking
+    user picks (``of``: "barrier" only walls raised by powers, "own" only the user's, "struck" the one just damaged, by no more
+    than that damage). ``whole``: effects if nothing is left of the blow. ``blow``: "none" turns the breaking
     blow, "half" halves it, and with ``higher_realm`` a higher Realm's blow is only halved unless a Cultivation Check beats it. ``hold_at``: the structure keeps that many hit points of it."""
     from . import object_rules, zones
     from .gate2_runtime_models import RuntimeObjectState
     from .needle import ask, checkpoint_id
     from .typed_amounts import effect_flat
-    from .typed_executor import _effect_dice, _roll
+    from .typed_executor import _effect_dice, _roll, run_effects
     from .typed_reactions import outmatches
 
     engine = ctx.engine
@@ -686,7 +718,7 @@ def repair(ctx: Any, eff: dict[str, Any]) -> None:
     blow = getattr(engine, "_breaking", None)
     if blow is not None:
         if blow.get("object"):
-            blow["amount"] = blow["object"].current_hp - int(eff["hold_at"])
+            blow["amount"] = blow["object"].current_hp - int(eff["hold_at"]) if eff.get("hold_at") else max(0, blow["amount"] - amount)
         elif eff.get("blow"):
             held = eff["blow"] == "none" and (not eff.get("higher_realm") or outmatches(ctx, engine.state.actors.get(engine.state.current_actor_id)))
             blow["amount"] = 0 if held else blow["amount"] // 2
@@ -696,8 +728,16 @@ def repair(ctx: Any, eff: dict[str, Any]) -> None:
             back = mend(engine, blow["zone"], amount, blow["section"])
             blow["amount"] = max(0, blow["amount"] - (amount - back))  # what a nearly whole wall cannot hold meets the blow
             zones.note(engine, ctx.source, ctx.actor, f"{blow['zone'].trigger_profile.get('name') or 'The wall'} regains {back} hit points.")
+        if eff.get("whole") and not blow["amount"]:
+            run_effects(ctx, eff["whole"])
         return
     if not amount:
+        return
+    if eff.get("of") == "struck":
+        zone, dealt = engine._struck
+        zones.note(engine, ctx.source, ctx.actor, f"{zone.trigger_profile.get('name') or 'The wall'} takes {mend(engine, zone, min(amount, dealt), engine._broken_at)} less damage.")
+        if amount >= dealt:
+            run_effects(ctx, eff.get("whole") or [])
         return
     reach, found = int(eff.get("within_ft") or ctx.typed.get("range_ft") or 5), {}
     for zone in zones.typed_zones(engine):

@@ -19,11 +19,12 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "unarmed", "ranged" (any ranged attack), "shove", "grapple", "paired_lead" (a weapon of a pair),
                   "paired_strike" (the other weapon's answer), "path_feature" (any of its Path and Subpath features), "conducted" (a technique carried by a
                   weapon or the Domain Armament), or a tag the ability has
-  with            a weapon that is any of these: a property it has ("finesse", "light"), a damage type it deals, its weapon
-                  family ("staff"), "metal", or its printed Weapon Form ("blade form"); "hooking+disarming": both
+  with            a weapon that is any of these ("a+not b": the first and not the second): a property it has ("finesse", "light"), a damage type it deals, its weapon
+                  family ("staff"), its own name ("duan_jian"), "metal", or its printed Weapon Form ("blade form"); "hooking+disarming": both
   without         a weapon that has none of these properties; "unarmed": not an Unarmed Strike
   action          own_action: dodge, disengage, opportunity_attack, paired_strike, or paired_rhythm (both weapons of a pair hit)
   method          the Weapon Method is one of these ("Hooking", or one use of it: "Hooking: Pull")
+  weapon_of       only the weapon one of the owner's states was given for ("signature_weapon", see chosen_weapon)
   new_family      true: this weapon is of another family than the one it attacked with before
   other_weapon    true: another weapon, or another of its Domain Armaments, than the one its latest hit before this was made with; "delivered": than the one that delivered its latest technique this turn
   new_aspect      true: an Aspect technique with a CP cost, of another Aspect than its user's last one
@@ -42,12 +43,12 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   from_save       only damage from a save it just failed, with one of these abilities (["DEX", "CON"]), or ["any"]
   supernatural    true: not a plain weapon's or a fall's damage
   scoped          true: only the kinds of technique the owner's Foundation names (its pool row's "scope")
-  melee           true: not a ranged attack; false: a ranged one
+  melee           true: not a ranged attack or technique; false: a ranged one
   opportunity     true: it is an opportunity attack
   area            true: the technique in flight strikes an area; or the shapes it may have (["line", "cone"])
-  alone           true: the technique in flight targets only one creature
+  alone           true: the technique in flight targets only one creature; false: more than one
   augments        [[...], [...]]: the technique carries one of each of these lists of improvements
-  carries         the technique in flight (or the one whose effect ended) has an effect of one of these kinds ("teleport", "invisible", "transformation"), "buff": a benefit for its own side,
+  carries         the technique in flight (or the one whose effect ended) has an effect of one of these kinds ("teleport", "invisible", "transformation"), "buff": a benefit for its own side, "defense": one that protects it,
                   or "cure": the end of a condition
   critical        true: the actor's last attack roll was a critical hit
   types           damage types
@@ -62,7 +63,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   foe_within_ft   an enemy the owner can see is this close
   foes_over       (with foe_within_ft) more such enemies than the owner's modifier in this ability, at least one: "WIS"
   behind          true: the owner stands nearer than the subject to whoever did it
-  around_face     the owner has a Shield Face up, and this comes from a side it does not cover
+  around_face     the owner has a Shield Face up, and this comes from a side it does not cover (false: through that Face)
   inside          the owner stands in an area of its own of this name ("darkness")
   margin          the attack hit or missed by no more than this
   short_by        creature_d20: the attack, save or check missed or failed by at least this
@@ -72,8 +73,8 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   pool            "pool_full" only: the pool (its full id) that could hold no more
   hindered        whether the attack was rolled with Disadvantage or against cover
   weakest         save_forced: the save is the worst the creature has among these abilities
-  answered_with   the owner answered this attack with one of these abilities
-  hits            {"least": 2, "of": [...]}: the owner has hit this creature that often this turn, with these abilities;
+  answered_with   the owner answered this attack with one of these abilities, or one that "stands_for" it
+  hits            {"least": 2, "of": [...]}: the owner has hit this creature that often this turn, with these abilities; {"foes": 2}: it has damaged that many creatures this turn;
                   "anyone": true: whoever they hit; "weapons": 2: with that many different weapons (see other_weapon)
   natural         the die showed one of these ([1], [20])
   pushed, blocked true: a push (not a pull); a push or pull that something solid stopped
@@ -90,10 +91,10 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                    unmoved (this turn), still (since its last turn ended), unacted (no turn yet in the first round), dashed (this turn), flying, sheltered (behind cover from an enemy, or Prone when its turn began), shielded, shieldless,
                    empty_handed (no weapon and no Shield), free_hand (at least one), paired (holds a pair of weapons), focused (holds Martial Focus), down (at 0 HP), bloodied, below_half, wounded (below its maximum HP), spent_half (below half of its Cultivation Points), cannot_heal, concentrating, pressed_us (it harmed,
                   moved or hampered the owner since the start of the owner's previous turn), hurt_team (it damaged the
-                  owner or an ally since the owner's last turn ended), hurt_us (the owner), hit_before (an earlier attack of the
+                  owner or an ally since the owner's last turn ended), hurt_us (the owner), "hit this round" / "hit in two rounds" / "hit this fight" (an attack of the owner hit it since then), hit_before (an earlier attack of the
                   owner damaged it, since the start of the owner's previous turn), bled (anybody did, in that time), beside_ally (an ally of the owner is within 30 feet),
                   near_ally (an ally of the owner is within 5 feet of it), held (the owner is grappling it), grappling (it is grappling somebody),
-                  in_line (beside another of the owner's team; "in_line 10": within 10 feet), hemmed (within the melee reach of two of them),
+                  in_line (beside another of the owner's team; "in_line 10": within 10 feet), beside_object (something stands beside it), hemmed (within the melee reach of two of them),
                   marked (it bears a mark the owner placed), "marked <mark>" (it bears the owner's mark of this name), "marked 2 <mark>" (that many), "bears <mark>" (anybody's),
                   "reaction spent", "leapt 10" (it has jumped that many feet this turn), "passed 10" (it has walked that many right beside a wall,
                   pillar or larger creature), "inside <area>" / "near <area>" (in, or in or beside, an area
@@ -102,7 +103,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   that many areas of the owner of this name have their center within 10 feet), "not <state>",
                   "within 5" (it is that many feet or less from the owner), in_strike_reach (the owner's melee weapon reaches it), "crowded 10" (another enemy of the owner is within that many feet of it),
                   "approached <mark>", "orbited <mark>", "departed <mark>" (it has walked 10 feet or more this turn and ends nearer to, about as
-                  far from, or farther from where whatever bears the owner's mark stood at the start; "me": the owner),
+                  far from, or farther from where whatever bears the owner's mark or area of that name stood at the start; "me": the owner),
                   "at a threshold" (a step from it leads over the edge of an area or through a door, gate or window), "crossed a threshold"
                   (its latest movement did),
                   "by 60 <mark>" (another creature that bears the owner's mark of this name is that near to it),
@@ -112,7 +113,9 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "kind undead" (that kind of creature), "my <group>" (one of the owner's creatures: beast_ally, mount, spirit, pack),
                   "beset 2 <group>" (that many of them threaten it), "with 30 <group>" (one of them is within
                   that many feet of it), unmounted, under_mount (smaller than the owner's mount),
-                  unacted (its first turn has not come), "moved 10" (at least that many feet since its latest turn began),
+                  unsighted (it cannot see the owner), "feet 5" (it has that much of its movement left this turn),
+                  unacted (its first turn has not come), "moved 10" (at least that many feet since its latest turn began), hurried (more than half its Speed),
+                  "moved 10 in <state>" (... since it entered that state of its own), "side north" (it stands on that side of the owner),
                   "descended 10" (that many feet down since then, falling or not),
                   commanding (a war standard's aura is up around it, or a creature it called fights for it),
                   "low 15" (no more than that many feet above the ground),
@@ -127,6 +130,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "kept fire <name>" (it keeps such a unit under that name, kept_kinds.py),
                   other_form (it can strike with another Weapon Form than its latest attack's; an Unarmed Strike is a Form),
                   on_foot (no Fly or Swim Speed), in_metal (metal armour or a Shield), bears_metal (that, or a metal weapon),
+                  bears_wood (a weapon that is not metal),
                   grounded (on firm ground; "grounded 10": at most that many feet above it), "beside 2" (that many of its enemies stand
                   next to it), "from dreams" (it bears a condition that an ability of this Aspect gave it),
                   fooled (cannot tell the owner from its false images), misled (no Truesight or Blindsight of it reaches the owner),
@@ -157,7 +161,8 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   provoking       true: only a move that may provoke an opportunity attack from the owner (no Disengage, no protection from them)
   gait            the move is made one of these ways: walk, fly, jump, climb, burrow
   walled          true: only an area that is a barrier with Hit Points ("area_made")
-  line            "line_crossed": a line of the owner's with an area of this name at one of its ends
+  line            "line_crossed": a line of the owner's with an area of this name at one of its ends; "two allies": any line
+                  between two of the owner's side, both within ``within_ft`` of the owner
   into            "creature": only a collision with a creature
   to_half         true: "damage_reduced" that stopped at least half of the damage
   to_bloodied     true: "damaged" that has just made the subject Bloodied
@@ -176,15 +181,25 @@ WEAPON_ATTACKS = {"weapon", "weapon_ranged", "unarmed"}
 
 BUFFS = {"ac_bonus", "speed", "resistance", "immunity", "damage_modifier", "damage_reduction", "advantage", "save_bonus", "roll_modifier",
          "general_flight", "temp_hp", "state", "extra_damage"}
+DEFENSES = {"ac_bonus", "resistance", "immunity", "damage_reduction", "temp_hp", "save_bonus"}
+
+
+def widest(engine: Any, owner: Any, line: dict[str, Any], limit: str) -> int:
+    """How many feet this limit of a line allows now, with what "wider" gives the owner in a state."""
+    from .attack_reach import melee_reach
+
+    return max([melee_reach(engine, owner) if line[limit] == "reach" else line[limit],
+                *(feet for state, feet in line.get("wider") or () if _in_state(engine, owner, owner, state))])
 
 
 def _carries(engine: Any, wanted: list[str], event: dict[str, Any]) -> bool:
     """Whether the technique in flight, the one just finished, or the one whose effect ended, has an effect of one of these
-    kinds. "buff": a benefit for its user's own side."""
+    kinds. "buff": a benefit for its user's own side; "defense": one that protects it."""
     from .effect_eligibility import contains_denied
+    from .effect_endings import defends
     from .typed_reactions import _typed
 
-    if event["kind"] == "effect_ended":
+    if event.get("kind") == "effect_ended":
         return contains_denied(_typed(engine, event.get("source_id")).get("effects"), set(wanted))
     flight = getattr(engine, "_typed_pending_technique", None)
     if flight:
@@ -205,7 +220,8 @@ def _carries(engine: Any, wanted: list[str], event: dict[str, Any]) -> bool:
             return True
         return kind in wanted or value.get("effect_kind") in wanted or kind == "condition" and value.get("condition") in wanted \
             or "buff" in wanted and kind in BUFFS and value.get("applies_to") in friendly \
-            or any(has(value.get(key)) for key in ("effects", "options", "on_success"))
+            or "defense" in wanted and value.get("applies_to") in friendly and (kind in DEFENSES or defends(value.get("rule") or {})) \
+            or any(has(value.get(key)) for key in ("effects", "options", "on_success", "while_active"))
 
     return has(typed.get("effects"))
 
@@ -231,14 +247,14 @@ def in_scope(engine: Any, owner: Any, typed: dict[str, Any]) -> bool:
     return bool(wanted.get("weapon") and WEAPON_ATTACKS & _source_attack_kinds(typed)) or typed.get("aspect") in wanted.get("aspects", ())
 
 
-def walked_routes(engine: Any, actor: Any, since: str = "TURN_STARTED") -> list[list[Any]]:
+def walked_routes(engine: Any, actor: Any, since: str = "TURN_STARTED", *, after: int = 0) -> list[list[Any]]:
     """The squares of each walk it made since its latest turn began (or ended: ``since``), the latest walk first; being moved and
     teleporting are not walking."""
     from .movement_history import willing_route
 
     routes = []
     for event in reversed(engine.events):
-        if event.event_type == since and event.actor_id == actor.entity_id:
+        if event.event_type == since and event.actor_id == actor.entity_id or event.sequence <= after:
             break
         payload = event.payload or {}
         if event.event_type == "MOVEMENT_COMMITTED" and event.actor_id == actor.entity_id and not payload.get("forced") and not payload.get("teleport"):
@@ -246,9 +262,10 @@ def walked_routes(engine: Any, actor: Any, since: str = "TURN_STARTED") -> list[
     return routes
 
 
-def walked_ft(engine: Any, actor: Any) -> int:
-    """How far it has walked since its latest turn began."""
-    return sum(max(0, len(route) - 1) for route in walked_routes(engine, actor)) * engine.grid.square_size_ft
+def walked_ft(engine: Any, actor: Any, state: str = "") -> int:
+    """How far it has walked since its latest turn began, or since it entered this state of its own."""
+    began = next((held.applied_sequence for held in actor.conditions.values() if held.condition_id.endswith(f"state.{state}")), 0) if state else 0
+    return sum(max(0, len(route) - 1) for route in walked_routes(engine, actor, after=began)) * engine.grid.square_size_ft
 
 
 def straight_ft(engine: Any, actor: Any) -> int:
@@ -390,6 +407,21 @@ def _hit_before(engine: Any, owner: Any, other: Any) -> bool:
     return False
 
 
+HIT_WITHIN = {"hit this round": 1, "hit in two rounds": 2, "hit this fight": 0}
+
+
+def _hit_within(engine: Any, owner: Any, other: Any, turns: int) -> bool:
+    """Whether an attack of the owner hit it since the latest, or the one before, of the owner's turns began (0: in this fight)."""
+    starts = 0
+    for event in reversed(engine.events):
+        starts += event.event_type == "TURN_STARTED" and event.actor_id == owner.entity_id
+        if turns and starts == turns:
+            return False
+        if event.event_type == "ATTACK_ROLLED" and event.actor_id == owner.entity_id and other.entity_id in event.target_ids and event.payload["provisional_hit"]:
+            return True
+    return False
+
+
 def _attack(engine: Any, actor: Any) -> list[Any]:
     """The log from the actor's latest attack roll on."""
     for index in range(len(engine.events) - 1, -1, -1):
@@ -444,6 +476,17 @@ def _hits(engine: Any, actor: Any, subject: Any, of: list[str] | None, anyone: b
             count += not counted and (not of or bool(_names(_typed(engine, event.source_definition_id)) & set(of)))
             counted = True
     return count
+
+
+def _foes_damaged(engine: Any, actor: Any) -> set[str]:
+    """The creatures it damaged this turn."""
+    found: set[str] = set()
+    for event in reversed(engine.events):
+        if event.event_type == "TURN_STARTED":
+            break
+        if event.actor_id == actor.entity_id and event.event_type == "DAMAGE_COMMITTED":
+            found.update(event.target_ids or ())
+    return found
 
 
 def _spent_this_round(engine: Any, owner: Any, resource_id: str) -> int:
@@ -553,7 +596,7 @@ def _repeats(engine: Any, actor: Any, name: str | bool, event: dict[str, Any]) -
 
 
 def weapon_words(typed: dict[str, Any]) -> set[str]:
-    """What this attack's weapon is called: its properties and armory tags, as its Weapon Methods read them, and its damage types."""
+    """What this attack's weapon is called: its own name ("jian"), its properties and armory tags, as its Weapon Methods read them, and its damage types."""
     from .factory_compiler import _groups, _weapon_words
 
     weapon = typed.get("weapon") or {}
@@ -561,9 +604,10 @@ def weapon_words(typed: dict[str, Any]) -> set[str]:
         return set()
     from .carry import is_metal
 
+    item = weapon.get("implement_id") or str(typed.get("weapon_source") or typed.get("source") or "")
     return {str(kind).lower() for kind in weapon.get("damage_types") or ()} | {
-        f"{weapon_form(typed)} form"} | _weapon_words(
-        {"proficiency": {"groups": _groups()}}, weapon.get("implement_id") or str(typed.get("weapon_source") or typed.get("source") or ""), str(weapon.get("properties") or "")) | (
+        f"{weapon_form(typed)} form", item.split(".")[-1]} | _weapon_words(
+        {"proficiency": {"groups": _groups()}}, item, str(weapon.get("properties") or "")) | (
         {"metal"} if is_metal(weapon.get("implement_id")) else set())
 
 
@@ -602,7 +646,7 @@ def suits(typed: dict[str, Any], words: set[str]) -> bool:
     from .factory_compiler import in_group
 
     own = weapon_words(typed)
-    return any(all(part in own or in_group(typed, part) for part in word.split("+")) for word in words)
+    return any(all(part[4:] not in own if part.startswith("not ") else part in own or in_group(typed, part) for part in word.split("+")) for word in words)
 
 
 def _blow(engine: Any, source_id: str) -> dict[str, Any]:
@@ -672,6 +716,11 @@ def linked(engine: Any, who: Any) -> bool:
         or zone.owner_id in side and _inside(engine, who, zone)) for zone in typed_zones(engine))
 
 
+def in_flight(engine: Any) -> Any:
+    """The technique being used: about to take effect, or taking effect now."""
+    return (getattr(engine, "_typed_pending_technique", None) or {}).get("context") or getattr(engine, "_typed_running", None)
+
+
 def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool:
     from .effect_eligibility import STATES, holds
 
@@ -705,6 +754,12 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .senses import sees_true_body
 
         return not sees_true_body(engine, who, owner)
+    if state == "unsighted":
+        from .target_knowledge import can_see
+
+        return not can_see(engine, who, owner)
+    if state.startswith("feet "):
+        return who.movement_remaining_ft >= int(state[5:])
     if state == "stalking":
         from .stealth import stalks
 
@@ -715,6 +770,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return kindled(engine, owner, who)
     if state == "unacted":
         return not who.turns_started
+    if state == "hit this turn":  # the owner hit it with an attack this turn
+        return bool(arms_used(engine, owner, who, this_turn=True))
+    if state in HIT_WITHIN:  # an attack of the owner hit it since that many of the owner's turns began
+        return _hit_within(engine, owner, who, HIT_WITHIN[state])
     if state.startswith("descended "):
         from .movement_history import descended_ft
 
@@ -723,8 +782,17 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .movement_history import leapt_ft, passed_ft
 
         return (leapt_ft if state.startswith("leapt ") else passed_ft)(engine, who) >= int(state.split()[1])
+    if state == "hurried":
+        from .movement_speeds import speed
+
+        return 2 * walked_ft(engine, who) > speed(engine, who, "walk")
     if state.startswith("moved "):
-        return walked_ft(engine, who) >= int(state[6:])
+        feet, _since, held = state[6:].partition(" in ")
+        return walked_ft(engine, who, held) >= int(feet)
+    if state.startswith("side "):
+        across, down = who.position.x - owner.position.x, who.position.y - owner.position.y
+        toward = {"east": across, "west": -across, "south": down, "north": -down}[state[5:]]
+        return toward > 0 and toward >= max(abs(across), abs(down))
     if state == "cursed":  # it bears a foe's curse, or an oath, vow or pact
         from .effect_endings import _named, of_kind
 
@@ -783,15 +851,19 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
 
         return dash_count(who) > 0
     if state == "armed":
-        from .carry import weapon_grips
+        from .carry import supports_grips, weapon_grips
+        from .typed_executor import _best_weapon_action
 
-        return bool(weapon_grips(engine, who))
+        return bool(weapon_grips(engine, who) if supports_grips(engine, who) else _best_weapon_action(engine, who))
     if state == "on_foot":
         from .movement_speeds import speed
 
         return not (speed(engine, who, "fly") or speed(engine, who, "swim"))
     if state == "unmoved":
         return not walked_ft(engine, who)
+    if state == "last_standing":  # nobody else of its side is still up
+        return not any(other.active and other.current_hp > 0 and other.team_id == who.team_id and other.entity_id != who.entity_id
+                       for other in engine.state.actors.values())
     if state == "covered":  # behind cover from an enemy
         return any(foe.active and foe.team_id != who.team_id and engine._cover_bonus_actor_to_actor(foe, who)
                    for foe in engine.state.actors.values())
@@ -885,6 +957,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .carry import bears_metal
 
         return bears_metal(engine, who, worn_only=state == "in_metal")
+    if state == "bears_wood":
+        from .carry import carrying_of, is_metal
+
+        return any(item.get("weapon_action") and not is_metal(item.get("item_id")) for item in (carrying_of(engine, who.entity_id) or {}).get("items") or [])
     if state == "blessed":
         from .effect_endings import found
 
@@ -917,6 +993,8 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .typed_executor import bears_mark
 
         number, _, mark = state[7:].partition(" ")
+        if number == "pb":  # as many as the owner's Proficiency Bonus
+            return count(engine, owner, who, mark) >= owner.proficiency_bonus
         return count(engine, owner, who, mark) >= int(number) if number.isdigit() else bears_mark(who, owner.entity_id, state[7:])
     if state.startswith("bears "):
         from .typed_executor import bears_mark
@@ -965,13 +1043,16 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state == "acting":  # it is its turn
         return engine.state.current_actor_id == who.entity_id
     if state.startswith(("approached ", "orbited ", "departed ")):
+        from . import zones
         from .movement_history import goes, turn_start_cell
         from .typed_executor import bears_mark
 
         way, _, mark = state.partition(" ")
         return walked_ft(engine, who) >= 10 and any(
-            goes(engine, way, turn_start_cell(engine, who), who.position, turn_start_cell(engine, point))
-            for point in ([owner] if mark == "me" else engine.state.actors.values()) if mark == "me" or point.active and bears_mark(point, owner.entity_id, mark))
+            goes(engine, way, turn_start_cell(engine, who), who.position, point)
+            for point in ([turn_start_cell(engine, owner)] if mark == "me" else [
+                *(turn_start_cell(engine, one) for one in engine.state.actors.values() if one.active and bears_mark(one, owner.entity_id, mark)),
+                *(zone.center for zone in zones.owned(engine, owner, mark))]))
     if state.startswith("partner "):
         from .action_geometry import marked_partner
 
@@ -996,7 +1077,7 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return _beside_ground(engine, who, set(state[14:].split(",")))
     if state.startswith("natural "):  # "natural 60 water": such ground of the map itself is that close, not what somebody made
         feet, kind = state[8:].split(" ")
-        return _natural_ground(engine, who, kind, int(feet))
+        return natural_ground(engine, who.position, kind, int(feet))
     if state.startswith("by "):  # "by 5 guiding lantern": the center of such an area is that close
         from . import zones
 
@@ -1084,7 +1165,7 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("short by "):
         return _short(engine, who, int(state[9:])) and not _short(engine, who, 0)
     if state == "caught":
-        technique = (getattr(engine, "_typed_pending_technique", None) or {}).get("context")
+        technique = in_flight(engine)
         return technique is not None and any(who is target for target in technique.targets)
     if state == "pressed_us":
         return _pressed(engine, owner, who)
@@ -1109,6 +1190,8 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("crowded "):  # "crowded 10": another enemy of the owner stands within that many feet of it
         return any(other.active and other is not who and other.team_id != owner.team_id and engine._distance_actor_to_actor(other, who) <= int(state[8:])
                    for other in engine.state.actors.values())
+    if state == "beside_object":
+        return any(not thing.destroyed and engine._distance_actor_to_cell(who, thing.position) <= 5 for thing in engine.state.objects.values())
     if state == "in_line" or state.startswith("in_line "):  # "in_line 10": within that many feet
         return any(ally.active and ally is not who and ally.team_id == owner.team_id
                    and engine._distance_actor_to_actor(ally, who) <= int(state[8:] or 5)
@@ -1179,9 +1262,7 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
     if line.get("spent_this_round") and _spent_this_round(engine, owner, line["spent_this_round"]["resource_id"]) < line["spent_this_round"]["least"]:
         return False
     if line.get("walked_ft") == "over_half_speed":
-        from .movement_speeds import speed
-
-        if 2 * walked_ft(engine, owner) <= speed(engine, owner, "walk"):
+        if not _in_state(engine, owner, owner, "hurried"):
             return False
     elif line.get("walked_ft") and walked_ft(engine, owner) < line["walked_ft"]:
         return False
@@ -1200,9 +1281,12 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
 
 def _answered_with(engine: Any, owner: Any, attacker: Any, abilities: list[str]) -> bool:
     """Whether the owner used one of these abilities on the attack being settled: declared before its roll, or after it."""
+    from .typed_reactions import _typed
+
     rolls = 0
     for event in reversed(engine.events):
-        if (event.event_type == "REACTION_RESOLVED" and event.actor_id == owner.entity_id and event.source_definition_id in abilities
+        if (event.event_type == "REACTION_RESOLVED" and event.actor_id == owner.entity_id
+                and (event.source_definition_id in abilities or _typed(engine, event.source_definition_id).get("stands_for") in abilities)
                 and attacker.entity_id in event.target_ids and rolls == (event.payload.get("checkpoint") in ("ATTACK_DECLARED", "D20_PENDING"))):
             return True
         rolls += event.event_type == "ATTACK_ROLLED" and event.actor_id == attacker.entity_id
@@ -1252,13 +1336,13 @@ def _beside_ground(engine: Any, who: Any, kinds: set[str]) -> bool:
                for row in terrain_materials.query(engine, (x + dx, y + dy, z)))
 
 
-def _natural_ground(engine: Any, who: Any, kind: str, feet: int) -> bool:
-    """Whether the map has ground of this kind (rules/terrain.json "natural_ground") within that many feet of the creature: a floor
+def natural_ground(engine: Any, at: Any, kind: str, feet: int = 0) -> bool:
+    """Whether the map has ground of this kind (rules/terrain.json "natural_ground") within that many feet of this square: a floor
     or a named terrain it is drawn with, a tree, or an object of such a material."""
     from .zones import terrain_rules
 
     names, reach = set(terrain_rules()["natural_ground"][kind]), feet // engine.grid.square_size_ft
-    document, x, y = engine.battlefield_document or {}, who.position.x, who.position.y
+    document, x, y = engine.battlefield_document or {}, at.x, at.y
     close = lambda cell: max(abs(cell[0] - x), abs(cell[1] - y)) <= reach  # noqa: E731
     grounds = document.get("grounds") or ()
     if any(close(cell) for row in grounds if row["name"] in names for cell in row["cells"]):
@@ -1320,10 +1404,10 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     actor, subject = event.get("actor"), event.get("subject") or event.get("actor")
     if line.get("behind") and engine._distance_actor_to_actor(actor, owner) >= engine._distance_actor_to_actor(actor, subject):
         return False
-    if line.get("around_face"):
+    if line.get("around_face") is not None:
         from .effect_cover import FACE, face_cover
 
-        if not any(held.condition_id == FACE for held in owner.conditions.values()) or face_cover(engine, actor, owner):
+        if not any(held.condition_id == FACE for held in owner.conditions.values()) or bool(face_cover(engine, actor, owner)) is line["around_face"]:
             return False
     if line.get("by") and not _related(engine, owner, actor, line["by"]) or line.get("on") and not _related(engine, owner, subject, line["on"]):
         return False
@@ -1348,11 +1432,9 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
                 row.get("or_owner") and engine._distance_actor_to_actor(owner, subject) <= row["within_ft"]):
             return False
     from .action_geometry import gap_ft
-    from .attack_reach import melee_reach
 
     for limit, who in (("within_ft", subject), ("by_within_ft", actor)):
-        if line.get(limit) and gap_ft(engine, owner, who, line.get("or_mark")) > max(
-                [melee_reach(engine, owner) if line[limit] == "reach" else line[limit], *(feet for state, feet in line.get("wider") or () if _in_state(engine, owner, owner, state))]):
+        if line.get(limit) and gap_ft(engine, owner, who, line.get("or_mark")) > widest(engine, owner, line, limit):
             return False
     if line.get("by_beyond_ft") and gap_ft(engine, owner, actor) <= line["by_beyond_ft"]:
         return False
@@ -1409,6 +1491,14 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         return False
     if line.get("method") and not {event["method"], event["method"].split(":")[0]} & set(line["method"]):
         return False
+    if line.get("weapon_of"):
+        from .typed_executor import active
+        from .typed_reactions import _typed
+        from .weapon_delivery import weapon_identity
+
+        chosen, source = active(engine, owner, line["weapon_of"]), event.get("source_id")
+        if chosen is None or chosen.data["weapon"] != weapon_identity(engine, source, _typed(engine, source), engine.action_catalog[source].parameters):
+            return False
     if line.get("other_weapon"):
         arms = arms_used(engine, actor, upto=event.get("source_id"))
         before = [actor.turn_flags.get("delivered_with")] if line["other_weapon"] == "delivered" else arms[1:2]
@@ -1463,9 +1553,9 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         shape = (flight["context"].typed.get("area") or {}) if flight else {}
         if not shape.get("size_ft") or line["area"] is not True and shape.get("shape") not in line["area"]:
             return False
-    if line.get("alone"):  # only one creature is its target; a weapon attack never has more
-        flight = getattr(engine, "_typed_pending_technique", None)
-        if flight and len(flight["context"].targets) != 1:
+    if line.get("alone") is not None:  # only one creature is its target; a weapon attack never has more
+        flight = in_flight(engine)
+        if (not flight or len(flight.targets) == 1) != line["alone"]:
             return False
     if line.get("augments"):
         from .typed_reactions import _typed
@@ -1532,6 +1622,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     if line.get("hits") and line["hits"].get("weapons") and len(set(arms_used(engine, owner, subject, this_turn=True))) < line["hits"]["weapons"]:
         return False
     if line.get("hits") and line["hits"].get("least") and _hits(engine, owner, subject, line["hits"].get("of"), line["hits"].get("anyone")) < line["hits"]["least"]:
+        return False
+    if line.get("hits") and line["hits"].get("foes") and len(_foes_damaged(engine, owner) | {subject.entity_id}) < line["hits"]["foes"]:
         return False
     if line.get("unseen") and not _was_hidden(engine, actor) and not (line.get("or_self") and _in_state(engine, owner, actor, line["or_self"])):
         from .senses import false_images

@@ -21,6 +21,7 @@
       "weapon_group": "any",
       "key_of": "own"
     },
-    {"owner": "insight.soul-shackles", "scope": "tianxia.aspect.chains", "source_prefix": ["CHAINS_BASE_", "TAL_CHAINS_", "tianxia.talent.chains."], "attack_kind": "technique", "abilities": ["WIS"]}
+    {"owner": "insight.soul-shackles", "scope": "tianxia.aspect.chains", "source_prefix": ["CHAINS_BASE_", "TAL_CHAINS_", "tianxia.talent.chains."], "attack_kind": "technique", "abilities": ["WIS"]},
+    {"owner": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#qi_thread_scripture", "scope": "tianxia.aspect.thread", "source_prefix": ["THREAD_BASE_", "tianxia.talent.thread."], "attack_kind": "technique", "abilities": ["DEX", "CON", "INT", "WIS"]}
   ]
 }

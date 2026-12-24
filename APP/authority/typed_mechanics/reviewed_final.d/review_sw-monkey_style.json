@@ -19,9 +19,13 @@
          "value": 15
         }
        ],
-       "reading": "You and allies inside gain +15 feet of Speed and ignore Difficult Terrain.",
+       "reading": "You and allies inside gain +15 feet of Speed, ignore Difficult Terrain and walk on the air.",
        "rule": {
         "ignore_difficult": true
+       },
+       "speeds": {
+        "fly_speed_ft": "speed",
+        "flight_hover": 1
        }
       }
      ],
@@ -93,7 +97,7 @@
    },
    "target": null,
    "text_sha256": "c0eb47f7cd730fee0798d5e9cff4791eb3c5227aaa199b0296a9c6a4a7e91368",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Court of the Laughing Sage: free Finish",
@@ -103,7 +107,8 @@
       "trigger_reading": {
        "kind": "missed",
        "where": {
-        "while": "court_of_the_laughing_sage"
+        "while": "court_of_the_laughing_sage",
+        "actor": "inside court of the laughing sage"
        }
       }
      },
@@ -160,6 +165,24 @@
            "direction": "away"
           }
          ]
+        },
+        {
+         "label": "Snatch: Strength or Dexterity save, or lose one small object",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str_or_dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "take_object",
+             "small": true
+            }
+           ],
+           "on_success": []
+          }
+         ]
         }
        ],
        "result": "missed you"
@@ -194,7 +217,7 @@
     "Not typed in this row: Heaven-Bridge Swing (Action or Capering Footwork add-on, 60 ft, 2 Stamina/CP) (authority/bible/02_aspects_of_the_dao/47_monkey_style.md:87).",
     "Not typed in this row: Laughing Theft of Timing (Reaction, 4 Stamina/CP) (authority/bible/02_aspects_of_the_dao/47_monkey_style.md:88)."
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form": {
    "effects": [
@@ -204,7 +227,18 @@
      "label": "Great Sage Equal to Heaven",
      "applies_to": "self",
      "duration": "one_minute",
-     "jump_times": 10
+     "jump_times": 10,
+     "rule": {
+      "used_twice": [
+       "MONKEY_STYLE_BASE_FINISH",
+       "TAL_MONKEY_STYLE_IMPROVISED_MASTER",
+       "tianxia.talent.monkey_style.tail_qi_hook_link",
+       "tianxia.talent.monkey_style.staff_swing_step_link",
+       "tianxia.talent.monkey_style.stone_skipping_strike_link_or_action_30_90_ft_thrown_skip",
+       "stone_skipping_second",
+       "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage"
+      ]
+     }
     },
     {
      "type": "speed",
@@ -348,53 +382,98 @@
    },
    "target": null,
    "text_sha256": "28d3cf2996cd41e1daf620d4186fa5d16d36e20008a44eebc9e8e8e8a2c49e54",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.monkey_style.core_monkey_mastery#heaven_bridge_swing": {
    "effects": [
     {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 60,
-     "duration": "instant"
+     "type": "move_to_aim",
+     "straight": true,
+     "distance_ft": 60
     },
     {
      "type": "extra_targets",
      "count": 3,
-     "who": "hostile",
-     "range_ft": 60,
-     "exclude_self": true,
      "effects": [
       {
        "type": "damage",
        "applies_to": "target",
-       "damage_types": [
-        "bludgeoning"
-       ],
        "dice": {
         "count": 5,
-        "sides": 8
+        "sides": 8,
+        "bonus_formula": "key_ability_modifier"
        },
-       "formula": "key_ability_modifier",
-       "duration": "instant"
+       "damage_types": [
+        "bludgeoning"
+       ]
       },
       {
        "type": "save",
        "ability": "dex",
        "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
          "type": "forced_movement",
          "applies_to": "target",
-         "flat": 20,
          "distance_ft": 20,
          "direction": "away"
         }
        ],
-       "on_success": [],
-       "applies_to": "target"
+       "on_success": []
       }
-     ]
+     ],
+     "who": "hostile",
+     "range_ft": 5,
+     "beside_the_way": true,
+     "range_from_user": false,
+     "sight": false,
+     "prefer": "all_hostile"
+    },
+    {
+     "type": "state",
+     "name": "monkey_chain",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "label": "Monkey Chain open"
+    },
+    {
+     "type": "state",
+     "name": "bridge_swung",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "label": "Heaven-Bridge Swing: your next melee attack after a Monkey Link deals more damage"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.bridge_swung"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ],
+     "by": "self",
+     "melee": true,
+     "own_turn": true,
+     "while": "bridge_swung"
     }
    ],
    "options": null,
@@ -406,10 +485,15 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "feet",
-    "feet": 60
+    "kind": "self"
    },
-   "area": null,
+   "area": {
+    "shape": "line",
+    "size_ft": 60,
+    "width_ft": 5,
+    "centered_on_self": true,
+    "to_aim": true
+   },
    "cost": [
     [
      {
@@ -434,7 +518,7 @@
    },
    "target": null,
    "text_sha256": "3d0676561d560e613928b853f659788773b55fffbe70daeadcc344ff29d8f9ed",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff": {
    "effects": [
@@ -551,7 +635,10 @@
    },
    "target": null,
    "text_sha256": "fbfaf75f8d3518fd9e24d125fe5a99b023c83e52f12fbae8e2cbc8c3c487c0d0",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.monkey_style.laughing_trip_finish": {
    "effects": [
@@ -626,13 +713,38 @@
     "precondition": "While wielding a staff or suitable long object",
     "effects": [
      {
-      "type": "rider_step",
-      "applies_to": "self",
-      "distance_ft": 20,
-      "label": "Staff-Swing Step",
-      "no_oa": true
+      "type": "choose_effects",
+      "name": "Staff-Swing Step",
+      "count": 1,
+      "options": [
+       {
+        "label": "Vault 20 feet across",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 20,
+          "label": "Staff-Swing Step",
+          "no_oa": true
+         }
+        ]
+       },
+       {
+        "label": "Vault 15 feet up",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 15,
+          "label": "Staff-Swing Step",
+          "no_oa": true
+         }
+        ]
+       }
+      ]
      }
-    ]
+    ],
+    "user_requires_state": "wielding staff,reach"
    },
    "activation": {
     "economy": "passive",
@@ -656,7 +768,8 @@
   "tianxia.talent.monkey_style.sovereign_monkey_techniques#thousand_monkey_uprising": {
    "effects": [
     {
-     "type": "summon"
+     "type": "summon",
+     "group": "monkey_clone"
     },
     {
      "type": "state",
@@ -851,7 +964,7 @@
    },
    "target": null,
    "text_sha256": "b6d509ff2828678f06352577171771474cedbc39ce4952fa74cb7a4bba07fd21",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Shared Monkey Strikes",
@@ -878,6 +991,45 @@
           "bludgeoning"
          ],
          "formula": "key_ability_modifier"
+        },
+        {
+         "type": "choose_effects",
+         "name": "Clone's Finish",
+         "count": 1,
+         "options": [
+          {
+           "label": "Slip: move 10 feet, no Opportunity Attacks",
+           "effects": [
+            {
+             "type": "rider_step",
+             "applies_to": "self",
+             "distance_ft": 10,
+             "label": "Slip",
+             "no_oa": true
+            }
+           ]
+          },
+          {
+           "label": "Tap: PB damage and push 5 feet",
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "formula": "pb",
+             "damage_types": [
+              "bludgeoning"
+             ]
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ]
+          }
+         ],
+         "allow_decline": true
         }
        ]
       },
@@ -888,6 +1040,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.monkey_style.vaulting_strike_opener_link": {
@@ -1112,6 +1267,21 @@
   "tianxia.talent.music.sovereign_compositions#immortal_funeral_bell": {
    "effects": [
     {
+     "type": "condition",
+     "condition": "funeral_bell",
+     "applies_to": "enemies_in_area",
+     "duration": {
+      "kind": "hours",
+      "amount": 24
+     },
+     "condition_data": {
+      "label": "Immortal Funeral Bell: once it falls nothing brings it back",
+      "rule": {
+       "soul_held": true
+      }
+     }
+    },
+    {
      "type": "save",
      "applies_to": "enemies_in_area",
      "ability": "con",
@@ -1165,6 +1335,37 @@
       "corrupted spirit",
       "daemonic corruption"
      ]
+    },
+    {
+     "type": "if_target_state",
+     "applies_to": "enemies_in_area",
+     "states": [
+      "not down"
+     ],
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "funeral_bell"
+      }
+     ],
+     "otherwise": [
+      {
+       "type": "condition",
+       "condition": "funeral_silence",
+       "applies_to": "target",
+       "condition_data": {
+        "label": "Immortal Funeral Bell: it cannot be revived",
+        "rule": {
+         "healing_denied": true
+        }
+       },
+       "duration": {
+        "kind": "hours",
+        "amount": 24
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -1201,7 +1402,10 @@
    },
    "target": null,
    "text_sha256": "08631c4234f60c03d2ebe3677735fc640d8a22b04b2f152a6a18c4d529d25564",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#march_of_the_immortal_host": {
    "effects": [
@@ -2172,8 +2376,85 @@
    },
    "target": null,
    "text_sha256": "29e71db92f8e9085f01fec2f5b288d55e1b138ca201895a422727f705d1de84d",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true
+   "automation_coverage": "FULL",
+   "free": true,
+   "answers": [
+    {
+     "name": "Paralytic Dose: the hit already spent CP",
+     "free": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A creature fails the save against your Deliver the Dose",
+      "trigger_reading": {
+       "kind": "creature_save_failed",
+       "where": {
+        "by": "self",
+        "of": [
+         "POISON_BASE_DELIVER_THE_DOSE"
+        ],
+        "spent": "resource:core.qi"
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "held_fast",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "condition",
+       "condition": "bound_balance",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "against": [],
+        "abilities": [
+         "DEX"
+        ],
+        "preview": {
+         "kind": "save",
+         "group": "dexterity saving throws"
+        },
+        "inside": {
+         "saves": [
+          "DEX"
+         ]
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "Dexterity saving throws",
+       "duration": "until_start_of_your_next_turn",
+       "origin": "model_v2"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#miasma_form": {
    "effects": [
@@ -2258,6 +2539,26 @@
        "restrained"
       ]
      }
+    },
+    {
+     "type": "on_event",
+     "event": "passed",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Dose Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "stacking": "PB"
+      }
+     ],
+     "by": "self",
+     "on": "other",
+     "while": "miasma_form_body",
+     "limit": "once_per_turn"
     }
    ],
    "options": null,
@@ -2287,7 +2588,7 @@
    },
    "target": null,
    "text_sha256": "8a9fa8dc05f9c5f07b90f63f6ec7b1b2d786b13fa71bc125462ae60e76e822b0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10": {
    "effects": [
@@ -2540,7 +2841,11 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "283640f643eeaaa423999e9bc8da446d005814ecf0c88fae179f03df6e3f89a2"
+   "text_sha256": "283640f643eeaaa423999e9bc8da446d005814ecf0c88fae179f03df6e3f89a2",
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#venom_in_the_wound": {
    "effects": [
@@ -2676,7 +2981,7 @@
    "target": null,
    "text_sha256": "ea3a74215d97c7057de2bbfe48caacb52a48d8dbbf7d8a0e817f4d99f8c1e561",
    "name": "Venom-Sovereign Incarnation *(Apex Attrition — Grounded)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

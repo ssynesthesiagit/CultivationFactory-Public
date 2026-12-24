@@ -91,7 +91,75 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.trap.net_dart_or_snare"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Net",
+        "duration": "one_minute",
+        "difficult": {
+         "who": "hostile",
+         "flying": true
+        },
+        "obscured": false,
+        "trap": {
+         "reach_ft": 5
+        },
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "save",
+            "ability": "DEX",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "condition",
+              "condition": "restrained",
+              "applies_to": "target",
+              "duration": "until_removed",
+              "action_escape": {
+               "ability": "STR_OR_DEX",
+               "name": "Net"
+              },
+              "condition_data": {
+               "rule": {
+                "flight_suspended": true
+               }
+              }
+             },
+             {
+              "type": "bound_object",
+              "name": "Net",
+              "ac": "save_dc",
+              "hp": "2*cl",
+              "guards": [
+               "restrained"
+              ],
+              "applies_to": "target"
+             }
+            ],
+            "on_success": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

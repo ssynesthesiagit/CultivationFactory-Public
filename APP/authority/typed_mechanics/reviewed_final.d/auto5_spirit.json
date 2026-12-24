@@ -250,18 +250,20 @@
    },
    "effects": [
     {
-     "type": "aspect_check",
+     "type": "end_effect",
      "applies_to": "target",
-     "name": "Break the Cruel Seal",
-     "dc_of": "maker",
-     "condition": "bound_spirit",
-     "on_success": [
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "bound_spirit"
-      }
-     ]
+     "conditions": [
+      "bound_spirit"
+     ],
+     "select": "any",
+     "count": 1,
+     "choose_instance": true,
+     "check": {
+      "name": "Cultivation Check"
+     },
+     "on_success": "suppress",
+     "success_rounds": 10,
+     "on_failure": "none"
     }
    ],
    "options": null,
@@ -282,7 +284,8 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "needs_target": "possessed"
    },
    "range": {
     "kind": "feet",
@@ -290,10 +293,26 @@
     "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97"
    },
    "target": {
-    "any_side": true,
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:97"
+    "kind": "any_creature"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "target",
+     "conditions": [
+      "possessed"
+     ],
+     "select": "any",
+     "count": 1,
+     "choose_instance": true,
+     "check": {
+      "name": "Cultivation Check"
+     },
+     "on_success": "suppress",
+     "success_rounds": 10,
+     "on_failure": "none"
+    }
+   ],
    "options": null,
    "cost": [],
    "duration": {
@@ -301,7 +320,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  }
 }

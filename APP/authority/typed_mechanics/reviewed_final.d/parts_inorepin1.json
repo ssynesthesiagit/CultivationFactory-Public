@@ -423,7 +423,7 @@
         "Suppressing Vein",
         "Killing Line",
         "Binding Array",
-        "Sealing Gate",
+        "Sealing Gate Pattern",
         "Law of the Shattered Formation"
        ],
        "once": "turn"
@@ -873,6 +873,9 @@
      ],
      "name": "Law of the Suppressed Current"
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "DEATH_BASE_UNDEAD_SERVANT_REFERENCE_STAT_BLOCKS": {
@@ -890,7 +893,7 @@
     "concentration": false
    },
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD": {
    "text_sha256": "3ea45a235a98febae322ef984eac3ed116af82dc38c7de72a2605bcbc3ac0f64",

@@ -536,16 +536,17 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
 
 
 def _raise(ctx: Any, row: dict[str, Any]) -> None:
-    """"Your existing Stones receive the same AC and Hit Points if those are higher": the objects of the owner's areas of that name."""
+    """"Your existing Stones receive the same AC and Hit Points if those are higher": the objects of the owner's areas of that name.
+    ``plus_hp`` adds to what they have, ``threshold`` is the least Damage Threshold they get."""
     from . import zones
 
     engine = ctx.engine
     areas = {zone.zone_id for zone in zones.owned(engine, ctx.actor, row["raises"])}
-    ac, hp = formula(row["ac"], ctx.numbers), formula(row["hp"], ctx.numbers)
+    ac, hp, plus, threshold = (formula(row.get(key) or 0, ctx.numbers) for key in ("ac", "hp", "plus_hp", "threshold"))
     for obj in list(engine.state.objects.values()):
         if areas.intersection((bound(obj) or {}).get("zones") or ()) and not obj.destroyed:
-            more = max(0, hp - obj.maximum_hp)
-            engine._update_object(obj.model_copy(update={"ac": max(ac, obj.ac), "maximum_hp": obj.maximum_hp + more, "current_hp": obj.current_hp + more}),
+            more = max(0, hp - obj.maximum_hp) + plus
+            engine._update_object(obj.model_copy(update={"ac": max(ac, obj.ac), "damage_threshold": max(threshold, obj.damage_threshold or 0) or None, "maximum_hp": obj.maximum_hp + more, "current_hp": obj.current_hp + more}),
                                   ctx.source, ctx.actor.entity_id)
 
 

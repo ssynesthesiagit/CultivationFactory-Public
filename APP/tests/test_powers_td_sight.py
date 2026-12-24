@@ -105,7 +105,7 @@ def test_revealing_light_contests_magic_only(theirs, mine, shown):
 @pytest.mark.parametrize("power,button,target,dice", [
     (R + "core_solar_exorcism_arts#dawn_cleansing_wave", "Dawn-Cleansing Wave", None, ()), (PURIFY, "Purifying Radiance: Cleanse with", ME, (20,)),
     (DAWN + "sever_the_possessing_shadow", "Sever", ME, ()), (T + "yang.sovereign_completion_arts#no_seal_holds_the_sun", "No Seal", ME, (1,)),
-    ("TAL_QIWEAVING_RETURN_THE_TEN_THOUSAND_CURRENTS_TO_ONE_BREATH", "Return the", None, ())])
+    ("TAL_QIWEAVING_RETURN_THE_TEN_THOUSAND_CURRENTS_TO_ONE_BREATH", "Return the", None, (20, 20))])
 def test_a_foes_curse_can_be_ended(power, button, target, dice):
     # The printed Curse tag of the technique decides, whatever condition it left behind.
     e = fight(power, [CURSE])

@@ -76,7 +76,10 @@
    },
    "target": null,
    "text_sha256": "143567f4c676d83249371165bdc850df1fc7f5311e66f8592235b912621860af",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   }
  }
 }

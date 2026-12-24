@@ -522,13 +522,13 @@ def apply(ctx: Any, row: dict[str, Any]) -> None:
     if row.get("flat_by_cl"):
         row = {**row, "amount": effect_flat(row, ctx.numbers)}
     record = _record(row)
-    if row.get("vs"):  # "the next attack roll it makes against you"; "first": against the creature an extra_targets row measures from
+    if row.get("vs"):  # "the next attack roll it makes against you"; "first": against the creature an extra_targets row measures from; "target": the target even when an ally holds it
         record["scope"]["target"] = ctx.damage_cache["_first_target"] if row["vs"] == "first" else ctx.actor.entity_id
     if row.get("vs") == "others":  # "attacking creatures other than you"
         record["scope"] = {**record["scope"], "not_target": ctx.actor.entity_id, "target": None}
     for subject in _default_subject(ctx, row, harmful=_harmful(row)):
         if row.get("vs") and row["vs"] != "others":  # only between these two: "the next attack roll it makes against you", "one save you make against it"
-            record["scope"]["target"] = (ctx.target if subject is ctx.actor else ctx.actor).entity_id
+            record["scope"]["target"] = (ctx.target if subject is ctx.actor or row["vs"] == "target" else ctx.actor).entity_id
         expires = effect_expiry(ctx, row, subject, condition=True)
         ctx.engine._apply_condition(subject, ROLL_RECORD, ctx.source, ctx.actor.entity_id,
                                     expires_on=expires, data={**record, "expires": record["expires"] or expires or ""})

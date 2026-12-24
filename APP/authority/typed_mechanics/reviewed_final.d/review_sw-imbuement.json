@@ -448,7 +448,10 @@
     "text": "One creature in each of the ten 10-foot cubes; more creatures standing together share a cube."
    },
    "text_sha256": "e3adde33912ac3b2c4eda4e70c45c09d19f430eea43ed84c32cea4a5f233bd43",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#unmake_the_king_s_armor": {
    "effects": [
@@ -568,7 +571,10 @@
     "text": "One creature wearing, wielding, or carrying imbued, magical, spiritual, or artifact-like equipment"
    },
    "text_sha256": "990a725bb4c61107688327bb9709e8a39ce1faaf05b5c0fb99b217bfbf269ae5",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.imbuement.sovereign_of_the_true_name_of_things_sovereign_realm_evolution_form": {
    "effects": [],
@@ -840,6 +846,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "INK_BASE_INK_LASH": {
@@ -1707,7 +1716,11 @@
     "text": "a creature, portal, summoned entity, or active technique",
     "requires_mark": "Ink Mark"
    },
-   "text_sha256": "f9d4a2bdb7f986c410a2f774e3798ac2a50bb9001e466827c02cd26cd117dc20"
+   "text_sha256": "f9d4a2bdb7f986c410a2f774e3798ac2a50bb9001e466827c02cd26cd117dc20",
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#scripture_prison": {
    "effects": [
@@ -2237,7 +2250,10 @@
    "min_cp_cost": null,
    "text_sha256": "4c896e5c5857fb0ecd3ebbf954674e48969b2830270c9a0e171d4226fdcdc98f",
    "automation_coverage": "FULL",
-   "through_solid": true
+   "through_solid": true,
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.iron_fist.rooting_stance_bonus_action_0_cp_until_start_of_next_turn": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

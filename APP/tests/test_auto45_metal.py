@@ -87,10 +87,10 @@ def test_meridian_nail_prints_three_d8_plus_key_modifier():
     (or to the key-ability bonus) would have changed the attack without any test saying so.
     """
     hits = list(_damage_rows({'e': AUTH[N]['effects']}))
-    assert len(hits) == 1, hits
-    hit = hits[0]
+    hit, pulled_out = hits  # pulling the nail out costs 1d8
+    assert pulled_out['applies_to'] == 'self' and pulled_out['dice']['sides'] == 8
     assert hit['dice']['count'] == 3 and hit['dice']['sides'] == 8
-    assert hit['dice']['bonus'] is None and hit['dice']['bonus_formula'] == 'key_ability_modifier'
+    assert hit['dice']['bonus_formula'] == 'key_ability_modifier'
     assert hit['damage_types'] == ['piercing']
 
 

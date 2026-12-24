@@ -1141,7 +1141,10 @@
     "size_ft": 120,
     "centered_on_self": true
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#sky_fire_nerve_net": {
    "text_sha256": "37027dd2c24e59445e1fea1d40ddf86bbacddb510927108fb2c7d642b897571b",
@@ -1826,6 +1829,9 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line": {

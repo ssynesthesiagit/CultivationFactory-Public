@@ -99,6 +99,19 @@ def test_bought_and_given_consumables_are_uses_of_one_button():
     assert [list(cost) for cost in button["costs"]] == [["resource:item.firebolt_talisman", 1]]
 
 
+@pytest.mark.parametrize("kind, name, buttons, pieces", [
+    ("consumable", "Cloud on a String", ["Cloud on a String"], 1),
+    ("wondrous", "Bell That Calls You Back", ["Bell That Calls You Back"], 0),
+    ("wondrous", "Gourd With a Thirst for Fire", ["Drink the Flames", "Pour Out the Flames"], 0),  # one record, two abilities
+])
+def test_an_owned_treasure_is_its_printed_buttons(kind, name, buttons, pieces):
+    record = O.pick_listed(kind, name)
+    fighter = compile_character(SHEET, actor_id="actor:factory.t", owner_items=[{"kind": kind, "name": record["name"], "record": record}])
+    rows = [row for row in fighter["action_catalog"] if row["display_name"] in buttons]
+    assert sorted(row["display_name"] for row in rows) == sorted(buttons)
+    assert all(len(row["costs"]) == pieces for row in rows)
+
+
 def test_custom_items_can_be_made_or_imported_and_given(tmp_path):
     """Owner 2026-09-24: an open library of wondrous items an AI GM can write and the owner imports."""
     library = O.CustomItemLibrary(tmp_path / "custom_items")

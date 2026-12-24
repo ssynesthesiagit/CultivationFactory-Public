@@ -2616,6 +2616,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.ice.tactical_reactions_lattice_manipulation#heaven_sealing_ice_script": {
@@ -3485,7 +3488,10 @@
     "text": "one foe"
    },
    "text_sha256": "21365214462a01e83ab4d1e41ed60f5efee49a31e2e2e92b9012a29e2630b3d7",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.illusion.sovereign_illusion_incarnation_phantom_subterfuge_apex": {
    "effects": [
@@ -3627,6 +3633,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#world_of_false_premises": {
@@ -3745,7 +3754,10 @@
    },
    "target": null,
    "text_sha256": "d2c62c7d4a946c03c37720db4c0bf8b24526b4ff0414d40cdcf6ce3f9b7f5b7d",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.illusion.high_tier_glamers_control#mirage": {
    "effects": [],

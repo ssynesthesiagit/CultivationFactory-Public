@@ -254,7 +254,7 @@ def ctx_of(f):
 @pytest.mark.parametrize("mid, button, cl", [(VALLEY, "Valley", 17), (GROVE + "core_botanical_mastery#canopy_of_ten_thousand_leaves", "Canopy", 10)])
 def test_cover_inside_an_area(mid, button, cl):
     f = cast(fight(mid, cl=cl), button)
-    assert (effect_cover.granted(f.ally), effect_cover.granted(f.foe)) == (2, 0)
+    assert (effect_cover.granted(f.e, FOE, f.ally), effect_cover.granted(f.e, ME, f.foe)) == (2, 0)
     totals = []
     for ability in ("DEX", "WIS"):
         script(f.e, [10])

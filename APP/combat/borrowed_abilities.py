@@ -2,16 +2,26 @@
 its own set aside beforehand.
 
 ``take_ability`` (an effect): the technique being answered can be used once by whoever answered it, with the numbers of the
-ability that took it and at no further cost, while the row lasts. Not a Secret Inheritance, a Domain, or a Reaction.
+ability that took it and at no further cost, while the row lasts. Not a Secret Inheritance, a Domain, or a Reaction. ``seen``: one the
+target used this fight; the target loses it for as long, and it is used as often as its cost is paid.
 
 ``imprint`` (a field of a record: the effects each use adds): when the fight starts the owner picks one finished talent it does
 not know, of an Aspect it knows, and may use it once.
 
+``expression`` (a field of a record: ``realm`` "base", "Mortal", "Foundation", "Core Formation"): the bonded spirit knows one ability
+of that realm of its Nature Aspects (the character's lasting choice, ``pick_of``), picked when the fight starts. A base ability is a
+Bonus Action, a talent an Action, and a Bonus Action too in the state a record names (``quick_in``). What the character owns for
+the ability that calls the spirit holds for these as well. "nature" among the ``damage_types`` means the types these Aspects deal, Force or Psychic
+where they deal none but physical ones, and a menu's option with ``each_nature`` stands once for each of them.
+
 ``prepare_technique`` (an effect; ``name``, ``who`` "ally": it may give it to one of its side): the user picks one of its own
 techniques, and its bearer may use it once with the user's numbers and without its Cultivation Points.
 
+``cast_technique`` (an effect; ``attack``: only one that attacks): the acting creature uses one of its own techniques now, out of
+its turn: it aims as on its turn and pays what the technique costs, but no action.
+
 A trap that ``holds`` a technique (combat/traps.py): it is paid for as the trap is laid, and ``release_technique`` lets it go
-from there at whoever set the trap off. If it needs Concentration the trap keeps it up: one at a time, damage to the trap calls
+from there at whoever set the trap off. ``of``: only these abilities (or "consumable": the items it carries). If it needs Concentration the trap keeps it up: one at a time, damage to the trap calls
 for a Cultivation Check, and the technique ends with the trap.
 
 Which techniques: ``max_cp``, ``economies``, and ``longest`` "minute" (none that lasts longer, and only one with a target or an area).
@@ -19,6 +29,9 @@ Which techniques: ``max_cp``, ``economies``, and ``longest`` "minute" (none that
 from __future__ import annotations
 
 import copy
+from collections import Counter
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 PREFIX = "system:borrowed."
@@ -40,10 +53,18 @@ def _repeatable(action: Any) -> bool:
 def take_ability(ctx: Any, eff: dict[str, Any]) -> None:
     from .typed_executor import run_effects
 
-    action = ctx.engine._typed_pending_technique["context"].action
+    if eff.get("seen"):
+        from .action_availability import key_of, lock, used
+
+        action = _pick(ctx, [one for _, key in used(ctx.engine, ctx.target) for one in [ctx.engine.action_catalog[key]] if _repeatable(one)], ctx.action.display_name)
+        if action is None:
+            return
+        lock(ctx, ctx.target, key_of(action), action.source_definition_id, eff)
+    else:
+        action = ctx.engine._typed_pending_technique["context"].action
     if _repeatable(action):
         run_effects(ctx, [{"type": "condition", "condition": "borrowed_ability", "applies_to": "self", "duration": eff["duration"], "condition_data": {
-            "label": f"{action.display_name}: you may use it once", "ability": f"{PREFIX}{ctx.actor.entity_id}.{action.source_definition_id}"}}])
+            "label": f"{action.display_name}: you may use it" + ("" if eff.get("seen") else " once"), "ability": f"{PREFIX}{ctx.actor.entity_id}.{action.source_definition_id}"}}])
 
 
 def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
@@ -55,7 +76,12 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
         action = engine.action_catalog[key]
         typed, costs = (action.parameters or {}).get("typed") or {}, dict(action.costs)
         lasts, aim = typed.get("duration") or {}, action.target_kind
-        if typed.get("weapon") or not typed.get("effects") or not typed.get("aspect") or not (typed.get("qi_powered") or costs.get(QI)) or costs.get(QI, 0) > row["max_cp"] \
+        if row.get("of"):  # these abilities, whatever they cost ("consumable": the items it carries)
+            source = str(typed.get("source") or "")
+            if any(source == name or name == "consumable" and source.startswith("consumable.") for name in row["of"]) and not action.parameters.get("inert"):
+                out.append(action)
+            continue
+        if typed.get("weapon") or not typed.get("effects") or not typed.get("aspect") or not (typed.get("qi_powered") or costs.get(QI) or row["type"] == "cast_technique") or costs.get(QI, 0) > row["max_cp"] \
                 or action.economy.value not in row["economies"] or action.variant and action.variant.base_key != key \
                 or action.parameters.get("inert") or is_secret_inheritance(action) or any("trap" in effect or effect.get("type") == "summon" for effect in typed["effects"]):
             continue
@@ -81,7 +107,8 @@ def _pick(ctx: Any, options: list[Any], name: str) -> Any:
 def set_aside(ctx: Any, row: dict[str, Any], name: str) -> str | None:
     """The technique a trap is to hold, paid for now."""
     engine, actor = ctx.engine, ctx.actor
-    action = _pick(ctx, [one for one in techniques(engine, actor, row) if engine._can_pay(actor, one.costs, source_id=one.source_definition_id)], name)
+    action = _pick(ctx, [one for one in techniques(engine, actor, row) if not one.parameters.get("targeting_variant_of")  # it goes off at a creature
+                          and engine._can_pay(actor, one.costs, source_id=one.source_definition_id)], name)
     if action is None:
         return None
     engine._spend_costs(actor, action.costs, action.source_definition_id)
@@ -103,6 +130,31 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
     run_effects(ctx.__class__(engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [holder], holder), [{
         "type": "condition", "condition": _bearing(row), "applies_to": "target", "duration": "until_removed", "condition_data": {
             "label": f"{row['name']}: {action.display_name}", "ability": _prepared(row, holder.entity_id, action)}}])
+
+
+def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
+    from .factory_compiler import _every_row
+    from .gate2_runtime_models import EconomyKind
+    from .save_context import pick
+
+    engine, actor, aims = ctx.engine, ctx.actor, {}
+    for action in techniques(engine, actor, row):
+        if row.get("attack") and not any(one.get("type") == "attack" for one in _every_row(action.parameters["typed"]["effects"])):
+            continue
+        for aim in engine._action_candidates(actor, action.model_copy(update={"economy": EconomyKind.NONE})):
+            at = [engine.state.actors[key] for key in aim.target_ids] or \
+                [one for one in engine.state.actors.values() if one.active and one.position == aim.destination]
+            for one in at:
+                aims.setdefault(action.source_definition_id, {}).setdefault(one.entity_id, aim.destination)
+    action = _pick(ctx, [engine.action_catalog[key] for key in aims], row["name"])
+    if action is None:
+        return
+    reach = aims[action.source_definition_id]
+    ids = sorted(reach, key=lambda key: (engine.state.actors[key].team_id == actor.team_id, engine._distance_actor_to_actor(actor, engine.state.actors[key])))
+    at = pick(engine, actor, "choice:technique_at", action.display_name, ids, subject=actor, preferred=ids[:1],
+              labels={key: engine.state.actors[key].display_name for key in ids}, trigger=f"{action.display_name}: at whom?")[0]
+    engine._spend_costs(actor, action.costs, action.source_definition_id)
+    go_off(ctx, action, actor.position, [engine.state.actors[at]], reach[at])
 
 
 def _bearing(row: dict[str, Any]) -> str:
@@ -135,7 +187,7 @@ def release(ctx: Any, row: dict[str, Any]) -> None:
     from .effect_kinds import republish
 
     engine, owner, zone, target = ctx.engine, ctx.actor, ctx.damage_cache["_delayed_zone"], ctx.target
-    action = engine.action_catalog[zone.trigger_profile["trap"]["technique"]]
+    action = engine.action_catalog[row["technique"]]
     typed, source = action.parameters["typed"], action.source_definition_id
     keeps = bool((typed.get("duration") or {}).get("concentration"))
     if keeps:
@@ -181,23 +233,25 @@ def install(engine: Any) -> None:
     from .factory_compiler import _every_row
 
     actions = list(engine.action_catalog.values())
-    takers = {action.owner_id: action.parameters["typed"]["numbers"] for action in actions
-              if any(row.get("type") == "take_ability" for row in _every_row(((action.parameters or {}).get("typed") or {}).get("effects")))}
+    takers = {action.owner_id: (action.parameters["typed"]["numbers"], bool(row.get("seen"))) for action in actions
+              for row in _every_row(((action.parameters or {}).get("typed") or {}).get("effects")) if row.get("type") == "take_ability"}
     for owner, rows in getattr(engine, "typed_reaction_rows", {}).items():
-        takers.update({owner: row["numbers"] for row in rows if any(e.get("type") == "take_ability" for e in _every_row(row.get("effects")))})
+        takers.update({owner: (row["numbers"], bool(e.get("seen"))) for row in rows for e in _every_row(row.get("effects")) if e.get("type") == "take_ability"})
         for row in [*rows, *engine.typed_passive_rows.get(owner, ())]:
             for effect in _every_row(row.get("effects")):
                 if effect.get("type") == "prepare_technique":
                     _install_prepared(engine, engine.state.actors[owner], effect)
-    for owner, numbers in takers.items():
+    for owner, (numbers, keeps) in takers.items():
         for action in actions:
             if action.owner_id in (owner, "*") or not _repeatable(action):
                 continue
             key = f"{PREFIX}{owner}.{action.source_definition_id}"
             typed = {**action.parameters["typed"], "numbers": numbers, "use_limit": None}
-            typed["effects"] = [{"type": "remove_condition", "applies_to": "self", "condition": "borrowed_ability"}, *typed["effects"]]
+            if not keeps:
+                typed["effects"] = [{"type": "remove_condition", "applies_to": "self", "condition": "borrowed_ability"}, *typed["effects"]]
             engine.action_catalog[key] = action.model_copy(update={
-                "source_definition_id": key, "owner_id": owner, "costs": (), "display_name": f"{action.display_name} (reproduced)",
+                "source_definition_id": key, "owner_id": owner, "costs": action.costs if keeps else (),
+                "display_name": f"{action.display_name} ({'stolen' if keeps else 'reproduced'})",
                 "parameters": {**{name: value for name, value in action.parameters.items() if name not in _OWN_LIMITS}, "typed": typed}})
 
 
@@ -218,10 +272,93 @@ def offered(engine: Any, actor: Any) -> list[str]:
     return [held.data["ability"] for held in actor.conditions.values() if held.condition_id.startswith(HELD)]
 
 
-def with_imprints(ids: list[str], mechanics: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
-    """The owned records with each ``imprint`` filled in: a button for every talent it may hold, there while that one is picked."""
+def _button_of_its_own(record: dict[str, Any], kind: str = "talent") -> bool:
+    """A finished ability that is one button and needs nothing else its owner knows."""
     from .factory_compiler import _every_row
 
+    activation = record.get("activation") or {}
+    return record.get("kind") == kind and record["coverage"] == "FULL" and activation.get("economy") in ("action", "bonus_action") \
+        and not record.get("split_into") and not activation.get("requires_state") \
+        and not any(record.get(part) for part in ("upgrades", "modifier", "answers", "while_active", "state")) \
+        and "secret" not in f"{record['name']} {record.get('tags')}".lower() and bool(record.get("effects") or record.get("options")) \
+        and not any(row.get("type") == "on_event" for row in _every_row(record))
+
+
+@lru_cache(maxsize=None)
+def _realms(path: str) -> list[tuple[int, str]]:
+    """Where each realm's talents begin in an Aspect's chapter: (line, realm), the last first."""
+    lines = (Path(__file__).resolve().parents[1] / path).read_text().splitlines()
+    return [(number, line.removeprefix("## ").partition(" Realm Talents")[0]) for number, line in enumerate(lines, 1) if line.startswith("## ") and " Realm Talents" in line][::-1]
+
+
+def _realm(record: dict[str, Any]) -> str:
+    return "base" if record["kind"] == "base_ability" else next(
+        (realm for line, realm in _realms(record["source"]["path"]) if line <= record["source"]["line"]), "")
+
+
+def _nature_damage(aspects: list[str], mechanics: dict[str, Any]) -> list[str]:
+    from .factory_compiler import _every_row
+
+    dealt = Counter(kind for record in mechanics.values() if record.get("aspect_id") in aspects for row in _every_row([record.get("effects"), record.get("options")])
+                    if row.get("type") == "damage" for kind in row.get("damage_types") or [])
+    return [kind for kind in ("acid", "cold", "fire", "lightning", "necrotic", "poison", "radiant", "thunder") if dealt[kind] > 1] or ["force", "psychic"]
+
+
+def with_expressions(ids: list[str], mechanics: dict[str, Any], sheet: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
+    """The owned records with what a bonded spirit does through them filled in: a button for each ability it may know, there while that one is picked."""
+    keys = [key for key in ids if (mechanics.get(key) or {}).get("expression")]
+    if not keys:
+        return ids, mechanics
+    calls = mechanics[keys[0]]["pick_of"]
+    aspects = [f"tianxia.aspect.{name}" for name in mechanics[calls]["picked"].split("+")]
+    kinds = _nature_damage(aspects, mechanics)
+
+    def natural(node: Any, kinds: list[str] = kinds) -> Any:
+        if isinstance(node, list) and "nature" in node:
+            return list(dict.fromkeys([*(kind for kind in node if kind != "nature"), *kinds]))
+        if isinstance(node, list):
+            return [made for value in node for made in (
+                [{**natural(value, [kind]), "label": kind.title()} for kind in kinds] if isinstance(value, dict) and value.get("each_nature")
+                else [natural(value, kinds)])]
+        return {name: natural(value, kinds) for name, value in node.items()} if isinstance(node, dict) else node
+
+    learned = (sheet.get("aspects_and_talents") or {}).get("learned_talent_record_ids") or []
+    quick = [mechanics[key]["expression"]["quick_in"] for key in keys if mechanics[key]["expression"].get("quick_in")]
+    added: dict[str, Any] = {}
+    changed = {key: natural(mechanics[key]) for key in ids if (mechanics.get(key) or {}).get("aspect_id") == mechanics[calls]["aspect_id"]}
+    for key in keys:
+        realm, options = mechanics[key]["expression"].get("realm"), []
+        if realm == "base":
+            options.append({"label": "An attack of its Nature", "effects": [{"type": "state", "name": "expression", "applies_to": "self", "duration": "until_removed", "label": "Your spirit attacks with its Nature"}]})
+            changed[calls]["activation"] = {**changed[calls]["activation"], "requires_state": "expression"}
+        for ability, record in mechanics.items() if realm else ():
+            if record.get("aspect_id") not in aspects or not _button_of_its_own(record, "base_ability" if realm == "base" else "talent") or _realm(record) != realm:
+                continue
+            state = f"expression_{len(added)}"
+            copied = {**copy.deepcopy(record), "name": f"{record['name']} (spirit)", "granted_with": None}
+            copied["activation"].update(economy="bonus_action" if realm == "base" else "action", requires_state=state, needs=mechanics[calls]["activation"].get("needs"))
+            added[f"{calls}::{key}::{ability}"] = copied
+            if realm != "base":
+                for form in quick:
+                    added[f"{calls}::{key}::{ability}+{form}"] = {**copied, "name": f"{record['name']} (spirit, Bonus Action)",
+                                                                  "activation": {**copied["activation"], "economy": "bonus_action", "needs": form}}
+            aspect = record["aspect_id"].rpartition(".")[2].replace("_", " ").title()
+            options.append({"label": f"{record['name']} ({aspect})" if len(aspects) > 1 else record["name"], "effects": [
+                {"type": "state", "name": state, "applies_to": "self", "duration": "until_removed", "label": f"Your spirit knows {record['name']}"}]})
+        if options:
+            changed[key]["effects"] = [*(changed[key].get("effects") or []), {"type": "on_event", "event": "initiative", "by": "self", "effects": [
+                {"type": "choose_effects", "applies_to": "self", "count": min(len(options), max(1, learned.count(key))), "name": mechanics[key]["name"], "options": options}]}]
+
+    def also(node: Any) -> Any:
+        if isinstance(node, list):
+            return [*node, *added] if calls in node else [also(value) for value in node]
+        return {name: also(value) for name, value in node.items()} if isinstance(node, dict) else node
+
+    return [*ids, *added], {**mechanics, **{key: also(record) for key, record in changed.items()}, **added}
+
+
+def with_imprints(ids: list[str], mechanics: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
+    """The owned records with each ``imprint`` filled in: a button for every talent it may hold, there while that one is picked."""
     keys = [key for key in ids if (mechanics.get(key) or {}).get("imprint")]
     if not keys:
         return ids, mechanics
@@ -230,11 +367,7 @@ def with_imprints(ids: list[str], mechanics: dict[str, Any]) -> tuple[list[str],
     for key in keys:
         menu: dict[str, list[dict[str, Any]]] = {}
         for talent, record in list(mechanics.items()):
-            if talent in ids or "::" in talent or record.get("kind") != "talent" or record.get("aspect_id") not in known or record["coverage"] != "FULL" \
-                    or (record.get("activation") or {}).get("economy") not in ("action", "bonus_action") or record.get("split_into") \
-                    or record["activation"].get("requires_state") or any(record.get(part) for part in ("upgrades", "modifier", "answers", "while_active", "state")) \
-                    or "secret" in f"{record['name']} {record.get('tags')}".lower() \
-                    or not (record.get("effects") or record.get("options")) or any(row.get("type") == "on_event" for row in _every_row(record)):
+            if talent in ids or "::" in talent or record.get("aspect_id") not in known or not _button_of_its_own(record):
                 continue
             state = f"imprint_{len(added)}"
             spent = [{"type": "remove_condition", "applies_to": "self", "condition": "state." + state}, *mechanics[key]["imprint"]]

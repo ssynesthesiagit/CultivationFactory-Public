@@ -596,21 +596,34 @@
     {
      "type": "movement",
      "applies_to": "self",
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 15,
-     "on": "",
-     "duration": "instant",
-     "origin": "model_v2"
+     "duration": "instant"
+    },
+    {
+     "type": "free_feet",
+     "smooth": 15
+    },
+    {
+     "type": "state",
+     "name": "capering",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "label": "Capering Footwork: through enemy spaces; no Opportunity Attacks from creatures you hit this turn",
+     "passive_traits": [
+      {
+       "kind": "crosses_creatures"
+      }
+     ],
+     "rule": {
+      "unprovoking": "hit this turn"
+     }
     },
     {
      "type": "state",
      "name": "monkey_chain",
-     "label": "Monkey Chain open",
      "applies_to": "self",
-     "duration": "until_end_of_turn"
+     "duration": "until_end_of_turn",
+     "label": "Monkey Chain open"
     }
    ],
    "activation": {
@@ -626,7 +639,7 @@
     "kind": "special",
     "text": "Until the end of your current turn"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.last_inch_palm.feature.nothing_crosses_unanswered": {
    "text_sha256": "d81efae397a1e273244ded7f8ba08295290a4df1cb41206a8a02c2a41ecb0611",

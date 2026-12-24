@@ -332,7 +332,10 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.monkey_style.trickster_reversals_stances#peach_thief_escape": {
    "text_sha256": "6982aafd04baa64a1e2bd7cc14a162a66cc818f8bd5ef5417bb07be479f4a50e",
@@ -525,7 +528,11 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Shattering Counter Miracle",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.flowers.lotus_garden_sovereign_support_control_apex_grounded": {
    "text_sha256": "c531d5734f2b23b1eccbb8bb22f1c97261bdb15dc9c5251b2f4d1c96c553330c",
@@ -710,6 +717,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "TAL_KARMA_SEVER_THE_KARMIC_THREAD": {
@@ -885,6 +895,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.puppetry.the_body_that_heaven_forgot_was_mine": {
@@ -1028,7 +1041,10 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "ASH_TAL_RUINOUS_ASH": {
    "text_sha256": "5b2a2e71b2d8c2df9d2a978b499fa055a0ea9e190d5deecc0ac0886d3bb0d54c",
@@ -1298,8 +1314,7 @@
          "label": "Drop a held weapon",
          "effects": [
           {
-           "type": "condition",
-           "condition": "disarmed",
+           "type": "drop_item",
            "applies_to": "target"
           }
          ]
@@ -1308,10 +1323,10 @@
          "label": "Step 5 feet",
          "effects": [
           {
-           "type": "forced_movement",
+           "type": "movement",
            "applies_to": "target",
-           "direction": "away",
-           "distance_ft": 5
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
           }
          ]
         },
@@ -1334,6 +1349,16 @@
            "duration": "until_start_of_next_turn"
           }
          ]
+        },
+        {
+         "label": "Swing one melee attack at its own ally",
+         "effects": [
+          {
+           "type": "granted_weapon_attack",
+           "by": "target",
+           "melee": true
+          }
+         ]
         }
        ]
       }
@@ -1341,11 +1366,16 @@
      "on_success": []
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "target": {
+    "kind": "enemy",
     "requires_mark": "Thread Line",
     "mark_count": 2
-   }
+   },
+   "tags": [
+    "Forbidden Control",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.thread.sovereign_thread_arts#dao_spinning_cocoon": {
    "text_sha256": "e9a7c6483404f1340d4fcc735b01cab2e7f2edfea1e6aa5c56148e584b70760a",
@@ -1373,40 +1403,14 @@
    },
    "effects": [
     {
-     "type": "ac_becomes",
-     "applies_to": "target",
-     "formula": "save_dc",
-     "duration": "concentration"
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "target",
-     "formula": "10*cl"
-    },
-    {
-     "type": "resistance",
-     "applies_to": "target",
-     "damage_types": [
-      "slashing",
-      "piercing",
-      "bludgeoning",
-      "acid",
-      "cold",
-      "lightning",
-      "thunder",
-      "poison",
-      "psychic",
-      "radiant",
-      "necrotic"
-     ],
-     "duration": "concentration"
-    },
-    {
      "type": "ongoing",
      "applies_to": "target",
      "condition": "cocooned",
+     "condition_label": "Dao-Spinning Cocoon: behind Total Cover",
      "duration": "concentration",
-     "rule": {},
+     "rule": {
+      "cover": 99
+     },
      "turn_start_effects": [
       {
        "type": "healing",
@@ -1417,9 +1421,38 @@
        }
       }
      ]
+    },
+    {
+     "type": "bound_object",
+     "kind": "shell",
+     "name": "Dao-Spinning Cocoon",
+     "material": "silk",
+     "ac": "save_dc",
+     "hp": "10*cl",
+     "guards": [
+      "cocooned"
+     ],
+     "native_lifecycle": true,
+     "resist": [
+      "SLASHING",
+      "PIERCING",
+      "BLUDGEONING",
+      "ACID",
+      "COLD",
+      "LIGHTNING",
+      "THUNDER",
+      "RADIANT",
+      "NECROTIC"
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "target": {
+    "kind": "ally_or_self"
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#heart_sound_palace": {
    "text_sha256": "3443f940f82fca88f5ff2f3a4bb7b359195e25aec150ca8b792187d8d4f55c93",
@@ -1516,18 +1549,18 @@
    "use_limit": "text:once per week",
    "effects": [
     {
-     "type": "ignore_resistance",
-     "applies_to": "target",
-     "damage_types": [
-      "psychic",
-      "thunder"
-     ]
-    },
-    {
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
      "on_fail": [
+      {
+       "type": "ignore_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic",
+        "thunder"
+       ]
+      },
       {
        "type": "damage",
        "applies_to": "target",
@@ -1567,7 +1600,8 @@
          "WIS": "DISADVANTAGE",
          "CHA": "DISADVANTAGE"
         },
-        "no_ally_help": true
+        "no_ally_help": true,
+        "no_commands": true
        }
       }
      ],
@@ -1635,13 +1669,31 @@
            "type": "granted_weapon_attack"
           }
          ]
+        },
+        {
+         "label": "Cast a technique of 3 CP or less",
+         "effects": [
+          {
+           "type": "cast_technique",
+           "name": "Crescendo of Allies",
+           "max_cp": 3,
+           "economies": [
+            "ACTION",
+            "BONUS_ACTION",
+            "NONE"
+           ]
+          }
+         ]
         }
        ]
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   }
  }
 }

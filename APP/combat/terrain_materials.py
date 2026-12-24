@@ -382,10 +382,12 @@ def damage_then(ctx: Any, eff: dict[str, Any]) -> None:
 def aura_block(block: str, spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any]) -> list[dict[str, Any]] | None:
     if block != "aura":
         return None
-    # ``while``: only in this state (of combat/event_filters.py); ``radius_while`` [[state, feet], ...]: wider in that one;
+    # ``radius_ft``: feet, or "reach" (its owner's melee reach now). ``while``: only in this state (of combat/event_filters.py);
+    # ``radius_while`` [[state, feet], ...]: wider in that one; ``around_summon``: around each of the owner's creatures of that
+    # group instead of around the owner; ``centre``: an own area of this name is the aura instead.
     # ``inside``: what it does to those in it, as an area's own "inside" rows (combat/zones.py).
-    return [{**row, "block": "aura", "radius_ft": int(spec.get("radius_ft", 10)), "difficult": spec.get("difficult"),
-             **{key: copy.deepcopy(spec[key]) for key in ("while", "radius_while", "inside", "keeps_compiling") if spec.get(key)},
+    return [{**row, "block": "aura", "radius_ft": spec.get("radius_ft", 10), "difficult": spec.get("difficult"),
+             **{key: copy.deepcopy(spec[key]) for key in ("while", "radius_while", "inside", "keeps_compiling", "around_summon", "centre") if spec.get(key)},
              "while_stance": spec.get("while_stance"), "while_active": bool(spec.get("while_active")),
              "ally_cover": copy.deepcopy(spec.get("ally_cover")), "name": spec.get("name") or row.get("name")}]
 
@@ -439,8 +441,10 @@ def aura_zones(engine: Any) -> list[Any]:
     if not rows:
         return []
     from . import zones
+    from .attack_reach import melee_reach
     from .event_filters import _in_state
     from .gate2_runtime_models import Position, ZoneState
+    from .summons import owned_by
 
     cache = engine.__dict__.setdefault("_aura_zone_cache", {})
     out = []
@@ -448,22 +452,26 @@ def aura_zones(engine: Any) -> list[Any]:
         owner = engine.state.actors.get(actor_id)
         if owner is None or not _on(engine, owner, row) or stilled(owner, str(row.get("feature_id"))):
             continue
-        reach = max([int(row["radius_ft"]), *(feet for state, feet in row.get("radius_while") or () if _in_state(engine, owner, owner, state))])
-        key = (actor_id, row.get("feature_id"), row.get("name"), reach, owner.position.x, owner.position.y)
-        zone = cache.get(key)
-        if zone is None:
-            cells = tuple(Position(x=x, y=y) for y in range(engine.grid.height) for x in range(engine.grid.width)
-                          if engine._distance_actor_to_cell(owner, Position(x=x, y=y)) <= reach)
-            zone = ZoneState(
-                zone_id=f"zone:aura:{actor_id}:{row.get('feature_id')}", source_definition_id=f"passive:{row.get('feature_id')}", owner_id=actor_id,
-                center=owner.position, radius_cells=reach // engine.grid.square_size_ft, affected_cells=cells, concentration_link=False,
-                duration_rounds=None, created_round=0,
-                trigger_profile={"kind": zones.KIND, "name": str(row.get("name") or "Aura"), "terrain": [], "difficult": row.get("difficult"),
-                                 "obscured": None, "color": zones.terrain_rules().get("default_color"), "follows_owner": True, "shape": "emanation",
-                                 "size_ft": reach, "triggers": [], "move_through": None, "talents": [], "inside": row.get("inside") or [], "aura": True,
-                                 "visual": {"material": "aura"}, "numbers": {}})
-            cache[key] = zone
-        out.append(zone)
+        own = melee_reach(engine, owner) if row["radius_ft"] == "reach" else int(row["radius_ft"])
+        reach = max([own, *(feet for state, feet in row.get("radius_while") or () if _in_state(engine, owner, owner, state))])
+        around = next((zone for zone in engine.state.zones.values() if zone.active and zone.owner_id == actor_id
+                       and zone.trigger_profile.get("name") == row["centre"]), None) if row.get("centre") else None  # an own placed area of this name is the aura instead
+        for seat in (one for one in owned_by(engine, actor_id, row["around_summon"]) if one.active) if row.get("around_summon") else (owner,):
+            key = (actor_id, row.get("feature_id"), row.get("name"), reach, seat.position.x, seat.position.y, around and around.zone_id)
+            zone = cache.get(key)
+            if zone is None:
+                cells = around.affected_cells if around else tuple(Position(x=x, y=y) for y in range(engine.grid.height) for x in range(engine.grid.width)
+                                                                   if engine._distance_actor_to_cell(seat, Position(x=x, y=y)) <= reach)
+                zone = ZoneState(
+                    zone_id=f"zone:aura:{seat.entity_id}:{row.get('feature_id')}", source_definition_id=f"passive:{row.get('feature_id')}", owner_id=actor_id,
+                    center=around.center if around else seat.position, radius_cells=reach // engine.grid.square_size_ft, affected_cells=cells, concentration_link=False,
+                    duration_rounds=None, created_round=0,
+                    trigger_profile={"kind": zones.KIND, "name": str(row.get("name") or "Aura"), "terrain": [], "difficult": row.get("difficult"),
+                                     "obscured": None, "color": zones.terrain_rules().get("default_color"), "follows_owner": True, "shape": "emanation",
+                                     "size_ft": reach, "triggers": [], "move_through": None, "talents": [], "inside": row.get("inside") or [], "aura": True,
+                                     "visual": {"material": "aura"}, "numbers": {}})
+                cache[key] = zone
+            out.append(zone)
     return out
 
 

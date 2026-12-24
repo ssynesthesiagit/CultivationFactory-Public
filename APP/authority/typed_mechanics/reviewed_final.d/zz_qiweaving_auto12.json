@@ -43,14 +43,22 @@
      "applies_to": "target",
      "on_fail": [
       {
-       "type": "mark",
-       "mark": "Throttled Current",
+       "type": "condition",
+       "condition": "throttled_current",
        "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_next_turn"
-       }
+       "condition_data": {
+        "label": "Throttled Current: its next technique costs 1 more CP",
+        "rule": {
+         "cost_plus": {
+          "amount": 1,
+          "only": "next"
+         }
+        }
+       },
+       "duration": "until_start_of_your_next_turn"
       }
-     ]
+     ],
+     "on_success": []
     }
    ],
    "provenance": {
@@ -59,7 +67,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "31a870fdd3d2c29fb51202bd9f8921cd0382871ab15079aace721d5f19a5d2cb",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.qiweaving.core_unweaving_control#circuit_lock": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -76,10 +84,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you apply Throttle Current",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Throttle Current"
+    "modifies": null
    },
    "header_economy": false,
    "cost": [
@@ -100,56 +108,100 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [
-    {
-     "type": "save",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:99",
-     "origin": "parser"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Throttle Current"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 2,
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "con",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:99",
-      "origin": "model_v2",
-      "on_fail": [],
-      "on_success": []
-     }
-    ]
-   },
+   "modifier": null,
    "text_sha256": "fa8211d5808f82d1b99e4cd61bc601a104dd335ee32c459b3369f65889970b11",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.qiweaving.throttle_current_bonus_action_0_cp"
+     ],
+     "set": {
+      "effects": [],
+      "options": [
+       {
+        "label": "plain",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "mark",
+            "mark": "Throttled Current",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_next_turn"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "with Circuit Lock",
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 2
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "mark",
+            "mark": "Throttled Current",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_next_turn"
+            }
+           }
+          ]
+         },
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "circuit_lock",
+            "applies_to": "target",
+            "condition_data": {
+             "label": "Circuit Lock: no single technique of more Cultivation Points than the weaver's Proficiency Bonus",
+             "rule": {
+              "cp_cap": {
+               "most": "pb"
+              }
+             }
+            },
+            "duration": "until_end_of_your_next_turn"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.qiweaving.core_unweaving_control#shared_reservoir": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -508,7 +560,11 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "f46c9f8b374d550ad60b5296df618c571471555a0e8e12b9f0096077cd728eb6",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Unweaving",
+    "Nascent Soul"
+   ]
   }
  }
 }

@@ -3,7 +3,32 @@
  "mechanics": {
   "TAL_WEATHER_QUICK_MANTLE": {
    "text_sha256": "b0924c67ef09bc3815a6a63f585952b3f897f61bab4456cbbb09753339b94094",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "quick_mantle",
+       "label": "Quick Mantle",
+       "applies_to": "self",
+       "duration": "fight",
+       "free_use": [
+        {
+         "of": [
+          "Sky Mantle"
+         ],
+         "once": "fight",
+         "costless": true,
+         "keep_economy": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -18,7 +43,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -609,55 +634,134 @@
    "text_sha256": "c5a1a89625f80c599447ed9de6490bb81299aa348919f2e75b92c10ac947e715",
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "attacker",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:48",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model_v2",
-     "type": "damage"
+     "type": "on_event",
+     "event": "hit",
+     "to": "actor",
+     "by": "enemy",
+     "on": "team",
+     "melee": true,
+     "subject": "wind_mantle",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "slashing",
+        "piercing"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "to": "actor",
+     "by": "enemy",
+     "on": "team",
+     "melee": true,
+     "subject": "rain_mantle",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "burning"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "to": "actor",
+     "by": "enemy",
+     "on": "team",
+     "melee": true,
+     "subject": "cold_mantle",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "cold"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "to": "actor",
+     "by": "enemy",
+     "on": "team",
+     "melee": true,
+     "subject": "heat_mantle",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "fire"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "to": "actor",
+     "by": "enemy",
+     "on": "team",
+     "melee": true,
+     "subject": "dry_mantle",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "necrotic"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "to": "actor",
+     "by": "enemy",
+     "on": "team",
+     "melee": true,
+     "subject": "thunder_mantle",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "lightning",
+        "thunder"
+       ]
+      }
+     ]
     }
    ],
-   "modifier": {
-    "effects": [
-     {
-      "ability": "none",
-      "applies_to": "attacker",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:48",
-      "flat": 0,
-      "formula": "pb",
-      "on": "",
-      "origin": "model",
-      "type": "damage"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "text_v1",
-    "targets": [
-     "Sky Mantle"
-    ],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Sky Mantle",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a creature with your Sky Mantle is hit by a melee attack while the Mantle’s sign is active"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -665,52 +769,15 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.weather.core_stormlord_arts#pressure_cracking_shroud": {
    "text_sha256": "1048126692a052a491af6d4177b5e73a761771394c94ff0fc03a5ce38172d984",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/82_weather.md:88",
-     "flat": 2,
-     "formula": "none",
-     "on": "",
-     "origin": "model",
-     "type": "spend_resource"
-    }
-   ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Cloud Shroud"
-    ],
-    "scope": "named",
-    "when": "failed_save",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "while inside gathered weather of the same sign",
-    "extra_cp": 2,
-    "effects": [],
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 2
-      }
-     ]
-    ]
-   },
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Cloud Shroud",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -720,31 +787,335 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "WEATHER_BASE_CLOUD_SHROUD"
+     ],
+     "by_label": {
+      "Wind": {
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside wind weather"
+         ],
+         "effects": [
+          {
+           "type": "paid_option",
+           "name": "Pressure-Cracking Shroud",
+           "ways": [
+            [
+             {
+              "resource_id": "resource:core.qi",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.stamina",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.resonance",
+              "amount": 2
+             }
+            ]
+           ],
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "slashing",
+              "bludgeoning"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Rain": {
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside rain weather"
+         ],
+         "effects": [
+          {
+           "type": "paid_option",
+           "name": "Pressure-Cracking Shroud",
+           "ways": [
+            [
+             {
+              "resource_id": "resource:core.qi",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.stamina",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.resonance",
+              "amount": 2
+             }
+            ]
+           ],
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "cold",
+              "bludgeoning"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Cold": {
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside cold weather"
+         ],
+         "effects": [
+          {
+           "type": "paid_option",
+           "name": "Pressure-Cracking Shroud",
+           "ways": [
+            [
+             {
+              "resource_id": "resource:core.qi",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.stamina",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.resonance",
+              "amount": 2
+             }
+            ]
+           ],
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "cold"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Heat": {
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside heat weather"
+         ],
+         "effects": [
+          {
+           "type": "paid_option",
+           "name": "Pressure-Cracking Shroud",
+           "ways": [
+            [
+             {
+              "resource_id": "resource:core.qi",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.stamina",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.resonance",
+              "amount": 2
+             }
+            ]
+           ],
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "fire"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Dry": {
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside dry weather"
+         ],
+         "effects": [
+          {
+           "type": "paid_option",
+           "name": "Pressure-Cracking Shroud",
+           "ways": [
+            [
+             {
+              "resource_id": "resource:core.qi",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.stamina",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.resonance",
+              "amount": 2
+             }
+            ]
+           ],
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "necrotic",
+              "slashing"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Thunder": {
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "inside thunder weather"
+         ],
+         "effects": [
+          {
+           "type": "paid_option",
+           "name": "Pressure-Cracking Shroud",
+           "ways": [
+            [
+             {
+              "resource_id": "resource:core.qi",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.stamina",
+              "amount": 2
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.resonance",
+              "amount": 2
+             }
+            ]
+           ],
+           "effects": [
+            {
+             "type": "suppress_resistance",
+             "applies_to": "target",
+             "damage_types": [
+              "lightning",
+              "thunder"
+             ],
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.weather.foundation_atmospheric_control#lightning_chooses_the_rod": {
    "text_sha256": "e50c1fd7f9c8fc3b5a7954d9f0984204f03384c78b4f9c8f3b108b8742bad1fe",
-   "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "once_per_round",
-    "optional": true,
-    "precondition": "a Thunder-Shrouded foe takes Lightning/Thunder damage",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Thunder Shroud"
-    ],
-    "when": "use"
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "enemy",
+     "subject": "cloud_shroud_thunder",
+     "types": [
+      "lightning",
+      "thunder"
+     ],
+     "optional": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "within_ft": 30,
+       "exclude_first": true,
+       "effects": [
+        {
+         "type": "move_condition",
+         "condition": "cloud_shroud_thunder"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
-    "economy": "free_action",
-    "modifies": "Thunder Shroud",
+    "economy": "passive",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When your Thunder-Shrouded foe takes Lightning/Thunder damage"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -752,7 +1123,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "use_limit": null
   },
   "WEATHER_BASE_CLOUD_SHROUD": {
    "text_sha256": "7861cf2f21870bab4e358ac7ebedb44236249299745a0cfaeaf898017f8e60be",

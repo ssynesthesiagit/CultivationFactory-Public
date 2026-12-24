@@ -87,20 +87,34 @@
   "TRAP_BASE_SET_TRAP": {
    "text_sha256": "18a3690372a3f132d46d7b157006807645885f141b31b986c302be7356c78f7a",
    "activation": {
-    "economy": "passive",
+    "economy": "ritual",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed"
+    "source": "reviewed",
+    "button": true
    },
    "cost": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "hours",
+    "amount": 1
    },
    "preparation_time": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "use_limit": null
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "range": {
+    "kind": "self"
+   },
+   "effects": [
+    {
+     "type": "set_traps",
+     "count": "pb",
+     "within_ft": 60,
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     }
+    }
+   ]
   },
   "YANG_BASE_FORCE_THE_RISING": {
    "text_sha256": "f04e7b4fe12a72a0107319b81f1c172f10caba0ed0bc16373514c13c6123e3f8",
@@ -304,7 +318,10 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#deliver_the_dose": {
    "text_sha256": "211f9a1500211382a2226df442d7a8305d932b883a9daa0c263878e9400a03cd",

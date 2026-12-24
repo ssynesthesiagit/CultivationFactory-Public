@@ -511,6 +511,13 @@ def save_contributions(engine: Any, actor: Any, *, resolve_bonus: bool = True, r
     return modes, bonus
 
 
+def steady(actor: Any, kinds: list[Any]) -> bool:
+    """A condition rule ``unshaken_by``: damage of these types alone does not threaten its Concentration."""
+    from .typed_executor import condition_rules
+
+    return any({str(kind).lower() for kind in kinds} <= set(rule.get("unshaken_by") or ()) for rule in condition_rules(actor))
+
+
 def save_modes(engine: Any, actor: Any) -> set[str]:
     """Consume mode grants without selecting/spending a numeric support bonus."""
     return save_contributions(engine, actor, resolve_bonus=False)[0]

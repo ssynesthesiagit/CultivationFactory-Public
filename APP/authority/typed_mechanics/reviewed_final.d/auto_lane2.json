@@ -67,17 +67,8 @@
     {
      "type": "gain_resource",
      "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:51",
-     "origin": "reviewed",
-     "resource_id": "resource:core.martial_focus"
+     "resource_id": "resource:core.martial_focus",
+     "flat": 1
     }
    ],
    "activation": {
@@ -85,7 +76,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "needs": "not moved 10"
    },
    "cost": [],
    "duration": {
@@ -93,7 +85,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.rest_hold_bonus_action_set_speed_0": {
    "text_sha256": "c5030c70a59e84876e28de38b274239ce03d99e1ee59648314ba1bf78dd33ac2",
@@ -101,7 +93,8 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": "While grappling one creature",
-    "source": "reviewed"
+    "source": "reviewed",
+    "needs": "grappling"
    },
    "effects": [
     {
@@ -109,7 +102,6 @@
      "applies_to": "self",
      "becomes": 0,
      "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:56",
      "origin": "reviewed"
     },
     {
@@ -123,9 +115,18 @@
      "distance_ft": 0,
      "on": "",
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:56",
      "origin": "reviewed",
      "resource_id": "resource:core.martial_focus"
+    },
+    {
+     "type": "state",
+     "name": "rest_hold",
+     "label": "Rest Hold: Half Cover behind the creature you grapple",
+     "applies_to": "self",
+     "duration": "until_start_of_your_next_turn",
+     "rule": {
+      "body_shield": 2
+     }
     }
    ],
    "cost": [],
@@ -133,7 +134,53 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.wrestling.rest_hold_bonus_action_set_speed_0"
+     ],
+     "beside": [
+      "tianxia.talent.athletics.scale_foe_close_quarters_technique#close_quarters_training"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "becomes": 0,
+        "duration": "until_start_of_next_turn",
+        "origin": "reviewed"
+       },
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "flat": 1,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "origin": "reviewed",
+        "resource_id": "resource:core.martial_focus"
+       },
+       {
+        "type": "state",
+        "name": "rest_hold",
+        "label": "Rest Hold: Three-Quarters Cover behind the creature you grapple",
+        "applies_to": "self",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+         "body_shield": 5
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.source.dragon_vein_mantle_world_nailing_seals#stone_womb_preservation": {
    "text_sha256": "e2223c41aead3d3fc8bf57204256de7d7482510e494c4907ad66dd09136f8145",
@@ -204,7 +251,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.subpath.qi.iron_cloth_cultivator.feature.silken_whip": {
    "text_sha256": "1994439da3a2652757e0d342c3e2db7380f1af8792d29260ac43f4383584711a",

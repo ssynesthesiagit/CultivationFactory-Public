@@ -263,7 +263,10 @@
    "range": {
     "kind": "feet",
     "feet": 120
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.the_piercing_needle.guard_thrust_arts#flash_point_lunge": {
    "text_sha256": "047a3ca417bc6a4c9e3c863efea6e8344afa3c792ac9fb8608bbf2299528e333",
@@ -627,7 +630,10 @@
    },
    "range": {
     "kind": "self"
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#unanswerable_riposte": {
    "text_sha256": "6733b741066cd6f96186e2c2aa88eda7e46d7cdd27fc37157bc6846e6f85ca7c",
@@ -708,7 +714,10 @@
      }
     ]
    },
-   "use_limit": "once_per_short_rest"
+   "use_limit": "once_per_short_rest",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#zero_distance_execution": {
    "text_sha256": "18ac9962b200cb3f4fe3b1fdfd000474f6e62f90280f7a3546fb65c60a6d8136",
@@ -786,7 +795,10 @@
     "kind": "enemy",
     "requires_mark": "Feinted",
     "requires_condition": "bloodied"
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.ink.brush_sovereign_incarnation_living_scroll_apex_ink_step": {
    "text_sha256": "8ef78068f696f0f7e57a6e6322366b10127402afaf09e90ef9e3232479b21d74",
@@ -941,6 +953,9 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.blacksmith.the_first_hammer_that_named_iron_immortal_craft_sundering_miracle": {
@@ -1054,7 +1069,10 @@
    },
    "range": {
     "kind": "self"
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.qiweaving.sovereign_weave_arts#rewrite_the_returning_breath": {
    "text_sha256": "af3138920cbdef10be085ede9606fd857d0589b4a4d38a7504fac723e5a76616",
@@ -1137,7 +1155,11 @@
     "trigger_qualifiers": {
      "min_cp_cost": 1
     }
-   }
+   },
+   "tags": [
+    "Qi Bond",
+    "Nascent Soul"
+   ]
   },
   "TAL_QIWEAVING_RETURN_THE_TEN_THOUSAND_CURRENTS_TO_ONE_BREATH": {
    "text_sha256": "41b1059ecfa32c34bdf757a0d76685670dd90a0a01d9630d0a31485ba233eca1",
@@ -1169,31 +1191,58 @@
         "condition": "no_cp_spend",
         "duration": "until_start_of_your_next_turn"
        }
+      ],
+      "on_success": [
+       {
+        "type": "condition",
+        "condition": "costly_breath",
+        "applies_to": "target",
+        "condition_data": {
+         "label": "Return the Ten Thousand Currents: its techniques cost 2 more CP",
+         "rule": {
+          "cost_plus": {
+           "amount": 2
+          }
+         }
+        },
+        "duration": "until_start_of_your_next_turn"
+       }
       ]
      }
     },
     {
-     "type": "gain_resource",
-     "applies_to": "allies_in_area",
-     "dice": {
-      "count": 2,
-      "sides": 4
-     },
-     "resource_id": "resource:core.qi"
-    },
-    {
-     "type": "end_effect",
-     "applies_to": "allies_in_area",
-     "select": "hostile",
-     "kinds": [
-      "any"
+     "type": "extra_targets",
+     "count": "pb",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 4
+       },
+       "resource_id": "resource:core.qi"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "hostile",
+       "kinds": [
+        "any"
+       ],
+       "count": 1,
+       "choose_instance": true,
+       "on_success": "end"
+      }
      ],
-     "count": 1,
-     "choose_instance": true,
-     "on_success": "end"
+     "who": "ally",
+     "in_area": true,
+     "range_ft": 120,
+     "choice_name": "Allies who breathe in",
+     "exclude_self": true
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "area": {
     "shape": "sphere",
     "size_ft": 60
@@ -1201,7 +1250,10 @@
    "range": {
     "kind": "feet",
     "feet": 120
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#graft_the_wound_shut": {
    "text_sha256": "18194e700be8a84b7af482d919623a8ff9164394b93fa389df265307c4bcf1ca",
@@ -1239,35 +1291,8 @@
   },
   "tianxia.talent.verdant_growth.sovereign_grove_arts#wood_dragon_climbs_the_sky": {
    "text_sha256": "4524a1586f89315ac2f0df1141bbf43b22d888095921e243125276f0251e957e",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "applies_to": "enemies_in_area",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 6,
-        "sides": 8
-       },
-       "damage_types": [
-        "bludgeoning"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:108"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage"
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/76_verdant_growth.md:108"
-    }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "effects": [],
+   "automation_coverage": "FULL",
    "area": {
     "shape": "line",
     "size_ft": 120,
@@ -1275,7 +1300,82 @@
    },
    "range": {
     "kind": "self"
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ],
+   "options": [
+    {
+     "label": "Highway for your allies",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Wood Dragon Highway",
+       "wall": {
+        "material": "wood",
+        "object": {
+         "ac": 16,
+         "hp": "15*cl",
+         "scope": "wall"
+        },
+        "see_through": true,
+        "length_ft": 120,
+        "thick_ft": 10,
+        "height_ft": 30,
+        "walk_ft": 30
+       },
+       "inside": [
+        {
+         "id": "highway",
+         "who": "ally",
+         "name": "Wood Dragon Highway",
+         "rule": {
+          "ignore_difficult": true
+         }
+        }
+       ]
+      }
+     ],
+     "area": null,
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     }
+    },
+    {
+     "label": "Smash the enemies along its path",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
+      }
+     ],
+     "duration": {
+      "kind": "instant"
+     }
+    }
+   ]
   },
   "tianxia.talent.axes.axe_bites_the_formation_split": {
    "text_sha256": "14749f7b744b72a875ce4b562916ed82d58b26303efef913b7b7bff49678cfea",
@@ -1437,7 +1537,11 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Asymmetrical Dao-Attrition Curse",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.metal.core_metal_supremacy#command_the_hidden_blade": {
    "text_sha256": "fd500f1f496a14b717091b3eaaebecb8d4247a35422f55aad0e02181f5ac60ce",

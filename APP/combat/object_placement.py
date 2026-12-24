@@ -137,6 +137,30 @@ def displace_object(ctx: Any, row: dict[str, Any]) -> None:
          targets=(obj.object_id,))
 
 
+def kick_weapon(ctx: Any, row: dict[str, Any]) -> None:
+    """A weapon somebody dropped within 5 feet of the user slides up to ``kick_ft`` feet to a square the user chooses."""
+    from types import SimpleNamespace
+
+    from . import needle
+    from .gate2_runtime_models import Position
+    from .typed_executor import _reapply_weapon_state
+    engine, user = ctx.engine, ctx.actor
+    for owner, iid in engine._dropped_weapons_near(user)[:1]:
+        held = owner.conditions[iid]
+        spot = held.data["dropped_at"]
+        start = Position(x=int(spot["x"]), y=int(spot["y"]), z=int(spot.get("z") or 0))
+        cells = {needle.cell_id(cell): cell for cell in displacement_destinations(engine, SimpleNamespace(object_id=iid, position=start), int(row["kick_ft"]))
+                 if cell.z == start.z}
+        name = str(row["name"])
+        chosen = needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "kick_weapon", ctx.source, iid), user, "choice:needle.kick_weapon", list(cells),
+                            name=name, labels={key: f"({cell.x}, {cell.y})" for key, cell in cells.items()}, allow_decline=True,
+                            preferred=sorted(cells, key=lambda key: -engine.grid.distance_ft(owner.position, cells[key])),
+                            space_cells={key: {"x": cell.x, "y": cell.y} for key, cell in cells.items()},
+                            prompt=f"{name}: where the weapon goes.", target_id=owner.entity_id)
+        if chosen:
+            _reapply_weapon_state(ctx, owner, iid, {**held.data, "dropped_at": cells[chosen[0]].model_dump(mode="json")})
+
+
 def mend_object(ctx: Any, row: dict[str, Any]) -> None:
     """"The Anchor regains 2d8 Hit Points", up to its maximum: the user's own object of this name ("bound"), or one of the
     placed things that carry its areas called "areas" ("a|b")."""

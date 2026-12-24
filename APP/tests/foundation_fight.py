@@ -21,7 +21,7 @@ from non_aspect_authority.foundation_features import features_for_stage
 from non_aspect_authority.foundation_mechanics import verified_foundation_records
 from tests.h1_support import ALLY, FOE, ME, amount, duel, force_save, give, mechanics, ready, script, use
 
-DUEL = {"refined", "picks", "primary", "seed", "dc", "key", "body_key", "score", "kit", "name", "foundation"}
+DUEL = {"refined", "picks", "primary", "seed", "dc", "key", "body_key", "score", "kit", "name", "foundation", "forged"}
 
 
 class Fight:

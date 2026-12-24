@@ -6,50 +6,65 @@
      "type": "attack",
      "attack_kind": "cultivation_ranged",
      "count": 1,
-     "on_miss": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:66",
-     "origin": "reviewed",
      "on_hit": [
       {
        "type": "damage",
+       "applies_to": "target",
        "dice": {
         "count": 3,
-        "count_formula": null,
         "sides": 8,
-        "bonus": null,
         "bonus_formula": "key_ability_modifier"
        },
        "damage_types": [
         "piercing"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:66",
-       "origin": "reviewed"
+       ]
       },
       {
        "type": "save",
-       "applies_to": "target",
        "ability": "con",
        "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
-         "type": "speed",
+         "type": "condition",
+         "condition": "meridian_nail",
          "applies_to": "target",
-         "becomes": 0,
-         "duration": "until_removed",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:66",
-         "origin": "reviewed"
-        },
-        {
-         "type": "deny_teleport",
-         "applies_to": "target",
-         "duration": "until_removed",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:66",
-         "origin": "reviewed"
+         "condition_data": {
+          "label": "Meridian Nail: Speed 0, no flying or teleporting until it is pulled out",
+          "rule": {
+           "speed_zero": true,
+           "flight_disabled": true,
+           "no_teleport": true
+          }
+         },
+         "duration": "until_removed"
         }
        ],
-       "on_success": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:66",
-       "origin": "reviewed"
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "type": "bearer_action",
+     "state": "meridian_nail",
+     "economy": "bonus_action",
+     "name": "Pull the Meridian Nail out (1d8 Piercing)",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "meridian_nail"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "damage_types": [
+        "piercing"
+       ]
       }
      ]
     }
@@ -85,7 +100,7 @@
     "text": "One creature"
    },
    "text_sha256": "2beb581768bf32de112f19765aa4491d4dfb6d07f86e53def417baf506c78513",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.core_metal_supremacy#thousand_edge_rain": {
    "effects": [

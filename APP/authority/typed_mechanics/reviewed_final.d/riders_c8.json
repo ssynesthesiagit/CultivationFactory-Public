@@ -28229,7 +28229,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Favor of Clear Water",
@@ -28264,7 +28264,8 @@
      "target": {
       "text": "One willing creature",
       "kind": "ally"
-     }
+     },
+     "pick": "clear_water"
     },
     {
      "name": "Favor of the Guiding Wind",
@@ -28296,7 +28297,8 @@
      "target": {
       "text": "One willing creature",
       "kind": "ally"
-     }
+     },
+     "pick": "guiding_wind"
     },
     {
      "name": "Favor of the Lantern",
@@ -28336,7 +28338,40 @@
       "shape": "sphere",
       "size_ft": 10,
       "centered_on_self": false
-     }
+     },
+     "pick": "lantern"
+    },
+    {
+     "name": "Favor of the Shrine Hound",
+     "pick": "shrine_hound",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "offering",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "duration": {
+      "kind": "scene"
+     },
+     "effects": [
+      {
+       "type": "summon",
+       "applies_to": "self",
+       "creature": "shrine_hound",
+       "group": "shrine_hound",
+       "count": 1,
+       "duration": {
+        "kind": "scene"
+       }
+      }
+     ]
     }
    ]
   },
@@ -32992,7 +33027,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.mushroom_dreamwalker.feature.hallucinogenic_bloom": {
    "text_sha256": "7c93327997490eb5b6980cf033defe359b2173787cbab6dcca9a7ecfd827ec04",

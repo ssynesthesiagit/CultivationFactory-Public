@@ -343,7 +343,10 @@
    "text_sha256": "4b1c0c773245c3a232253a9dd892a112acd2865389e5ded69822b1217fd32054",
    "automation_coverage": "FULL",
    "name": "Recluse-at-Court Incarnation *(Court Trickster Apex — Grounded)*",
-   "answers": null
+   "answers": null,
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#ten_thousand_masks_procession": {
    "effects": [
@@ -514,7 +517,10 @@
    },
    "target": null,
    "text_sha256": "dfa24731f0272c3aa3a8dcbe4346e63de96afd01c8f77c7a15fb2dc413f899f1",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#one_mistake": {
    "effects": [
@@ -1252,7 +1258,10 @@
    },
    "target": null,
    "text_sha256": "c0f6b955a7759e5150e3dbb50d8d364f69b1c260e92c907e8a0e8fd6da24edb6",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#no_lie_before_the_ledger": {
    "effects": [
@@ -1302,7 +1311,10 @@
    },
    "target": null,
    "text_sha256": "78b751faca74b0e6500071b98e9f96e9752f4f87b8f1135a3a23f83c233e9704",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#trial_of_the_ledger": {
    "effects": [
@@ -1539,7 +1551,10 @@
     "requires_mark": "Debt Imprint"
    },
    "text_sha256": "28d22e9e86006bd7b94eaa2bd2ca22961c40287e7841b0357443faa8fc6d58d2",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": {
    "effects": [
@@ -1838,6 +1853,9 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.karma.karmic_sight_action_60_ft_conc_10_min_1_cp": {
@@ -2325,6 +2343,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.life.vital_court_field_life_domain": {

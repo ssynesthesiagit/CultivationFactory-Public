@@ -99,36 +99,99 @@
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#riding_the_falling_star": {
    "text_sha256": "267da72803fceda31f211db00e24763071bd9a3bc7fd3406e5f87edc1def6c4c",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "timed_trait",
+       "applies_to": "self",
+       "condition_data": {
+        "label": "Riding the Falling Star",
+        "rule": {
+         "fall_damage_less": "5*cl"
+        }
+       },
+       "duration": "until_removed"
+      }
+     ],
+     "by": "self"
+    }
+   ],
    "cost": [],
    "use_limit": null,
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Shield Skate"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Shield Skate",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When using Shield Skate"
+    "trigger": null
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shield.shield_skate_bonus_action_when_dashing_or_moving_downhill"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "riding_the_falling_star",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "label": "Riding the Falling Star: surfing on water, snow and walls",
+       "passive_traits": [
+        {
+         "kind": "movement_speed_grant",
+         "mode": "climb",
+         "basis": "walk",
+         "numerator": 1,
+         "denominator": 1
+        }
+       ],
+       "rule": {
+        "climb_without_check": true,
+        "firm_ground": [
+         "water",
+         "snow"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Riding the Falling Star: surge on",
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "You land from a drop of 20 feet or more",
+      "trigger_reading": {
+       "kind": "descends",
+       "min_move_ft": 20,
+       "self_only": true
+      }
+     },
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": "speed",
+       "label": "Riding the Falling Star"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#unbroken_rim": {
    "text_sha256": "37a7f2d0f1136a23d6b15f29a2954ed2ff1c92d8f90cc23936369ba18bd79f04",

@@ -576,7 +576,7 @@ def heal_to(engine: Any, target: Any, amount: int, source_id: str, actor_id: str
     if target.current_hp > before:
         from . import typed_reactions
 
-        typed_reactions.on_creature_event(engine, target, "healed", by=engine.state.actors.get(actor_id), source_id=source_id, rose=not before)
+        typed_reactions.on_creature_event(engine, target, "healed", by=engine.state.actors.get(actor_id), source_id=source_id, amount=target.current_hp - before, rose=not before)
     restored = _healing_event(engine, target, amount, source_id, actor_id, before)
     if restored == 0:
         note(engine, source_id, target, f"{target.display_name} regains no Hit Points.")
@@ -708,6 +708,8 @@ def _roll_save(engine: Any, target: Any, source_id: str):
 def death_save(engine: Any, target: Any, source_id: str = "system:death_save") -> None:
     """Make the creature's death saving throw now (the start of its turn, or Quiet Burial's early one)."""
     if not target.active or target.life_state != "DYING" or is_dead(target):
+        return
+    if any(rule.get("stable") for rule in typed_executor.condition_rules(target, engine=engine)):  # something holds it stable
         return
     roll = _roll_save(engine, target, source_id)
     natural = int(roll.natural_result or 0)

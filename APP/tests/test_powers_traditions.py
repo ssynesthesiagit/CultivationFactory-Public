@@ -178,11 +178,11 @@ def test_root_gate_stands_you_up():
 
 
 @pytest.mark.parametrize("ability,hurt", [
-    ("inner_soul_gate_ascetic.feature.solar_soul_gate", 10 - 4),  # Resistance, then less the Proficiency Bonus (Soul Armor also gives it)
+    ("inner_soul_gate_ascetic.feature.solar_soul_gate", 10 - 4),  # Resistance, then less the Proficiency Bonus (from Soul Armor on)
     ("compass_breaking_hand.feature.no_fixed_compass", 20),
 ])
 def test_passives(ability, hurt):
-    f = fight(ability)
+    f = fight(ability, cl=11)  # Soul Armor comes at 11
     f.foe_hits(20, "PSYCHIC")
     assert f.me.maximum_hp - f.me.current_hp == hurt
     if "compass" in ability:

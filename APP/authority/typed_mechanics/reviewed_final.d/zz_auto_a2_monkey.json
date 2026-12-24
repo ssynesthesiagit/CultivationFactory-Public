@@ -4,12 +4,13 @@
  "mechanics": {
   "tianxia.talent.monkey_style.seventy_two_earthly_transformations": {
    "text_sha256": "6ffed568332499300bf74c102968f351aee542f59258bcab9d19b4fac6408385",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
-    "economy": "bonus_action",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null
    },
    "cost": [
     [
@@ -74,12 +75,64 @@
        "on_hit_bonus": null
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "effects": [
+      {
+       "type": "granted_weapon_attack"
+      },
+      {
+       "type": "granted_weapon_attack"
+      }
+     ],
+     "by": "self",
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "once_group": "dharma_form",
+     "of": [
+      "weapon",
+      "unarmed"
+     ],
+     "while": "dharma_form"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "effects": [
+      {
+       "type": "granted_weapon_attack"
+      },
+      {
+       "type": "granted_weapon_attack"
+      }
+     ],
+     "by": "self",
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "once_group": "dharma_form",
+     "of": [
+      "weapon",
+      "unarmed"
+     ],
+     "while": "dharma_form"
     }
    ],
    "options": [
     {
      "label": "Colossal War-Ape",
      "effects": [
+      {
+       "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
       {
        "type": "size_change",
        "applies_to": "self",
@@ -120,6 +173,16 @@
     {
      "label": "Golden Cicada, Sparrow or Fish",
      "effects": [
+      {
+       "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
       {
        "type": "size_change",
        "applies_to": "self",
@@ -168,8 +231,68 @@
      ]
     },
     {
+     "label": "Three-Headed, Six-Armed Dharma Form",
+     "effects": [
+      {
+       "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
+      {
+       "type": "state",
+       "name": "dharma_form",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Dharma Form: 2 extra attacks with the Attack action, a second Reaction"
+      }
+     ]
+    },
+    {
+     "label": "Object or twin disguise",
+     "effects": [
+      {
+       "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
+      {
+       "type": "state",
+       "name": "seventy_two_disguise",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Disguised as an object or a person"
+      }
+     ]
+    },
+    {
      "label": "Tiny Scout",
      "effects": [
+      {
+       "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
       {
        "type": "size_change",
        "applies_to": "self",
@@ -221,6 +344,16 @@
      "label": "Swift Beast",
      "effects": [
       {
+       "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
+      {
        "type": "speed",
        "applies_to": "self",
        "becomes": 60,
@@ -250,6 +383,16 @@
     {
      "label": "Climbing Beast",
      "effects": [
+      {
+       "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
       {
        "type": "state",
        "name": "climb_form",
@@ -284,6 +427,16 @@
      "effects": [
       {
        "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
+      {
+       "type": "state",
        "name": "swim_form",
        "label": "Swim Speed 60 feet",
        "applies_to": "self",
@@ -298,6 +451,16 @@
     {
      "label": "Powerful Beast",
      "effects": [
+      {
+       "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
       {
        "type": "size_change",
        "applies_to": "self",
@@ -322,12 +485,36 @@
         "kind": "minutes",
         "amount": 10
        }
+      },
+      {
+       "type": "state",
+       "name": "powerful_beast",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Powerful Beast: 1d12 natural weapon",
+       "unarmed_die": {
+        "count": 1,
+        "sides": 12
+       }
       }
      ]
     },
     {
      "label": "Armored Beast",
      "effects": [
+      {
+       "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
       {
        "type": "ac_bonus",
        "applies_to": "self",
@@ -353,6 +540,16 @@
      "effects": [
       {
        "type": "state",
+       "name": "seventy_two_forms",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "label": "Seventy-Two Earthly Transformations"
+      },
+      {
+       "type": "state",
        "name": "burrow_form",
        "label": "Burrow Speed 30 feet",
        "applies_to": "self",
@@ -364,6 +561,602 @@
       }
      ]
     }
+   ],
+   "while_active": [
+    {
+     "name": "Shift form",
+     "state": "seventy_two_forms",
+     "economy": "bonus_action",
+     "options": [
+      {
+       "label": "Colossal War-Ape",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "size_change",
+         "applies_to": "self",
+         "size": "Huge",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "state",
+         "name": "colossal_war_ape",
+         "label": "Colossal War-Ape",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "ability": "str",
+         "on": "Strength checks",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "STR"
+          ]
+         },
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        }
+       ]
+      },
+      {
+       "label": "Golden Cicada, Sparrow or Fish",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "size_change",
+         "applies_to": "self",
+         "size": "Tiny",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "general_flight",
+         "applies_to": "self",
+         "speed_ft": 90,
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "state",
+         "name": "swim_form",
+         "label": "Swim Speed 90 feet",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "swim_speed_ft": 90
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "ability": "dex",
+         "on": "Dexterity (Stealth) checks",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Stealth"
+          ]
+         },
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        }
+       ]
+      },
+      {
+       "label": "Three-Headed, Six-Armed Dharma Form",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "state",
+         "name": "dharma_form",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Dharma Form: 2 extra attacks with the Attack action, a second Reaction"
+        }
+       ]
+      },
+      {
+       "label": "Object or twin disguise",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_disguise",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Disguised as an object or a person"
+        }
+       ]
+      },
+      {
+       "label": "Tiny Scout",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "size_change",
+         "applies_to": "self",
+         "size": "Tiny",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "speed",
+         "applies_to": "self",
+         "becomes": 30,
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "state",
+         "name": "climb_form",
+         "label": "Climb Speed 30 feet",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "climb_speed_ft": 30
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "ability": "dex",
+         "on": "Dexterity (Stealth) checks",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Stealth"
+          ]
+         },
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        }
+       ]
+      },
+      {
+       "label": "Swift Beast",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "speed",
+         "applies_to": "self",
+         "becomes": 60,
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "ability": "dex",
+         "on": "Dexterity (Acrobatics) checks",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Acrobatics"
+          ]
+         },
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        }
+       ]
+      },
+      {
+       "label": "Climbing Beast",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "state",
+         "name": "climb_form",
+         "label": "Climb Speed 50 feet",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "climb_speed_ft": 50
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "ability": "str",
+         "on": "Strength (Athletics) checks",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Athletics"
+          ]
+         },
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        }
+       ]
+      },
+      {
+       "label": "Aquatic Beast",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "state",
+         "name": "swim_form",
+         "label": "Swim Speed 60 feet",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "swim_speed_ft": 60
+        }
+       ]
+      },
+      {
+       "label": "Powerful Beast",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "size_change",
+         "applies_to": "self",
+         "size": "Large",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "ability": "str",
+         "on": "Strength checks",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "STR"
+          ]
+         },
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "state",
+         "name": "powerful_beast",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Powerful Beast: 1d12 natural weapon",
+         "unarmed_die": {
+          "count": 1,
+          "sides": 12
+         }
+        }
+       ]
+      },
+      {
+       "label": "Armored Beast",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "ac_bonus",
+         "applies_to": "self",
+         "flat": 3,
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "speed",
+         "applies_to": "self",
+         "flat": -10,
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        }
+       ]
+      },
+      {
+       "label": "Burrowing Beast",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "of": [
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+          "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "state",
+         "name": "seventy_two_forms",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "label": "Seventy-Two Earthly Transformations"
+        },
+        {
+         "type": "state",
+         "name": "burrow_form",
+         "label": "Burrow Speed 30 feet",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         },
+         "burrow_speed_ft": 30
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cicada shell",
+     "state": "seventy_two_forms",
+     "economy": "reaction",
+     "use_limit": "once_per_long_rest",
+     "activation": {
+      "free": true,
+      "trigger_events": [
+       {
+        "kind": "drop_to_zero"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "keep": 50
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": "60",
+       "no_oa": true,
+       "label": "Cicada shell"
+      },
+      {
+       "type": "condition",
+       "condition": "invisible",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.monkey_style.core_monkey_mastery#hundred_handed_trickster": {

@@ -82,7 +82,10 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_GUARDIAN_EXPANDED_GUARDIAN": {
    "text_sha256": "cf8663ac125bf2a159415ddebae797a50218b76be250d450fb35c4b7b27abaf3",

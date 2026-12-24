@@ -66,10 +66,16 @@ def once_gate(engine, actor, key, period, *, spend=False):
 
 
 def modifier_gate(engine, actor, effect, *, spend=False):
-    """Check or spend an effect's modifier gate."""
+    """Check or spend an effect's modifier gate. A held rule "used_twice" that names it gives it a second use."""
     if not effect.get('modifier_once'):
         return False
-    return once_gate(engine, actor, modifier_key(effect), effect.get('modifier_once_period'), spend=spend)
+    from .typed_executor import condition_rules
+
+    key, period = modifier_key(effect), effect.get('modifier_once_period')
+    if (once_gate(engine, actor, key, period)
+            and any(effect['modifier_once'] in (rule.get('used_twice') or ()) for rule in condition_rules(actor))):
+        key += ':2'
+    return once_gate(engine, actor, key, period, spend=spend)
 
 
 def damage_bonus_available(ctx, effect):

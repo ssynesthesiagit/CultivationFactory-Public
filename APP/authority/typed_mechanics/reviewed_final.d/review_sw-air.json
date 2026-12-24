@@ -1282,7 +1282,12 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Cutting",
+    "Storm",
+    "Nascent Soul"
+   ]
   },
   "TAL_AIR_SKY_SOVEREIGN_INCARNATION": {
    "text_sha256": "76686716b37670b055f5a66753c39fbd2a925b52e08584a3a2e026d22f91a1bd",
@@ -1719,6 +1724,9 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting": {
@@ -2806,6 +2814,10 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Storm",
+    "Nascent Soul"
    ]
   },
   "ALCHEMY_BASE_FIELD_FORMULA": {
@@ -4195,6 +4207,10 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Sovereign Furnace",
+    "Nascent Soul"
    ]
   },
   "ASH_BASE_CINDER_BRAND": {
@@ -4856,7 +4872,10 @@
     "kind": "minutes"
    },
    "min_cl": 17,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "ASH_TAL_CREMATION_PRISON": {
    "text_sha256": "1cb15fe5a78bd77aa3bd3b7a8350232d30365e7ac77dbd7e5f2dc63a828564b3",
@@ -5408,7 +5427,10 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   }
  }
 }

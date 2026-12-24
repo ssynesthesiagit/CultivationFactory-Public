@@ -211,7 +211,10 @@
      }
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.gravity.field_arts#gravitic_pull_gravitic_push": {
    "text_sha256": "9dfa4f6e0b2498e204666d365124cf8936f7d774f57a757068d7b006bf194b7f",
@@ -648,7 +651,10 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.retribution.sovereign_counter_timing#sovereign_counter_stance": {
    "text_sha256": "7660a9f99fbbc12154b74ee73e43b472ac7963a0d047760bb6d9a4a9a7d172f5",
@@ -758,6 +764,9 @@
       "riders": 1
      }
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.weapons.core_formation_cl_10#court_of_ten_thousand_weapons": {
@@ -945,7 +954,10 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_barrier": {
    "text_sha256": "d3ba078d796a74e80869cd58f72e45df8a5338fb559068c7602b6e7ba81b9169",

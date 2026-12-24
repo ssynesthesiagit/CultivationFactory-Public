@@ -153,7 +153,7 @@
      "type": "move_then_attack",
      "distance_ft": "speed",
      "speed_denominator": 2,
-     "no_oa_from_target": true,
+     "no_oa_from_target": "marked Saber Wound",
      "weapon_words": [
       "saber",
       "dao"
@@ -161,16 +161,17 @@
     },
     {
      "type": "attack",
-     "attack_kind": "cultivation_melee",
+     "attack_kind": "weapon",
      "count": 1,
      "on_hit": [
       {
        "type": "damage",
-       "weapon_damage": true,
-       "origin": "reviewed"
+       "applies_to": "target",
+       "weapon_damage": true
       }
      ],
-     "on_miss": []
+     "on_miss": [],
+     "strike_with": "weapon"
     }
    ],
    "weapon_delivery": {
@@ -182,13 +183,8 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature you hit with a saber attack this round moves away from you",
-    "trigger_events": [
-     {
-      "kind": "leaves_reach",
-      "requires_mark": "*"
-     }
-    ],
+    "trigger": "A creature you hit with a saber attack moves away from you",
+    "trigger_events": null,
     "trigger_qualifiers": {
      "includes_self": false,
      "min_move_ft": 0,
@@ -197,7 +193,15 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "trigger_reading": [
+     {
+      "kind": "leaves_reach",
+      "where": {
+       "subject": "hit this round"
+      }
+     }
+    ]
    },
    "cost": [],
    "duration": {
@@ -205,29 +209,28 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sabers.wrap_the_head_return_the_edge_parry_reaction_when_melee_attack_misses_you_or_is_reduced_by_guard_cutting_parry_1_momentum": {
    "text_sha256": "05c4c55737550cc1326078bab8bead683efc248051f52935b9b23a3c3c611f60",
    "cost": [
     [
      {
-      "resource": "text",
-      "text": "1 Edge Momentum"
+      "resource": "resource:named.edge_momentum",
+      "amount": 1
      }
     ]
    ],
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "cultivation_melee",
+     "attack_kind": "weapon",
      "count": 1,
      "on_hit": [
       {
        "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:51",
-       "origin": "reviewed"
+       "applies_to": "target",
+       "weapon_damage": true
       },
       {
        "type": "mark",
@@ -235,11 +238,11 @@
        "applies_to": "target",
        "duration": {
         "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:51"
+       }
       }
      ],
-     "on_miss": []
+     "on_miss": [],
+     "strike_with": "weapon"
     }
    ],
    "weapon_delivery": {
@@ -251,17 +254,111 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A melee attack misses you, or you reduce melee damage with Guard-Cutting Parry"
+    "trigger": null,
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_reading": {
+     "kind": "missed",
+     "melee_only": true
+    }
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sabers.guard_cutting_parry_parry_reaction_when_hit_in_melee_0_cp": {
    "text_sha256": "2cc257c982cb1e8ee33c9896fa684fa05f68d63443571eb8a5b563fddfb1fd6a",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Guard-Cutting Parry: Guard Pressured",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Guard Pressured",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "about": "attacker",
+     "cause": "guard_cutting_parry",
+     "answers_own": true,
+     "min_cl": 5
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Wrap the Head, Return the Edge",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:named.edge_momentum",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "weapon",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "weapon_damage": true
+          },
+          {
+           "type": "mark",
+           "mark": "Guard Pressured",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ],
+         "on_miss": [],
+         "strike_with": "weapon"
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "about": "attacker",
+     "cause": "guard_cutting_parry",
+     "answers_own": true,
+     "only_with": "tianxia.talent.sabers.wrap_the_head_return_the_edge_parry_reaction_when_melee_attack_misses_you_or_is_reduced_by_guard_cutting_parry_1_momentum"
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -273,7 +370,30 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Guard-Cutting Parry: step off the miss",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A melee attack misses you",
+      "trigger_reading": {
+       "kind": "missed",
+       "melee_only": true
+      }
+     },
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Guard-Cutting Parry"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#counter_slope_dao": {
    "text_sha256": "e919e430961327104645129a48735c162c6da198923f7be87503a624a08e64e3",
@@ -505,10 +625,6 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "weapon": true,
-     "walked_ft": 5,
-     "limit": "once_per_turn",
      "effects": [
       {
        "type": "choose_effects",
@@ -521,8 +637,8 @@
           {
            "type": "gain_resource",
            "applies_to": "self",
-           "flat": 1,
-           "resource_id": "resource:named.edge_momentum"
+           "resource_id": "resource:named.edge_momentum",
+           "flat": 1
           }
          ]
         },
@@ -538,13 +654,159 @@
            }
           }
          ]
+        },
+        {
+         "label": "1 Saber Wound",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Saber Wound",
+           "applies_to": "target",
+           "stacking": "2",
+           "duration": {
+            "kind": "until_end_of_scene"
+           },
+           "only_with": "SABERS_BASE_CRUEL_EDGE_METHOD"
+          }
+         ]
         }
-       ]
+       ],
+       "group": "Saber-Line"
       }
      ],
+     "by": "self",
+     "weapon": true,
      "aspects": [
       "tianxia.aspect.sabers"
-     ]
+     ],
+     "limit": "once_per_turn",
+     "once_group": "saber_line",
+     "walked_ft": 5
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Saber-Line Pressure",
+       "count": 1,
+       "options": [
+        {
+         "label": "Gain 1 Edge Momentum",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.edge_momentum",
+           "flat": 1
+          }
+         ]
+        },
+        {
+         "label": "Guard Pressured",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Guard Pressured",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        },
+        {
+         "label": "1 Saber Wound",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Saber Wound",
+           "applies_to": "target",
+           "stacking": "2",
+           "duration": {
+            "kind": "until_end_of_scene"
+           },
+           "only_with": "SABERS_BASE_CRUEL_EDGE_METHOD"
+          }
+         ]
+        }
+       ],
+       "group": "Saber-Line"
+      }
+     ],
+     "by": "self",
+     "weapon": true,
+     "aspects": [
+      "tianxia.aspect.sabers"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "saber_line",
+     "subject": "shielded"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Saber-Line Pressure",
+       "count": 1,
+       "options": [
+        {
+         "label": "Gain 1 Edge Momentum",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.edge_momentum",
+           "flat": 1
+          }
+         ]
+        },
+        {
+         "label": "Guard Pressured",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Guard Pressured",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        },
+        {
+         "label": "1 Saber Wound",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Saber Wound",
+           "applies_to": "target",
+           "stacking": "2",
+           "duration": {
+            "kind": "until_end_of_scene"
+           },
+           "only_with": "SABERS_BASE_CRUEL_EDGE_METHOD"
+          }
+         ]
+        }
+       ],
+       "group": "Saber-Line"
+      }
+     ],
+     "by": "self",
+     "weapon": true,
+     "aspects": [
+      "tianxia.aspect.sabers"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "saber_line",
+     "spent_this_round": {
+      "resource_id": "resource:named.edge_momentum",
+      "least": 1
+     }
     }
    ],
    "activation": {
@@ -565,7 +827,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": null,
    "use_limit": null
   },
@@ -1107,34 +1369,24 @@
   "tianxia.talent.radiance.mercy_of_morning_ward_bonus_action_30_ft_1_cp": {
    "effects": [
     {
-     "type": "ac_bonus",
+     "type": "condition",
+     "condition": "mercy_of_morning",
      "applies_to": "target",
-     "flat": 2,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "against Unclean foes",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:51",
-     "origin": "reviewed"
-    },
-    {
-     "type": "resistance",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "necrotic"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:51",
-     "origin": "reviewed"
+     "duration": "until_start_of_your_next_turn",
+     "condition_data": {
+      "label": "Mercy of Morning: +2 AC against Unclean foes, Resistance to Necrotic",
+      "rule": {
+       "ac_against": {
+        "kinds": [
+         "unclean"
+        ],
+        "bonus": 2
+       },
+       "damage_resistances": [
+        "NECROTIC"
+       ]
+      }
+     }
     }
    ],
    "modifier": null,
@@ -1165,10 +1417,11 @@
     "concentration": false
    },
    "target": {
+    "kind": "ally_or_self",
     "text": "One ally"
    },
    "text_sha256": "c7045ebf9a66bc8095ce0bb538b585a9d7a94489bd121e5d2d2680bdfeac383e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#dawnmark_scripture": {
    "text_sha256": "8e2ef9a28cbeaaf5a4f1374c69812cf3790d90455c860ad4e701abf28564e291",
@@ -1201,7 +1454,35 @@
      ],
      "watcher": "marked",
      "mark": "Dawnmark",
-     "once": "turn"
+     "once": "turn",
+     "optional": true,
+     "name": "Flare the Dawnmark"
+    },
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "effects": [
+      {
+       "type": "light",
+       "applies_to": "target",
+       "light": {
+        "bright_ft": 5,
+        "dim_ft": 0,
+        "magical": true
+       },
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "mark",
+       "mark": "Dawnmark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ],
+     "mark": "Dawnmark",
+     "by": "self"
     }
    ],
    "modifier": {
@@ -1272,7 +1553,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp": {
    "text_sha256": "bcab50cbcd09fe2b4798883d61bab11709876f3f0fd29e2e9446be9e5333c3cb",

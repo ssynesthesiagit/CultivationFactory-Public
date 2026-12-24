@@ -54,13 +54,7 @@
       "type": "Narrative / Secret"
     }
   ],
-  "nonselectable_equipment_source_concepts": [
-    "insight.armor-is-not-a-cage",
-    "insight.bright-armor-changes-the-field",
-    "insight.cloth-can-hide-iron",
-    "insight.many-plates-one-breath",
-    "insight.the-helmet-is-a-promise"
-  ],
+  "nonselectable_equipment_source_concepts": [],
   "ordinary_types": [
     "General Cultivation",
     "Path",
@@ -90,6 +84,7 @@
     "Drunken Style": 6,
     "Dual Wielding": 3,
     "Earth": 6,
+    "Equipment": 5,
     "Fate": 6,
     "Flowing River": 4,
     "Formations": 2,
@@ -139,7 +134,7 @@
     "Metatechnique": 7,
     "Narrative / Secret": 6,
     "Path": 172,
-    "Aspect": 324,
+    "Aspect": 329,
     "Technique-Forging": 7
   },
   "aspect_alias_resolutions": {

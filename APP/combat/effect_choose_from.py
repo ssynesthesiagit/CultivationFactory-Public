@@ -252,6 +252,8 @@ def live_options(ctx: Any, subject: Any, spec: dict[str, Any]) -> list[tuple[str
     used this fight instead; "$used" in the effects is the one picked.
     ``{"own": [<the same names>], "effects": [...]}``: each such ability of the user's own that costs something it can pay and is aimed at
     one creature (``cost_at_most``: in all).
+    ``{"traits": true, "effects": [...]}``: each Damage Resistance, Condition Immunity, special Speed or sense, regeneration and CP recovery the
+    subject has; "$name" in the effects is its name, "$trait" the rule that takes it away.
     """
     from .effect_endings import found, name as effect_name
 
@@ -272,6 +274,25 @@ def live_options(ctx: Any, subject: Any, spec: dict[str, Any]) -> list[tuple[str
                  and sum(amount for _, amount in action.costs) <= spec.get("cost_at_most", 99)
                  and ctx.engine._can_pay(ctx.actor, action.costs, source_id=key) and _names(action.parameters.get("typed") or {}) & set(spec["own"])}
         return [(key, action.display_name, None, json.loads(json.dumps(spec["effects"]).replace("$used", key))) for key, action in known.items()]
+
+    if spec.get("traits"):
+        from .information_results import _CONDITIONS
+        from .factory_compiler import _DAMAGE_TYPES
+        from .movement_speeds import speed
+        from .roll_modifiers import cp_pool
+        from .senses import of
+        from .typed_executor import condition_immune
+        from .typed_reactions import _defenses
+
+        engine = ctx.engine
+        known = {**{f"Resistance to {kind.title()}": {"resistance_lost": [kind]} for kind in _DAMAGE_TYPES if _defenses(engine, subject, kind, None, None)["resist"]},
+                 **{f"Immunity to {name.title()}": {"condition_immunity_lost": [name]} for name in _CONDITIONS if condition_immune(engine, subject, name)},
+                 **({"Fly Speed": {"flight_disabled": True}} if speed(engine, subject, "fly") else {}),
+                 **({"Burrow Speed": {"special_speeds_lost": ["burrow"]}} if speed(engine, subject, "burrow") else {}),
+                 **{sense.title(): {"loses_senses": [sense]} for sense in of(engine, subject)},
+                 "Regeneration": {"no_regeneration": True},
+                 **({"Recovery of Cultivation Points": {"no_cp_regain": True}} if cp_pool(subject) else {})}
+        return [(name, name, None, json.loads(json.dumps(spec["effects"]).replace('"$trait"', json.dumps(rule)).replace("$name", name))) for name, rule in known.items()]
 
     rows = found(ctx.engine, subject, spec)
     # First letter only: str.capitalize() would lowercase the rest of a multi-word label ("Speed ft" -> "Speed ft").

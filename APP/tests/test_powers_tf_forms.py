@@ -32,7 +32,7 @@ def _start(fight, name):
 
 def _armed(*insights, at="4,5", **more):
     fight = _fight(*ARMAMENT, *("insight." + name for name in insights), **more)
-    _use(fight, "Domain Armament at " + at)
+    _use(fight, "Domain Armament: Slashing at " + at)
     return fight
 
 

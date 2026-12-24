@@ -505,7 +505,10 @@
    },
    "target": null,
    "text_sha256": "960954f06538682ccd142378d23be1172bd4c7d29d465717f324ccea45eea0fb",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#source_seal_pulse": {
    "effects": [
@@ -2061,7 +2064,10 @@
     "shape": "cylinder",
     "size_ft": 20,
     "centered_on_self": false
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars": {
    "text_sha256": "2709f6e78528a7083feb31e618757aa8e5d27d565c1fc55490ec4090e844ed3b",

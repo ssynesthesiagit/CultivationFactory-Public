@@ -349,7 +349,10 @@
    },
    "target": null,
    "text_sha256": "54c1bd6e3475768c8bc699d2acf0122b874ec301ff95672ef4361a820ae9a0a2",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#sink_the_wheel_rut": {
    "effects": [
@@ -920,6 +923,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#tremor_court_hearing": {
@@ -1579,7 +1585,11 @@
    "target": null,
    "text_sha256": "8c20ef4729b3d131389c742877bbb431d84793d8cdbbab01b46c8b4c2c9afa72",
    "automation_coverage": "FULL",
-   "answers": null
+   "answers": null,
+   "tags": [
+    "Sovereign Battle-Dress Form",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.equipment.circuit_armor_guard": {
    "effects": [
@@ -2365,6 +2375,10 @@
       }
      }
     }
+   ],
+   "tags": [
+    "Court Authority Apex",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.fate.edicts#hallow_mandate_edict": {

@@ -328,7 +328,8 @@ def areas_damage_assets(ctx):
     from .action_geometry import point
     from .objects import deal
     area = ctx.typed.get('area') or {}
-    if not area.get('size_ft'):
+    bodies = [obj for obj in ctx.engine.state.objects.values() if obj.component.get(TAG) and not obj.destroyed]
+    if not bodies or not area.get('size_ft'):
         return
     aim = ctx.damage_cache.get('_checkpoint_aim') or point(ctx.engine, ctx.actor)
     cells = set(te.area_cells(ctx.engine, point(ctx.engine, ctx.actor), aim, area, include_altitude=True))
@@ -338,10 +339,10 @@ def areas_damage_assets(ctx):
     # for every typed action, and irrelevant areas must stay inert.
     admitted = []
     seen = set()
-    for obj in list(ctx.engine.state.objects.values()):
-        record = obj.component.get(TAG)
+    for obj in bodies:
+        record = obj.component[TAG]
         owner = ctx.engine.state.actors.get(obj.owner_id)
-        if (not record or obj.destroyed or obj.position not in cells or owner is None
+        if (obj.position not in cells or owner is None
                 or record.get('last_area_intent') == getattr(ctx.intent, 'intent_id', None)
                 or record['pool'] in seen):
             continue

@@ -317,7 +317,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 15
+   "min_cl": 15,
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.subpath.qi.incense_cultivator.feature.foundational_incenses": {
    "effects": [
@@ -1239,7 +1243,11 @@
     "shape": "emanation",
     "size_ft": 60,
     "centered_on_self": true
-   }
+   },
+   "tags": [
+    "Immortal Craft Miracle",
+    "Nascent Soul"
+   ]
   }
  }
 }

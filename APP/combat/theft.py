@@ -5,7 +5,7 @@
                  (ability_checks.contest_against) has Disadvantage while a picked object is hard to take.
 ``take_object``  the result: each picked object (or, with nothing picked, one asked for now) goes where the user said: into a free
                  hand, or to the ground (``landing_range_ft``, default next to the user). ``weapon_only``: only a weapon in hand.
-                 ``by_owner``: only what it holds, and it falls at the creature's own feet.
+                 ``named``: only an object with this word in its name. ``by_owner``: only what it holds, and it falls at the creature's own feet.
 ``plant_object`` one of the user's own loose objects ends up on the target.
 
 A creature whose weapon is only an attack on its sheet (no carried object) loses it as in a Disarm.
@@ -27,6 +27,10 @@ def reachable(engine: Any, target: Any, spec: dict[str, Any]) -> list[dict[str, 
         rows = [item for item in possessions(engine, target) if spec.get("worn") or not item.get("worn")]
     if best and not any(item.get("weapon_action") == best for item in rows):
         rows.append({"name": "Its weapon", "weapon_action": best, "object": "sheet:" + best})
+    if spec.get("named"):
+        rows = [item for item in rows if spec["named"] in str(item["name"]).lower()]
+    if spec.get("small"):  # "one small object": no weapon, armor or shield
+        rows = [item for item in rows if not item.get("weapon_action") and not item.get("worn")]
     if spec.get("weapon_only"):
         rows = [item for item in rows if item.get("weapon_action") == best] if best else []
     return sorted(rows, key=lambda item: (item.get("weapon_action") != best, not item.get("weapon_action"), str(item.get("name"))))

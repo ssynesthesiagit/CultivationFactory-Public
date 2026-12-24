@@ -7,6 +7,11 @@
     "darkness_named"
    ]
   },
+  "see_invisible": {
+   "sight": true,
+   "through": [],
+   "sees_hidden": true
+  },
   "shadow_sight": {
    "sight": true,
    "through": [
@@ -90,6 +95,7 @@
   "condition:typed.blinded"
  ],
  "grants": {
+    "tianxia.treasure.wondrous.301.spectacles_of_the_late_magistrate": {"when": "always", "senses": [{"sense": "truesight", "range_ft": 30, "against_kinds": ["ghost"]}]},
   "BLOOD_BASE_BLOODSENSE": {
    "when": "always",
    "senses": [

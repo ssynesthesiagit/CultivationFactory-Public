@@ -18,7 +18,7 @@ from character_creation.constructed_arts.forged_technique import (  # noqa: E402
 from character_creation.constructed_arts.forging_authority import load_forging_authority  # noqa: E402
 from character_creation.constructed_arts.records import (  # noqa: E402
     build_forged_technique_record,
-    validate_forged_technique_record,
+    forged_technique_of,
 )
 from contracts.registry import SchemaRegistry  # noqa: E402
 
@@ -105,7 +105,7 @@ def test_explicit_design_does_not_invent_optional_components(authority):
         assert technique["cp_cost"]["final"] == 1
         assert technique["complexity"]["final"] == 1
         assert technique["construction"]["generator_version"] == 3
-        assert validate_forged_technique_record(build_forged_technique_record(technique), root_dir=ROOT) == technique
+        assert forged_technique_of(build_forged_technique_record(technique)) == technique
 
 
 @pytest.mark.parametrize("missing", ["primary_talent_id", "base_form"])

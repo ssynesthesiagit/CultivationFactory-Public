@@ -693,6 +693,10 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.dreams.dream_that_swallows_the_waking_world": {
@@ -839,7 +843,10 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.drunken_style.impossible_angle_counter_collapse_into_victory_counter": {
    "text_sha256": "ba80d26a6fb58ce1461da1341612be660ea062cd3fad106ccb15af9a3f4dbbae",
@@ -1321,7 +1328,10 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.drunken_style.court_of_broken_rhythm_martial_domain": {
    "text_sha256": "b11dc083c57a5a4b343d93bea864bbda36ee52fc5284f7cd30ed6191efed2255",
@@ -1570,6 +1580,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#unreliable_center_stance": {

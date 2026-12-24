@@ -13,7 +13,7 @@ def melee(action):
     return action.resolution_kind == 'ATTACK' and action.range_ft is None
 
 
-def maximum(engine, actor, action, *, base=None, opportunity=False):
+def maximum(engine, actor, action, *, base=None, opportunity=False, reaction=False):
     """Current attack range/reach in feet; None retains an unbounded base query."""
     bound = action.parameters.get("range_from_action")
     if bound:
@@ -26,7 +26,8 @@ def maximum(engine, actor, action, *, base=None, opportunity=False):
     if base is None:
         base = action.range_ft if action.range_ft is not None else action.reach_ft
     if base is not None:
-        # A held condition or a passive trait may lengthen Opportunity Attacks alone with one weapon group ("opportunity_reach"),
+        # A held condition or a passive trait may lengthen Opportunity Attacks alone with one weapon group ("opportunity_reach";
+        # with ``reactions`` every attack made as a Reaction),
         # or stretch ranged weapon attacks out to a printed distance ("ranged_range_ft").
         from .event_filters import suits
         from .source_compilation import _traits
@@ -37,9 +38,11 @@ def maximum(engine, actor, action, *, base=None, opportunity=False):
         if opportunity:
             longer = [*(row['opportunity_reach'] for row in rows if row.get('opportunity_reach')), *_traits(engine, actor, 'opportunity_reach')]
             base = int(base) + sum(int(row['ft']) for row in longer if suits(typed, {row['group']}))
+        elif reaction and (longer := [row['opportunity_reach'] for row in rows if (row.get('opportunity_reach') or {}).get('reactions')]):
+            base = int(base) + sum(int(row['ft']) for row in longer if suits(typed, {row['group']}))
         elif typed.get('weapon') and int(typed.get('range_ft') or 0) > 5:
             base = max([int(base)] + [int(row['ranged_range_ft']) for row in rows if row.get('ranged_range_ft')])
-            base = farther(engine, actor, int(base))
+            base = farther(engine, actor, int(base), typed)
         elif engine.state.current_actor_id == actor.entity_id and typed.get('weapon') and melee(action) \
                 and (longer := [row for row in _traits(engine, actor, 'turn_reach') if suits(typed, {row['group']})]):
             base = int(base) + sum(int(row['ft']) for row in longer) + sum(int(row.get('melee_plus_ft') or 0) for row in rows)
@@ -56,14 +59,21 @@ def maximum(engine, actor, action, *, base=None, opportunity=False):
     return None if base is None else int(base)
 
 
-def farther(engine, actor, base):
-    """A range of its ranged weapon attacks as conditions change it (rules "ranged_plus_ft", and "ranged_percent": 150 for half again as far)."""
+def farther(engine, actor, base, typed):
+    """A range of its ranged weapon attacks as conditions change it (rules "ranged_plus_ft", and "ranged_percent": 150 for half
+    again as far; "named_plus_ft" {"of", "ft", "thrown", "while"}: only this ability's attacks, a thrown weapon's by its own number),
+    and the passive trait "range_reach" for one kind of weapon."""
+    from .event_filters import _in_state, suits, weapon_words
+    from .source_compilation import _traits
     from .typed_executor import condition_rules
 
     rows = condition_rules(actor, engine=engine)
     for row in rows:
         base = base * (row.get('ranged_percent') or 100) // 100
-    return base + sum(int(row.get('ranged_plus_ft') or 0) for row in rows)
+    for more in (row['named_plus_ft'] for row in rows if row.get('named_plus_ft')):
+        if more['of'] in (typed.get('source'), typed.get('option_of')) and (not more.get('while') or _in_state(engine, actor, actor, more['while'])):
+            base += more['thrown'] if more.get('thrown') and 'bow' not in weapon_words(typed) else more['ft']
+    return base + sum(int(row.get('ranged_plus_ft') or 0) for row in rows) + sum(int(row['ft']) for row in _traits(engine, actor, 'range_reach') if suits(typed, {row['group']}))
 
 
 def spec_maximum(engine, actor, source, spec):

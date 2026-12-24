@@ -1101,7 +1101,11 @@
     "kind": "until_end_of_turn"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Sovereign Burst",
+    "Nascent Soul"
+   ]
   }
  }
 }

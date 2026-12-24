@@ -120,6 +120,10 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.yin.yin_domain_court_of_waning_return_domain": {
@@ -337,7 +341,30 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "on_fail": [],
+     "on_fail": [
+      {
+       "type": "choose_effects",
+       "name": "Moon-Ending Meridian Seal",
+       "count": 1,
+       "options_from": {
+        "traits": true,
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "trait_sealed",
+          "condition_label": "Moon-Ending Meridian Seal: $name suppressed",
+          "applies_to": "target",
+          "rule": "$trait",
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
+         }
+        ]
+       }
+      }
+     ],
      "on_success": [],
      "applies_to": "target"
     }
@@ -367,7 +394,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "target": {
     "requires_mark": "Waning Mark"
    }
@@ -586,6 +613,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.yin.the_unfinished_action_beneath_heaven": {
@@ -697,7 +727,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.yin.sovereign_stillness_arts#the_world_receives_the_blow": {
    "text_sha256": "921e7f2accad6e8dc22ac47176e555519e76c47a479c9c7c0082b6c496f270fd",
@@ -707,21 +740,32 @@
      "applies_to": "ally",
      "dice": {
       "count": 4,
-      "count_formula": null,
-      "sides": 10,
-      "bonus": null,
-      "bonus_formula": null
+      "sides": 10
      },
-     "flat": 0,
      "formula": "cl",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:104",
-     "origin": "model_v2"
+     "duration": "instant"
+    },
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": "key_ability_modifier",
+     "after_protected": true,
+     "exclude_self": true,
+     "requires_state": "caught",
+     "optional": true,
+     "effects": [
+      {
+       "type": "damage_reduction",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "formula": "cl",
+       "next": true,
+       "duration": "until_end_of_current_turn",
+       "applies_to": "target"
+      }
+     ]
     },
     {
      "type": "mark",
@@ -729,8 +773,31 @@
      "applies_to": "target",
      "duration": {
       "kind": "until_end_of_your_next_turn"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:104"
+     }
+    },
+    {
+     "type": "if_answering",
+     "types": [
+      "fire",
+      "radiant"
+     ],
+     "aspects": [
+      "tianxia.aspect.yang"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "damage_types": [
+        "cold",
+        "necrotic"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -740,8 +807,11 @@
     "trigger": "within 120 ft when a foe damages 2+ creatures with one effect",
     "trigger_events": [
      {
-      "kind": "multi_damage",
-      "range_ft": 120
+      "kind": "ally_damaged",
+      "range_ft": 120,
+      "where": {
+       "alone": false
+      }
      }
     ],
     "trigger_qualifiers": {
@@ -769,7 +839,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.yin.preserving_yin_reaction_when_willing_ally_within_30_ft_drops_to_0_hp_2_cp_1_sr_per_ally": {
    "text_sha256": "4f9b8380f7e2404c3b21000f3a89f3e0a6df9a7c1817d1e70e8fd909712955fb",
@@ -839,14 +912,17 @@
     {
      "type": "spend_mark",
      "mark": "Waning Mark",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:87"
+     "applies_to": "target"
     },
     {
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
      "on_fail": [
+      {
+       "type": "cut_short",
+       "applies_to": "target"
+      },
       {
        "type": "reaction_denied",
        "applies_to": "target",
@@ -858,7 +934,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:87",
        "origin": "model_v2"
       }
      ],
@@ -875,7 +950,12 @@
      {
       "kind": "teleported",
       "range_ft": 90,
-      "requires_mark": "*"
+      "requires_mark": "Waning Mark"
+     },
+     {
+      "kind": "emerged",
+      "range_ft": 90,
+      "requires_mark": "Waning Mark"
      }
     ],
     "trigger_qualifiers": {
@@ -902,7 +982,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

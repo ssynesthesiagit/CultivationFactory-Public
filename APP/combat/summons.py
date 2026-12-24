@@ -199,6 +199,9 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
     if creature.get("immune_conditions"):
         passives.append({"feature_id": f"summon.{group}.condition_immunity", "name": f"{creature['name']} condition immunities",
                          "block": "condition_immunity", "conditions": [str(name).lower() for name in creature["immune_conditions"]]})
+    # What else its stat block says it always does ("traits"): passive rows as a fighter's abilities have them.
+    passives += [{"feature_id": f"summon.{group}.{trait['name']}", "free": True, **json.loads(json.dumps(trait)),
+                  "numbers": {"pb": pb, "cl": cl, "key_mod": names["key"]}} for trait in creature.get("traits") or []]
     saves = dict(mods)
     if creature.get("saves_from_owner"):
         # These printed bonuses come from the summoner, not the form's default ability scores.
@@ -344,12 +347,12 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
                                       reaction_ask=reaction_ask)
             if count > 1:
                 bundle["actor_template"]["display_name"] = f"{creature['name']} {index + 1}"
-            if creature.get("mountable") and (source_id == "rider" or riding):
+            if creature.get("mountable") and (source_id == "rider" or riding or creature.get("trained")):
                 # A Large beast its owner can ride: it is drawn 2x2 (add_to_match) and can carry a rider (combat/mounts.py).
                 # 5.5e Mounted Combat: only a trained animal (the Rider Package's steed, or any Tame Creature with Mount
                 # Training) is a Controlled Mount; any other is an Independent Mount that acts on its own turn.
                 bundle["summon"].update(mountable=True, size=str(creature.get("size") or "large"),
-                                        trained=bool(source_id == "rider" or trained), starts_mounted=bool(source_id == "rider"))
+                                        trained=bool(source_id == "rider" or trained or creature.get("trained")), starts_mounted=bool(source_id == "rider"))
             if source.get("appearance_traits"):
                 bundle["summon"]["appearance_traits"] = copy.deepcopy(source["appearance_traits"])
             out.append(copy.deepcopy(bundle))

@@ -271,7 +271,10 @@
     "kind": "instant"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   }
  }
 }

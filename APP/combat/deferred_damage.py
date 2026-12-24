@@ -66,6 +66,17 @@ def store(engine: Any, target: Any, pending: int, source_id: str, source_actor_i
     return pending - max(0, taken)
 
 
+def absorb(engine: Any, target: Any, pending: int) -> int:
+    """What is left of a packet after a condition that ``absorbs`` a printed amount of damage has taken its share."""
+    for held in list(target.conditions.values()):
+        left = (held.data or {}).get("absorbs")
+        if left and pending > 0:
+            taken = min(left, pending)
+            pending -= taken
+            engine._update_condition_data(target, held, {**held.data, "absorbs": left - taken}, held.source_definition_id)
+    return pending
+
+
 def defer(engine: Any, target: Any, amount: int, source_id: str, source_actor_id: str, name: str, *, turns: int = 1) -> None:
     """Keep ``amount`` waiting on the target until the end of its next turn (``turns`` 0: of its current or next one)."""
     due = target.turns_started + turns

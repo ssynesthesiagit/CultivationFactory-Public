@@ -281,7 +281,10 @@
       "save"
      ],
      "against": [
-      "unwilling_spatial_transport"
+      "unwilling_spatial_transport",
+      "unwilling_teleportation",
+      "banishment",
+      "planar_transport"
      ],
      "op": "advantage",
      "costs": [
@@ -289,7 +292,30 @@
        "cp": 5
       }
      ],
-     "reaction": true
+     "reaction": true,
+     "then": {
+      "failure": [
+       {
+        "type": "remember",
+        "applies_to": "target"
+       },
+       {
+        "type": "mark",
+        "mark": "Departure Point",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       },
+       {
+        "type": "state",
+        "name": "departure_anchor",
+        "label": "Departure point anchored",
+        "applies_to": "self",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
     }
    ]
   },
@@ -392,7 +418,8 @@
       "act"
      ],
      "purposes": [
-      "grapple"
+      "grapple",
+      "living_weapon"
      ]
     }
    ]
@@ -2111,7 +2138,27 @@
    "block": "critical_range",
    "lowest": 19,
    "weapons": "sword",
-   "while_state": "sword_sovereign_incarnation"
+   "while_state": "sword_sovereign_incarnation",
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "SLASHING",
+        "FORCE"
+       ],
+       "where": {
+        "while": "sword_sovereign_incarnation",
+        "aspects": [
+         "tianxia.aspect.sword"
+        ]
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.lightning.sovereign_thunder_techniques#one_circuit_under_heaven": {
    "block": "object_damage",
@@ -3249,11 +3296,7 @@
    "keeps_compiling": true
   },
   "insight.legacy-dao-bound-weapon": {
-   "block": "foundations3_vessel",
-   "abilities": [],
-   "against": [
-    "disarmed"
-   ]
+   "block": "magical_attacks"
   },
   "insight.iron-blood-circulation": {
    "block": "defense",
@@ -3563,7 +3606,30 @@
     "temporary_barrier"
    ],
    "multiplier": 2,
-   "label": "Golden Hoop Staff"
+   "label": "Golden Hoop Staff",
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "BLUDGEONING",
+        "PIERCING",
+        "SLASHING"
+       ],
+       "attack_kinds": [
+        "weapon"
+       ],
+       "where": {
+        "with": [
+         "staff"
+        ]
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.spear_meridian_cultivator.feature.long_dragon_thrust": {
    "block": "object_damage",
@@ -6840,30 +6906,36 @@
    "rules": [
     {
      "name": "Favor of the Hearth",
+     "pick": "hearth",
+     "rolls": [
+      "save"
+     ],
      "who": "team",
      "range_ft": 30,
-     "abilities": [],
-     "against": [
-      "frightened",
-      "charmed",
-      "possession",
-      "possessed",
-      "damage:cold",
-      "cold",
-      "starvation",
-      "exhaustion",
-      "emotional_domination"
-     ],
      "op": "bonus",
      "bonus": [
       "pb"
      ],
+     "reaction": true,
      "costs": [
       {
        "resonance": 1
       }
      ],
-     "reaction": true
+     "against": [
+      "frightened",
+      "charmed",
+      "possession",
+      "possessed",
+      "category:possession",
+      "cold",
+      "damage:cold",
+      "starvation",
+      "hunger",
+      "exhaustion",
+      "emotional_domination",
+      "category:emotion"
+     ]
     }
    ]
   },
@@ -7631,6 +7703,7 @@
      "bonus": [
       "pb"
      ],
+     "half_if_trained": true,
      "limit": "fight"
     }
    ]
@@ -8189,6 +8262,25 @@
      ],
      "op": "advantage"
     }
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "name": "Coiling Soft Spear",
+     "defenses": [
+      {
+       "kind": "ignore_cover",
+       "amount": 2,
+       "where": {
+        "with": [
+         "spear"
+        ],
+        "within_ft": "reach"
+       }
+      }
+     ],
+     "keeps_compiling": true
+    }
    ]
   },
   "TAL_SPEAR_LONG_SHAFT_DISCIPLINE": {
@@ -8247,7 +8339,8 @@
      1,
      8
     ]
-   ]
+   ],
+   "keeps_compiling": true
   },
   "TAL_SHIELD_GUARDED_STANCE": {
    "block": "passive_traits",
@@ -9898,7 +9991,8 @@
       ]
      }
     }
-   ]
+   ],
+   "centre": "Standard Centre"
   },
   "tianxia.talent.warleader.standards#courier_s_dash": {
    "block": "aura",
@@ -9932,7 +10026,8 @@
       }
      ]
     }
-   ]
+   ],
+   "centre": "Standard Centre"
   },
   "tianxia.talent.warleader.standards#shieldbrothers": {
    "block": "aura",
@@ -9967,7 +10062,8 @@
       }
      ]
     }
-   ]
+   ],
+   "centre": "Standard Centre"
   },
   "tianxia.talent.warleader.standards#ironclad_line": {
    "block": "aura",
@@ -10009,7 +10105,8 @@
      },
      "is": "in_line"
     }
-   ]
+   ],
+   "centre": "Standard Centre"
   },
   "tianxia.talent.warleader.standards#coordinated_reflexes": {
    "block": "aura",
@@ -10078,7 +10175,8 @@
       }
      ]
     }
-   ]
+   ],
+   "centre": "Standard Centre"
   },
   "tianxia.talent.warleader.standards#fortifying_phalanx": {
    "block": "aura",
@@ -10141,7 +10239,8 @@
       }
      ]
     }
-   ]
+   ],
+   "centre": "Standard Centre"
   },
   "tianxia.talent.warleader.standards#militant_will": {
    "block": "aura",
@@ -10204,7 +10303,8 @@
       }
      ]
     }
-   ]
+   ],
+   "centre": "Standard Centre"
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#preparation": {
    "block": "initiative",
@@ -10347,21 +10447,25 @@
   },
   "tianxia.talent.dreams.lucid_escape_waking_dream_passage_dreamwalk": {
    "block": "d20_rewrite",
+   "keeps_compiling": true,
    "rules": [
     {
-     "name": "Lucid Escape",
+     "name": "Lucid Escape: succeed instead",
      "rolls": [
       "save"
      ],
      "who": "self",
-     "op": "succeed",
      "against": [
       "charmed",
       "frightened",
       "dream_sleep",
+      "drowsy",
+      "aspect:dreams",
+      "aspect:illusion",
+      "dream",
       "illusion",
-      "mental_control",
-      "damage:psychic"
+      "command",
+      "psychic"
      ],
      "costs": [
       {
@@ -10369,7 +10473,129 @@
       }
      ],
      "reaction": true,
-     "limit": "fight"
+     "limit": "fight",
+     "shared": true,
+     "op": "succeed"
+    },
+    {
+     "name": "Lucid Escape: no Psychic damage",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "against": [
+      "charmed",
+      "frightened",
+      "dream_sleep",
+      "drowsy",
+      "aspect:dreams",
+      "aspect:illusion",
+      "dream",
+      "illusion",
+      "command",
+      "psychic"
+     ],
+     "costs": [
+      {
+       "cp": 5
+      }
+     ],
+     "reaction": true,
+     "limit": "fight",
+     "shared": true,
+     "op": "none",
+     "then": {
+      "always": [
+       {
+        "type": "immunity",
+        "applies_to": "self",
+        "damage_types": [
+         "psychic"
+        ],
+        "duration": "until_end_of_turn"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Lucid Escape: end one Dreams or Illusion effect",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "against": [
+      "charmed",
+      "frightened",
+      "dream_sleep",
+      "drowsy",
+      "aspect:dreams",
+      "aspect:illusion",
+      "dream",
+      "illusion",
+      "command",
+      "psychic"
+     ],
+     "costs": [
+      {
+       "cp": 5
+      }
+     ],
+     "reaction": true,
+     "limit": "fight",
+     "shared": true,
+     "op": "none",
+     "then": {
+      "always": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "words": [
+         "dream",
+         "illusion"
+        ],
+        "select": "any",
+        "count": 1
+       }
+      ]
+     }
+    },
+    {
+     "name": "Lucid Escape: shift 15 feet",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "against": [
+      "charmed",
+      "frightened",
+      "dream_sleep",
+      "drowsy",
+      "aspect:dreams",
+      "aspect:illusion",
+      "dream",
+      "illusion",
+      "command",
+      "psychic"
+     ],
+     "costs": [
+      {
+       "cp": 5
+      }
+     ],
+     "reaction": true,
+     "limit": "fight",
+     "shared": true,
+     "op": "none",
+     "then": {
+      "always": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 15,
+        "no_opportunity_attacks": true
+       }
+      ]
+     }
     }
    ]
   },
@@ -10954,10 +11180,17 @@
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#wild_trellis_step_seed_script_marker_willow_bend_defense": {
    "block": "passive_traits",
+   "keeps_compiling": true,
    "passive_traits": [
     {
-     "kind": "forced_movement_reduction",
-     "distance_ft": 10
+     "kind": "movement_speed_grant",
+     "mode": "climb",
+     "basis": "walk",
+     "numerator": 1,
+     "denominator": 1,
+     "self": [
+      "near living medium"
+     ]
     }
    ]
   },
@@ -11789,62 +12022,68 @@
    "label": "Divide Mountain and River"
   },
   "tianxia.subpath.qi.mountain_core_cultivator.feature.root_of_the_mountain": {
-   "block": "condition_immunity",
-   "conditions": [
-    "forced_movement",
-    "prone"
-   ],
-   "source_below_cl": true,
-   "self": [
-    "grounded 10",
-    "grounded|atlas_ascension"
-   ],
-   "also": [
+   "block": "aura",
+   "radius_ft": 0,
+   "while": "grounded",
+   "keeps_compiling": true,
+   "name": "Root of the Mountain",
+   "inside": [
     {
-     "block": "d20_rewrite",
-     "rules": [
-      {
-       "name": "Root of the Mountain",
-       "rolls": [
-        "save"
-       ],
-       "self": [
-        "grounded 10",
-        "grounded|atlas_ascension"
-       ],
+     "id": "root",
+     "who": "self",
+     "name": "Root of the Mountain",
+     "rule": {
+      "condition_immunities_by_cl": {
+       "conditions": [
+        "prone",
+        "forced_movement"
+       ]
+      },
+      "save_against": {
+       "mode": "ADVANTAGE",
        "against": [
         "teleport"
        ],
-       "op": "advantage"
+       "abilities": []
       }
-     ]
+     }
     }
    ],
-   "passive_traits": [
+   "also": [
     {
-     "kind": "forced_movement_reduction",
-     "distance_ft": 15,
-     "self": [
-      "grounded 10",
-      "grounded|atlas_ascension"
-     ]
-    },
-    {
-     "kind": "effective_size",
-     "steps": 1,
-     "roles": [
-      "act",
-      "resist"
-     ],
-     "purposes": [
-      "grapple",
-      "shove",
-      "carrying",
-      "forced"
-     ],
-     "self": [
-      "grounded 10",
-      "grounded|atlas_ascension"
+     "block": "passive_trait",
+     "keeps_compiling": true,
+     "passive_traits": [
+      {
+       "kind": "effective_size",
+       "steps": 1,
+       "roles": [
+        "act",
+        "resist"
+       ],
+       "purposes": [
+        "grapple",
+        "shove",
+        "carrying"
+       ],
+       "self": "grounded"
+      },
+      {
+       "kind": "effective_size",
+       "steps": 1,
+       "roles": [
+        "resist"
+       ],
+       "purposes": [
+        "forced"
+       ],
+       "self": "grounded"
+      },
+      {
+       "kind": "forced_movement_reduction",
+       "distance_ft": 15,
+       "self": "grounded"
+      }
      ]
     }
    ]
@@ -15658,6 +15897,771 @@
      "kind": "speed_bonus",
      "ft": 10,
      "while": "holds 1 thunder_charge"
+    }
+   ]
+  },
+  "insight.armor-is-not-a-cage": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 5,
+     "while": "armored"
+    }
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "save_advantage",
+       "abilities": [],
+       "against": [
+        "heat",
+        "extreme_heat",
+        "armor_fatigue"
+       ],
+       "requires": [
+        "armored"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "insight.the-helmet-is-a-promise": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [],
+     "against": [
+      "frightened",
+      "blinded"
+     ],
+     "requires": [
+      "armored"
+     ]
+    }
+   ]
+  },
+  "insight.ironwood-staff-scripture": {
+   "block": "weapon_training",
+   "groups": [
+    "staff"
+   ],
+   "hit": 1,
+   "damage": 1,
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "save_advantage",
+       "abilities": [],
+       "against": [
+        "disarmed"
+       ],
+       "requires_self": "wielding staff"
+      }
+     ]
+    }
+   ]
+  },
+  "insight.legacy-thread-master": {
+   "block": "weapon_training",
+   "groups": [
+    "wire"
+   ],
+   "hit": 2,
+   "if_skilled": true
+  },
+  "insight.prop-scripture-initiate": {
+   "block": "magical_attacks",
+   "with": [
+    "improvised"
+   ]
+  },
+  "insight.moon-thread-weight": {
+   "block": "attack_ability",
+   "abilities": [
+    "key"
+   ],
+   "weapon": [
+    "melee+not heavy"
+   ],
+   "while": "moon_thread_edge"
+  },
+  "SPIRIT_COMPANIONS_BASE_READ_THE_SPIRIT_NATURE": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Spirit Regard",
+     "rolls": [
+      "check"
+     ],
+     "who": "self",
+     "when": "before",
+     "op": "advantage",
+     "spend_mark": "Spirit Regard"
+    }
+   ]
+  },
+  "TAL_THE_HIDDEN_EYE_WIND_READER": {
+   "block": "attack_mode_removal",
+   "keeps_compiling": true,
+   "remove": [
+    "DISADVANTAGE:weather"
+   ],
+   "while": "focused",
+   "ranged": true
+  },
+  "insight.legacy-unshakable-dao": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Unshakable Dao",
+     "rolls": [
+      "check"
+     ],
+     "skills": [
+      "cultivation"
+     ],
+     "who": "self",
+     "op": "plain",
+     "bonus": [
+      2
+     ],
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.talent.jester.setups_roles_acrobatics#you_meng_s_borrowed_robes": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "You Meng's Borrowed Robes",
+     "rolls": [
+      "attack"
+     ],
+     "who": "enemy",
+     "when": "hit",
+     "op": "disadvantage",
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist": {
+   "block": "attack_mode_removal",
+   "pick": "duan_dao",
+   "remove": [
+    "DISADVANTAGE:close"
+   ],
+   "ranged": true,
+   "self": "wielding duan_dao",
+   "also": [
+    {
+     "block": "object_damage",
+     "pick": "fu",
+     "on": "attack",
+     "weapon": "fu",
+     "add_pb": true,
+     "once_per_turn": true,
+     "label": "Fu"
+    },
+    {
+     "block": "object_damage",
+     "pick": "dan_gong",
+     "on": "attack",
+     "weapon": "dan_gong",
+     "needs_any": [
+      "fragile"
+     ],
+     "add_pb": true,
+     "once_per_turn": true,
+     "label": "Dan Gong"
+    }
+   ]
+  },
+  "tianxia.talent.metal.ten_thousand_metal_sovereign_edict": {
+   "block": "object_damage",
+   "on": "technique"
+  },
+  "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "motion": [
+    {
+     "kind": "speed_floor",
+     "while": "condition:typed.state.great_sage_equal_to_heaven"
+    }
+   ]
+  },
+  "tianxia.talent.monkey_style.seventy_two_earthly_transformations": {
+   "block": "reaction_economy",
+   "grant": "extra",
+   "covers": {
+    "any": true
+   },
+   "while_state": "dharma_form",
+   "name": "Dharma Form"
+  },
+  "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Symphony: reroll the failed save",
+     "rolls": [
+      "save"
+     ],
+     "who": "ally",
+     "range_ft": 90,
+     "op": "reroll",
+     "bonus": [
+      "pb"
+     ],
+     "reaction": true,
+     "limit": "round",
+     "while": "symphony_of_heaven_and_earth"
+    }
+   ]
+  },
+  "tianxia.talent.puppetry.sovereign_marionette_arts#red_thread_world_puppet_array": {
+   "block": "aura",
+   "radius_ft": 5,
+   "around_summon": "puppet_vessel",
+   "difficult": "hostile",
+   "while": "puppet_theater",
+   "name": "Red threads",
+   "keeps_compiling": true
+  },
+  "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#through_the_wrong_door": {
+   "block": "attack_mode_removal",
+   "remove": [
+    "DISADVANTAGE:obscured",
+    "DISADVANTAGE:invisible",
+    "DISADVANTAGE:blinded"
+   ],
+   "while": "wrong_door"
+  },
+  "tianxia.talent.sniper.court_of_the_unerring_line_domain": {
+   "block": "attack_mode_removal",
+   "remove": [
+    "DISADVANTAGE:close"
+   ],
+   "while": "unerring_line"
+  },
+  "tianxia.talent.sniper.heaven_hunting_eye_realm_evolution_sovereign_stance": {
+   "block": "attack_mode_removal",
+   "remove": [
+    "DISADVANTAGE:long_range"
+   ],
+   "while": "focused",
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "rules": [
+      {
+       "name": "Heaven-Hunting Eye",
+       "rolls": [
+        "attack"
+       ],
+       "of": [
+        "TAL_SNIPER_SNIPER_TRAINING"
+       ],
+       "op": "reroll",
+       "when": "bad",
+       "limit": "round",
+       "self": "focused"
+      }
+     ]
+    }
+   ]
+  },
+  "TAL_SOUND_HARMONIC_WEAKNESS": {
+   "block": "object_damage",
+   "on": "damaged",
+   "label": "Harmonic Weakness",
+   "keeps_compiling": true,
+   "dice_by_cl": [
+    [
+     1,
+     4,
+     1,
+     6
+    ],
+    [
+     5,
+     9,
+     1,
+     8
+    ],
+    [
+     10,
+     14,
+     1,
+     10
+    ],
+    [
+     15,
+     20,
+     2,
+     8
+    ]
+   ],
+   "mark": {
+    "mark": "Harmonic Weakness",
+    "damage_type": "thunder"
+   }
+  },
+  "tianxia.talent.spear.heart_of_the_spear_stance_evolution#hold_the_line": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Hold the Line",
+     "rolls": [
+      "save"
+     ],
+     "against": [
+      "forced_movement"
+     ],
+     "op": "advantage",
+     "while": "hold_the_line"
+    }
+   ],
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "aura",
+     "name": "Hold the Line",
+     "radius_ft": "reach",
+     "difficult": "marked:Spear Intent",
+     "while": "hold_the_line",
+     "keeps_compiling": true
+    }
+   ]
+  },
+  "tianxia.talent.spear.spear_sovereign_zenith_martial_mastery_apex": {
+   "block": "reaction_economy",
+   "name": "Spear-Sovereign Zenith",
+   "grant": "extra",
+   "while_state": "spear_sovereign_incarnation",
+   "covers": {
+    "features": [
+     "tianxia.talent.spear.intercepting_thrust_reaction_when_a_foe_enters_your_spear_line_or_moves_10_ft_toward_you_adjacent_ally_1_resource_or_focus",
+     "tianxia.talent.spear.core_piercing_supremacy#one_line_cannot_be_crossed"
+    ]
+   }
+  },
+  "insight.ethical-exorcist": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Ethical Exorcist",
+     "op": "advantage",
+     "rolls": [
+      "check"
+     ],
+     "who": "self",
+     "of": [
+      "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal",
+      "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#exorcist_s_mercy"
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#court_between_breaths": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Court Between Breaths: possessing",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "who": "team",
+     "roller": "inside court between breaths",
+     "other": "kind spirit",
+     "against": [
+      "possessed",
+      "category:possession"
+     ],
+     "op": "advantage"
+    },
+    {
+     "name": "Court Between Breaths: exorcism",
+     "rolls": [
+      "check"
+     ],
+     "who": "self",
+     "other": [
+      "kind spirit",
+      "inside court between breaths"
+     ],
+     "of": [
+      "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal",
+      "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#exorcist_s_mercy"
+     ],
+     "op": "advantage"
+    }
+   ]
+  },
+  "tianxia.talent.stars.star_needle_aim_bonus_action_1_cp": {
+   "block": "defense",
+   "name": "Star-Needle Aim",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ignore_cover",
+     "amount": 2,
+     "requires_condition": "condition:typed.state.star_needle",
+     "where": {
+      "of": [
+       "ranged"
+      ],
+      "subject": "marked stellar mark"
+     }
+    }
+   ]
+  },
+  "tianxia.talent.sword.severing_flying_formations_sword_step#iron_sword_body": {
+   "block": "attack_ability",
+   "abilities": [
+    "key"
+   ],
+   "weapon": [
+    "sword"
+   ],
+   "name": "Iron Sword Body",
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "rules": [
+      {
+       "name": "Iron Sword Body",
+       "rolls": [
+        "save",
+        "check"
+       ],
+       "against": [
+        "disarmed"
+       ],
+       "op": "advantage"
+      }
+     ]
+    },
+    {
+     "block": "defense",
+     "name": "Iron Sword Body",
+     "defenses": [
+      {
+       "kind": "ac",
+       "amount": 1
+      }
+     ],
+     "keeps_compiling": true
+    }
+   ]
+  },
+  "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#puppet_line_correction": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Puppet-Line Correction",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "cp": 2
+      }
+     ],
+     "reaction": true,
+     "roller": "marked thread line",
+     "rolls": [
+      "attack"
+     ],
+     "who": "team"
+    },
+    {
+     "name": "Puppet-Line Correction",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "cp": 2
+      }
+     ],
+     "reaction": true,
+     "roller": "marked thread line",
+     "rolls": [
+      "check"
+     ],
+     "abilities": [
+      "STR",
+      "DEX"
+     ],
+     "who": "team"
+    },
+    {
+     "name": "Puppet-Line Correction",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "cp": 2
+      }
+     ],
+     "reaction": true,
+     "roller": "marked thread line",
+     "rolls": [
+      "save"
+     ],
+     "abilities": [
+      "DEX"
+     ],
+     "who": "team"
+    },
+    {
+     "name": "Puppet-Line Correction",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "cp": 2
+      }
+     ],
+     "reaction": true,
+     "roller": "marked thread line",
+     "rolls": [
+      "attack"
+     ],
+     "who": "enemy",
+     "unwilling": "WIS",
+     "when": "hit"
+    },
+    {
+     "name": "Puppet-Line Correction",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "cp": 2
+      }
+     ],
+     "reaction": true,
+     "roller": "marked thread line",
+     "rolls": [
+      "check"
+     ],
+     "abilities": [
+      "STR",
+      "DEX"
+     ],
+     "who": "enemy",
+     "unwilling": "WIS"
+    },
+    {
+     "name": "Puppet-Line Correction",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "cp": 2
+      }
+     ],
+     "reaction": true,
+     "roller": "marked thread line",
+     "rolls": [
+      "save"
+     ],
+     "abilities": [
+      "DEX"
+     ],
+     "who": "enemy",
+     "unwilling": "WIS"
+    }
+   ]
+  },
+  "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#qi_conduit_method_armament_conduit_initiate_casting_hand_weapon_method": {
+   "block": "weapon_training",
+   "groups": [
+    "any"
+   ],
+   "paid_ft": 10,
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.wondrous.381.bracelet_of_nine_breaths": {
+   "block": "breath_multiplier",
+   "multiplier": 30
+  },
+  "tianxia.treasure.wondrous.416.stone_with_a_heartbeat": {
+   "block": "initiative"
+  },
+  "tianxia.treasure.wondrous.425.splinter_of_the_tree_heaven_missed": {
+   "block": "resistance",
+   "damage_types": [
+    "lightning"
+   ]
+  },
+  "tianxia.treasure.wondrous.012.river_crossing_reed_sandals": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "walk_on_liquids"
+    }
+   ]
+  },
+  "tianxia.treasure.wondrous.032.heart_demon_warning_mirror": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Heart-Demon Warning Mirror",
+     "limit": "fight",
+     "uses": 1,
+     "against": [
+      "illusion",
+      "possession",
+      "dream",
+      "charmed",
+      "frightened"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.wondrous.102.deep_sea_breathing_pearl#pearl": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "movement_speed_grant",
+     "mode": "swim",
+     "basis": "walk",
+     "numerator": 1,
+     "denominator": 1
+    }
+   ]
+  },
+  "tianxia.treasure.wondrous.145.sky_watching_imperial_astrolabe": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Favorable Alignment",
+     "who": "team",
+     "range_ft": 30,
+     "rolls": [
+      "attack",
+      "save",
+      "check"
+     ],
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       20,
+       1,
+       12
+      ]
+     ],
+     "reaction": true,
+     "limit": "fight",
+     "uses": 1
+    }
+   ]
+  },
+  "tianxia.treasure.wondrous.148.karma_reversal_red_ledger": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Karma Reversal",
+     "who": "ally",
+     "range_ft": 120,
+     "rolls": [
+      "attack",
+      "save",
+      "check"
+     ],
+     "op": "better",
+     "reaction": true,
+     "costs": [
+      {
+       "karma_reversal_red_ledger": 1
+      }
+     ],
+     "uses": 5,
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.treasure.wondrous.165.heaven_thread_fate_loom": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Fate Thread: add",
+     "who": "team",
+     "range_ft": 120,
+     "rolls": [
+      "attack",
+      "save",
+      "check"
+     ],
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       20,
+       1,
+       12
+      ]
+     ],
+     "reaction": true,
+     "costs": [
+      {
+       "heaven_thread_fate_loom": 1
+      }
+     ],
+     "uses": 3,
+     "limit": "fight"
+    },
+    {
+     "name": "Fate Thread: subtract from the attack",
+     "who": "enemy",
+     "range_ft": 120,
+     "rolls": [
+      "attack"
+     ],
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       20,
+       1,
+       12
+      ]
+     ],
+     "reaction": true,
+     "costs": [
+      {
+       "heaven_thread_fate_loom": 1
+      }
+     ],
+     "uses": 3,
+     "limit": "fight"
     }
    ]
   }

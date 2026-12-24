@@ -451,7 +451,10 @@
    },
    "target": null,
    "text_sha256": "0c6867ec4d997f41af978d75d577f9d8c53b0d0ff3aef5c27960bcec0df24176",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.dark.eclipse_of_the_black_sun_midnight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -735,6 +738,10 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Sovereign Incarnation",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.death.grave_formation_bone_general_corpse_command": {

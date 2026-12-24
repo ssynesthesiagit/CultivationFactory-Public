@@ -185,7 +185,6 @@
       "damage_types": [],
       "distance_ft": 0,
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:66",
       "flat": 0,
       "formula": "pb",
       "on": "",
@@ -201,7 +200,6 @@
       "damage_types": [],
       "distance_ft": 0,
       "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:66",
       "flat": 0,
       "formula": "double_pb",
       "on": "",
@@ -216,21 +214,22 @@
     "limit": "none",
     "martial_focus": true,
     "optional": true,
-    "precondition": "0 movement this turn",
+    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
     "targets": [
      "Snipe Shot"
     ],
-    "when": "use"
+    "when": "use",
+    "user_requires_state": "unmoved"
    },
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Snipe Shot"
+    "modifies": null
    },
    "range": null,
    "area": null,
@@ -243,7 +242,7 @@
    },
    "target": null,
    "text_sha256": "c34d39e577adea6ceba79fcf89527b2ced80b346e50b8fbc42c1fd69bd0b4688",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

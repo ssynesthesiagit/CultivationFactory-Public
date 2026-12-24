@@ -125,7 +125,7 @@ def _holds(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
         return effect_eligibility.holds(actor, need)
     if isinstance(need, str) and need.startswith("condition:"):
         return any(condition.condition_id == need for condition in actor.conditions.values())
-    if need.startswith(("inside ", "near ", "holds ")):
+    if need == "armored" or need.startswith(("inside ", "near ", "holds ")):
         from .event_filters import _in_state
 
         return _in_state(engine, actor, actor, need)
@@ -755,8 +755,16 @@ def choose_route(ctx, row, options, feet, stage, target=None):
                + f". Move up to {feet} feet using this ability's own movement, not your Move action."
                + (" No opportunity attacks." if row.get("no_oa") else
                   f" No opportunity attacks from {target.display_name}; other creatures can react normally."
-                  if row.get("no_oa_from_target") and target else " Opportunity attacks apply normally."))
+                  if _exempt(ctx, row, target) else " Opportunity attacks apply normally."))
     return options[cells[chosen[0]]] if chosen else None
+
+
+def _exempt(ctx, row, target):
+    """Whether the creature aimed at makes no Opportunity Attack against this movement; a word: only while it is in that state."""
+    from .event_filters import _in_state
+
+    says = row.get("no_oa_from_target")
+    return bool(target and says) and (says is True or _in_state(ctx.engine, ctx.actor, target, says))
 
 
 def traverse(ctx, row, route, feet, target=None):
@@ -766,7 +774,7 @@ def traverse(ctx, row, route, feet, target=None):
     with traits(ctx.engine, ctx.actor, row, through) as crossed:
         spent = resolve(ctx.engine, ctx.actor, path, ctx.source, kind="granted", feet=feet,
                         intent=ctx.intent, provokes=not bool(row.get("no_oa")),
-                        ignore_oa_from=(target.entity_id,) if row.get("no_oa_from_target") and target else ())
+                        ignore_oa_from=(target.entity_id,) if _exempt(ctx, row, target) else ())
         return spent, crossed
 
 

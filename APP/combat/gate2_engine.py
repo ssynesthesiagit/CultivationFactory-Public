@@ -196,9 +196,9 @@ def turn_start_rules(engine, actor) -> None:
 
 
 def _turn_end_event(engine, actor) -> None:
-    """EVENTSEAM2: on_event rows hear "turn_end" before the turn's own cleanups run."""
-    from .typed_reactions import on_event
-    on_event(engine, {"kind": "turn_end", "actor": actor, "subject": actor})
+    """EVENTSEAM2: Reactions and on_event rows hear "turn_end" before the turn's own cleanups run."""
+    from .typed_reactions import on_creature_event
+    on_creature_event(engine, actor, "turn_end")
 
 
 def turn_end_rules(engine, actor) -> None:
@@ -696,13 +696,12 @@ def ac_becomes(ctx: Any, eff: dict[str, Any]) -> None:
 def armor_ac_lost(ctx: Any, eff: dict[str, Any]) -> None:
     """The body armor it wears gives it no Armor Class for the duration: 10 + Dexterity, its Shield and other bonuses stay."""
     from dataclasses import replace
-    from .ability_checks import ability_modifier
-    from .armour import compiled_shield_bonus, wears_body_armor
+    from .armour import body_armor_ac
     from .typed_executor import _default_subject, block_ac_bonus
 
     for subject in _default_subject(ctx, eff, harmful=True):
-        given = subject.armor_class - compiled_shield_bonus(ctx.engine, subject) - 10 - (ability_modifier(subject, "DEX", engine=ctx.engine) or 0)
-        if given > 0 and wears_body_armor(ctx.engine, subject):
+        given = body_armor_ac(ctx.engine, subject)
+        if given:
             block_ac_bonus(replace(ctx, targets=[subject], target=subject), {**eff, "type": "ac_bonus", "applies_to": "target", "flat": -given})
 
 
@@ -1080,7 +1079,7 @@ class Gate2Engine:
         if pair is None:
             return None
         rider, mount = self.state.actors[pair["rider_id"]], self.state.actors[pair["mount_id"]]
-        if len(self._actor_cells(rider)) < len(self._actor_cells(mount)):
+        if len(self._actor_cells(rider)) <= len(self._actor_cells(mount)):
             return rider, mount
         return None
 
@@ -1711,6 +1710,8 @@ class Gate2Engine:
                     nominal_slot(self, self.state.actors[self.state.current_actor_id])
                     if self.state.terminal_result is not None:
                         return
+                    continue
+                if self.state.actors[self.state.current_actor_id].turn_flags.get("turn_taken") == self.state.round_number:
                     continue
                 self._system_start_turn()
                 from .turn_decisions import passes_without_decision
@@ -3525,7 +3526,8 @@ class Gate2Engine:
                 **({"critical_threshold": critical_threshold} if critical_threshold != 20 else {}),
             })
             from .attack_outcomes import forced_miss
-            forced = forced_miss(self, actor, target, source_definition_id, attack_index, attack_roll, checkpoint_results)
+            from .effect_cover import TOTAL
+            forced = cover >= TOTAL or forced_miss(self, actor, target, source_definition_id, attack_index, attack_roll, checkpoint_results)
             # The attack was rolled, so its printed after-roll responses (Active Defense) still
             # apply even when a before_attack reply forces the final miss; the forced outcome below is kept.
             from .typed_reactions import on_attack_rolled
@@ -3757,7 +3759,9 @@ class Gate2Engine:
         unreducible = packet is not None and 'unreducible' in packet.source_flags  # "damage that cannot be reduced or redirected"
         if unreducible:
             pending = max(pending, amount)
-        from .deferred_damage import store
+        from .deferred_damage import absorb, store
+        if not unreducible:
+            pending = absorb(self, target, pending)
         pending = store(self, target, pending, source_definition_id, source_actor_id)
         # Typed substitutions see only what is left to lose now, after rescues, reductions and the bearer's own store.
         substituted = typed_reactions.on_damage_final(self, target, pending, damage_type,
@@ -3802,8 +3806,9 @@ class Gate2Engine:
         })
         if pending > 0 and target.concentration is not None and target.active:
             from .attached_concentration import defer
+            from .concentration import steady
             # An attached attack packet's save waits for the attack's combined damage (attack_damage_final).
-            if not defer(self, target, pending, source_actor_id, source_definition_id):
+            if not steady(target, [kind for _n, kind in components or ()] or [damage_type]) and not defer(self, target, pending, source_actor_id, source_definition_id):
                 self._concentration_check(target, pending, source_actor_id=source_actor_id,
                                           damage_source_id=source_definition_id)
         if hp_damage and target.summon is not None:
@@ -4047,6 +4052,10 @@ class Gate2Engine:
         outcome = self._typed_roll_outcome.pop(actor.entity_id, None)
         failed = outcome == "failure" if outcome in ("success", "failure") else roll.total < dc
         if failed:
+            from .typed_reactions import on_own_event
+            on_own_event(self, actor, None, "losing_concentration")
+            failed = self._typed_roll_outcome.pop(actor.entity_id, None) != "success"
+        if failed:
             self._end_concentration(actor,"FAILED_DAMAGE_CHECK")
 
     # ------------------------------------------------------------------
@@ -4111,13 +4120,15 @@ class Gate2Engine:
     def _gain_resource(self,actor:ActorState,resource_id:str,amount:int,source_id:str,*,cost_source_id:str|None=None,by:str|None=None) -> None:
         current=actor.resources.get(resource_id);maximum=actor.resource_maximums.get(resource_id)
         if current is None or maximum is None or amount<0:raise ValueError("unknown resource")
-        from .cost_reductions import regain_barred
+        from .cost_reductions import regain_barred, regained
         from .typed_executor import CP_POOLS
         blocked_cp = amount > 0 and resource_id in CP_POOLS and regain_barred(self, actor, source_id)
         if blocked_cp:
             self._append_event("GM_RIDER", source_id, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
                                payload={"automated": True, "rider": f"{actor.display_name} cannot regain {resource_name(resource_id)} right now: {amount} not regained."})
             return
+        if resource_id in CP_POOLS:
+            amount = regained(actor, amount)
         gained=min(amount,max(0,maximum-current));actor.resources[resource_id]=current+gained
         if cost_source_id is not None:
             from .paid_relocation import refund
@@ -4381,7 +4392,8 @@ class Gate2Engine:
     def _attack_defense(self, actor, target, spec, source_id=None):
         """The shared, current AC calculation used by both d20 context and hit resolution."""
         from .effect_cover import face_cover, granted
-        cover, sheltered = granted(target, spec.get("range_ft") is not None), 0
+        from .typed_executor import condition_rules
+        cover, sheltered = granted(self, actor.entity_id, target, spec.get("range_ft") is not None), 0
         if spec.get("range_ft") is None:
             from .terrain_materials import aura_cover
             cover = max(cover, face_cover(self, actor, target), aura_cover(self, actor, target, melee=True) or 0)
@@ -4392,9 +4404,12 @@ class Gate2Engine:
             crossed, sheltered = crossing_cover(self, actor, target)
             cover = max(cover, self._raw_cover_bonus_actor_to_actor(actor, target), crossed)
         cover = max(cover, spec.get("declaration_cover", 0))
-        from .shot_geometry import reduce_cover
+        if cover == 2 and any(rule.get("half_cover_is") for rule in condition_rules(target)):
+            cover = 5
+        from .shot_geometry import reduce_cover, route
         cover = reduce_cover(self, actor, target, cover, spec.get("attack_roll_mode"))
-        return cover, target.armor_class + cover + sheltered + self._ac_modifier(target)
+        off = (route(self, actor, target) or {}).get("off_ac", 0)  # it glanced off somebody on the way
+        return cover, max(off, target.armor_class + cover + sheltered + self._ac_modifier(target))
 
     def _attack_checkpoint(self, actor, target, source_id, intent, attack_index=1, context=None):
         """Before an attack roll: a charmed attacker's failed declaration, Guard Broken's record of the attack and the
@@ -4626,7 +4641,7 @@ class Gate2Engine:
             if ability == 'DEX':
                 from .effect_cover import granted, passes
                 known = save_scope.get('effect_origin_kind', 'unknown') != 'unknown' and origins
-                cover = self.cover_from(origins, save_scope.get('source_actor_id'), target)['bonus'] if known else granted(target)
+                cover = self.cover_from(origins, save_scope.get('source_actor_id'), target)['bonus'] if known else granted(self, save_scope.get('source_actor_id'), target)
                 action = self.action_catalog.get(source_id)
                 if cover > (passes(action.parameters.get('typed') or {}) if action else 0):
                     contributions['cover'] = cover
@@ -4734,6 +4749,11 @@ class Gate2Engine:
                 disadvantage=disadvantage or ward['mode']=='DISADVANTAGE'
             advantage=advantage or row.get("attacked_with")=="ADVANTAGE"
             disadvantage=disadvantage or row.get("attacked_with")=="DISADVANTAGE"
+            far = row.get('attacked_beyond')  # "attacks against you from more than 30 feet away have Disadvantage"
+            if far and self._distance_actor_to_actor(actor, target) > far['feet']:
+                receipts.append(condition_source(self, target, row, far['mode'], f"attacked from beyond {far['feet']} feet", condition=condition))
+                advantage=advantage or far['mode']=='ADVANTAGE'
+                disadvantage=disadvantage or far['mode']=='DISADVANTAGE'
             shot = ranged and row.get('ranged_attacked_with')  # "ranged attacks against you have Disadvantage"
             if shot:
                 receipts.append(condition_source(self, target, row, shot, 'ranged attacks against this creature', condition=condition))
@@ -4805,7 +4825,8 @@ class Gate2Engine:
 
     def _ac_modifier(self,target:ActorState) -> int:
         from .summons import orbit_ac
-        return orbit_ac(self, target) + sum(int(m.value) for m in target.modifiers.values() if m.target_field=="armor_class" and m.operation=="ADD")
+        return orbit_ac(self, target) + sum(int(m.value) for m in target.modifiers.values() if m.target_field=="armor_class" and m.operation=="ADD") \
+            - sum(int((c.data or {}).get("ac_lost") or 0) for c in target.conditions.values())  # body armor taken off
 
     def _effective_speed(self,actor:ActorState) -> int:
         # One composition for every engine class (genesis, expiry and Gate4 reads
@@ -4860,17 +4881,18 @@ class Gate2Engine:
         from .action_geometry import valid as origin_valid
         if not origin_valid(self, actor, action):
             return False
+        from .typed_executor import condition_rule_instances
+        aspect = (action.parameters.get("typed") or {}).get("aspect")
+        if aspect and any(rule.get("in_reach_of") == aspect and held.source_actor_id == actor.entity_id for held, rule in condition_rule_instances(target)):
+            return True  # its maker's techniques of this Aspect reach it wherever it is
         from .shot_geometry import route, valid, length
         routed = route(self, actor, target, action)
         if routed:
             return valid(self, actor, target, routed) and (max_ft is None or length(self, routed) <= max_ft)
         return max_ft is None or self._effect_distance(actor, target) <= max_ft
     def _hostile_difficult_cells(self,actor:ActorState) -> set[tuple[int,int]]:
-        cells=set()
         from . import zones  # a typed ability's difficult terrain, for all or for its creator's foes (owner 2026-09-27)
-        # Painted map terrain is derived, not stored in state.zones; it costs extra on its own too.
-        if any(z.active and z.trigger_profile.get("kind")=="TYPED" for z in self.state.zones.values()) or zones.map_zones(self):
-            cells|=zones.difficult_cells(self,actor)
+        cells=set(zones.difficult_cells(self,actor)) if zones.typed_zones(self) else set()  # areas, auras and painted map terrain
         from .creature_passage import solid
         return cells | set(self.grid.blocked) if solid(actor) else cells
     def _in_zone(self,actor:ActorState,zone:ZoneState) -> bool:

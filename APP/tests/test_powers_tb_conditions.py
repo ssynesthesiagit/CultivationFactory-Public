@@ -77,7 +77,7 @@ def test_a_named_creature_cannot_turn_invisible_or_hide():
         assert can_hide(f.e, f.foe)
         if named:
             f.me.conditions.clear()
-            cast(f, "Constellation That Names the Unreachable", 1)
+            cast(f, "Constellation That Names the Unreachable: Against a creature", 1)
             give(f, f.me, "blinded")
         f._give(FOE, {"type": "condition", "condition": "invisible", "applies_to": "target", "duration": "one_minute"})
         assert bool(bears(f.foe, "invisible")) is not named and can_hide(f.e, f.foe) is not named

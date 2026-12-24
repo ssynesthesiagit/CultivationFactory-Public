@@ -96,6 +96,17 @@ def transfer_burden(ctx: Any, row: dict[str, Any]) -> None:
         engine._apply_condition(subject, burden.condition_id, ctx.source, ctx.actor.entity_id, expires_on=burden.expires_on, data=burden.data)
 
 
+def move_condition(ctx: Any, row: dict[str, Any]) -> None:
+    """The user's condition of this name leaves whoever bears it and lands, with the time it has left, on the target
+    ("jump the Shroud to another enemy", Lightning Chooses the Rod)."""
+    engine = ctx.engine
+    for bearer in engine.state.actors.values():
+        for key, held in list(bearer.conditions.items()):
+            if bearer is not ctx.target and held.source_actor_id == ctx.actor.entity_id and held.condition_id.split(".")[-1] == row["condition"]:
+                engine._apply_condition(ctx.target, held.condition_id, ctx.source, ctx.actor.entity_id, expires_on=held.expires_on, data=held.data)
+                engine._remove_condition_instance(bearer, key, ctx.source, expected=held, actor_id=ctx.actor.entity_id)
+
+
 def karma(engine: Any, reader: Any, creature: Any) -> list[str]:
     """Whether it has done more harm or more good to others in this fight, and where the one it is tied to most stands."""
     from .information_results import _direction

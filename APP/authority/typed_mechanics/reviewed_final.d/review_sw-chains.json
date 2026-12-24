@@ -508,6 +508,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.chains.chain_prison_chain_web_prison#chain_web": {
@@ -1610,7 +1613,10 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.daemonic_cultivation.demon_emperor_incarnation_sovereign_form": {
    "text_sha256": "a6a1576344f216952499fdc046ffe6b73c21255088965dc95fc191c549a6e5b4",
@@ -1788,7 +1794,11 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.daemonic_cultivation.inner_demon_incarnation_seed_mutant": {
    "text_sha256": "942fb4c795b459d211e8a7f6f3fb1f907949b510964dd0ab840647b7deee1c54",
@@ -2167,7 +2177,11 @@
     "amount": null,
     "concentration": false
    },
-   "text_sha256": "db2af2418d9a288e3e889501ccec8df16145aefe09fbb0fc8010b7f0a9b4ef50"
+   "text_sha256": "db2af2418d9a288e3e889501ccec8df16145aefe09fbb0fc8010b7f0a9b4ef50",
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.daemonic_cultivation.demon_sovereign_aura_domain_tyrant": {
    "text_sha256": "a854113d7dc3844edf667bd65b693d2f9319b2bf3fc15980f84b51b0898aeef4",
@@ -2414,7 +2428,10 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_DARK_ONE_WITH_THE_NIGHT": {
    "text_sha256": "e3c9a3195858deb16e258b9ccb465f9b212f8d6998b1768fc240131409fee5cf",
@@ -2726,7 +2743,10 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line": {
    "text_sha256": "1c8906d4e39e8211cc38d06618346f307466919b51b50b15e30467b0b14a62fe",
@@ -3028,6 +3048,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   }
  }

@@ -221,8 +221,18 @@
       {
        "type": "damage",
        "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:83",
        "origin": "reviewed"
+      },
+      {
+       "type": "choose_method",
+       "name": "Weapon-Breaking Retort",
+       "kinds": [
+        "major"
+       ],
+       "only": [
+        "Breaking"
+       ],
+       "any_weapon": true
       }
      ],
      "on_miss": [],
@@ -245,7 +255,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

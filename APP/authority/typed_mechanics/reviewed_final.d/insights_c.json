@@ -184,7 +184,8 @@
       {
        "type": "temp_hp",
        "applies_to": "target",
-       "formula": "pb"
+       "formula": "pb",
+       "adds": true
       },
       {
        "type": "if_condition",

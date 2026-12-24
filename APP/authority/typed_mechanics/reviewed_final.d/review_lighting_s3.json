@@ -24,6 +24,10 @@
       {
        "type": "stop_movement",
        "applies_to": "target"
+      },
+      {
+       "type": "creations_vulnerable",
+       "applies_to": "target"
       }
      ],
      "on_success": []
@@ -69,7 +73,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "once": "scene",
    "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
    "range": {
@@ -174,6 +178,50 @@
      }
     },
     {
+     "name": "The Action Cannot Stay Small: double the healing",
+     "activation": {
+      "economy": "reaction",
+      "trigger": null,
+      "trigger_events": [
+       {
+        "includes_self": true,
+        "kind": "healed",
+        "requires_mark": "Kindled Mark",
+        "where": {
+         "least": 22
+        }
+       }
+      ],
+      "trigger_reading": null
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 9
+       }
+      ]
+     ],
+     "once": "scene",
+     "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "effects": [
+      {
+       "type": "recovery_bonus",
+       "applies_to": "target",
+       "formula": "trigger_damage"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Kindled Mark",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
      "name": "The Action Cannot Stay Small: 4d10 more healing",
      "activation": {
       "economy": "reaction",
@@ -217,6 +265,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   }
  }

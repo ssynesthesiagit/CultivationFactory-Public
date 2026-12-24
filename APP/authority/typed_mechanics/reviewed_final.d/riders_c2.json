@@ -2552,7 +2552,10 @@
     }
    ],
    "text_sha256": "312e41bdf5d445003981fc49d0e05ec2db5eaca689093acbfc65f174145b98d8",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2677,17 +2680,57 @@
    },
    "effects": [
     {
+     "type": "state",
+     "name": "star_needle",
+     "label": "Star-Needle Aim",
+     "applies_to": "self",
+     "duration": "until_end_of_turn"
+    },
+    {
      "type": "roll_modifier",
      "applies_to": "self",
      "roll": "attack",
      "amount": 2,
      "consume": "next",
+     "facing": "not marked stellar mark",
      "duration": "until_end_of_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "while": "star_needle",
+     "of": [
+      "ranged"
+     ],
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.star_needle"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "while": "star_needle",
+     "of": [
+      "ranged"
+     ],
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.star_needle"
+      }
+     ]
     }
    ],
    "modifier": null,
    "text_sha256": "f34c56817bd199aee2317fba883ffc098c69fff7fec365dc6fbf92f418a26c95",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.pressure_points.eye_watering_point": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3688,11 +3731,11 @@
           {
            "type": "ongoing",
            "condition": "joint_locked_weapon",
+           "condition_label": "Joint locked: Disadvantage on weapon attacks",
            "applies_to": "target",
            "rule": {
-            "attacks_have": "DISADVANTAGE"
+            "weapon_attacks_have": "DISADVANTAGE"
            },
-           "turn_start_effects": [],
            "duration": "instant",
            "expires_on": "START_OF_SOURCE_NEXT_TURN"
           }
@@ -3717,6 +3760,25 @@
            "expires_on": "START_OF_SOURCE_NEXT_TURN"
           }
          ]
+        },
+        {
+         "id": "two_handed",
+         "label": "It cannot use two-handed weapons",
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "joint_locked_grip",
+           "condition_label": "Joint locked: cannot use two-handed weapons",
+           "applies_to": "target",
+           "rule": {
+            "no_attacks_with": [
+             "two-handed"
+            ]
+           },
+           "duration": "instant",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
         }
        ]
       }
@@ -3726,14 +3788,14 @@
        "type": "condition",
        "condition": "reaction_denied",
        "applies_to": "target",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ]
     }
    ],
    "text_sha256": "e9c12635e01c29887c64d427414418bd822633fbad0b912c267a01db09a8ba1b",
    "prerequisite": "CL 5+",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Establish the Hold",
@@ -3884,6 +3946,25 @@
            "expires_on": "START_OF_SOURCE_NEXT_TURN"
           }
          ]
+        },
+        {
+         "id": "somatic",
+         "label": "Its Somatic components are blocked",
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "meridian_crushed_hands",
+           "condition_label": "Meridian crushed: no technique worked with the hands",
+           "applies_to": "target",
+           "rule": {
+            "bars_techniques": [
+             "somatic"
+            ]
+           },
+           "duration": "instant",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
         }
        ]
       }
@@ -3892,7 +3973,7 @@
    ],
    "text_sha256": "55e55f4ea6c2c0a2b3363505d3d8dd71a7d6b39521ae3d29d8fa235a8f025e2b",
    "prerequisite": "Joint-Locking Scripture, CL 10+",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Establish the Hold",
@@ -4035,24 +4116,47 @@
    },
    "activation": {
     "economy": "bonus_action",
-    "trigger": "When taking the Dash action as your Action",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "needs": "dashed"
    },
    "header_economy": false,
    "cost": [],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "reach",
+    "feet": 5
+   },
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "enemy"
+   },
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "STR_OR_DEX",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "until_escape": true
+      }
+     ],
+     "on_success": [],
+     "max_size_larger": 1
+    }
+   ],
    "text_sha256": "aaafda8fe127b4bf0123f1b5bb4fa2a83fe46aa93c1fa3424570fd8fe1ea74ad",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#choke_hold": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4093,36 +4197,23 @@
      "second_while": "sovereign_grappling"
     },
     {
-     "type": "if_condition",
-     "condition": "choked",
-     "effects": [
-      {
-       "type": "ongoing",
-       "condition": "choking",
-       "applies_to": "target",
-       "rule": {
-        "exhaustion_level": 1
-       },
-       "turn_start_effects": [],
-       "duration": "instant",
-       "expires_on": "END_OF_SOURCE_NEXT_TURN"
-      }
-     ]
-    },
-    {
      "type": "ongoing",
      "condition": "choked",
+     "condition_label": "Choked: cannot breathe or speak",
      "applies_to": "target",
      "rule": {
       "silenced": true
      },
-     "turn_start_effects": [],
      "duration": "instant",
-     "expires_on": "END_OF_SOURCE_NEXT_TURN"
+     "expires_on": "END_OF_SOURCE_NEXT_TURN",
+     "rises": {
+      "exhaustion_level": 1
+     },
+     "parent_condition": "grappled"
     }
    ],
    "text_sha256": "b864cee2e5906782f99fce8a8ec8c104f1b8cfd1ba7f7ce1c7e264c215c75246",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Establish the Hold",

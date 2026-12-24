@@ -27,7 +27,7 @@ The pool first goes through the one selector (combat/target_selection.py) for ``
 of its areas, and which creature it points at; ``may_include_first``: it may catch the struck creature too), ``if_harmed``
 ({"least": 2, "effects": [...]}: when that many of them lost Hit Points to it),
 ``burst`` ({"name", "within_ft", "radius_ft"}: whoever is this near to a point the user picks)
-with ``fewest`` nothing happens below that number;
+with ``fewest`` nothing happens below that number; ``after_protected``: the ally this Reaction shields is the first of the ``count``;
 and ``requires_state`` (a state of event_filters, or any of several; one that is a list needs all of its states) are checked per creature in ``eligible`` below.
 """
 import copy
@@ -176,6 +176,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
             return False
         if burst is not None and engine._distance_actor_to_cell(other, burst) > row["burst"]["radius_ft"]:
             return False
+        if row.get("after_protected") and other.entity_id == ctx.typed["protects"]:
+            return False
         if row.get("exclude_self") and other is actor or row.get("exclude_first") and other is first or other in reached \
                 or row.get("exclude_doer") and other.entity_id == getattr(engine, "_event_doer", None):  # "a different ally" than the one who acted
             return False
@@ -233,7 +235,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     from . import needle
 
     options = [other.entity_id for other in others]
-    count = _count(ctx, row, len(options))
+    count = _count(ctx, row, len(options)) - bool(row.get("after_protected"))
     preferred = [first.entity_id] if first is not None and first.entity_id in options else [other.entity_id for other in others if other.team_id != actor.team_id][:1]
     default_count = None
     automatic = True

@@ -288,6 +288,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.sound.court_of_the_world_ringing_bell_domain": {
@@ -792,7 +795,10 @@
    },
    "target": null,
    "text_sha256": "e0f95ebf4438627d6b9c38ddfaff26a11729cb229601072edf358d5ffd7b84cd",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.sound.the_first_sound_before_heaven": {
    "effects": [],
@@ -1150,7 +1156,10 @@
    "target": null,
    "text_sha256": "6dc565df1ec24f47c1a4592b42e2159e9895484234b242eda8d22aae39e29f40",
    "min_cl": 17,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#name_striking_tone": {
    "effects": [

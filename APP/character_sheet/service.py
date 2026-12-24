@@ -183,7 +183,7 @@ _COMPLETE_CHARACTER_PATH_NESTED_FIELDS = frozenset({
 _COMPLETE_CHARACTER_ASPECT_FIELDS = frozenset({
     "schema_version", "aspects", "background_talents", "learned_talents", "aspects_talents",
     "automatic_aspect_component_record_ids", "automatic_aspect_components", "background_talent_record_id", "trained_choices",
-    "formation_patterns", "saber_method",
+    "formation_patterns", "saber_method", "spirit_natures",
     "cultivation_insight_occurrences", "cultivation_insight_record_ids", "learned_talent_record_ids", "aspect_record_ids",
 })
 _COMPLETE_CHARACTER_ASPECT_NESTED_FIELDS = frozenset({

@@ -102,8 +102,8 @@ def test_each_typed_variable_cost_row_caps_scales_and_reads_pool_spent(mechanic_
     lines = (factory_compiler.APP / source["path"]).read_text(encoding="utf-8").splitlines()
     section = "\n".join(lines[source["line"] - 1:source.get("end_line") or source["line"]])
     printed = re.search(r"up to (your Proficiency Bonus|\d+)", section, re.I)
-    if mechanic_id.endswith("#talisman_wall"):  # "1 CP/tag" prints no cap; PB as the sibling Array and Bomb lines print
-        expected = "pb"
+    if mechanic_id.endswith("#talisman_wall"):  # "1 CP/tag" prints no cap: every tag a character can have prepared
+        expected = 14
     else:
         assert printed, f"{mechanic_id}: its Bible section prints no spend cap"
         expected = "pb" if printed[1].lower() == "your proficiency bonus" else int(printed[1])
@@ -113,7 +113,7 @@ def test_each_typed_variable_cost_row_caps_scales_and_reads_pool_spent(mechanic_
     numbers = {"pb": 4}
     maximum = cap if isinstance(cap, int) else typed_amounts.formula_value(cap, numbers, unknown=None)[0]
     engine = duel([])
-    paid(engine, 10)
+    paid(engine, maximum + 6)
     before = engine.roller.counter
     per = part.get("per_unit")  # a row whose units buy no dice (Talisman Wall's HP) only reads pool_spent
     base = [{"type": "damage", "applies_to": "target", "damage_types": ["force"],
@@ -123,7 +123,7 @@ def test_each_typed_variable_cost_row_caps_scales_and_reads_pool_spent(mechanic_
         effects=[*base, {"type": "temp_hp", "applies_to": "self", "formula": "pool_spent"}])])
     # The printed minimum is the action's own cost; the effect spends the chosen rest up to the cap,
     # rolls its base dice plus one per unit spent, and the row's effect reads the total as pool_spent.
-    assert engine.state.actors[ME].resources[POOL] == 10 - maximum
+    assert engine.state.actors[ME].resources[POOL] == 6
     assert engine.state.actors[ME].temporary_hp == maximum
     assert engine.roller.counter - before == (per["count"] * (1 + maximum) if per else 0)
 

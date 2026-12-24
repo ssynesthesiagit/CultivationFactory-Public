@@ -3,57 +3,54 @@
  "mechanics": {
   "tianxia.talent.scoundrel.core_conceptual_robberies#steal_talent": {
    "text_sha256": "3aecc40f76cc77ae7b45bed6262dd5d3a35ef1e0926b4c0b1ead5b609f2d34a0",
-   "use_limit": "text:once per long rest per creature",
-   "effects": [
-    {
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:99",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
-    },
-    {
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:99",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "parser",
-     "type": "save"
-    }
-   ],
+   "use_limit": null,
+   "effects": [],
    "modifier": {
-    "effects": [
-     {
-      "ability": "wis",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [],
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:99",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_fail": [],
-      "on_success": [],
-      "origin": "model_v2",
-      "type": "save"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "1 observed Aspect talent or martial technique",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
+    "source": "reviewed",
     "targets": [
      "Steal Skill"
     ],
-    "when": "use"
+    "scope": "named",
+    "when": "success",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": null,
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked Talent Stolen"
+      ],
+      "effects": [],
+      "otherwise": [
+       {
+        "type": "mark",
+        "mark": "Talent Stolen",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_long_rest"
+        }
+       },
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "take_ability",
+          "seen": true,
+          "applies_to": "target",
+          "duration": "one_minute"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
    },
    "activation": {
     "economy": "passive",
@@ -68,7 +65,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -77,7 +77,8 @@ CONDITION = 'condition:typed.response_round'
 
 
 # {"type": "response_use", "group": "verdant_response", "name": "Verdant Response", "per": "turn"}: abilities of one group share one
-# use a round (or a turn). "second_while": two uses (or this many "times") while the user is in this state (a list: one more use for each held); without it "times" is how many uses there are (a number, "pb", "double_pb"); "after": only once this group was used;
+# use a round (or a turn). "second_while": two uses (or this many "times") while the user is in this state (a list: one more use for each held; {state: how many more}); without it "times" is how many uses there are (a number, "pb", "double_pb"); "after": only once this group was used;
+# "while": this limit counts only in this state.
 # "different_while": in this state none of the group may be used twice.
 
 
@@ -93,12 +94,14 @@ def _times_used(engine: Any, actor: Any, group: str) -> int:
 
 def available(engine: Any, actor: Any, row: dict, source: str | None = None) -> bool:
     from .event_filters import _holds_state
+    if row.get('while') and not _holds_state(engine, actor, row['while']):
+        return True
     if row.get('different_while') and source in _sources_used(engine, actor, row['group']) and _holds_state(engine, actor, row['different_while']):
         return False
     states = row.get('second_while') or []
-    held = sum(_holds_state(engine, actor, state) for state in ([states] if isinstance(states, str) else states))
     if states:
-        limit = 1 + held * (row.get('times', 2) - 1)
+        more = states if isinstance(states, dict) else dict.fromkeys([states] if isinstance(states, str) else states, row.get('times', 2) - 1)
+        limit = 1 + sum(uses for state, uses in more.items() if _holds_state(engine, actor, state))
     else:
         times = row.get('times', 1)
         limit = {'pb': 1, 'double_pb': 2}[times] * actor.proficiency_bonus if isinstance(times, str) else times
@@ -118,7 +121,10 @@ def response_rows(value: Any):
 
 def use(ctx: Any, row: dict) -> None:
     from .condition_requirements import remove_instance
+    from .event_filters import _holds_state
     engine, actor, group = ctx.engine, ctx.actor, row['group']
+    if row.get('while') and not _holds_state(engine, actor, row['while']):
+        return
     sources = [*_sources_used(engine, actor, group), ctx.source]
     for iid, c in list(actor.conditions.items()):
         if c.condition_id == CONDITION and c.data.get('group') == group:

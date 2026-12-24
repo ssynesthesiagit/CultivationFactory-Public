@@ -440,7 +440,10 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   }
  }
 }

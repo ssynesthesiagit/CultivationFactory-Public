@@ -19,6 +19,7 @@ from .weapon_delivery import delivery_kind, weapon_identity
 PREFIX = "condition:typed."
 DROPPED = PREFIX + "dropped_item"
 STORED = PREFIX + "stored_item"  # put away outside the world (a Hidden Treasury): with nobody and nowhere until retrieved
+ARMOR_OFF = PREFIX + "armor_off"  # body armor taken off during the fight: it lies where its wearer took it off, until put on again
 ENCUMBERED, UNBURDENED = PREFIX + "encumbered", PREFIX + "unburdened"
 
 
@@ -700,22 +701,35 @@ def change_grip(ctx: Any, row: dict[str, Any]) -> None:
 
 def handling(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
     """{"<way>|<item key>": its name on the button} for each thing ``actor`` could do now with one item of its own, in one of
-    the row's ``ways``: "draw" and "stow" a weapon or Shield, "store" and "retrieve" (``slots_by_cl``, ``pounds_by_cl``);
-    only weapons that suit ``with``, if it is given."""
+    the row's ``ways``: "draw" and "stow" a weapon or Shield, "store" and "retrieve" (``slots_by_cl``, ``pounds_by_cl``),
+    "don" (from within reach, or ``within_ft``) and "doff" body armor, "release" a weapon it is proficient with or a Shield to float
+    ``as`` its Armament or another such thing, "call" that back or let it "fall"; only weapons that suit ``with``, if it is given."""
     from . import armour
     from .event_filters import suits
+    from .gate2_runtime_models import Position
     from .typed_amounts import by_cl
     from .unmaking import cultivation_level
 
-    level, ways, found = {"cl": cultivation_level(engine, actor)}, row["ways"], {way: {} for way in ("draw", "retrieve", "stow", "store")}
-    away = {held.data["item_key"] for held in actor.conditions.values() if held.condition_id == STORED}
+    level, ways, found = {"cl": cultivation_level(engine, actor)}, row["ways"], {way: {} for way in ("draw", "retrieve", "don", "call", "fall", "stow", "store", "doff", "release")}
+    off = {held.data["item_key"]: held.data["dropped_at"] for held in actor.conditions.values() if held.condition_id == ARMOR_OFF}
+    away = {held.data["item_key"]: held.data.get("floats") for held in actor.conditions.values() if held.condition_id == STORED}
     grips, room = weapon_grips(engine, actor), len(free_hands(engine, actor))
     for item in (carrying_of(engine, actor.entity_id) or {}).get("items") or []:
         key, weapon = item["key"], item.get("weapon_action")
         if row.get("with") and not (weapon and suits(engine.action_catalog[weapon].parameters["typed"], set(row["with"]))):
             continue
         if key in away:
-            found["retrieve"][key] = f"Retrieve {item['name']}"
+            if not away[key]:
+                found["retrieve"][key] = f"Retrieve {item['name']}"
+            elif away[key]["as"] == row.get("as"):
+                found["call"][key], found["fall"][key] = f"Call {item['name']}", f"{item['name']} falls"
+            continue
+        if key in off:
+            if engine.grid.distance_ft(actor.position, Position(**off[key])) <= row.get("within_ft", 5):
+                found["don"][key] = f"Put on {item['name']}"
+            continue
+        if armour.is_worn_body_armor(item) and holds(engine, actor, key):
+            found["doff"][key] = f"Take off {item['name']}"
             continue
         if not holds(engine, actor, key):
             continue
@@ -725,6 +739,8 @@ def handling(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
         elif weapon and room >= resting_hands(engine.action_catalog[weapon]) and not barred_from_drawing(actor, weapon) \
                 or item.get("shield") and armour.can_equip(engine, actor, key, "don"):
             found["draw"][key] = f"Draw {item['name']}"
+        if "release" in ways and can_drop(engine, actor, key) and (item.get("shield") or weapon and engine.action_catalog[weapon].parameters["typed"].get("proficient")):
+            found["release"][key] = f"Release {item['name']}"
         if "store" in ways and len(away) < by_cl(row["slots_by_cl"], level, 0) and can_drop(engine, actor, key) \
                 and pounds(item.get("weight_lb")) <= by_cl(row["pounds_by_cl"], level, 0):
             found["store"][key] = f"Store {item['name']}"
@@ -732,7 +748,7 @@ def handling(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
 
 
 def handle_item(ctx: Any, row: dict[str, Any]) -> None:
-    """Draw, stow, store or retrieve one item as part of an ability, the holder's pick (:func:`handling`); ``any`` lets it name
+    """One item changes place as part of an ability, the holder's pick of the row's ways (:func:`handling`); ``any`` lets it name
     several at once, or none ("the items already in your Treasury"). The computer only takes things to hand, never puts them away."""
     from .needle import CHOICE, ask, checkpoint_id
     from .typed_amounts import by_cl
@@ -747,37 +763,72 @@ def handle_item(ctx: Any, row: dict[str, Any]) -> None:
         most = by_cl(row["slots_by_cl"], {"cl": cultivation_level(engine, subject)}, 0) if row.get("any") else 1
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "handle_item", ctx.source, subject.entity_id), subject, CHOICE + "handle_item",
                      list(choices), labels=choices, minimum=int(not row.get("any")), maximum=min(most, len(choices)), default_count=int(not row.get("any")),
-                     allow_decline=bool(row.get("any")), automatic_options=[choice for choice in choices if choice.startswith(("draw|", "retrieve|"))],
+                     allow_decline=bool(row.get("any")), automatic_options=[choice for choice in choices if choice.startswith(("draw|", "retrieve|", "don|", "call|", "fall|"))],
                      prompt=f"{ctx.action.display_name}: {'choose what you put into it before the fight.' if row.get('any') else 'choose the item.'}")
         for way, key in (choice.split("|", 1) for choice in picked):
-            _handle(ctx, subject, way, key)
+            _handle(ctx, subject, way, key, row.get("as"))
         _reweigh(ctx)
 
 
-def _handle(ctx: Any, subject: Any, way: str, key: str) -> None:
+def _handle(ctx: Any, subject: Any, way: str, key: str, floats_as: str | None) -> None:
     from . import armour
 
     engine = ctx.engine
     item = item_of(carrying_of(engine, subject.entity_id), key=key)
     weapon = item.get("weapon_action")
-    if way == "store":
+    if way == "doff":
+        engine._apply_condition(subject, ARMOR_OFF, ctx.source, subject.entity_id, expires_on="UNTIL_REMOVED", unavoidable=True, data={
+            "item_key": key, "item_name": item["name"], "dropped_at": subject.position.model_dump(mode="json"),
+            "ac_lost": armour.body_armor_ac(engine, subject), "label": f"{item['name']} is off"})
+    elif way == "don":
+        _remove(engine, subject, next(iid for iid, held in subject.conditions.items() if held.condition_id == ARMOR_OFF and held.data["item_key"] == key),
+                ctx.source, ctx.actor.entity_id)
+    elif way in ("store", "release"):
+        floats = {"as": floats_as, "weapon": weapon, "ac": armour.compiled_shield_bonus(engine, subject) if item.get("shield") else 0} if way == "release" else None
         if weapon in weapon_grips(engine, subject):
             set_weapon_readiness(engine, subject, weapon, False, source=ctx.source, source_actor_id=ctx.actor.entity_id)
         identity = clear_owned_item_location(engine, subject, key, ctx.source)
         engine._apply_condition(subject, STORED, ctx.source, subject.entity_id, expires_on="UNTIL_REMOVED", unavoidable=True, data={
-            **identity, "item_key": key, "item_name": item["name"], "held_by": "stored", "label": f"{item['name']} is stored away",
+            **identity, "item_key": key, "item_name": item["name"], "held_by": "stored", "floats": floats, "label": f"{item['name']} {'floats on its own' if floats else 'is stored away'}",
             **({"disables_action": weapon} if weapon else {})})
-    elif way == "retrieve":
+    elif way in ("retrieve", "call", "fall"):
         _remove(engine, subject, next(iid for iid, held in subject.conditions.items() if held.condition_id == STORED and held.data["item_key"] == key),
                 ctx.source, ctx.actor.entity_id)
-        if weapon and len(free_hands(engine, subject)) < resting_hands(engine.action_catalog[weapon]) or not free_hands(engine, subject):
-            lay_down(engine, subject, item, ctx.source)  # no free hand: it appears in the space beside its owner
+        if way == "fall" or weapon and len(free_hands(engine, subject)) < resting_hands(engine.action_catalog[weapon]) or not free_hands(engine, subject):
+            lay_down(engine, subject, item, ctx.source)  # with no free hand it appears in the space beside its owner
         elif weapon:
             set_weapon_readiness(engine, subject, weapon, True, source=ctx.source, source_actor_id=ctx.actor.entity_id)
     elif weapon:
         set_weapon_readiness(engine, subject, weapon, way == "draw", source=ctx.source, source_actor_id=ctx.actor.entity_id)
     else:
         armour.place_shield(engine, subject, key, "don" if way == "draw" else "doff", ctx.source)
+
+
+def floating(actor: Any, name: str) -> dict[str, Any]:
+    """The item this creature lets float as ``name``: its "weapon" (the id of that attack) and a Shield's "ac"; empty without one."""
+    return next((held.data["floats"] for held in actor.conditions.values()
+                 if held.condition_id == STORED and (held.data.get("floats") or {}).get("as") == name), {})
+
+
+def floating_blow(ctx: Any, effect: dict[str, Any]) -> tuple[Any, dict[str, Any]]:
+    """An attack whose damage row names a floating item ("floats": "domain_armament") is made with the real weapon released as it:
+    the higher of both dice, the weapon's damage types and enhancement, and what the weapon itself does on a hit."""
+    from dataclasses import replace
+    from .typed_amounts import effect_dice
+
+    rows = effect.get("on_hit") or []
+    row = next((row for row in rows if row.get("floats")), None)
+    weapon = floating(ctx.actor, row["floats"]).get("weapon") if row else None
+    if not weapon:
+        return ctx, effect
+    typed, own = ctx.engine.action_catalog[weapon].parameters["typed"], effect_dice(row, ctx.numbers)
+    blade = typed["weapon"]
+    dice = max(own, {key: blade["damage"][key] for key in ("count", "sides")}, key=lambda dice: dice["count"] * (dice["sides"] + 1))
+    swing = next(one for one in typed["effects"] if one["type"] == "attack")
+    blow = {**row, "dice": dice, "dice_by_cl": None, "types_from": None, "flat": int(row.get("flat") or 0) + int(typed.get("magic_bonus") or 0),
+            "damage_types": [kind.lower() for kind in blade.get("damage_types") or [blade["damage_type"]]]}
+    return replace(ctx, typed={**ctx.typed, "weapon_source_id": weapon}), {**effect, "on_hit": [
+        *(blow if one is row else one for one in rows), *(one for one in swing.get("on_hit") or [] if one.get("item_property"))]}
 
 
 def lay_down(engine: Any, actor: Any, item: dict[str, Any], source: str) -> None:

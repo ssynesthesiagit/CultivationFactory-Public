@@ -566,16 +566,14 @@
    "automation_coverage": "FULL"
   },
   "insight.legacy-titans-grip": {
-   "text_sha256": "e12f88ca789d2c37c430281d6df4905e23a8e8e470337d1a013699ad7d8cccf0",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed"
    },
-   "effects": [],
-   "options": [],
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -587,8 +585,11 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "text_sha256": "e12f88ca789d2c37c430281d6df4905e23a8e8e470337d1a013699ad7d8cccf0",
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

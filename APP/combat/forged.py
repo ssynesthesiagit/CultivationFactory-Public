@@ -24,7 +24,7 @@ _NOT_PAYLOAD = {"spend_resource", "gain_resource", "zone", "summon", "command_su
 # creature effects. Extension handlers must not be assumed independent of their
 # owning zone (they may query, spend or remove it). Expand this allowlist only
 # with a table regression proving independence from separately placed state.
-_PORTABLE_ZONE_EFFECTS = {"save", "damage", "extra_damage", "half_damage", "condition",
+_PORTABLE_ZONE_EFFECTS = {"save", "damage", "extra_damage", "half_damage", "condition", "bound_object",
                           "reaction_denied", "deny_temp_hp"}
 # These keys describe delivery/presentation, which a Base Form replaces. Every
 # other trigger key is a predicate or state contract we cannot express here;
@@ -44,12 +44,21 @@ def _walk(effects: Any) -> Iterator[dict[str, Any]]:
                 yield from _walk(effect.get(key))
 
 
+def _inside(effect: dict[str, Any]) -> list[dict[str, Any]] | None:
+    """What a row brings that only says how it reaches a creature -- the event it answers, the foes it picks, the
+    user's own check -- which the Base Form replaces. None for a row that is itself the effect."""
+    if effect.get("type") == "on_event" or effect.get("type") == "extra_targets" and effect.get("who") == "hostile":
+        return effect.get("effects") or []
+    return effect.get("on_success") or [] if effect.get("type") == "aspect_check" else None
+
+
 def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
     """What a talent does to the creature it affects: its attack's on-hit effects, or its save's failure effects
     (``half``: half damage on a success), or its other effects on a target; ``own``: what it does for its user.
     Portable zone saves additionally expose ``success`` for non-damage success outcomes; delivery must preserve
     both branches or reject the selection. Source mechanics are never mutated."""
-    effects = [effect for effect in mechanic.get("effects") or [] if isinstance(effect, dict)]
+    # "Choose one effect" (ch. 18): of a talent that is only a menu, its first entry.
+    effects = [effect for effect in mechanic.get("effects") or ((mechanic.get("options") or [{}])[0].get("effects")) or [] if isinstance(effect, dict)]
     own = [copy.deepcopy(effect) for effect in effects if effect.get("applies_to") == "self" and effect.get("type") not in _NOT_PAYLOAD]
     for effect in effects:
         if effect.get("type") == "attack":
@@ -96,6 +105,10 @@ def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
         if carried['effects']:
             return {**carried, 'own': own}
     rest = [copy.deepcopy(effect) for effect in effects if effect.get("type") not in _NOT_PAYLOAD and effect.get("applies_to") != "self"]
+    rest = [effect for effect in rest if effect["type"] != "on_event"] or rest
+    if rest and (inside := _inside(rest[0])) is not None:
+        carried = payload({"effects": inside})
+        return {**carried, "own": [*own, *carried["own"]]}
     return {"effects": rest, "ability": None, "half": False, "own": own}
 
 
@@ -311,13 +324,18 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     return mechanic
 
 
+#: What a talent's answer to an event costs and how often it comes; a technique built on it has its own.
+_OWN_TERMS = {"effects", "name", "optional", "costs", "costless_when", "limit", "once_group", "free", "self"}
+
+
 def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: dict[str, Any]) -> dict[str, Any] | None:
     """A Reaction Forged Technique (a Counter, "reaction against a trigger", or one forged with Reaction Activation) as a
     reaction the table can run (docket 2026-09-28). Its trigger: the one written on the record ("trigger"), else the Primary Aspect Effect's own printed trigger
     when that effect is itself a Reaction (Arrow-Turning Breath: "A creature you can see within 30 feet is hit by an
     ordinary ranged weapon attack"). A Counter expressing a Reaction does what that Reaction prints, plus what its
     Augments add. None when no trigger is known: the GM's (the records do not name one)."""
-    primary = mechanics.get(str((technique.get("primary_aspect_effect") or {}).get("talent_id") or "")) or {}
+    primary_id = str((technique.get("primary_aspect_effect") or {}).get("talent_id") or "")
+    primary = mechanics.get(primary_id) or {}
     activation = primary.get("activation") or {}
     trigger = str(technique.get("trigger") or (technique.get("table_choices") or {}).get("trigger") or "").strip()
     # A Counter elevates ANY Primary Aspect Effect into a reaction (that is what choosing the "counter" Base Form, or
@@ -326,15 +344,26 @@ def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: 
     # borrows Break Defenses' printed "Whenever you successfully shove a creature" even though Break Defenses itself
     # is a passive; only a Counter that borrows an already-Reaction primary (Arrow-Turning Breath) also borrows that
     # primary's own effects (below) instead of the save wrapped around its payload by mechanic_for.
-    has_trigger = bool(activation.get("trigger"))
+    has_trigger = any(activation.get(key) for key in ("trigger", "trigger_reading", "trigger_events", "classification"))
     reacts = activation.get("economy") == "reaction" and has_trigger  # primary is itself a Reaction we can express directly
+    events = [row for row in primary.get("effects") or [] if row.get("type") == "on_event"] if not trigger and not reacts else []
+    if events:
+        # The talent answers an event: so does the technique, for its CP and the Reaction, with what that event delivers.
+        rows = []
+        for event in events:
+            carried = mechanic_for(technique, {**mechanics, primary_id: {**primary, "effects": [event]}})
+            if carried and carried["effects"]:
+                states = event.get("self") or []
+                rows.append({**{key: copy.deepcopy(value) for key, value in event.items() if key not in _OWN_TERMS},
+                             "name": mechanic["name"], "optional": True, "costs": [{"resource_id": "cp", "amount": mechanic["cost"][0][0]["amount"]}],
+                             "self": [*([states] if isinstance(states, str) else states), "can_react"],
+                             "effects": [{"type": "with_reaction", "effects": carried["effects"]}]})
+        return {**copy.deepcopy(mechanic), "effects": rows} if rows else None
     borrowed = not trigger and has_trigger
-    if borrowed:
-        trigger = str(activation["trigger"])
-    if not trigger:
+    if not trigger and not borrowed:
         return None
     out = copy.deepcopy(mechanic)
-    out["activation"] = {"economy": "reaction", "trigger": trigger, "source": "forged"}
+    out["activation"] = {**activation, "economy": "reaction", "source": "forged"} if borrowed else {"economy": "reaction", "trigger": trigger, "source": "forged"}
     if borrowed:
         out["mechanic_id"] = primary.get("mechanic_id")  # the reviewed reading of that trigger (combat/reaction_triggers.py)
     if mechanic.get("base_form") == "counter" and reacts and not technique.get("trigger"):
@@ -346,10 +375,31 @@ def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: 
     return out
 
 
+def event_reactions(owner_sheet: dict[str, Any], mechanics: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Its Reaction techniques that answer an event of the talent they are built on, by technique id."""
+    found = {}
+    for technique in owner_sheet.get("forged_techniques") or []:
+        if isinstance(technique, dict) and str(technique.get("action_type") or "").lower() == "reaction":
+            technique = {**technique, "technique_id": known_as(technique)}
+            mechanic = mechanic_for(technique, mechanics)
+            reaction = as_reaction(technique, mechanic, mechanics) if mechanic else None
+            if reaction and all(row.get("type") == "on_event" for row in reaction["effects"]):
+                found[technique["technique_id"]] = reaction
+    return found
+
+
+def known_as(technique: dict[str, Any]) -> str:
+    return str(technique.get("technique_id") or technique.get("record_id") or technique.get("name") or "Forged Technique")
+
+
 # Secondary Aspect Effect fit (Grow Forge menu). Judged with the same payload() and mechanic_for() the compiler uses;
 # only the delivery rules below are added, derived from each effect's applies_to recipient.
 _FOE_SCOPES = {"target", "enemies_in_area", "creatures_in_area", "attacker"}
 _AREA_SCOPES = {"enemies_in_area", "creatures_in_area", "allies_in_area"}
+
+
+def _printed(mechanic: dict[str, Any]) -> list[dict[str, Any]]:
+    return [*(mechanic.get("effects") or []), *(row for option in mechanic.get("options") or [] for row in option.get("effects") or [])]
 
 
 def _raw_rows(effects: Any) -> Iterator[dict[str, Any]]:
@@ -387,7 +437,7 @@ def secondary_fit(form_id: str, primary_id: str, candidate_id: str, mechanics: d
     # can still construct a technique around the primary.
     if not carried.get("effects") and not carried.get("own"):
         return False, "This effect has nothing the Base Form can carry."
-    raw = list(_raw_rows(candidate.get("effects")))
+    raw = list(_raw_rows(_printed(candidate)))
     delivery = form["delivery"]
     scopes = {str(row.get("applies_to")) for row in _walk([*carried.get("effects", []), *carried.get("own", [])])}
     if delivery == "movement" and scopes & _FOE_SCOPES:
@@ -406,7 +456,7 @@ def secondary_fit(form_id: str, primary_id: str, candidate_id: str, mechanics: d
     # rider text. This proves a row survives this delivery (Ward and Movement
     # can discard a perfectly valid extracted payload). Never mutate authority.
     tagged = copy.deepcopy(candidate)
-    for effect in _raw_rows(tagged.get("effects")):
+    for effect in _raw_rows(_printed(tagged)):
         effect["_forge_fit_probe"] = True
     compiled = mechanic_for(technique, {**mechanics, candidate_id: tagged}, table)
     if compiled is None:

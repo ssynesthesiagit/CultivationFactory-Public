@@ -806,7 +806,10 @@
     "text": "any non-Secret Formation, Ward, or Barrier"
    },
    "text_sha256": "342fb7e229da8c1f1de320764316ce9f5cd0237fbb7b73f5d90963332d4bc625",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_chains": {
    "effects": [
@@ -2547,7 +2550,10 @@
    },
    "target": null,
    "text_sha256": "ba67f0f3b0ff3c7a350c00e387dfbb7013073bce3e23660096f2d2d6665165f5",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.magma.sea_of_molten_heaven": {
    "effects": [
@@ -2799,7 +2805,10 @@
    },
    "target": null,
    "text_sha256": "3611cacc52ff545d9cddf9f3fade99de03d14ef682259e35afa3c42447849563",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.magma.core_volcanic_cataclysms#lava_beast": {
    "effects": [
@@ -2875,7 +2884,10 @@
    },
    "target": null,
    "text_sha256": "546c046a7a6b5af860c6889d74f62ea6438722ba077164e93b3a6f1cbc39629d",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.magma.lava_burst_magma_armor#lava_burst": {
    "effects": [
@@ -4604,7 +4616,8 @@
           "slashing",
           "force"
          ],
-         "duration": "instant"
+         "duration": "instant",
+         "on_hit_bonus": null
         }
        ]
       }
@@ -4617,6 +4630,19 @@
       }
      ],
      "applies_to": "target"
+    },
+    {
+     "type": "if_target_state",
+     "states": [
+      "down"
+     ],
+     "effects": [
+      {
+       "type": "reduce_to_zero",
+       "applies_to": "target",
+       "dies": true
+      }
+     ]
     }
    ],
    "options": null,
@@ -4650,7 +4676,10 @@
    "target": {
     "text": "One creature you can see"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades": {
    "effects": [
@@ -4794,6 +4823,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form": {
@@ -4964,6 +4996,10 @@
      ],
      "use_limit": "once_per_turn"
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   }
  }

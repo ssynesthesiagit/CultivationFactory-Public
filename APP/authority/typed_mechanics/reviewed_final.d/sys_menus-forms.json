@@ -263,101 +263,14 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_SWORD_SEVERING_FATE": {
    "text_sha256": "2188d1db0cc6add05764969f437c0447286f5a087161473b0310e50ccb221384",
-   "effects": [
-    {
-     "type": "ignore_resistance",
-     "damage_types": [
-      "slashing",
-      "force"
-     ]
-    },
-    {
-     "type": "break_guard",
-     "applies_to": "target",
-     "shield": true,
-     "cover": false,
-     "next": true,
-     "axe": false
-    },
-    {
-     "type": "target_cover_ignored",
-     "applies_to": "target",
-     "duration": "this_attack"
-    },
-    {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 19,
-        "sides": 10
-       },
-       "damage_types": [
-        "slashing",
-        "force"
-       ],
-       "duration": "instant"
-      },
-      {
-       "type": "save",
-       "ability": "cha",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "beneficial",
-         "count": "all",
-         "on_success": "end"
-        },
-        {
-         "type": "healing_reduction",
-         "amount": "none",
-         "applies_to": "target",
-         "duration": "until_end_of_your_next_turn"
-        },
-        {
-         "type": "next_d20_mode",
-         "applies_to": "target",
-         "mode": "DISADVANTAGE",
-         "kinds": [
-          "attack",
-          "check",
-          "save"
-         ],
-         "duration": "until_end_of_your_next_turn"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "beneficial",
-         "count": 1,
-         "choose_instance": true,
-         "on_success": "end"
-        },
-        {
-         "type": "healing_reduction",
-         "amount": "none",
-         "applies_to": "target",
-         "duration": "one_round"
-        }
-       ]
-      }
-     ],
-     "on_miss": [],
-     "advantage": true
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -391,7 +304,316 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ],
+   "options": [
+    {
+     "label": "Cut a creature with your Sword",
+     "target": {
+      "kind": "enemy",
+      "text": "One creature"
+     },
+     "range": {
+      "weapon_delivery": {
+       "kind": "melee",
+       "family": "sword",
+       "special_attack": true
+      }
+     },
+     "effects": [
+      {
+       "type": "ignore_resistance",
+       "damage_types": [
+        "slashing",
+        "force"
+       ]
+      },
+      {
+       "type": "break_guard",
+       "applies_to": "target",
+       "shield": true,
+       "next": true
+      },
+      {
+       "type": "target_cover_ignored",
+       "applies_to": "target",
+       "duration": "this_attack"
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "advantage": true,
+       "ignores_ac_reactions": true,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 19,
+          "sides": 10
+         },
+         "damage_types": [
+          "slashing",
+          "force"
+         ]
+        },
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "count": "all",
+           "on_success": "end",
+           "spares_secret": true
+          },
+          {
+           "type": "strip_temp_hp",
+           "applies_to": "target"
+          },
+          {
+           "type": "suppress_regeneration",
+           "name": "Severing Fate",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          },
+          {
+           "type": "ongoing",
+           "applies_to": "target",
+           "condition": "severed_fate",
+           "condition_label": "Severed from expected survival: cannot heal or be aided by its allies",
+           "duration": "until_end_of_your_next_turn",
+           "rule": {
+            "healing_denied": true,
+            "no_ally_help": true
+           }
+          },
+          {
+           "type": "next_d20_mode",
+           "applies_to": "target",
+           "mode": "DISADVANTAGE",
+           "kinds": [
+            "attack",
+            "check",
+            "save"
+           ],
+           "duration": "until_end_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "count": 1,
+           "choose_instance": true,
+           "on_success": "end",
+           "spares_secret": true
+          },
+          {
+           "type": "healing_reduction",
+           "amount": "none",
+           "applies_to": "target",
+           "duration": "one_round"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Cut a creature with 120-foot Sword Qi",
+     "target": {
+      "kind": "enemy",
+      "text": "One creature"
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "effects": [
+      {
+       "type": "ignore_resistance",
+       "damage_types": [
+        "slashing",
+        "force"
+       ]
+      },
+      {
+       "type": "break_guard",
+       "applies_to": "target",
+       "shield": true,
+       "next": true
+      },
+      {
+       "type": "target_cover_ignored",
+       "applies_to": "target",
+       "duration": "this_attack"
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "advantage": true,
+       "ignores_ac_reactions": true,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 19,
+          "sides": 10
+         },
+         "damage_types": [
+          "slashing",
+          "force"
+         ]
+        },
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "count": "all",
+           "on_success": "end",
+           "spares_secret": true
+          },
+          {
+           "type": "strip_temp_hp",
+           "applies_to": "target"
+          },
+          {
+           "type": "suppress_regeneration",
+           "name": "Severing Fate",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          },
+          {
+           "type": "ongoing",
+           "applies_to": "target",
+           "condition": "severed_fate",
+           "condition_label": "Severed from expected survival: cannot heal or be aided by its allies",
+           "duration": "until_end_of_your_next_turn",
+           "rule": {
+            "healing_denied": true,
+            "no_ally_help": true
+           }
+          },
+          {
+           "type": "next_d20_mode",
+           "applies_to": "target",
+           "mode": "DISADVANTAGE",
+           "kinds": [
+            "attack",
+            "check",
+            "save"
+           ],
+           "duration": "until_end_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "count": 1,
+           "choose_instance": true,
+           "on_success": "end",
+           "spares_secret": true
+          },
+          {
+           "type": "healing_reduction",
+           "amount": "none",
+           "applies_to": "target",
+           "duration": "one_round"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Cleave a Barrier or wall",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "effects": [
+      {
+       "type": "object_damage",
+       "breaks": "Cultivation Check"
+      }
+     ]
+    },
+    {
+     "label": "Cleave a Domain or Formation",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "sphere",
+      "size_ft": 5
+     },
+     "effects": [
+      {
+       "type": "end_areas",
+       "kinds": [
+        "any"
+       ],
+       "one": true,
+       "spares_secret": true,
+       "check": {
+        "name": "Cultivation Check"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Cut a curse link",
+     "target": {
+      "kind": "creature",
+      "text": "One creature"
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "kinds": [
+        "curse"
+       ],
+       "select": "any",
+       "choose_instance": true,
+       "spares_secret": true,
+       "check": {
+        "name": "Cultivation Check"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sword.sovereign_sword_arts": {
    "text_sha256": "8cac717c6d28ce79a1c696fff02eb01b3eaa8de82b855abaff15004ab1d5dcf1",
@@ -548,7 +770,11 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.scoundrel.sovereign_heists#strip_the_battlefield_bare": {
    "text_sha256": "4d2edaa429a138d3e00679a6eb617a290eb07655743e6ea90836c8299a23e382",
@@ -670,7 +896,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.iron_fist.the_fist_that_taught_heaven_to_flinch_single_target_martial_execution": {
    "text_sha256": "8768202288e578b27cfb744506c8a781e05ce6744ce9459ab08f5d455f07eb8d",
@@ -832,7 +1061,11 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Single-Target Martial Execution",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.disease.epidemic_surge_symptom_cascade_plague_eruption#symptom_cascade": {
    "text_sha256": "dd65247f74d8a37f8e463ee83c4afcfa91f177c4df1405f7de81ab7b3475861f",
@@ -1148,7 +1381,11 @@
    "range": {
     "kind": "reach",
     "feet": 5
-   }
+   },
+   "tags": [
+    "Special Attack",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.brute.soul_sunder_manhandle": {
    "text_sha256": "f256f13c6c2fbfce1c5bb74ceaa68a2b629a0ac90cd5591118f944b3947be862",
@@ -1350,12 +1587,37 @@
      ],
      "state": "quivering_gate"
     }
+   ],
+   "tags": [
+    "Special Attack",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#meridian_cutting_strike": {
    "text_sha256": "39882f5f1104685f8a92f50d1d2f1467bc555e36a68c449da0e70fe663439b2d",
    "use_limit": "text:once per creature per short rest",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "healed",
+     "by": "any",
+     "subject": "state.severed_arm|severed_leg|severed_throat",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "state.severed_arm",
+        "state.severed_leg",
+        "state.severed_throat"
+       ],
+       "select": "any",
+       "count": "all",
+       "quiet": true
+      }
+     ]
+    }
+   ],
    "modifier": {
     "cost": [
      [
@@ -1397,13 +1659,14 @@
           "effects": [
            {
             "type": "ongoing",
-            "condition": "severed_arm",
+            "condition": "state.severed_arm",
+            "condition_label": "Severed arm channel: Disadvantage on attacks until healed or rested",
             "applies_to": "target",
+            "duration": "instant",
+            "expires_on": "UNTIL_SHORT_REST",
             "rule": {
              "attacks_have": "DISADVANTAGE"
-            },
-            "duration": "instant",
-            "expires_on": "UNTIL_REMOVED"
+            }
            }
           ]
          },
@@ -1411,27 +1674,29 @@
           "label": "Leg: half Speed",
           "effects": [
            {
-            "type": "speed",
+            "type": "ongoing",
+            "condition": "state.severed_leg",
+            "condition_label": "Severed leg channel: half Speed until healed or rested",
             "applies_to": "target",
-            "halved": true,
             "duration": "instant",
-            "expires_on": "UNTIL_REMOVED"
+            "expires_on": "UNTIL_SHORT_REST",
+            "rule": {
+             "speed_halved": true
+            }
            }
           ]
          },
          {
-          "label": "Throat: Disadvantage on Concentration",
+          "label": "Throat: Disadvantage on spoken checks and Concentration",
           "effects": [
            {
-            "type": "disadvantage",
+            "type": "ongoing",
+            "condition": "state.severed_throat",
+            "condition_label": "Severed throat channel: Disadvantage on spoken checks and Concentration until healed or rested",
             "applies_to": "target",
-            "roll_target": {
-             "kind": "concentration",
-             "next": false
-            },
-            "on": "Concentration saving throws",
             "duration": "instant",
-            "expires_on": "UNTIL_REMOVED"
+            "expires_on": "UNTIL_SHORT_REST",
+            "rule": {}
            }
           ]
          },
@@ -1501,7 +1766,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.core_clinch_supremacy#meridian_wrenching_lock": {
    "text_sha256": "295a90f7b530142bffc30d70877d2d323d68484d5dc8342fdb32df8ef6988a77",
@@ -1515,72 +1780,90 @@
      "second_while": "sovereign_grappling"
     },
     {
-     "type": "if_condition",
-     "condition": "restrained",
-     "effects": [
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
       {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "applies_to": "target",
-       "on_fail": [
+       "type": "rider_menu",
+       "id": "wrestling_wrench",
+       "count": 1,
+       "label": "Meridian-Wrenching Lock: which structure?",
+       "options": [
         {
-         "type": "rider_menu",
-         "id": "wrestling_wrench",
-         "count": 1,
-         "label": "Meridian-Wrenching Lock: which structure?",
-         "options": [
+         "id": "arm",
+         "label": "An arm: Disadvantage on attacks, no two-handed weapons",
+         "effects": [
           {
-           "id": "arm",
-           "label": "An arm: Disadvantage on attacks made with it",
-           "effects": [
-            {
-             "type": "ongoing",
-             "condition": "wrenched_arm",
-             "applies_to": "target",
-             "rule": {
-              "attacks_have": "DISADVANTAGE"
-             },
-             "turn_start_effects": [],
-             "duration": "instant",
-             "expires_on": "UNTIL_REMOVED"
-            }
-           ]
-          },
+           "type": "ongoing",
+           "condition": "wrenched_arm",
+           "condition_label": "Wrenched arm: Disadvantage on attacks, no two-handed weapons, until healed or rested",
+           "applies_to": "target",
+           "rule": {
+            "attacks_have": "DISADVANTAGE",
+            "no_attacks_with": [
+             "two-handed"
+            ]
+           },
+           "duration": "instant",
+           "expires_on": "UNTIL_SHORT_REST"
+          }
+         ]
+        },
+        {
+         "id": "leg",
+         "label": "A leg: Speed halved",
+         "effects": [
           {
-           "id": "leg",
-           "label": "A leg: Speed halved",
-           "effects": [
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "halved": true,
-             "duration": "instant",
-             "expires_on": "UNTIL_REMOVED"
-            }
-           ]
-          },
+           "type": "ongoing",
+           "condition": "wrenched_leg",
+           "condition_label": "Wrenched leg: half Speed, until healed or rested",
+           "applies_to": "target",
+           "rule": {
+            "speed_halved": true
+           },
+           "duration": "instant",
+           "expires_on": "UNTIL_SHORT_REST"
+          }
+         ]
+        },
+        {
+         "id": "throat",
+         "label": "The throat: it cannot speak a technique",
+         "effects": [
           {
-           "id": "throat",
-           "label": "The throat: it cannot speak a technique",
-           "effects": [
-            {
-             "type": "ongoing",
-             "condition": "wrenched_throat",
-             "applies_to": "target",
-             "rule": {
-              "silenced": true
-             },
-             "turn_start_effects": [],
-             "duration": "instant",
-             "expires_on": "UNTIL_REMOVED"
-            }
-           ]
+           "type": "ongoing",
+           "condition": "wrenched_throat",
+           "condition_label": "Wrenched throat: no Verbal components, until healed or rested",
+           "applies_to": "target",
+           "rule": {
+            "silenced": true
+           },
+           "duration": "instant",
+           "expires_on": "UNTIL_SHORT_REST"
           }
          ]
         }
-       ],
-       "on_success": []
+       ]
+      }
+     ],
+     "on_success": []
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "by": "any",
+     "subject": "wrenched_arm|wrenched_leg|wrenched_throat",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "conditions": [
+        "wrenched_arm",
+        "wrenched_leg",
+        "wrenched_throat"
+       ]
       }
      ]
     }
@@ -1599,7 +1882,7 @@
     "kind": "instant"
    },
    "prerequisite": "Pin, CL 10+",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": null,
    "options": [
     {
@@ -1608,7 +1891,8 @@
      "target": {
       "any_side": true,
       "requires_condition": "grappled",
-      "hold": "new"
+      "hold": "new",
+      "requires_state": "restrained"
      }
     },
     {
@@ -1617,7 +1901,8 @@
      "target": {
       "any_side": true,
       "requires_condition": "grappled",
-      "hold": "kept"
+      "hold": "kept",
+      "requires_state": "restrained"
      }
     }
    ]

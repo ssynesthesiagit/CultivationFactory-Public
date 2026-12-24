@@ -364,7 +364,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Volley",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.barrage.ricochet_scripture_splitting_rhythm_stair_shot": {
    "text_sha256": "675b796c956e943826ac7e3ff26c9b8af9d954880a4c3d12ea02a31207cae839",

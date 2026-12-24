@@ -223,7 +223,7 @@ def render_forged_technique_fields(
 ) -> dict[str, str]:
     """Render the three prose fields from the form, Augments and typed delivery."""
     if single_save is None:
-        design = validate_forged_design(technique) if technique.get("design_policy") else None
+        design = delivered_design(technique) if technique.get("design_policy") else None
         single_save = bool(design and any(row.get("type") == "save" for row in design.get("effects", [])))
     hostile = any(
         row["augment_id"] in {"major_condition", "minor_hindrance", "severe_hindrance", "forced_movement"}
@@ -505,6 +505,16 @@ def construct_forged_technique(authority: Mapping[str, Any], request: Mapping[st
     return technique
 
 
+def delivered_design(technique):
+    """What the technique does at the table, or None when nothing of its source can be carried."""
+    from combat.forged import as_reaction, mechanic_for
+    mechanics = design_mechanics()
+    mechanic = mechanic_for(technique, mechanics)
+    if mechanic and technique.get("action_type") == "reaction":
+        mechanic = as_reaction(technique, mechanic, mechanics)
+    return mechanic
+
+
 def validate_forged_design(technique):
     """Reject unsafe delivery combinations before a new record is admitted.
 
@@ -513,14 +523,9 @@ def validate_forged_design(technique):
     executable-design audit.
     """
     from .forge_design import design_issues
-    from combat.forged import as_reaction, mechanic_for
-    mechanics = design_mechanics()
-    primary = technique["primary_aspect_effect"]["talent_id"]
-    if primary not in mechanics:
+    if technique["primary_aspect_effect"]["talent_id"] not in design_mechanics():
         return
-    mechanic = mechanic_for(technique, mechanics)
-    if mechanic and technique.get("action_type") == "reaction":
-        mechanic = as_reaction(technique, mechanic, mechanics)
+    mechanic = delivered_design(technique)
     issues = design_issues(mechanic) if mechanic else ["unportable_primary_effect"]
     if issues:
         raise FoundryError("FORGING_DESIGN_REJECTED", "Choose a different form, source effect or Augment: this design cannot deliver a meaningful payoff with one roll.", details={"issues": issues})

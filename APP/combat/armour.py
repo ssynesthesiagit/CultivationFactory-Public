@@ -80,6 +80,15 @@ def wears_body_armor(engine: Any, actor: Any, categories: tuple[str, ...] = ("li
                for item in ((carry.carrying_of(engine, actor.entity_id) or {}).get("items") or ()))
 
 
+def body_armor_ac(engine: Any, actor: Any) -> int:
+    """How much Armor Class the body armour it wears gives it now, over 10 + Dexterity."""
+    from .ability_checks import ability_modifier
+
+    if not wears_body_armor(engine, actor):
+        return 0
+    return max(0, actor.armor_class - compiled_shield_bonus(engine, actor) - 10 - (ability_modifier(actor, "DEX", engine=engine) or 0))
+
+
 def catalog() -> dict[str, dict[str, Any]]:
     """The pinned mundane equipment catalog, keyed by item id."""
     from factory_authoring.starting_kits import _authorities

@@ -375,6 +375,9 @@
      ],
      "use_limit": "once_per_long_rest"
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.athletics.unbroken_pursuit_motion": {
@@ -2082,7 +2085,7 @@
     "feet": 60,
     "kind": "feet"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2094,6 +2097,39 @@
       {
        "type": "origin_choice",
        "summon": "echo_performer"
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Seat the Measure",
+     "economy": "no_action",
+     "options": [
+      {
+       "label": "on an Echo",
+       "effects": [
+        {
+         "type": "on_summon",
+         "summon": "echo_performer",
+         "effects": [
+          {
+           "type": "anchor_area",
+           "area": "measure",
+           "on_target": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "on yourself",
+       "effects": [
+        {
+         "type": "anchor_area",
+         "area": "measure"
+        }
+       ]
       }
      ]
     }
@@ -2321,14 +2357,39 @@
        "applies_to": "self",
        "effects": [
         {
-         "type": "roll_modifier",
-         "applies_to": "target",
-         "roll": "save",
-         "against": [
-          "concentration"
+         "type": "choose_effects",
+         "name": "Tempo",
+         "count": 1,
+         "options": [
+          {
+           "label": "−1d4 on its next Concentration save",
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "roll": "save",
+             "against": [
+              "concentration"
+             ],
+             "amount": "-1d4",
+             "consume": "next"
+            }
+           ]
+          },
+          {
+           "label": "Your Measure reaches 10 feet farther",
+           "effects": [
+            {
+             "type": "state",
+             "name": "measure_extended",
+             "applies_to": "self",
+             "duration": "until_start_of_your_next_turn",
+             "label": "Keep the Measure reaches 10 feet farther"
+            }
+           ]
+          }
          ],
-         "amount": "-1d4",
-         "consume": "next"
+         "applies_to": "self"
         }
        ]
       }
@@ -2355,7 +2416,7 @@
    "target": {
     "text": "one creature"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune": {
    "effects": [
@@ -2466,28 +2527,6 @@
      }
     },
     {
-     "type": "extra_damage",
-     "applies_to": "allies_in_area",
-     "dice": {
-      "count": 2,
-      "sides": 6
-     },
-     "damage_types": [
-      "thunder",
-      "psychic"
-     ],
-     "deferred": true,
-     "duration": "one_minute",
-     "on_hit_bonus": {
-      "attach_to_attack": true,
-      "bound": false,
-      "clause": "",
-      "limit": "once_per_turn",
-      "named": false,
-      "trigger": "hit"
-     }
-    },
-    {
      "type": "zone",
      "distance_ft": 90,
      "follows_owner": true,
@@ -2517,9 +2556,13 @@
        "rule": {
         "condition_immunities": [
          "silenced"
+        ],
+        "unshaken_by": [
+         "thunder",
+         "psychic"
         ]
        },
-       "reading": "Allies inside have +2 AC, +2 to attack rolls and +20 feet of Speed and cannot be Silenced."
+       "reading": "Allies inside have +2 AC, +2 to attack rolls and +20 feet of Speed, cannot be Silenced, and Thunder or Psychic damage never breaks their Concentration."
       }
      ],
      "triggers": [
@@ -2558,7 +2601,8 @@
         }
        ]
       }
-     ]
+     ],
+     "name": "symphony"
     },
     {
      "type": "state",
@@ -2580,6 +2624,27 @@
       "kind": "minutes",
       "amount": 1
      }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "damage_types": [
+        "thunder",
+        "psychic"
+       ]
+      }
+     ],
+     "by": "ally",
+     "actor": "inside symphony",
+     "limit": "once_per_turn"
     }
    ],
    "options": null,
@@ -2626,7 +2691,7 @@
    "target": null,
    "text_sha256": "30c29f16f00d0b7664b0f229606b08406474d28f066ef08adc1389f07caad8af",
    "name": "Symphony of Heaven and Earth *(Court Maestro Apex — Grounded)*",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2655,6 +2720,37 @@
       ]
      }
     }
+   ],
+   "answers": [
+    {
+     "name": "Symphony: silence the enemy's words",
+     "while_state": "symphony_of_heaven_and_earth",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy uses a spoken or sonic technique",
+      "trigger_reading": [
+       {
+        "kind": "technique_used",
+        "range_ft": 90,
+        "requires_hearing_technique": true,
+        "where": {
+         "by": "enemy",
+         "self": "symphony_of_heaven_and_earth"
+        }
+       }
+      ]
+     },
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "fail_act",
+       "of": "technique"
+      }
+     ]
+    }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#wall_of_smoke": {
@@ -2676,7 +2772,51 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "SMOKE_BASE_SMOKE_VEIL"
+     ],
+     "options": [
+      {
+       "label": "Curtain wall",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "name": "Smoke Veil",
+         "obscured": "heavy",
+         "owner_sees": true,
+         "wall": {
+          "see_through": false,
+          "obscures": true,
+          "hinders_attacks": true,
+          "height_ft": 20,
+          "length_ft": 40,
+          "length_by_cl": [
+           [
+            11,
+            90
+           ]
+          ],
+          "thick_ft": 10,
+          "material": "smoke"
+         }
+        },
+        {
+         "type": "state",
+         "name": "smoke_veil",
+         "label": "Smoke Veil",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "TAL_FLOWING_RIVER_FLOWING_RIVER_TRAINING": {
    "text_sha256": "a1c9c07048e005edd0b654b39040d627f795f8ac4235255784357c9471da134e",

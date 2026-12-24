@@ -83,7 +83,6 @@ CONSTRUCTED_ART_PACK_IDS = frozenset({
 # Only builder-rendered prose may differ between a saved record and today's
 # derivation. In particular, tags, display metadata, and revision links stay
 # in the comparison.
-_RENDERED_TECHNIQUE_FIELDS = dict.fromkeys(("target_range_area", "attack_save_check", "duration"))
 _RENDERED_RECORD_FIELDS = {
     "summary": None,
     "display_projection": {"short_description": None, "full_description": None},
@@ -829,78 +828,9 @@ def _rebuilt_art_display(record: Mapping[str, Any], projected_kind: str | None) 
     }
 
 
-def validate_forged_technique_record(record: Mapping[str, Any], *, root_dir: Path) -> dict[str, Any]:
-    """Re-derive a locked Forged Technique record and recompile its figures.
-
-    Returns the embedded technique.  Raises ``CONSTRUCTED_ART_RECORD_INVALID``
-    when the saved hash or re-derived content differs, or the figures drift
-    from the sealed forging tables.
-    """
-    def invalid(message: str, **details: Any) -> FoundryError:
-        return FoundryError("CONSTRUCTED_ART_RECORD_INVALID", message, details={"record_id": record.get("record_id") if isinstance(record, Mapping) else None, **details})
-
-    contract = constructed_art_contract(record)
-    if contract is None or contract.get("kind") != "forged_technique" or contract.get("schema") != CONSTRUCTED_ART_SCHEMA:
-        raise invalid("The record does not carry a constructed Forged Technique contract.")
-    technique = contract.get("technique")
-    if not isinstance(technique, Mapping):
-        raise invalid("The constructed Forged Technique contract has no typed technique.")
-    construction = technique.get("construction")
-    if not isinstance(construction, Mapping):
-        raise invalid("The constructed Forged Technique has no construction provenance.")
-    request = construction.get("request")
-    if not isinstance(request, Mapping):
-        raise invalid("The constructed Forged Technique has no normalized construction request.")
-    try:
-        normalized_request = normalize_forged_technique_request(request)
-    except FoundryError as exc:
-        raise invalid("The embedded construction request is not valid.", cause=exc.code) from exc
-    request_hash = sha256_json(normalized_request)
-    if construction.get("request_sha256") != request_hash:
-        raise invalid(
-            "The construction request hash does not match its normalized request.",
-            expected_request_sha256=request_hash,
-            actual_request_sha256=construction.get("request_sha256"),
-        )
-    if construction.get("seed") != normalized_request["seed"]:
-        raise invalid("The construction seed does not match its normalized request.")
-    expected_id = forged_technique_id(technique)
-    if technique.get("technique_id") != expected_id:
-        raise invalid(
-            "The technique identity does not match its typed construction.",
-            expected_technique_id=expected_id,
-            actual_technique_id=technique.get("technique_id"),
-        )
-    authority = load_forging_authority(root_dir)
-    try:
-        rederived_technique = construct_forged_technique(
-            authority, normalized_request, generator_version=construction.get("generator_version", 1),
-            design_policy=technique.get("design_policy"),
-        )
-    except FoundryError as exc:
-        raise invalid("The construction request cannot rederive under the sealed forging authority.", cause=exc.code) from exc
-    # The original ID above still authenticates the complete historical technique.
-    fields = {**_RENDERED_TECHNIQUE_FIELDS, "technique_id": None}
-    if canonical_json(_without_rendered_fields(rederived_technique, fields)) != canonical_json(_without_rendered_fields(technique, fields)):
-        raise invalid("The technique does not match deterministic re-derivation from its construction request.")
-    try:
-        expected = build_forged_technique_record(technique)
-    except FoundryError as exc:
-        raise invalid("The embedded technique cannot rebuild its record.", cause=exc.code) from exc
-    _validate_record_derivation(record, expected, invalid)
-    effects = [technique["primary_aspect_effect"], *technique.get("secondary_aspect_effects", [])]
-    try:
-        compile_forged_technique(
-            authority,
-            technique,
-            cl=int(technique["cl_created"]),
-            pb=int(technique["pb_at_creation"]),
-            known_talent_ids={row["talent_id"] for row in effects},
-            known_forged_technique_count=0,
-        )
-    except FoundryError as exc:
-        raise invalid("The technique's figures do not recompile from the sealed forging tables.", cause=exc.code, cause_details=exc.details) from exc
-    return deepcopy(dict(technique))
+def forged_technique_of(record: Mapping[str, Any]) -> dict[str, Any]:
+    """The technique a saved record holds, as it was forged: the rules of forging are for a new one."""
+    return deepcopy(constructed_art_contract(record)["technique"])
 
 
 _ANCHOR_LINE_RE = re.compile(r"^line:(\d+)(?::column:\d+)?$")
@@ -1411,7 +1341,7 @@ def validate_constructed_art_record(
             details={"record_id": record.get("record_id") if isinstance(record, Mapping) else None},
         )
     if contract.get("kind") == "forged_technique":
-        return validate_forged_technique_record(record, root_dir=root_dir)
+        return forged_technique_of(record)
     if contract.get("kind") in {"manual", "recorded_art"}:
         return validate_lineage_manual_record(record, root_dir=root_dir, factory_root=factory_root)
     if contract.get("kind") == IMMORTAL_ART_KIND:
@@ -1449,7 +1379,7 @@ __all__ = [
     "immortal_art_record_text",
     "immortal_art_progression_child_hash",
     "build_immortal_art_record",
-    "validate_forged_technique_record",
+    "forged_technique_of",
     "validate_lineage_manual_record",
     "validate_immortal_art_record",
     "validate_constructed_art_record",

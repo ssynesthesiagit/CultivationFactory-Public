@@ -638,7 +638,11 @@
      "label": "90-foot line"
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Hew",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#poleaxe_armor_court": {
    "text_sha256": "2756497f578f9d1f330c03c23a5352f03b6f2da959a112d01643bd1e09cf4a62",
@@ -1387,7 +1391,11 @@
    },
    "min_cl": 17,
    "automation_coverage": "FULL",
-   "prerequisite": "CL 17+, Sovereign of Unbearable Grace, perfected presence scripture"
+   "prerequisite": "CL 17+, Sovereign of Unbearable Grace, perfected presence scripture",
+   "tags": [
+    "Court Authority Miracle",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.beauty.unbearable_splendor_beauty_that_ends_war#beauty_that_ends_war": {
    "text_sha256": "4b9f1b7ad0bbc36d06b5418ece360ab1283c761fc987293ab9b822230f5514b5",
@@ -1451,7 +1459,10 @@
    "target": {
     "text": "One creature that can perceive you"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.beauty.court_of_one_lotus_gaze_pacification#court_of_one": {
    "activation": {
@@ -2257,7 +2268,10 @@
    "target": null,
    "text_sha256": "b76594255b1dc8a4fdebf9c02a1426c2e69f475cc09c4e6bd7fcb6a09f981d88",
    "min_cl": 15,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.beauty.red_lip_command": {
    "activation": {

@@ -323,7 +323,10 @@
      "unarmed": true,
      "special_attack": true
     }
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   }
  }
 }

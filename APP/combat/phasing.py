@@ -138,12 +138,12 @@ def attempt(engine: Any, mover: Any, position: Any) -> dict[str, Any] | None:
 
 def stepped(engine: Any, mover: Any, previous: Any) -> None:
     """``emerged``: the step just taken left matter or a creature's space for open ground."""
-    from .typed_reactions import on_event
+    from .typed_reactions import on_creature_event
 
     def inside(position: Any) -> bool:
         return solid(engine, mover, position) or bool(set(engine._actor_volume(mover, position)) & engine._occupied_volumes_except(mover.entity_id))
     if _rule(mover) and inside(previous) and not inside(mover.position):
-        on_event(engine, {"kind": "emerged", "actor": mover, "subject": mover, "source_id": "system:combat.move"})
+        on_creature_event(engine, mover, "emerged", source_id="system:combat.move")
 
 
 def ejected(engine: Any, mover: Any) -> bool:

@@ -263,6 +263,10 @@ def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_fi
     count = 1 + (int(old.data["count"]) if old else 0)
     limit = 2 + max(1, int((profile or {}).get("refinement") or 0))
     name = str(item.get("name") or (action.display_name if action is not None else "Weapon")).removesuffix(" attack")
+    if key and count >= limit:
+        typed_reactions.on_own_event(engine, holder, other, "shield_breaking")
+        if holder.turn_flags.pop("crack_prevented", False):
+            return
     if old:
         engine._remove_condition(holder, condition_id, old.source_definition_id)
     if count >= limit:

@@ -40,6 +40,28 @@
           "basis": "walk",
           "numerator": 1,
           "denominator": 1
+        },
+        {
+          "kind": "jump",
+          "standing_times": 2
+        },
+        {
+          "kind": "climb_capability",
+          "climb_virtual_wall": false,
+          "climb_virtual_hold_condition": "",
+          "climb_virtual_hold_turns": 0,
+          "climb_virtual_hold_label": "",
+          "climb_ceiling": false,
+          "climb_live_test": "",
+          "climb_check_modes": [
+            "ADVANTAGE"
+          ],
+          "climb_check_abilities": [],
+          "climb_check_choice_name": "",
+          "climb_check_choice_source": "",
+          "climb_without_check": false,
+          "climb_as_difficult_ground": false,
+          "requires_owned_ids": []
         }
       ]
     }

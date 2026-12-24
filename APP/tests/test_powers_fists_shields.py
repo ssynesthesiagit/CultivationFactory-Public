@@ -139,14 +139,14 @@ def test_iron_fist_parts(ability):
     elif ability == "palm_feint":
         f = Fight([OG, FORM + "palm_feint"], cl=5)
         start = f.me.position
-        press(f, strike)
+        press(f, strike + " + Palm Feint")
         assert f.me.position == start  # the foe was not Opened yet
         mark = len(f.e.events)
         press(f, strike + " + Palm Feint")
         assert any(x.event_type == "MODIFIER_APPLIED" for x in f.e.events[mark:])
     elif ability == "iron_elbow":
         f = Fight([OG, FORM + "iron_elbow_clinch"], cl=5)
-        press(f, strike, (15, 4, 1, 4, 4))
+        press(f, strike + " + Iron Elbow Clinch", (15, 4, 1, 4, 4))
         assert not has(f.foe, "grappled")  # not Opened yet when the first hit landed
         press(f, strike + " + Iron Elbow Clinch", (15, 4, 1, 1, 4))
         assert has(f.foe, "grappled")

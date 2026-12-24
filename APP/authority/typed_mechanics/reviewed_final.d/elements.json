@@ -161,8 +161,10 @@
     }
    ],
    "target": {
-    "text": "Marked foe or enemy within 30 ft of your Star Anchor",
-    "requires_mark": "Stellar Mark"
+    "kind": "enemy",
+    "requires_mark": null,
+    "requires_state": "marked stellar mark|inside star anchor",
+    "text": "A Marked foe, or an enemy within 30 feet of your Star Anchor"
    },
    "activation": {
     "economy": "action",
@@ -189,7 +191,7 @@
     "kind": "instant"
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.yang.summer_pressure_no_shelter_for_stagnation": {
    "text_sha256": "88f27261bba814f68df3e30a8733636ad76dd2d0c2903618e2a7438800acc04a",
@@ -795,70 +797,64 @@
      }
     ]
    ],
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Move the missed foe 10 feet",
-     "effects": [
+     "type": "choose_effects",
+     "name": "Mirror-Water Reply",
+     "count": 1,
+     "options": [
       {
-       "type": "movement",
-       "applies_to": "target",
-       "flat": 10,
-       "distance_ft": 10,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:68",
-       "origin": "elements-review",
-       "destination_requires_sight": false,
-       "forced": true,
-       "no_opportunity_attacks": true
-      }
-     ]
-    },
-    {
-     "label": "Move the protected creature 10 feet without Opportunity Attacks",
-     "effects": [
-      {
-       "type": "movement",
-       "applies_to": "target",
-       "distance_ft": 10,
-       "destination_requires_sight": false,
-       "no_opportunity_attacks": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:68"
-      }
-     ]
-    },
-    {
-     "label": "Soak the Attacker",
-     "effects": [
-      {
-       "type": "mark",
-       "mark": "Soaked",
-       "applies_to": "attacker",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:68",
-       "origin": "elements-review"
+       "label": "Move the missed foe 10 feet",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 10,
+         "forced": true,
+         "no_opportunity_attacks": true
+        }
+       ]
       },
       {
-       "roll_target": {
-        "kind": "incoming_attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
+       "label": "Move the protected creature 10 feet",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "ally",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true
         }
-       },
-       "type": "advantage",
-       "applies_to": "attacker",
-       "on": "Advantage on the next hit",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/79_water.md:68"
+       ]
+      },
+      {
+       "label": "Soak the attacker",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Soaked",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        },
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "the next attack against it",
+         "roll_target": {
+          "kind": "incoming_attack",
+          "next": true
+         },
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ]
       }
      ]
     }
    ],
+   "options": null,
    "activation": {
     "economy": "reaction",
     "modifies": null,
@@ -886,7 +882,82 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "answers": [
+    {
+     "name": "Mirror-Water Reply: Reflect",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You or an ally is the target of a ranged attack",
+      "trigger_reading": {
+       "kind": "ally_attacked",
+       "includes_self": true,
+       "allies": true,
+       "ranged_only": true,
+       "range_ft": 60
+      }
+     },
+     "effects": [
+      {
+       "type": "negate_attack",
+       "contest": "check",
+       "turned_back": true
+      }
+     ]
+    },
+    {
+     "name": "Mirror-Water Reply: Reflect a Technique",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A ranged technique is aimed at you or an ally alone",
+      "trigger_reading": {
+       "kind": "technique_targets",
+       "includes_self": true,
+       "allies": true,
+       "range_ft": 60,
+       "where": {
+        "alone": true,
+        "melee": false
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "counter_technique",
+       "turned_back": true,
+       "answers_hostile": true
+      }
+     ]
+    }
+   ]
   },
   "WATER_BASE_RETURN_THE_FLOW": {
    "text_sha256": "169859d63957a0cbd76b970d99e59398bd1bc7464be56fbfedf607fe48286b65",
@@ -3211,10 +3282,46 @@
      "duration": "until_end_of_turn"
     },
     {
+     "type": "state",
+     "name": "flowing_wax_step",
+     "applies_to": "self",
+     "label": "Flowing Wax Step: leaves Soft Wax behind",
+     "duration": "until_end_of_turn",
+     "rule": {
+      "unprovoking": "marked Impressed|inside soft wax"
+     },
+     "trail": {
+      "name": "Soft Wax",
+      "terrain": "soft wax",
+      "difficult": "hostile",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Impressed",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
+         }
+        ]
+       }
+      ],
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    },
+    {
      "type": "movement",
      "applies_to": "self",
-     "distance_ft": "speed",
-     "no_opportunity_attacks": true
+     "distance_ft": "speed"
     }
    ],
    "activation": {
@@ -3229,7 +3336,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.air.gale_push_drawing_breath_vector#drawing_breath": {
    "text_sha256": "89dcf0ab42173df8adea7c5e0e13b1d76e023fd5ddc348154810ccf7e1f73315",
