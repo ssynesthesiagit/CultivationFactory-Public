@@ -8,7 +8,7 @@ they know on a jade tablet, once in a life, which teaches whoever reads it.
 from __future__ import annotations
 
 from . import dao, mortal, standing
-from .world import clock_label
+from .world import clock_label, tale
 
 RETURNS = 5  # the first level of the Foundation Realm
 TABLET = (("the first half", "5d100"), ("the rest", "10d100"))  # what a jade tablet teaches, in attainment points, as the Bible has it
@@ -78,8 +78,7 @@ def words(scene) -> dict:
 def page(scene) -> str:
     """What the game master has to know of the life before."""
     world, old = scene.world, scene.actor["data"]["past"]["id"]
-    party = world.thing(old)["data"]["party"]
-    told = world.one("SELECT text FROM summary WHERE party=? ORDER BY id DESC LIMIT 1", party)
+    told = world.one(f"SELECT text FROM summary WHERE {tale(world.thing(old), 'upto')} ORDER BY id DESC LIMIT 1")
     close = world.rows("SELECT t.name, t.state, b.score, b.why, (SELECT name FROM thing WHERE id=t.place) at FROM bond b JOIN thing t ON t.id=b.person WHERE b.toward=? AND t.kind='person' ORDER BY abs(b.score) DESC LIMIT 5", old)
     rest = [told and "How it went toward the end: " + told["text"],
             "What it is remembered for: " + " ".join(event["text"] for event in world.remembers(old, 5)),

@@ -62,6 +62,14 @@ def named(name: str, text: str) -> bool:
     return bool(({part for part in name.split() if part[0].isupper()} - TITLES) & set(re.findall(r"\w+", text))) or plain(name) in plain(text)
 
 
+def tale(one: dict, key: str = "id") -> str:
+    """Which lines, or by ``upto`` which summaries, tell the story of this character or party, as a condition for SQL.
+    Whoever has come over from another party brings along what was told there (``before``), and has read nothing here from before they came (``since``)."""
+    data = one["data"]
+    stretches = [*data.get("before", []), [data.get("party", one["id"]), data.get("since", -1), 2**62]]
+    return "(" + " OR ".join(f"party={party} AND {key}>{since} AND {key}<={until}" for party, since, until in stretches) + ")"
+
+
 class World:
     def __init__(self, folder: Path):
         folder.mkdir(parents=True, exist_ok=True)
