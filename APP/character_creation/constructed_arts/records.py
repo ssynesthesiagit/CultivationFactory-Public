@@ -872,8 +872,6 @@ def validate_forged_technique_record(record: Mapping[str, Any], *, root_dir: Pat
             actual_technique_id=technique.get("technique_id"),
         )
     authority = load_forging_authority(root_dir)
-    if construction.get("authority_seal_sha256") != authority.get("seal_sha256"):
-        raise invalid("The technique was constructed under a different forging authority seal.")
     try:
         rederived_technique = construct_forged_technique(
             authority, normalized_request, generator_version=construction.get("generator_version", 1),

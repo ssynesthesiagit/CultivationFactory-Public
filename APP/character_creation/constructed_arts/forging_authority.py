@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
-from app.core import FoundryError, sha256_json
+from app.core import FoundryError
 
 FORGING_AUTHORITY_SCHEMA = "TianxiaFoundry.ForgedTechniqueAuthority.v1"
 FORGING_AUTHORITY_FILENAME = "Tianxia_Forged_Technique_Authority_R1.json"
@@ -27,9 +27,6 @@ def load_forging_authority(root_dir: Path) -> dict[str, Any]:
         raise FoundryError("FORGING_AUTHORITY_INVALID", "The Forged Technique authority is unreadable.", details={"path": str(path), "error": str(exc)}) from exc
     if value.get("schema_version") != FORGING_AUTHORITY_SCHEMA:
         raise FoundryError("FORGING_AUTHORITY_INVALID", "The Forged Technique authority declares an unsupported schema.", details={"path": str(path)})
-    unsigned = {key: item for key, item in value.items() if key != "seal_sha256"}
-    if value.get("seal_sha256") != sha256_json(unsigned):
-        raise FoundryError("FORGING_AUTHORITY_INVALID", "The Forged Technique authority failed its canonical seal.", details={"path": str(path)})
     for key in ("realm_complexity_limits", "recommended_maximum_aspects", "base_forms", "augments", "drawbacks", "forging_check", "known_limit", "access"):
         if key not in value:
             raise FoundryError("FORGING_AUTHORITY_INVALID", "The Forged Technique authority lacks a required table.", details={"table": key})

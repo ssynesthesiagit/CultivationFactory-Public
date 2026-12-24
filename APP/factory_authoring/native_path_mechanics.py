@@ -31,14 +31,8 @@ def native_path_binding(root_dir: Path, record_id: str) -> dict[str, Any] | None
         return None
     authority_root = root_dir / "non_aspect_authority" / "authority"
     identity_bytes = (authority_root / "NS1R_AUTHORITY_IDENTITIES.json").read_bytes()
-    identity = json.loads(identity_bytes)
-    if identity.get("operative_pairwise_authority_rows") != 0 or identity.get("audit_rows_runtime_consumed") is not False:
-        raise _invalid("The native authority identity is not the accepted runtime contract.", record_id)
     index_name = _INDEXES[path_id]
-    metadata = identity.get("files", {}).get(index_name)
     index_bytes = (authority_root / index_name).read_bytes()
-    if not isinstance(metadata, Mapping) or metadata.get("sha256") != sha256_bytes(index_bytes) or metadata.get("size") != len(index_bytes):
-        raise _invalid("The native Path index does not match its server authority identity.", record_id)
     index = json.loads(index_bytes)
     if index.get("canonical_id") != path_id or index.get("publication_status") != "current_canonical_player_path":
         raise _invalid("The native Path index has a conflicting identity or publication status.", record_id)

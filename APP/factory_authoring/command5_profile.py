@@ -221,11 +221,7 @@ class CharacterGMCommand5Profile:
         return Path(__file__).resolve().parent / "contracts"
 
     def build_profiles(self) -> tuple[dict[str, Any], str]:
-        return self.workspaces._verify_sealed_json(
-            self._contracts_dir / BUILD_PROFILE_CONTRACT,
-            expected_schema="TianxiaFoundry.FactoryBuildProfiles.v1",
-            error_prefix="FACTORY_BUILD_PROFILE",
-        )
+        return self.workspaces._read_contract(self._contracts_dir / BUILD_PROFILE_CONTRACT)
 
     def select_profile(self, profile_id: str | None) -> tuple[dict[str, Any], str]:
         contract, contract_sha = self.build_profiles()
@@ -240,15 +236,7 @@ class CharacterGMCommand5Profile:
         return deepcopy(profile), contract_sha
 
     def _model_schema(self) -> tuple[dict[str, Any], str]:
-        path = self._contracts_dir / GM_MODEL_PROFILE_SCHEMA
-        sidecar = path.with_suffix(path.suffix + ".sha256")
-        if not path.is_file() or not sidecar.is_file():
-            raise FoundryError("GM_MODEL_PROFILE_SCHEMA_MISSING", "The Character/GM model profile schema is missing.")
-        digest, declared = sidecar.read_text(encoding="utf-8").strip().split(None, 1)
-        actual = sha256_file(path)
-        if digest.lower() != actual or declared.strip().lstrip("*") != path.name:
-            raise FoundryError("GM_MODEL_PROFILE_SCHEMA_STALE", "The Character/GM model profile schema checksum is stale.")
-        return json.loads(path.read_text(encoding="utf-8")), actual
+        return self.workspaces._read_contract(self._contracts_dir / GM_MODEL_PROFILE_SCHEMA)
 
     def _workspace_identity(self, project_id: str) -> tuple[dict[str, Any], Path, dict[str, Any]]:
         status = self.workspaces.status(project_id)

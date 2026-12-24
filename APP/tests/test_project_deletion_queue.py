@@ -216,6 +216,8 @@ def test_hidden_card_api_and_undo_no_duplicate_archive(fresh_db, monkeypatch, pe
     assert endpoints["/api/characters"]() == []
     assert endpoints["/api/character-library"]() == []
     assert endpoints["/api/combat/factory-characters"]() == [{"project_id": OTHER}]
+    assert len(endpoints["/api/combat/matches"]()) == 2  # the deletion waits until this fight is finished
+    (match / "Manifest.json").write_text(json.dumps({"status": "COMPLETE"}))
     assert endpoints["/api/combat/matches"]() == [{"match_id": "other-fight"}]
     cards = endpoints["/api/character-library/archived"]()
     assert len(cards) == 1 and cards[0]["deletion_status"] == "queued"

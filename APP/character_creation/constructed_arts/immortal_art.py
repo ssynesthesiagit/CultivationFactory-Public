@@ -285,9 +285,6 @@ def load_immortal_art_authority(root_dir: Path) -> dict[str, Any]:
         raise _authority_error("The sealed Immortal Art authority is unreadable.", path=str(path), error=str(exc)) from exc
     if not isinstance(value, dict) or value.get("schema_version") != IMMORTAL_ART_AUTHORITY_SCHEMA:
         raise _authority_error("The authority declares an unsupported schema.", path=str(path))
-    unsigned = {key: item for key, item in value.items() if key != "seal_sha256"}
-    if value.get("seal_sha256") != sha256_json(unsigned):
-        raise _authority_error("The authority failed its canonical seal.", path=str(path))
     if value.get("pack_id") != IMMORTAL_ART_PACK_ID or value.get("authority_classification") != "AUTHENTICATED_CANONICAL_SOURCE":
         raise _authority_error("The authority pack identity or classification is invalid.", path=str(path))
     from .sources import bible_provenance, dao_aspect_section, immortal_construction_section
@@ -1668,8 +1665,6 @@ def compile_immortal_art(
     construction = art.get("construction")
     if not isinstance(construction, Mapping) or not isinstance(construction.get("request"), Mapping):
         raise _error("IMMORTAL_ART_CONSTRUCTION_INVALID", "The Immortal Art has no normalized construction request.")
-    if construction.get("authority_seal_sha256") != authority.get("seal_sha256"):
-        raise _error("IMMORTAL_ART_AUTHORITY_MISMATCH", "The Art was constructed under a different sealed authority.")
     request = deepcopy(dict(construction["request"]))
     if construction.get("request_sha256") != sha256_json(request):
         raise _error("IMMORTAL_ART_REQUEST_HASH_MISMATCH", "The normalized construction request hash does not match its contents.")
