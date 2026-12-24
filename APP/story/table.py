@@ -326,15 +326,13 @@ class Table:
         tried = ordeal(one)
         told = self._told(owed)
         question, shape = gm.records(scene, told[0].rpartition("\nNOW\n")[2] + told[1])
-        if tried and not tried.lost(one, owed["stumbles"]):
-            question += "\n" + tried.RECORDS.format(name=one["name"])
         if owed.get("errand"):
             question += "\n" + standing.RECORDS.format(name=one["name"], **one["data"]["errand"])
         called = gm.split(models.ask(model, scene.system(), [*told, question], heat=0.2, shape=shape))[1]
         with world.saving():
             self._marks(party_id, scene.save([row for row in called if row[0] not in owed.get("settled", ())]))
             if tried:
-                self._marks(party_id, tried.after(scene, called, owed["stumbles"]))
+                self._marks(party_id, tried.after(scene, owed["stumbles"]))
             if owed.get("errand"):
                 self._marks(party_id, standing.after(scene, called, owed["stumbles"]))
             if owed.get("mercy"):
@@ -424,7 +422,7 @@ class Table:
                 return fight.ORDER.format(name=one["name"])
             if "fight" in scene.party["data"] and "ring" not in one["data"]:
                 return fight.BREATH.format(name=one["name"], foe=self.world.thing(scene.party["data"]["fight"]["foe"])["name"])
-            return ((f"If what {one['name']} just tried can go wrong, answer with a CHECK line alone. Talk, looking and quiet work cannot: write the passage. " if kind == "you" and not rolls and not blows else "Write the passage now, with what the roll leads to. " if rolls else "Write the passage now. ")
+            return ((f"If what {one['name']} just tried can go wrong, answer with a CHECK line alone. Talk, looking and quiet work cannot: write the passage. " if may_fail and not rolls and not blows else "Write the passage now, with what the roll leads to. " if rolls else "Write the passage now. ")
                     + (tried.rule(scene, rolls) if tried else f"{beat['order']} {one['name']} is \"you\", and every sentence must be new." if beat else
                        f"130 words at most, in two or three paragraphs of full sentences. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
                     + (fight.RULE.format(name=one["name"]) if fights and not blows and "leap" not in beat else "")
@@ -442,6 +440,8 @@ class Table:
         if tried is realm and kind == "you":
             rolls.append(realm.meets(scene, self._judge(realm.JUDGE, realm.asked(scene, text), realm.SHAPE)))
             self._show(party_id, rolls=list(rolls))
+        may_fail = kind == "you" and (tried is not trial or trial.answered(scene, text, self._judge))
+
         def sound(passage: str) -> str:
             return roots.right(one, self.world.notes(one["id"], "fact", 8), passage, self._judge)
 
@@ -450,7 +450,7 @@ class Table:
             last = order() + others + gm.PLAINLY * (kind != "ask")
             asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + last
             talk = [*talk, f"({rolls[0]['text']})\n\n{last}"] if talk else [asked]  # it has to see its own CHECK answered, or it wants to write it once more and loses the thread
-            shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.TOLD if kind != "you" or rolls or blows else gm.TOLD_OR_CHECK
+            shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.TOLD_OR_CHECK if may_fail and not rolls and not blows else gm.TOLD
             passage, called = gm.split(models.ask(model, scene.system(), talk, show, heat=0.3 if kind == "ask" else 0.6, shape=shape))
             if passage:
                 passage = sound(passage)

@@ -88,8 +88,8 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
-                                       (treasures.SEARCHES, "YES", "NO"), (treasures.USED, "Nine-Breath", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
+        for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+                                       (treasures.SEARCHES, "YES", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
                 return otherwise
@@ -335,7 +335,8 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     play.act(who, "The first step.", "TIME | 1 minute", kind="climb")
     assert play.act(who, "Yes.", kind="ask")["lines"][-1]["text"] == "Yes."  # a question outside the story brings no next event
     for number in range(trial.EVENTS):
-        seen = play.act(who, f"Outcome {number}.", f"Event {number}.", "TIME | 1 minute", text=f"Deed {number}.")
+        seen = play.act(who, *["WORD"] * (number % 2), f"Outcome {number}.", f"Event {number}.", "TIME | 1 minute", text=f"Deed {number}.")
+        assert ("answer with a CHECK" in play.asked[-3]) == (not number % 2)  # there is nothing to roll for in a word given
     assert seen["lines"][-1]["text"] == f"Outcome {number}.\n\nEvent {number}."
     assert seen["you"]["trial"] == "weighing" and seen["place"]["name"] == "The Night Field"
     names = list(dao.aspects())[:3]
@@ -391,14 +392,17 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     assert not table.Table(tmp_path, Sheets(), 2).world.setting("signs")  # nobody was born there, so it begins anew when the game does
 
 
-def test_a_third_failed_roll_ends_the_trial_but_not_the_life(play, monkeypatch):
-    who = play.born()
+def test_a_third_failed_roll_or_turning_back_ends_the_trial_but_not_the_life(play, monkeypatch):
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 1)
-    play.act(who, "The first step.", "TIME | 1 minute", kind="climb")
-    for told in (["You slip.", "The next step."], ["You slip.", "The next step."], ["You fall."]):
-        seen = play.act(who, "CHECK | Athletics | 16 | the step", *told, "TIME | 1 minute")
-    assert "has failed it" in play.asked[-1] and (seen["you"]["trial"], seen["place"]["name"], seen["gate"]) == ("refused", "Foot of the Cloud Stair", False)
-    assert play.act(who, "Rain.", "TIME | 1 hour")["you"]["state"] == ""
+    slipped, fall = (["CHECK | Athletics | 16 | the step", *told, "TIME | 1 minute"] for told in (["You slip.", "The next step."], ["You fall."]))
+    for climb, hour in (([slipped, slipped, fall], 20), ([["DOWN", "You go down.", "TIME | 1 minute"]], 14)):
+        who = play.born()
+        play.act(who, "The first step.", "TIME | 1 minute", kind="climb")
+        for told in climb:
+            seen = play.act(who, *told)
+        assert "has failed it" in play.asked[-1] and (seen["you"]["trial"], seen["place"]["name"], seen["gate"]) == ("refused", "Foot of the Cloud Stair", False)
+        assert play.game.world.now % 1440 == hour * 60  # as far as they came, so late it is
+        assert play.act(who, "Rain.", "TIME | 1 hour")["you"]["state"] == ""
 
 
 def test_a_dao_offers_a_choice_calls_its_shadow_and_changes_after_a_night(play):
@@ -781,8 +785,15 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
             world.learns([who["player"]], treasures.lay(world, treasures.made({"kind": "consumable", "item_name": name}, left), who["player"], "empire"))
     seen = play.act(who, "Nine-Breath Recovery Pill", "The pill burns away. Old Hu tucks the talisman into his belt.", "TIME | 1 minute\nHEAL | you | 1d1 | the pill\nGONE | recovery pill | swallowed\nPERSON | Old Hu | a porter, sixty | | here\nITEM | Firebolt Talisman | | Old Hu",
                     "now in his belt | Hu", text="I swallow one of the pills and give Old Hu the talisman.")
-    assert has(seen) == ["Nine-Breath Recovery Pill (2 left)"] and "It gives back" in play.asked[-2] and seen["you"]["hurt"] <= 1  # the game counts both, and once
-    assert len(has(swallow())) == 1 and not has(swallow())
+    assert has(seen) == ["Nine-Breath Recovery Pill (2 left)"] and f"It gives {seen['you']['name']} back" in play.asked[-2] and seen["you"]["hurt"] <= 1  # the game counts both, and once
+    assert len(has(swallow())) == 1
+    friend = world.thing(play.born("She looks up.", "TIME | 1 minute", party=who["party"])["player"])
+    with world.saving():
+        world.change(friend["id"], data={**friend["data"], "hurt": 9, "dying": {"good": 0, "bad": 2}})
+        world.learns([who["player"]], treasures.lay(world, treasures.made({"kind": "consumable", "item_name": "Minor Qi-Returning Pill"}, 1), who["player"], "empire"))
+    assert len(has(play.act(who, f"{pill['name']} | {friend['name']}", "She swallows.", "TIME | 1 minute", text="I put the last pill on her tongue."))) == 1
+    assert not has(play.act(who, "Minor Qi-Returning Pill | Old Hu", "He swallows.", "TIME | 1 minute", text="I give Old Hu the other pill."))  # he has no Qi that the game counts
+    assert "dying" not in world.thing(friend["id"])["data"]  # it works on whoever gets it
     wonder, blade, curio = seen["standing"]["shelf"][1:]
     seen = play.act(who, "It is cold, for nine merit.", "TIME | 1 minute", text=f"I pay for the {blade['name']}.")
     assert blade["cost"] == {"text": "50 merit", "can": True} and curio["cost"]["text"] == "1 merit" and seen["standing"]["merit"] == 10

@@ -42,7 +42,7 @@ PARTS = (
 RIVAL = " {rival} has come for it as well, by another way, and they {act}."
 FIND = " In the middle of it something comes to light that nobody has written down yet, and {mate} sees it too. Show it up close and call it by its name: {what}"
 THEN = "Now the end of it, 60 words at most: {end}."
-BACK = "Now the end of it, 80 words at most. It is {when}, and {name} and {mate} are back from {place}. Say in two sentences how it came out there, and for whom; no more money changes hands there. Then {end}."
+BACK = "Now the end of it, 80 words at most. It is {when}, and {name} and {mate} are {back} {place}. Say in two sentences how it came out there, and for whom; no more money changes hands there. Then {end}."
 SCHOOL = " From now on they belong to a school, {name}: {about} Show who or what brought them to it. {comes}"
 TAKES = """You read what a player says their character does and answer one question: which of these things does the character take on, buy or do by it? NOTHING if they only ask about it, look at it, think about it, steal it, or do something else.
 
@@ -190,7 +190,7 @@ def then(scene, rolls: list[dict]) -> tuple[str, str]:
     if "pay" not in kind:
         return THEN.format(end=end), ""
     when = clock_label(max(scene.world.now, on["until"]))
-    return BACK.format(when=when, name=name, mate=scene.world.thing(on["mate"])["name"], place=errand["place"], end=end), f"◇ {when}, {kind['at']}"
+    return BACK.format(when=when, name=name, mate=scene.world.thing(on["mate"])["name"], back="done at" if errand["place"] == kind["at"] else "back from", place=errand["place"], end=end), f"◇ {when}, {kind['at']}"
 
 
 def _worth(kind: dict, errand: dict) -> str:
