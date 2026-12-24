@@ -52,6 +52,18 @@ export function doorMarkerAboveRoof(data) {
   return Boolean(data?.object && data.kind === "door" && data.interaction === "simple_door" && !data.hidden);
 }
 
+// The squares a thing larger than one square lies on, width east and height south from its corner, as its token says it;
+// nothing for a thing of one square.
+export function objectSpan(object) {
+  if (!object.width_cells) return {};
+  const [size, height] = object.rotation === 90 ? [object.length_cells, object.width_cells] : [object.width_cells, object.length_cells];
+  return {size, height, natural: true};   // the picture keeps its own size: its squares were chosen to fit it
+}
+export function objectOn(object, x, y) {
+  const {size = 1, height = 1} = objectSpan(object);
+  return x >= object.x && y >= object.y && x < object.x + size && y < object.y + height;
+}
+
 // `mapSeed` (the map's look seed) seeds the layout of squares that several objects share (object-arrange.js); a lone object is unchanged.
 export function tableObjectTokens(objects, targetIds, blockedCells, seen, width, mapSeed = "", perceived = null) {
   const layouts = arrangeObjects(objects, mapSeed);
@@ -59,7 +71,7 @@ export function tableObjectTokens(objects, targetIds, blockedCells, seen, width,
     const facing = objectFacing(object, blockedCells);
     const rotation = object.mount_axis ? openingRotation(object) : object.rotation;
     return {
-      id: object.id, x: object.x, y: object.y, name: object.name, kind: object.kind,
+      id: object.id, x: object.x, y: object.y, ...objectSpan(object), name: object.name, kind: object.kind,
       open: object.open, state: object.state, rotation,
       // The table row's door state drives the picture and badge and the hover text.
       interaction: object.interaction, door_locked: object.door_locked, door_jammed: object.door_jammed,

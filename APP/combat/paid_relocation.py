@@ -524,8 +524,8 @@ def landings(engine: Any, actor: Any, feet: int, *, where: Any = None, action: A
             continue
         if include_altitude and not can_occupy(engine, actor, cell):
             continue
-        if not include_altitude and cell.z and not can_stand(engine, actor, cell):
-            continue  # a raised landing needs a solid top; free air is never a landing
+        if not include_altitude and not can_stand(engine, actor, cell):
+            continue  # a landing needs ground or a solid top; free air is never a landing
         if landing_allowed(engine, actor, cell, feet, where=where, action=action, viewer=viewer,
                            requires_sight=requires_sight, volume_checked=True, anchors_checked=True):
             out.append(cell)

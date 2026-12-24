@@ -509,27 +509,7 @@
    "height_ft": 20
   },
   {
-   "id": "prop-6",
-   "shape": "circle",
-   "points": [
-    [
-     33.35,
-     5.2
-    ],
-    [
-     33.873,
-     5.2
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 7
-  },
-  {
-   "id": "prop-11",
+   "id": "prop-10",
    "shape": "circle",
    "points": [
     [
@@ -549,7 +529,7 @@
    "height_ft": 7
   },
   {
-   "id": "prop-23",
+   "id": "prop-22",
    "shape": "circle",
    "points": [
     [
@@ -569,7 +549,7 @@
    "height_ft": 7
   },
   {
-   "id": "prop-26",
+   "id": "prop-25",
    "shape": "circle",
    "points": [
     [
@@ -579,46 +559,6 @@
     [
      8.63,
      3.79
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
-  },
-  {
-   "id": "prop-35",
-   "shape": "circle",
-   "points": [
-    [
-     33.69,
-     21.82
-    ],
-    [
-     35.71,
-     21.82
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
-  },
-  {
-   "id": "prop-36",
-   "shape": "circle",
-   "points": [
-    [
-     37.67,
-     20.31
-    ],
-    [
-     39.71,
-     20.31
     ]
    ],
    "filled": true,
@@ -1153,14 +1093,6 @@
    "variant": 8
   },
   {
-   "id": "folding_screen",
-   "x": 33.35,
-   "y": 5.2,
-   "rot": 0,
-   "scale": 0.95,
-   "variant": 6
-  },
-  {
    "id": "vase",
    "x": 37.8,
    "y": 8.8,
@@ -1385,36 +1317,12 @@
    "variant": 6
   },
   {
-   "id": "tent",
-   "x": 33.69,
-   "y": 21.82,
-   "rot": 202,
-   "scale": 1.01,
-   "variant": 1
-  },
-  {
-   "id": "tent",
-   "x": 37.67,
-   "y": 20.31,
-   "rot": 105,
-   "scale": 1.02,
-   "variant": 6
-  },
-  {
    "id": "wolf_pelt",
    "x": 35.87,
    "y": 22.46,
    "rot": 92,
    "scale": 0.86,
    "variant": 5
-  },
-  {
-   "id": "crate",
-   "x": 34.13,
-   "y": 18.84,
-   "rot": 88,
-   "scale": 1.05,
-   "variant": 6
   },
   {
    "id": "sacks",
@@ -1471,14 +1379,6 @@
    "rot": 334,
    "scale": 0.95,
    "variant": 4
-  },
-  {
-   "id": "crate",
-   "x": 33.71,
-   "y": 3.16,
-   "rot": 287,
-   "scale": 1.06,
-   "variant": 6
   },
   {
    "id": "fish_basket",
@@ -1569,22 +1469,6 @@
    "variant": 5
   },
   {
-   "id": "crate",
-   "x": 10.07,
-   "y": 24.62,
-   "rot": 157,
-   "scale": 0.96,
-   "variant": 1
-  },
-  {
-   "id": "barrel",
-   "x": 12.78,
-   "y": 26.65,
-   "rot": 258,
-   "scale": 0.92,
-   "variant": 5
-  },
-  {
    "id": "cushion",
    "x": 14.02,
    "y": 26.39,
@@ -1599,22 +1483,6 @@
    "rot": 25,
    "scale": 0.88,
    "variant": 3
-  },
-  {
-   "id": "barrel",
-   "x": 11.03,
-   "y": 28.52,
-   "rot": 218,
-   "scale": 0.95,
-   "variant": 2
-  },
-  {
-   "id": "barrel",
-   "x": 12.82,
-   "y": 27.18,
-   "rot": 269,
-   "scale": 0.89,
-   "variant": 4
   },
   {
    "id": "stone_lantern",
@@ -3953,43 +3821,6 @@
     [
      11,
      24
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     12,
-     26
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     10,
-     28
-    ],
-    [
-     11,
-     28
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     12,
-     27
     ]
    ],
    "from_props": true,
@@ -12305,6 +12136,112 @@
    "door_jammed": 0,
    "occluder": "cell",
    "sight_class": "door"
+  },
+  {
+   "id": 3,
+   "kind": "crate",
+   "x": 34,
+   "y": 18,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 4,
+   "kind": "army_tent",
+   "x": 36,
+   "y": 19,
+   "rotation": 90,
+   "height_ft": 8,
+   "blocks": true,
+   "width_cells": 3,
+   "length_cells": 3,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 5,
+   "kind": "army_tent",
+   "x": 32,
+   "y": 20,
+   "rotation": 0,
+   "height_ft": 8,
+   "blocks": true,
+   "width_cells": 3,
+   "length_cells": 3,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 6,
+   "kind": "folding_screen",
+   "x": 33,
+   "y": 5,
+   "rotation": 0,
+   "height_ft": 6,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 7,
+   "kind": "crate",
+   "x": 10,
+   "y": 24,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 8,
+   "kind": "crate",
+   "x": 33,
+   "y": 3,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 9,
+   "kind": "barrel",
+   "x": 12,
+   "y": 26,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 10,
+   "kind": "barrel",
+   "x": 12,
+   "y": 27,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 11,
+   "kind": "barrel",
+   "x": 11,
+   "y": 28,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
   }
  ],
  "cells": {
@@ -12763,18 +12700,6 @@
    ],
    [
     32,
-    20
-   ],
-   [
-    32,
-    21
-   ],
-   [
-    32,
-    22
-   ],
-   [
-    32,
     24
    ],
    [
@@ -12787,27 +12712,7 @@
    ],
    [
     33,
-    5
-   ],
-   [
-    33,
     9
-   ],
-   [
-    33,
-    20
-   ],
-   [
-    33,
-    21
-   ],
-   [
-    33,
-    22
-   ],
-   [
-    33,
-    23
    ],
    [
     33,
@@ -12822,22 +12727,6 @@
     4
    ],
    [
-    34,
-    20
-   ],
-   [
-    34,
-    21
-   ],
-   [
-    34,
-    22
-   ],
-   [
-    34,
-    23
-   ],
-   [
     35,
     4
    ],
@@ -12848,14 +12737,6 @@
    [
     35,
     9
-   ],
-   [
-    35,
-    21
-   ],
-   [
-    35,
-    22
    ],
    [
     35,
@@ -12875,18 +12756,6 @@
    ],
    [
     36,
-    19
-   ],
-   [
-    36,
-    20
-   ],
-   [
-    36,
-    21
-   ],
-   [
-    36,
     26
    ],
    [
@@ -12900,22 +12769,6 @@
    [
     37,
     9
-   ],
-   [
-    37,
-    18
-   ],
-   [
-    37,
-    19
-   ],
-   [
-    37,
-    20
-   ],
-   [
-    37,
-    21
    ],
    [
     37,
@@ -12946,36 +12799,12 @@
     9
    ],
    [
-    38,
-    18
-   ],
-   [
-    38,
-    19
-   ],
-   [
-    38,
-    20
-   ],
-   [
-    38,
-    21
-   ],
-   [
     39,
     1
    ],
    [
     39,
     8
-   ],
-   [
-    39,
-    19
-   ],
-   [
-    39,
-    20
    ],
    [
     39,

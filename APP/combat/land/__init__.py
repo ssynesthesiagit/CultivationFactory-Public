@@ -11,11 +11,13 @@ import random
 
 from ..tabletop import _slug
 from .check import mend
-from . import built, nature
+from . import built, nature, works
 from .plan import ask, dice
 from .site import DATA, Site
+from .smash import smashable
 
-LAYOUTS = {name: getattr(kind, name) for kind, names in ((nature, "wild rock cave isles"), (built, "town compound rooms deck hall fortress camp")) for name in names.split()}
+LAYOUTS = {name: getattr(kind, name) for kind, names in ((nature, "wild rock cave isles"), (built, "town compound rooms deck hall fortress camp"),
+                                                               (works, "tiers stage canals aisles ledges floors")) for name in names.split()}
 
 
 def make_map(wish: str | dict, seed: int) -> dict:
@@ -41,4 +43,5 @@ def build(plan: dict, seed: int) -> tuple[dict, dict, list[str]]:
         "ambient": {"time_of_day": "underground" if dark else plan["time"] if plan["time"] != "underground" else "night"},
         "lights": site.lights if indoors or plan["time"] in ("dusk", "night") else [],
     }
-    return mend(doc, site.starts, rng, place)
+    doc, report, wrong = mend(doc, site.starts, rng, place)
+    return smashable(doc, site.starts), report, wrong

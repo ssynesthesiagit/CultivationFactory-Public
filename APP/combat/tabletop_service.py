@@ -1222,11 +1222,18 @@ class TabletopService:
             return []
         from . import object_rules
 
+        def placement(component):
+            return {key: component[key] for key in ("rotation", "mount_axis", "mount_line", "nudge", "width_cells", "length_cells") if key in component}
+
         rows = []
         for obj in sorted((*engine.state.objects.values(), *engine.state.map_images.values()), key=lambda row: row.object_id):
-            if obj.destroyed:
-                continue
             component = obj.component or {}
+            if obj.destroyed:
+                if obj.object_id.startswith("object:map."):   # what stood on the map lies there broken
+                    rows.append({"id": obj.object_id, "x": obj.position.x, "y": obj.position.y, "name": object_rules.label(obj), "kind": obj.object_kind,
+                                 "altitude_ft": obj.position.z * 5, "height_ft": 0, "hp": 0, "max_hp": obj.maximum_hp, "ac": obj.ac, "blocks": False,
+                                 "detail": "Broken", "footprint": "tiny", **object_rules.sight(obj.object_kind), **placement(component)})
+                continue
             # General opt-in for nonphysical map markers: retain native object
             # geometry/perception, without inventing damageable-object stats or
             # publishing private source/condition provenance to observers.
@@ -1243,7 +1250,7 @@ class TabletopService:
                      ("immune to " + ", ".join(sorted(kind.lower() for kind in obj.damage_immunities))) if obj.damage_immunities else None,
                      ("vulnerable to " + ", ".join(sorted(kind.lower() for kind in component["vulnerable"]))) if component.get("vulnerable") else None,
                      (("blocks movement and sight while closed" if component.get('interaction') == 'simple_door'
-                       else "fills its square until destroyed") if component.get("blocks") else None)]
+                       else "fills its square until destroyed") if component.get("blocks") else "half cover until destroyed" if component.get("cover") else None)]
             rows.append({"id": obj.object_id, "x": obj.position.x, "y": obj.position.y, "name": object_rules.label(obj), "kind": obj.object_kind,
                          "altitude_ft": obj.position.z * 5, "height_ft": obj.height_ft,
                          "hp": obj.current_hp, "max_hp": obj.maximum_hp, "ac": obj.ac, "blocks": bool(component.get("blocks")),
@@ -1251,7 +1258,7 @@ class TabletopService:
                          # The same resolved sight shape the fight's wall zone uses (combat/object_rules.py sight);
                          # the board reads it instead of guessing a kind from the object's name.
                          **object_rules.sight(obj.object_kind)})
-            rows[-1].update({key: component[key] for key in ('rotation', 'mount_axis', 'mount_line', 'nudge') if key in component})
+            rows[-1].update(placement(component))
             # How much of its square it covers, so the table can lay out objects sharing one (static/tabletop/object-arrange.js).
             rows[-1]["footprint"] = object_rules.footprint({"kind": obj.object_kind, "size": component.get("size"),
                                                             "mount_axis": component.get("mount_axis")})

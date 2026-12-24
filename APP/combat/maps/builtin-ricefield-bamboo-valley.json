@@ -264,7 +264,7 @@
    "height_ft": 10
   },
   {
-   "id": "prop-72",
+   "id": "prop-71",
    "shape": "circle",
    "points": [
     [
@@ -284,7 +284,7 @@
    "height_ft": 7
   },
   {
-   "id": "prop-87",
+   "id": "prop-86",
    "shape": "circle",
    "points": [
     [
@@ -304,7 +304,7 @@
    "height_ft": 7
   },
   {
-   "id": "prop-90",
+   "id": "prop-89",
    "shape": "circle",
    "points": [
     [
@@ -324,47 +324,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-92",
-   "shape": "circle",
-   "points": [
-    [
-     11.17,
-     0.17
-    ],
-    [
-     11.89,
-     0.17
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 7
-  },
-  {
-   "id": "prop-105",
-   "shape": "circle",
-   "points": [
-    [
-     26.35,
-     19.8
-    ],
-    [
-     26.873,
-     19.8
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 7
-  },
-  {
-   "id": "prop-107",
+   "id": "prop-104",
    "shape": "circle",
    "points": [
     [
@@ -384,7 +344,7 @@
    "height_ft": 7
   },
   {
-   "id": "prop-110",
+   "id": "prop-107",
    "shape": "circle",
    "points": [
     [
@@ -1114,14 +1074,6 @@
    "variant": 3
   },
   {
-   "id": "table",
-   "x": 28.92,
-   "y": 3.5,
-   "rot": 90,
-   "scale": 1.0,
-   "variant": 6
-  },
-  {
    "id": "stool",
    "x": 30.02,
    "y": 3.5,
@@ -1346,14 +1298,6 @@
    "variant": 4
   },
   {
-   "id": "crate_stack",
-   "x": 11.17,
-   "y": 0.17,
-   "rot": 356,
-   "scale": 0.9,
-   "variant": 1
-  },
-  {
    "id": "wheelbarrow",
    "x": 9.68,
    "y": 0.12,
@@ -1450,14 +1394,6 @@
    "variant": 6
   },
   {
-   "id": "folding_screen",
-   "x": 26.35,
-   "y": 19.8,
-   "rot": 0,
-   "scale": 0.95,
-   "variant": 7
-  },
-  {
    "id": "bed",
    "x": 26.23,
    "y": 16.63,
@@ -1528,14 +1464,6 @@
    "rot": 353,
    "scale": 0.9,
    "variant": 6
-  },
-  {
-   "id": "cart",
-   "x": 32.75,
-   "y": 12.35,
-   "rot": 188,
-   "scale": 0.9,
-   "variant": 4
   },
   {
    "id": "washing_line",
@@ -6501,37 +6429,6 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     28,
-     2
-    ],
-    [
-     28,
-     3
-    ],
-    [
-     28,
-     4
-    ],
-    [
-     29,
-     2
-    ],
-    [
-     29,
-     3
-    ],
-    [
-     29,
-     4
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
      26,
      5
     ]
@@ -6634,17 +6531,6 @@
    ],
    "from_props": true,
    "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     32,
-     12
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
   },
   {
    "type": "SIMPLE_COVER",
@@ -15213,6 +15099,58 @@
    "door_jammed": 0,
    "occluder": "cell",
    "sight_class": "door"
+  },
+  {
+   "id": 4,
+   "kind": "folding_screen",
+   "x": 26,
+   "y": 19,
+   "rotation": 0,
+   "height_ft": 6,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 5,
+   "kind": "cart",
+   "x": 32,
+   "y": 12,
+   "rotation": 0,
+   "height_ft": 5,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 6,
+   "kind": "dining_table",
+   "x": 28,
+   "y": 2,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 7,
+   "kind": "crate_stack",
+   "x": 10,
+   "y": 0,
+   "rotation": 0,
+   "height_ft": 7,
+   "blocks": true,
+   "width_cells": 2,
+   "length_cells": 1,
+   "occluder": "centerline",
+   "sight_class": "object"
   }
  ],
  "cells": {
@@ -15284,10 +15222,6 @@
    [
     10,
     1
-   ],
-   [
-    11,
-    0
    ],
    [
     11,
@@ -15436,10 +15370,6 @@
    [
     26,
     14
-   ],
-   [
-    26,
-    19
    ],
    [
     26,

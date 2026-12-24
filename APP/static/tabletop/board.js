@@ -30,7 +30,7 @@ const HIGH_FT = 15;        // from here on a creature is above the trees
 export function ruleTerrainEntriesAt(rows, x, y) {
   const found = [];
   for (const row of rows || []) {
-    if (!row || !Array.isArray(row.cells) || !["SIMPLE_COVER", "QI_HAZARD", "DIFFICULT"].includes(row.type)) continue;
+    if (!row || !Array.isArray(row.cells) || !["SIMPLE_COVER", "QI_HAZARD", "DIFFICULT", "DROP"].includes(row.type)) continue;
     if (row.cells.some(cell => (Array.isArray(cell) ? cell[0] : cell.x) === x && (Array.isArray(cell) ? cell[1] : cell.y) === y)) {
       if (!found.some(entry => entry.type === row.type)) found.push({type: row.type});
     }
@@ -225,7 +225,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       if (!ruleTerrainAt.has(key)) ruleTerrainAt.set(key, ruleTerrainEntriesAt(rows, x, y));
     }
     if (!rulesOverlay) return;
-    for (const [key, entries] of ruleTerrainAt) for (const {type} of entries) tint([key.split(",").map(Number)], `tt-cell-${{SIMPLE_COVER: "cover", QI_HAZARD: "hazard", DIFFICULT: "difficult"}[type]}`);
+    for (const [key, entries] of ruleTerrainAt) for (const {type} of entries) tint([key.split(",").map(Number)], `tt-cell-${{SIMPLE_COVER: "cover", QI_HAZARD: "hazard", DIFFICULT: "difficult", DROP: "drop"}[type]}`);
     tint(cells.blocked, "tt-cell-blocked");
     tint(cells.sight, "tt-cell-sight");
   }
@@ -298,7 +298,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   const groundStyles = new Map();   // "x,y" -> the floor style painted on that square
   // sight: squares that stop line of sight but can still be walked through (a screen / a sight-only
   // wall). Kept apart from blocked, which cannot be entered at all, so the card can say the difference.
-  const groundCells = {cover: new Set(), hazard: new Set(), difficult: new Set(), blocked: new Set(), sight: new Set()};
+  const groundCells = {cover: new Set(), hazard: new Set(), difficult: new Set(), blocked: new Set(), sight: new Set(), drop: new Set()};
   const groundTrunks = new Set();   // tree trunks: blocked, but read as a tree rather than a wall
   let groundCenterlines = new Set();  // bound geometry, empty for predecessor whole-cell fights
   const groundCellKey = cell => {
@@ -312,6 +312,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     for (const kind of ["cover", "hazard", "difficult", "blocked", "sight"]) {
       groundCells[kind] = new Set((map.cells?.[kind] || []).map(groundCellKey).filter(Boolean));
     }
+    groundCells.drop = new Set((map.ruleTerrain || []).filter(row => row.type === "DROP").flatMap(row => row.cells).map(groundCellKey));
     groundTrunks.clear();
     for (const tree of map.trees || []) for (const [x, y] of treeCells(tree)) groundTrunks.add(`${x},${y}`);
   }
@@ -331,10 +332,20 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     }
     return names;
   }
+  // What is laid over the ground there: a bridge, a raft, a hanging walkway.
+  function bridgeAt({x, y}) {
+    for (const row of map.props || []) {
+      const look = scene.catalog?.byName.get(row.id), a = row.rot * Math.PI / 180, dx = x + .5 - row.x, dy = y + .5 - row.y;
+      if (look?.kind === "bridge" && Math.abs(dx * Math.cos(a) + dy * Math.sin(a)) <= look.w * row.scale / 2
+        && Math.abs(dy * Math.cos(a) - dx * Math.sin(a)) <= look.h * row.scale / 2) return look.label;
+    }
+    return null;
+  }
   function groundTooltip(cell) {
     if (!cell) return null;
     const key = `${cell.x},${cell.y}`;
     return groundCard(cell, {
+      bridge: groundCells.drop.has(key) ? null : bridgeAt(cell),
       style: groundStyles.get(key) || (map.background && !map.background.url ? map.background.style : null),
       terrain: groundTerrains(key)[0] || null,
       tree: groundTrunks.has(key),
@@ -343,6 +354,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       cover: groundCells.cover.has(key),
       blocked: groundCells.blocked.has(key),
       sight: groundCells.sight.has(key),
+      drop: groundCells.drop.has(key),
       centerline: groundCenterlines.has(key),
       catalog: map.ground,
     });

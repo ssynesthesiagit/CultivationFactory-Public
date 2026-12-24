@@ -422,6 +422,14 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
     offsets = tuple((x, y, 0) for x in (-1, 0, 1) for y in (-1, 0, 1) if x or y) + ((0, 0, -1), (0, 0, 1))
     if virtual:
         offsets = tuple((x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z)
+    foot = engine.grid.square_size_ft
+    reach = len({x for x, y in engine._actor_cells(actor, actor.position)})
+    boxes = [(min(x for x, y in roof.cells) - reach, max(x for x, y in roof.cells) + reach,
+              min(y for x, y in roof.cells) - reach, max(y for x, y in roof.cells) + reach)
+             for roof in surfaces(engine, actor) if roof.cells]
+
+    def squares_to_a_face(x, y):
+        return min(max(left - x, x - right, top - y, y - bottom, 0) for left, right, top, bottom in boxes)
     edge_cache = {}
     def position(cell):
         key = cell[:3]
@@ -437,6 +445,8 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
             xyz = (cell[0] + dx, cell[1] + dy, cell[2] + dz)
             if not (0 <= xyz[0] < engine.grid.width and 0 <= xyz[1] < engine.grid.height and 0 <= xyz[2] <= ceiling):
                 continue
+            if not cell[3] and not virtual and spent + foot * (1 + squares_to_a_face(*xyz[:2])) > allowance:
+                continue  # still on the ground, and from there no wall is in reach
             b = position(xyz)
             mode = flight.edge_mode(engine, actor, a, b, 'climb')
             nxt = (*xyz, cell[3] or mode == 'climb')

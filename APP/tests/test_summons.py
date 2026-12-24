@@ -5,7 +5,7 @@ action, otherwise it Dodges and its turn passes by itself (combat/summons.py, co
 
 from pathlib import Path
 
-from combat import summons, typed_executor, typed_reactions
+from combat import summons, typed_executor, typed_reactions, victory
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate4_engine import Gate4ControllerEngine
@@ -172,6 +172,17 @@ def test_a_destroyed_servant_leaves_and_the_fight_goes_on():
     assert servant.summon["status"] == "destroyed" and engine.state.terminal_result is None
     _turn_of(engine, OWNER)
     assert not any(c.source_definition_id.endswith(".command.death") for c in engine.legal_candidates())
+
+
+def test_a_side_lasts_as_long_as_its_servant_can_strike_and_not_for_a_candle():
+    engine = _engine(["tianxia.talent.death.corpse_servant_corpse_command",
+                      "tianxia.tradition.spirit.candlemaker.feature.wick_of_the_self"], corpse_servant=1)
+    servant, candle = (next(c for c in summons.owned_by(engine, OWNER) if c.display_name == name) for name in ("Corpse Servant", "Soul Candle"))
+    assert servant.active and candle.active
+    engine._defeat(engine.state.actors[OWNER], "test")
+    assert victory.decide(engine) is None
+    engine._defeat(servant, "test")
+    assert candle.active and victory.decide(engine)[1] == "team:b"
 
 
 def test_servants_are_immune_to_fear_and_the_lantern_is_not_armour():

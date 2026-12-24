@@ -32,13 +32,14 @@ def supported(engine, actor, position=None):
     """
 
     target = position or actor.position
+    if not target.z and not engine.grid.drops:
+        return True
     key = ('falling.supported', id(actor), point(target))
     return shared_query(engine, key, lambda: _supported(engine, actor, target), refs=(actor,))
 
 
 def _supported(engine, actor, position):
-    position = position or actor.position
-    if position.z == 0:
+    if position.z == 0 and not engine.grid.drop_at(position, engine._footprint(actor)):
         return True
     from .roof_movement import on_walkway
     if on_walkway(engine, position):
@@ -63,7 +64,7 @@ def can_stand(engine, actor, position):
     volume is not yet a standing place. ``required`` is the separate question
     of whether a creature is falling right now.
     """
-    if not position.z or supported(engine, actor, position):
+    if supported(engine, actor, position):
         return True
     if remains_aloft(engine, actor):
         return True
@@ -74,7 +75,7 @@ def can_stand(engine, actor, position):
 def required(engine, actor):
     if not engine._on_battlefield(actor):
         return False
-    if not actor.position.z or supported(engine, actor):
+    if supported(engine, actor):
         return False
     if actor.entity_id in getattr(engine, "_deliberate_falls", ()):
         return True
@@ -113,7 +114,7 @@ def can_occupy(engine, actor, position):
     blocking condition does not fall in empty air, yet it still has no legal place
     to stop there. Subject displacement menus and forced routes use this predicate.
     """
-    if not position.z or supported(engine, actor, position):
+    if supported(engine, actor, position):
         return True
     capability = profile(engine, actor)
     if capability.hover or capability.suspended:
@@ -134,8 +135,15 @@ def _blocks_flight(actor):
 
 def plan_distance(engine, actor):
     """The distance this creature's pending fall would cover, in feet."""
-    ground = landing(engine, actor)
-    return (actor.position.z - ground.z) * 5 if ground is not None else actor.position.z * 5
+    return _depth(engine, actor, landing(engine, actor))
+
+
+def _depth(engine, actor, ground):
+    """Feet from here down to ``ground``. Over a drop one falls to its bottom too, and climbs out at the nearest edge."""
+    start = actor.position
+    if ground is not None and (ground.x, ground.y) == (start.x, start.y):
+        return (start.z - ground.z) * 5
+    return start.z * 5 + engine.grid.drop_at(start, engine._footprint(actor))
 
 
 def settings(actor):
@@ -226,11 +234,11 @@ def landing(engine, actor):
             # An occupied roof cannot be skipped to land in the room below it.
             # Keep the existing blocked-landing outcome until space is clear.
             return None
-    candidates = sorted((max(abs(x-start.x), abs(y-start.y)), x, y)
+    candidates = sorted((max(abs(x-start.x), abs(y-start.y)), (x-start.x)**2 + (y-start.y)**2, x, y)
                         for x in range(engine.grid.width) for y in range(engine.grid.height))
-    for _, x, y in candidates:
+    for *_, x, y in candidates:
         candidate = Position(x=x, y=y)
-        if engine.grid.volume_legal(candidate, footprint=engine._footprint(actor), occupied_cells=occupied):
+        if supported(engine, actor, candidate) and engine.grid.volume_legal(candidate, footprint=engine._footprint(actor), occupied_cells=occupied):
             return candidate
     return None
 
@@ -289,7 +297,8 @@ def _fall(engine, actor, cause, intent, dice=None):
     while True:
         previous = actor.position
         ground = landing(engine, actor)
-        segment = (previous.z - ground.z) * 5 if ground is not None else previous.z * 5
+        segment = _depth(engine, actor, ground)
+        over = engine.grid.drop_at(previous, engine._footprint(actor))
         if rate is not None:
             segment = min(segment, max(0, rate-spent-distance) // 5 * 5)
         if not segment:
@@ -354,7 +363,7 @@ def _fall(engine, actor, cause, intent, dice=None):
     landed = supported(engine, actor)
     if landed and prone and not engine._has_condition(actor, "condition:typed.prone"):
         engine._apply_condition(actor, "condition:typed.prone", SOURCE, actor.entity_id, expires_on=None)
-    suffix = f" It is still {destination.z*5} ft. above the ground." if not landed else ""
+    suffix = f" It is still {destination.z*5} ft. above the ground." if not landed else " It climbs out at the nearest edge." if over else ""
     engine._append_event("PASSIVE_TRIGGERED", SOURCE, actor_id=actor.entity_id,
         payload={"log": f"{actor.display_name} falls {distance} ft. and takes {taken} Bludgeoning damage.{suffix}",
                  "fall_distance_ft": distance, "damage_taken": taken})

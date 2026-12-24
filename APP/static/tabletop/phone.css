@@ -152,3 +152,6 @@ body[data-drawer="log"] #ttThinkingOpen, .tt-hint.is-waiting:not([hidden]) ~ #tt
   .tt-table .tt-aim { grid-area: 1 / 2; width: 330px; align-self: stretch; z-index: 8; max-height: none; border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tt-app :is(.tt-story, .tt-corner, #ttAim, .tt-dock-body, .tt-reaction) { animation: none; } }
+/* The map editor is a page for the computer. */
+.nm-acts .nm-edit { display: none; }
+.nm-acts .tt-primary { grid-column: 1 / -1; }

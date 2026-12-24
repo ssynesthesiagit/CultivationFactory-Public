@@ -103,7 +103,6 @@
    ],
    "filled": true,
    "blocks": "sight_and_movement",
-   "look": "rock_cliff",
    "sight_class": "wall",
    "occluder": "cell",
    "height_ft": 20
@@ -203,7 +202,6 @@
    ],
    "filled": true,
    "blocks": "sight_and_movement",
-   "look": "rock_cliff",
    "sight_class": "wall",
    "occluder": "cell",
    "height_ft": 10
@@ -295,7 +293,6 @@
    ],
    "filled": true,
    "blocks": "sight_and_movement",
-   "look": "rock_cliff",
    "sight_class": "wall",
    "occluder": "cell",
    "height_ft": 15
@@ -371,7 +368,6 @@
    ],
    "filled": true,
    "blocks": "sight_and_movement",
-   "look": "rock_cliff",
    "sight_class": "wall",
    "occluder": "cell",
    "height_ft": 20
@@ -1075,14 +1071,6 @@
    "variant": 1
   },
   {
-   "id": "barrel",
-   "x": 20.31,
-   "y": 1.67,
-   "rot": 285,
-   "scale": 0.97,
-   "variant": 8
-  },
-  {
    "id": "sacks",
    "x": 16.07,
    "y": 2.29,
@@ -1097,14 +1085,6 @@
    "rot": 358,
    "scale": 0.91,
    "variant": 8
-  },
-  {
-   "id": "barrel",
-   "x": 19.21,
-   "y": 0.44,
-   "rot": 68,
-   "scale": 0.9,
-   "variant": 1
   },
   {
    "id": "crate",
@@ -3149,17 +3129,6 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     20,
-     1
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
      15,
      2
     ],
@@ -3177,17 +3146,6 @@
     [
      15,
      2
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     19,
-     0
     ]
    ],
    "from_props": true,
@@ -6708,7 +6666,32 @@
   "save_dc": 13,
   "pb": 2
  },
- "objects": [],
+ "objects": [
+  {
+   "id": 1,
+   "kind": "barrel",
+   "x": 20,
+   "y": 1,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 2,
+   "kind": "barrel",
+   "x": 19,
+   "y": 0,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  }
+ ],
  "cells": {
   "blocked": [
    [

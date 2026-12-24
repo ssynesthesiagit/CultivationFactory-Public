@@ -19,28 +19,7 @@
   "grid_opacity": 0.12,
   "run_ambient": false
  },
- "walls": [
-  {
-   "id": "prop-58",
-   "shape": "circle",
-   "points": [
-    [
-     42.41,
-     28.16
-    ],
-    [
-     43.242,
-     28.16
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
-  }
- ],
+ "walls": [],
  "trees": [
   {
    "x": 26,
@@ -775,22 +754,6 @@
    "variant": 6
   },
   {
-   "id": "barrel_stack",
-   "x": 48.61,
-   "y": 7.46,
-   "rot": 86,
-   "scale": 1.03,
-   "variant": 5
-  },
-  {
-   "id": "crate",
-   "x": 46.48,
-   "y": 8.73,
-   "rot": 102,
-   "scale": 0.85,
-   "variant": 5
-  },
-  {
    "id": "sacks",
    "x": 47.39,
    "y": 6.37,
@@ -813,38 +776,6 @@
    "rot": 257,
    "scale": 1.03,
    "variant": 8
-  },
-  {
-   "id": "crate",
-   "x": 48.24,
-   "y": 8.08,
-   "rot": 28,
-   "scale": 1.0,
-   "variant": 3
-  },
-  {
-   "id": "barrel",
-   "x": 48.44,
-   "y": 10.06,
-   "rot": 28,
-   "scale": 0.94,
-   "variant": 6
-  },
-  {
-   "id": "crate",
-   "x": 50.83,
-   "y": 8.36,
-   "rot": 143,
-   "scale": 0.95,
-   "variant": 7
-  },
-  {
-   "id": "crate",
-   "x": 49.65,
-   "y": 9.41,
-   "rot": 143,
-   "scale": 0.89,
-   "variant": 7
   },
   {
    "id": "fish_rack",
@@ -927,28 +858,12 @@
    "variant": 4
   },
   {
-   "id": "crate_stack",
-   "x": 42.41,
-   "y": 28.16,
-   "rot": 274,
-   "scale": 1.04,
-   "variant": 1
-  },
-  {
    "id": "crate",
    "x": 39.96,
    "y": 31.22,
    "rot": 289,
    "scale": 0.9,
    "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 40.58,
-   "y": 28.56,
-   "rot": 275,
-   "scale": 1.02,
-   "variant": 8
   },
   {
    "id": "crate",
@@ -965,22 +880,6 @@
    "rot": 104,
    "scale": 0.85,
    "variant": 6
-  },
-  {
-   "id": "barrel",
-   "x": 40.85,
-   "y": 27.95,
-   "rot": 33,
-   "scale": 1.05,
-   "variant": 2
-  },
-  {
-   "id": "barrel",
-   "x": 41.46,
-   "y": 29.96,
-   "rot": 225,
-   "scale": 0.86,
-   "variant": 5
   },
   {
    "id": "rope",
@@ -4730,17 +4629,6 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     48,
-     7
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
      47,
      6
     ]
@@ -4763,48 +4651,11 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     48,
-     10
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
      43,
      29
     ],
     [
      43,
-     30
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     40,
-     27
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     41,
-     29
-    ],
-    [
-     41,
      30
     ]
    ],
@@ -21335,7 +21186,126 @@
   "save_dc": 13,
   "pb": 2
  },
- "objects": [],
+ "objects": [
+  {
+   "id": 1,
+   "kind": "barrel",
+   "x": 48,
+   "y": 10,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 2,
+   "kind": "crate",
+   "x": 49,
+   "y": 9,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 3,
+   "kind": "crate",
+   "x": 46,
+   "y": 8,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 4,
+   "kind": "crate",
+   "x": 50,
+   "y": 8,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 5,
+   "kind": "barrel",
+   "x": 40,
+   "y": 27,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 6,
+   "kind": "crate",
+   "x": 48,
+   "y": 8,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 7,
+   "kind": "crate_stack",
+   "x": 42,
+   "y": 27,
+   "rotation": 90,
+   "height_ft": 7,
+   "blocks": true,
+   "width_cells": 2,
+   "length_cells": 1,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 8,
+   "kind": "crate",
+   "x": 40,
+   "y": 28,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 9,
+   "kind": "barrel_stack",
+   "x": 48,
+   "y": 6,
+   "rotation": 90,
+   "height_ft": 4,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 10,
+   "kind": "barrel",
+   "x": 41,
+   "y": 29,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  }
+ ],
  "cells": {
   "blocked": [
    [
@@ -21465,14 +21435,6 @@
    [
     40,
     4
-   ],
-   [
-    42,
-    27
-   ],
-   [
-    42,
-    28
    ],
    [
     42,

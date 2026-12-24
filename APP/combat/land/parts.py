@@ -120,7 +120,9 @@ def boards(s, line, width=2.3, floor=None):
         if p and s.near(*p, .8, WATER):
             run.append(p)
             continue
-        if len(run) > 1:
+        if len(run) > 1 and s.place.get("hanging"):
+            walkway(s, run[0], run[-1])
+        elif len(run) > 1:
             s.ground(floor or s.place["bridge"], area=ribbon(run, [width / 2] * len(run), [width / 2] * len(run)), bit=PAVED)
             for (x, y), (nx, ny) in ((run[0], normals(run)[0]), (run[-1], normals(run)[-1])):
                 for side in (-1, 1):
@@ -148,6 +150,17 @@ def planks(s, a, b, width, floor="deck", bit=PAVED):
     long = math.dist(a, b)
     x, y = -(b[1] - a[1]) / long * width / 2, (b[0] - a[0]) / long * width / 2
     s.ground(floor, area=[(a[0] + x, a[1] + y), (b[0] + x, b[1] + y), (b[0] - x, b[1] - y), (a[0] - x, a[1] - y)], bit=bit)
+
+
+def walkway(s, a, b):
+    """Boards on ropes from a to b, hanging over the drop."""
+    long = math.dist(a, b)
+    planks(s, a, b, 2.2, s.floor, LANE | PAVED)   # beneath the ropes the drop shows
+    wide = 2.3 / PROPS["rope_bridge"]["h"]
+    n = max(1, round(long / PROPS["rope_bridge"]["w"] / wide))
+    for i in range(n):
+        t = (i + .5) / n
+        s.put("rope_bridge", a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, rot=math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), scale=max(wide, long / n / PROPS["rope_bridge"]["w"] * 1.02), avoid=0, mark=PAVED)
 
 
 def road(s, line, width, floor, bit=PAVED):
@@ -263,14 +276,19 @@ def lamps(s, lines, every=6., name="stone_lantern", side=1.9):
                     gone = 0
 
 
-def hazards(s):
-    """The plan's dangerous ground: a few patches beside the ways, never across them."""
+def hazards(s, **near):
+    """The plan's dangerous ground: a few patches beside the ways, never across them; what lies in ruins burns first.
+    near: x, y, spread, where on the map they keep to."""
     if s.plan["hazard"] == "none":
         return
     row = DATA["hazards"][s.plan["hazard"]]
-    for _ in range(2 + s.w * s.h // 700):
+    ruins = [(x + .5, y + .5) for x, y in s.unroofed if "glow" in row]
+    for _ in range(2 + s.w * s.h // 700 + len(ruins)):
         for r in (s.rng.uniform(1.6, 2.6), 1.2):
-            spot = s.open_spot(r, bits=STANDING | WATER | LANE | START)
+            if ruins:
+                spot = ruins.pop()
+                break
+            spot = s.open_spot(r, **near)
             if spot:
                 break
         else:

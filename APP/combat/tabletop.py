@@ -98,7 +98,8 @@ MAX_POINTS = 2000
 TREE_LOOKS = tuple(name for name, row in PROPS.items() if row["kind"] in ("tree", "bamboo"))
 TERRAIN_LOOKS = (*PROPS, *GROUNDS)
 MAX_PROPS = 1500
-TERRAIN_TYPES = ("SIMPLE_COVER", "QI_HAZARD", "DIFFICULT", "WATER")
+TERRAIN_TYPES = ("SIMPLE_COVER", "QI_HAZARD", "DIFFICULT", "WATER", "DROP")
+DROP_FT = 30  # how far one falls where there is no ground (a gorge, the open air beside a floating isle)
 MAX_FEATURES = 120
 FEATURE_LINES = 16  # feature_coverage measures each square on this many horizontal lines
 MAX_OBJECTS = 200
@@ -547,6 +548,8 @@ def map_terrain_names() -> list[str]:
 
 def _objects(rows: Any, width: int, height: int) -> list[dict[str, Any]]:
     """[{"id", "kind", "x", "y", ...}]: a known kind, a square on the map, whole numbers only (a sealed arena allows no floats).
+    width_cells and length_cells are the squares it lies on, for things larger than one square. What stands low gives
+    half cover on its squares while it stands, as the same picture does among the props.
     The optional keys are the placement's own numbers (combat/object_rules.py stats): name, material, size, resilient, ac, hp,
     threshold, blocks, unattended, immune, vulnerable, resist, artifact, weight_lb.
     Weight (in whole pounds) is an optional nonnegative whole number and an invalid value stays absent; a present Source CL must be a nonnegative whole number or the map is refused.
@@ -643,10 +646,15 @@ def _objects(rows: Any, width: int, height: int) -> list[dict[str, Any]]:
                     "temporary_barrier", "formation_anchor", "world_scale"):
             if isinstance(value.get(key), bool):
                 row[key] = value[key]
+        for key in ("width_cells", "length_cells"):
+            if value.get(key):
+                row[key] = int(value[key])
         door = simple_door_state(value)
         if door is not None:
             row.update(door)
             row["blocks"] = not bool(door["door_open"])
+        if PROPS.get(kind, {}).get("sight") == "low" and not row.get("blocks", kinds[kind].get("blocks")):
+            row["cover"] = "half"
         for key, high in (("ac", 40), ("hp", 999), ("threshold", 999)):
             if value.get(key) not in (None, "", 0, "0"):
                 row[key] = _whole(value.get(key), 0, 1, high)
@@ -1123,6 +1131,8 @@ def to_battlefield(document: dict[str, Any]) -> dict[str, Any]:
                 # Painted difficult ground is mundane map terrain (combat/zones.py);
                 # Unimpeded Positioning's Focus waiver may ignore its price outside combat.
                 regions[-1]["nonmagical_difficult"] = 1
+            elif row["type"] == "DROP":
+                regions[-1]["height_ft"] = DROP_FT
             for key in ('material', 'sealed'):
                 if key in row:
                     regions[-1][key] = row[key]

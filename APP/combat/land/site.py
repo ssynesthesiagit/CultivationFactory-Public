@@ -10,9 +10,13 @@ from .shapes import Noise, away
 
 DATA = json.loads(Path(__file__).with_name("places.json").read_text(encoding="utf-8"))
 KINDS = {}   # a place of the window: the kinds of it there are, each a place of its own
+_on = lambda base, more: {**base, "say": "", **more, "usual": {**base["usual"], **more.get("usual", {})}}
 for _name, _place in list(DATA["places"].items()):
+    _place.setdefault("say", "")
+    if "like" in _place:   # what it does not say itself is as in that other place
+        _place = DATA["places"][_name] = _on(DATA["places"][_place["like"]], _place)
     for _kind, _more in _place.pop("kinds", {}).items():
-        DATA["places"][_kind] = {**_place, **_more, "usual": {**_place["usual"], **_more.get("usual", {})}}
+        DATA["places"][_kind] = _on(_place, _more)
         KINDS.setdefault(_name, []).append(_kind)
 FINE = 4   # quarter squares
 LANE, SOLID, WATER, PAVED, ROOM, CLIFF, DRESS, START = (1 << i for i in range(8))
@@ -24,7 +28,8 @@ class Site:
         self.plan, self.rng, self.place = plan, rng, place
         self.w, self.h = plan["size"] if isinstance(plan["size"], list) else DATA["sizes"][plan["size"]]
         self.noise, self.kinds = Noise(rng), {}
-        self.floor = self.pick(self.place["ground"])
+        self.floor = self.pick(self.place.get("below") or self.place["ground"])   # below: the sea or the drop the land stands in
+        self.under = "DROP" if self.place.get("drop") else "WATER"
         self.features, self.walls, self.objects, self.props, self.lights, self.lanes, self.materials = [], [], [], [], [], [], []
         self.unroofed, self.roofs, self.crossings, self.ponds, self.river = [], [], [], [], None
         self.fw, self.fh = self.w * FINE, self.h * FINE
@@ -95,8 +100,8 @@ class Site:
         if bit:
             self.mark_area(area, bit) if area else self.mark_line(path, width, bit)
 
-    def cliff(self, area, ft=20, look="rock_cliff"):
-        self.walls.append({"shape": "area", "points": [[round(max(0, min(self.w, x)), 2), round(max(0, min(self.h, y)), 2)] for x, y in area], "look": look, "height_ft": ft})
+    def cliff(self, area, ft=20, look=None):
+        self.walls.append({"shape": "area", "points": [[round(max(0, min(self.w, x)), 2), round(max(0, min(self.h, y)), 2)] for x, y in area], "look": look or self.place.get("rock", "rock_cliff"), "height_ft": ft})
         self.mark_area(area, CLIFF)
 
     def wall(self, points, look, ft=10):

@@ -197,7 +197,7 @@ Poly Haven, licence CC0 (free for any use):
 - wooden_table_02: https://polyhaven.com/a/wooden_table_02
 - worn_rock_natural_01: https://polyhaven.com/a/worn_rock_natural_01
 
-Our own models, made by APP/tools/scene/models.py and models_places.py (their surfaces come from the materials above):
+Our own models, made by APP/tools/scene/models.py and models_places.py (their surfaces come from the materials above), and the sea of clouds, drawn by clouds.py:
 
 - Alchemist's table
 - Alchemy furnace
@@ -295,12 +295,14 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Crab traps
 - Crater
 - Creepers
+- Cut stone blocks
 - Cypress
 - Dark pit
 - Date palm
 - Dock boards
 - Door
 - Dragon pillar
+- Dragon skull
 - Driftwood
 - Dry stone wall
 - Duelling platform
@@ -313,6 +315,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Fallen red banner
 - Fallen shields
 - Fallen statue
+- Fallen tent
 - Fallen warrior
 - Fire pit
 - Fire vent
@@ -336,6 +339,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Gold ore
 - Golden array plate
 - Golden bamboo
+- Golden coral
 - Golden ginkgo
 - Golden pavilion roof
 - Golden seated statue
@@ -354,9 +358,11 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Hammock
 - Hand cart
 - Hanging iron cage
+- Hanging walkway
 - Harbour crane
 - Hay bale
 - Haystack
+- Heap of boards
 - Heap of boulders
 - Heap of earth
 - Heap of skulls
@@ -439,6 +445,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Red brick wall
 - Red carpet
 - Red coffin
+- Red coral
 - Red lantern post
 - Red maple
 - Red palace wall
@@ -452,6 +459,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Rock ridge
 - Roofed gate pillar
 - Round carpet
+- Row of tea bushes
 - Rowboat
 - Rubble
 - Sand drift
@@ -473,6 +481,9 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Simple grave
 - Six-cornered pavilion roof
 - Skeleton
+- Skeleton of a ship
+- Smashed barrel
+- Smashed crate
 - Snowdrift
 - Snowman
 - Snowy cedar
@@ -488,6 +499,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Square shaft
 - Stack of barrels
 - Stack of crates
+- Stage curtain
 - Stalagmites
 - Standing torch
 - Statue plinth
@@ -514,11 +526,13 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Temple gong
 - Thorn canes
 - Three hay bales
+- Thunder spire
 - Training stakes
 - Tumbleweed
 - Turtle with stone tablet
 - Vat with lotus
 - Vegetable rows
+- Violet coral
 - Violet spirit tree
 - Wall with green tiles
 - War drum
@@ -527,6 +541,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Water lilies
 - Water trough
 - Water vat
+- Water wheel
 - Weapon rack
 - Weapon seller's stall
 - Weathered stone sage
@@ -546,6 +561,14 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Wooden man
 - Wooden steps
 - Workbench
+- Wrecked cloth stall
+- Wrecked fish stall
+- Wrecked fruit stall
+- Wrecked herb stall
+- Wrecked pottery stall
+- Wrecked spice stall
+- Wrecked weapon seller's stall
 - Writing desk
 - Yellow parasol
+- Young rice
 - Zither

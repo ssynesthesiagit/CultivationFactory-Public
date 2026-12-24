@@ -23,6 +23,7 @@ const TERRAIN = {water: "stream", mud: "mud", ice: "ice", frost: "thin_snow", sa
 export const BAKED = new Set(Object.keys(TERRAIN));
 const GROWN = {bamboo: ["bamboo", .62, .52], thorns: ["briar", .6, .8], vines: ["creeper", .6, .8], rubble: ["stones", .3, .8], grave: ["bones", .06, .7]};
 const PAVED = /^(stone|tile|wood)_floor$/;   // a floor someone laid, unlike a forest floor
+const MASS = {jade_marble: "jade_floor", log_wall: "bark_floor"};   // what a thick wall of that look is made of
 const HOUSE = {red_palace: "red_tiles", white_plaster: "grey_tiles", timber_lattice: "thatch", grey_brick: "grey_tiles", rammed_earth: "reed_thatch"};
 export const lightOf = map => { const time = map.ambient?.time_of_day; return ["dawn", "day", "dusk", "night", "underground"].includes(time) ? time : "day"; };
 
@@ -60,8 +61,8 @@ export function sceneMap(map, catalog, terrainZones = []) {
       else if (Math.min(w, h) > 1.5) { const cells = squares(x0, y0, x1, y1); masses.push({kind: "roof", look: HOUSE[look], cells, base: Math.min(ft / 5, 2.4), high: 1.6}); }
       else rects.push({look, x0, y0, x1, y1, ft, strip: true});
     } else if (piece.shape === "area") {   // an outline at the map's edge runs on beyond it
-      const out = (v, limit) => v <= 0 ? -3 : v >= limit ? limit + 3 : v, natural = look === "rock_cliff" || !stone && !wall.look;
-      masses.push({kind: natural ? "rock" : "built", look: natural ? rock : look === "jade_marble" ? "jade_floor" : "great_blocks", outline: p.map(([x, y]) => [out(x, width), out(y, height)]), high: Math.min(ft / 5, 3.2)});
+      const out = (v, limit) => v <= 0 ? -3 : v >= limit ? limit + 3 : v, natural = look === "rock_cliff" || !stone && !wall.look, wood = look === "log_wall";
+      masses.push({kind: natural || wood ? "rock" : "built", look: natural ? rock : MASS[look] || "great_blocks", outline: p.map(([x, y]) => [out(x, width), out(y, height)]), high: Math.min(ft / 5, 3.2)});
     } else for (let i = 1; i < p.length; i++) strips.push({look, from: p[i - 1], to: p[i]});
   }
   for (const r of rects) for (const c of squares(r.x0, r.y0, r.x1, r.y1)) taken.set(c.join(), r);
@@ -76,7 +77,7 @@ export function sceneMap(map, catalog, terrainZones = []) {
   // Cliff pieces that touch are one cliff.
   for (const list of joined(rocks.map(r => ({...r, cells: squares(r.x0, r.y0, r.x1, r.y1)})))) {
     const {look, ft} = list[0], natural = look === "rock_cliff" || (!list[0].look || look === "ruined_stone") && !stone;
-    masses.push({kind: natural ? "rock" : "built", look: natural ? rock : look === "jade_marble" ? "jade_floor" : "great_blocks", cells: list.flatMap(r => r.cells), high: Math.min(Math.max(...list.map(r => r.ft)) / 5, 3.2)});
+    masses.push({kind: natural ? "rock" : "built", look: natural ? rock : MASS[look] || "great_blocks", cells: list.flatMap(r => r.cells), high: Math.min(Math.max(...list.map(r => r.ft)) / 5, 3.2)});
   }
 
   for (const tree of map.trees || []) if (!tree.from_props) {
@@ -127,9 +128,9 @@ export function sceneMap(map, catalog, terrainZones = []) {
 
 // The prop that stands for a placed object, turned and sized for its own squares.
 export function thing(object, props) {
-  const p = props.get(object.destroyed ? "rubble" : object.kind) || props.get("crate"), long = Math.max(p.w, p.h), width = object.width || 1, height = object.height || 1;
+  const whole = props.get(object.kind) || props.get("crate"), p = object.destroyed ? props.get(whole.broken || "rubble") : whole, long = Math.max(p.w, p.h), width = object.width || 1, height = object.height || 1;
   const row = {look: p.id, x: object.x + width / 2 + (object.offsetX || 0), y: object.y + height / 2 + (object.offsetY || 0), rot: object.rotation || 0,
-    variant: Math.floor(random(object.x, object.y, 9) * 9), scale: Math.min(1.35, Math.max(width, height) * (/door|gate|window/.test(p.id) ? 1 : 1.12) / long) * (object.objectScale || 1)};
+    variant: Math.floor(random(object.x, object.y, 9) * 9), scale: object.natural ? 1 : Math.min(1.35, Math.max(width, height) * (/door|gate|window/.test(p.id) ? 1 : 1.12) / long) * (object.objectScale || 1)};
   if (object.open && /door|gate/.test(p.id)) {   // the leaf swings a quarter turn about its hinge
     const turn = row.rot * Math.PI / 180, half = long * row.scale / 2, c = Math.cos(turn), s = Math.sin(turn);
     row.x -= (c + s) * half; row.y += (c - s) * half; row.rot += 90;

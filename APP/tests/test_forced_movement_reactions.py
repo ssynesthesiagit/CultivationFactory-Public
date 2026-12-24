@@ -5,10 +5,11 @@ a condition (knocked Prone) can be answered by ally_condition_gained.
 
 from pathlib import Path
 
-from combat import typed_executor
+from combat import falling, flight, typed_executor
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_runtime_models import Position
+from combat.tabletop import normalize_map, to_battlefield
 
 from tests.generic_reactions_support import FOE, foe_bundle
 
@@ -26,10 +27,10 @@ SHEET = {
 }
 
 
-def _engine(rows: list[dict]) -> Gate2Engine:
+def _engine(rows: list[dict], **more) -> Gate2Engine:
     bundle = compile_character(SHEET, actor_id=REACTOR, typed_authority={"mechanics": {}})
     engine = Gate2Engine(ROOT, match_seed="PUSHED", typed_bundles=(bundle, foe_bundle(ALLY), foe_bundle()),
-                         roster_setup={"primary_actor_ids": [REACTOR, ALLY, FOE], "team_by_actor": {REACTOR: "team:a", ALLY: "team:a", FOE: "team:b"}})
+                         roster_setup={"primary_actor_ids": [REACTOR, ALLY, FOE], "team_by_actor": {REACTOR: "team:a", ALLY: "team:a", FOE: "team:b"}}, **more)
     engine.typed_reaction_rows[REACTOR] = rows
     engine.typed_actor_ids = {*engine.typed_actor_ids, ALLY}
     for actor_id, x, y in ((FOE, 4, 6), (REACTOR, 5, 6), (ALLY, 5, 7)):
@@ -83,3 +84,17 @@ def test_an_ally_about_to_be_knocked_prone_can_be_answered():
     assert engine.state.actors[REACTOR].reaction_available  # not the named condition
     typed_reactions.offer_condition_gained(engine, ally, engine.state.actors[FOE], "prone")
     assert not engine.state.actors[REACTOR].reaction_available and ally.temporary_hp == 4
+
+
+def test_over_a_gorge_one_falls_when_pushed_and_never_walks():
+    gorge = normalize_map({"display_name": "Gorge", "width_squares": 18, "height_squares": 12, "background": {"style": "grass"},
+                           "terrain": [{"type": "DROP", "cells": [[x, y] for x in range(6, 11) for y in range(12)]}]})
+    engine = _engine([], battlefield=to_battlefield(gorge))
+    me = engine.state.actors[REACTOR]
+    me.speed_ft = me.movement_remaining_ft = 120
+    assert max(cell.x for cell in flight.reachable(engine, me)) == 5  # no walking route leads over the edge
+    before = me.current_hp
+    _push(engine, REACTOR, 10)
+    falling.settle(engine, "test")
+    assert (me.position.x, me.position.y, me.position.z) == (5, 6, 0) and me.current_hp < before  # fell, and climbed out where it stood
+    assert any(row.condition_id.endswith("prone") for row in me.conditions.values())

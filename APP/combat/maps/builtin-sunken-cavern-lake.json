@@ -782,26 +782,6 @@
    "sight_class": "wall",
    "occluder": "cell",
    "height_ft": 30
-  },
-  {
-   "id": "prop-27",
-   "shape": "circle",
-   "points": [
-    [
-     32.48,
-     4.36
-    ],
-    [
-     34.48,
-     4.36
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
   }
  ],
  "trees": [],
@@ -1015,22 +995,6 @@
    "variant": 1
   },
   {
-   "id": "tent",
-   "x": 32.48,
-   "y": 4.36,
-   "rot": 269,
-   "scale": 1.0,
-   "variant": 2
-  },
-  {
-   "id": "crate",
-   "x": 34.38,
-   "y": 3.8,
-   "rot": 260,
-   "scale": 0.87,
-   "variant": 5
-  },
-  {
    "id": "firewood",
    "x": 32.83,
    "y": 8.61,
@@ -1063,14 +1027,6 @@
    "variant": 1
   },
   {
-   "id": "crate",
-   "x": 35.26,
-   "y": 7.46,
-   "rot": 346,
-   "scale": 0.87,
-   "variant": 8
-  },
-  {
    "id": "cushion",
    "x": 35.33,
    "y": 5.96,
@@ -1085,14 +1041,6 @@
    "rot": 94,
    "scale": 0.88,
    "variant": 7
-  },
-  {
-   "id": "crate",
-   "x": 31.86,
-   "y": 6.64,
-   "rot": 327,
-   "scale": 0.88,
-   "variant": 6
   },
   {
    "id": "chest",
@@ -14439,7 +14387,54 @@
   "save_dc": 13,
   "pb": 2
  },
- "objects": [],
+ "objects": [
+  {
+   "id": 1,
+   "kind": "crate",
+   "x": 35,
+   "y": 7,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 2,
+   "kind": "crate",
+   "x": 31,
+   "y": 6,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 3,
+   "kind": "army_tent",
+   "x": 31,
+   "y": 3,
+   "rotation": 90,
+   "height_ft": 8,
+   "blocks": true,
+   "width_cells": 3,
+   "length_cells": 3,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 4,
+   "kind": "crate",
+   "x": 34,
+   "y": 3,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  }
+ ],
  "cells": {
   "blocked": [
    [
@@ -15664,10 +15659,6 @@
    ],
    [
     30,
-    4
-   ],
-   [
-    30,
     32
    ],
    [
@@ -15684,18 +15675,6 @@
    ],
    [
     31,
-    3
-   ],
-   [
-    31,
-    4
-   ],
-   [
-    31,
-    5
-   ],
-   [
-    31,
     32
    ],
    [
@@ -15709,22 +15688,6 @@
    [
     32,
     1
-   ],
-   [
-    32,
-    2
-   ],
-   [
-    32,
-    3
-   ],
-   [
-    32,
-    4
-   ],
-   [
-    32,
-    5
    ],
    [
     32,
@@ -15741,18 +15704,6 @@
    [
     33,
     0
-   ],
-   [
-    33,
-    3
-   ],
-   [
-    33,
-    4
-   ],
-   [
-    33,
-    5
    ],
    [
     33,

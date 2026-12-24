@@ -473,27 +473,7 @@
    "height_ft": 20
   },
   {
-   "id": "prop-18",
-   "shape": "circle",
-   "points": [
-    [
-     8.65,
-     27.8
-    ],
-    [
-     9.172,
-     27.8
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 7
-  },
-  {
-   "id": "prop-19",
+   "id": "prop-16",
    "shape": "circle",
    "points": [
     [
@@ -1431,14 +1411,6 @@
    "variant": 6
   },
   {
-   "id": "round_table",
-   "x": 3.62,
-   "y": 26.0,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 2
-  },
-  {
    "id": "round_stool",
    "x": 3.62,
    "y": 25.05,
@@ -1453,14 +1425,6 @@
    "rot": 183,
    "scale": 1.0,
    "variant": 7
-  },
-  {
-   "id": "round_table",
-   "x": 7.38,
-   "y": 26.0,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 1
   },
   {
    "id": "round_stool",
@@ -1501,14 +1465,6 @@
    "rot": 0,
    "scale": 0.95,
    "variant": 1
-  },
-  {
-   "id": "folding_screen",
-   "x": 8.65,
-   "y": 27.8,
-   "rot": 0,
-   "scale": 0.95,
-   "variant": 8
   },
   {
    "id": "high_cabinet",
@@ -1773,14 +1729,6 @@
    "rot": 231,
    "scale": 0.91,
    "variant": 2
-  },
-  {
-   "id": "barricade",
-   "x": 20.46,
-   "y": 0.84,
-   "rot": 102,
-   "scale": 0.95,
-   "variant": 5
   },
   {
    "id": "lying_sword",
@@ -5802,36 +5750,6 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     3,
-     25
-    ],
-    [
-     3,
-     26
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     7,
-     25
-    ],
-    [
-     7,
-     26
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
      2,
      27
     ]
@@ -5864,21 +5782,6 @@
    ],
    "from_props": true,
    "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     20,
-     0
-    ],
-    [
-     20,
-     1
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
   },
   {
    "type": "SIMPLE_COVER",
@@ -13240,6 +13143,55 @@
    "door_jammed": 0,
    "occluder": "cell",
    "sight_class": "door"
+  },
+  {
+   "id": 2,
+   "kind": "round_table",
+   "x": 7,
+   "y": 26,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 3,
+   "kind": "round_table",
+   "x": 3,
+   "y": 26,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 4,
+   "kind": "folding_screen",
+   "x": 8,
+   "y": 27,
+   "rotation": 0,
+   "height_ft": 6,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 5,
+   "kind": "barricade",
+   "x": 20,
+   "y": 0,
+   "rotation": 90,
+   "height_ft": 5,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "cell",
+   "sight_class": "object"
   }
  ],
  "cells": {
@@ -13439,10 +13391,6 @@
    [
     8,
     23
-   ],
-   [
-    8,
-    27
    ],
    [
     8,

@@ -5,8 +5,8 @@ import math
 
 from ..tabletop import PROPS
 from .parts import (
-    BUSY, centre, corner, corners, dig, grow, hazards, heaps, lamps, outcrops, patches, planks, plots, road, shores, solid, wares,
-    water, yard)
+    BUSY, centre, corner, corners, dig, feet, grow, hazards, heaps, lamps, outcrops, patches, planks, plots, road, shores, solid,
+    wares, water, yard)
 from .rooms import furnish, house
 from .shapes import away, blob, inside, rectangle, smooth
 from .site import CLIFF, DATA, DRESS, LANE, PAVED, ROOM, SOLID, STANDING, START, WATER
@@ -282,6 +282,12 @@ def rooms(s):
     grow(s, 1.3)
 
 
+def brim(ring, x):
+    """The upper and the lower edge of an outline at x."""
+    ys = [y + (v - y) * (x - u) / (w - u) for (u, y), (w, v) in zip(ring, ring[1:] + ring[:1]) if u != w and min(u, w) <= x <= max(u, w)]
+    return min(ys), max(ys)
+
+
 def deck(s):
     """A great junk at sea; on a larger map a second ship lies alongside, joined by boarding planks."""
     rng, plan = s.rng, s.plan
@@ -309,9 +315,9 @@ def deck(s):
     boards = []
     if two:
         for t in (.22, .5, .78):
-            x = s.w * t + rng.uniform(-2, 2)
-            top = hulls[0][1] + hulls[0][2]
-            low = hulls[1][1] - hulls[1][2]
+            x = round(s.w * t + rng.uniform(-2, 2))   # two whole squares wide, so that a Large creature gets across
+            top = min(brim(hulls[0][0], u)[1] for u in (x - 1, x + 1))
+            low = max(brim(hulls[1][0], u)[0] for u in (x - 1, x + 1))
             boards.append((x, top - 1.2, low + 1.2))
     for ring, y, half, way, a, b in hulls:   # rails all round, open where planks lie
         run = []
@@ -366,7 +372,7 @@ def deck(s):
         if plan["lights"] != "none":
             for t in (.06, .4, .7):
                 s.put("wooden_lantern", at(t), y + rng.choice((-1, 1)) * half * .7, avoid=SOLID | WATER)
-    hazards(s)
+    hazards(s, x=(hulls[-1][4] + hulls[-1][5]) / 2, y=hulls[-1][1], spread=s.w * .42)   # of two ships only one burns
     heaps(s, s.place["litter"], s.w // 5)
     for x, y in ((rng.uniform(4, s.w - 4), 1.3), (rng.uniform(4, s.w - 4), s.h - 1.3)):   # a boat in the water
         if rng.random() < .7:
@@ -563,19 +569,27 @@ def camp(s):
     for off in (-1, 1):
         s.lane(smooth([s.starts[0], gates[0], (cx - rx * .5, cy + off * reach), (cx, cy + off * (reach + .7)), (cx + rx * .5, cy + off * reach), gates[1], s.starts[1]]), 2.8)
     s.lane([gates[2], (gates[2][0], cy + third * reach)], 2.6)
-    s.lane(   # round the outside, along the side without a gate
-        smooth([s.starts[0], (cx - rx, cy - third * (ry - 1)), (cx, cy - third * (h / 2 - 1.8)), (cx + rx, cy - third * (ry - 1)), s.starts[1]]), 2.6)
+    cliff = s.place.get("against") == "cliff"
+    outside = third if cliff else -third
+    s.lane(   # round the outside, along the side without a gate, or before the gate when a cliff shuts the other side
+        smooth([s.starts[0], (cx - rx, cy + outside * (ry - 1)), (cx, cy + outside * (h / 2 - 1.8)), (cx + rx, cy + outside * (ry - 1)), s.starts[1]]), 2.6)
     s.begin()
     patches(s, 6 + w * h // 260)
     ring = [(cx + math.copysign(abs(math.cos(a)) ** .62, math.cos(a)) * rx, cy + math.copysign(abs(math.sin(a)) ** .62, math.sin(a)) * ry) for a in (math.tau * k / 28 for k in range(28))]
     s.ground(s.pick(s.place["court"]), area=ring)
     road(s, [(-1, cy), (2, cy), *s.lanes[0], (w - 2, cy), (w + 1, cy)], 2, s.place["path"])
     s.measure()
+    if cliff:
+        foot = [(x, cy - third * (ry - .4 + 1.6 * s.noise.at(x, 7, 5) + 3 * abs((x - cx) / w) ** 2)) for x in range(-1, w + 2)]
+        out = cy - third * (h / 2 + 1)
+        s.cliff([(-1, out), *foot, (w + 1, out)], 30)
+        feet(s, foot, s.place["rocks"])
+    broken = [p for p in ring if rng.random() < s.place.get("broken", 0)]   # where an old wall has fallen
     run = []
     fine = smooth(ring, .8, closed=True)
     start = min(range(len(fine)), key=lambda i: math.dist(fine[i], gates[0]))
     for p in [*fine[start:], *fine[:start + 1]]:
-        if any(math.dist(p, gate) < 2.1 for gate in gates):
+        if any(math.dist(p, gate) < 2.1 for gate in gates) or any(math.dist(p, gap) < 1.2 for gap in broken) or cliff and s.has(*p, CLIFF):
             if len(run) > 2:
                 s.wall([(round(u, 2), round(v, 2)) for u, v in (*run[:-1:4], run[-1])], s.place["fence"], 10)
             run = []

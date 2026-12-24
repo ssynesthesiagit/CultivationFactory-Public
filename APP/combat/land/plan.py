@@ -38,7 +38,7 @@ def dice(rng: random.Random, place: str | None = None, **given) -> dict:
     plan = {"name": PLACES[place]["label"], "description": f"{PLACES[place]['about'][0].upper()}{PLACES[place]['about'][1:]}.", "place": place,
             "size": rng.choice(("small", "medium", "medium", "large")), "space": rng.choice(CHOICES["space"]),
             **{key: roll(key) for key in ("time", "weather", "water", "road", "growth", "cliffs", "centre")},
-            "crossing": rng.choice(CHOICES["crossing"]), "hazard": "none",
+            "crossing": rng.choice(CHOICES["crossing"]), "hazard": roll("hazard") if "hazard" in usual else "none",
             "buildings": [{"kind": kind, "count": n, "ruined": rng.random() < PLACES[place].get("ruined", .02 if PLACES[place].get("settlement") else .25)} for kind, n in kinds.items()],
             "clutter": rng.sample(usual["clutter"], min(2, len(usual["clutter"])))}
     plan["lights"] = "many" if plan["time"] in ("night", "underground") else rng.choice(("none", "few"))
@@ -62,7 +62,7 @@ def grammar() -> str:
 SYSTEM = """You plan battle maps for a tabletop game in a Chinese cultivation world. You are given a wish in plain words. Fill in the form for the place it describes. A program then builds the map; you only choose.
 Rules: Take everything the wish names. What it does not name, choose so that it suits the place; "none" is a good answer. Never add a bridge without a river or stream.
 name: a short evocative name for the place. description: one short plain sentence on what one sees there, no people, no story.
-place: {places}
+place, the kind that comes closest: {places}
 size: small is a duel, medium a usual fight, large many fighters. space: open, mixed or tight.
 time: underground only for caves and tombs. weather: snow when the place lies under snow or it is winter, rain for storms, mist for fog; clear in caves and tombs.
 water: a stream is shallow, a river is deep; a canal is a river. crossing: how the way crosses it.
@@ -76,8 +76,8 @@ Answer with the form as JSON."""
 
 
 def question() -> str:
-    lines = lambda rows, key="about": "; ".join(f"{name} = {row[key]}" for name, row in rows.items())
-    return SYSTEM.format(places=lines({name: PLACES[name] for name in CHOICES["place"]}), centres=lines(CENTRES), hazards=lines(HAZARDS), rooms=lines(ROOMS, "label"), clutter=lines(CLUTTER))
+    lines = lambda rows: ", ".join(f"{name} ({row['say']})" if row["say"] else name for name, row in rows.items())
+    return SYSTEM.format(places=lines({name: PLACES[name] for name in CHOICES["place"]}), centres=lines(CENTRES), hazards=lines(HAZARDS), rooms=lines(ROOMS), clutter=lines(CLUTTER))
 
 
 def ask(words: str) -> dict:

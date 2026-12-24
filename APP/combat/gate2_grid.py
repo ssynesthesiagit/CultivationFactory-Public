@@ -130,6 +130,7 @@ class SquareGrid:
         self.opaque: set[tuple[int, int]] = set()
         self.cover: set[tuple[int, int]] = set()
         self.qi_hazard: set[tuple[int, int]] = set()
+        self.drops: dict[tuple[int, int], int] = {}  # squares without ground: the feet one falls there
         self.base_movement_cost: dict[tuple[int, int], int] = {}
         self.material_regions: dict[tuple[int, int], list[dict]] = {}
         self.roof_geometry = RoofGeometry(document.get('roof_surfaces', ()))
@@ -146,6 +147,9 @@ class SquareGrid:
             cells = {(int(c["x"]), int(c["y"])) for c in region["cells"]}
             terrain_type = region["terrain_type"]
             height = region.get("height_ft")
+            if terrain_type == "DROP":
+                self.drops.update(dict.fromkeys(cells, height))
+                continue
             if height is not None and (type(height) is not int or height < 0):
                 raise ValueError("terrain height must be nonnegative integer feet")
             heights = self.terrain_heights.setdefault(terrain_type, {})
@@ -322,6 +326,10 @@ class SquareGrid:
         x, y = cell
         return 0 <= x < self.width and 0 <= y < self.height
 
+    def drop_at(self, anchor, footprint=None) -> int:
+        """The feet one falls here; 0 where any square under the creature has ground."""
+        return min(self.drops.get(cell, 0) for cell in self.footprint_cells(projection(anchor), footprint)) if self.drops else 0
+
     def placement_legal(
         self,
         anchor: Position | tuple[int, int],
@@ -329,7 +337,7 @@ class SquareGrid:
         footprint: Any | None = None,
         occupied_cells: Iterable[Position | tuple[int, int]] = (),
     ) -> bool:
-        if self.roof_geometry.volume_blocked(anchor, footprint):
+        if self.roof_geometry.volume_blocked(anchor, footprint) or self.drop_at(anchor, footprint):
             return False
         cells = self.footprint_cells(anchor, footprint)
         occupied = self._cell_set(occupied_cells)

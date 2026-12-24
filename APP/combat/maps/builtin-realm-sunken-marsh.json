@@ -25,12 +25,12 @@
    "shape": "line",
    "points": [
     [
-     25.5,
-     16.5
+     6.5,
+     9.5
     ],
     [
-     26.5,
-     16.5
+     10.5,
+     9.5
     ]
    ],
    "filled": false,
@@ -38,19 +38,19 @@
    "look": "ruined_brick",
    "sight_class": "wall",
    "occluder": "cell",
-   "height_ft": 10
+   "height_ft": 8
   },
   {
    "id": "wall-2",
    "shape": "line",
    "points": [
     [
-     21.5,
-     23.5
+     6.5,
+     9.5
     ],
     [
-     25.5,
-     23.5
+     6.5,
+     12.5
     ]
    ],
    "filled": false,
@@ -58,39 +58,19 @@
    "look": "ruined_brick",
    "sight_class": "wall",
    "occluder": "cell",
-   "height_ft": 10
+   "height_ft": 8
   },
   {
    "id": "wall-3",
    "shape": "line",
    "points": [
     [
-     21.5,
-     16.5
+     11.5,
+     9.5
     ],
     [
-     21.5,
-     19.5
-    ]
-   ],
-   "filled": false,
-   "blocks": "sight_and_movement",
-   "look": "ruined_brick",
-   "sight_class": "wall",
-   "occluder": "cell",
-   "height_ft": 10
-  },
-  {
-   "id": "wall-4",
-   "shape": "line",
-   "points": [
-    [
-     21.5,
-     21.5
-    ],
-    [
-     21.5,
-     23.5
+     11.5,
+     13.5
     ]
    ],
    "filled": false,
@@ -101,56 +81,16 @@
    "height_ft": 5
   },
   {
-   "id": "wall-5",
-   "shape": "line",
-   "points": [
-    [
-     26.5,
-     16.5
-    ],
-    [
-     26.5,
-     20.5
-    ]
-   ],
-   "filled": false,
-   "blocks": "sight_and_movement",
-   "look": "ruined_brick",
-   "sight_class": "wall",
-   "occluder": "cell",
-   "height_ft": 5
-  },
-  {
-   "id": "wall-6",
-   "shape": "line",
-   "points": [
-    [
-     26.5,
-     21.5
-    ],
-    [
-     26.5,
-     23.5
-    ]
-   ],
-   "filled": false,
-   "blocks": "sight_and_movement",
-   "look": "ruined_brick",
-   "sight_class": "wall",
-   "occluder": "cell",
-   "height_ft": 5
-  },
-  {
-   "id": "prop-19",
+   "id": "prop-16",
    "shape": "circle",
    "points": [
     [
-     22.35,
-     22.8
+     10.36,
+     9.97
     ],
     [
-     22.873,
-     22.8
+     11.01,
+     9.97
     ]
    ],
    "filled": true,
@@ -159,62 +99,12 @@
    "sight_class": "object",
    "occluder": "centerline",
    "height_ft": 7
-  },
-  {
-   "id": "prop-23",
-   "shape": "circle",
-   "points": [
-    [
-     26.02,
-     21.34
-    ],
-    [
-     26.67,
-     21.34
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 7
-  },
-  {
-   "id": "prop-26",
-   "shape": "circle",
-   "points": [
-    [
-     21.88,
-     17.78
-    ],
-    [
-     22.38,
-     17.78
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
   }
  ],
  "trees": [
   {
-   "x": 14,
-   "y": 31,
-   "size": 1,
-   "seed": 1,
-   "look": "young_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 15
-  },
-  {
-   "x": 15,
-   "y": 19,
+   "x": 39,
+   "y": 21,
    "size": 1,
    "seed": 1,
    "look": "willow",
@@ -223,28 +113,8 @@
    "height_ft": 22
   },
   {
-   "x": 39,
-   "y": 3,
-   "size": 1,
-   "seed": 1,
-   "look": "mangrove",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 14
-  },
-  {
-   "x": 40,
-   "y": 24,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 26
-  },
-  {
-   "x": 16,
-   "y": 28,
+   "x": 41,
+   "y": 10,
    "size": 1,
    "seed": 1,
    "look": "young_tree",
@@ -253,14 +123,54 @@
    "height_ft": 15
   },
   {
-   "x": 6,
-   "y": 28,
+   "x": 1,
+   "y": 10,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 27
+  },
+  {
+   "x": 5,
+   "y": 10,
    "size": 1,
    "seed": 1,
    "look": "young_tree",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 12
+   "height_ft": 13
+  },
+  {
+   "x": 30,
+   "y": 10,
+   "size": 1,
+   "seed": 1,
+   "look": "young_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 15
+  },
+  {
+   "x": 30,
+   "y": 5,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 27
+  },
+  {
+   "x": 29,
+   "y": 27,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 26
   },
   {
    "x": 42,
@@ -270,70 +180,10 @@
    "look": "young_tree",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 17
+   "height_ft": 13
   },
   {
-   "x": 36,
-   "y": 26,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 27
-  },
-  {
-   "x": 11,
-   "y": 19,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 23
-  },
-  {
-   "x": 39,
-   "y": 21,
-   "size": 1,
-   "seed": 1,
-   "look": "young_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 12
-  },
-  {
-   "x": 6,
-   "y": 13,
-   "size": 1,
-   "seed": 1,
-   "look": "mangrove",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 14
-  },
-  {
-   "x": 34,
-   "y": 29,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 22
-  },
-  {
-   "x": 9,
-   "y": 28,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 23
-  },
-  {
-   "x": 41,
+   "x": 29,
    "y": 31,
    "size": 1,
    "seed": 1,
@@ -343,24 +193,184 @@
    "height_ft": 12
   },
   {
-   "x": 22,
-   "y": 28,
+   "x": 37,
+   "y": 27,
    "size": 1,
    "seed": 1,
-   "look": "young_tree",
+   "look": "willow",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 17
+   "height_ft": 27
   },
   {
-   "x": 30,
-   "y": 11,
+   "x": 28,
+   "y": 3,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 26
+  },
+  {
+   "x": 25,
+   "y": 25,
+   "size": 1,
+   "seed": 1,
+   "look": "mangrove",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 16
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "size": 1,
+   "seed": 1,
+   "look": "mangrove",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 15
+  },
+  {
+   "x": 29,
+   "y": 18,
    "size": 1,
    "seed": 1,
    "look": "willow",
    "from_props": true,
    "occluder": "centerline",
    "height_ft": 22
+  },
+  {
+   "x": 23,
+   "y": 27,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 24
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 25
+  },
+  {
+   "x": 32,
+   "y": 4,
+   "size": 1,
+   "seed": 1,
+   "look": "young_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "x": 5,
+   "y": 23,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 21
+  },
+  {
+   "x": 21,
+   "y": 19,
+   "size": 1,
+   "seed": 1,
+   "look": "young_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 13
+  },
+  {
+   "x": 33,
+   "y": 29,
+   "size": 1,
+   "seed": 1,
+   "look": "mangrove",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 17
+  },
+  {
+   "x": 44,
+   "y": 5,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 22
+  },
+  {
+   "x": 40,
+   "y": 23,
+   "size": 1,
+   "seed": 1,
+   "look": "young_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 16
+  },
+  {
+   "x": 30,
+   "y": 12,
+   "size": 1,
+   "seed": 1,
+   "look": "mangrove",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 13
+  },
+  {
+   "x": 1,
+   "y": 26,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 21
+  },
+  {
+   "x": 15,
+   "y": 2,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 24
+  },
+  {
+   "x": 39,
+   "y": 29,
+   "size": 1,
+   "seed": 1,
+   "look": "mangrove",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 15
+  },
+  {
+   "x": 41,
+   "y": 2,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 26
   },
   {
    "x": 47,
@@ -370,81 +380,21 @@
    "look": "willow",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 21
+   "height_ft": 22
   },
   {
-   "x": 33,
-   "y": 11,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 27
-  },
-  {
-   "x": 20,
-   "y": 0,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 23
-  },
-  {
-   "x": 18,
-   "y": 31,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 24
-  },
-  {
-   "x": 44,
-   "y": 8,
-   "size": 1,
-   "seed": 1,
-   "look": "mangrove",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 12
-  },
-  {
-   "x": 31,
+   "x": 41,
    "y": 30,
    "size": 1,
    "seed": 1,
    "look": "mangrove",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 12
+   "height_ft": 16
   },
   {
-   "x": 18,
-   "y": 20,
-   "size": 1,
-   "seed": 1,
-   "look": "young_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 15
-  },
-  {
-   "x": 1,
-   "y": 15,
-   "size": 1,
-   "seed": 1,
-   "look": "young_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 13
-  },
-  {
-   "x": 16,
-   "y": 0,
+   "x": 19,
+   "y": 30,
    "size": 1,
    "seed": 1,
    "look": "willow",
@@ -453,34 +403,74 @@
    "height_ft": 25
   },
   {
-   "x": 35,
-   "y": 22,
-   "size": 1,
-   "seed": 1,
-   "look": "young_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 15
-  },
-  {
-   "x": 17,
-   "y": 24,
+   "x": 12,
+   "y": 30,
    "size": 1,
    "seed": 1,
    "look": "mangrove",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 14
+   "height_ft": 17
   },
   {
-   "x": 2,
+   "x": 44,
+   "y": 30,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 26
+  },
+  {
+   "x": 39,
+   "y": 3,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 20
+  },
+  {
+   "x": 15,
+   "y": 31,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 22
+  },
+  {
+   "x": 16,
    "y": 28,
    "size": 1,
    "seed": 1,
    "look": "willow",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 21
+   "height_ft": 23
+  },
+  {
+   "x": 36,
+   "y": 23,
+   "size": 1,
+   "seed": 1,
+   "look": "young_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "x": 4,
+   "y": 27,
+   "size": 1,
+   "seed": 1,
+   "look": "mangrove",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 12
   },
   {
    "x": 23,
@@ -490,131 +480,31 @@
    "look": "young_tree",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 14
+   "height_ft": 17
   },
   {
-   "x": 38,
-   "y": 29,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 19
-  },
-  {
-   "x": 31,
-   "y": 1,
+   "x": 44,
+   "y": 24,
    "size": 1,
    "seed": 1,
    "look": "mangrove",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 12
+   "height_ft": 14
   },
   {
-   "x": 20,
-   "y": 23,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 24
-  },
-  {
-   "x": 15,
-   "y": 3,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 23
-  },
-  {
-   "x": 27,
-   "y": 26,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 26
-  },
-  {
-   "x": 1,
-   "y": 1,
+   "x": 25,
+   "y": 19,
    "size": 1,
    "seed": 1,
    "look": "young_tree",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 14
+   "height_ft": 15
   },
   {
-   "x": 31,
-   "y": 27,
-   "size": 1,
-   "seed": 1,
-   "look": "mangrove",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 13
-  },
-  {
-   "x": 42,
-   "y": 4,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 19
-  },
-  {
-   "x": 27,
-   "y": 20,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 26
-  },
-  {
-   "x": 45,
-   "y": 5,
-   "size": 1,
-   "seed": 1,
-   "look": "mangrove",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 14
-  },
-  {
-   "x": 42,
-   "y": 27,
-   "size": 1,
-   "seed": 1,
-   "look": "mangrove",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 14
-  },
-  {
-   "x": 43,
-   "y": 30,
-   "size": 1,
-   "seed": 1,
-   "look": "willow",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 25
-  },
-  {
-   "x": 7,
-   "y": 31,
+   "x": 33,
+   "y": 13,
    "size": 1,
    "seed": 1,
    "look": "willow",
@@ -623,21 +513,21 @@
    "height_ft": 20
   },
   {
-   "x": 0,
-   "y": 11,
+   "x": 44,
+   "y": 9,
    "size": 1,
    "seed": 1,
    "look": "mangrove",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 13
+   "height_ft": 14
   },
   {
-   "x": 20,
-   "y": 26,
+   "x": 8,
+   "y": 31,
    "size": 1,
    "seed": 1,
-   "look": "mangrove",
+   "look": "young_tree",
    "from_props": true,
    "occluder": "centerline",
    "height_ft": 12
@@ -653,44 +543,64 @@
    "height_ft": 23
   },
   {
-   "x": 43,
-   "y": 25,
-   "size": 1,
-   "seed": 1,
-   "look": "mangrove",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 13
-  },
-  {
-   "x": 4,
-   "y": 5,
-   "size": 1,
-   "seed": 1,
-   "look": "mangrove",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 14
-  },
-  {
-   "x": 28,
-   "y": 17,
-   "size": 1,
-   "seed": 1,
-   "look": "mangrove",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 15
-  },
-  {
    "x": 0,
-   "y": 26,
+   "y": 16,
+   "size": 1,
+   "seed": 1,
+   "look": "mangrove",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 12
+  },
+  {
+   "x": 7,
+   "y": 28,
    "size": 1,
    "seed": 1,
    "look": "willow",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 22
+   "height_ft": 24
+  },
+  {
+   "x": 0,
+   "y": 21,
+   "size": 1,
+   "seed": 1,
+   "look": "willow",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 23
+  },
+  {
+   "x": 27,
+   "y": 8,
+   "size": 1,
+   "seed": 1,
+   "look": "young_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 17
+  },
+  {
+   "x": 18,
+   "y": 13,
+   "size": 1,
+   "seed": 1,
+   "look": "young_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 13
+  },
+  {
+   "x": 25,
+   "y": 29,
+   "size": 1,
+   "seed": 1,
+   "look": "mangrove",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 16
   },
   {
    "x": 5,
@@ -703,524 +613,384 @@
    "height_ft": 20
   },
   {
-   "x": 37,
-   "y": 12,
-   "size": 1,
-   "seed": 1,
-   "look": "mangrove",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 13
-  },
-  {
-   "x": 11,
-   "y": 31,
+   "x": 19,
+   "y": 26,
    "size": 1,
    "seed": 1,
    "look": "young_tree",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 15
-  },
-  {
-   "x": 5,
-   "y": 9,
-   "size": 1,
-   "seed": 1,
-   "look": "young_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 17
+   "height_ft": 14
   }
  ],
  "props": [
   {
    "id": "mooring_posts",
-   "x": 11.0,
-   "y": 10.18,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 3
-  },
-  {
-   "id": "mooring_posts",
-   "x": 12.89,
-   "y": 12.32,
+   "x": 10.14,
+   "y": 18.52,
    "rot": 0,
    "scale": 1.0,
    "variant": 5
   },
   {
    "id": "mooring_posts",
-   "x": 27.77,
-   "y": 3.45,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 5
-  },
-  {
-   "id": "mooring_posts",
-   "x": 27.32,
-   "y": 6.26,
+   "x": 9.69,
+   "y": 21.33,
    "rot": 0,
    "scale": 1.0,
    "variant": 7
   },
   {
    "id": "mooring_posts",
-   "x": 36.06,
-   "y": 7.16,
+   "x": 20.02,
+   "y": 21.24,
    "rot": 0,
    "scale": 1.0,
    "variant": 5
   },
   {
    "id": "mooring_posts",
-   "x": 34.44,
+   "x": 19.08,
+   "y": 23.93,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "rubble",
+   "x": 11.5,
    "y": 9.5,
-   "rot": 0,
-   "scale": 1.0,
+   "rot": 161,
+   "scale": 0.81,
+   "variant": 7
+  },
+  {
+   "id": "rubble",
+   "x": 10.5,
+   "y": 14.5,
+   "rot": 343,
+   "scale": 0.71,
    "variant": 2
   },
   {
-   "id": "mooring_posts",
-   "x": 40.39,
-   "y": 10.39,
-   "rot": 0,
-   "scale": 1.0,
+   "id": "rubble",
+   "x": 11.5,
+   "y": 14.0,
+   "rot": 337,
+   "scale": 0.84,
    "variant": 5
-  },
-  {
-   "id": "mooring_posts",
-   "x": 38.62,
-   "y": 12.63,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 3
-  },
-  {
-   "id": "rubble",
-   "x": 24.5,
-   "y": 16.5,
-   "rot": 210,
-   "scale": 0.7,
-   "variant": 2
-  },
-  {
-   "id": "rubble",
-   "x": 21.5,
-   "y": 23.5,
-   "rot": 143,
-   "scale": 0.83,
-   "variant": 3
-  },
-  {
-   "id": "rubble",
-   "x": 26.5,
-   "y": 21.0,
-   "rot": 103,
-   "scale": 0.79,
-   "variant": 2
-  },
-  {
-   "id": "rubble",
-   "x": 26.5,
-   "y": 23.5,
-   "rot": 6,
-   "scale": 0.77,
-   "variant": 2
   },
   {
    "id": "round_carpet",
-   "x": 24.0,
-   "y": 20.0,
+   "x": 9.0,
+   "y": 12.0,
    "rot": 0,
    "scale": 1.6,
-   "variant": 3
-  },
-  {
-   "id": "table",
-   "x": 24.25,
-   "y": 19.82,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 0
+   "variant": 4
   },
   {
    "id": "stool",
-   "x": 25.35,
-   "y": 19.82,
-   "rot": 134,
+   "x": 9.68,
+   "y": 11.62,
+   "rot": 116,
    "scale": 1.0,
-   "variant": 5
+   "variant": 8
   },
   {
    "id": "stool",
-   "x": 24.25,
-   "y": 20.82,
-   "rot": 329,
+   "x": 8.58,
+   "y": 12.62,
+   "rot": 158,
    "scale": 1.0,
    "variant": 6
   },
   {
    "id": "stool",
-   "x": 23.15,
-   "y": 19.82,
-   "rot": 245,
+   "x": 8.58,
+   "y": 10.62,
+   "rot": 264,
    "scale": 1.0,
-   "variant": 2
+   "variant": 3
   },
   {
-   "id": "great_jar",
-   "x": 25.8,
-   "y": 17.2,
+   "id": "basket",
+   "x": 7.2,
+   "y": 10.2,
    "rot": 0,
    "scale": 0.95,
-   "variant": 4
+   "variant": 3
   },
   {
-   "id": "folding_screen",
-   "x": 22.35,
-   "y": 22.8,
+   "id": "pots",
+   "x": 10.8,
+   "y": 10.2,
    "rot": 0,
    "scale": 0.95,
-   "variant": 0
+   "variant": 3
   },
   {
    "id": "vase",
-   "x": 22.2,
-   "y": 17.2,
+   "x": 7.2,
+   "y": 13.8,
    "rot": 0,
    "scale": 0.95,
-   "variant": 2
-  },
-  {
-   "id": "basket",
-   "x": 25.8,
-   "y": 22.8,
-   "rot": 0,
-   "scale": 0.95,
-   "variant": 1
-  },
-  {
-   "id": "bed",
-   "x": 23.41,
-   "y": 22.77,
-   "rot": 181,
-   "scale": 1.0,
-   "variant": 3
-  },
-  {
-   "id": "high_cabinet",
-   "x": 26.02,
-   "y": 21.34,
-   "rot": 91,
-   "scale": 1.0,
-   "variant": 4
-  },
-  {
-   "id": "lacquer_chest",
-   "x": 21.91,
-   "y": 22.59,
-   "rot": 270,
-   "scale": 1.0,
-   "variant": 1
-  },
-  {
-   "id": "clay_oven",
-   "x": 25.21,
-   "y": 17.34,
-   "rot": 2,
-   "scale": 1.0,
-   "variant": 4
-  },
-  {
-   "id": "bookcase",
-   "x": 21.88,
-   "y": 17.78,
-   "rot": 269,
-   "scale": 1.0,
-   "variant": 5
-  },
-  {
-   "id": "creeper",
-   "x": 23.08,
-   "y": 17.77,
-   "rot": 203,
-   "scale": 0.6,
-   "variant": 5
-  },
-  {
-   "id": "stones",
-   "x": 23.89,
-   "y": 21.59,
-   "rot": 348,
-   "scale": 0.88,
-   "variant": 7
-  },
-  {
-   "id": "rubble",
-   "x": 24.73,
-   "y": 18.83,
-   "rot": 76,
-   "scale": 0.76,
-   "variant": 4
-  },
-  {
-   "id": "weeds",
-   "x": 25.46,
-   "y": 19.34,
-   "rot": 351,
-   "scale": 0.63,
-   "variant": 0
-  },
-  {
-   "id": "grave_mound",
-   "x": 32.48,
-   "y": 19.01,
-   "rot": 344,
-   "scale": 1.02,
-   "variant": 2
-  },
-  {
-   "id": "gravestone",
-   "x": 29.47,
-   "y": 20.09,
-   "rot": 187,
-   "scale": 0.98,
-   "variant": 1
-  },
-  {
-   "id": "candles",
-   "x": 27.7,
-   "y": 19.0,
-   "rot": 326,
-   "scale": 0.99,
    "variant": 6
   },
   {
-   "id": "paper_money",
-   "x": 28.29,
-   "y": 16.51,
-   "rot": 142,
-   "scale": 1.08,
+   "id": "bed",
+   "x": 7.23,
+   "y": 11.49,
+   "rot": 271,
+   "scale": 1.0,
    "variant": 2
   },
   {
-   "id": "gravestone",
-   "x": 32.53,
-   "y": 16.53,
-   "rot": 214,
-   "scale": 0.92,
-   "variant": 0
+   "id": "high_cabinet",
+   "x": 10.36,
+   "y": 9.97,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 7
   },
   {
-   "id": "gravestone",
-   "x": 31.05,
-   "y": 19.5,
-   "rot": 262,
-   "scale": 0.9,
+   "id": "lacquer_chest",
+   "x": 9.68,
+   "y": 14.09,
+   "rot": 182,
+   "scale": 1.0,
    "variant": 5
   },
   {
-   "id": "herb_bed",
-   "x": 8.83,
-   "y": 6.08,
-   "rot": 352,
-   "scale": 1.03,
-   "variant": 1
+   "id": "clay_oven",
+   "x": 10.66,
+   "y": 11.1,
+   "rot": 89,
+   "scale": 1.0,
+   "variant": 0
   },
   {
-   "id": "herb_bed",
-   "x": 7.51,
-   "y": 6.33,
-   "rot": 46,
-   "scale": 1.04,
+   "id": "weeds",
+   "x": 7.05,
+   "y": 10.15,
+   "rot": 25,
+   "scale": 0.97,
+   "variant": 7
+  },
+  {
+   "id": "grave_mound",
+   "x": 7.95,
+   "y": 3.44,
+   "rot": 253,
+   "scale": 0.98,
    "variant": 3
+  },
+  {
+   "id": "gravestone",
+   "x": 6.19,
+   "y": 0.25,
+   "rot": 190,
+   "scale": 1.07,
+   "variant": 4
+  },
+  {
+   "id": "candles",
+   "x": 3.97,
+   "y": 3.12,
+   "rot": 55,
+   "scale": 0.87,
+   "variant": 4
+  },
+  {
+   "id": "gravestone",
+   "x": 6.13,
+   "y": 4.46,
+   "rot": 216,
+   "scale": 1.02,
+   "variant": 6
+  },
+  {
+   "id": "candles",
+   "x": 6.17,
+   "y": 4.1,
+   "rot": 295,
+   "scale": 0.89,
+   "variant": 4
+  },
+  {
+   "id": "gravestone",
+   "x": 5.9,
+   "y": 3.58,
+   "rot": 203,
+   "scale": 1.03,
+   "variant": 5
+  },
+  {
+   "id": "candles",
+   "x": 7.42,
+   "y": 1.67,
+   "rot": 163,
+   "scale": 1.01,
+   "variant": 0
+  },
+  {
+   "id": "broken_gravestone",
+   "x": 5.31,
+   "y": 0.84,
+   "rot": 76,
+   "scale": 1.06,
+   "variant": 4
+  },
+  {
+   "id": "red_herb_bed",
+   "x": 43.03,
+   "y": 21.77,
+   "rot": 128,
+   "scale": 1.0,
+   "variant": 5
   },
   {
    "id": "basket",
-   "x": 6.02,
-   "y": 3.08,
-   "rot": 232,
-   "scale": 1.09,
-   "variant": 3
-  },
-  {
-   "id": "spirit_herbs",
-   "x": 7.12,
-   "y": 3.61,
-   "rot": 215,
-   "scale": 0.97,
-   "variant": 0
-  },
-  {
-   "id": "spirit_grass",
-   "x": 9.92,
-   "y": 2.96,
-   "rot": 163,
-   "scale": 0.99,
-   "variant": 0
-  },
-  {
-   "id": "spirit_herbs",
-   "x": 7.3,
-   "y": 2.97,
-   "rot": 146,
+   "x": 40.84,
+   "y": 22.09,
+   "rot": 56,
    "scale": 1.05,
    "variant": 7
   },
   {
    "id": "spirit_herbs",
-   "x": 8.45,
-   "y": 4.6,
+   "x": 40.04,
+   "y": 20.95,
+   "rot": 326,
+   "scale": 0.95,
+   "variant": 6
+  },
+  {
+   "id": "potted_plant",
+   "x": 39.37,
+   "y": 18.85,
+   "rot": 142,
+   "scale": 1.08,
+   "variant": 2
+  },
+  {
+   "id": "spirit_herbs",
+   "x": 43.62,
+   "y": 18.86,
+   "rot": 214,
+   "scale": 0.92,
+   "variant": 0
+  },
+  {
+   "id": "spirit_herbs",
+   "x": 42.13,
+   "y": 21.83,
+   "rot": 262,
+   "scale": 0.9,
+   "variant": 5
+  },
+  {
+   "id": "grave_mound",
+   "x": 34.36,
+   "y": 30.9,
+   "rot": 46,
+   "scale": 1.04,
+   "variant": 3
+  },
+  {
+   "id": "broken_gravestone",
+   "x": 32.88,
+   "y": 27.65,
+   "rot": 232,
+   "scale": 1.09,
+   "variant": 3
+  },
+  {
+   "id": "gravestone",
+   "x": 33.97,
+   "y": 28.18,
+   "rot": 215,
+   "scale": 0.97,
+   "variant": 0
+  },
+  {
+   "id": "fresh_grave",
+   "x": 36.77,
+   "y": 27.53,
+   "rot": 163,
+   "scale": 0.99,
+   "variant": 0
+  },
+  {
+   "id": "gravestone",
+   "x": 34.15,
+   "y": 27.54,
+   "rot": 146,
+   "scale": 1.05,
+   "variant": 7
+  },
+  {
+   "id": "gravestone",
+   "x": 35.3,
+   "y": 29.17,
    "rot": 281,
    "scale": 0.89,
    "variant": 5
   },
   {
-   "id": "spirit_herbs",
-   "x": 6.18,
-   "y": 4.01,
+   "id": "gravestone",
+   "x": 33.03,
+   "y": 28.58,
    "rot": 348,
    "scale": 1.03,
    "variant": 8
   },
   {
-   "id": "potted_plant",
-   "x": 9.7,
-   "y": 6.1,
+   "id": "paper_money",
+   "x": 36.55,
+   "y": 30.67,
    "rot": 68,
    "scale": 0.89,
    "variant": 8
   },
   {
-   "id": "spirit_herbs",
-   "x": 7.69,
-   "y": 3.39,
+   "id": "gravestone",
+   "x": 34.54,
+   "y": 27.96,
    "rot": 87,
    "scale": 0.97,
    "variant": 0
   },
   {
-   "id": "grave_mound",
-   "x": 32.24,
-   "y": 9.51,
-   "rot": 291,
-   "scale": 0.95,
-   "variant": 3
+   "id": "stone_lantern",
+   "x": 9.56,
+   "y": 16.08,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 0
   },
   {
-   "id": "grave_mound",
-   "x": 29.77,
-   "y": 10.34,
-   "rot": 279,
-   "scale": 0.95,
-   "variant": 8
+   "id": "stone_lantern",
+   "x": 22.37,
+   "y": 16.55,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 5
   },
   {
-   "id": "candles",
-   "x": 30.14,
-   "y": 12.1,
-   "rot": 127,
-   "scale": 1.07,
-   "variant": 4
+   "id": "stone_lantern",
+   "x": 34.6,
+   "y": 17.36,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 6
   },
   {
-   "id": "gravestone",
-   "x": 29.55,
-   "y": 8.59,
-   "rot": 203,
-   "scale": 0.91,
-   "variant": 7
-  },
-  {
-   "id": "candles",
-   "x": 32.95,
-   "y": 12.44,
-   "rot": 92,
-   "scale": 0.99,
-   "variant": 1
-  },
-  {
-   "id": "paper_money",
-   "x": 31.08,
+   "id": "marsh_leaves",
+   "x": 12.35,
    "y": 9.05,
-   "rot": 15,
-   "scale": 1.1,
-   "variant": 2
-  },
-  {
-   "id": "gravestone",
-   "x": 33.02,
-   "y": 7.8,
-   "rot": 154,
-   "scale": 0.95,
-   "variant": 7
-  },
-  {
-   "id": "broken_gravestone",
-   "x": 30.44,
-   "y": 7.62,
-   "rot": 91,
-   "scale": 0.96,
-   "variant": 4
-  },
-  {
-   "id": "paper_money",
-   "x": 31.79,
-   "y": 13.36,
-   "rot": 302,
-   "scale": 0.89,
-   "variant": 2
-  },
-  {
-   "id": "gravestone",
-   "x": 32.83,
-   "y": 8.69,
-   "rot": 206,
-   "scale": 1.09,
-   "variant": 4
-  },
-  {
-   "id": "paper_money",
-   "x": 32.04,
-   "y": 12.53,
-   "rot": 119,
-   "scale": 0.92,
+   "rot": 131,
+   "scale": 0.85,
    "variant": 1
-  },
-  {
-   "id": "stone_lantern",
-   "x": 9.18,
-   "y": 15.04,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 8
-  },
-  {
-   "id": "stone_lantern",
-   "x": 24.64,
-   "y": 12.74,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 2
-  },
-  {
-   "id": "stone_lantern",
-   "x": 37.52,
-   "y": 13.0,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 2
-  },
-  {
-   "id": "cattails",
-   "x": 39.0,
-   "y": 4.14,
-   "rot": 215,
-   "scale": 1.0,
-   "variant": 4
   },
   {
    "id": "marsh_leaves",
@@ -1264,6 +1034,14 @@
   },
   {
    "id": "marsh_leaves",
+   "x": 13.25,
+   "y": 8.13,
+   "rot": 266,
+   "scale": 0.79,
+   "variant": 6
+  },
+  {
+   "id": "marsh_leaves",
    "x": 23.41,
    "y": 11.35,
    "rot": 73,
@@ -1271,28 +1049,36 @@
    "variant": 4
   },
   {
-   "id": "cattails",
-   "x": 11.08,
-   "y": 21.12,
-   "rot": 313,
-   "scale": 1.04,
+   "id": "marsh_leaves",
+   "x": 30.94,
+   "y": 4.55,
+   "rot": 323,
+   "scale": 0.86,
+   "variant": 0
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 47.06,
+   "y": 2.62,
+   "rot": 144,
+   "scale": 0.72,
    "variant": 1
   },
   {
-   "id": "reeds",
-   "x": 1.71,
-   "y": 31.38,
-   "rot": 140,
-   "scale": 0.88,
-   "variant": 4
+   "id": "cattails",
+   "x": 34.15,
+   "y": 11.9,
+   "rot": 69,
+   "scale": 0.84,
+   "variant": 7
   },
   {
-   "id": "cattails",
-   "x": 42.13,
-   "y": 4.98,
-   "rot": 61,
-   "scale": 0.75,
-   "variant": 6
+   "id": "marsh_leaves",
+   "x": 34.51,
+   "y": 9.45,
+   "rot": 43,
+   "scale": 0.68,
+   "variant": 1
   },
   {
    "id": "reeds",
@@ -1335,28 +1121,20 @@
    "variant": 2
   },
   {
-   "id": "cattails",
-   "x": 19.24,
-   "y": 21.31,
-   "rot": 196,
-   "scale": 0.69,
-   "variant": 2
-  },
-  {
-   "id": "reeds",
-   "x": 14.89,
-   "y": 21.32,
-   "rot": 353,
-   "scale": 0.69,
-   "variant": 8
-  },
-  {
    "id": "reeds",
    "x": 37.51,
    "y": 24.81,
    "rot": 21,
    "scale": 0.94,
    "variant": 6
+  },
+  {
+   "id": "reeds",
+   "x": 37.74,
+   "y": 9.87,
+   "rot": 167,
+   "scale": 1.05,
+   "variant": 3
   },
   {
    "id": "reeds",
@@ -1392,67 +1170,35 @@
   },
   {
    "id": "cattails",
-   "x": 0.15,
-   "y": 28.49,
-   "rot": 5,
-   "scale": 0.77,
-   "variant": 4
-  },
-  {
-   "id": "reeds",
-   "x": 13.85,
-   "y": 30.22,
-   "rot": 113,
-   "scale": 0.76,
-   "variant": 6
-  },
-  {
-   "id": "reeds",
-   "x": 43.39,
-   "y": 4.55,
-   "rot": 266,
-   "scale": 0.8,
-   "variant": 0
-  },
-  {
-   "id": "reeds",
-   "x": 30.16,
-   "y": 1.44,
-   "rot": 104,
-   "scale": 0.83,
-   "variant": 6
-  },
-  {
-   "id": "cattails",
-   "x": 31.94,
-   "y": 4.46,
-   "rot": 283,
+   "x": 30.1,
+   "y": 4.09,
+   "rot": 184,
    "scale": 0.71,
-   "variant": 1
+   "variant": 8
   },
   {
    "id": "reeds",
-   "x": 39.13,
-   "y": 25.14,
-   "rot": 201,
-   "scale": 0.87,
-   "variant": 7
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 39.75,
-   "y": 2.1,
-   "rot": 126,
-   "scale": 1.03,
+   "x": 39.34,
+   "y": 25.02,
+   "rot": 287,
+   "scale": 0.93,
    "variant": 6
   },
   {
-   "id": "cattails",
-   "x": 34.04,
-   "y": 12.4,
-   "rot": 339,
-   "scale": 0.82,
+   "id": "reeds",
+   "x": 46.37,
+   "y": 0.41,
+   "rot": 240,
+   "scale": 0.65,
    "variant": 4
+  },
+  {
+   "id": "cattails",
+   "x": 19.21,
+   "y": 20.3,
+   "rot": 299,
+   "scale": 0.74,
+   "variant": 3
   },
   {
    "id": "reeds",
@@ -1460,6 +1206,14 @@
    "y": 29.62,
    "rot": 200,
    "scale": 0.8,
+   "variant": 2
+  },
+  {
+   "id": "reeds",
+   "x": 14.09,
+   "y": 30.04,
+   "rot": 326,
+   "scale": 0.89,
    "variant": 2
   },
   {
@@ -1584,22 +1338,6 @@
   },
   {
    "id": "cattails",
-   "x": 16.48,
-   "y": 20.78,
-   "rot": 86,
-   "scale": 1.02,
-   "variant": 4
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 13.19,
-   "y": 20.05,
-   "rot": 187,
-   "scale": 1.04,
-   "variant": 7
-  },
-  {
-   "id": "cattails",
    "x": 44.9,
    "y": 5.57,
    "rot": 102,
@@ -1687,20 +1425,20 @@
    "variant": 6
   },
   {
-   "id": "marsh_leaves",
-   "x": 41.03,
-   "y": 10.39,
-   "rot": 272,
-   "scale": 0.93,
-   "variant": 8
+   "id": "cattails",
+   "x": 37.45,
+   "y": 10.46,
+   "rot": 197,
+   "scale": 0.8,
+   "variant": 7
   },
   {
-   "id": "reeds",
-   "x": 15.65,
-   "y": 21.4,
-   "rot": 234,
-   "scale": 0.65,
-   "variant": 8
+   "id": "marsh_leaves",
+   "x": 43.32,
+   "y": 4.32,
+   "rot": 67,
+   "scale": 1.0,
+   "variant": 7
   },
   {
    "id": "reeds",
@@ -1711,51 +1449,35 @@
    "variant": 2
   },
   {
-   "id": "marsh_leaves",
-   "x": 12.21,
-   "y": 20.13,
-   "rot": 35,
-   "scale": 0.68,
-   "variant": 4
-  },
-  {
-   "id": "reeds",
-   "x": 6.96,
-   "y": 27.4,
-   "rot": 9,
-   "scale": 0.61,
-   "variant": 6
-  },
-  {
    "id": "cattails",
-   "x": 36.89,
-   "y": 2.65,
-   "rot": 205,
-   "scale": 0.73,
+   "x": 42.08,
+   "y": 5.36,
+   "rot": 122,
+   "scale": 0.81,
    "variant": 8
   },
   {
-   "id": "reeds",
-   "x": 13.02,
-   "y": 29.91,
-   "rot": 20,
-   "scale": 0.94,
-   "variant": 1
-  },
-  {
-   "id": "reeds",
-   "x": 37.5,
-   "y": 1.07,
-   "rot": 178,
-   "scale": 0.72,
-   "variant": 3
-  },
-  {
    "id": "marsh_leaves",
-   "x": 18.59,
-   "y": 21.05,
-   "rot": 224,
-   "scale": 0.93,
+   "x": 39.96,
+   "y": 24.66,
+   "rot": 314,
+   "scale": 0.75,
+   "variant": 0
+  },
+  {
+   "id": "reeds",
+   "x": 38.43,
+   "y": 11.15,
+   "rot": 231,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "cattails",
+   "x": 30.48,
+   "y": 2.19,
+   "rot": 296,
+   "scale": 1.01,
    "variant": 8
   },
   {
@@ -1775,28 +1497,44 @@
    "variant": 1
   },
   {
-   "id": "reeds",
-   "x": 12.53,
-   "y": 28.72,
-   "rot": 293,
-   "scale": 0.72,
-   "variant": 5
-  },
-  {
-   "id": "reeds",
-   "x": 12.64,
-   "y": 5.46,
-   "rot": 194,
-   "scale": 0.99,
-   "variant": 0
+   "id": "marsh_leaves",
+   "x": 41.35,
+   "y": 10.43,
+   "rot": 182,
+   "scale": 0.78,
+   "variant": 6
   },
   {
    "id": "marsh_leaves",
-   "x": 23.05,
-   "y": 10.6,
-   "rot": 148,
-   "scale": 0.77,
-   "variant": 2
+   "x": 4.3,
+   "y": 27.15,
+   "rot": 332,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 43.47,
+   "y": 2.79,
+   "rot": 165,
+   "scale": 0.99,
+   "variant": 7
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 38.45,
+   "y": 1.08,
+   "rot": 247,
+   "scale": 0.66,
+   "variant": 5
+  },
+  {
+   "id": "cattails",
+   "x": 38.98,
+   "y": 29.22,
+   "rot": 352,
+   "scale": 0.98,
+   "variant": 6
   },
   {
    "id": "reeds",
@@ -1863,14 +1601,6 @@
    "variant": 7
   },
   {
-   "id": "reeds",
-   "x": 30.48,
-   "y": 2.69,
-   "rot": 298,
-   "scale": 0.61,
-   "variant": 4
-  },
-  {
    "id": "cattails",
    "x": 40.26,
    "y": 23.09,
@@ -1879,20 +1609,12 @@
    "variant": 0
   },
   {
-   "id": "cattails",
-   "x": 18.58,
-   "y": 22.27,
-   "rot": 15,
-   "scale": 0.91,
-   "variant": 0
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 0.95,
-   "y": 22.66,
-   "rot": 223,
-   "scale": 0.95,
-   "variant": 5
+   "id": "reeds",
+   "x": 1.45,
+   "y": 22.84,
+   "rot": 86,
+   "scale": 0.71,
+   "variant": 1
   },
   {
    "id": "cattails",
@@ -1920,51 +1642,83 @@
   },
   {
    "id": "cattails",
-   "x": 20.11,
-   "y": 21.09,
-   "rot": 311,
-   "scale": 0.77,
-   "variant": 5
+   "x": 32.24,
+   "y": 3.97,
+   "rot": 354,
+   "scale": 1.02,
+   "variant": 6
   },
   {
    "id": "reeds",
-   "x": 12.4,
-   "y": 27.37,
-   "rot": 73,
-   "scale": 0.87,
+   "x": 36.41,
+   "y": 10.9,
+   "rot": 71,
+   "scale": 1.03,
+   "variant": 2
+  },
+  {
+   "id": "cattails",
+   "x": 35.96,
+   "y": 5.9,
+   "rot": 76,
+   "scale": 0.72,
+   "variant": 8
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 22.48,
+   "y": 10.65,
+   "rot": 179,
+   "scale": 0.86,
+   "variant": 1
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 15.38,
+   "y": 27.28,
+   "rot": 56,
+   "scale": 0.96,
+   "variant": 1
+  },
+  {
+   "id": "cattails",
+   "x": 39.57,
+   "y": 4.78,
+   "rot": 16,
+   "scale": 0.89,
+   "variant": 7
+  },
+  {
+   "id": "reeds",
+   "x": 10.74,
+   "y": 27.01,
+   "rot": 227,
+   "scale": 0.84,
+   "variant": 0
+  },
+  {
+   "id": "reeds",
+   "x": 27.16,
+   "y": 8.77,
+   "rot": 241,
+   "scale": 0.77,
    "variant": 4
   },
   {
-   "id": "reeds",
-   "x": 29.22,
-   "y": 1.62,
-   "rot": 261,
-   "scale": 0.96,
-   "variant": 8
-  },
-  {
    "id": "cattails",
-   "x": 19.09,
-   "y": 20.53,
-   "rot": 211,
-   "scale": 0.78,
-   "variant": 8
+   "x": 40.65,
+   "y": 9.73,
+   "rot": 112,
+   "scale": 0.6,
+   "variant": 3
   },
   {
    "id": "reeds",
-   "x": 1.13,
-   "y": 23.63,
-   "rot": 140,
-   "scale": 0.76,
-   "variant": 8
-  },
-  {
-   "id": "cattails",
-   "x": 37.69,
-   "y": 23.92,
-   "rot": 222,
-   "scale": 0.92,
-   "variant": 0
+   "x": 40.32,
+   "y": 10.51,
+   "rot": 219,
+   "scale": 0.88,
+   "variant": 3
   },
   {
    "id": "marsh_leaves",
@@ -1975,20 +1729,28 @@
    "variant": 6
   },
   {
-   "id": "reeds",
-   "x": 17.03,
-   "y": 23.06,
-   "rot": 65,
-   "scale": 1.01,
-   "variant": 1
+   "id": "cattails",
+   "x": 6.68,
+   "y": 22.98,
+   "rot": 266,
+   "scale": 0.73,
+   "variant": 7
   },
   {
    "id": "reeds",
-   "x": 22.09,
-   "y": 10.9,
-   "rot": 293,
-   "scale": 0.92,
-   "variant": 4
+   "x": 36.02,
+   "y": 3.53,
+   "rot": 313,
+   "scale": 0.75,
+   "variant": 6
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 2.87,
+   "y": 24.03,
+   "rot": 85,
+   "scale": 0.99,
+   "variant": 8
   },
   {
    "id": "marsh_leaves",
@@ -1999,92 +1761,84 @@
    "variant": 7
   },
   {
+   "id": "marsh_leaves",
+   "x": 23.14,
+   "y": 10.18,
+   "rot": 183,
+   "scale": 0.63,
+   "variant": 6
+  },
+  {
    "id": "reeds",
-   "x": 14.35,
-   "y": 20.73,
-   "rot": 288,
-   "scale": 0.93,
-   "variant": 8
+   "x": 30.13,
+   "y": 0.44,
+   "rot": 338,
+   "scale": 0.81,
+   "variant": 2
   },
   {
-   "id": "cattails",
-   "x": 41.74,
-   "y": 0.34,
-   "rot": 176,
-   "scale": 0.88,
-   "variant": 8
+   "id": "marsh_leaves",
+   "x": 11.46,
+   "y": 27.98,
+   "rot": 331,
+   "scale": 0.81,
+   "variant": 5
   },
   {
-   "id": "cattails",
-   "x": 42.58,
-   "y": 5.58,
-   "rot": 113,
+   "id": "marsh_leaves",
+   "x": 35.9,
+   "y": 7.92,
+   "rot": 170,
    "scale": 0.77,
    "variant": 2
   },
   {
-   "id": "reeds",
-   "x": 21.32,
-   "y": 1.36,
-   "rot": 37,
-   "scale": 0.98,
-   "variant": 7
-  },
-  {
    "id": "cattails",
-   "x": 35.17,
-   "y": 11.74,
-   "rot": 151,
-   "scale": 0.98,
-   "variant": 4
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 16.65,
-   "y": 20.19,
-   "rot": 134,
-   "scale": 0.95,
-   "variant": 5
-  },
-  {
-   "id": "cattails",
-   "x": 14.56,
-   "y": 28.02,
-   "rot": 117,
-   "scale": 1.0,
-   "variant": 5
+   "x": 20.46,
+   "y": 12.87,
+   "rot": 101,
+   "scale": 0.8,
+   "variant": 8
   },
   {
    "id": "reeds",
-   "x": 0.92,
-   "y": 31.3,
-   "rot": 341,
-   "scale": 0.72,
+   "x": 7.38,
+   "y": 27.64,
+   "rot": 119,
+   "scale": 0.96,
    "variant": 3
   },
   {
    "id": "reeds",
-   "x": 39.66,
-   "y": 0.07,
-   "rot": 14,
-   "scale": 0.73,
-   "variant": 5
+   "x": 43.05,
+   "y": 5.16,
+   "rot": 49,
+   "scale": 0.72,
+   "variant": 7
   },
   {
-   "id": "cattails",
-   "x": 47.37,
-   "y": 0.11,
-   "rot": 356,
-   "scale": 0.96,
+   "id": "reeds",
+   "x": 38.57,
+   "y": 26.58,
+   "rot": 291,
+   "scale": 0.66,
    "variant": 2
   },
   {
-   "id": "marsh_leaves",
-   "x": 28.94,
-   "y": 2.69,
-   "rot": 186,
-   "scale": 0.66,
-   "variant": 5
+   "id": "reeds",
+   "x": 41.01,
+   "y": 4.96,
+   "rot": 194,
+   "scale": 0.82,
+   "variant": 0
+  },
+  {
+   "id": "reeds",
+   "x": 39.75,
+   "y": 11.14,
+   "rot": 305,
+   "scale": 0.75,
+   "variant": 2
   },
   {
    "id": "reeds",
@@ -2096,6 +1850,14 @@
   },
   {
    "id": "cattails",
+   "x": 37.83,
+   "y": 24.26,
+   "rot": 36,
+   "scale": 0.67,
+   "variant": 4
+  },
+  {
+   "id": "cattails",
    "x": 31.34,
    "y": 3.1,
    "rot": 346,
@@ -2103,12 +1865,12 @@
    "variant": 2
   },
   {
-   "id": "reeds",
-   "x": 39.42,
-   "y": 22.94,
-   "rot": 34,
-   "scale": 0.61,
-   "variant": 1
+   "id": "cattails",
+   "x": 19.91,
+   "y": 20.79,
+   "rot": 285,
+   "scale": 0.77,
+   "variant": 2
   },
   {
    "id": "reeds",
@@ -2128,35 +1890,19 @@
   },
   {
    "id": "cattails",
-   "x": 13.74,
-   "y": 20.81,
-   "rot": 197,
-   "scale": 0.98,
-   "variant": 8
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 36.02,
-   "y": 6.42,
-   "rot": 245,
-   "scale": 0.83,
-   "variant": 7
-  },
-  {
-   "id": "cattails",
-   "x": 41.47,
-   "y": 5.05,
-   "rot": 233,
-   "scale": 1.01,
-   "variant": 2
-  },
-  {
-   "id": "cattails",
    "x": 4.45,
    "y": 24.55,
    "rot": 93,
    "scale": 0.68,
    "variant": 8
+  },
+  {
+   "id": "cattails",
+   "x": 13.05,
+   "y": 9.67,
+   "rot": 82,
+   "scale": 0.86,
+   "variant": 3
   },
   {
    "id": "marsh_leaves",
@@ -2168,11 +1914,11 @@
   },
   {
    "id": "reeds",
-   "x": 45.89,
-   "y": 0.57,
-   "rot": 264,
-   "scale": 1.01,
-   "variant": 2
+   "x": 13.27,
+   "y": 29.36,
+   "rot": 280,
+   "scale": 0.94,
+   "variant": 5
   },
   {
    "id": "cattails",
@@ -2183,156 +1929,156 @@
    "variant": 4
   },
   {
-   "id": "cattails",
-   "x": 4.83,
-   "y": 23.79,
-   "rot": 289,
-   "scale": 0.91,
-   "variant": 6
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 46.15,
-   "y": 2.64,
-   "rot": 145,
-   "scale": 0.93,
-   "variant": 7
-  },
-  {
    "id": "reeds",
-   "x": 29.29,
-   "y": 0.68,
-   "rot": 203,
-   "scale": 0.98,
+   "x": 39.96,
+   "y": 0.38,
+   "rot": 244,
+   "scale": 0.81,
+   "variant": 1
+  },
+  {
+   "id": "cattails",
+   "x": 14.47,
+   "y": 28.03,
+   "rot": 29,
+   "scale": 0.96,
    "variant": 5
   },
   {
-   "id": "reeds",
-   "x": 11.74,
-   "y": 28.43,
-   "rot": 325,
-   "scale": 0.77,
-   "variant": 2
-  },
-  {
-   "id": "reeds",
-   "x": 12.59,
-   "y": 8.01,
-   "rot": 132,
-   "scale": 0.93,
-   "variant": 6
+   "id": "cattails",
+   "x": 0.11,
+   "y": 23.82,
+   "rot": 343,
+   "scale": 0.65,
+   "variant": 8
   },
   {
    "id": "cattails",
-   "x": 42.93,
-   "y": 4.13,
-   "rot": 330,
-   "scale": 0.78,
+   "x": 16.61,
+   "y": 23.36,
+   "rot": 140,
+   "scale": 0.74,
    "variant": 7
   },
   {
    "id": "reeds",
-   "x": 14.27,
-   "y": 5.43,
-   "rot": 214,
+   "x": 0.13,
+   "y": 31.36,
+   "rot": 100,
+   "scale": 0.68,
+   "variant": 5
+  },
+  {
+   "id": "cattails",
+   "x": 40.11,
+   "y": 1.22,
+   "rot": 43,
+   "scale": 0.93,
+   "variant": 7
+  },
+  {
+   "id": "reeds",
+   "x": 21.11,
+   "y": 0.98,
+   "rot": 18,
+   "scale": 0.76,
+   "variant": 4
+  },
+  {
+   "id": "reeds",
+   "x": 16.42,
+   "y": 12.65,
+   "rot": 154,
+   "scale": 0.72,
+   "variant": 1
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 6.14,
+   "y": 24.22,
+   "rot": 227,
+   "scale": 0.62,
+   "variant": 1
+  },
+  {
+   "id": "reeds",
+   "x": 12.12,
+   "y": 6.31,
+   "rot": 54,
+   "scale": 0.7,
+   "variant": 8
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 36.9,
+   "y": 10.18,
+   "rot": 27,
+   "scale": 0.9,
+   "variant": 8
+  },
+  {
+   "id": "reeds",
+   "x": 38.26,
+   "y": 10.35,
+   "rot": 241,
    "scale": 0.84,
    "variant": 2
   },
   {
    "id": "reeds",
-   "x": 16.54,
-   "y": 4.46,
-   "rot": 138,
-   "scale": 0.69,
-   "variant": 3
-  },
-  {
-   "id": "cattails",
-   "x": 37.29,
-   "y": 3.46,
-   "rot": 255,
-   "scale": 0.98,
-   "variant": 4
-  },
-  {
-   "id": "cattails",
-   "x": 18.02,
-   "y": 23.19,
-   "rot": 58,
-   "scale": 0.91,
-   "variant": 0
-  },
-  {
-   "id": "reeds",
-   "x": 22.45,
-   "y": 0.54,
-   "rot": 60,
-   "scale": 1.03,
-   "variant": 4
-  },
-  {
-   "id": "cattails",
-   "x": 36.19,
-   "y": 2.78,
-   "rot": 107,
-   "scale": 0.91,
-   "variant": 5
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 40.87,
-   "y": 29.92,
-   "rot": 50,
-   "scale": 0.99,
-   "variant": 4
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 0.46,
-   "y": 3.91,
-   "rot": 350,
-   "scale": 0.73,
+   "x": 39.29,
+   "y": 22.78,
+   "rot": 192,
+   "scale": 1.02,
    "variant": 2
   },
   {
    "id": "cattails",
-   "x": 32.58,
-   "y": 4.65,
-   "rot": 114,
-   "scale": 0.76,
-   "variant": 2
-  },
-  {
-   "id": "cattails",
-   "x": 15.26,
-   "y": 20.09,
-   "rot": 319,
-   "scale": 0.86,
+   "x": 21.42,
+   "y": 11.16,
+   "rot": 164,
+   "scale": 0.81,
    "variant": 8
   },
   {
-   "id": "reeds",
-   "x": 19.61,
-   "y": 23.26,
-   "rot": 5,
+   "id": "cattails",
+   "x": 40.89,
+   "y": 1.59,
+   "rot": 311,
    "scale": 1.04,
+   "variant": 2
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 26.17,
+   "y": 9.52,
+   "rot": 314,
+   "scale": 0.83,
+   "variant": 2
+  },
+  {
+   "id": "cattails",
+   "x": 18.27,
+   "y": 20.3,
+   "rot": 152,
+   "scale": 1.02,
+   "variant": 7
+  },
+  {
+   "id": "reeds",
+   "x": 26.53,
+   "y": 8.59,
+   "rot": 112,
+   "scale": 0.98,
    "variant": 6
   },
   {
    "id": "marsh_leaves",
-   "x": 40.17,
-   "y": 28.11,
-   "rot": 190,
-   "scale": 0.61,
+   "x": 17.49,
+   "y": 19.93,
+   "rot": 272,
+   "scale": 0.85,
    "variant": 8
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 12.89,
-   "y": 6.12,
-   "rot": 31,
-   "scale": 0.77,
-   "variant": 4
   },
   {
    "id": "marsh_leaves",
@@ -2351,20 +2097,28 @@
    "variant": 3
   },
   {
-   "id": "marsh_leaves",
-   "x": 5.52,
-   "y": 27.82,
-   "rot": 61,
-   "scale": 1.04,
+   "id": "reeds",
+   "x": 14.29,
+   "y": 5.41,
+   "rot": 102,
+   "scale": 0.92,
    "variant": 8
   },
   {
-   "id": "cattails",
-   "x": 0.3,
-   "y": 23.79,
-   "rot": 247,
-   "scale": 0.81,
+   "id": "marsh_leaves",
+   "x": 29.37,
+   "y": 1.26,
+   "rot": 295,
+   "scale": 0.98,
    "variant": 6
+  },
+  {
+   "id": "reeds",
+   "x": 22.52,
+   "y": 12.01,
+   "rot": 31,
+   "scale": 0.84,
+   "variant": 5
   },
   {
    "id": "marsh_leaves",
@@ -2376,83 +2130,115 @@
   },
   {
    "id": "reeds",
-   "x": 11.96,
-   "y": 8.4,
-   "rot": 288,
-   "scale": 0.67,
-   "variant": 8
-  },
-  {
-   "id": "reeds",
-   "x": 16.88,
-   "y": 23.93,
-   "rot": 16,
-   "scale": 0.73,
-   "variant": 3
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 2.39,
-   "y": 31.93,
-   "rot": 125,
-   "scale": 0.76,
-   "variant": 8
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 18.01,
-   "y": 21.61,
-   "rot": 23,
-   "scale": 1.02,
-   "variant": 8
+   "x": 33.74,
+   "y": 8.94,
+   "rot": 294,
+   "scale": 0.86,
+   "variant": 7
   },
   {
    "id": "cattails",
-   "x": 19.67,
-   "y": 22.51,
-   "rot": 285,
-   "scale": 1.0,
-   "variant": 3
+   "x": 39.13,
+   "y": 3.97,
+   "rot": 310,
+   "scale": 0.77,
+   "variant": 4
   },
   {
-   "id": "marsh_leaves",
-   "x": 38.58,
-   "y": 26.01,
-   "rot": 348,
-   "scale": 0.66,
+   "id": "cattails",
+   "x": 36.92,
+   "y": 2.71,
+   "rot": 32,
+   "scale": 0.82,
    "variant": 1
   },
   {
-   "id": "reeds",
-   "x": 38.68,
-   "y": 26.61,
-   "rot": 341,
-   "scale": 1.05,
+   "id": "cattails",
+   "x": 1.48,
+   "y": 24.02,
+   "rot": 114,
+   "scale": 0.76,
+   "variant": 0
+  },
+  {
+   "id": "cattails",
+   "x": 39.35,
+   "y": 10.46,
+   "rot": 241,
+   "scale": 0.82,
+   "variant": 5
+  },
+  {
+   "id": "cattails",
+   "x": 36.84,
+   "y": 6.15,
+   "rot": 270,
+   "scale": 1.03,
+   "variant": 5
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 0.14,
+   "y": 28.38,
+   "rot": 285,
+   "scale": 0.66,
    "variant": 3
   },
   {
-   "id": "marsh_leaves",
-   "x": 17.7,
-   "y": 22.36,
-   "rot": 17,
-   "scale": 0.89,
-   "variant": 2
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 47.02,
-   "y": 2.41,
-   "rot": 104,
+   "id": "cattails",
+   "x": 46.28,
+   "y": 4.91,
+   "rot": 244,
    "scale": 1.0,
-   "variant": 3
+   "variant": 6
+  },
+  {
+   "id": "cattails",
+   "x": 31.93,
+   "y": 2.95,
+   "rot": 293,
+   "scale": 0.9,
+   "variant": 1
+  },
+  {
+   "id": "cattails",
+   "x": 14.33,
+   "y": 28.85,
+   "rot": 194,
+   "scale": 0.7,
+   "variant": 0
+  },
+  {
+   "id": "reeds",
+   "x": 35.71,
+   "y": 12.13,
+   "rot": 329,
+   "scale": 0.72,
+   "variant": 1
   },
   {
    "id": "marsh_leaves",
-   "x": 30.49,
-   "y": 3.61,
-   "rot": 324,
-   "scale": 0.87,
-   "variant": 2
+   "x": 13.28,
+   "y": 8.84,
+   "rot": 325,
+   "scale": 0.96,
+   "variant": 3
+  },
+  {
+   "id": "cattails",
+   "x": 47.41,
+   "y": 1.53,
+   "rot": 276,
+   "scale": 0.85,
+   "variant": 4
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 29.07,
+   "y": 0.03,
+   "rot": 191,
+   "scale": 0.7,
+   "variant": 3
   },
   {
    "id": "reeds",
@@ -2463,428 +2249,380 @@
    "variant": 2
   },
   {
+   "id": "reeds",
+   "x": 30.31,
+   "y": 2.96,
+   "rot": 23,
+   "scale": 0.66,
+   "variant": 7
+  },
+  {
    "id": "marsh_leaves",
-   "x": 22.59,
-   "y": 11.49,
-   "rot": 43,
-   "scale": 0.99,
-   "variant": 3
-  },
-  {
-   "id": "reeds",
-   "x": 6.13,
-   "y": 27.02,
-   "rot": 17,
-   "scale": 0.72,
-   "variant": 1
-  },
-  {
-   "id": "reeds",
-   "x": 40.01,
-   "y": 24.06,
-   "rot": 313,
+   "x": 5.53,
+   "y": 26.81,
+   "rot": 98,
    "scale": 0.97,
-   "variant": 4
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 43.55,
-   "y": 0.29,
-   "rot": 343,
-   "scale": 0.68,
-   "variant": 7
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 31.99,
-   "y": 3.09,
-   "rot": 15,
-   "scale": 0.65,
-   "variant": 7
+   "variant": 6
   },
   {
    "id": "reeds",
-   "x": 8.05,
-   "y": 26.76,
-   "rot": 163,
-   "scale": 0.88,
-   "variant": 7
-  },
-  {
-   "id": "reeds",
-   "x": 14.76,
-   "y": 29.34,
-   "rot": 277,
-   "scale": 0.9,
-   "variant": 7
-  },
-  {
-   "id": "reeds",
-   "x": 40.94,
-   "y": 2.14,
-   "rot": 29,
-   "scale": 1.04,
-   "variant": 1
-  },
-  {
-   "id": "reeds",
-   "x": 15.87,
-   "y": 20.4,
-   "rot": 106,
-   "scale": 0.79,
-   "variant": 1
-  },
-  {
-   "id": "young_tree",
-   "x": 14.72,
-   "y": 31.46,
-   "rot": 159,
-   "scale": 0.97,
-   "variant": 4
-  },
-  {
-   "id": "willow",
-   "x": 15.24,
-   "y": 19.99,
-   "rot": 175,
-   "scale": 0.88,
+   "x": 22.33,
+   "y": 0.58,
+   "rot": 150,
+   "scale": 0.82,
    "variant": 2
   },
   {
-   "id": "mangrove",
-   "x": 39.85,
-   "y": 3.48,
-   "rot": 89,
-   "scale": 0.92,
-   "variant": 4
+   "id": "marsh_leaves",
+   "x": 2.36,
+   "y": 31.55,
+   "rot": 273,
+   "scale": 0.96,
+   "variant": 3
   },
   {
    "id": "willow",
-   "x": 40.82,
-   "y": 24.99,
-   "rot": 282,
-   "scale": 1.06,
-   "variant": 5
+   "x": 39.08,
+   "y": 21.14,
+   "rot": 271,
+   "scale": 0.9,
+   "variant": 2
   },
   {
    "id": "young_tree",
-   "x": 16.67,
-   "y": 28.57,
-   "rot": 89,
+   "x": 41.61,
+   "y": 10.47,
+   "rot": 359,
+   "scale": 0.99,
+   "variant": 1
+  },
+  {
+   "id": "willow",
+   "x": 1.16,
+   "y": 10.41,
+   "rot": 107,
+   "scale": 1.09,
+   "variant": 6
+  },
+  {
+   "id": "young_tree",
+   "x": 5.27,
+   "y": 10.96,
+   "rot": 332,
+   "scale": 0.86,
+   "variant": 3
+  },
+  {
+   "id": "young_tree",
+   "x": 30.8,
+   "y": 10.15,
+   "rot": 106,
    "scale": 0.97,
-   "variant": 5
-  },
-  {
-   "id": "young_tree",
-   "x": 6.81,
-   "y": 28.43,
-   "rot": 228,
-   "scale": 0.76,
-   "variant": 8
-  },
-  {
-   "id": "young_tree",
-   "x": 42.33,
-   "y": 21.21,
-   "rot": 188,
-   "scale": 1.07,
-   "variant": 8
+   "variant": 1
   },
   {
    "id": "willow",
-   "x": 36.09,
-   "y": 26.37,
-   "rot": 326,
+   "x": 30.2,
+   "y": 5.51,
+   "rot": 43,
    "scale": 1.09,
    "variant": 0
   },
   {
    "id": "willow",
-   "x": 11.8,
-   "y": 19.35,
-   "rot": 301,
-   "scale": 0.95,
+   "x": 29.99,
+   "y": 27.74,
+   "rot": 64,
+   "scale": 1.05,
+   "variant": 0
+  },
+  {
+   "id": "young_tree",
+   "x": 42.43,
+   "y": 21.01,
+   "rot": 2,
+   "scale": 0.85,
+   "variant": 2
+  },
+  {
+   "id": "mangrove",
+   "x": 29.18,
+   "y": 31.16,
+   "rot": 260,
+   "scale": 0.8,
    "variant": 1
   },
   {
-   "id": "young_tree",
-   "x": 39.47,
-   "y": 21.35,
-   "rot": 13,
-   "scale": 0.77,
-   "variant": 5
-  },
-  {
-   "id": "mangrove",
-   "x": 6.02,
-   "y": 13.7,
-   "rot": 203,
-   "scale": 0.9,
-   "variant": 3
-  },
-  {
    "id": "willow",
-   "x": 34.42,
-   "y": 29.7,
-   "rot": 28,
-   "scale": 0.89,
-   "variant": 3
-  },
-  {
-   "id": "willow",
-   "x": 9.72,
-   "y": 28.9,
-   "rot": 42,
-   "scale": 0.95,
-   "variant": 7
-  },
-  {
-   "id": "mangrove",
-   "x": 41.06,
-   "y": 31.57,
-   "rot": 105,
-   "scale": 0.81,
-   "variant": 6
-  },
-  {
-   "id": "young_tree",
-   "x": 22.31,
-   "y": 28.51,
-   "rot": 157,
-   "scale": 1.06,
+   "x": 37.55,
+   "y": 27.68,
+   "rot": 293,
+   "scale": 1.08,
    "variant": 8
   },
   {
    "id": "willow",
-   "x": 30.14,
-   "y": 11.47,
-   "rot": 310,
-   "scale": 0.9,
-   "variant": 6
+   "x": 28.16,
+   "y": 3.86,
+   "rot": 189,
+   "scale": 1.06,
+   "variant": 1
+  },
+  {
+   "id": "mangrove",
+   "x": 25.72,
+   "y": 25.69,
+   "rot": 182,
+   "scale": 1.05,
+   "variant": 5
+  },
+  {
+   "id": "mangrove",
+   "x": 11.67,
+   "y": 7.5,
+   "rot": 254,
+   "scale": 0.98,
+   "variant": 5
   },
   {
    "id": "willow",
-   "x": 47.65,
-   "y": 30.61,
+   "x": 29.2,
+   "y": 18.5,
+   "rot": 327,
+   "scale": 0.91,
+   "variant": 0
+  },
+  {
+   "id": "willow",
+   "x": 23.29,
+   "y": 27.76,
+   "rot": 81,
+   "scale": 0.98,
+   "variant": 2
+  },
+  {
+   "id": "willow",
+   "x": 0.76,
+   "y": 13.26,
+   "rot": 338,
+   "scale": 1.03,
+   "variant": 5
+  },
+  {
+   "id": "young_tree",
+   "x": 32.82,
+   "y": 4.75,
+   "rot": 124,
+   "scale": 0.9,
+   "variant": 0
+  },
+  {
+   "id": "willow",
+   "x": 5.79,
+   "y": 23.73,
    "rot": 2,
    "scale": 0.83,
    "variant": 7
   },
   {
-   "id": "willow",
-   "x": 33.37,
-   "y": 11.31,
-   "rot": 191,
+   "id": "young_tree",
+   "x": 21.7,
+   "y": 19.26,
+   "rot": 135,
+   "scale": 0.82,
+   "variant": 8
+  },
+  {
+   "id": "mangrove",
+   "x": 33.36,
+   "y": 29.81,
+   "rot": 253,
    "scale": 1.08,
-   "variant": 3
+   "variant": 5
   },
   {
    "id": "willow",
-   "x": 20.45,
-   "y": 0.61,
-   "rot": 246,
-   "scale": 0.93,
-   "variant": 7
-  },
-  {
-   "id": "willow",
-   "x": 18.75,
-   "y": 31.07,
-   "rot": 28,
-   "scale": 0.96,
-   "variant": 1
-  },
-  {
-   "id": "mangrove",
-   "x": 44.21,
-   "y": 8.65,
-   "rot": 169,
-   "scale": 0.75,
-   "variant": 4
-  },
-  {
-   "id": "mangrove",
-   "x": 31.35,
-   "y": 30.92,
-   "rot": 272,
-   "scale": 0.78,
+   "x": 44.07,
+   "y": 5.61,
+   "rot": 266,
+   "scale": 0.9,
    "variant": 8
   },
   {
    "id": "young_tree",
-   "x": 18.53,
-   "y": 20.03,
-   "rot": 150,
-   "scale": 0.96,
-   "variant": 4
-  },
-  {
-   "id": "young_tree",
-   "x": 1.26,
-   "y": 15.07,
-   "rot": 325,
-   "scale": 0.85,
-   "variant": 7
-  },
-  {
-   "id": "willow",
-   "x": 16.19,
-   "y": 0.62,
-   "rot": 88,
-   "scale": 1.0,
-   "variant": 7
-  },
-  {
-   "id": "young_tree",
-   "x": 35.73,
-   "y": 22.32,
-   "rot": 301,
-   "scale": 0.97,
-   "variant": 1
+   "x": 40.28,
+   "y": 23.55,
+   "rot": 277,
+   "scale": 1.03,
+   "variant": 8
   },
   {
    "id": "mangrove",
-   "x": 17.59,
-   "y": 24.68,
-   "rot": 117,
-   "scale": 0.92,
-   "variant": 2
+   "x": 30.87,
+   "y": 12.61,
+   "rot": 252,
+   "scale": 0.83,
+   "variant": 4
   },
   {
    "id": "willow",
-   "x": 2.21,
-   "y": 28.41,
-   "rot": 63,
+   "x": 1.5,
+   "y": 26.62,
+   "rot": 76,
    "scale": 0.86,
-   "variant": 4
-  },
-  {
-   "id": "young_tree",
-   "x": 23.95,
-   "y": 30.41,
-   "rot": 281,
-   "scale": 0.9,
-   "variant": 3
-  },
-  {
-   "id": "willow",
-   "x": 38.97,
-   "y": 29.51,
-   "rot": 32,
-   "scale": 0.77,
-   "variant": 4
-  },
-  {
-   "id": "mangrove",
-   "x": 31.54,
-   "y": 1.86,
-   "rot": 358,
-   "scale": 0.77,
-   "variant": 1
-  },
-  {
-   "id": "willow",
-   "x": 20.5,
-   "y": 23.5,
-   "rot": 147,
-   "scale": 0.99,
    "variant": 6
   },
   {
    "id": "willow",
-   "x": 15.44,
-   "y": 3.4,
-   "rot": 153,
-   "scale": 0.94,
+   "x": 15.34,
+   "y": 2.93,
+   "rot": 49,
+   "scale": 0.99,
+   "variant": 5
+  },
+  {
+   "id": "mangrove",
+   "x": 39.49,
+   "y": 29.86,
+   "rot": 215,
+   "scale": 0.95,
    "variant": 7
   },
   {
    "id": "willow",
-   "x": 27.12,
-   "y": 26.12,
-   "rot": 219,
-   "scale": 1.05,
-   "variant": 8
-  },
-  {
-   "id": "young_tree",
-   "x": 1.95,
-   "y": 1.33,
-   "rot": 331,
-   "scale": 0.87,
-   "variant": 4
-  },
-  {
-   "id": "mangrove",
-   "x": 31.87,
-   "y": 27.31,
-   "rot": 21,
-   "scale": 0.87,
-   "variant": 5
-  },
-  {
-   "id": "willow",
-   "x": 42.38,
-   "y": 4.78,
-   "rot": 244,
-   "scale": 0.78,
+   "x": 41.37,
+   "y": 2.86,
+   "rot": 273,
+   "scale": 1.06,
    "variant": 2
   },
   {
    "id": "willow",
-   "x": 27.85,
-   "y": 20.39,
-   "rot": 168,
-   "scale": 1.06,
-   "variant": 3
+   "x": 47.04,
+   "y": 30.38,
+   "rot": 195,
+   "scale": 0.89,
+   "variant": 8
   },
   {
    "id": "mangrove",
-   "x": 45.73,
-   "y": 5.55,
-   "rot": 354,
+   "x": 41.68,
+   "y": 30.94,
+   "rot": 8,
+   "scale": 1.02,
+   "variant": 0
+  },
+  {
+   "id": "willow",
+   "x": 19.96,
+   "y": 30.24,
+   "rot": 116,
+   "scale": 1.02,
+   "variant": 4
+  },
+  {
+   "id": "mangrove",
+   "x": 12.67,
+   "y": 30.98,
+   "rot": 295,
+   "scale": 1.08,
+   "variant": 0
+  },
+  {
+   "id": "willow",
+   "x": 44.27,
+   "y": 30.51,
+   "rot": 285,
+   "scale": 1.07,
+   "variant": 8
+  },
+  {
+   "id": "willow",
+   "x": 39.0,
+   "y": 3.31,
+   "rot": 138,
+   "scale": 0.79,
+   "variant": 2
+  },
+  {
+   "id": "willow",
+   "x": 15.67,
+   "y": 31.53,
+   "rot": 289,
+   "scale": 0.91,
+   "variant": 3
+  },
+  {
+   "id": "willow",
+   "x": 16.73,
+   "y": 28.67,
+   "rot": 262,
    "scale": 0.92,
-   "variant": 3
+   "variant": 7
+  },
+  {
+   "id": "young_tree",
+   "x": 36.57,
+   "y": 23.17,
+   "rot": 20,
+   "scale": 0.87,
+   "variant": 0
   },
   {
    "id": "mangrove",
-   "x": 42.97,
-   "y": 27.98,
-   "rot": 288,
+   "x": 4.06,
+   "y": 27.19,
+   "rot": 108,
+   "scale": 0.78,
+   "variant": 1
+  },
+  {
+   "id": "young_tree",
+   "x": 23.51,
+   "y": 30.71,
+   "rot": 345,
+   "scale": 1.1,
+   "variant": 5
+  },
+  {
+   "id": "mangrove",
+   "x": 44.37,
+   "y": 24.19,
+   "rot": 318,
+   "scale": 0.91,
+   "variant": 2
+  },
+  {
+   "id": "young_tree",
+   "x": 25.63,
+   "y": 19.45,
+   "rot": 250,
    "scale": 0.94,
    "variant": 0
   },
   {
    "id": "willow",
-   "x": 43.28,
-   "y": 30.61,
-   "rot": 359,
-   "scale": 1.01,
+   "x": 33.69,
+   "y": 13.4,
+   "rot": 206,
+   "scale": 0.79,
+   "variant": 8
+  },
+  {
+   "id": "mangrove",
+   "x": 44.21,
+   "y": 9.18,
+   "rot": 355,
+   "scale": 0.88,
+   "variant": 6
+  },
+  {
+   "id": "young_tree",
+   "x": 8.54,
+   "y": 31.56,
+   "rot": 2,
+   "scale": 0.78,
    "variant": 3
-  },
-  {
-   "id": "willow",
-   "x": 7.78,
-   "y": 31.17,
-   "rot": 70,
-   "scale": 0.81,
-   "variant": 1
-  },
-  {
-   "id": "mangrove",
-   "x": 0.99,
-   "y": 11.39,
-   "rot": 187,
-   "scale": 0.86,
-   "variant": 0
-  },
-  {
-   "id": "mangrove",
-   "x": 20.49,
-   "y": 26.89,
-   "rot": 212,
-   "scale": 0.77,
-   "variant": 5
   },
   {
    "id": "willow",
@@ -2896,35 +2634,51 @@
   },
   {
    "id": "mangrove",
-   "x": 43.95,
-   "y": 25.22,
-   "rot": 4,
-   "scale": 0.85,
+   "x": 0.53,
+   "y": 16.01,
+   "rot": 116,
+   "scale": 0.77,
    "variant": 7
   },
   {
-   "id": "mangrove",
-   "x": 4.43,
-   "y": 5.54,
-   "rot": 264,
-   "scale": 0.88,
-   "variant": 5
-  },
-  {
-   "id": "mangrove",
-   "x": 28.97,
-   "y": 17.13,
-   "rot": 195,
-   "scale": 0.98,
-   "variant": 5
+   "id": "willow",
+   "x": 7.84,
+   "y": 28.46,
+   "rot": 172,
+   "scale": 0.99,
+   "variant": 3
   },
   {
    "id": "willow",
-   "x": 0.78,
-   "y": 26.21,
-   "rot": 28,
-   "scale": 0.89,
-   "variant": 2
+   "x": 0.28,
+   "y": 21.49,
+   "rot": 239,
+   "scale": 0.94,
+   "variant": 5
+  },
+  {
+   "id": "young_tree",
+   "x": 27.88,
+   "y": 8.53,
+   "rot": 106,
+   "scale": 1.1,
+   "variant": 0
+  },
+  {
+   "id": "young_tree",
+   "x": 18.1,
+   "y": 13.1,
+   "rot": 336,
+   "scale": 0.85,
+   "variant": 8
+  },
+  {
+   "id": "mangrove",
+   "x": 25.87,
+   "y": 29.8,
+   "rot": 206,
+   "scale": 1.04,
+   "variant": 7
   },
   {
    "id": "willow",
@@ -2935,428 +2689,460 @@
    "variant": 4
   },
   {
-   "id": "mangrove",
-   "x": 37.39,
-   "y": 12.2,
-   "rot": 34,
-   "scale": 0.83,
-   "variant": 7
-  },
-  {
    "id": "young_tree",
-   "x": 11.72,
-   "y": 31.67,
-   "rot": 104,
-   "scale": 0.95,
-   "variant": 0
-  },
-  {
-   "id": "young_tree",
-   "x": 5.72,
-   "y": 9.71,
-   "rot": 98,
-   "scale": 1.07,
-   "variant": 0
-  },
-  {
-   "id": "old_stump",
-   "x": 32.68,
-   "y": 22.11,
-   "rot": 246,
-   "scale": 1.11,
+   "x": 19.63,
+   "y": 26.34,
+   "rot": 134,
+   "scale": 0.87,
    "variant": 6
   },
   {
+   "id": "mossy_stone",
+   "x": 5.69,
+   "y": 4.98,
+   "rot": 104,
+   "scale": 0.65,
+   "variant": 8
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 8.31,
+   "y": 5.7,
+   "rot": 202,
+   "scale": 0.76,
+   "variant": 4
+  },
+  {
    "id": "old_stump",
-   "x": 33.67,
-   "y": 22.3,
-   "rot": 289,
-   "scale": 0.77,
+   "x": 6.52,
+   "y": 5.25,
+   "rot": 29,
+   "scale": 0.96,
+   "variant": 3
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 7.84,
+   "y": 4.68,
+   "rot": 200,
+   "scale": 0.68,
+   "variant": 8
+  },
+  {
+   "id": "mossy_stone",
+   "x": 45.0,
+   "y": 26.17,
+   "rot": 267,
+   "scale": 0.71,
    "variant": 1
   },
   {
    "id": "mossy_stone",
-   "x": 13.3,
-   "y": 3.52,
-   "rot": 114,
-   "scale": 1.11,
-   "variant": 7
+   "x": 45.76,
+   "y": 26.6,
+   "rot": 60,
+   "scale": 1.21,
+   "variant": 1
+  },
+  {
+   "id": "old_stump",
+   "x": 45.15,
+   "y": 25.08,
+   "rot": 54,
+   "scale": 0.91,
+   "variant": 5
+  },
+  {
+   "id": "old_stump",
+   "x": 45.17,
+   "y": 28.25,
+   "rot": 328,
+   "scale": 0.79,
+   "variant": 8
   },
   {
    "id": "mossy_boulder",
-   "x": 11.39,
-   "y": 2.33,
-   "rot": 319,
-   "scale": 0.93,
-   "variant": 2
+   "x": 46.51,
+   "y": 29.09,
+   "rot": 169,
+   "scale": 0.66,
+   "variant": 6
   },
   {
    "id": "mossy_stone",
-   "x": 12.65,
-   "y": 4.59,
+   "x": 44.04,
+   "y": 29.3,
+   "rot": 112,
+   "scale": 1.02,
+   "variant": 8
+  },
+  {
+   "id": "mossy_stone",
+   "x": 21.64,
+   "y": 27.8,
+   "rot": 114,
+   "scale": 1.2,
+   "variant": 4
+  },
+  {
+   "id": "mossy_stone",
+   "x": 19.76,
+   "y": 28.31,
+   "rot": 253,
+   "scale": 1.15,
+   "variant": 2
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 20.98,
+   "y": 29.54,
+   "rot": 258,
+   "scale": 0.79,
+   "variant": 5
+  },
+  {
+   "id": "old_stump",
+   "x": 20.14,
+   "y": 27.34,
+   "rot": 247,
+   "scale": 0.7,
+   "variant": 0
+  },
+  {
+   "id": "mossy_stone",
+   "x": 28.52,
+   "y": 13.12,
    "rot": 317,
    "scale": 1.22,
    "variant": 5
   },
   {
    "id": "mossy_stone",
-   "x": 12.47,
-   "y": 2.29,
+   "x": 28.34,
+   "y": 10.82,
    "rot": 74,
    "scale": 1.22,
    "variant": 2
   },
   {
-   "id": "old_stump",
-   "x": 37.83,
-   "y": 29.56,
-   "rot": 111,
-   "scale": 0.77,
+   "id": "mossy_stone",
+   "x": 27.54,
+   "y": 12.72,
+   "rot": 82,
+   "scale": 1.04,
    "variant": 4
   },
   {
-   "id": "old_stump",
-   "x": 35.5,
-   "y": 30.74,
-   "rot": 21,
-   "scale": 0.7,
-   "variant": 1
-  },
-  {
    "id": "mossy_stone",
-   "x": 27.62,
-   "y": 10.09,
-   "rot": 138,
-   "scale": 1.07,
-   "variant": 5
-  },
-  {
-   "id": "old_stump",
-   "x": 26.46,
-   "y": 28.19,
-   "rot": 246,
-   "scale": 1.1,
-   "variant": 7
-  },
-  {
-   "id": "mossy_boulder",
-   "x": 25.8,
-   "y": 29.05,
-   "rot": 191,
-   "scale": 0.67,
-   "variant": 6
-  },
-  {
-   "id": "mossy_stone",
-   "x": 27.87,
-   "y": 27.86,
-   "rot": 353,
-   "scale": 0.69,
-   "variant": 2
-  },
-  {
-   "id": "mossy_stone",
-   "x": 33.56,
-   "y": 16.6,
-   "rot": 96,
-   "scale": 0.97,
-   "variant": 6
-  },
-  {
-   "id": "mossy_stone",
-   "x": 33.73,
-   "y": 17.65,
-   "rot": 63,
-   "scale": 0.66,
+   "x": 33.14,
+   "y": 10.65,
+   "rot": 265,
+   "scale": 0.68,
    "variant": 0
   },
   {
    "id": "mossy_boulder",
-   "x": 34.06,
-   "y": 18.48,
-   "rot": 149,
-   "scale": 0.96,
+   "x": 32.15,
+   "y": 11.35,
+   "rot": 331,
+   "scale": 1.25,
+   "variant": 8
+  },
+  {
+   "id": "mossy_stone",
+   "x": 31.31,
+   "y": 11.95,
+   "rot": 131,
+   "scale": 0.65,
+   "variant": 8
+  },
+  {
+   "id": "mossy_stone",
+   "x": 27.56,
+   "y": 29.29,
+   "rot": 325,
+   "scale": 1.11,
+   "variant": 3
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 28.61,
+   "y": 29.92,
+   "rot": 69,
+   "scale": 1.08,
+   "variant": 0
+  },
+  {
+   "id": "mossy_stone",
+   "x": 13.3,
+   "y": 1.25,
+   "rot": 166,
+   "scale": 0.73,
+   "variant": 8
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 14.57,
+   "y": 2.31,
+   "rot": 348,
+   "scale": 0.73,
+   "variant": 7
+  },
+  {
+   "id": "mossy_stone",
+   "x": 13.38,
+   "y": 1.96,
+   "rot": 67,
+   "scale": 0.99,
+   "variant": 1
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 46.51,
+   "y": 8.63,
+   "rot": 186,
+   "scale": 1.2,
+   "variant": 1
+  },
+  {
+   "id": "mossy_stone",
+   "x": 24.29,
+   "y": 16.79,
+   "rot": 340,
+   "scale": 0.78,
    "variant": 4
   },
   {
-   "id": "mossy_boulder",
-   "x": 23.03,
-   "y": 25.53,
-   "rot": 55,
-   "scale": 0.9,
+   "id": "old_stump",
+   "x": 24.38,
+   "y": 19.42,
+   "rot": 4,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "mossy_stone",
+   "x": 2.21,
+   "y": 26.74,
+   "rot": 71,
+   "scale": 0.92,
    "variant": 2
   },
   {
-   "id": "mossy_stone",
-   "x": 23.28,
-   "y": 24.36,
-   "rot": 153,
-   "scale": 1.2,
-   "variant": 8
-  },
-  {
    "id": "old_stump",
-   "x": 24.51,
-   "y": 25.17,
-   "rot": 82,
-   "scale": 1.03,
-   "variant": 8
+   "x": 2.69,
+   "y": 27.8,
+   "rot": 331,
+   "scale": 0.98,
+   "variant": 0
   },
   {
    "id": "mossy_stone",
-   "x": 34.38,
-   "y": 22.0,
-   "rot": 44,
-   "scale": 1.2,
-   "variant": 8
-  },
-  {
-   "id": "mossy_boulder",
-   "x": 35.21,
-   "y": 20.33,
-   "rot": 44,
-   "scale": 0.66,
-   "variant": 5
-  },
-  {
-   "id": "mossy_stone",
-   "x": 35.92,
-   "y": 21.23,
-   "rot": 200,
-   "scale": 0.68,
-   "variant": 5
-  },
-  {
-   "id": "mossy_stone",
-   "x": 34.91,
-   "y": 21.5,
+   "x": 31.62,
+   "y": 26.38,
    "rot": 152,
    "scale": 0.84,
    "variant": 3
   },
   {
+   "id": "mossy_stone",
+   "x": 32.07,
+   "y": 25.29,
+   "rot": 30,
+   "scale": 1.19,
+   "variant": 1
+  },
+  {
    "id": "old_stump",
-   "x": 15.88,
-   "y": 1.4,
-   "rot": 189,
-   "scale": 0.83,
-   "variant": 6
+   "x": 28.78,
+   "y": 24.79,
+   "rot": 46,
+   "scale": 1.11,
+   "variant": 8
+  },
+  {
+   "id": "old_stump",
+   "x": 29.98,
+   "y": 24.8,
+   "rot": 16,
+   "scale": 1.13,
+   "variant": 0
   },
   {
    "id": "mossy_stone",
-   "x": 15.15,
-   "y": 2.59,
-   "rot": 308,
+   "x": 30.12,
+   "y": 23.77,
+   "rot": 131,
+   "scale": 0.66,
+   "variant": 4
+  },
+  {
+   "id": "mossy_stone",
+   "x": 29.29,
+   "y": 25.89,
+   "rot": 259,
    "scale": 0.79,
    "variant": 1
   },
   {
-   "id": "mossy_boulder",
-   "x": 44.86,
-   "y": 27.29,
+   "id": "mossy_stone",
+   "x": 29.4,
+   "y": 5.22,
+   "rot": 49,
+   "scale": 0.74,
+   "variant": 5
+  },
+  {
+   "id": "old_stump",
+   "x": 29.35,
+   "y": 4.41,
+   "rot": 155,
+   "scale": 0.82,
+   "variant": 6
+  },
+  {
+   "id": "mossy_stone",
+   "x": 4.94,
+   "y": 6.27,
+   "rot": 130,
+   "scale": 1.18,
+   "variant": 6
+  },
+  {
+   "id": "old_stump",
+   "x": 2.02,
+   "y": 15.4,
+   "rot": 56,
+   "scale": 0.79,
+   "variant": 8
+  },
+  {
+   "id": "mossy_stone",
+   "x": 1.74,
+   "y": 14.36,
    "rot": 112,
-   "scale": 0.65,
-   "variant": 6
-  },
-  {
-   "id": "mossy_boulder",
-   "x": 42.86,
-   "y": 26.59,
-   "rot": 64,
-   "scale": 1.12,
-   "variant": 2
-  },
-  {
-   "id": "mossy_stone",
-   "x": 44.81,
-   "y": 25.98,
-   "rot": 221,
-   "scale": 0.83,
-   "variant": 2
-  },
-  {
-   "id": "mossy_stone",
-   "x": 43.98,
-   "y": 26.99,
-   "rot": 254,
-   "scale": 0.98,
-   "variant": 1
-  },
-  {
-   "id": "mossy_boulder",
-   "x": 17.27,
-   "y": 17.39,
-   "rot": 196,
-   "scale": 0.87,
-   "variant": 1
-  },
-  {
-   "id": "mossy_boulder",
-   "x": 17.26,
-   "y": 18.94,
-   "rot": 126,
-   "scale": 1.01,
-   "variant": 2
-  },
-  {
-   "id": "mossy_stone",
-   "x": 18.37,
-   "y": 18.04,
-   "rot": 151,
-   "scale": 1.1,
-   "variant": 1
-  },
-  {
-   "id": "mossy_boulder",
-   "x": 12.6,
-   "y": 18.14,
-   "rot": 255,
-   "scale": 0.97,
-   "variant": 3
-  },
-  {
-   "id": "mossy_stone",
-   "x": 46.88,
-   "y": 25.42,
-   "rot": 175,
-   "scale": 0.72,
-   "variant": 1
-  },
-  {
-   "id": "mossy_stone",
-   "x": 47.43,
-   "y": 25.64,
-   "rot": 279,
-   "scale": 0.9,
-   "variant": 3
-  },
-  {
-   "id": "mossy_stone",
-   "x": 21.86,
-   "y": 31.3,
-   "rot": 103,
-   "scale": 1.24,
+   "scale": 1.14,
    "variant": 6
   },
   {
    "id": "mossy_stone",
-   "x": 21.08,
-   "y": 30.97,
+   "x": 0.19,
+   "y": 14.59,
+   "rot": 15,
+   "scale": 0.73,
+   "variant": 5
+  },
+  {
+   "id": "mossy_stone",
+   "x": 28.13,
+   "y": 26.52,
    "rot": 217,
    "scale": 0.83,
    "variant": 8
   },
   {
-   "id": "mossy_boulder",
-   "x": 44.47,
-   "y": 22.67,
-   "rot": 219,
-   "scale": 0.99,
-   "variant": 8
-  },
-  {
    "id": "mossy_stone",
-   "x": 38.57,
-   "y": 19.28,
-   "rot": 49,
-   "scale": 0.94,
-   "variant": 1
-  },
-  {
-   "id": "old_stump",
-   "x": 6.67,
-   "y": 4.67,
-   "rot": 59,
-   "scale": 0.68,
-   "variant": 3
-  },
-  {
-   "id": "mossy_boulder",
-   "x": 5.84,
-   "y": 5.28,
-   "rot": 273,
-   "scale": 0.72,
-   "variant": 8
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 39.59,
-   "y": 31.49,
-   "rot": 323,
-   "scale": 0.98,
-   "variant": 4
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 10.33,
-   "y": 31.24,
-   "rot": 119,
-   "scale": 0.98,
-   "variant": 6
-  },
-  {
-   "id": "tall_grass",
-   "x": 0.96,
-   "y": 14.23,
-   "rot": 331,
-   "scale": 1.0,
-   "variant": 4
-  },
-  {
-   "id": "weeds",
-   "x": 39.71,
-   "y": 30.33,
-   "rot": 170,
-   "scale": 0.83,
-   "variant": 4
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 35.7,
-   "y": 25.85,
-   "rot": 298,
-   "scale": 0.78,
-   "variant": 1
+   "x": 27.34,
+   "y": 27.79,
+   "rot": 73,
+   "scale": 0.82,
+   "variant": 7
   },
   {
    "id": "cattails",
-   "x": 4.67,
-   "y": 16.8,
-   "rot": 228,
-   "scale": 0.77,
-   "variant": 0
+   "x": 4.6,
+   "y": 7.7,
+   "rot": 15,
+   "scale": 0.65,
+   "variant": 7
   },
   {
    "id": "marsh_leaves",
-   "x": 30.28,
-   "y": 17.97,
-   "rot": 28,
+   "x": 37.52,
+   "y": 11.37,
+   "rot": 87,
+   "scale": 0.85,
+   "variant": 3
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 10.65,
+   "y": 28.03,
+   "rot": 307,
+   "scale": 1.04,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 46.12,
+   "y": 30.93,
+   "rot": 318,
+   "scale": 0.94,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 8.98,
+   "y": 29.64,
+   "rot": 340,
+   "scale": 0.72,
+   "variant": 5
+  },
+  {
+   "id": "cattails",
+   "x": 26.43,
+   "y": 10.49,
+   "rot": 287,
+   "scale": 1.03,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 27.28,
+   "y": 9.43,
+   "rot": 289,
+   "scale": 0.76,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 17.67,
+   "y": 25.18,
+   "rot": 291,
+   "scale": 0.61,
+   "variant": 5
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 36.69,
+   "y": 24.7,
+   "rot": 160,
+   "scale": 0.61,
+   "variant": 7
+  },
+  {
+   "id": "reeds",
+   "x": 38.65,
+   "y": 20.25,
+   "rot": 214,
    "scale": 0.93,
    "variant": 8
   },
   {
-   "id": "marsh_leaves",
-   "x": 1.74,
-   "y": 13.43,
-   "rot": 26,
-   "scale": 0.91,
-   "variant": 3
+   "id": "weeds",
+   "x": 35.51,
+   "y": 6.79,
+   "rot": 237,
+   "scale": 0.92,
+   "variant": 4
   },
   {
-   "id": "marsh_leaves",
-   "x": 7.0,
-   "y": 5.74,
-   "rot": 354,
-   "scale": 0.7,
-   "variant": 3
-  },
-  {
-   "id": "tall_grass",
-   "x": 6.78,
-   "y": 11.7,
-   "rot": 301,
-   "scale": 1.04,
-   "variant": 3
+   "id": "cattails",
+   "x": 3.49,
+   "y": 16.75,
+   "rot": 146,
+   "scale": 0.69,
+   "variant": 2
   },
   {
    "id": "tall_grass",
@@ -3367,12 +3153,36 @@
    "variant": 1
   },
   {
+   "id": "reeds",
+   "x": 3.7,
+   "y": 5.78,
+   "rot": 260,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
    "id": "marsh_leaves",
-   "x": 35.34,
-   "y": 28.93,
-   "rot": 218,
-   "scale": 0.65,
-   "variant": 8
+   "x": 29.85,
+   "y": 29.94,
+   "rot": 120,
+   "scale": 0.86,
+   "variant": 3
+  },
+  {
+   "id": "reeds",
+   "x": 11.93,
+   "y": 29.84,
+   "rot": 111,
+   "scale": 0.94,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 5.53,
+   "y": 5.81,
+   "rot": 81,
+   "scale": 0.71,
+   "variant": 1
   },
   {
    "id": "reeds",
@@ -3392,67 +3202,43 @@
   },
   {
    "id": "reeds",
-   "x": 2.65,
-   "y": 5.39,
-   "rot": 333,
-   "scale": 0.69,
-   "variant": 4
-  },
-  {
-   "id": "weeds",
-   "x": 30.08,
-   "y": 13.38,
-   "rot": 344,
-   "scale": 0.87,
-   "variant": 6
-  },
-  {
-   "id": "weeds",
-   "x": 5.64,
-   "y": 6.46,
-   "rot": 57,
-   "scale": 0.74,
+   "x": 40.43,
+   "y": 30.46,
+   "rot": 8,
+   "scale": 0.71,
    "variant": 3
   },
   {
    "id": "tall_grass",
-   "x": 12.87,
-   "y": 19.2,
-   "rot": 356,
-   "scale": 0.97,
-   "variant": 2
-  },
-  {
-   "id": "reeds",
-   "x": 36.53,
-   "y": 19.48,
-   "rot": 358,
-   "scale": 0.71,
-   "variant": 7
-  },
-  {
-   "id": "weeds",
-   "x": 12.65,
-   "y": 6.66,
-   "rot": 189,
-   "scale": 0.6,
-   "variant": 3
-  },
-  {
-   "id": "cattails",
-   "x": 28.98,
-   "y": 13.71,
-   "rot": 262,
-   "scale": 0.69,
+   "x": 7.03,
+   "y": 16.2,
+   "rot": 224,
+   "scale": 0.79,
    "variant": 0
   },
   {
+   "id": "cattails",
+   "x": 45.39,
+   "y": 30.6,
+   "rot": 16,
+   "scale": 0.95,
+   "variant": 6
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 40.53,
+   "y": 21.04,
+   "rot": 131,
+   "scale": 0.86,
+   "variant": 4
+  },
+  {
    "id": "reeds",
-   "x": 35.49,
-   "y": 18.49,
-   "rot": 244,
-   "scale": 0.88,
-   "variant": 8
+   "x": 6.98,
+   "y": 6.61,
+   "rot": 154,
+   "scale": 0.92,
+   "variant": 6
   },
   {
    "id": "tall_grass",
@@ -3464,27 +3250,27 @@
   },
   {
    "id": "reeds",
-   "x": 45.88,
-   "y": 31.44,
-   "rot": 327,
-   "scale": 0.88,
-   "variant": 2
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 9.81,
-   "y": 15.23,
-   "rot": 333,
-   "scale": 0.8,
-   "variant": 5
+   "x": 5.56,
+   "y": 14.2,
+   "rot": 179,
+   "scale": 0.94,
+   "variant": 7
   },
   {
    "id": "reeds",
-   "x": 5.14,
-   "y": 28.7,
-   "rot": 243,
-   "scale": 0.75,
+   "x": 1.53,
+   "y": 27.6,
+   "rot": 166,
+   "scale": 0.62,
    "variant": 7
+  },
+  {
+   "id": "tall_grass",
+   "x": 15.63,
+   "y": 29.61,
+   "rot": 221,
+   "scale": 0.64,
+   "variant": 5
   },
   {
    "id": "weeds",
@@ -3495,12 +3281,20 @@
    "variant": 8
   },
   {
+   "id": "tall_grass",
+   "x": 31.19,
+   "y": 31.13,
+   "rot": 237,
+   "scale": 0.96,
+   "variant": 8
+  },
+  {
    "id": "weeds",
-   "x": 4.66,
-   "y": 23.01,
-   "rot": 6,
-   "scale": 0.76,
-   "variant": 6
+   "x": 42.3,
+   "y": 29.56,
+   "rot": 74,
+   "scale": 0.85,
+   "variant": 1
   },
   {
    "id": "weeds",
@@ -3527,100 +3321,92 @@
    "variant": 6
   },
   {
-   "id": "cattails",
-   "x": 15.29,
-   "y": 31.87,
-   "rot": 323,
-   "scale": 0.64,
+   "id": "marsh_leaves",
+   "x": 45.67,
+   "y": 23.97,
+   "rot": 311,
+   "scale": 0.87,
    "variant": 7
   },
   {
-   "id": "reeds",
-   "x": 33.05,
-   "y": 30.71,
-   "rot": 74,
-   "scale": 0.99,
-   "variant": 1
-  },
-  {
    "id": "marsh_leaves",
-   "x": 31.55,
-   "y": 17.55,
-   "rot": 18,
-   "scale": 0.65,
-   "variant": 7
-  },
-  {
-   "id": "weeds",
-   "x": 41.08,
-   "y": 18.74,
-   "rot": 30,
-   "scale": 0.91,
-   "variant": 0
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 38.17,
-   "y": 21.85,
-   "rot": 207,
-   "scale": 0.83,
-   "variant": 0
-  },
-  {
-   "id": "reeds",
-   "x": 9.61,
-   "y": 19.25,
-   "rot": 71,
-   "scale": 0.77,
-   "variant": 6
-  },
-  {
-   "id": "tall_grass",
-   "x": 6.36,
-   "y": 20.29,
-   "rot": 43,
-   "scale": 0.91,
+   "x": 3.82,
+   "y": 20.45,
+   "rot": 259,
+   "scale": 1.01,
    "variant": 3
   },
   {
-   "id": "reeds",
-   "x": 45.78,
-   "y": 29.69,
-   "rot": 264,
-   "scale": 0.79,
-   "variant": 2
-  },
-  {
    "id": "cattails",
-   "x": 4.16,
-   "y": 28.16,
-   "rot": 38,
-   "scale": 0.76,
-   "variant": 8
+   "x": 37.04,
+   "y": 30.23,
+   "rot": 204,
+   "scale": 0.65,
+   "variant": 6
   },
   {
    "id": "marsh_leaves",
-   "x": 35.91,
-   "y": 24.8,
-   "rot": 122,
-   "scale": 0.65,
+   "x": 4.56,
+   "y": 28.75,
+   "rot": 256,
+   "scale": 1.04,
+   "variant": 5
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 31.82,
+   "y": 10.08,
+   "rot": 348,
+   "scale": 0.62,
+   "variant": 3
+  },
+  {
+   "id": "cattails",
+   "x": 5.24,
+   "y": 4.47,
+   "rot": 151,
+   "scale": 0.89,
+   "variant": 4
+  },
+  {
+   "id": "reeds",
+   "x": 31.53,
+   "y": 8.74,
+   "rot": 283,
+   "scale": 0.9,
+   "variant": 3
+  },
+  {
+   "id": "tall_grass",
+   "x": 12.21,
+   "y": 5.15,
+   "rot": 336,
+   "scale": 0.72,
    "variant": 0
   },
   {
    "id": "marsh_leaves",
-   "x": 28.81,
-   "y": 8.39,
-   "rot": 101,
-   "scale": 0.93,
-   "variant": 7
+   "x": 31.2,
+   "y": 16.67,
+   "rot": 314,
+   "scale": 0.73,
+   "variant": 8
   },
   {
-   "id": "tall_grass",
-   "x": 2.47,
-   "y": 22.22,
-   "rot": 274,
-   "scale": 1.02,
+   "id": "reeds",
+   "x": 34.74,
+   "y": 6.31,
+   "rot": 236,
+   "scale": 0.63,
    "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 9.22,
+   "y": 28.31,
+   "rot": 309,
+   "scale": 0.7,
+   "variant": 2
   },
   {
    "id": "reeds",
@@ -3648,14 +3434,6 @@
   },
   {
    "id": "marsh_leaves",
-   "x": 3.19,
-   "y": 20.56,
-   "rot": 164,
-   "scale": 0.94,
-   "variant": 8
-  },
-  {
-   "id": "marsh_leaves",
    "x": 30.62,
    "y": 30.51,
    "rot": 213,
@@ -3663,27 +3441,35 @@
    "variant": 6
   },
   {
-   "id": "weeds",
-   "x": 39.98,
-   "y": 22.57,
-   "rot": 283,
-   "scale": 0.95,
-   "variant": 4
+   "id": "cattails",
+   "x": 36.36,
+   "y": 26.6,
+   "rot": 315,
+   "scale": 0.92,
+   "variant": 7
   },
   {
-   "id": "marsh_leaves",
-   "x": 35.0,
-   "y": 27.47,
-   "rot": 251,
-   "scale": 0.86,
+   "id": "weeds",
+   "x": 29.82,
+   "y": 12.77,
+   "rot": 19,
+   "scale": 0.9,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 25.22,
+   "y": 27.14,
+   "rot": 77,
+   "scale": 0.74,
    "variant": 1
   },
   {
    "id": "marsh_leaves",
-   "x": 12.13,
-   "y": 29.71,
-   "rot": 206,
-   "scale": 0.72,
+   "x": 44.57,
+   "y": 31.37,
+   "rot": 294,
+   "scale": 0.99,
    "variant": 8
   },
   {
@@ -3695,28 +3481,20 @@
    "variant": 1
   },
   {
-   "id": "weeds",
-   "x": 35.6,
-   "y": 12.65,
-   "rot": 9,
-   "scale": 1.0,
-   "variant": 0
-  },
-  {
    "id": "marsh_leaves",
-   "x": 37.37,
-   "y": 2.07,
-   "rot": 202,
-   "scale": 1.04,
-   "variant": 6
+   "x": 8.64,
+   "y": 15.24,
+   "rot": 267,
+   "scale": 0.85,
+   "variant": 1
   },
   {
-   "id": "weeds",
-   "x": 42.26,
-   "y": 28.93,
-   "rot": 75,
-   "scale": 0.71,
-   "variant": 6
+   "id": "reeds",
+   "x": 0.6,
+   "y": 28.56,
+   "rot": 178,
+   "scale": 1.04,
+   "variant": 5
   },
   {
    "id": "weeds",
@@ -3735,36 +3513,52 @@
    "variant": 6
   },
   {
-   "id": "reeds",
-   "x": 3.29,
-   "y": 29.03,
-   "rot": 193,
-   "scale": 0.67,
-   "variant": 5
-  },
-  {
    "id": "tall_grass",
-   "x": 8.58,
-   "y": 21.2,
-   "rot": 190,
-   "scale": 0.66,
-   "variant": 2
-  },
-  {
-   "id": "tall_grass",
-   "x": 30.96,
-   "y": 0.94,
-   "rot": 77,
-   "scale": 0.73,
+   "x": 35.63,
+   "y": 24.39,
+   "rot": 55,
+   "scale": 0.63,
    "variant": 8
   },
   {
-   "id": "weeds",
-   "x": 27.45,
-   "y": 18.77,
-   "rot": 221,
-   "scale": 1.02,
+   "id": "reeds",
+   "x": 38.25,
+   "y": 11.74,
+   "rot": 344,
+   "scale": 0.93,
+   "variant": 3
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 7.55,
+   "y": 30.88,
+   "rot": 300,
+   "scale": 0.85,
+   "variant": 1
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 31.02,
+   "y": 11.71,
+   "rot": 273,
+   "scale": 0.72,
+   "variant": 1
+  },
+  {
+   "id": "tall_grass",
+   "x": 35.99,
+   "y": 20.64,
+   "rot": 149,
+   "scale": 0.81,
    "variant": 2
+  },
+  {
+   "id": "cattails",
+   "x": 26.6,
+   "y": 19.17,
+   "rot": 172,
+   "scale": 0.77,
+   "variant": 3
   },
   {
    "id": "marsh_leaves",
@@ -3775,84 +3569,116 @@
    "variant": 7
   },
   {
-   "id": "cattails",
-   "x": 19.28,
-   "y": 0.04,
-   "rot": 79,
-   "scale": 0.68,
-   "variant": 4
+   "id": "reeds",
+   "x": 35.4,
+   "y": 7.61,
+   "rot": 63,
+   "scale": 0.96,
+   "variant": 6
   },
   {
-   "id": "tall_grass",
-   "x": 15.23,
-   "y": 29.27,
-   "rot": 117,
-   "scale": 0.76,
-   "variant": 6
+   "id": "reeds",
+   "x": 43.75,
+   "y": 28.66,
+   "rot": 133,
+   "scale": 0.66,
+   "variant": 5
   },
   {
    "id": "weeds",
-   "x": 44.24,
-   "y": 24.27,
-   "rot": 124,
-   "scale": 0.66,
-   "variant": 1
-  },
-  {
-   "id": "reeds",
-   "x": 41.25,
-   "y": 21.59,
-   "rot": 221,
-   "scale": 0.95,
-   "variant": 8
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 2.47,
-   "y": 23.48,
-   "rot": 39,
+   "x": 28.79,
+   "y": 16.56,
+   "rot": 320,
    "scale": 0.63,
-   "variant": 3
-  },
-  {
-   "id": "reeds",
-   "x": 32.45,
-   "y": 12.88,
-   "rot": 80,
-   "scale": 0.81,
    "variant": 6
   },
   {
    "id": "tall_grass",
-   "x": 5.9,
-   "y": 23.26,
-   "rot": 258,
-   "scale": 0.98,
-   "variant": 4
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 2.9,
-   "y": 16.77,
-   "rot": 155,
-   "scale": 0.83,
-   "variant": 8
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 37.96,
-   "y": 3.91,
-   "rot": 305,
-   "scale": 0.93,
+   "x": 34.7,
+   "y": 12.85,
+   "rot": 93,
+   "scale": 0.91,
    "variant": 8
   },
   {
    "id": "tall_grass",
-   "x": 7.36,
-   "y": 21.8,
-   "rot": 10,
+   "x": 29.36,
+   "y": 10.51,
+   "rot": 263,
+   "scale": 0.67,
+   "variant": 7
+  },
+  {
+   "id": "tall_grass",
+   "x": 2.67,
+   "y": 16.61,
+   "rot": 271,
+   "scale": 0.69,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 5.26,
+   "y": 22.44,
+   "rot": 137,
    "scale": 0.86,
+   "variant": 8
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 35.81,
+   "y": 31.38,
+   "rot": 220,
+   "scale": 0.66,
+   "variant": 4
+  },
+  {
+   "id": "tall_grass",
+   "x": 36.09,
+   "y": 27.58,
+   "rot": 327,
+   "scale": 0.98,
+   "variant": 8
+  },
+  {
+   "id": "tall_grass",
+   "x": 3.27,
+   "y": 21.3,
+   "rot": 306,
+   "scale": 0.96,
    "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 15.2,
+   "y": 28.74,
+   "rot": 19,
+   "scale": 0.86,
+   "variant": 5
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 38.44,
+   "y": 29.61,
+   "rot": 244,
+   "scale": 0.7,
+   "variant": 0
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 18.5,
+   "y": 13.76,
+   "rot": 62,
+   "scale": 0.82,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 25.85,
+   "y": 27.95,
+   "rot": 96,
+   "scale": 0.81,
+   "variant": 6
   },
   {
    "id": "weeds",
@@ -3871,60 +3697,52 @@
    "variant": 7
   },
   {
-   "id": "weeds",
-   "x": 38.69,
-   "y": 20.35,
-   "rot": 40,
-   "scale": 0.66,
-   "variant": 4
-  },
-  {
-   "id": "tall_grass",
-   "x": 47.22,
-   "y": 31.72,
-   "rot": 295,
-   "scale": 0.67,
-   "variant": 5
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 31.58,
-   "y": 11.67,
-   "rot": 3,
-   "scale": 0.68,
-   "variant": 5
-  },
-  {
-   "id": "weeds",
-   "x": 33.74,
-   "y": 19.64,
-   "rot": 39,
-   "scale": 0.63,
-   "variant": 8
-  },
-  {
-   "id": "cattails",
-   "x": 42.01,
-   "y": 29.85,
-   "rot": 315,
-   "scale": 0.61,
+   "id": "reeds",
+   "x": 7.37,
+   "y": 5.9,
+   "rot": 80,
+   "scale": 0.87,
    "variant": 6
   },
   {
-   "id": "marsh_leaves",
-   "x": 31.06,
-   "y": 29.44,
-   "rot": 348,
-   "scale": 0.66,
+   "id": "weeds",
+   "x": 4.33,
+   "y": 6.96,
+   "rot": 350,
+   "scale": 0.86,
+   "variant": 3
+  },
+  {
+   "id": "tall_grass",
+   "x": 16.58,
+   "y": 30.58,
+   "rot": 359,
+   "scale": 0.91,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 1.4,
+   "y": 11.39,
+   "rot": 303,
+   "scale": 0.88,
    "variant": 8
   },
   {
-   "id": "reeds",
-   "x": 40.59,
-   "y": 21.98,
-   "rot": 98,
-   "scale": 1.05,
+   "id": "tall_grass",
+   "x": 38.0,
+   "y": 28.53,
+   "rot": 71,
+   "scale": 0.83,
    "variant": 3
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 5.77,
+   "y": 12.63,
+   "rot": 27,
+   "scale": 0.87,
+   "variant": 7
   },
   {
    "id": "weeds",
@@ -3935,52 +3753,28 @@
    "variant": 3
   },
   {
-   "id": "reeds",
-   "x": 46.59,
-   "y": 9.78,
-   "rot": 293,
-   "scale": 0.78,
-   "variant": 6
+   "id": "weeds",
+   "x": 26.98,
+   "y": 12.32,
+   "rot": 84,
+   "scale": 0.63,
+   "variant": 5
   },
   {
-   "id": "marsh_leaves",
-   "x": 47.29,
-   "y": 19.94,
-   "rot": 352,
+   "id": "tall_grass",
+   "x": 32.77,
+   "y": 1.77,
+   "rot": 351,
    "scale": 0.7,
-   "variant": 8
-  },
-  {
-   "id": "cattails",
-   "x": 2.8,
-   "y": 27.5,
-   "rot": 220,
-   "scale": 0.88,
-   "variant": 7
-  },
-  {
-   "id": "reeds",
-   "x": 40.24,
-   "y": 24.79,
-   "rot": 215,
-   "scale": 0.69,
-   "variant": 4
+   "variant": 3
   },
   {
    "id": "weeds",
-   "x": 30.23,
-   "y": 29.51,
-   "rot": 283,
-   "scale": 0.99,
-   "variant": 0
-  },
-  {
-   "id": "reeds",
-   "x": 3.59,
-   "y": 27.3,
-   "rot": 215,
-   "scale": 0.92,
-   "variant": 0
+   "x": 38.28,
+   "y": 22.54,
+   "rot": 282,
+   "scale": 0.95,
+   "variant": 2
   },
   {
    "id": "weeds",
@@ -3991,100 +3785,92 @@
    "variant": 7
   },
   {
-   "id": "weeds",
-   "x": 3.75,
-   "y": 23.0,
-   "rot": 140,
-   "scale": 0.96,
-   "variant": 0
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 36.16,
-   "y": 31.07,
-   "rot": 346,
-   "scale": 0.91,
-   "variant": 7
-  },
-  {
-   "id": "weeds",
-   "x": 26.75,
-   "y": 10.74,
-   "rot": 114,
-   "scale": 0.86,
-   "variant": 8
-  },
-  {
-   "id": "reeds",
-   "x": 8.75,
-   "y": 13.0,
-   "rot": 214,
-   "scale": 0.98,
-   "variant": 1
+   "id": "tall_grass",
+   "x": 30.8,
+   "y": 1.51,
+   "rot": 21,
+   "scale": 0.84,
+   "variant": 3
   },
   {
    "id": "tall_grass",
-   "x": 4.25,
-   "y": 26.88,
-   "rot": 107,
-   "scale": 0.71,
+   "x": 15.65,
+   "y": 30.53,
+   "rot": 166,
+   "scale": 0.7,
+   "variant": 0
+  },
+  {
+   "id": "reeds",
+   "x": 42.44,
+   "y": 26.86,
+   "rot": 216,
+   "scale": 0.64,
+   "variant": 0
+  },
+  {
+   "id": "reeds",
+   "x": 16.7,
+   "y": 31.59,
+   "rot": 321,
+   "scale": 0.9,
+   "variant": 1
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 31.32,
+   "y": 19.83,
+   "rot": 92,
+   "scale": 0.99,
+   "variant": 4
+  },
+  {
+   "id": "cattails",
+   "x": 23.24,
+   "y": 11.29,
+   "rot": 338,
+   "scale": 0.76,
+   "variant": 2
+  },
+  {
+   "id": "reeds",
+   "x": 35.14,
+   "y": 21.6,
+   "rot": 328,
+   "scale": 0.94,
    "variant": 5
   },
   {
    "id": "marsh_leaves",
-   "x": 34.28,
-   "y": 20.52,
-   "rot": 321,
-   "scale": 0.98,
-   "variant": 6
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 8.32,
-   "y": 31.66,
-   "rot": 144,
-   "scale": 0.97,
-   "variant": 3
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 16.36,
-   "y": 2.15,
-   "rot": 108,
-   "scale": 0.79,
+   "x": 42.51,
+   "y": 10.37,
+   "rot": 120,
+   "scale": 0.63,
    "variant": 3
   },
   {
    "id": "reeds",
-   "x": 8.75,
-   "y": 29.81,
-   "rot": 211,
-   "scale": 0.87,
-   "variant": 2
-  },
-  {
-   "id": "tall_grass",
-   "x": 27.91,
-   "y": 22.41,
-   "rot": 95,
-   "scale": 0.64,
+   "x": 34.63,
+   "y": 26.93,
+   "rot": 47,
+   "scale": 0.7,
    "variant": 4
   },
   {
-   "id": "tall_grass",
-   "x": 36.48,
-   "y": 28.32,
-   "rot": 147,
-   "scale": 0.83,
-   "variant": 0
+   "id": "marsh_leaves",
+   "x": 3.28,
+   "y": 23.25,
+   "rot": 180,
+   "scale": 0.75,
+   "variant": 1
   },
   {
-   "id": "tall_grass",
-   "x": 30.1,
-   "y": 1.25,
-   "rot": 178,
-   "scale": 0.8,
-   "variant": 7
+   "id": "marsh_leaves",
+   "x": 0.32,
+   "y": 25.92,
+   "rot": 76,
+   "scale": 0.88,
+   "variant": 0
   },
   {
    "id": "tall_grass",
@@ -4096,74 +3882,82 @@
   },
   {
    "id": "tall_grass",
-   "x": 28.63,
-   "y": 18.44,
-   "rot": 149,
-   "scale": 0.85,
+   "x": 32.74,
+   "y": 12.94,
+   "rot": 94,
+   "scale": 0.86,
    "variant": 4
-  },
-  {
-   "id": "reeds",
-   "x": 5.49,
-   "y": 11.15,
-   "rot": 124,
-   "scale": 0.73,
-   "variant": 5
-  },
-  {
-   "id": "tall_grass",
-   "x": 34.16,
-   "y": 12.57,
-   "rot": 204,
-   "scale": 0.8,
-   "variant": 1
-  },
-  {
-   "id": "tall_grass",
-   "x": 6.49,
-   "y": 21.21,
-   "rot": 290,
-   "scale": 0.73,
-   "variant": 0
   },
   {
    "id": "weeds",
-   "x": 9.36,
-   "y": 31.13,
-   "rot": 45,
+   "x": 42.76,
+   "y": 30.78,
+   "rot": 180,
    "scale": 0.8,
-   "variant": 5
+   "variant": 1
   },
   {
    "id": "reeds",
-   "x": 30.66,
-   "y": 12.26,
-   "rot": 1,
-   "scale": 0.87,
-   "variant": 8
+   "x": 29.02,
+   "y": 9.63,
+   "rot": 95,
+   "scale": 0.62,
+   "variant": 0
   },
   {
-   "id": "tall_grass",
-   "x": 4.11,
-   "y": 15.41,
-   "rot": 223,
-   "scale": 0.99,
+   "id": "reeds",
+   "x": 32.18,
+   "y": 28.46,
+   "rot": 196,
+   "scale": 0.81,
+   "variant": 0
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 12.36,
+   "y": 16.35,
+   "rot": 353,
+   "scale": 0.62,
    "variant": 1
   },
   {
    "id": "marsh_leaves",
-   "x": 34.05,
-   "y": 13.59,
-   "rot": 27,
-   "scale": 0.72,
+   "x": 42.58,
+   "y": 28.75,
+   "rot": 181,
+   "scale": 0.86,
+   "variant": 0
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 31.96,
+   "y": 0.19,
+   "rot": 41,
+   "scale": 0.65,
+   "variant": 0
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 37.36,
+   "y": 22.59,
+   "rot": 57,
+   "scale": 0.78,
+   "variant": 7
+  },
+  {
+   "id": "tall_grass",
+   "x": 5.76,
+   "y": 29.36,
+   "rot": 329,
+   "scale": 0.98,
    "variant": 4
   },
   {
    "id": "marsh_leaves",
-   "x": 9.9,
-   "y": 7.24,
-   "rot": 335,
-   "scale": 0.74,
+   "x": 4.26,
+   "y": 23.74,
+   "rot": 40,
+   "scale": 1.0,
    "variant": 1
   },
   {
@@ -4175,388 +3969,316 @@
    "variant": 5
   },
   {
-   "id": "weeds",
-   "x": 40.17,
-   "y": 20.98,
-   "rot": 183,
-   "scale": 0.84,
-   "variant": 5
-  },
-  {
    "id": "reeds",
-   "x": 4.53,
-   "y": 14.32,
-   "rot": 86,
-   "scale": 0.94,
+   "x": 39.11,
+   "y": 31.77,
+   "rot": 89,
+   "scale": 0.95,
    "variant": 6
   },
   {
-   "id": "cattails",
-   "x": 15.71,
-   "y": 28.05,
-   "rot": 259,
+   "id": "weeds",
+   "x": 27.48,
+   "y": 18.31,
+   "rot": 240,
    "scale": 0.74,
-   "variant": 5
-  },
-  {
-   "id": "weeds",
-   "x": 13.94,
-   "y": 13.53,
-   "rot": 196,
-   "scale": 0.61,
-   "variant": 0
-  },
-  {
-   "id": "cattails",
-   "x": 31.21,
-   "y": 8.62,
-   "rot": 217,
-   "scale": 1.01,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 40.28,
-   "y": 29.47,
-   "rot": 278,
-   "scale": 0.76,
-   "variant": 4
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 31.21,
-   "y": 20.06,
-   "rot": 220,
-   "scale": 0.68,
-   "variant": 3
-  },
-  {
-   "id": "weeds",
-   "x": 37.3,
-   "y": 29.97,
-   "rot": 219,
-   "scale": 0.62,
-   "variant": 3
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 37.04,
-   "y": 31.57,
-   "rot": 77,
-   "scale": 0.6,
-   "variant": 0
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 34.71,
-   "y": 24.52,
-   "rot": 248,
-   "scale": 0.79,
-   "variant": 8
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 32.62,
-   "y": 20.13,
-   "rot": 128,
-   "scale": 0.87,
-   "variant": 5
-  },
-  {
-   "id": "reeds",
-   "x": 5.85,
-   "y": 29.23,
-   "rot": 287,
-   "scale": 0.76,
    "variant": 7
   },
   {
-   "id": "cattails",
-   "x": 29.03,
-   "y": 9.19,
-   "rot": 61,
+   "id": "reeds",
+   "x": 37.54,
+   "y": 26.75,
+   "rot": 299,
+   "scale": 0.82,
+   "variant": 2
+  },
+  {
+   "id": "reeds",
+   "x": 6.22,
+   "y": 28.67,
+   "rot": 297,
    "scale": 0.77,
    "variant": 5
   },
   {
-   "id": "marsh_leaves",
-   "x": 26.6,
-   "y": 27.31,
-   "rot": 47,
-   "scale": 0.82,
-   "variant": 8
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 41.61,
-   "y": 22.63,
-   "rot": 93,
-   "scale": 0.79,
-   "variant": 4
-  },
-  {
-   "id": "weeds",
-   "x": 17.75,
-   "y": 31.02,
-   "rot": 60,
-   "scale": 0.7,
-   "variant": 7
-  },
-  {
-   "id": "reeds",
-   "x": 10.21,
-   "y": 29.88,
-   "rot": 152,
-   "scale": 1.0,
-   "variant": 8
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 19.83,
-   "y": 13.37,
-   "rot": 257,
-   "scale": 0.83,
-   "variant": 5
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 4.05,
-   "y": 23.91,
-   "rot": 135,
-   "scale": 0.72,
-   "variant": 7
-  },
-  {
-   "id": "reeds",
-   "x": 42.42,
-   "y": 31.61,
-   "rot": 213,
-   "scale": 0.96,
-   "variant": 7
-  },
-  {
-   "id": "weeds",
-   "x": 1.28,
-   "y": 12.53,
-   "rot": 31,
-   "scale": 0.72,
-   "variant": 4
-  },
-  {
    "id": "tall_grass",
-   "x": 35.87,
-   "y": 23.59,
-   "rot": 17,
-   "scale": 0.93,
+   "x": 30.57,
+   "y": 7.95,
+   "rot": 175,
+   "scale": 1.04,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 10.92,
+   "y": 8.11,
+   "rot": 190,
+   "scale": 0.8,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 15.27,
+   "y": 31.92,
+   "rot": 189,
+   "scale": 0.77,
+   "variant": 1
+  },
+  {
+   "id": "cattails",
+   "x": 4.78,
+   "y": 16.58,
+   "rot": 122,
+   "scale": 0.83,
    "variant": 6
   },
   {
    "id": "reeds",
-   "x": 6.88,
-   "y": 29.46,
-   "rot": 168,
-   "scale": 0.82,
+   "x": 4.03,
+   "y": 14.49,
+   "rot": 238,
+   "scale": 0.67,
+   "variant": 0
+  },
+  {
+   "id": "cattails",
+   "x": 30.27,
+   "y": 13.75,
+   "rot": 266,
+   "scale": 0.6,
+   "variant": 7
+  },
+  {
+   "id": "reeds",
+   "x": 3.21,
+   "y": 27.18,
+   "rot": 150,
+   "scale": 0.76,
+   "variant": 7
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 32.71,
+   "y": 13.84,
+   "rot": 17,
+   "scale": 0.84,
    "variant": 7
   },
   {
    "id": "tall_grass",
-   "x": 36.79,
-   "y": 23.58,
-   "rot": 54,
-   "scale": 0.62,
-   "variant": 4
+   "x": 10.57,
+   "y": 29.01,
+   "rot": 213,
+   "scale": 0.6,
+   "variant": 3
   },
   {
-   "id": "marsh_leaves",
-   "x": 6.29,
-   "y": 10.92,
-   "rot": 359,
-   "scale": 0.61,
+   "id": "weeds",
+   "x": 46.48,
+   "y": 31.78,
+   "rot": 225,
+   "scale": 1.04,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 27.83,
+   "y": 12.13,
+   "rot": 118,
+   "scale": 0.79,
+   "variant": 8
+  },
+  {
+   "id": "cattails",
+   "x": 23.0,
+   "y": 17.67,
+   "rot": 325,
+   "scale": 0.65,
+   "variant": 2
+  },
+  {
+   "id": "cattails",
+   "x": 30.4,
+   "y": 11.25,
+   "rot": 23,
+   "scale": 0.65,
    "variant": 2
   },
   {
    "id": "tall_grass",
-   "x": 34.73,
-   "y": 6.47,
-   "rot": 115,
+   "x": 31.51,
+   "y": 28.94,
+   "rot": 202,
    "scale": 0.8,
-   "variant": 4
-  },
-  {
-   "id": "tall_grass",
-   "x": 46.53,
-   "y": 28.12,
-   "rot": 158,
-   "scale": 0.81,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 13.89,
-   "y": 31.24,
-   "rot": 242,
-   "scale": 0.95,
-   "variant": 3
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 11.79,
-   "y": 6.79,
-   "rot": 58,
-   "scale": 0.7,
-   "variant": 4
-  },
-  {
-   "id": "cattails",
-   "x": 35.03,
-   "y": 5.05,
-   "rot": 93,
-   "scale": 1.03,
-   "variant": 3
+   "variant": 2
   },
   {
    "id": "reeds",
-   "x": 33.36,
-   "y": 12.66,
-   "rot": 255,
-   "scale": 0.79,
-   "variant": 7
-  },
-  {
-   "id": "weeds",
-   "x": 15.14,
-   "y": 30.51,
-   "rot": 114,
-   "scale": 0.63,
-   "variant": 5
-  },
-  {
-   "id": "weeds",
-   "x": 11.19,
-   "y": 13.56,
-   "rot": 162,
-   "scale": 0.88,
-   "variant": 6
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 8.41,
-   "y": 28.08,
-   "rot": 302,
-   "scale": 0.78,
-   "variant": 4
-  },
-  {
-   "id": "tall_grass",
-   "x": 38.79,
-   "y": 22.27,
-   "rot": 136,
-   "scale": 0.68,
-   "variant": 5
-  },
-  {
-   "id": "reeds",
-   "x": 17.3,
-   "y": 29.01,
-   "rot": 81,
-   "scale": 0.9,
+   "x": 9.77,
+   "y": 29.64,
+   "rot": 155,
+   "scale": 0.71,
    "variant": 8
   },
   {
    "id": "weeds",
-   "x": 11.53,
-   "y": 7.68,
-   "rot": 340,
-   "scale": 0.67,
-   "variant": 8
-  },
-  {
-   "id": "tall_grass",
-   "x": 36.51,
-   "y": 18.63,
-   "rot": 208,
-   "scale": 0.78,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 4.74,
-   "y": 7.96,
-   "rot": 83,
-   "scale": 0.93,
-   "variant": 6
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 37.02,
-   "y": 21.45,
-   "rot": 334,
-   "scale": 1.02,
-   "variant": 6
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 35.85,
-   "y": 31.82,
-   "rot": 156,
-   "scale": 0.7,
-   "variant": 7
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 24.22,
-   "y": 27.14,
-   "rot": 353,
-   "scale": 0.82,
-   "variant": 8
-  },
-  {
-   "id": "cattails",
-   "x": 38.33,
-   "y": 28.87,
-   "rot": 125,
-   "scale": 0.92,
-   "variant": 3
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 0.71,
-   "y": 13.27,
-   "rot": 222,
+   "x": 6.25,
+   "y": 30.5,
+   "rot": 5,
    "scale": 0.64,
-   "variant": 0
-  },
-  {
-   "id": "marsh_leaves",
-   "x": 40.54,
-   "y": 31.01,
-   "rot": 181,
-   "scale": 0.68,
    "variant": 7
   },
   {
    "id": "reeds",
-   "x": 10.87,
-   "y": 29.42,
-   "rot": 192,
-   "scale": 0.93,
+   "x": 1.63,
+   "y": 12.54,
+   "rot": 30,
+   "scale": 0.7,
    "variant": 8
   },
   {
+   "id": "cattails",
+   "x": 13.81,
+   "y": 4.98,
+   "rot": 253,
+   "scale": 0.85,
+   "variant": 5
+  },
+  {
    "id": "marsh_leaves",
-   "x": 31.0,
-   "y": 18.25,
-   "rot": 224,
-   "scale": 0.83,
-   "variant": 7
+   "x": 12.7,
+   "y": 29.89,
+   "rot": 42,
+   "scale": 0.73,
+   "variant": 1
+  },
+  {
+   "id": "cattails",
+   "x": 1.42,
+   "y": 28.66,
+   "rot": 55,
+   "scale": 0.76,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 17.42,
+   "y": 23.92,
+   "rot": 157,
+   "scale": 0.74,
+   "variant": 8
+  },
+  {
+   "id": "cattails",
+   "x": 16.04,
+   "y": 28.84,
+   "rot": 321,
+   "scale": 0.85,
+   "variant": 4
+  },
+  {
+   "id": "cattails",
+   "x": 38.26,
+   "y": 3.88,
+   "rot": 185,
+   "scale": 0.82,
+   "variant": 3
+  },
+  {
+   "id": "reeds",
+   "x": 8.3,
+   "y": 6.87,
+   "rot": 355,
+   "scale": 0.78,
+   "variant": 5
   },
   {
    "id": "tall_grass",
-   "x": 3.78,
-   "y": 22.09,
-   "rot": 10,
-   "scale": 0.74,
+   "x": 41.11,
+   "y": 24.47,
+   "rot": 28,
+   "scale": 1.01,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 34.11,
+   "y": 18.72,
+   "rot": 243,
+   "scale": 0.61,
    "variant": 3
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 24.68,
+   "y": 30.83,
+   "rot": 16,
+   "scale": 0.96,
+   "variant": 3
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 44.88,
+   "y": 5.38,
+   "rot": 326,
+   "scale": 0.68,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 27.81,
+   "y": 11.2,
+   "rot": 164,
+   "scale": 0.84,
+   "variant": 7
+  },
+  {
+   "id": "reeds",
+   "x": 43.1,
+   "y": 28.03,
+   "rot": 123,
+   "scale": 0.7,
+   "variant": 1
+  },
+  {
+   "id": "tall_grass",
+   "x": 46.83,
+   "y": 20.01,
+   "rot": 222,
+   "scale": 0.83,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 17.44,
+   "y": 30.68,
+   "rot": 66,
+   "scale": 1.05,
+   "variant": 6
+  },
+  {
+   "id": "cattails",
+   "x": 30.58,
+   "y": 18.57,
+   "rot": 95,
+   "scale": 0.93,
+   "variant": 2
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 16.53,
+   "y": 29.76,
+   "rot": 206,
+   "scale": 0.96,
+   "variant": 6
+  },
+  {
+   "id": "reeds",
+   "x": 22.55,
+   "y": 22.04,
+   "rot": 267,
+   "scale": 0.96,
+   "variant": 2
   },
   {
    "id": "reeds",
@@ -4567,172 +4289,116 @@
    "variant": 7
   },
   {
-   "id": "tall_grass",
-   "x": 4.74,
-   "y": 6.36,
-   "rot": 72,
-   "scale": 0.65,
-   "variant": 8
+   "id": "weeds",
+   "x": 33.47,
+   "y": 17.78,
+   "rot": 17,
+   "scale": 0.81,
+   "variant": 5
+  },
+  {
+   "id": "reeds",
+   "x": 2.25,
+   "y": 28.27,
+   "rot": 6,
+   "scale": 0.79,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 3.42,
+   "y": 28.17,
+   "rot": 158,
+   "scale": 0.79,
+   "variant": 1
   },
   {
    "id": "cattails",
-   "x": 27.6,
-   "y": 12.15,
-   "rot": 273,
-   "scale": 0.77,
-   "variant": 7
+   "x": 40.89,
+   "y": 22.1,
+   "rot": 52,
+   "scale": 0.66,
+   "variant": 3
   },
   {
-   "id": "marsh_leaves",
-   "x": 1.99,
-   "y": 15.63,
-   "rot": 173,
-   "scale": 0.85,
+   "id": "weeds",
+   "x": 7.1,
+   "y": 28.99,
+   "rot": 289,
+   "scale": 0.91,
    "variant": 2
   },
   {
-   "id": "weeds",
-   "x": 12.87,
-   "y": 29.9,
-   "rot": 312,
-   "scale": 0.75,
-   "variant": 5
-  },
-  {
    "id": "marsh_leaves",
-   "x": 0.28,
-   "y": 0.6,
-   "rot": 297,
-   "scale": 0.69,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 28.21,
-   "y": 10.28,
-   "rot": 302,
-   "scale": 0.73,
-   "variant": 4
-  },
-  {
-   "id": "cattails",
-   "x": 40.23,
-   "y": 18.65,
-   "rot": 55,
-   "scale": 0.86,
-   "variant": 5
-  },
-  {
-   "id": "reeds",
-   "x": 7.41,
-   "y": 27.88,
-   "rot": 180,
-   "scale": 0.96,
-   "variant": 5
-  },
-  {
-   "id": "reeds",
-   "x": 43.42,
-   "y": 10.5,
-   "rot": 208,
-   "scale": 0.71,
-   "variant": 7
-  },
-  {
-   "id": "weeds",
-   "x": 32.79,
-   "y": 13.76,
-   "rot": 42,
-   "scale": 0.77,
-   "variant": 5
-  },
-  {
-   "id": "reeds",
-   "x": 2.37,
-   "y": 14.46,
-   "rot": 81,
+   "x": 32.3,
+   "y": 0.89,
+   "rot": 144,
    "scale": 0.91,
    "variant": 5
   },
   {
    "id": "tall_grass",
-   "x": 27.12,
-   "y": 9.62,
-   "rot": 277,
-   "scale": 0.77,
-   "variant": 4
+   "x": 33.54,
+   "y": 22.99,
+   "rot": 223,
+   "scale": 0.74,
+   "variant": 6
   },
   {
-   "id": "weeds",
-   "x": 34.16,
-   "y": 16.4,
-   "rot": 262,
-   "scale": 0.97,
-   "variant": 4
-  },
-  {
-   "id": "tall_grass",
-   "x": 33.7,
-   "y": 28.78,
-   "rot": 97,
-   "scale": 0.66,
-   "variant": 4
+   "id": "cattails",
+   "x": 46.83,
+   "y": 6.42,
+   "rot": 57,
+   "scale": 1.03,
+   "variant": 2
   },
   {
    "id": "reeds",
-   "x": 43.38,
-   "y": 28.98,
-   "rot": 169,
-   "scale": 0.73,
-   "variant": 1
+   "x": 4.82,
+   "y": 14.45,
+   "rot": 288,
+   "scale": 0.8,
+   "variant": 5
   },
   {
-   "id": "marsh_leaves",
-   "x": 13.9,
-   "y": 19.87,
-   "rot": 318,
-   "scale": 0.61,
+   "id": "tall_grass",
+   "x": 42.85,
+   "y": 25.57,
+   "rot": 106,
+   "scale": 0.79,
    "variant": 3
   },
   {
    "id": "cattails",
-   "x": 17.12,
-   "y": 31.82,
-   "rot": 123,
-   "scale": 0.72,
-   "variant": 6
+   "x": 37.26,
+   "y": 3.06,
+   "rot": 171,
+   "scale": 0.9,
+   "variant": 3
   },
   {
-   "id": "weeds",
-   "x": 10.94,
-   "y": 30.6,
-   "rot": 103,
-   "scale": 0.74,
+   "id": "reeds",
+   "x": 40.18,
+   "y": 22.83,
+   "rot": 81,
+   "scale": 0.69,
+   "variant": 7
+  },
+  {
+   "id": "cattails",
+   "x": 11.85,
+   "y": 8.32,
+   "rot": 72,
+   "scale": 0.66,
    "variant": 0
   },
   {
    "id": "marsh_leaves",
-   "x": 32.3,
-   "y": 1.49,
-   "rot": 168,
-   "scale": 0.81,
+   "x": 29.79,
+   "y": 11.91,
+   "rot": 229,
+   "scale": 0.76,
    "variant": 4
-  },
-  {
-   "id": "weeds",
-   "x": 1.74,
-   "y": 27.68,
-   "rot": 126,
-   "scale": 0.96,
-   "variant": 6
-  },
-  {
-   "id": "reeds",
-   "x": 37.35,
-   "y": 28.56,
-   "rot": 319,
-   "scale": 0.99,
-   "variant": 2
   },
   {
    "id": "reeds",
@@ -4743,12 +4409,12 @@
    "variant": 4
   },
   {
-   "id": "marsh_leaves",
-   "x": 42.46,
-   "y": 30.73,
-   "rot": 174,
-   "scale": 0.7,
-   "variant": 5
+   "id": "tall_grass",
+   "x": 43.05,
+   "y": 26.4,
+   "rot": 65,
+   "scale": 0.87,
+   "variant": 8
   },
   {
    "id": "tall_grass",
@@ -4759,618 +4425,570 @@
    "variant": 0
   },
   {
+   "id": "marsh_leaves",
+   "x": 16.27,
+   "y": 1.36,
+   "rot": 286,
+   "scale": 0.99,
+   "variant": 0
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 10.74,
+   "y": 31.15,
+   "rot": 34,
+   "scale": 0.79,
+   "variant": 0
+  },
+  {
+   "id": "marsh_leaves",
+   "x": 30.24,
+   "y": 9.81,
+   "rot": 269,
+   "scale": 0.96,
+   "variant": 4
+  },
+  {
    "id": "reeds",
-   "x": 16.31,
-   "y": 13.58,
-   "rot": 255,
+   "x": 2.13,
+   "y": 5.23,
+   "rot": 34,
+   "scale": 0.75,
+   "variant": 5
+  },
+  {
+   "id": "driftwood",
+   "x": 22.54,
+   "y": 29.38,
+   "rot": 28,
+   "scale": 0.68,
+   "variant": 4
+  },
+  {
+   "id": "driftwood",
+   "x": 22.41,
+   "y": 28.68,
+   "rot": 177,
+   "scale": 0.78,
+   "variant": 8
+  },
+  {
+   "id": "driftwood",
+   "x": 22.61,
+   "y": 30.06,
+   "rot": 151,
+   "scale": 0.71,
+   "variant": 3
+  },
+  {
+   "id": "driftwood",
+   "x": 21.93,
+   "y": 29.88,
+   "rot": 323,
+   "scale": 0.68,
+   "variant": 1
+  },
+  {
+   "id": "driftwood",
+   "x": 23.66,
+   "y": 29.07,
+   "rot": 34,
+   "scale": 0.87,
+   "variant": 3
+  },
+  {
+   "id": "driftwood",
+   "x": 11.62,
+   "y": 1.89,
+   "rot": 143,
+   "scale": 0.76,
+   "variant": 1
+  },
+  {
+   "id": "driftwood",
+   "x": 12.48,
+   "y": 1.43,
+   "rot": 92,
+   "scale": 0.74,
+   "variant": 2
+  },
+  {
+   "id": "driftwood",
+   "x": 12.29,
+   "y": 2.83,
+   "rot": 26,
+   "scale": 0.91,
+   "variant": 6
+  },
+  {
+   "id": "driftwood",
+   "x": 32.98,
+   "y": 25.67,
+   "rot": 287,
+   "scale": 0.74,
+   "variant": 7
+  },
+  {
+   "id": "bones",
+   "x": 33.54,
+   "y": 26.33,
+   "rot": 325,
    "scale": 0.8,
    "variant": 3
   },
   {
-   "id": "marsh_leaves",
-   "x": 37.53,
-   "y": 26.34,
-   "rot": 263,
-   "scale": 0.62,
-   "variant": 2
-  },
-  {
-   "id": "tall_grass",
-   "x": 13.87,
-   "y": 18.45,
-   "rot": 101,
-   "scale": 0.97,
-   "variant": 5
-  },
-  {
-   "id": "branches",
-   "x": 19.22,
-   "y": 28.42,
-   "rot": 231,
-   "scale": 0.99,
-   "variant": 3
-  },
-  {
-   "id": "branches",
-   "x": 18.41,
-   "y": 29.51,
-   "rot": 219,
-   "scale": 0.87,
-   "variant": 7
-  },
-  {
-   "id": "branches",
-   "x": 17.93,
-   "y": 27.92,
-   "rot": 83,
-   "scale": 0.95,
-   "variant": 5
-  },
-  {
-   "id": "branches",
-   "x": 26.85,
-   "y": 30.58,
-   "rot": 264,
-   "scale": 0.77,
-   "variant": 6
-  },
-  {
-   "id": "branches",
-   "x": 27.84,
-   "y": 30.45,
-   "rot": 129,
-   "scale": 0.79,
-   "variant": 2
-  },
-  {
-   "id": "branches",
-   "x": 26.63,
-   "y": 29.51,
-   "rot": 4,
-   "scale": 0.78,
-   "variant": 3
-  },
-  {
-   "id": "branches",
-   "x": 27.7,
-   "y": 30.19,
-   "rot": 299,
-   "scale": 0.77,
-   "variant": 1
-  },
-  {
-   "id": "driftwood",
-   "x": 35.2,
-   "y": 26.41,
-   "rot": 112,
-   "scale": 0.94,
-   "variant": 2
-  },
-  {
-   "id": "root_mass",
-   "x": 34.37,
-   "y": 25.57,
-   "rot": 318,
-   "scale": 0.75,
-   "variant": 5
-  },
-  {
-   "id": "driftwood",
-   "x": 33.59,
-   "y": 26.57,
-   "rot": 307,
-   "scale": 0.76,
-   "variant": 0
-  },
-  {
-   "id": "branches",
-   "x": 35.01,
-   "y": 26.51,
-   "rot": 177,
-   "scale": 0.91,
-   "variant": 7
-  },
-  {
-   "id": "driftwood",
-   "x": 18.97,
-   "y": 26.99,
-   "rot": 185,
-   "scale": 0.93,
-   "variant": 5
-  },
-  {
-   "id": "branches",
-   "x": 18.56,
-   "y": 28.02,
-   "rot": 239,
-   "scale": 0.66,
-   "variant": 1
-  },
-  {
-   "id": "driftwood",
-   "x": 19.59,
-   "y": 27.77,
-   "rot": 128,
-   "scale": 0.88,
-   "variant": 8
-  },
-  {
-   "id": "branches",
-   "x": 18.18,
-   "y": 26.61,
-   "rot": 168,
-   "scale": 0.86,
-   "variant": 6
-  },
-  {
-   "id": "branches",
-   "x": 11.18,
-   "y": 8.7,
-   "rot": 119,
-   "scale": 0.75,
-   "variant": 3
-  },
-  {
-   "id": "branches",
-   "x": 9.69,
-   "y": 8.59,
-   "rot": 293,
-   "scale": 0.67,
-   "variant": 0
-  },
-  {
-   "id": "branches",
-   "x": 10.72,
-   "y": 9.46,
-   "rot": 124,
-   "scale": 0.76,
-   "variant": 6
-  },
-  {
-   "id": "driftwood",
-   "x": 45.93,
-   "y": 22.01,
-   "rot": 84,
-   "scale": 0.96,
-   "variant": 1
-  },
-  {
    "id": "bones",
-   "x": 45.66,
-   "y": 21.11,
-   "rot": 153,
-   "scale": 0.79,
-   "variant": 5
-  },
-  {
-   "id": "branches",
-   "x": 19.81,
-   "y": 17.45,
-   "rot": 219,
-   "scale": 0.72,
-   "variant": 7
-  },
-  {
-   "id": "branches",
-   "x": 20.58,
-   "y": 17.96,
-   "rot": 29,
-   "scale": 0.99,
-   "variant": 2
-  },
-  {
-   "id": "branches",
-   "x": 19.24,
-   "y": 19.07,
-   "rot": 277,
-   "scale": 0.74,
-   "variant": 6
-  },
-  {
-   "id": "branches",
-   "x": 19.09,
-   "y": 18.49,
-   "rot": 36,
-   "scale": 0.66,
-   "variant": 8
-  },
-  {
-   "id": "root_mass",
-   "x": 32.3,
-   "y": 24.43,
-   "rot": 130,
-   "scale": 0.7,
-   "variant": 3
-  },
-  {
-   "id": "root_mass",
-   "x": 33.15,
-   "y": 24.4,
-   "rot": 246,
-   "scale": 0.65,
-   "variant": 5
-  },
-  {
-   "id": "root_mass",
-   "x": 32.75,
-   "y": 23.42,
-   "rot": 312,
-   "scale": 0.66,
-   "variant": 1
-  },
-  {
-   "id": "root_mass",
-   "x": 44.98,
-   "y": 6.93,
-   "rot": 61,
-   "scale": 0.68,
-   "variant": 5
-  },
-  {
-   "id": "bones",
-   "x": 45.67,
-   "y": 7.2,
-   "rot": 271,
-   "scale": 0.84,
-   "variant": 1
-  },
-  {
-   "id": "driftwood",
-   "x": 29.17,
-   "y": 24.15,
-   "rot": 303,
-   "scale": 0.87,
-   "variant": 3
-  },
-  {
-   "id": "driftwood",
-   "x": 29.65,
-   "y": 25.92,
-   "rot": 310,
-   "scale": 0.97,
-   "variant": 1
-  },
-  {
-   "id": "driftwood",
-   "x": 3.3,
-   "y": 2.77,
-   "rot": 354,
-   "scale": 0.96,
-   "variant": 4
-  },
-  {
-   "id": "driftwood",
-   "x": 3.24,
-   "y": 1.92,
-   "rot": 37,
-   "scale": 0.79,
-   "variant": 0
-  },
-  {
-   "id": "driftwood",
-   "x": 3.85,
-   "y": 1.51,
-   "rot": 177,
-   "scale": 0.89,
-   "variant": 0
-  },
-  {
-   "id": "driftwood",
-   "x": 2.49,
-   "y": 1.49,
-   "rot": 257,
-   "scale": 0.89,
-   "variant": 5
-  },
-  {
-   "id": "driftwood",
-   "x": 2.72,
-   "y": 3.11,
-   "rot": 27,
-   "scale": 0.94,
-   "variant": 5
-  },
-  {
-   "id": "driftwood",
-   "x": 26.01,
-   "y": 26.52,
-   "rot": 139,
-   "scale": 0.68,
-   "variant": 6
-  },
-  {
-   "id": "driftwood",
-   "x": 25.37,
-   "y": 26.1,
-   "rot": 331,
-   "scale": 0.85,
-   "variant": 4
-  },
-  {
-   "id": "root_mass",
-   "x": 24.94,
-   "y": 27.32,
-   "rot": 219,
+   "x": 34.68,
+   "y": 25.78,
+   "rot": 142,
    "scale": 0.69,
-   "variant": 7
+   "variant": 6
   },
   {
-   "id": "root_mass",
-   "x": 46.43,
-   "y": 6.88,
-   "rot": 208,
-   "scale": 0.67,
+   "id": "driftwood",
+   "x": 34.38,
+   "y": 26.11,
+   "rot": 246,
+   "scale": 0.66,
+   "variant": 5
+  },
+  {
+   "id": "bones",
+   "x": 33.96,
+   "y": 25.04,
+   "rot": 274,
+   "scale": 0.95,
    "variant": 4
   },
   {
-   "id": "root_mass",
-   "x": 46.94,
-   "y": 8.11,
-   "rot": 325,
-   "scale": 0.73,
-   "variant": 0
+   "id": "driftwood",
+   "x": 10.61,
+   "y": 5.12,
+   "rot": 94,
+   "scale": 0.97,
+   "variant": 2
   },
   {
-   "id": "branches",
-   "x": 47.73,
-   "y": 6.93,
-   "rot": 116,
-   "scale": 0.78,
+   "id": "driftwood",
+   "x": 9.31,
+   "y": 4.98,
+   "rot": 180,
+   "scale": 0.96,
    "variant": 5
   },
   {
    "id": "driftwood",
-   "x": 0.17,
-   "y": 9.36,
-   "rot": 180,
-   "scale": 0.79,
-   "variant": 1
-  },
-  {
-   "id": "driftwood",
-   "x": 1.46,
-   "y": 9.63,
-   "rot": 63,
-   "scale": 0.7,
+   "x": 9.01,
+   "y": 4.2,
+   "rot": 43,
+   "scale": 0.74,
    "variant": 8
   },
   {
    "id": "driftwood",
-   "x": 0.42,
-   "y": 8.48,
-   "rot": 228,
-   "scale": 0.95,
+   "x": 9.93,
+   "y": 4.27,
+   "rot": 356,
+   "scale": 0.71,
    "variant": 1
   },
   {
-   "id": "driftwood",
-   "x": 0.91,
-   "y": 10.28,
-   "rot": 172,
-   "scale": 0.91,
+   "id": "bones",
+   "x": 27.6,
+   "y": 25.78,
+   "rot": 160,
+   "scale": 0.73,
+   "variant": 4
+  },
+  {
+   "id": "root_mass",
+   "x": 26.61,
+   "y": 26.22,
+   "rot": 287,
+   "scale": 0.72,
+   "variant": 0
+  },
+  {
+   "id": "root_mass",
+   "x": 27.77,
+   "y": 24.96,
+   "rot": 115,
+   "scale": 0.71,
+   "variant": 1
+  },
+  {
+   "id": "root_mass",
+   "x": 17.91,
+   "y": 28.2,
+   "rot": 66,
+   "scale": 0.77,
    "variant": 3
+  },
+  {
+   "id": "root_mass",
+   "x": 18.12,
+   "y": 27.06,
+   "rot": 349,
+   "scale": 0.73,
+   "variant": 3
+  },
+  {
+   "id": "root_mass",
+   "x": 8.65,
+   "y": 2.05,
+   "rot": 125,
+   "scale": 0.85,
+   "variant": 5
+  },
+  {
+   "id": "root_mass",
+   "x": 10.27,
+   "y": 2.55,
+   "rot": 34,
+   "scale": 0.95,
+   "variant": 3
+  },
+  {
+   "id": "driftwood",
+   "x": 18.82,
+   "y": 29.11,
+   "rot": 316,
+   "scale": 0.88,
+   "variant": 2
+  },
+  {
+   "id": "branches",
+   "x": 18.93,
+   "y": 30.03,
+   "rot": 126,
+   "scale": 0.9,
+   "variant": 7
+  },
+  {
+   "id": "driftwood",
+   "x": 18.4,
+   "y": 30.36,
+   "rot": 285,
+   "scale": 0.81,
+   "variant": 8
   },
   {
    "id": "branches",
    "x": 18.8,
    "y": 29.72,
-   "rot": 102,
-   "scale": 0.73,
+   "rot": 165,
+   "scale": 0.77,
+   "variant": 6
+  },
+  {
+   "id": "bones",
+   "x": 19.36,
+   "y": 29.71,
+   "rot": 313,
+   "scale": 0.95,
+   "variant": 6
+  },
+  {
+   "id": "root_mass",
+   "x": 37.43,
+   "y": 29.35,
+   "rot": 269,
+   "scale": 0.7,
+   "variant": 1
+  },
+  {
+   "id": "root_mass",
+   "x": 36.17,
+   "y": 29.77,
+   "rot": 153,
+   "scale": 0.89,
+   "variant": 4
+  },
+  {
+   "id": "root_mass",
+   "x": 28.77,
+   "y": 28.12,
+   "rot": 139,
+   "scale": 0.68,
+   "variant": 6
+  },
+  {
+   "id": "root_mass",
+   "x": 27.96,
+   "y": 28.29,
+   "rot": 92,
+   "scale": 0.65,
+   "variant": 1
+  },
+  {
+   "id": "branches",
+   "x": 27.7,
+   "y": 28.91,
+   "rot": 219,
+   "scale": 0.69,
    "variant": 7
   },
   {
    "id": "branches",
-   "x": 20.65,
-   "y": 29.29,
-   "rot": 259,
-   "scale": 0.84,
+   "x": 28.31,
+   "y": 27.3,
+   "rot": 339,
+   "scale": 0.97,
    "variant": 8
   },
   {
    "id": "root_mass",
-   "x": 37.68,
-   "y": 17.8,
-   "rot": 115,
-   "scale": 0.71,
-   "variant": 5
-  },
-  {
-   "id": "branches",
-   "x": 37.97,
-   "y": 18.1,
-   "rot": 18,
-   "scale": 0.67,
+   "x": 8.93,
+   "y": 8.37,
+   "rot": 10,
+   "scale": 0.74,
    "variant": 3
   },
   {
    "id": "branches",
-   "x": 38.26,
-   "y": 16.81,
-   "rot": 129,
-   "scale": 0.87,
-   "variant": 2
+   "x": 10.24,
+   "y": 8.65,
+   "rot": 73,
+   "scale": 0.94,
+   "variant": 6
   },
   {
-   "id": "root_mass",
-   "x": 38.65,
-   "y": 17.74,
-   "rot": 126,
-   "scale": 0.82,
-   "variant": 1
+   "id": "branches",
+   "x": 8.8,
+   "y": 7.17,
+   "rot": 61,
+   "scale": 0.93,
+   "variant": 4
   },
   {
-   "id": "driftwood",
-   "x": 8.48,
-   "y": 9.72,
-   "rot": 342,
-   "scale": 0.72,
-   "variant": 3
+   "id": "branches",
+   "x": 9.45,
+   "y": 7.14,
+   "rot": 59,
+   "scale": 0.9,
+   "variant": 8
+  },
+  {
+   "id": "branches",
+   "x": 9.77,
+   "y": 8.75,
+   "rot": 76,
+   "scale": 0.75,
+   "variant": 0
   },
   {
    "id": "bones",
-   "x": 8.89,
-   "y": 11.07,
-   "rot": 176,
+   "x": 33.02,
+   "y": 23.31,
+   "rot": 100,
+   "scale": 0.92,
+   "variant": 7
+  },
+  {
+   "id": "root_mass",
+   "x": 32.34,
+   "y": 24.29,
+   "rot": 199,
+   "scale": 0.67,
+   "variant": 4
+  },
+  {
+   "id": "bones",
+   "x": 42.92,
+   "y": 20.07,
+   "rot": 326,
+   "scale": 0.87,
+   "variant": 4
+  },
+  {
+   "id": "bones",
+   "x": 42.69,
+   "y": 19.25,
+   "rot": 11,
    "scale": 0.86,
    "variant": 8
   },
   {
    "id": "bones",
-   "x": 9.06,
-   "y": 10.3,
-   "rot": 2,
-   "scale": 0.92,
-   "variant": 7
-  },
-  {
-   "id": "bones",
-   "x": 9.34,
-   "y": 9.18,
-   "rot": 358,
-   "scale": 0.91,
-   "variant": 8
-  },
-  {
-   "id": "driftwood",
-   "x": 8.23,
-   "y": 9.31,
-   "rot": 7,
-   "scale": 0.85,
-   "variant": 6
-  },
-  {
-   "id": "driftwood",
-   "x": 6.46,
-   "y": 9.49,
-   "rot": 49,
+   "x": 41.73,
+   "y": 20.21,
+   "rot": 182,
    "scale": 0.74,
    "variant": 8
   },
   {
-   "id": "branches",
-   "x": 6.41,
-   "y": 9.91,
-   "rot": 18,
-   "scale": 0.69,
-   "variant": 6
+   "id": "bones",
+   "x": 42.25,
+   "y": 20.41,
+   "rot": 5,
+   "scale": 0.81,
+   "variant": 0
   },
   {
-   "id": "root_mass",
-   "x": 21.68,
-   "y": 29.56,
-   "rot": 320,
-   "scale": 0.67,
-   "variant": 8
-  },
-  {
-   "id": "driftwood",
-   "x": 21.38,
-   "y": 30.3,
-   "rot": 168,
-   "scale": 0.7,
-   "variant": 5
-  },
-  {
-   "id": "root_mass",
-   "x": 21.05,
-   "y": 28.68,
-   "rot": 158,
-   "scale": 0.75,
-   "variant": 5
-  },
-  {
-   "id": "root_mass",
-   "x": 28.85,
-   "y": 28.67,
-   "rot": 93,
-   "scale": 0.96,
-   "variant": 5
-  },
-  {
-   "id": "driftwood",
-   "x": 29.25,
-   "y": 27.42,
-   "rot": 43,
-   "scale": 0.78,
-   "variant": 6
-  },
-  {
-   "id": "driftwood",
-   "x": 29.98,
-   "y": 28.3,
-   "rot": 64,
-   "scale": 0.82,
+   "id": "bones",
+   "x": 41.81,
+   "y": 19.05,
+   "rot": 121,
+   "scale": 0.83,
    "variant": 2
   },
   {
    "id": "driftwood",
-   "x": 30.57,
-   "y": 28.08,
-   "rot": 290,
-   "scale": 0.92,
-   "variant": 5
+   "x": 21.34,
+   "y": 18.17,
+   "rot": 1,
+   "scale": 0.68,
+   "variant": 4
   },
   {
-   "id": "crag",
-   "x": 9.5,
-   "y": 19.5,
-   "rot": 90,
-   "scale": 1.0,
+   "id": "driftwood",
+   "x": 22.23,
+   "y": 17.71,
+   "rot": 165,
+   "scale": 0.8,
+   "variant": 3
+  },
+  {
+   "id": "driftwood",
+   "x": 20.98,
+   "y": 18.76,
+   "rot": 233,
+   "scale": 0.76,
+   "variant": 3
+  },
+  {
+   "id": "branches",
+   "x": 2.62,
+   "y": 1.84,
+   "rot": 326,
+   "scale": 0.94,
+   "variant": 1
+  },
+  {
+   "id": "branches",
+   "x": 3.96,
+   "y": 1.85,
+   "rot": 93,
+   "scale": 0.78,
    "variant": 7
+  },
+  {
+   "id": "branches",
+   "x": 41.74,
+   "y": 23.21,
+   "rot": 284,
+   "scale": 0.81,
+   "variant": 2
+  },
+  {
+   "id": "root_mass",
+   "x": 43.13,
+   "y": 23.39,
+   "rot": 283,
+   "scale": 0.81,
+   "variant": 6
+  },
+  {
+   "id": "branches",
+   "x": 42.2,
+   "y": 24.52,
+   "rot": 77,
+   "scale": 0.67,
+   "variant": 7
+  },
+  {
+   "id": "root_mass",
+   "x": 45.98,
+   "y": 6.37,
+   "rot": 253,
+   "scale": 0.69,
+   "variant": 1
+  },
+  {
+   "id": "branches",
+   "x": 45.43,
+   "y": 6.01,
+   "rot": 19,
+   "scale": 0.76,
+   "variant": 4
+  },
+  {
+   "id": "branches",
+   "x": 45.21,
+   "y": 7.06,
+   "rot": 57,
+   "scale": 0.72,
+   "variant": 3
+  },
+  {
+   "id": "root_mass",
+   "x": 44.51,
+   "y": 6.9,
+   "rot": 328,
+   "scale": 0.75,
+   "variant": 2
+  },
+  {
+   "id": "branches",
+   "x": 45.92,
+   "y": 7.52,
+   "rot": 74,
+   "scale": 0.76,
+   "variant": 1
   },
   {
    "id": "crag",
    "x": 7.5,
    "y": 22.5,
-   "rot": 0,
+   "rot": 270,
    "scale": 1.0,
-   "variant": 1
+   "variant": 8
   },
   {
    "id": "fallen_tree",
-   "x": 8.5,
-   "y": 19.5,
+   "x": 7.5,
+   "y": 23.5,
    "rot": 180,
-   "scale": 1.0,
-   "variant": 2
-  },
-  {
-   "id": "crag",
-   "x": 38.5,
-   "y": 16.5,
-   "rot": 180,
-   "scale": 1.0,
-   "variant": 4
-  },
-  {
-   "id": "crag",
-   "x": 37.5,
-   "y": 17.5,
-   "rot": 180,
-   "scale": 1.0,
-   "variant": 7
-  },
-  {
-   "id": "crag",
-   "x": 38.5,
-   "y": 18.5,
-   "rot": 270,
    "scale": 1.0,
    "variant": 3
   },
   {
-   "id": "fallen_tree",
-   "x": 38.5,
-   "y": 12.5,
+   "id": "crag",
+   "x": 7.5,
+   "y": 21.5,
    "rot": 270,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "crag",
+   "x": 39.5,
+   "y": 15.5,
+   "rot": 270,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 39.5,
+   "y": 18.5,
+   "rot": 90,
    "scale": 1.0,
    "variant": 5
   },
   {
    "id": "mossy_boulder",
    "x": 38.5,
-   "y": 15.5,
+   "y": 12.5,
    "rot": 180,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "crag",
+   "x": 38.5,
+   "y": 12.5,
+   "rot": 270,
    "scale": 1.0,
    "variant": 0
   }
@@ -5395,7 +5013,7 @@
    ],
    [
     6,
-    20
+    19
    ],
    [
     2,
@@ -5418,12 +5036,12 @@
     15
    ],
    [
-    0,
-    17
+    8,
+    19
    ],
    [
     0,
-    21
+    17
    ]
   ],
   "team2": [
@@ -5464,16 +5082,16 @@
     16
    ],
    [
-    39,
-    14
-   ],
-   [
     43,
     10
    ],
    [
     43,
     18
+   ],
+   [
+    39,
+    13
    ]
   ]
  },
@@ -5482,20 +5100,19 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     23,
-     19
-    ],
+     7,
+     11
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
     [
-     23,
-     20
-    ],
-    [
-     24,
-     19
-    ],
-    [
-     24,
-     20
+     10,
+     11
     ]
    ],
    "from_props": true,
@@ -5505,8 +5122,12 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     23,
-     22
+     7,
+     3
+    ],
+    [
+     8,
+     3
     ]
    ],
    "from_props": true,
@@ -5516,158 +5137,12 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     25,
-     17
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     31,
-     18
-    ],
-    [
-     32,
-     18
-    ],
-    [
-     32,
-     19
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     31,
-     9
-    ],
-    [
-     32,
-     9
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     29,
-     10
-    ],
-    [
-     30,
-     10
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     11,
-     1
-    ],
-    [
-     11,
-     2
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     25,
-     28
-    ],
-    [
-     25,
-     29
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     33,
-     18
+     34,
+     30
     ],
     [
      34,
-     18
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     22,
-     25
-    ],
-    [
-     23,
-     25
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     35,
-     20
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     44,
-     27
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 1
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     42,
-     26
-    ],
-    [
-     42,
-     27
-    ],
-    [
-     43,
-     26
+     31
     ]
    ],
    "from_props": true,
@@ -5677,63 +5152,7 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     17,
-     17
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     17,
-     18
-    ],
-    [
-     17,
-     19
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     12,
-     17
-    ],
-    [
-     12,
-     18
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     44,
-     22
-    ],
-    [
-     44,
-     23
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     5,
+     8,
      5
     ]
    ],
@@ -5744,12 +5163,98 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     9,
-     19
+     7,
+     4
     ]
    ],
    "from_props": true,
-   "height_ft": 4
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     46,
+     29
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     20,
+     29
+    ],
+    [
+     21,
+     29
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     31,
+     11
+    ],
+    [
+     32,
+     10
+    ],
+    [
+     32,
+     11
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     28,
+     29
+    ],
+    [
+     28,
+     30
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     14,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     46,
+     8
+    ],
+    [
+     46,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
   },
   {
    "type": "SIMPLE_COVER",
@@ -5766,16 +5271,16 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
+     6,
+     23
+    ],
+    [
      7,
-     19
+     23
     ],
     [
      8,
-     19
-    ],
-    [
-     9,
-     19
+     23
     ]
    ],
    "from_props": true,
@@ -5785,8 +5290,8 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     38,
-     16
+     7,
+     21
     ]
    ],
    "from_props": true,
@@ -5796,53 +5301,45 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     37,
-     17
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     38,
-     18
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     38,
-     11
-    ],
-    [
-     38,
-     12
-    ],
-    [
-     38,
-     13
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     38,
+     39,
      15
     ]
    ],
    "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     39,
+     18
+    ]
+   ],
+   "from_props": true,
    "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     38,
+     12
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     38,
+     12
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
   },
   {
    "type": "DIFFICULT",
@@ -6085,10 +5582,6 @@
     ],
     [
      9,
-     20
-    ],
-    [
-     9,
      21
     ],
     [
@@ -6101,27 +5594,11 @@
     ],
     [
      10,
-     20
-    ],
-    [
-     10,
      21
     ],
     [
      10,
      26
-    ],
-    [
-     11,
-     20
-    ],
-    [
-     11,
-     21
-    ],
-    [
-     12,
-     20
     ],
     [
      12,
@@ -6137,7 +5614,7 @@
     ],
     [
      13,
-     20
+     13
     ],
     [
      13,
@@ -6154,6 +5631,10 @@
     [
      14,
      12
+    ],
+    [
+     14,
+     13
     ],
     [
      14,
@@ -6186,14 +5667,6 @@
     [
      16,
      12
-    ],
-    [
-     16,
-     21
-    ],
-    [
-     16,
-     22
     ],
     [
      16,
@@ -6233,6 +5706,10 @@
     ],
     [
      17,
+     6
+    ],
+    [
+     17,
      10
     ],
     [
@@ -6242,14 +5719,6 @@
     [
      17,
      12
-    ],
-    [
-     17,
-     21
-    ],
-    [
-     17,
-     22
     ],
     [
      18,
@@ -6273,11 +5742,7 @@
     ],
     [
      18,
-     21
-    ],
-    [
-     18,
-     22
+     12
     ],
     [
      19,
@@ -6290,10 +5755,6 @@
     [
      19,
      11
-    ],
-    [
-     19,
-     21
     ],
     [
      20,
@@ -6326,6 +5787,18 @@
     [
      27,
      2
+    ],
+    [
+     27,
+     3
+    ],
+    [
+     27,
+     4
+    ],
+    [
+     27,
+     5
     ],
     [
      27,
@@ -6425,6 +5898,10 @@
     ],
     [
      35,
+     9
+    ],
+    [
+     35,
      11
     ],
     [
@@ -6446,6 +5923,10 @@
     [
      36,
      5
+    ],
+    [
+     36,
+     10
     ],
     [
      37,
@@ -6478,6 +5959,10 @@
     [
      38,
      4
+    ],
+    [
+     38,
+     10
     ],
     [
      38,
@@ -6502,6 +5987,10 @@
     [
      39,
      4
+    ],
+    [
+     39,
+     10
     ],
     [
      39,
@@ -6538,6 +6027,10 @@
     [
      40,
      9
+    ],
+    [
+     40,
+     10
     ],
     [
      40,
@@ -6776,10 +6269,6 @@
     ],
     [
      12,
-     21
-    ],
-    [
-     12,
      22
     ],
     [
@@ -6808,7 +6297,19 @@
     ],
     [
      13,
-     21
+     8
+    ],
+    [
+     13,
+     9
+    ],
+    [
+     13,
+     10
+    ],
+    [
+     13,
+     11
     ],
     [
      13,
@@ -6844,11 +6345,19 @@
     ],
     [
      14,
-     11
+     8
     ],
     [
      14,
-     21
+     9
+    ],
+    [
+     14,
+     10
+    ],
+    [
+     14,
+     11
     ],
     [
      14,
@@ -6877,6 +6386,18 @@
     [
      15,
      6
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     15,
+     8
+    ],
+    [
+     15,
+     9
     ],
     [
      15,
@@ -6888,10 +6409,6 @@
     ],
     [
      15,
-     21
-    ],
-    [
-     15,
      22
     ],
     [
@@ -6909,6 +6426,18 @@
     [
      15,
      26
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     16,
+     7
+    ],
+    [
+     16,
+     8
     ],
     [
      16,
@@ -6920,6 +6449,14 @@
     ],
     [
      17,
+     7
+    ],
+    [
+     17,
+     8
+    ],
+    [
+     17,
      9
     ],
     [
@@ -6928,6 +6465,18 @@
     ],
     [
      18,
+     5
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     18,
+     7
+    ],
+    [
+     18,
      8
     ],
     [
@@ -6948,6 +6497,14 @@
     ],
     [
      19,
+     5
+    ],
+    [
+     19,
+     6
+    ],
+    [
+     19,
      7
     ],
     [
@@ -6972,6 +6529,18 @@
     ],
     [
      20,
+     4
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     20,
      7
     ],
     [
@@ -6996,6 +6565,18 @@
     ],
     [
      21,
+     4
+    ],
+    [
+     21,
+     5
+    ],
+    [
+     21,
+     6
+    ],
+    [
+     21,
      7
     ],
     [
@@ -7028,6 +6609,14 @@
     ],
     [
      22,
+     4
+    ],
+    [
+     22,
+     5
+    ],
+    [
+     22,
      6
     ],
     [
@@ -7064,6 +6653,14 @@
     ],
     [
      23,
+     4
+    ],
+    [
+     23,
+     5
+    ],
+    [
+     23,
      6
     ],
     [
@@ -7096,6 +6693,14 @@
     ],
     [
      24,
+     4
+    ],
+    [
+     24,
+     5
+    ],
+    [
+     24,
      6
     ],
     [
@@ -7124,6 +6729,18 @@
     ],
     [
      25,
+     3
+    ],
+    [
+     25,
+     4
+    ],
+    [
+     25,
+     5
+    ],
+    [
+     25,
      6
     ],
     [
@@ -7145,6 +6762,18 @@
     [
      26,
      2
+    ],
+    [
+     26,
+     3
+    ],
+    [
+     26,
+     4
+    ],
+    [
+     26,
+     5
     ],
     [
      26,
@@ -7191,6 +6820,14 @@
      0
     ],
     [
+     36,
+     8
+    ],
+    [
+     36,
+     9
+    ],
+    [
      37,
      5
     ],
@@ -7207,6 +6844,10 @@
      8
     ],
     [
+     37,
+     9
+    ],
+    [
      38,
      5
     ],
@@ -7221,6 +6862,10 @@
     [
      38,
      8
+    ],
+    [
+     38,
+     9
     ],
     [
      39,
@@ -7405,10 +7050,6 @@
     ],
     [
      12,
-     21
-    ],
-    [
-     12,
      22
     ],
     [
@@ -7437,7 +7078,19 @@
     ],
     [
      13,
-     21
+     8
+    ],
+    [
+     13,
+     9
+    ],
+    [
+     13,
+     10
+    ],
+    [
+     13,
+     11
     ],
     [
      13,
@@ -7473,11 +7126,19 @@
     ],
     [
      14,
-     11
+     8
     ],
     [
      14,
-     21
+     9
+    ],
+    [
+     14,
+     10
+    ],
+    [
+     14,
+     11
     ],
     [
      14,
@@ -7506,6 +7167,18 @@
     [
      15,
      6
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     15,
+     8
+    ],
+    [
+     15,
+     9
     ],
     [
      15,
@@ -7517,10 +7190,6 @@
     ],
     [
      15,
-     21
-    ],
-    [
-     15,
      22
     ],
     [
@@ -7538,6 +7207,18 @@
     [
      15,
      26
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     16,
+     7
+    ],
+    [
+     16,
+     8
     ],
     [
      16,
@@ -7549,6 +7230,14 @@
     ],
     [
      17,
+     7
+    ],
+    [
+     17,
+     8
+    ],
+    [
+     17,
      9
     ],
     [
@@ -7557,6 +7246,18 @@
     ],
     [
      18,
+     5
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     18,
+     7
+    ],
+    [
+     18,
      8
     ],
     [
@@ -7577,6 +7278,14 @@
     ],
     [
      19,
+     5
+    ],
+    [
+     19,
+     6
+    ],
+    [
+     19,
      7
     ],
     [
@@ -7601,6 +7310,18 @@
     ],
     [
      20,
+     4
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     20,
      7
     ],
     [
@@ -7625,6 +7346,18 @@
     ],
     [
      21,
+     4
+    ],
+    [
+     21,
+     5
+    ],
+    [
+     21,
+     6
+    ],
+    [
+     21,
      7
     ],
     [
@@ -7657,6 +7390,14 @@
     ],
     [
      22,
+     4
+    ],
+    [
+     22,
+     5
+    ],
+    [
+     22,
      6
     ],
     [
@@ -7693,6 +7434,14 @@
     ],
     [
      23,
+     4
+    ],
+    [
+     23,
+     5
+    ],
+    [
+     23,
      6
     ],
     [
@@ -7725,6 +7474,14 @@
     ],
     [
      24,
+     4
+    ],
+    [
+     24,
+     5
+    ],
+    [
+     24,
      6
     ],
     [
@@ -7753,6 +7510,18 @@
     ],
     [
      25,
+     3
+    ],
+    [
+     25,
+     4
+    ],
+    [
+     25,
+     5
+    ],
+    [
+     25,
      6
     ],
     [
@@ -7774,6 +7543,18 @@
     [
      26,
      2
+    ],
+    [
+     26,
+     3
+    ],
+    [
+     26,
+     4
+    ],
+    [
+     26,
+     5
     ],
     [
      26,
@@ -7820,6 +7601,14 @@
      0
     ],
     [
+     36,
+     8
+    ],
+    [
+     36,
+     9
+    ],
+    [
      37,
      5
     ],
@@ -7836,6 +7625,10 @@
      8
     ],
     [
+     37,
+     9
+    ],
+    [
      38,
      5
     ],
@@ -7850,6 +7643,10 @@
     [
      38,
      8
+    ],
+    [
+     38,
+     9
     ],
     [
      39,
@@ -7930,56 +7727,28 @@
    "material": "floor:dark_wood",
    "cells": [
     [
-     22,
-     17
+     7,
+     10
     ],
     [
-     22,
-     18
+     7,
+     11
     ],
     [
-     23,
-     17
+     7,
+     12
     ],
     [
-     23,
-     18
+     7,
+     13
     ],
     [
-     24,
-     17
+     8,
+     10
     ],
     [
-     24,
-     18
-    ],
-    [
-     24,
-     19
-    ],
-    [
-     25,
-     17
-    ],
-    [
-     25,
-     18
-    ],
-    [
-     25,
-     19
-    ],
-    [
-     25,
-     20
-    ],
-    [
-     25,
-     21
-    ],
-    [
-     25,
-     22
+     10,
+     10
     ]
    ],
    "from_features": true
@@ -7988,196 +7757,84 @@
    "material": "floor:deck",
    "cells": [
     [
-     12,
-     9
+     11,
+     19
+    ],
+    [
+     11,
+     20
     ],
     [
      12,
-     10
+     19
     ],
     [
      12,
-     11
+     20
+    ],
+    [
+     12,
+     21
     ],
     [
      13,
-     8
+     19
     ],
     [
      13,
-     9
+     20
     ],
     [
      13,
-     10
+     21
     ],
     [
      14,
-     8
+     20
     ],
     [
      14,
-     9
-    ],
-    [
-     14,
-     10
+     21
     ],
     [
      15,
-     7
+     20
     ],
     [
      15,
-     8
-    ],
-    [
-     15,
-     9
+     21
     ],
     [
      16,
-     6
+     20
     ],
     [
      16,
-     7
+     21
     ],
     [
      16,
-     8
+     22
     ],
     [
      17,
-     6
+     21
     ],
     [
      17,
-     7
-    ],
-    [
-     17,
-     8
+     22
     ],
     [
      18,
-     5
+     21
     ],
     [
      18,
-     6
-    ],
-    [
-     18,
-     7
+     22
     ],
     [
      19,
-     5
-    ],
-    [
-     19,
-     6
-    ],
-    [
-     20,
-     4
-    ],
-    [
-     20,
-     5
-    ],
-    [
-     20,
-     6
-    ],
-    [
-     21,
-     4
-    ],
-    [
-     21,
-     5
-    ],
-    [
-     21,
-     6
-    ],
-    [
-     22,
-     4
-    ],
-    [
-     22,
-     5
-    ],
-    [
-     23,
-     4
-    ],
-    [
-     23,
-     5
-    ],
-    [
-     24,
-     4
-    ],
-    [
-     24,
-     5
-    ],
-    [
-     25,
-     4
-    ],
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     4
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     35,
-     9
-    ],
-    [
-     36,
-     8
-    ],
-    [
-     36,
-     9
-    ],
-    [
-     36,
-     10
-    ],
-    [
-     37,
-     9
-    ],
-    [
-     37,
-     10
-    ],
-    [
-     38,
-     9
-    ],
-    [
-     38,
-     11
-    ],
-    [
-     39,
-     10
+     21
     ]
    ],
    "from_features": true
@@ -8186,252 +7843,360 @@
    "material": "floor:grass",
    "cells": [
     [
-     2,
-     15
-    ],
-    [
-     2,
-     16
-    ],
-    [
-     2,
-     17
-    ],
-    [
-     3,
-     15
-    ],
-    [
-     3,
-     16
-    ],
-    [
-     3,
-     17
-    ],
-    [
-     4,
-     15
-    ],
-    [
-     4,
-     16
-    ],
-    [
-     4,
-     17
+     5,
+     29
     ],
     [
      5,
-     15
+     30
     ],
     [
      5,
-     16
+     31
     ],
     [
      6,
-     15
+     29
+    ],
+    [
+     6,
+     30
+    ],
+    [
+     6,
+     31
     ],
     [
      7,
-     13
+     28
+    ],
+    [
+     7,
+     29
+    ],
+    [
+     7,
+     30
+    ],
+    [
+     7,
+     31
+    ],
+    [
+     8,
+     28
+    ],
+    [
+     8,
+     29
+    ],
+    [
+     8,
+     30
+    ],
+    [
+     8,
+     31
     ],
     [
      9,
-     15
+     28
+    ],
+    [
+     9,
+     29
     ],
     [
      10,
-     14
+     28
     ],
     [
      10,
-     15
-    ],
-    [
-     12,
-     19
-    ],
-    [
-     13,
-     18
-    ],
-    [
-     13,
-     19
-    ],
-    [
-     14,
-     18
-    ],
-    [
-     14,
-     19
+     29
     ],
     [
      15,
-     19
+     29
+    ],
+    [
+     15,
+     30
+    ],
+    [
+     15,
+     31
     ],
     [
      16,
-     18
+     27
     ],
     [
      16,
-     19
+     28
+    ],
+    [
+     16,
+     29
+    ],
+    [
+     16,
+     30
+    ],
+    [
+     16,
+     31
     ],
     [
      17,
-     18
+     26
     ],
     [
      17,
-     19
+     27
+    ],
+    [
+     17,
+     28
+    ],
+    [
+     17,
+     29
+    ],
+    [
+     17,
+     30
+    ],
+    [
+     17,
+     31
     ],
     [
      18,
-     18
+     24
     ],
     [
      18,
-     19
+     25
+    ],
+    [
+     18,
+     26
+    ],
+    [
+     18,
+     27
+    ],
+    [
+     18,
+     28
+    ],
+    [
+     18,
+     29
+    ],
+    [
+     18,
+     30
+    ],
+    [
+     18,
+     31
     ],
     [
      19,
-     19
+     24
     ],
     [
-     30,
-     0
+     19,
+     25
     ],
     [
-     31,
-     0
+     19,
+     26
     ],
     [
-     31,
-     1
+     19,
+     27
     ],
     [
-     31,
-     7
+     19,
+     28
     ],
     [
-     31,
-     8
+     19,
+     29
     ],
     [
-     32,
-     0
+     19,
+     30
     ],
     [
-     32,
-     5
+     19,
+     31
     ],
     [
-     32,
-     7
+     20,
+     25
     ],
     [
-     32,
-     8
+     20,
+     26
     ],
     [
-     32,
-     9
+     20,
+     27
     ],
     [
-     33,
-     5
+     20,
+     28
     ],
     [
-     33,
-     6
+     20,
+     29
     ],
     [
-     33,
-     8
+     20,
+     30
     ],
     [
-     33,
-     9
+     20,
+     31
     ],
     [
-     35,
-     12
+     21,
+     26
     ],
     [
-     36,
-     12
+     21,
+     27
     ],
     [
-     36,
-     13
+     21,
+     28
     ],
     [
-     37,
-     11
+     21,
+     29
     ],
     [
-     37,
-     12
-    ],
-    [
-     37,
-     13
-    ],
-    [
-     38,
-     12
-    ],
-    [
-     38,
-     13
-    ],
-    [
-     39,
-     12
-    ],
-    [
-     39,
-     13
-    ],
-    [
-     39,
-     16
-    ],
-    [
-     40,
-     13
-    ],
-    [
-     40,
-     16
-    ],
-    [
-     41,
-     11
-    ],
-    [
-     41,
-     16
+     21,
+     30
     ],
     [
      42,
-     11
+     22
     ],
     [
      42,
-     12
+     23
     ],
     [
      42,
-     16
+     24
+    ],
+    [
+     42,
+     25
     ],
     [
      43,
-     12
+     21
+    ],
+    [
+     43,
+     22
+    ],
+    [
+     43,
+     23
+    ],
+    [
+     43,
+     24
+    ],
+    [
+     43,
+     25
+    ],
+    [
+     43,
+     26
+    ],
+    [
+     44,
+     21
+    ],
+    [
+     44,
+     22
+    ],
+    [
+     44,
+     23
+    ],
+    [
+     44,
+     24
+    ],
+    [
+     44,
+     25
+    ],
+    [
+     44,
+     26
+    ],
+    [
+     45,
+     20
+    ],
+    [
+     45,
+     21
+    ],
+    [
+     45,
+     22
+    ],
+    [
+     45,
+     23
+    ],
+    [
+     45,
+     24
+    ],
+    [
+     45,
+     25
+    ],
+    [
+     45,
+     26
+    ],
+    [
+     46,
+     21
+    ],
+    [
+     46,
+     22
+    ],
+    [
+     46,
+     23
+    ],
+    [
+     46,
+     24
+    ],
+    [
+     46,
+     25
+    ],
+    [
+     46,
+     26
     ]
    ],
    "from_features": true
@@ -8440,87 +8205,343 @@
    "material": "floor:moss",
    "cells": [
     [
-     14,
-     31
+     0,
+     9
     ],
     [
-     15,
-     29
+     0,
+     10
     ],
     [
-     15,
-     30
+     0,
+     11
     ],
     [
-     15,
-     31
+     0,
+     12
     ],
     [
-     16,
+     0,
+     20
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     1,
+     20
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     20
+    ],
+    [
+     2,
+     21
+    ],
+    [
+     2,
+     22
+    ],
+    [
+     2,
      27
     ],
     [
-     16,
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     3,
+     21
+    ],
+    [
+     3,
+     22
+    ],
+    [
+     3,
+     27
+    ],
+    [
+     3,
      28
     ],
     [
-     16,
-     29
+     4,
+     1
     ],
     [
-     16,
-     30
+     4,
+     2
     ],
     [
-     16,
-     31
+     4,
+     21
     ],
     [
-     17,
+     4,
+     22
+    ],
+    [
+     5,
+     22
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     9,
+     13
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     20,
+     24
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     22,
+     20
+    ],
+    [
+     22,
+     21
+    ],
+    [
+     22,
+     22
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     22,
      26
     ],
     [
-     17,
+     22,
      27
     ],
     [
-     17,
+     22,
      28
     ],
     [
-     17,
-     29
+     23,
+     20
     ],
     [
-     17,
-     30
+     23,
+     21
     ],
     [
-     17,
-     31
+     23,
+     22
     ],
     [
-     18,
+     23,
+     24
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     23,
      26
     ],
     [
-     18,
+     23,
      27
     ],
     [
-     18,
+     23,
      28
     ],
     [
-     18,
+     24,
+     21
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     24,
+     24
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     44,
+     27
+    ],
+    [
+     44,
+     28
+    ],
+    [
+     44,
      29
     ],
     [
-     18,
+     45,
+     27
+    ],
+    [
+     45,
+     28
+    ],
+    [
+     45,
+     29
+    ],
+    [
+     46,
+     27
+    ],
+    [
+     46,
+     28
+    ],
+    [
+     46,
+     29
+    ],
+    [
+     46,
      30
     ],
     [
-     18,
+     46,
+     31
+    ],
+    [
+     47,
+     28
+    ],
+    [
+     47,
+     29
+    ],
+    [
+     47,
+     30
+    ],
+    [
+     47,
      31
     ]
    ],
@@ -8611,10 +8632,6 @@
     ],
     [
      2,
-     27
-    ],
-    [
-     2,
      28
     ],
     [
@@ -8630,14 +8647,6 @@
      26
     ],
     [
-     3,
-     27
-    ],
-    [
-     3,
-     28
-    ],
-    [
      4,
      14
     ],
@@ -8648,10 +8657,6 @@
     [
      4,
      27
-    ],
-    [
-     4,
-     28
     ],
     [
      4,
@@ -8671,10 +8676,6 @@
     ],
     [
      5,
-     22
-    ],
-    [
-     5,
      23
     ],
     [
@@ -8682,28 +8683,8 @@
      27
     ],
     [
-     5,
-     28
-    ],
-    [
-     5,
-     29
-    ],
-    [
-     5,
-     30
-    ],
-    [
-     5,
-     31
-    ],
-    [
      6,
      14
-    ],
-    [
-     6,
-     22
     ],
     [
      6,
@@ -8714,24 +8695,8 @@
      27
     ],
     [
-     6,
-     28
-    ],
-    [
-     6,
-     29
-    ],
-    [
-     6,
-     30
-    ],
-    [
-     6,
-     31
-    ],
-    [
      7,
-     14
+     15
     ],
     [
      7,
@@ -8740,18 +8705,6 @@
     [
      7,
      27
-    ],
-    [
-     7,
-     28
-    ],
-    [
-     7,
-     29
-    ],
-    [
-     7,
-     30
     ],
     [
      8,
@@ -8762,32 +8715,8 @@
      27
     ],
     [
-     8,
-     28
-    ],
-    [
-     8,
-     29
-    ],
-    [
-     8,
-     30
-    ],
-    [
-     9,
-     19
-    ],
-    [
      9,
      27
-    ],
-    [
-     9,
-     28
-    ],
-    [
-     9,
-     29
     ],
     [
      9,
@@ -8799,19 +8728,7 @@
     ],
     [
      10,
-     19
-    ],
-    [
-     10,
      27
-    ],
-    [
-     10,
-     28
-    ],
-    [
-     10,
-     29
     ],
     [
      10,
@@ -8820,10 +8737,6 @@
     [
      10,
      31
-    ],
-    [
-     11,
-     19
     ],
     [
      11,
@@ -8867,7 +8780,15 @@
     ],
     [
      13,
-     13
+     14
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     13,
+     18
     ],
     [
      13,
@@ -8879,7 +8800,15 @@
     ],
     [
      14,
-     13
+     15
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     14,
+     19
     ],
     [
      14,
@@ -8892,6 +8821,18 @@
     [
      15,
      13
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     15,
+     19
     ],
     [
      15,
@@ -8916,6 +8857,18 @@
     [
      16,
      13
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     16,
+     19
     ],
     [
      16,
@@ -8938,8 +8891,12 @@
      24
     ],
     [
+     17,
+     25
+    ],
+    [
      18,
-     12
+     13
     ],
     [
      18,
@@ -8962,14 +8919,6 @@
      20
     ],
     [
-     19,
-     22
-    ],
-    [
-     19,
-     23
-    ],
-    [
      20,
      0
     ],
@@ -8979,15 +8928,7 @@
     ],
     [
      20,
-     20
-    ],
-    [
-     20,
      21
-    ],
-    [
-     20,
-     22
     ],
     [
      21,
@@ -8996,90 +8937,10 @@
     [
      21,
      12
-    ],
-    [
-     21,
-     19
-    ],
-    [
-     21,
-     20
-    ],
-    [
-     21,
-     21
-    ],
-    [
-     21,
-     22
-    ],
-    [
-     21,
-     23
-    ],
-    [
-     22,
-     19
-    ],
-    [
-     22,
-     20
-    ],
-    [
-     22,
-     21
-    ],
-    [
-     22,
-     22
-    ],
-    [
-     22,
-     23
-    ],
-    [
-     23,
-     19
-    ],
-    [
-     23,
-     20
-    ],
-    [
-     23,
-     21
-    ],
-    [
-     23,
-     22
-    ],
-    [
-     23,
-     23
-    ],
-    [
-     24,
-     20
-    ],
-    [
-     24,
-     21
-    ],
-    [
-     24,
-     22
-    ],
-    [
-     24,
-     23
     ],
     [
      25,
      10
-    ],
-    [
-     26,
-     9
     ],
     [
      27,
@@ -9092,6 +8953,10 @@
     [
      28,
      4
+    ],
+    [
+     28,
+     5
     ],
     [
      28,
@@ -9114,16 +8979,16 @@
      4
     ],
     [
-     29,
-     6
-    ],
-    [
      30,
      1
     ],
     [
      30,
      4
+    ],
+    [
+     30,
+     13
     ],
     [
      30,
@@ -9136,6 +9001,10 @@
     [
      31,
      12
+    ],
+    [
+     31,
+     13
     ],
     [
      31,
@@ -9158,6 +9027,10 @@
      12
     ],
     [
+     32,
+     13
+    ],
+    [
      33,
      4
     ],
@@ -9174,16 +9047,16 @@
      12
     ],
     [
+     33,
+     13
+    ],
+    [
      34,
      4
     ],
     [
      34,
      5
-    ],
-    [
-     34,
-     6
     ],
     [
      34,
@@ -9198,10 +9071,6 @@
      6
     ],
     [
-     35,
-     7
-    ],
-    [
      36,
      11
     ],
@@ -9212,6 +9081,10 @@
     [
      37,
      3
+    ],
+    [
+     37,
+     10
     ],
     [
      37,
@@ -9421,10 +9294,6 @@
     ],
     [
      5,
-     17
-    ],
-    [
-     5,
      18
     ],
     [
@@ -9433,51 +9302,31 @@
     ],
     [
      6,
-     16
-    ],
-    [
-     6,
-     17
-    ],
-    [
-     6,
      18
     ],
     [
-     7,
-     15
-    ],
-    [
-     7,
-     16
-    ],
-    [
-     7,
-     17
+     6,
+     19
     ],
     [
      7,
      18
     ],
     [
-     8,
-     14
-    ],
-    [
-     8,
-     15
-    ],
-    [
-     8,
-     16
+     7,
+     19
     ],
     [
      8,
      17
     ],
     [
-     9,
-     13
+     8,
+     18
+    ],
+    [
+     8,
+     19
     ],
     [
      9,
@@ -9488,72 +9337,76 @@
      17
     ],
     [
-     10,
-     12
+     9,
+     18
+    ],
+    [
+     9,
+     19
     ],
     [
      10,
-     16
+     17
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     10,
+     20
     ],
     [
      11,
-     11
+     17
     ],
     [
-     11,
-     15
-    ],
-    [
-     11,
+     12,
      16
     ],
     [
      12,
-     15
+     17
     ],
     [
-     12,
+     13,
      16
     ],
     [
      13,
-     15
+     17
     ],
     [
      14,
-     14
+     16
     ],
     [
      14,
-     15
+     17
     ],
     [
      15,
-     14
-    ],
-    [
-     15,
-     15
-    ],
-    [
-     16,
-     14
+     16
     ],
     [
      16,
      15
     ],
     [
-     17,
-     14
+     16,
+     16
     ],
     [
      17,
      15
     ],
     [
-     18,
-     14
+     17,
+     16
     ],
     [
      18,
@@ -9568,12 +9421,20 @@
      15
     ],
     [
+     19,
+     22
+    ],
+    [
      20,
      14
     ],
     [
      20,
      15
+    ],
+    [
+     20,
+     22
     ],
     [
      21,
@@ -9584,6 +9445,10 @@
      15
     ],
     [
+     21,
+     23
+    ],
+    [
      22,
      14
     ],
@@ -9592,12 +9457,16 @@
      15
     ],
     [
+     22,
+     23
+    ],
+    [
      23,
      14
     ],
     [
      23,
-     15
+     23
     ],
     [
      24,
@@ -9606,12 +9475,28 @@
     [
      24,
      15
+    ],
+    [
+     24,
+     23
     ],
     [
      25,
      14
     ],
     [
+     25,
+     15
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     25,
+     23
+    ],
+    [
      26,
      14
     ],
@@ -9620,8 +9505,8 @@
      15
     ],
     [
-     27,
-     4
+     26,
+     22
     ],
     [
      27,
@@ -9632,8 +9517,8 @@
      15
     ],
     [
-     28,
-     5
+     27,
+     22
     ],
     [
      28,
@@ -9644,8 +9529,8 @@
      15
     ],
     [
-     29,
-     5
+     28,
+     22
     ],
     [
      29,
@@ -9656,8 +9541,8 @@
      15
     ],
     [
-     30,
-     5
+     29,
+     21
     ],
     [
      30,
@@ -9668,76 +9553,56 @@
      15
     ],
     [
-     31,
-     6
-    ],
-    [
-     31,
-     14
+     30,
+     21
     ],
     [
      31,
      15
     ],
     [
-     32,
-     6
-    ],
-    [
-     32,
-     14
+     31,
+     21
     ],
     [
      32,
      15
     ],
     [
-     33,
-     7
-    ],
-    [
-     33,
-     14
+     32,
+     20
     ],
     [
      33,
      15
     ],
     [
-     34,
-     7
-    ],
-    [
-     34,
-     8
-    ],
-    [
-     34,
-     14
+     33,
+     20
     ],
     [
      34,
      15
     ],
     [
-     35,
-     8
-    ],
-    [
-     35,
-     14
+     34,
+     19
     ],
     [
      35,
      15
     ],
     [
-     36,
-     14
+     35,
+     19
     ],
     [
      36,
      15
+    ],
+    [
+     36,
+     18
     ],
     [
      37,
@@ -9748,8 +9613,8 @@
      15
     ],
     [
-     38,
-     10
+     37,
+     18
     ],
     [
      38,
@@ -9760,8 +9625,8 @@
      15
     ],
     [
-     39,
-     11
+     38,
+     17
     ],
     [
      39,
@@ -9772,8 +9637,12 @@
      15
     ],
     [
-     40,
-     12
+     39,
+     16
+    ],
+    [
+     39,
+     17
     ],
     [
      40,
@@ -9784,12 +9653,8 @@
      15
     ],
     [
-     41,
-     12
-    ],
-    [
-     41,
-     13
+     40,
+     16
     ],
     [
      41,
@@ -9800,8 +9665,8 @@
      15
     ],
     [
-     42,
-     13
+     41,
+     16
     ],
     [
      42,
@@ -10095,10 +9960,6 @@
     ],
     [
      9,
-     20
-    ],
-    [
-     9,
      21
     ],
     [
@@ -10111,27 +9972,11 @@
     ],
     [
      10,
-     20
-    ],
-    [
-     10,
      21
     ],
     [
      10,
      26
-    ],
-    [
-     11,
-     20
-    ],
-    [
-     11,
-     21
-    ],
-    [
-     12,
-     20
     ],
     [
      12,
@@ -10147,7 +9992,7 @@
     ],
     [
      13,
-     20
+     13
     ],
     [
      13,
@@ -10164,6 +10009,10 @@
     [
      14,
      12
+    ],
+    [
+     14,
+     13
     ],
     [
      14,
@@ -10196,14 +10045,6 @@
     [
      16,
      12
-    ],
-    [
-     16,
-     21
-    ],
-    [
-     16,
-     22
     ],
     [
      16,
@@ -10243,6 +10084,10 @@
     ],
     [
      17,
+     6
+    ],
+    [
+     17,
      10
     ],
     [
@@ -10252,14 +10097,6 @@
     [
      17,
      12
-    ],
-    [
-     17,
-     21
-    ],
-    [
-     17,
-     22
     ],
     [
      18,
@@ -10283,11 +10120,7 @@
     ],
     [
      18,
-     21
-    ],
-    [
-     18,
-     22
+     12
     ],
     [
      19,
@@ -10300,10 +10133,6 @@
     [
      19,
      11
-    ],
-    [
-     19,
-     21
     ],
     [
      20,
@@ -10336,6 +10165,18 @@
     [
      27,
      2
+    ],
+    [
+     27,
+     3
+    ],
+    [
+     27,
+     4
+    ],
+    [
+     27,
+     5
     ],
     [
      27,
@@ -10435,6 +10276,10 @@
     ],
     [
      35,
+     9
+    ],
+    [
+     35,
      11
     ],
     [
@@ -10456,6 +10301,10 @@
     [
      36,
      5
+    ],
+    [
+     36,
+     10
     ],
     [
      37,
@@ -10488,6 +10337,10 @@
     [
      38,
      4
+    ],
+    [
+     38,
+     10
     ],
     [
      38,
@@ -10512,6 +10365,10 @@
     [
      39,
      4
+    ],
+    [
+     39,
+     10
     ],
     [
      39,
@@ -10548,6 +10405,10 @@
     [
      40,
      9
+    ],
+    [
+     40,
+     10
     ],
     [
      40,
@@ -10686,973 +10547,1001 @@
    "floor": "moss",
    "area": [
     [
-     10.17,
-     28.49
-    ],
-    [
-     11.12,
-     27.35
-    ],
-    [
-     12.43,
-     26.23
-    ],
-    [
-     12.92,
-     25.09
-    ],
-    [
-     13.33,
-     23.84
-    ],
-    [
-     13.87,
-     23.02
-    ],
-    [
-     15.18,
-     22.95
-    ],
-    [
-     16.58,
-     23.7
-    ],
-    [
-     17.43,
-     24.56
-    ],
-    [
-     18.2,
-     25.73
-    ],
-    [
-     18.72,
-     27.06
-    ],
-    [
-     18.89,
-     28.28
-    ],
-    [
-     18.92,
-     29.68
-    ],
-    [
-     18.79,
-     31.01
-    ],
-    [
-     18.48,
-     32.0
-    ],
-    [
-     17.08,
-     32.0
-    ],
-    [
-     15.47,
-     32.0
-    ],
-    [
-     13.57,
-     32.0
-    ],
-    [
-     12.56,
-     32.0
-    ],
-    [
-     11.61,
-     31.9
-    ],
-    [
-     10.96,
-     30.89
-    ],
-    [
-     10.36,
-     29.63
-    ]
-   ]
-  },
-  {
-   "floor": "grass",
-   "area": [
-    [
-     43.17,
-     5.91
-    ],
-    [
-     43.08,
-     7.7
-    ],
-    [
-     42.37,
-     9.26
-    ],
-    [
-     41.23,
-     9.93
-    ],
-    [
-     39.71,
-     10.38
-    ],
-    [
-     38.13,
-     10.63
-    ],
-    [
-     36.5,
-     10.73
-    ],
-    [
-     34.82,
-     10.63
-    ],
-    [
-     33.36,
-     10.22
-    ],
-    [
-     32.13,
-     9.38
-    ],
-    [
-     31.12,
-     8.24
-    ],
-    [
-     30.63,
-     7.09
-    ],
-    [
-     30.88,
-     5.95
-    ],
-    [
-     31.65,
-     4.81
-    ],
-    [
-     32.56,
-     3.92
-    ],
-    [
-     34.11,
-     3.32
-    ],
-    [
-     35.78,
-     2.97
-    ],
-    [
-     37.21,
-     2.21
-    ],
-    [
-     38.72,
-     1.71
-    ],
-    [
-     40.04,
-     1.82
-    ],
-    [
-     41.46,
-     2.18
-    ],
-    [
-     42.52,
-     2.78
-    ],
-    [
-     43.13,
-     4.21
-    ]
-   ]
-  },
-  {
-   "floor": "grass",
-   "area": [
-    [
-     30.22,
-     0.0
-    ],
-    [
-     31.05,
-     0.0
-    ],
-    [
-     32.29,
-     0.0
-    ],
-    [
-     33.68,
-     0.0
-    ],
-    [
-     35.23,
-     0.0
-    ],
-    [
-     36.94,
-     0.0
-    ],
-    [
-     38.47,
-     0.0
-    ],
-    [
-     40.33,
-     0.0
-    ],
-    [
-     41.74,
-     0.0
-    ],
-    [
-     42.56,
-     0.0
-    ],
-    [
-     42.94,
-     0.87
-    ],
-    [
-     43.13,
-     2.62
-    ],
-    [
-     43.14,
-     4.5
-    ],
-    [
-     42.65,
-     5.82
-    ],
-    [
-     41.29,
-     6.25
-    ],
-    [
-     39.44,
-     6.13
-    ],
-    [
-     37.8,
-     5.81
-    ],
-    [
-     36.37,
-     5.02
-    ],
-    [
-     34.97,
-     4.05
-    ],
-    [
-     33.4,
-     3.7
-    ],
-    [
-     31.64,
-     3.41
-    ],
-    [
-     30.37,
-     2.68
-    ],
-    [
-     29.85,
-     1.19
-    ],
-    [
-     29.83,
-     0.0
-    ]
-   ]
-  },
-  {
-   "floor": "mud",
-   "area": [
-    [
-     39.6,
-     9.93
-    ],
-    [
-     39.42,
-     11.31
-    ],
-    [
-     39.19,
-     12.71
-    ],
-    [
-     38.81,
-     13.64
-    ],
-    [
-     37.8,
-     13.73
-    ],
-    [
-     36.7,
-     13.13
-    ],
-    [
-     35.91,
-     12.35
-    ],
-    [
-     35.26,
-     11.26
-    ],
-    [
-     34.85,
-     10.38
-    ],
-    [
-     34.51,
-     9.37
-    ],
-    [
-     34.31,
-     8.26
-    ],
-    [
-     34.27,
-     6.95
-    ],
-    [
-     34.37,
-     5.54
-    ],
-    [
-     34.65,
-     4.3
-    ],
-    [
-     35.18,
-     3.2
-    ],
-    [
-     35.88,
-     2.28
-    ],
-    [
-     36.57,
-     1.88
-    ],
-    [
-     37.2,
-     2.32
-    ],
-    [
-     37.83,
-     3.29
-    ],
-    [
-     38.41,
-     4.24
-    ],
-    [
-     39.31,
-     5.24
-    ],
-    [
-     39.93,
-     6.39
-    ],
-    [
-     39.98,
-     7.46
-    ],
-    [
-     39.81,
-     8.69
-    ]
-   ]
-  },
-  {
-   "floor": "grass",
-   "area": [
-    [
-     17.53,
-     25.5
-    ],
-    [
-     16.78,
-     26.41
-    ],
-    [
-     15.92,
-     27.39
-    ],
-    [
-     15.15,
-     27.79
-    ],
-    [
-     14.62,
-     27.15
-    ],
-    [
-     14.18,
-     25.93
-    ],
-    [
-     13.61,
-     24.78
-    ],
-    [
-     12.64,
-     23.99
-    ],
-    [
-     11.54,
-     23.27
-    ],
-    [
-     10.88,
-     22.39
-    ],
-    [
-     10.92,
-     21.1
-    ],
-    [
-     11.41,
-     19.64
-    ],
-    [
-     12.14,
-     18.61
-    ],
-    [
-     13.15,
-     18.34
-    ],
-    [
-     14.41,
-     18.49
-    ],
-    [
-     15.61,
-     18.59
-    ],
-    [
-     17.18,
-     18.24
-    ],
-    [
-     18.53,
-     18.24
-    ],
-    [
-     19.28,
-     18.96
-    ],
-    [
-     19.88,
-     20.03
-    ],
-    [
-     20.16,
-     21.09
-    ],
-    [
-     19.69,
-     22.52
-    ],
-    [
-     18.86,
-     23.8
-    ],
-    [
-     18.26,
-     24.67
-    ]
-   ]
-  },
-  {
-   "floor": "grass",
-   "area": [
-    [
-     36.29,
-     14.35
-    ],
-    [
-     35.44,
-     13.15
-    ],
-    [
-     34.89,
-     11.71
-    ],
-    [
-     35.01,
-     10.49
-    ],
-    [
-     35.41,
-     9.16
-    ],
-    [
-     36.08,
-     8.12
-    ],
-    [
-     37.1,
-     7.47
-    ],
-    [
-     38.39,
-     7.09
-    ],
-    [
-     39.64,
-     7.06
-    ],
-    [
-     40.84,
-     7.44
-    ],
-    [
-     42.01,
-     8.16
-    ],
-    [
-     42.89,
-     9.09
-    ],
-    [
-     43.35,
-     10.24
-    ],
-    [
-     43.51,
-     11.61
-    ],
-    [
-     43.56,
-     12.98
-    ],
-    [
-     43.65,
-     14.47
-    ],
-    [
-     43.62,
-     15.97
-    ],
-    [
-     43.22,
-     16.99
-    ],
-    [
-     42.18,
-     17.19
-    ],
-    [
-     40.76,
-     16.9
-    ],
-    [
-     39.53,
-     16.6
-    ],
-    [
-     38.37,
-     16.42
-    ],
-    [
-     37.51,
-     16.08
-    ],
-    [
-     36.86,
-     15.35
-    ]
-   ]
-  },
-  {
-   "floor": "mud",
-   "area": [
-    [
-     4.69,
-     26.02
-    ],
-    [
-     4.74,
-     24.81
-    ],
-    [
-     4.84,
-     23.52
-    ],
-    [
-     5.13,
-     22.58
-    ],
-    [
-     6.06,
-     22.17
-    ],
-    [
-     7.21,
-     22.28
-    ],
-    [
-     8.33,
-     22.44
-    ],
-    [
-     9.35,
-     23.09
-    ],
-    [
-     9.91,
-     24.05
-    ],
-    [
-     10.37,
-     25.31
-    ],
-    [
-     10.62,
-     26.64
-    ],
-    [
-     10.6,
-     28.12
-    ],
-    [
-     10.35,
-     29.67
-    ],
-    [
-     9.92,
-     30.77
-    ],
-    [
-     8.81,
-     30.93
-    ],
-    [
-     7.49,
-     30.89
-    ],
-    [
-     6.62,
-     31.84
-    ],
-    [
-     5.75,
-     32.0
-    ],
-    [
-     5.11,
-     32.0
-    ],
-    [
-     4.89,
-     32.0
-    ],
-    [
-     4.82,
-     31.43
-    ],
-    [
-     4.82,
-     29.93
-    ],
-    [
-     4.81,
-     28.72
-    ],
-    [
-     4.7,
-     27.28
-    ]
-   ]
-  },
-  {
-   "floor": "mud",
-   "area": [
-    [
-     22.49,
-     4.26
-    ],
-    [
-     22.99,
-     2.95
-    ],
-    [
-     23.83,
-     1.96
-    ],
-    [
-     25.09,
-     1.9
-    ],
-    [
-     26.51,
-     2.21
-    ],
-    [
-     27.89,
-     2.42
-    ],
-    [
-     29.14,
-     2.93
-    ],
-    [
-     29.95,
-     3.7
-    ],
-    [
-     30.66,
-     4.7
-    ],
-    [
-     30.87,
-     5.61
-    ],
-    [
-     30.26,
-     6.27
-    ],
-    [
-     29.16,
-     6.84
-    ],
-    [
-     28.19,
-     7.5
-    ],
-    [
-     27.63,
-     8.49
-    ],
-    [
-     27.2,
-     9.57
-    ],
-    [
-     26.61,
-     10.23
-    ],
-    [
-     25.64,
-     10.22
-    ],
-    [
-     24.51,
-     9.79
-    ],
-    [
-     23.6,
-     9.19
-    ],
-    [
-     22.91,
-     7.98
-    ],
-    [
-     22.58,
-     6.62
-    ],
-    [
-     22.39,
-     5.43
-    ]
-   ]
-  },
-  {
-   "floor": "grass",
-   "area": [
-    [
-     4.66,
-     13.68
-    ],
-    [
-     5.89,
-     13.35
-    ],
-    [
-     7.21,
-     13.29
-    ],
-    [
-     8.17,
-     13.36
-    ],
-    [
-     9.17,
-     13.55
-    ],
-    [
-     10.09,
-     13.93
-    ],
-    [
-     11.08,
-     14.61
-    ],
-    [
-     12.0,
-     15.49
-    ],
-    [
-     12.33,
-     16.3
-    ],
-    [
-     11.64,
-     16.96
-    ],
-    [
-     10.37,
-     17.55
-    ],
-    [
-     9.21,
-     18.09
-    ],
-    [
-     8.19,
-     18.84
-    ],
-    [
-     7.19,
-     19.38
-    ],
-    [
-     6.24,
-     19.54
-    ],
-    [
-     5.19,
-     19.55
-    ],
-    [
-     4.25,
-     19.35
-    ],
-    [
-     3.09,
-     18.56
-    ],
-    [
-     2.31,
-     17.47
-    ],
-    [
-     2.1,
-     16.24
-    ],
-    [
-     2.41,
-     15.06
-    ],
-    [
-     3.38,
-     14.24
-    ]
-   ]
-  },
-  {
-   "floor": "mud",
-   "area": [
-    [
-     3.07,
-     27.3
-    ],
-    [
-     4.06,
-     27.15
-    ],
-    [
-     5.27,
-     27.23
-    ],
-    [
-     6.41,
-     27.44
-    ],
-    [
-     7.53,
-     27.79
-    ],
-    [
-     8.59,
-     28.27
-    ],
-    [
-     9.17,
-     28.83
-    ],
-    [
-     8.58,
-     29.82
-    ],
-    [
-     7.59,
-     30.85
-    ],
-    [
-     7.37,
-     31.86
-    ],
-    [
-     7.01,
-     32.0
-    ],
-    [
-     6.29,
-     32.0
-    ],
-    [
-     5.34,
-     32.0
-    ],
-    [
-     4.32,
-     32.0
-    ],
-    [
-     3.2,
-     32.0
-    ],
-    [
-     2.02,
-     32.0
-    ],
-    [
-     1.06,
-     32.0
-    ],
-    [
-     0.09,
-     31.88
+     0.0,
+     3.82
     ],
     [
      0.0,
-     30.75
+     2.6
     ],
     [
-     0.52,
-     29.94
+     0.0,
+     1.35
     ],
     [
-     1.62,
-     29.15
+     0.0,
+     0.1
     ],
     [
-     2.25,
-     28.12
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.08,
+     0.0
+    ],
+    [
+     0.8,
+     0.0
+    ],
+    [
+     1.63,
+     0.45
+    ],
+    [
+     3.49,
+     1.0
+    ],
+    [
+     4.87,
+     1.54
+    ],
+    [
+     4.68,
+     2.73
+    ],
+    [
+     3.96,
+     4.26
+    ],
+    [
+     3.25,
+     5.59
+    ],
+    [
+     2.55,
+     6.9
+    ],
+    [
+     1.75,
+     7.92
+    ],
+    [
+     0.65,
+     9.06
+    ],
+    [
+     0.0,
+     9.63
+    ],
+    [
+     0.0,
+     8.8
+    ],
+    [
+     0.0,
+     7.32
+    ],
+    [
+     0.0,
+     6.25
+    ],
+    [
+     0.0,
+     5.05
+    ]
+   ]
+  },
+  {
+   "floor": "grass",
+   "area": [
+    [
+     42.17,
+     24.22
+    ],
+    [
+     42.14,
+     23.2
+    ],
+    [
+     42.35,
+     22.31
+    ],
+    [
+     42.84,
+     21.53
+    ],
+    [
+     43.52,
+     20.92
+    ],
+    [
+     44.39,
+     20.53
+    ],
+    [
+     45.34,
+     20.43
+    ],
+    [
+     46.3,
+     20.71
+    ],
+    [
+     47.08,
+     21.29
+    ],
+    [
+     47.34,
+     22.14
+    ],
+    [
+     47.36,
+     23.11
+    ],
+    [
+     47.38,
+     24.0
+    ],
+    [
+     47.19,
+     24.96
+    ],
+    [
+     46.86,
+     25.86
+    ],
+    [
+     46.4,
+     26.83
+    ],
+    [
+     45.78,
+     27.45
+    ],
+    [
+     44.85,
+     27.52
+    ],
+    [
+     43.77,
+     27.25
+    ],
+    [
+     42.92,
+     26.76
+    ],
+    [
+     42.48,
+     26.03
+    ],
+    [
+     42.27,
+     25.09
+    ]
+   ]
+  },
+  {
+   "floor": "moss",
+   "area": [
+    [
+     44.49,
+     32.0
+    ],
+    [
+     43.66,
+     32.0
+    ],
+    [
+     42.79,
+     31.76
+    ],
+    [
+     42.36,
+     31.27
+    ],
+    [
+     42.73,
+     30.72
+    ],
+    [
+     43.53,
+     30.08
+    ],
+    [
+     44.16,
+     29.43
+    ],
+    [
+     44.26,
+     28.72
+    ],
+    [
+     44.18,
+     27.98
+    ],
+    [
+     44.32,
+     27.41
+    ],
+    [
+     44.94,
+     27.04
+    ],
+    [
+     45.79,
+     26.83
+    ],
+    [
+     46.52,
+     26.88
+    ],
+    [
+     46.99,
+     27.3
+    ],
+    [
+     47.35,
+     27.97
+    ],
+    [
+     47.74,
+     28.61
+    ],
+    [
+     48.0,
+     29.08
+    ],
+    [
+     48.0,
+     29.52
+    ],
+    [
+     48.0,
+     30.04
+    ],
+    [
+     48.0,
+     30.79
+    ],
+    [
+     48.0,
+     31.63
+    ],
+    [
+     48.0,
+     32.0
+    ],
+    [
+     47.97,
+     32.0
+    ],
+    [
+     47.1,
+     32.0
+    ],
+    [
+     46.28,
+     31.92
+    ],
+    [
+     45.37,
+     32.0
+    ]
+   ]
+  },
+  {
+   "floor": "moss",
+   "area": [
+    [
+     24.73,
+     24.92
+    ],
+    [
+     24.79,
+     25.96
+    ],
+    [
+     24.88,
+     27.02
+    ],
+    [
+     24.76,
+     27.88
+    ],
+    [
+     23.99,
+     28.63
+    ],
+    [
+     22.97,
+     28.96
+    ],
+    [
+     21.96,
+     28.96
+    ],
+    [
+     21.08,
+     28.48
+    ],
+    [
+     20.78,
+     27.76
+    ],
+    [
+     20.62,
+     26.8
+    ],
+    [
+     20.38,
+     25.72
+    ],
+    [
+     19.99,
+     24.81
+    ],
+    [
+     19.48,
+     23.79
+    ],
+    [
+     19.08,
+     22.81
+    ],
+    [
+     18.99,
+     22.02
+    ],
+    [
+     19.54,
+     21.34
+    ],
+    [
+     20.53,
+     20.92
+    ],
+    [
+     21.46,
+     20.6
+    ],
+    [
+     22.51,
+     20.08
+    ],
+    [
+     23.44,
+     20.01
+    ],
+    [
+     24.31,
+     20.87
+    ],
+    [
+     24.91,
+     22.14
+    ],
+    [
+     24.91,
+     23.48
+    ]
+   ]
+  },
+  {
+   "floor": "grass",
+   "area": [
+    [
+     4.9,
+     32.0
+    ],
+    [
+     4.94,
+     31.23
+    ],
+    [
+     5.21,
+     30.01
+    ],
+    [
+     5.44,
+     28.72
+    ],
+    [
+     5.46,
+     27.54
+    ],
+    [
+     5.43,
+     26.22
+    ],
+    [
+     5.45,
+     25.05
+    ],
+    [
+     5.66,
+     24.31
+    ],
+    [
+     6.75,
+     24.57
+    ],
+    [
+     8.12,
+     25.33
+    ],
+    [
+     9.45,
+     24.96
+    ],
+    [
+     10.58,
+     24.98
+    ],
+    [
+     11.03,
+     26.01
+    ],
+    [
+     11.29,
+     27.55
+    ],
+    [
+     11.45,
+     29.13
+    ],
+    [
+     11.53,
+     30.29
+    ],
+    [
+     11.57,
+     31.51
+    ],
+    [
+     11.52,
+     32.0
+    ],
+    [
+     11.31,
+     32.0
+    ],
+    [
+     10.76,
+     32.0
+    ],
+    [
+     9.98,
+     32.0
+    ],
+    [
+     9.13,
+     32.0
+    ],
+    [
+     7.72,
+     32.0
+    ],
+    [
+     6.4,
+     32.0
+    ],
+    [
+     5.73,
+     32.0
+    ],
+    [
+     5.2,
+     32.0
+    ]
+   ]
+  },
+  {
+   "floor": "mud",
+   "area": [
+    [
+     41.52,
+     6.21
+    ],
+    [
+     40.62,
+     7.65
+    ],
+    [
+     39.97,
+     9.33
+    ],
+    [
+     39.22,
+     10.23
+    ],
+    [
+     38.24,
+     9.74
+    ],
+    [
+     37.17,
+     8.47
+    ],
+    [
+     36.13,
+     7.22
+    ],
+    [
+     35.04,
+     6.34
+    ],
+    [
+     33.98,
+     5.49
+    ],
+    [
+     33.26,
+     4.44
+    ],
+    [
+     32.99,
+     2.99
+    ],
+    [
+     33.07,
+     1.34
+    ],
+    [
+     33.48,
+     0.0
+    ],
+    [
+     34.3,
+     0.0
+    ],
+    [
+     35.45,
+     0.0
+    ],
+    [
+     36.72,
+     0.0
+    ],
+    [
+     38.07,
+     0.0
+    ],
+    [
+     39.54,
+     0.0
+    ],
+    [
+     40.97,
+     0.0
+    ],
+    [
+     42.4,
+     0.0
+    ],
+    [
+     43.79,
+     0.0
+    ],
+    [
+     44.87,
+     0.0
+    ],
+    [
+     45.64,
+     1.16
+    ],
+    [
+     46.1,
+     2.99
+    ],
+    [
+     45.95,
+     4.48
+    ],
+    [
+     44.8,
+     5.2
+    ],
+    [
+     43.04,
+     5.58
+    ]
+   ]
+  },
+  {
+   "floor": "grass",
+   "area": [
+    [
+     14.83,
+     32.0
+    ],
+    [
+     14.71,
+     31.95
+    ],
+    [
+     14.88,
+     30.65
+    ],
+    [
+     15.07,
+     29.46
+    ],
+    [
+     15.22,
+     28.2
+    ],
+    [
+     15.49,
+     26.8
+    ],
+    [
+     15.69,
+     25.61
+    ],
+    [
+     15.93,
+     24.16
+    ],
+    [
+     16.24,
+     22.86
+    ],
+    [
+     16.68,
+     22.13
+    ],
+    [
+     17.53,
+     22.4
+    ],
+    [
+     18.57,
+     23.44
+    ],
+    [
+     19.56,
+     24.49
+    ],
+    [
+     21.01,
+     25.56
+    ],
+    [
+     22.03,
+     26.86
+    ],
+    [
+     22.09,
+     28.14
+    ],
+    [
+     21.82,
+     29.61
+    ],
+    [
+     21.46,
+     31.04
+    ],
+    [
+     21.16,
+     32.0
+    ],
+    [
+     20.77,
+     32.0
+    ],
+    [
+     20.19,
+     32.0
+    ],
+    [
+     18.76,
+     32.0
+    ],
+    [
+     17.19,
+     32.0
+    ],
+    [
+     15.81,
+     32.0
+    ]
+   ]
+  },
+  {
+   "floor": "mud",
+   "area": [
+    [
+     18.1,
+     22.57
+    ],
+    [
+     17.92,
+     24.07
+    ],
+    [
+     17.51,
+     25.63
+    ],
+    [
+     16.96,
+     26.75
+    ],
+    [
+     15.68,
+     27.34
+    ],
+    [
+     14.42,
+     26.91
+    ],
+    [
+     13.92,
+     25.87
+    ],
+    [
+     13.6,
+     24.38
+    ],
+    [
+     13.34,
+     23.01
+    ],
+    [
+     13.1,
+     21.62
+    ],
+    [
+     12.94,
+     20.18
+    ],
+    [
+     12.71,
+     18.73
+    ],
+    [
+     12.48,
+     17.12
+    ],
+    [
+     12.54,
+     15.89
+    ],
+    [
+     13.52,
+     15.03
+    ],
+    [
+     14.74,
+     14.94
+    ],
+    [
+     15.59,
+     15.66
+    ],
+    [
+     16.3,
+     16.77
+    ],
+    [
+     16.84,
+     17.77
+    ],
+    [
+     17.28,
+     18.98
+    ],
+    [
+     17.64,
+     20.05
+    ],
+    [
+     17.98,
+     21.28
+    ]
+   ]
+  },
+  {
+   "floor": "moss",
+   "area": [
+    [
+     3.51,
+     7.43
+    ],
+    [
+     4.8,
+     7.96
+    ],
+    [
+     5.66,
+     8.62
+    ],
+    [
+     4.77,
+     10.27
+    ],
+    [
+     4.56,
+     11.68
+    ],
+    [
+     3.91,
+     12.85
+    ],
+    [
+     2.69,
+     13.02
+    ],
+    [
+     1.08,
+     12.89
+    ],
+    [
+     0.0,
+     12.65
+    ],
+    [
+     0.0,
+     12.38
+    ],
+    [
+     0.0,
+     12.01
+    ],
+    [
+     0.0,
+     11.47
+    ],
+    [
+     0.0,
+     10.21
+    ],
+    [
+     0.0,
+     8.79
+    ],
+    [
+     0.0,
+     7.88
+    ],
+    [
+     0.0,
+     6.99
+    ],
+    [
+     0.0,
+     6.42
+    ],
+    [
+     0.0,
+     6.33
+    ],
+    [
+     0.0,
+     6.55
+    ],
+    [
+     0.94,
+     6.8
+    ],
+    [
+     2.36,
+     7.06
+    ]
+   ]
+  },
+  {
+   "floor": "moss",
+   "area": [
+    [
+     5.59,
+     22.04
+    ],
+    [
+     5.9,
+     23.15
+    ],
+    [
+     5.88,
+     24.44
+    ],
+    [
+     5.69,
+     25.6
+    ],
+    [
+     5.1,
+     26.86
+    ],
+    [
+     4.25,
+     28.01
+    ],
+    [
+     3.69,
+     29.0
+    ],
+    [
+     3.09,
+     30.01
+    ],
+    [
+     2.34,
+     30.65
+    ],
+    [
+     1.27,
+     30.74
+    ],
+    [
+     0.06,
+     30.46
+    ],
+    [
+     0.0,
+     29.89
+    ],
+    [
+     0.0,
+     28.95
+    ],
+    [
+     0.0,
+     27.72
+    ],
+    [
+     0.0,
+     26.58
+    ],
+    [
+     0.0,
+     25.33
+    ],
+    [
+     0.0,
+     24.07
+    ],
+    [
+     0.0,
+     22.94
+    ],
+    [
+     0.0,
+     21.71
+    ],
+    [
+     0.0,
+     20.77
+    ],
+    [
+     0.15,
+     20.25
+    ],
+    [
+     1.39,
+     20.03
+    ],
+    [
+     2.58,
+     20.1
+    ],
+    [
+     3.72,
+     20.49
+    ],
+    [
+     4.82,
+     21.17
     ]
    ]
   },
@@ -11836,16 +11725,20 @@
      13.0
     ],
     [
-     32.5,
-     13.54
+     33.5,
+     14.07
     ],
     [
-     31.08,
-     13.5
+     32.0,
+     14.02
     ],
     [
-     30.0,
-     13.23
+     30.5,
+     13.89
+    ],
+    [
+     29.95,
+     13.0
     ],
     [
      31.0,
@@ -11936,68 +11829,72 @@
      12.99
     ],
     [
-     18.5,
-     13.42
+     19.0,
+     13.52
     ],
     [
-     17.0,
-     13.55
+     18.0,
+     14.06
     ],
     [
-     15.5,
-     13.74
+     16.5,
+     14.19
     ],
     [
-     14.06,
-     14.0
-    ],
-    [
-     12.5,
-     14.39
-    ],
-    [
-     11.97,
-     13.5
-    ],
-    [
-     12.17,
-     12.0
-    ],
-    [
-     12.19,
-     10.5
-    ],
-    [
-     12.14,
-     9.0
-    ],
-    [
-     12.17,
-     7.5
-    ],
-    [
-     12.49,
-     6.0
+     15.0,
+     14.27
     ],
     [
      13.5,
-     5.09
+     14.65
     ],
     [
-     14.92,
-     4.5
+     12.01,
+     14.0
     ],
     [
-     15.85,
-     3.5
+     12.11,
+     12.5
     ],
     [
-     16.0,
-     2.0
+     12.21,
+     11.0
     ],
     [
-     15.75,
-     0.5
+     12.15,
+     9.5
+    ],
+    [
+     12.15,
+     8.0
+    ],
+    [
+     12.28,
+     6.5
+    ],
+    [
+     12.9,
+     5.5
+    ],
+    [
+     14.0,
+     4.89
+    ],
+    [
+     15.5,
+     4.03
+    ],
+    [
+     15.99,
+     3.0
+    ],
+    [
+     15.93,
+     1.5
+    ],
+    [
+     15.72,
+     0.0
     ]
    ]
   },
@@ -12005,16 +11902,16 @@
    "floor": "mud",
    "area": [
     [
-     9.46,
-     18.5
+     9.37,
+     19.5
     ],
     [
      10.5,
-     18.59
+     19.25
     ],
     [
-     11.5,
-     19.4
+     11.73,
+     19.5
     ],
     [
      13.0,
@@ -12263,10 +12160,6 @@
     [
      8.68,
      20.5
-    ],
-    [
-     8.9,
-     19.0
     ]
    ]
   },
@@ -12342,12 +12235,16 @@
      14.5
     ],
     [
-     9.5,
-     15.44
+     9.88,
+     16.0
     ],
     [
-     8.18,
-     16.0
+     9.0,
+     16.71
+    ],
+    [
+     8.0,
+     16.47
     ],
     [
      7.0,
@@ -12671,16 +12568,20 @@
      12.49
     ],
     [
-     17.0,
-     12.69
+     17.5,
+     13.1
     ],
     [
-     15.5,
-     12.93
+     16.0,
+     13.37
     ],
     [
-     14.0,
-     13.2
+     14.5,
+     13.7
+    ],
+    [
+     13.32,
+     14.0
     ],
     [
      12.69,
@@ -12967,8 +12868,8 @@
    "terrain": "DIFFICULT",
    "area": [
     [
-     9.86,
-     19.5
+     9.53,
+     20.5
     ],
     [
      11.0,
@@ -13121,10 +13022,6 @@
     [
      9.13,
      21.5
-    ],
-    [
-     9.63,
-     20.0
     ]
    ]
   },
@@ -13439,68 +13336,68 @@
      11.0
     ],
     [
-     15.0,
-     11.9
-    ],
-    [
-     13.5,
-     12.18
-    ],
-    [
-     12.94,
-     11.0
-    ],
-    [
-     12.77,
-     9.5
-    ],
-    [
-     12.8,
-     8.0
-    ],
-    [
-     13.0,
-     6.5
-    ],
-    [
-     14.0,
-     5.65
-    ],
-    [
      15.5,
-     5.42
+     11.93
     ],
     [
-     16.5,
-     5.96
+     14.5,
+     12.49
     ],
     [
-     16.94,
-     7.0
+     13.24,
+     12.0
     ],
     [
-     17.75,
+     12.86,
+     10.5
+    ],
+    [
+     12.76,
+     9.0
+    ],
+    [
+     12.84,
+     7.5
+    ],
+    [
+     13.39,
+     6.0
+    ],
+    [
+     14.5,
+     5.51
+    ],
+    [
+     15.92,
+     5.5
+    ],
+    [
+     16.78,
      6.5
     ],
     [
-     18.0,
-     5.04
+     17.5,
+     7.28
     ],
     [
-     18.5,
-     4.02
+     17.83,
+     6.0
     ],
     [
-     19.5,
-     3.0
+     18.16,
+     4.5
     ],
     [
-     20.5,
-     2.48
+     19.0,
+     3.5
     ],
     [
-     21.5,
-     1.95
+     20.0,
+     2.7
+    ],
+    [
+     21.43,
+     2.0
     ],
     [
      22.2,
@@ -13822,169 +13719,76 @@
    "floor": "deck",
    "area": [
     [
-     12.7,
-     12.11
+     9.73,
+     21.06
     ],
     [
-     13.64,
-     11.28
+     11.08,
+     21.28
     ],
     [
-     14.51,
-     10.59
+     12.37,
+     21.51
     ],
     [
-     15.57,
-     9.83
+     13.55,
+     21.75
     ],
     [
-     16.67,
-     9.09
+     14.64,
+     22.04
     ],
     [
-     17.78,
-     8.39
+     15.73,
+     22.41
     ],
     [
-     18.89,
-     7.76
+     16.85,
+     22.83
     ],
     [
-     20.0,
-     7.19
+     18.01,
+     23.27
     ],
     [
-     21.1,
-     6.71
+     19.17,
+     23.67
     ],
     [
-     22.16,
-     6.31
+     19.93,
+     21.5
     ],
     [
-     23.2,
-     6.02
+     18.79,
+     21.11
     ],
     [
-     24.18,
-     5.84
+     17.66,
+     20.68
     ],
     [
-     25.25,
-     5.77
+     16.5,
+     20.24
     ],
     [
-     26.28,
-     5.82
+     15.3,
+     19.84
     ],
     [
-     27.36,
-     5.99
+     14.08,
+     19.51
     ],
     [
-     27.72,
-     3.72
+     12.8,
+     19.25
     ],
     [
-     26.52,
-     3.53
+     11.46,
+     19.01
     ],
     [
-     25.22,
-     3.47
-    ],
-    [
-     23.89,
-     3.56
-    ],
-    [
-     22.67,
-     3.78
-    ],
-    [
-     21.45,
-     4.13
-    ],
-    [
-     20.23,
-     4.58
-    ],
-    [
-     19.01,
-     5.12
-    ],
-    [
-     17.8,
-     5.74
-    ],
-    [
-     16.6,
-     6.42
-    ],
-    [
-     15.42,
-     7.16
-    ],
-    [
-     14.26,
-     7.94
-    ],
-    [
-     13.12,
-     8.75
-    ],
-    [
-     12.16,
-     9.52
-    ],
-    [
-     11.18,
-     10.39
-    ]
-   ]
-  },
-  {
-   "floor": "deck",
-   "area": [
-    [
-     34.59,
-     9.27
-    ],
-    [
-     35.63,
-     10.0
-    ],
-    [
-     36.69,
-     10.77
-    ],
-    [
-     37.75,
-     11.59
-    ],
-    [
-     38.8,
-     12.41
-    ],
-    [
-     40.22,
-     10.61
-    ],
-    [
-     39.16,
-     9.77
-    ],
-    [
-     38.07,
-     8.94
-    ],
-    [
-     36.97,
-     8.13
-    ],
-    [
-     35.91,
-     7.39
+     10.1,
+     18.79
     ]
    ]
   },
@@ -14004,128 +13808,132 @@
      19.14
     ],
     [
-     5.22,
-     18.84
+     5.23,
+     18.98
     ],
     [
-     6.17,
-     18.41
+     6.2,
+     18.76
     ],
     [
-     7.3,
-     17.91
+     7.35,
+     18.51
     ],
     [
-     8.56,
-     17.36
+     8.63,
+     18.23
     ],
     [
-     9.89,
-     16.81
+     9.98,
+     17.93
     ],
     [
-     11.25,
-     16.28
+     11.33,
+     17.62
     ],
     [
-     12.57,
-     15.83
+     12.63,
+     17.32
     ],
     [
      13.82,
-     15.48
+     17.03
     ],
     [
-     15.0,
-     15.24
+     15.04,
+     16.68
     ],
     [
-     16.19,
-     15.05
+     16.2,
+     16.28
     ],
     [
-     17.38,
-     14.92
+     17.33,
+     15.86
     ],
     [
-     18.58,
-     14.82
+     18.47,
+     15.46
     ],
     [
-     19.78,
-     14.76
+     19.64,
+     15.11
     ],
     [
-     20.99,
-     14.72
-    ],
-    [
-     22.2,
-     14.69
-    ],
-    [
-     23.41,
-     14.66
-    ],
-    [
-     24.64,
-     14.64
-    ],
-    [
-     25.86,
-     14.66
-    ],
-    [
-     27.09,
-     14.71
-    ],
-    [
-     28.33,
-     14.77
-    ],
-    [
-     29.57,
+     20.87,
      14.83
     ],
     [
-     30.81,
+     22.21,
+     14.66
+    ],
+    [
+     23.33,
+     14.62
+    ],
+    [
+     24.51,
+     14.65
+    ],
+    [
+     25.74,
+     14.75
+    ],
+    [
+     27.01,
      14.89
     ],
     [
-     32.06,
-     14.94
+     28.29,
+     15.05
+    ],
+    [
+     29.58,
+     15.2
+    ],
+    [
+     30.86,
+     15.34
+    ],
+    [
+     32.11,
+     15.44
     ],
     [
      33.32,
-     14.96
+     15.48
     ],
     [
-     34.64,
-     14.95
+     34.54,
+     15.46
     ],
     [
-     36.08,
-     14.93
+     35.84,
+     15.4
     ],
     [
-     37.56,
-     14.9
+     37.16,
+     15.31
     ],
     [
-     39.03,
-     14.86
+     38.46,
+     15.21
     ],
     [
-     40.41,
-     14.82
+     39.72,
+     15.09
     ],
     [
-     41.66,
+     40.89,
+     14.98
+    ],
+    [
+     41.94,
+     14.87
+    ],
+    [
+     42.82,
      14.78
-    ],
-    [
-     42.71,
-     14.75
     ],
     [
      43.5,
@@ -14150,40 +13958,28 @@
      19.14
     ],
     [
-     4.99,
-     18.61
+     5.22,
+     19.24
     ],
     [
-     5.61,
-     17.93
+     6.17,
+     19.38
     ],
     [
-     6.34,
-     17.12
+     7.31,
+     19.54
     ],
     [
-     7.16,
-     16.2
+     8.58,
+     19.72
     ],
     [
-     8.05,
-     15.22
+     9.92,
+     19.92
     ],
     [
-     9.0,
-     14.2
-    ],
-    [
-     9.97,
-     13.18
-    ],
-    [
-     10.96,
-     12.19
-    ],
-    [
-     11.94,
-     11.25
+     11.27,
+     20.14
     ]
    ],
    "width": 1.1
@@ -14192,66 +13988,92 @@
    "floor": "path",
    "path": [
     [
-     27.54,
-     4.86
+     19.55,
+     22.59
     ],
     [
-     28.68,
-     5.15
+     20.71,
+     22.92
     ],
     [
-     29.81,
-     5.54
+     21.89,
+     23.14
     ],
     [
-     30.95,
-     6.02
+     23.09,
+     23.21
     ],
     [
-     32.12,
-     6.56
+     24.19,
+     23.15
+    ],
+    [
+     25.3,
+     23.0
+    ],
+    [
+     26.43,
+     22.78
+    ],
+    [
+     27.57,
+     22.49
+    ],
+    [
+     28.72,
+     22.15
+    ],
+    [
+     29.88,
+     21.76
+    ],
+    [
+     31.03,
+     21.33
+    ],
+    [
+     32.18,
+     20.88
     ],
     [
      33.32,
-     7.16
+     20.42
     ],
     [
-     34.25,
-     7.69
+     34.38,
+     19.94
     ],
     [
-     35.25,
-     8.33
-    ]
-   ],
-   "width": 1.1
-  },
-  {
-   "floor": "path",
-   "path": [
-    [
-     38.46,
-     10.68
+     35.52,
+     19.37
     ],
     [
-     39.51,
-     11.51
+     36.69,
+     18.74
     ],
     [
-     40.51,
-     12.32
+     37.88,
+     18.07
     ],
     [
-     41.43,
-     13.07
+     39.05,
+     17.39
     ],
     [
-     42.26,
-     13.74
+     40.16,
+     16.73
     ],
     [
-     42.95,
-     14.3
+     41.19,
+     16.1
+    ],
+    [
+     42.12,
+     15.54
+    ],
+    [
+     42.89,
+     15.08
     ],
     [
      43.5,
@@ -14264,56 +14086,56 @@
    "floor": "path",
    "path": [
     [
-     24.0,
-     15.0
+     9.0,
+     16.0
     ],
     [
-     23.95,
-     14.97
+     9.08,
+     16.16
     ],
     [
-     23.9,
-     14.94
+     9.16,
+     16.32
     ],
     [
-     23.85,
-     14.91
+     9.25,
+     16.48
     ],
     [
-     23.8,
-     14.89
+     9.33,
+     16.64
     ],
     [
-     23.76,
-     14.86
+     9.41,
+     16.8
     ],
     [
-     23.71,
-     14.83
+     9.49,
+     16.97
     ],
     [
-     23.66,
-     14.8
+     9.57,
+     17.13
     ],
     [
-     23.61,
-     14.77
+     9.65,
+     17.29
     ],
     [
-     23.56,
-     14.74
+     9.74,
+     17.45
     ],
     [
-     23.51,
-     14.71
+     9.82,
+     17.61
     ],
     [
-     23.46,
-     14.69
+     9.9,
+     17.77
     ],
     [
-     23.41,
-     14.66
+     9.98,
+     17.93
     ]
    ],
    "width": 1.2
@@ -14322,121 +14144,97 @@
    "floor": "dark_wood",
    "area": [
     [
-     21.5,
-     16.5
+     6.5,
+     9.5
     ],
     [
-     26.5,
-     16.5
+     11.5,
+     9.5
     ],
     [
-     26.5,
-     23.5
+     11.5,
+     14.5
     ],
     [
-     21.5,
-     23.5
+     6.5,
+     14.5
     ]
    ]
   },
   {
-   "floor": "mud",
+   "floor": "moss",
    "area": [
     [
-     20.59,
-     20.08
+     10.26,
+     10.57
     ],
     [
-     20.9,
-     19.6
+     10.56,
+     11.31
     ],
     [
-     21.45,
-     19.22
+     10.73,
+     12.21
     ],
     [
-     21.98,
-     18.99
+     11.13,
+     12.83
     ],
     [
-     22.64,
-     19.03
+     11.39,
+     13.41
     ],
     [
-     23.26,
-     19.28
+     11.15,
+     14.06
     ],
     [
-     23.83,
-     19.52
+     10.65,
+     14.68
     ],
     [
-     24.34,
-     19.91
+     10.0,
+     15.23
     ],
     [
-     24.66,
-     20.36
+     9.23,
+     15.54
     ],
     [
-     24.93,
-     20.91
+     8.36,
+     15.35
     ],
     [
-     25.08,
-     21.52
+     7.65,
+     14.84
     ],
     [
-     25.07,
-     22.2
+     7.49,
+     14.07
     ],
     [
-     24.92,
-     22.93
+     7.55,
+     13.24
     ],
     [
-     24.66,
-     23.55
+     7.62,
+     12.62
     ],
     [
-     24.26,
-     24.01
+     7.79,
+     12.04
     ],
     [
-     23.74,
-     24.35
+     8.08,
+     11.29
     ],
     [
-     23.2,
-     24.53
+     8.54,
+     10.68
     ],
     [
-     22.35,
-     24.45
-    ],
-    [
-     21.63,
-     24.01
-    ],
-    [
-     21.43,
-     23.47
-    ],
-    [
-     21.36,
-     22.76
-    ],
-    [
-     21.26,
-     22.06
-    ],
-    [
-     20.98,
-     21.37
-    ],
-    [
-     20.67,
-     20.68
+     9.42,
+     10.44
     ]
    ]
   }
@@ -14446,8 +14244,8 @@
   "style": "grey",
   "regions": [
    {
-    "x": 24,
-    "y": 20,
+    "x": 9,
+    "y": 12,
     "enabled": false
    }
   ]
@@ -14460,36 +14258,66 @@
   "save_dc": 13,
   "pb": 2
  },
- "objects": [],
+ "objects": [
+  {
+   "id": 1,
+   "kind": "folding_screen",
+   "x": 10,
+   "y": 13,
+   "rotation": 0,
+   "height_ft": 6,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 2,
+   "kind": "dining_table",
+   "x": 8,
+   "y": 11,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  }
+ ],
  "cells": {
   "blocked": [
    [
     0,
-    11
+    13
    ],
    [
     0,
+    16
+   ],
+   [
+    0,
+    21
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    1,
     26
    ],
    [
-    1,
-    1
-   ],
-   [
-    1,
-    15
-   ],
-   [
-    2,
-    28
-   ],
-   [
     4,
-    5
+    27
    ],
    [
     5,
-    9
+    10
+   ],
+   [
+    5,
+    23
    ],
    [
     5,
@@ -14497,195 +14325,167 @@
    ],
    [
     6,
-    13
+    9
    ],
    [
     6,
-    28
+    10
+   ],
+   [
+    6,
+    11
    ],
    [
     7,
+    9
+   ],
+   [
+    7,
+    28
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
     31
    ],
    [
     9,
-    28
+    9
+   ],
+   [
+    10,
+    9
+   ],
+   [
+    10,
+    10
    ],
    [
     11,
-    19
+    7
    ],
    [
     11,
-    31
+    10
    ],
    [
-    14,
-    31
-   ],
-   [
-    15,
-    3
-   ],
-   [
-    15,
-    19
-   ],
-   [
-    16,
-    0
-   ],
-   [
-    16,
-    28
-   ],
-   [
-    17,
-    24
-   ],
-   [
-    18,
-    20
-   ],
-   [
-    18,
-    31
-   ],
-   [
-    20,
-    0
-   ],
-   [
-    20,
-    23
-   ],
-   [
-    20,
-    26
-   ],
-   [
-    21,
-    17
-   ],
-   [
-    21,
-    18
-   ],
-   [
-    21,
-    22
-   ],
-   [
-    21,
-    23
-   ],
-   [
-    22,
-    22
-   ],
-   [
-    22,
-    23
-   ],
-   [
-    22,
-    28
-   ],
-   [
-    23,
-    23
-   ],
-   [
-    23,
-    30
-   ],
-   [
-    24,
+    11,
     11
    ],
    [
-    24,
-    23
-   ],
-   [
-    25,
-    21
-   ],
-   [
-    26,
-    16
-   ],
-   [
-    26,
-    17
-   ],
-   [
-    26,
-    18
-   ],
-   [
-    26,
-    19
-   ],
-   [
-    26,
-    21
-   ],
-   [
-    26,
-    22
-   ],
-   [
-    27,
-    20
-   ],
-   [
-    27,
-    26
-   ],
-   [
-    28,
-    17
-   ],
-   [
-    30,
-    11
-   ],
-   [
-    31,
-    1
-   ],
-   [
-    31,
-    27
-   ],
-   [
-    31,
-    30
-   ],
-   [
-    33,
-    11
-   ],
-   [
-    34,
-    29
-   ],
-   [
-    35,
-    22
-   ],
-   [
-    36,
-    26
-   ],
-   [
-    37,
+    11,
     12
    ],
    [
-    38,
+    12,
+    30
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    15,
+    31
+   ],
+   [
+    16,
+    28
+   ],
+   [
+    18,
+    13
+   ],
+   [
+    19,
+    26
+   ],
+   [
+    19,
+    30
+   ],
+   [
+    21,
+    19
+   ],
+   [
+    23,
+    27
+   ],
+   [
+    23,
+    30
+   ],
+   [
+    24,
+    11
+   ],
+   [
+    25,
+    19
+   ],
+   [
+    25,
+    25
+   ],
+   [
+    25,
     29
+   ],
+   [
+    27,
+    8
+   ],
+   [
+    28,
+    3
+   ],
+   [
+    29,
+    18
+   ],
+   [
+    29,
+    27
+   ],
+   [
+    29,
+    31
+   ],
+   [
+    30,
+    5
+   ],
+   [
+    30,
+    10
+   ],
+   [
+    30,
+    12
+   ],
+   [
+    32,
+    4
+   ],
+   [
+    33,
+    13
+   ],
+   [
+    33,
+    29
+   ],
+   [
+    36,
+    23
+   ],
+   [
+    37,
+    27
    ],
    [
     39,
@@ -14696,40 +14496,44 @@
     21
    ],
    [
+    39,
+    29
+   ],
+   [
     40,
-    24
+    23
    ],
    [
     41,
-    31
+    2
    ],
    [
-    42,
-    4
+    41,
+    10
+   ],
+   [
+    41,
+    30
    ],
    [
     42,
     21
    ],
    [
-    42,
-    27
-   ],
-   [
-    43,
-    25
-   ],
-   [
-    43,
-    30
+    44,
+    5
    ],
    [
     44,
-    8
+    9
    ],
    [
-    45,
-    5
+    44,
+    24
+   ],
+   [
+    44,
+    30
    ],
    [
     47,
