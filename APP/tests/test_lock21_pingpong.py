@@ -87,7 +87,7 @@ def corridor_table(tmp_path, *, hazard=False):
     """Seal a narrow native arena so real paths and hazard rolls replay from disk."""
     from combat.tabletop_service import TabletopService
     from tests.generic_reactions_support import FOE, foe_bundle
-    from tests.test_combat_gate4_controller import FOE2
+    FOE2 = "actor:factory.foe_other"
     from tests.test_hidden_targeting import turn
 
     arena = json.loads((ROOT / 'combat/rules/arenas/Pillar_Arena.json').read_text())

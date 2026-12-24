@@ -754,9 +754,9 @@ def creature_heavily_obscured(engine: Any, viewer: Any, creature: Any) -> bool:
     """
     from . import senses
 
-    cells = engine._actor_volume(creature) if (
+    cells = getattr(creature, "face", None) or (engine._actor_volume(creature) if (
         creature.position.z or engine.grid.finite_heights
-    ) else engine._actor_cells(creature)
+    ) else engine._actor_cells(creature))
     if not cells:
         cells = [(creature.position.x, creature.position.y, creature.position.z)]
     for cell in cells:

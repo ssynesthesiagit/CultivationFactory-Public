@@ -313,7 +313,7 @@ def validate_batch(engine: Any, intent: Any, binding: dict) -> list[Any]:
 def execute_batch(engine: Any, intent: Any, binding: dict) -> None:
     """Execute the recorded storage-only policy with one version/event transaction.
 
-    Used only by Gate3 after durable PREPARE, and by recovery/compatibility replay.
+    Used only by Gate3 after its PREPARE.
     No candidates, combat activation, economy, technique hooks or reaction preview.
     """
     from .typed_executor import Context, run_effects

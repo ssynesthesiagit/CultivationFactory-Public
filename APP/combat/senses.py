@@ -428,7 +428,7 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
     # A square probe is rebuilt per call but carries exactly its position,
     # active/conditions/summon/perception_cell (senses.PROBE_FIELDS), so its
     # content is the key: the same square asked by another ability shares it.
-    seen_key = ((seen.position.x, seen.position.y, seen.position.z) if cell_probe else
+    seen_key = (getattr(seen, 'face', (seen.position.x, seen.position.y, seen.position.z)) if cell_probe else
                 (id(seen), seen.entity_id, seen.position.x, seen.position.y, seen.position.z,
                  bool(seen.active),
                  _condition_query_key(seen), _footprint_query_key(engine, seen),
@@ -680,6 +680,10 @@ def perceives_object(engine, viewer, obj):
         else:
             probe = cell_probe(cell)
             probe.near_side = True
+            # What fills its square takes no light into it: it is seen by the light on the side turned to the viewer.
+            nearer = lambda eye, at: at + (eye > at) - (eye < at)
+            probe.face = ((cell.x, cell.y, cell.z), (nearer(viewer.position.x, cell.x), cell.y, cell.z),
+                          (cell.x, nearer(viewer.position.y, cell.y), cell.z))
         if perceives(engine,viewer,probe):
             return True
     return False

@@ -144,7 +144,6 @@ Poly Haven, licence CC0 (free for any use):
 - root_cluster_02: https://polyhaven.com/a/root_cluster_02
 - roots: https://polyhaven.com/a/roots
 - rough_wood: https://polyhaven.com/a/rough_wood
-- round_wooden_table_01: https://polyhaven.com/a/round_wooden_table_01
 - rubble: https://polyhaven.com/a/rubble
 - rusted_spade_01: https://polyhaven.com/a/rusted_spade_01
 - sand_01: https://polyhaven.com/a/sand_01
@@ -197,8 +196,9 @@ Poly Haven, licence CC0 (free for any use):
 - wooden_table_02: https://polyhaven.com/a/wooden_table_02
 - worn_rock_natural_01: https://polyhaven.com/a/worn_rock_natural_01
 
-Our own models, made by APP/tools/scene/models.py and models_places.py (their surfaces come from the materials above), and the sea of clouds, drawn by clouds.py:
+Our own models, made by APP/tools/scene/models.py, models_places.py and models_trades.py (their surfaces come from the materials above), and the sea of clouds, drawn by clouds.py:
 
+- Alchemist's still
 - Alchemist's table
 - Alchemy furnace
 - Ancestor tablets
@@ -207,26 +207,32 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Apple tree
 - Arched wooden bridge
 - Archery target
+- Armillary sphere
 - Armour on a stand
 - Army tent
 - Array flags
 - Arrows in the ground
+- Azalea
 - Ballista
 - Bamboo clump
 - Bamboo fence
 - Bamboo shoots
+- Bamboo steamers
 - Banana plant
 - Banyan
 - Bare tree
 - Bare tree in snow
 - Bare young tree
+- Barrel
 - Barrel cactus
 - Barricade
+- Basalt columns
 - Basket of apples
 - Basket of chillies
 - Basket of fish
 - Basket of greens
 - Basket of oranges
+- Bath tub
 - Battering ram
 - Bear pelt
 - Beast cage
@@ -235,6 +241,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Bed
 - Bed of red herbs
 - Beehives
+- Birch
 - Bird cages
 - Black armour on a stand
 - Black boulders
@@ -250,6 +257,8 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Bolts of cloth
 - Bone fence
 - Bonsai
+- Book stall
+- Bookcase
 - Boulders in snow
 - Brazier
 - Broken brick wall
@@ -266,15 +275,19 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Bronze ding
 - Bronze incense burner
 - Bubbling cauldron
+- Bun stall
 - Burial jars
 - Burnt tree
 - Burnt wagon
 - Cairn
 - Caltrops
+- Camellia
+- Camp kettle
 - Camphor tree
 - Candle stand
 - Candles
 - Capstan
+- Cargo bales
 - Cargo hatch
 - Catapult
 - Cattails
@@ -283,16 +296,23 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Chains
 - Cherry in bloom
 - Chicken coop
+- Chopping block
 - Clay oven
 - Clay pots
+- Cleft boulder
+- Cliff juniper
+- Clipped bush
 - Clipped hedge
 - Closed coffin
 - Closed trapdoor
 - Cloth stall
 - Coil of rope
+- Command tent
+- Costume rack
 - Covered boat
 - Covered wagon
 - Crab traps
+- Crate
 - Crater
 - Creepers
 - Cut stone blocks
@@ -301,10 +321,14 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Date palm
 - Dock boards
 - Door
+- Dragon blood tree
 - Dragon pillar
 - Dragon skull
 - Driftwood
 - Dry stone wall
+- Drying herbs
+- Drying nets
+- Drying trays
 - Duelling platform
 - Dumpling kitchen
 - Eight-sided platform
@@ -317,6 +341,8 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Fallen statue
 - Fallen tent
 - Fallen warrior
+- Family tomb
+- Felt tent
 - Fire pit
 - Fire vent
 - Firewood
@@ -325,7 +351,9 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Fishing net
 - Floating rock
 - Floor grate
+- Floor of stars
 - Flower planter
+- Forge with a chimney
 - Formation barrier
 - Formation drawn on the ground
 - Fruit cart
@@ -341,6 +369,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Golden bamboo
 - Golden coral
 - Golden ginkgo
+- Golden larch
 - Golden pavilion roof
 - Golden seated statue
 - Grain sacks
@@ -354,6 +383,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Green pavilion roof
 - Grey brick wall
 - Grey pelt
+- Grindstone
 - Half-buried jars
 - Hammock
 - Hand cart
@@ -365,23 +395,31 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Heap of boards
 - Heap of boulders
 - Heap of earth
+- Heap of ore
 - Heap of skulls
 - Herb rack
 - Herb stall
 - Hitching rail
+- Hydrangea
 - Ice pillar
 - Ice spikes
 - Ice wall
+- Interrogation chair
 - Iron bars
 - Iron ore
 - Jade balustrade
 - Jade coffin
 - Jade dragon pillar
+- Jewel stall
 - Junk under sail
 - Junk without sails
+- Karst needle
+- Koi pool
 - Laid feast table
+- Lantern stall
 - Lattice wall
 - Lattice window
+- Leaning shale
 - Lever
 - Light green beech
 - Line of lanterns
@@ -399,21 +437,25 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Lotus pads
 - Low stone wall
 - Lying sword
+- Manger
 - Mangrove
 - Marble fountain
 - Marble steps
 - Market stall
+- Mask stall
 - Medicine cabinet
 - Medicine garden bed
 - Meditation cushion
 - Meditation platform
 - Millstone
 - Mine rails
+- Mine shaft
 - Mine support
 - Mooring posts
 - Mossy stone wall
 - Mountain gate
 - Mulberry
+- Mushroom rock
 - Mushrooms
 - Noodle kitchen
 - Notice board
@@ -425,13 +467,20 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Open trapdoor
 - Open wagon
 - Opened sarcophagus
+- Opera faces
 - Pale block wall
 - Palisade
+- Paper burner
+- Paper house
 - Paper money
 - Peach in bloom
+- Persimmon tree
 - Piece of stone wall
 - Pier
+- Piles of books
 - Pit with spikes
+- Plough
+- Poplar
 - Portcullis
 - Pottery stall
 - Prayer banner
@@ -439,8 +488,12 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Prayer wheel
 - Pressure plate
 - Puddle
+- Pumpkin patch
 - Rack
+- Rack of smoked meat
+- Raked garden
 - Rammed earth wall
+- Reading stand
 - Red array plate
 - Red brick wall
 - Red carpet
@@ -459,14 +512,21 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Rock ridge
 - Roofed gate pillar
 - Round carpet
+- Round stool
+- Round table
 - Row of tea bushes
 - Rowboat
+- Rows of benches
 - Rubble
+- Saddle rack
 - Sand drift
 - Sandbags
 - Sandstone wall
 - Sarcophagus
 - Scarecrow
+- Scholar's stone
+- Scripture shelf
+- Shackle post
 - Sharpened stakes
 - Ship's mast
 - Ship's rail
@@ -484,10 +544,13 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Skeleton of a ship
 - Smashed barrel
 - Smashed crate
+- Smith's forge
 - Snowdrift
 - Snowman
 - Snowy cedar
 - Snowy stone wall
+- Spear rack
+- Specimen jars
 - Spice stall
 - Spider eggs
 - Spider web
@@ -499,6 +562,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Square shaft
 - Stack of barrels
 - Stack of crates
+- Stack of ingots
 - Stage curtain
 - Stalagmites
 - Standing torch
@@ -509,6 +573,7 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Stone fountain
 - Stone guardian
 - Stone lantern
+- Stone mortar
 - Stone pillar
 - Stone rampart
 - Stone steps
@@ -517,19 +582,25 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Stone tablet
 - Stone turtle
 - Stone weights
+- Straw bed
 - Straw dummy
 - Swamp tree with hanging moss
 - Sword grave
 - Swords in the ground
 - Tall cedar
+- Tea counter
+- Tea stove
 - Tea table
 - Temple gong
 - Thorn canes
 - Three hay bales
 - Thunder spire
 - Training stakes
+- Tree fern
 - Tumbleweed
 - Turtle with stone tablet
+- Umbrella tree
+- Upturned boat
 - Vat with lotus
 - Vegetable rows
 - Violet coral
@@ -556,8 +627,12 @@ Our own models, made by APP/tools/scene/models.py and models_places.py (their su
 - Wind-worn sandstone
 - Wine jars
 - Wine rack
+- Wishing tree
+- Wisteria tree
+- Wisteria walk
 - Wooden bench
 - Wooden fence
+- Wooden fish drum
 - Wooden man
 - Wooden steps
 - Workbench

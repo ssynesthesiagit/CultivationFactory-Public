@@ -88,8 +88,9 @@ def furnish(s, x, y, w, h, kind, door=None, light=True):
     if "counter" in room and door:
         u, v = {"n": (cx, y + h * .45), "s": (cx, y + h * .55), "w": (x + w * .45, cy), "e": (x + w * .55, cy)}[door]
         s.put(rng.choice(room["counter"]), u, v, rot=0 if door in "ns" else 90, scale=1.2, avoid=INSIDE)
-    if "table" in room and min(w, h) >= 3:
-        spot = (cx + rng.uniform(-.5, .5), cy + rng.uniform(-.5, .5))
+    across, down = max(1, round(w / 6)), max(1, round(h / 6))
+    for k in range(across * down if "table" in room and min(w, h) >= 3 else 0):
+        spot = (x + (k % across + .5) * w / across + rng.uniform(-.5, .5), y + (k // across + .5) * h / down + rng.uniform(-.5, .5))
         if s.put(rng.choice(room["table"]), *spot, rot=rng.choice((0, 90)), avoid=INSIDE) and "seat" in room:
             for dx, dy in rng.sample(((0, -1), (0, 1), (-1.1, 0), (1.1, 0)), 3):
                 s.put(room["seat"], spot[0] + dx, spot[1] + dy, avoid=INSIDE)
@@ -105,7 +106,7 @@ def furnish(s, x, y, w, h, kind, door=None, light=True):
     for (u, v), name in zip(rng.sample(corners, 4), rng.sample(room["corner"], len(room["corner"]))):
         look = PROPS[name]
         s.put(name, min(max(u, x + look["w"] / 2), x + w - look["w"] / 2), min(max(v, y + look["h"] / 2), y + h - look["h"] / 2), rot=0, scale=.95, avoid=INSIDE)
-    for name in room["wall"][:max(2, int((w + h) / 2.2))]:
+    for name in (room["wall"] * 3)[:max(2, int((w + h) / 1.6))]:   # a large room has everything more than once
         any(back(name, rng.choice("nsew")) for _ in range(8))
     for name, count in room.get("loose", {}).items():
         for _ in range(max(1, round(count * w * h / 30))):

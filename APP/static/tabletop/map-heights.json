@@ -25,6 +25,7 @@
     "herb_drying_rack": 6, "fallen_log": 5, "tree_stump": 3, "boulder_pile": 5,
     "rowboat": 3, "dock_section": 0, "dining_table": 3, "crate_stack": 7, "barrel_stack": 4, "round_table": 3, "feast_table": 3, "low_wall": 3,
     "fruit_stall": 4, "fish_stall": 4, "cloth_stall": 4, "pottery_stall": 4, "herb_stall": 4, "spice_stall": 4, "weapon_stall": 4,
+    "still": 4, "specimens": 6, "herb_rack": 5, "lectern": 4, "paper_house": 4, "costume_rack": 6, "tea_bar": 4, "bench_rows": 2, "lantern_stall": 4, "bun_stall": 4, "mask_stall": 4, "book_stall": 4, "jewel_stall": 4, "upturned_boat": 3, "yurt": 8, "command_tent": 9,
     "wooden_bed": 3,
     "folding_screen": 6, "bookcase": 7, "carved_throne": 5,
     "steamer_trunk": 2, "lacquer_chest": 3

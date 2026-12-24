@@ -23,7 +23,7 @@ const TERRAIN = {water: "stream", mud: "mud", ice: "ice", frost: "thin_snow", sa
 export const BAKED = new Set(Object.keys(TERRAIN));
 const GROWN = {bamboo: ["bamboo", .62, .52], thorns: ["briar", .6, .8], vines: ["creeper", .6, .8], rubble: ["stones", .3, .8], grave: ["bones", .06, .7]};
 const PAVED = /^(stone|tile|wood)_floor$/;   // a floor someone laid, unlike a forest floor
-const MASS = {jade_marble: "jade_floor", log_wall: "bark_floor"};   // what a thick wall of that look is made of
+const MASS = {jade_marble: "jade_floor", log_wall: "bark_floor", bone_wall: "flesh"}, GREW = /^(log|bone)_wall$/;   // what a thick wall of that look is made of; those that grew, not built
 const HOUSE = {red_palace: "red_tiles", white_plaster: "grey_tiles", timber_lattice: "thatch", grey_brick: "grey_tiles", rammed_earth: "reed_thatch"};
 export const lightOf = map => { const time = map.ambient?.time_of_day; return ["dawn", "day", "dusk", "night", "underground"].includes(time) ? time : "day"; };
 
@@ -61,8 +61,8 @@ export function sceneMap(map, catalog, terrainZones = []) {
       else if (Math.min(w, h) > 1.5) { const cells = squares(x0, y0, x1, y1); masses.push({kind: "roof", look: HOUSE[look], cells, base: Math.min(ft / 5, 2.4), high: 1.6}); }
       else rects.push({look, x0, y0, x1, y1, ft, strip: true});
     } else if (piece.shape === "area") {   // an outline at the map's edge runs on beyond it
-      const out = (v, limit) => v <= 0 ? -3 : v >= limit ? limit + 3 : v, natural = look === "rock_cliff" || !stone && !wall.look, wood = look === "log_wall";
-      masses.push({kind: natural || wood ? "rock" : "built", look: natural ? rock : MASS[look] || "great_blocks", outline: p.map(([x, y]) => [out(x, width), out(y, height)]), high: Math.min(ft / 5, 3.2)});
+      const out = (v, limit) => v <= 0 ? -3 : v >= limit ? limit + 3 : v, natural = look === "rock_cliff" || !stone && !wall.look, grew = GREW.test(look);
+      masses.push({kind: natural || grew ? "rock" : "built", look: natural ? rock : MASS[look] || "great_blocks", outline: p.map(([x, y]) => [out(x, width), out(y, height)]), high: Math.min(ft / 5, 3.2)});
     } else for (let i = 1; i < p.length; i++) strips.push({look, from: p[i - 1], to: p[i]});
   }
   for (const r of rects) for (const c of squares(r.x0, r.y0, r.x1, r.y1)) taken.set(c.join(), r);

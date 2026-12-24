@@ -227,16 +227,20 @@ class Gate3MatchStore:
         return document
 
     def read_journal(self) -> tuple[list[dict[str, Any]], bytes]:
-        """Every complete journal record, and the unfinished last line a power cut can leave; never writes."""
+        """Every record of the steps that were saved, and what a step the program was stopped in left behind; never writes."""
         data = self.journal_path.read_bytes()
         end = data.rfind(b"\n") + 1
-        return [json.loads(line) for line in data[:end].splitlines()], data[end:]
+        records = [json.loads(line) for line in data[:end].splitlines()]
+        if records and records[-1]["record_type"] == "PREPARE":
+            records.pop()
+            end = data.rfind(b"\n", 0, end - 1) + 1
+        return records, data[end:]
 
-    def repair_trailing_partial(self, trailing: bytes) -> None:
-        """Cut off the unfinished last line a power cut can leave."""
-        if trailing:
+    def drop_unfinished_step(self, unfinished: bytes) -> None:
+        """Take back the step the program was stopped in; its fighter chooses again."""
+        if unfinished:
             with self.journal_path.open("r+b") as handle:
-                handle.truncate(self.journal_path.stat().st_size - len(trailing))
+                handle.truncate(self.journal_path.stat().st_size - len(unfinished))
                 os.fsync(handle.fileno())
 
     def write_snapshot(
@@ -277,16 +281,13 @@ class _Gate3LoadPlan:
 
     engine: Gate2Engine
     records: list[dict[str, Any]]
-    diagnostics: list[dict[str, Any]]
-    truncate_trailing: bytes
-    journal_appends: list[dict[str, Any]]
-    controller_appends: list[dict[str, Any]]
+    unfinished: bytes
     rebuild_manifest: bool
 
     @property
     def writes(self) -> bool:
         """True when ``_apply_load_plan`` has anything to write."""
-        return bool(self.truncate_trailing or self.journal_appends or self.controller_appends or self.rebuild_manifest)
+        return bool(self.unfinished or self.rebuild_manifest)
 
 
 class Gate3Persistence:
@@ -457,54 +458,27 @@ class Gate3Persistence:
         store = Gate3MatchStore(self.userdata_root, match_id)
         lock, genesis = self._load_lock_genesis(store)
         # A fight at rest is read without the writer lock: holding it would refuse every step
-        # saved meanwhile. A tail a writer is still appending looks torn or unfinished, so only
-        # a plan made under the lock may repair it. A session that goes stale later is refused
-        # by command_boundary's tail check.
+        # saved meanwhile. A step a writer is still at looks unfinished, so only a plan made
+        # under the lock may drop it. A session that goes stale later is refused by
+        # command_boundary's tail check.
         plan = None
         if not store.writer_lock_owned_or_stale():
-            plan = self._plan_load(store, genesis, defer_recovery=True)
+            plan = self._plan_load(store, genesis)
         if plan is None or plan.writes:
             with store.writer_lock():
                 plan = self._plan_load(store, genesis)
                 self._apply_load_plan(store, plan)
-        return PersistentMatchSession(
-            self, store, lock, plan.engine, diagnostics=plan.diagnostics, records=plan.records
-        )
+        return PersistentMatchSession(self, store, lock, plan.engine, records=plan.records)
 
-    def _plan_load(
-        self,
-        store: Gate3MatchStore,
-        genesis: Gate3Genesis,
-        *,
-        defer_recovery: bool = False,
-    ) -> _Gate3LoadPlan | None:
-        """Load the fight in memory and note the repairs it needs, writing nothing.
-
-        With ``defer_recovery`` (a plan made without the writer lock) an unfinished journal
-        returns None: a writer may still be at that tail.
-        """
-        records, trailing = store.read_journal()
-        if defer_recovery and self._journal_needs_recovery(records, trailing):
-            return None
-        diagnostics: list[dict[str, Any]] = []
-        journal_appends: list[dict[str, Any]] = []
-        controller_appends: list[dict[str, Any]] = []
-        if records and records[-1]["record_type"] == "PREPARE":
-            notice, finished = self._recover_incomplete_prepare(
-                store, genesis, records, controller_appends=controller_appends
-            )
-            diagnostics.append(notice)
-            records.append(finished)
-            journal_appends.append(finished)
+    def _plan_load(self, store: Gate3MatchStore, genesis: Gate3Genesis) -> _Gate3LoadPlan:
+        """Load the fight in memory and note the repairs it needs, writing nothing."""
+        records, unfinished = store.read_journal()
         state, events, rolls, commanded = self.saved_position(store, genesis, records)
         engine = self._engine_from_loaded(state, events, rolls, commanded_cui_this_turn=commanded)
         return _Gate3LoadPlan(
             engine=engine,
             records=records,
-            diagnostics=diagnostics,
-            truncate_trailing=trailing,
-            journal_appends=journal_appends,
-            controller_appends=controller_appends,
+            unfinished=unfinished,
             # The program can stop between a step's COMMIT and its manifest.
             rebuild_manifest=(not store.manifest_path.is_file()
                               or read_saved_json(store.manifest_path)["last_valid_journal_record"] != len(records)),
@@ -512,48 +486,14 @@ class Gate3Persistence:
 
     def _apply_load_plan(self, store: Gate3MatchStore, plan: _Gate3LoadPlan) -> None:
         """Write the repairs a completed ``_plan_load`` decided on."""
-        store.repair_trailing_partial(plan.truncate_trailing)
-        for record in plan.journal_appends:
-            store.append_record(record)
+        store.drop_unfinished_step(plan.unfinished)
         if plan.rebuild_manifest:
             self._write_manifest(store, plan.engine.state, len(plan.records))
 
     def needs_recovery(self, match_id: str) -> bool:
-        """Read-only twin of the journal repairs planned by _plan_load."""
-        records, trailing = Gate3MatchStore(self.userdata_root, match_id).read_journal()
-        return self._journal_needs_recovery(records, trailing)
-
-    @staticmethod
-    def _journal_needs_recovery(records: list[dict[str, Any]], trailing: bytes) -> bool:
-        """The program stopped while it was writing a record, or between a step's PREPARE and its COMMIT."""
-        return bool(trailing or (records and records[-1]["record_type"] == "PREPARE"))
-
-    def _recover_incomplete_prepare(
-        self,
-        store: Gate3MatchStore,
-        genesis: Gate3Genesis,
-        records: list[dict[str, Any]],
-        *,
-        controller_appends: list[dict[str, Any]],
-    ) -> tuple[dict[str, Any], dict[str, Any]]:
-        """Finish in memory the step the program was stopped in; returns ``(notice, its journal record)``.
-
-        ``controller_appends`` collects the controller-journal records a subclass wants written with it.
-        """
-        prepare = records[-1]
-        intent = ActionIntent.model_validate(prepare["intent"])
-        state, events, rolls, commanded = self.saved_position(store, genesis, records[:-1])
-        engine = self._engine_from_loaded(state, events, rolls, commanded_cui_this_turn=commanded)
-        self._validate_intent_binding(engine, intent, prepare["candidate_binding"])
-        event_start, roll_start = len(engine.events), len(engine.rolls)
-        refused = self.execute_recorded_intent(engine, intent, prepare["candidate_binding"])
-        _commit, record = self.step_record(engine, prepare, event_start, roll_start, refused)
-        return {
-            "code": ("MATCH_RECOVERY_PREPARED_TRANSACTION_REFUSED" if refused is not None
-                     else "MATCH_RECOVERY_PREPARED_TRANSACTION_COMPLETED"),
-            "match_id": store.match_id,
-            "last_valid_transaction": prepare["transaction_id"],
-        }, record
+        """The program was stopped in the middle of a step, which the next load drops."""
+        _records, unfinished = Gate3MatchStore(self.userdata_root, match_id).read_journal()
+        return bool(unfinished)
 
     @staticmethod
     def step_record(
@@ -636,25 +576,8 @@ class Gate3Persistence:
         if candidate_binding.get('kind') == AMBIENT_KIND:
             validate_ambient_binding(engine, intent, candidate_binding)
             return
-        from .settings_service import BATCH_KINDS, validate_batch
-        if candidate_binding.get("kind") in BATCH_KINDS:
-            validate_batch(engine, intent, candidate_binding)
-            return
-        candidate = engine.bind_recorded_move(intent, candidate_binding) if candidate_binding.get('kind') == 'MOVE' else None
-        if candidate is None:
-            candidates = {candidate.candidate_id: candidate for candidate in engine.candidates_for_intent(intent)}
-            candidate = candidates.get(intent.candidate_id)
-        if candidate is None or candidate.model_dump(mode="json") != candidate_binding:
-            raise _gate3_error(
-                "MATCH_RECOVERY_DETERMINISM_MISMATCH",
-                "The prepared candidate binding is no longer the exact legal candidate.",
-                phase="MATCH_RECOVERY",
-                subsystem="GATE3_RECOVERY",
-                match_id=engine.state.match_id,
-                recommended_action="Restore the exact content and pre-state; do not substitute another candidate.",
-                details={"intent_id": intent.intent_id, "candidate_id": intent.candidate_id},
-            )
-
+        from .settings_service import validate_batch
+        validate_batch(engine, intent, candidate_binding)
 
     @staticmethod
     def execute_recorded_intent(engine, intent, binding):
@@ -683,7 +606,7 @@ class Gate3Persistence:
                 raise
             engine._record_action_refusal(exc, intent)
             # Publish the same typed receipt live and durably, including its
-            # replay-control fields. Recovery uses this dispatch boundary too.
+            # replay-control fields.
             engine.events[-1] = CombatEvent.model_validate(
                 enrich_committed_events(engine.events[-1:], post_engine=engine)[0]
             )
@@ -714,14 +637,12 @@ class PersistentMatchSession:
         match_lock: Gate3MatchLock,
         engine: Gate2Engine,
         *,
-        diagnostics: list[dict[str, Any]] | None = None,
         records: list[dict[str, Any]] | None = None,
     ):
         self.persistence = persistence
         self.store = store
         self.match_lock = match_lock
         self.engine = engine
-        self.diagnostics = diagnostics or []
         self._records = list(records) if records is not None else []
 
     @property
@@ -785,15 +706,6 @@ class PersistentMatchSession:
         with self.command_boundary():
             engine = self.engine
             records = list(self._records)
-            if records and records[-1]["record_type"] == "PREPARE":
-                raise _gate3_error(
-                    "MATCH_STORAGE_LOCKED",
-                    "The journal already has an incomplete prepared transaction.",
-                    phase="INTENT_ACCEPT",
-                    subsystem="GATE3_PERSISTENCE",
-                    match_id=self.match_id,
-                    recommended_action="Resume the match to recover the prepared transaction first.",
-                )
             if settings_binding is not None:
                 self.persistence._validate_intent_binding(engine, intent, settings_binding)
                 candidates = {}
@@ -830,17 +742,11 @@ class PersistentMatchSession:
             try:
                 with engine._reuse_legal_candidates(candidates.values()):
                     refused = self.persistence.execute_recorded_intent(engine, intent, binding)
-            except ControllerPause:
-                # Preserve the existing recoverable PREPARE protocol. The
-                # paused live session cannot accept a new intent before
-                # recovery, and does not outrun the durable pre-state.
-                self._records = records + [prepare]
-                raise
-            except Exception:
-                # The recorded dispatch already rolled the engine back to
-                # the pre-attempt state, so this attempt was never accepted
-                # and its PREPARE must leave no journal trace: the corrected
-                # retry recomputes the same transaction id.
+            except (Exception, ControllerPause):
+                # The dispatch already rolled the engine back to the
+                # pre-attempt state, so this attempt was never accepted (a
+                # pause asks the player first) and its PREPARE must leave no
+                # journal trace: the retry recomputes the same transaction id.
                 drop_last_record(self.store.journal_path)
                 raise
             commit, record = self.persistence.step_record(engine, prepare, event_start, roll_start, refused)

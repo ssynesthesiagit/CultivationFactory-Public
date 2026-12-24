@@ -54,7 +54,6 @@ class Gate4PersistentSession:
         self.engine: Gate4ControllerEngine = mechanical.engine  # type: ignore[assignment]
         self.store = mechanical.store
         self.match_lock = mechanical.match_lock
-        self.diagnostics = mechanical.diagnostics
         self._controller_record_sequence = len(_read_jsonl(self.controller_journal_path))
 
     @property
@@ -83,7 +82,7 @@ class Gate4PersistentSession:
     ) -> None:
         """A settings writer owns its audit through both durable COMMIT records.
 
-        Recovery takes the same guard, so a reader cannot close a live writer's
+        A load takes the same guard, so a reader cannot close a live writer's
         mechanical/controller gap. Ordinary intent locking stays unchanged.
         """
         guard = (LocalMatchWriterLock(self.store.match_dir / ".settings_audit.lock", self.match_id)
@@ -129,17 +128,15 @@ class Gate4PersistentSession:
         self._append_controller_record(prepare)
         self.engine.set_reaction_provider(reaction_provider)
         try:
-            # Versioned settings provenance uses the same PREPARE/COMMIT audit,
-            # rollback and crash recovery as ordinary single intents.
+            # Versioned settings provenance uses the same PREPARE/COMMIT audit
+            # and rollback as ordinary single intents.
             self.mechanical.execute_intent(intent, settings_binding=settings_binding, on_commit=self._notify_commit)
         except ControllerPause:
             # An in-process pause (a manual reaction checkpoint on the live
             # engine) never accepted the intent, so its prepared transaction
             # must leave no trace: resubmitting the same action with the answer
             # is the expected retry, and it recomputes the same transaction id.
-            drop_last_record(self.store.journal_path)
             drop_last_record(self.controller_journal_path)
-            self.mechanical._records = self.mechanical._records[:-1]
             self._controller_record_sequence -= 1
             raise
         except Exception as exc:
@@ -181,61 +178,24 @@ class Gate4PersistentSession:
 class Gate4Persistence(Gate3Persistence):
     engine_type = Gate4ControllerEngine
 
-    def __init__(self, source_root: Path, userdata_root: Path, *,
-                 policy_library=None, engine_inputs=None):
+    def __init__(self, source_root: Path, userdata_root: Path, *, engine_inputs=None):
         """``engine_inputs(engine)`` refreshes read-only controls on reconstruction; it may not load a fight or write."""
         super().__init__(source_root, userdata_root)
-        self.policy_library = policy_library or PolicyLibrary(source_root)
         self.engine_inputs = engine_inputs
-        self.local_controller = LocalDeterministicController()
-        self._recovery_provider_enabled = False
-        self._recovery_reaction_records: list[dict[str, Any]] = []
 
     def _engine_from_loaded(self, state, events, rolls, *, commanded_cui_this_turn):
         engine = super()._engine_from_loaded(state, events, rolls, commanded_cui_this_turn=commanded_cui_this_turn)
         if self.engine_inputs is not None:
             self.engine_inputs(engine)
-        if self._recovery_provider_enabled:
-            def provider(request: dict[str, Any]):
-                policy, _ = self.policy_library.for_actor(str(request["reactor_id"]))
-                context = build_reaction_context(engine, policy, request)
-                reaction = self.local_controller.choose_reaction(context)
-                record = reaction.record.model_dump(mode="json", by_alias=True)
-                self._recovery_reaction_records.append(record)
-                return reaction.decision, record
-            engine.set_reaction_provider(provider)
         return engine
 
-    def _recover_incomplete_prepare(self, store, genesis, records, *, controller_appends):
-        transaction_id = records[-1]["transaction_id"]
-        controller_rows = _read_jsonl(store.match_dir / "ControllerJournal.ndjson")
-        self._recovery_reaction_records = []
-        self._recovery_provider_enabled = True
-        try:
-            result, commit_record = super()._recover_incomplete_prepare(
-                store, genesis, records, controller_appends=controller_appends
-            )
-        finally:
-            self._recovery_provider_enabled = False
-        if any(row["transaction_id"] == transaction_id for row in controller_rows):
-            # Queued for the write phase; a load that fails after this point must
-            # leave the controller journal untouched too.
-            controller_appends.append({
-                "schema": CONTROLLER_JOURNAL_SCHEMA,
-                "record_type": "CONTROLLER_" + commit_record["record_type"],
-                "record_sequence": len(controller_rows) + 1,
-                "transaction_id": transaction_id,
-                "reaction_decision_records": ([] if result["code"] == "MATCH_RECOVERY_PREPARED_TRANSACTION_REFUSED"
-                                              else self._recovery_reaction_records),
-                "recovered_from_incomplete_prepare": True,
-            })
-        return result, commit_record
-
     def _apply_load_plan(self, store, plan) -> None:
-        """Write the mechanical repairs, then any queued controller records."""
+        """Drop the unfinished step's choice with the step, so its fighter chooses again."""
+        choices = store.match_dir / "ControllerJournal.ndjson"
+        rows = _read_jsonl(choices) if plan.unfinished else []
+        if rows and rows[-1]["record_type"] == "CONTROLLER_PREPARE":
+            drop_last_record(choices)
         super()._apply_load_plan(store, plan)
-        for document in plan.controller_appends:
-            _append_jsonl(store.match_dir / "ControllerJournal.ndjson", document)
 
     def create_match(
         self, *, match_seed: str, maximum_rounds: int = 20,
@@ -274,11 +234,11 @@ class Gate4Persistence(Gate3Persistence):
                 yield row, end
 
     def needs_recovery(self, match_id: str) -> bool:
-        # One mechanical journal read serves both the inherited recovery
-        # check and the settings-audit check below.
+        # One mechanical journal read serves both the inherited check for an
+        # unfinished step and the settings-audit check below.
         store = Gate3MatchStore(self.userdata_root, match_id)
-        records, trailing = store.read_journal()
-        if self._journal_needs_recovery(records, trailing):
+        records, unfinished = store.read_journal()
+        if unfinished:
             return True
         rows = _read_jsonl(store.match_dir / "ControllerJournal.ndjson")
         if not any(self._open_settings_audits(rows)):
@@ -305,7 +265,7 @@ class Gate4Persistence(Gate3Persistence):
     def load_match(self, match_id: str) -> Gate4PersistentSession:
         """Load saved data under the current typed controller interfaces.
 
-        A step the program was stopped in the middle of is finished with the choice that was written down for it.
+        A step the program was stopped in the middle of is dropped, and its fighter chooses again.
         """
         base = super().load_match(match_id)
         # The grid is rebuilt from the map on load; walls raised in the fight come back from its zones (owner

@@ -5,6 +5,13 @@
     "low": {"wild": ["mossy_boulder", "crag", "fallen_tree"], "rock": ["crag", "boulder_field", "mossy_boulder"], "town": ["barrel_stack", "cart", "stall", "hay_bales"], "compound": ["lotus_vat", "turtle_statue", "low_wall"], "rooms": ["burial_jars", "plinth", "stone_altar"], "deck": ["barrel_stack", "barrel", "sacks"], "cave": ["dark_boulders", "stalagmites"], "hall": ["low_wall", "plinth", "bronze_ding"], "fortress": ["sandbags", "barricade"], "camp": ["barrel_stack", "hay_bales", "log_pile"], "tiers": ["mossy_boulder", "crag", "low_wall"], "stage": ["round_table", "low_wall"], "canals": ["crate_stack", "barrel_stack", "sacks"], "aisles": ["barrel", "low_wall"], "ledges": ["crag", "barrel_stack"], "floors": ["plinth", "bronze_ding"]}
   },
   "glow": {
+    "lantern_stall": [15, "#ffc27a"],
+    "cook_pot": [10, "#ff8a4a"],
+    "paper_burner": [10, "#ff8a4a"],
+    "clay_oven": [10, "#ff8a4a"],
+    "kettle_stove": [10, "#ff8a4a"],
+    "forge_chimney": [10, "#ff8a4a"],
+    "forge": [10, "#ff8a4a"],
     "stone_lantern": [15, "#ffc27a"],
     "brazier": [20, "#ff8a4a"],
     "fire_pit": [20, "#ff8a4a"],
@@ -44,14 +51,14 @@
       "tree_gap": 1.35,
       "tree_scale": [0.8, 1.25],
       "growth": 2.6,
-      "under": {"bamboo_shoots": 5, "fern": 4, "fern_bed": 1, "weeds": 3, "tall_grass": 2, "big_leaves": 2, "nettles": 1, "mushrooms": 1},
+      "under": {"bamboo_shoots": 5, "fern": 4, "fern_bed": 1, "weeds": 3, "tall_grass": 2, "big_leaves": 2, "nettles": 1, "mushrooms": 1, "camellia": 0.8, "azalea": 0.6},
       "rocks": {"mossy_boulder": 3, "mossy_stone": 4, "stones": 1, "rock_shelf": 0.6},
       "litter": {"branches": 3, "autumn_leaves": 2, "bark_pieces": 2, "fallen_quiver_trunk": 1, "petals": 0.5},
       "banks": {"reeds": 4, "cattails": 3, "marsh_leaves": 2, "stones": 1, "mossy_stone": 2, "fern": 2},
       "walls": ["bamboo_fence", "log_wall", "white_plaster"],
       "roofs": ["thatch", "reed_thatch", "mossy_tiles"],
       "floors": ["bamboo_slats", "dark_wood"],
-      "usual": {"water": {"none": 3, "stream": 3, "river": 4, "pond": 2}, "road": {"none": 1, "path": 4}, "growth": {"some": 2, "thick": 3}, "cliffs": {"none": 3, "some": 1}, "centre": {"shrine": 4, "stele": 2, "stone_table": 2, "spring": 1, "statue": 2, "none": 1}, "buildings": {"home": 2, "shrine_hall": 2, "tea_house": 2}, "building_count": [0, 2], "clutter": ["sacred", "farm", "camp", "herbs"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 3, "mist": 3, "rain": 1}},
+      "usual": {"water": {"none": 3, "stream": 3, "river": 4, "pond": 2}, "road": {"none": 1, "path": 4}, "growth": {"some": 2, "thick": 3}, "cliffs": {"none": 3, "some": 1}, "centre": {"shrine": 4, "stele": 2, "stone_table": 2, "spring": 1, "statue": 2, "none": 1}, "buildings": {"home": 2, "shrine_hall": 2, "tea_house": 2}, "building_count": [0, 2], "clutter": ["sacred", "farm", "herbs", "garden"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 3, "mist": 3, "rain": 1}},
       "bridge": "deck",
       "bridge_posts": "mooring_posts"
     },
@@ -69,8 +76,8 @@
       "tree_gap": 3.2,
       "tree_scale": [0.7, 1.05],
       "growth": 0.5,
-      "under": {"heath_bush": 3, "weeds": 3, "tall_grass": 3, "thicket": 1, "pine_shoots": 1, "sorrel": 1, "white_flowers": 1},
-      "rocks": {"crag": 4, "boulder_field": 3, "pale_boulder": 2, "stones": 5, "mossy_stone": 2, "long_crag": 1, "red_stone": 0.3, "cairn": 0.3},
+      "under": {"heath_bush": 3, "weeds": 3, "tall_grass": 3, "thicket": 1, "pine_shoots": 1.5, "sorrel": 1.5},
+      "rocks": {"crag": 4, "boulder_field": 3, "pale_boulder": 2, "stones": 5, "mossy_stone": 2, "long_crag": 1.5, "red_stone": 0.3, "cairn": 0.3, "split_boulder": 1, "shale_plates": 0.5},
       "litter": {"pebbles": 5, "desert_stones": 2, "branches": 1, "stones": 3, "bones": 0.3},
       "banks": {"stones": 4, "pebbles": 4, "mossy_stone": 2, "reeds": 1, "mossy_boulder": 2, "driftwood": 1},
       "walls": ["wall_stone", "log_wall"],
@@ -106,19 +113,21 @@
       "dark": true,
       "kinds": {
         "stone_cave": {"say": "any cave", "about": "dark chambers of rock joined by passages, with dripstone and a river or pools", "usual": {"water": {"none": 2, "stream": 2, "river": 4, "pond": 3}, "centre": {"none": 2, "altar": 2, "giant_ribs": 2, "array": 1}, "clutter": ["camp", "beasts", "graves", "treasure"]}, "banks": {"stones": 4, "pebbles": 4, "stalagmites": 2}, "under": {"mushrooms": 5, "glowing_mushrooms": 0.5, "fern": 0.6}},
-        "lake_cave": {"about": "one wide cavern around an underground lake", "lake": 1, "patches": {"wet_stones": 5, "gravel": 1}, "under": {"glowing_mushrooms": 2, "mushrooms": 3, "fern": 2}, "banks": {"stones": 3, "pebbles": 4, "reeds": 1, "glowing_mushrooms": 2, "mossy_stone": 2}, "usual": {"water": {"pond": 1}, "clutter": ["camp", "ship", "treasure"]}},
+        "lake_cave": {"about": "one wide cavern around an underground lake", "lake": 1, "patches": {"wet_stones": 5, "gravel": 1}, "under": {"glowing_mushrooms": 2, "mushrooms": 3, "fern": 2}, "banks": {"stones": 3, "pebbles": 4, "reeds": 1, "glowing_mushrooms": 0.6, "mossy_stone": 2}, "usual": {"water": {"pond": 1}, "clutter": ["harbour", "camp", "treasure"], "centre": {"none": 3, "giant_ribs": 1}}, "afloat": {"sampan": 2, "log_raft": 1}},
         "crystal_cave": {"about": "a cave full of glowing crystals", "ground": {"cave_floor": 1}, "patches": {"spirit_stone": 5, "dark_rock": 2, "wet_stones": 1}, "foot": "spirit_stone", "rocks": {"crystals": 6, "great_crystal": 3, "green_crystal": 1, "stalagmites": 3, "dark_boulders": 2, "spirit_ore": 1.5}, "litter": {"pebbles": 4, "stones": 3, "spirit_ore": 1}, "lamp": "blue_spirit_lamp", "usual": {"water": {"none": 4, "stream": 2, "pond": 1}, "centre": {"crystal": 5, "array": 2}, "clutter": ["mining", "treasure", "sacred"]}, "under": {"mushrooms": 1}, "trees": {}},
         "mushroom_cave": {"about": "a damp cave overgrown with giant glowing mushrooms", "ground": {"roots": 2, "forest_mud": 2, "cave_floor": 1}, "patches": {"moss": 5, "mud": 1, "wet_stones": 1}, "foot": "moss", "trees": {"giant_mushroom": 1}, "tree_gap": 2.2, "tree_scale": [0.8, 1.5], "growth": 1.2, "under": {"glowing_mushrooms": 5, "mushrooms": 4, "red_toadstools": 2, "fern": 3, "fern_bed": 1}, "rocks": {"mossy_boulder": 3, "stalagmites": 3, "mossy_stone": 4, "dark_boulders": 1}, "litter": {"root_mass": 2, "roots": 2, "pebbles": 2, "puddle": 2}, "banks": {"fern": 3, "glowing_mushrooms": 2, "mossy_stone": 2, "marsh_leaves": 2}, "lamp": "spirit_lamp", "usual": {"water": {"none": 2, "stream": 2, "pond": 3}, "centre": {"none": 2, "spring": 2, "statue": 1}, "clutter": ["spiders", "herbs", "beasts"]}},
         "lava_cave": {"about": "a hot cave with lakes of lava", "liquid": "lava", "ground": {"dark_rock": 2, "ash_field": 1}, "patches": {"ash_field": 3, "burned": 3, "red_gravel": 1}, "foot": "burned", "trees": {}, "growth": 0, "under": {}, "rocks": {"obsidian_spikes": 4, "dark_boulders": 4, "stalagmites": 2, "lava_vent": 1.2}, "litter": {"pebbles": 4, "stones": 4, "bones": 1}, "usual": {"centre": {"altar": 2, "furnace": 2, "giant_ribs": 1, "none": 1}, "clutter": ["smithy", "beasts", "battle", "treasure"]}, "banks": {"stones": 4, "pebbles": 4, "stalagmites": 2}, "lake": 0.5},
         "ice_cave": {"about": "a cave of ice and snow", "ground": {"thin_snow": 1}, "patches": {"ice": 3, "pale_rock": 2, "snow": 2}, "foot": "ice", "bank": "thin_snow", "trees": {}, "growth": 0.4, "under": {"snow_mound": 1, "pebbles": 2, "ice_plant": 1}, "rocks": {"ice_spikes": 5, "ice_pillar": 3, "snowy_boulder": 3, "ice_block": 1}, "litter": {"pebbles": 3, "stones": 2, "bones": 1, "snow_mound": 1}, "banks": {"ice_spikes": 2, "pebbles": 3}, "lamp": "blue_spirit_lamp", "usual": {"water": {"none": 3, "stream": 2, "pond": 2}, "centre": {"none": 2, "statue": 1, "giant_ribs": 1, "array": 1}, "clutter": ["camp", "graves", "treasure"]}},
-        "mine": {"about": "a mine with ore, rails and carts", "ground": {"gravel": 2, "dirt": 1}, "patches": {"dirt": 3, "scree": 3, "gravel": 1}, "rocks": {"iron_ore": 4, "gold_ore": 2, "dark_boulders": 3, "boulder_field": 1}, "litter": {"pickaxe": 3, "stones": 4, "pebbles": 3, "iron_ore": 2, "crate": 1, "wooden_lantern": 1, "bucket": 1}, "rails": true, "usual": {"water": {"none": 5, "stream": 1}, "centre": {"none": 1}, "clutter": ["mining", "storage", "camp"]}, "under": {"mushrooms": 1}, "trees": {}, "banks": {"stones": 4, "pebbles": 4, "stalagmites": 2}, "swell": 0.76},
+        "mine": {"about": "a mine with ore, rails and carts", "ground": {"gravel": 2, "dirt": 1}, "patches": {"dirt": 3, "scree": 3, "gravel": 1}, "rocks": {"iron_ore": 4, "gold_ore": 2, "dark_boulders": 3, "boulder_field": 1}, "litter": {"pickaxe": 3, "stones": 4, "pebbles": 3, "iron_ore": 2, "crate": 1, "wooden_lantern": 1, "bucket": 1}, "rails": true, "usual": {"water": {"none": 5, "stream": 1}, "centre": {"none": 1, "pit_head": 3}, "clutter": ["mining", "storage", "camp"]}, "under": {"mushrooms": 1}, "trees": {}, "banks": {"stones": 4, "pebbles": 4, "stalagmites": 2}, "swell": 0.76},
         "beast_den": {"say": "spiders, monsters", "about": "a den of beasts and spiders, webs and bones", "patches": {"grave_earth": 3, "dirt": 2, "gravel": 1}, "rocks": {"stalagmites": 4, "dark_boulders": 4, "rock_shelf": 1}, "litter": {"bones": 5, "skull_pile": 1, "spider_web": 3, "skeleton": 1, "spider_eggs": 1.5, "nest": 0.5}, "usual": {"water": {"none": 3, "pond": 1}, "centre": {"giant_ribs": 4, "altar": 1}, "clutter": ["spiders", "beasts", "spiders"]}, "under": {"mushrooms": 1}, "trees": {}, "banks": {"stones": 4, "pebbles": 4, "stalagmites": 2}},
-        "hollow_tree": {"label": "Hollow tree", "say": "inside a giant tree", "about": "the inside of a giant hollow tree: chambers of old wood, roots, moss and glowing mushrooms", "ground": {"bark_floor": 1}, "patches": {"moss": 4, "roots": 3, "leaf_litter": 2}, "path": "roots", "foot": "roots", "bank": "moss", "rock": "log_wall", "rocks": {"root_mass": 4, "old_stump": 2, "giant_mushroom": 2}, "trees": {"giant_mushroom": 3}, "growth": 0.4, "under": {"glowing_mushrooms": 3, "fern": 3, "mushrooms": 3, "creeper": 2}, "litter": {"roots": 4, "bark_pieces": 3, "branches": 2, "nest": 1}, "banks": {"fern": 2, "glowing_mushrooms": 2}, "dark": false, "usual": {"clutter": ["beasts", "herbs", "spiders"], "centre": {"none": 2, "spring": 2, "shrine": 1}, "time": {"dusk": 2, "night": 2}, "water": {"none": 2, "pond": 1}}}
+        "hollow_tree": {"label": "Hollow tree", "say": "inside a giant tree", "about": "the inside of a giant hollow tree: chambers of old wood, roots, moss and glowing mushrooms", "ground": {"bark_floor": 1}, "patches": {"moss": 4, "roots": 3, "leaf_litter": 2}, "path": "roots", "foot": "roots", "bank": "moss", "rock": "log_wall", "rocks": {"root_mass": 4, "old_stump": 2, "giant_mushroom": 2}, "trees": {"giant_mushroom": 3}, "growth": 0.4, "under": {"glowing_mushrooms": 3, "fern": 3, "mushrooms": 3, "creeper": 2}, "litter": {"roots": 4, "bark_pieces": 3, "branches": 2, "nest": 1}, "banks": {"fern": 2, "glowing_mushrooms": 2}, "dark": false, "usual": {"clutter": ["beasts", "herbs", "spiders"], "centre": {"none": 2, "spring": 2, "shrine": 1}, "time": {"dusk": 2, "night": 2}, "water": {"none": 2, "pond": 1}}},
+        "beast_belly": {"say": "inside a giant beast", "about": "the belly of a giant dead beast: ribs like pillars, red flesh, pools and what it has swallowed", "ground": {"flesh": 1}, "patches": {"flesh": 2, "red_gravel": 2, "wet_stones": 1}, "foot": "flesh", "bank": "flesh", "path": "flesh", "road": "flesh", "rock": "bone_wall", "rocks": {"giant_ribs": 2, "beast_ribs": 4, "red_toadstools": 2}, "under": {"red_toadstools": 3, "mushrooms": 1}, "litter": {"bones": 5, "skull_pile": 1, "broken_boards": 2, "skeleton": 1, "broken_crate": 1, "rope": 1}, "banks": {"bones": 3, "pebbles": 2}, "lamp": "standing_torch", "usual": {"water": {"pond": 2, "stream": 2}, "centre": {"none": 2, "ship_skeleton": 3}, "clutter": ["harbour", "treasure", "beasts"]}}
       },
       "bridge": "deck",
       "bridge_posts": "mooring_posts"
     },
     "market_street": {
+      "hedge": "planter",
       "label": "Market street",
       "say": "town, city, shops", "about": "a paved street of shops, stalls and houses with alleys between them",
       "layout": "town",
@@ -128,18 +137,18 @@
       "path": "village_cobbles",
       "road": "village_cobbles",
       "bank": "harbour_cobbles",
-      "trees": {"ginkgo": 2, "willow": 1, "cherry": 2, "mulberry": 2, "fruit_tree": 2},
+      "trees": {"ginkgo": 3, "cherry": 3, "camphor": 1},
       "tree_gap": 3.5,
       "tree_scale": [0.7, 0.95],
       "growth": 0.5,
-      "under": {"weeds": 5, "celandine": 2, "tall_grass": 2, "dandelions": 1},
+      "under": {"weeds": 4, "tall_grass": 2, "potted_plant": 1.5},
       "rocks": {"mossy_stone": 1, "stones": 1},
       "litter": {"cabbage_basket": 1, "basket": 2, "pots": 1, "broom": 0.6, "bucket": 1, "broken_wheel": 0.4, "puddle": 1, "crate": 2, "washtub": 0.6},
       "banks": {"mooring_posts": 3, "reeds": 1},
       "walls": ["white_plaster", "grey_brick", "red_palace", "earth_wall"],
       "roofs": ["grey_tiles", "grey_tiles", "clay_tiles", "black_tiles", "red_tiles", "thatch"],
       "floors": ["wood_floor", "dark_wood", "pale_wood", "herringbone"],
-      "usual": {"water": {"none": 5, "stream": 1, "river": 2}, "road": {"road": 1}, "growth": {"bare": 1, "some": 3}, "cliffs": {"none": 1}, "centre": {"well": 3, "fountain": 1, "great_tree": 2, "notice": 1, "bell": 1, "arch": 2}, "buildings": {"shop": 4, "home": 3, "tea_house": 2, "kitchen": 1, "smithy": 1, "store": 1, "apothecary": 1}, "building_count": [7, 10], "clutter": ["market", "storage", "food"], "time": {"day": 4, "dusk": 2, "night": 2, "dawn": 1}, "weather": {"clear": 5, "rain": 1, "mist": 1}},
+      "usual": {"water": {"none": 5, "stream": 1, "river": 2}, "road": {"road": 1}, "growth": {"bare": 1, "some": 3}, "cliffs": {"none": 1}, "centre": {"well": 3, "fountain": 1, "great_tree": 2, "notice": 1, "bell": 1, "arch": 2}, "buildings": {"shop": 4, "home": 3, "tea_house": 2, "kitchen": 1, "smithy": 1, "store": 1, "apothecary": 1}, "building_count": [7, 10], "clutter": ["market", "wares", "food", "storage"], "time": {"day": 4, "dusk": 2, "night": 2, "dawn": 1}, "weather": {"clear": 5, "rain": 1, "mist": 1}},
       "bridge": "deck",
       "bridge_posts": "mooring_posts"
     },
@@ -155,24 +164,24 @@
       "court": ["court_slabs", "flagstones", "hex_tiles"],
       "trim": ["patterned_brick", "marble", "dark_tiles"],
       "bank": "river_pebbles",
-      "trees": {"cherry": 3, "ginkgo": 2, "white_plum": 2, "red_maple": 2, "tall_pine": 2, "silver_spirit_tree": 0.6},
+      "trees": {"cherry": 3, "ginkgo": 2, "white_plum": 2, "red_maple": 2, "wisteria_tree": 2, "tall_pine": 1, "silver_spirit_tree": 0.6},
       "tree_gap": 2.8,
       "tree_scale": [0.75, 1.05],
       "growth": 1.1,
-      "under": {"weeds": 2, "broad_bush": 2, "blue_flowers": 2, "white_flowers": 2, "tall_grass": 2, "fern": 1, "big_leaves": 1},
+      "under": {"weeds": 2, "broad_bush": 2, "blue_flowers": 2, "white_flowers": 2, "tall_grass": 2, "fern": 1, "big_leaves": 1, "azalea": 2, "camellia": 1.5, "topiary": 1},
       "rocks": {"mossy_stone": 3, "mossy_boulder": 2, "stones": 2},
       "litter": {"petals": 4, "autumn_leaves": 2, "broom": 0.2},
       "banks": {"lotus": 2, "lily_pads": 1, "reeds": 2, "stones": 2, "mossy_stone": 2},
       "walls": ["green_coping", "white_plaster", "red_palace"],
       "roofs": ["green_glaze", "golden_glaze", "blue_glaze", "grey_tiles"],
       "floors": ["red_wood", "patterned_brick", "small_tiles", "tatami"],
-      "usual": {"water": {"none": 3, "pond": 3, "stream": 1}, "road": {"road": 1}, "growth": {"some": 3, "thick": 1}, "cliffs": {"none": 1}, "centre": {"platform": 3, "furnace": 2, "statue": 2, "fountain": 2, "array": 2, "bell": 1}, "buildings": {"great_hall": 3, "library": 2, "alchemy": 2, "dormitory": 2, "armoury": 1, "tea_house": 1}, "building_count": [3, 4], "clutter": ["training", "sacred", "herbs"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 2}, "weather": {"clear": 5, "mist": 1, "rain": 1}},
+      "usual": {"water": {"none": 3, "pond": 3, "stream": 1}, "road": {"road": 1}, "growth": {"some": 3, "thick": 1}, "cliffs": {"none": 1}, "centre": {"platform": 3, "furnace": 2, "statue": 2, "fountain": 2, "array": 2, "bell": 1, "koi_pool": 2, "scholar_stone": 2, "wish_tree": 1, "star_floor": 1}, "buildings": {"great_hall": 3, "library": 2, "alchemy": 2, "dormitory": 2, "armoury": 1, "tea_house": 1, "observatory": 1}, "building_count": [3, 4], "clutter": ["training", "sacred", "garden"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 2}, "weather": {"clear": 5, "mist": 1, "rain": 1}},
       "bridge": "deck",
       "bridge_posts": "mooring_posts",
       "kinds": {
-        "sect_court": {"say": "sect yard, training ground", "about": "a walled court before the great hall of a sect, with gates, gardens and training grounds"},
+        "sect_court": {"say": "sect yard, training ground", "about": "a walled court before the great hall of a sect, with gates, gardens and training grounds", "usual": {"clutter": ["training", "garden", "sacred"]}},
         "ruined_sect": {"about": "the overgrown ruins of a sect: broken halls round a cracked court", "ground": {"moss": 2, "grass": 2}, "patches": {"moss": 3, "leaf_litter": 3, "rubble_field": 2}, "court": ["mossy_brick", "great_blocks"], "trim": ["rubble_field", "mossy_brick"], "trees": {"mossy_tree": 3, "dead_tree": 1, "oak": 2}, "growth": 1.6, "under": {"weeds": 4, "creeper": 4, "fern": 3, "nettles": 2}, "litter": {"rubble": 3, "fallen_column": 1, "stones": 3, "bones": 1}, "walls": ["mossy_wall"], "roofs": ["mossy_tiles"], "ruined": 0.85, "usual": {"centre": {"statue": 2, "stele": 2, "altar": 2, "array": 1, "sword_mound": 1}, "clutter": ["graves", "battle", "beasts"], "weather": {"mist": 3, "clear": 3, "rain": 1}, "road": {"road": 1}}},
-        "mountain_monastery": {"say": "in the snow", "about": "a mountain monastery in the snow", "ground": {"drifted_snow": 1}, "patches": {"snow": 2, "thin_snow": 3}, "court": ["flagstones"], "trim": ["dark_tiles"], "bank": "thin_snow", "banks": {"pebbles": 1}, "trees": {"snowy_fir": 3, "snowy_cedar": 2, "white_plum": 2}, "under": {"snowy_bush": 3}, "rocks": {"snowy_boulder": 2}, "litter": {"broom": 1, "firewood": 2}, "walls": ["white_plaster", "snowy_wall"], "roofs": ["snowy_tiles"], "usual": {"centre": {"bell": 3, "statue": 2, "platform": 2}, "weather": {"clear": 1}}}
+        "mountain_monastery": {"say": "in the snow", "about": "a mountain monastery in the snow", "ground": {"drifted_snow": 1}, "patches": {"snow": 2, "thin_snow": 3}, "court": ["flagstones"], "trim": ["dark_tiles"], "bank": "thin_snow", "banks": {"pebbles": 1}, "trees": {"snowy_fir": 3, "snowy_cedar": 2, "white_plum": 2, "juniper": 1.2}, "under": {"snowy_bush": 3}, "rocks": {"snowy_boulder": 2}, "litter": {"broom": 1, "firewood": 2}, "walls": ["white_plaster", "snowy_wall"], "roofs": ["snowy_tiles"], "usual": {"centre": {"bell": 3, "statue": 2, "platform": 2}, "weather": {"clear": 1}}}
       }
     },
     "tomb": {
@@ -196,10 +205,14 @@
       "banks": {"stones": 2, "pebbles": 2},
       "walls": ["black_brick", "mossy_wall", "sandstone_wall"],
       "roofs": ["black_tiles"],
-      "usual": {"water": {"none": 4, "pond": 1}, "road": {"none": 1}, "growth": {"bare": 1}, "cliffs": {"none": 1}, "centre": {"sarcophagus": 5, "altar": 2, "statue": 1, "portal": 1}, "buildings": {"burial": 5, "offerings": 3, "guard_room": 2, "treasure": 2, "collapsed": 2, "traps": 2, "bone_pit": 1}, "building_count": [5, 8], "clutter": ["graves", "treasure", "spiders"], "time": {"underground": 1}, "weather": {"clear": 1}},
+      "usual": {"water": {"none": 4, "pond": 1}, "road": {"none": 1}, "growth": {"bare": 1}, "cliffs": {"none": 1}, "centre": {"sarcophagus": 5, "altar": 2, "statue": 1, "portal": 1, "family_tomb": 1}, "buildings": {"burial": 5, "offerings": 3, "guard_room": 2, "treasure": 2, "collapsed": 2, "traps": 2, "bone_pit": 1}, "building_count": [5, 8], "clutter": ["graves", "treasure", "spiders"], "time": {"underground": 1}, "weather": {"clear": 1}},
       "dark": true,
       "bridge": "deck",
-      "bridge_posts": "mooring_posts"
+      "bridge_posts": "mooring_posts",
+      "kinds": {
+        "stone_tomb": {"say": "any tomb", "about": "burial chambers and passages under the earth"},
+        "sunken_tomb": {"say": "flooded, under water", "about": "a flooded tomb: chambers half under water, weed on the stones, coffins afloat, rusted guards", "ground": {"dungeon_slabs": 1, "wet_stones": 1}, "patches": {"wet_stones": 4, "mud": 2, "mossy_brick": 3}, "path": "mossy_brick", "bank": "wet_stones", "walls": ["mossy_wall"], "floors": ["mossy_brick", "wet_stones"], "under": {"creeper": 2, "marsh_leaves": 2, "reeds": 1}, "litter": {"driftwood": 3, "bones": 2, "puddle": 4, "half_buried_jar": 1, "skeleton": 1, "broken_boards": 1}, "banks": {"reeds": 2, "stones": 3, "mossy_stone": 2}, "pools": {"share": 0.5, "size": 6, "dry": 0}, "afloat": {"driftwood": 3, "coffin": 1, "lily_pads": 2}, "usual": {"water": {"none": 1}}}
+      }
     },
     "ship_deck": {
       "label": "Ship deck",
@@ -222,7 +235,7 @@
       "banks": {},
       "walls": ["log_wall"],
       "roofs": ["clay_tiles", "black_tiles", "reed_thatch"],
-      "usual": {"water": {"none": 1}, "road": {"none": 1}, "growth": {"bare": 1}, "cliffs": {"none": 1}, "centre": {"none": 1}, "buildings": {"cabin": 3, "store": 2, "kitchen": 1}, "building_count": [1, 3], "clutter": ["ship", "storage", "battle"], "time": {"day": 4, "dusk": 2, "night": 2, "dawn": 1}, "weather": {"clear": 4, "mist": 2, "rain": 1}},
+      "usual": {"water": {"none": 1}, "road": {"none": 1}, "growth": {"bare": 1}, "cliffs": {"none": 1}, "centre": {"none": 1}, "buildings": {"cabin": 3, "store": 2, "kitchen": 1}, "building_count": [1, 3], "clutter": ["ship", "storage", "harbour"], "time": {"day": 4, "dusk": 2, "night": 2, "dawn": 1}, "weather": {"clear": 4, "mist": 2, "rain": 1}},
       "bridge": "deck",
       "bridge_posts": "mooring_posts"
     },
@@ -251,11 +264,12 @@
       "floors": ["dark_wood"],
       "usual": {"water": {"none": 3, "stream": 3, "river": 3, "pond": 2}, "road": {"none": 1, "path": 3}, "growth": {"some": 2, "thick": 2}, "cliffs": {"none": 3, "some": 1}, "centre": {"none": 2, "shrine": 2, "great_tree": 2, "stele": 1, "campfire": 2, "spring": 1}, "buildings": {"home": 2, "shrine_hall": 1, "store": 1}, "building_count": [0, 2], "clutter": ["camp", "beasts", "battle"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 4, "mist": 2, "rain": 1}},
       "kinds": {
-        "old_forest": {"about": "an old broadleaf forest with mossy giants, ferns and clearings", "trees": {"oak": 3, "beech": 3, "broadleaf": 3, "mossy_tree": 2, "camphor": 1, "young_tree": 1}},
+        "old_forest": {"about": "an old broadleaf forest with mossy giants, ferns and clearings", "trees": {"oak": 3, "beech": 3, "broadleaf": 3, "mossy_tree": 2, "camphor": 1, "young_tree": 1}, "rocks": {"mossy_boulder": 3, "mossy_stone": 4, "stones": 2, "split_boulder": 1}},
         "pine_forest": {"about": "a mountain forest of pines and firs", "ground": {"needles": 3, "moss": 1}, "patches": {"moss": 3, "needles": 3, "alpine_grass": 2, "forest_mud": 1}, "trees": {"pine": 4, "fir": 3, "tall_pine": 3, "cedar": 2, "high_fir": 2}, "tree_gap": 2.1, "under": {"pine_shoots": 3, "fir_shoots": 3, "fern": 3, "heath_bush": 2, "weeds": 2, "mushrooms": 1}, "usual": {"cliffs": {"none": 1, "some": 2}}},
-        "maple_grove": {"say": "autumn", "about": "a grove of red and golden maples in autumn, often with a shrine", "ground": {"maple_leaves": 1}, "patches": {"leaf_litter": 2, "brown_leaves": 2, "grass": 2, "moss": 2}, "trees": {"maple": 3, "red_maple": 4, "golden_maple": 3, "ginkgo": 1}, "tree_gap": 2.7, "growth": 1.5, "under": {"weeds": 3, "tall_grass": 2, "fern": 2, "autumn_leaves": 4}, "litter": {"autumn_leaves": 6, "branches": 2}, "usual": {"centre": {"shrine": 4, "statue": 2, "stone_table": 2, "bell": 1}, "clutter": ["sacred", "herbs"], "road": {"path": 2, "road": 2}}},
+        "birch_forest": {"say": "golden larches", "about": "a light wood of white birches and golden larches in autumn, with a stream", "ground": {"brown_leaves": 2, "grass": 1}, "patches": {"leaf_litter": 3, "grass": 3, "moss": 2}, "trees": {"birch": 6, "golden_larch": 4, "juniper": 1}, "tree_gap": 2, "under": {"fern": 2, "heath_bush": 2, "weeds": 2, "mushrooms": 1.5, "tall_grass": 2}, "rocks": {"mossy_stone": 3, "split_boulder": 1.5, "stones": 3}, "litter": {"autumn_leaves": 4, "branches": 3, "fallen_trunk": 1}, "usual": {"water": {"stream": 3, "none": 1}, "centre": {"wish_tree": 2, "campfire": 2, "stele": 1, "cairn": 1}}},
+        "maple_grove": {"say": "autumn", "about": "a grove of red and golden maples in autumn, often with a shrine", "ground": {"maple_leaves": 1}, "patches": {"leaf_litter": 2, "brown_leaves": 2, "grass": 2, "moss": 2}, "trees": {"maple": 3, "red_maple": 4, "golden_maple": 3, "ginkgo": 1, "persimmon": 1.5, "birch": 1}, "tree_gap": 2.7, "growth": 1.5, "under": {"weeds": 3, "tall_grass": 2, "fern": 2, "autumn_leaves": 4}, "litter": {"autumn_leaves": 6, "branches": 2}, "usual": {"centre": {"shrine": 4, "statue": 2, "stone_table": 2, "bell": 1}, "clutter": ["sacred", "herbs"], "road": {"path": 2, "road": 2}}},
         "dead_forest": {"say": "haunted", "about": "a haunted forest of dead trees, graves and thorns", "ground": {"forest_mud": 2, "dry_grass": 1}, "patches": {"graveyard_soil": 3, "dry_grass": 3, "brown_leaves": 2, "cracked_mud": 1}, "trees": {"dead_tree": 4, "pale_dead_tree": 3, "charred_tree": 1, "bare_young_tree": 2}, "under": {"briar": 3, "weeds": 3, "nettles": 2, "red_toadstools": 1, "thicket": 1}, "litter": {"branches": 4, "bones": 2, "old_stump": 1, "skeleton": 0.5, "root_mass": 2}, "usual": {"centre": {"altar": 2, "stele": 2, "giant_ribs": 2, "none": 1}, "clutter": ["graves", "spiders", "battle"], "time": {"dusk": 2, "night": 4, "dawn": 1}, "weather": {"mist": 4, "clear": 2}}},
-        "jungle": {"about": "a hot dense jungle with palms, giant leaves and a river", "ground": {"roots": 1, "moss": 2, "grass": 1}, "patches": {"moss": 3, "forest_mud": 2, "grass": 3}, "trees": {"palm": 3, "banana": 3, "mangrove": 2, "camphor": 2, "mossy_tree": 2, "banyan": 0.4}, "tree_gap": 2.1, "growth": 2.3, "under": {"big_leaves": 5, "fern": 3, "fern_bed": 2, "creeper": 2, "broad_bush": 2, "bamboo_shoots": 1}, "usual": {"water": {"river": 4, "stream": 2, "pond": 2}, "centre": {"statue": 2, "altar": 1, "great_tree": 3, "giant_ribs": 1}}}
+        "jungle": {"about": "a hot dense jungle with palms, giant leaves and a river", "ground": {"roots": 1, "moss": 2, "grass": 1}, "patches": {"moss": 3, "forest_mud": 2, "grass": 3}, "trees": {"palm": 3, "banana": 3, "mangrove": 2, "camphor": 2, "mossy_tree": 2, "banyan": 0.4, "tree_fern": 3}, "tree_gap": 2.1, "growth": 2.3, "under": {"big_leaves": 5, "fern": 3, "fern_bed": 2, "creeper": 2, "broad_bush": 2, "bamboo_shoots": 1, "hydrangea": 0.6}, "usual": {"water": {"river": 4, "stream": 2, "pond": 2}, "centre": {"statue": 2, "altar": 1, "great_tree": 3, "giant_ribs": 1}}}
       }
     },
     "field": {
@@ -267,7 +281,7 @@
       "path": "path",
       "road": "cobbles",
       "bank": "river_pebbles",
-      "trees": {"broadleaf": 2, "young_tree": 2, "oak": 1},
+      "trees": {"broadleaf": 2, "young_tree": 2, "oak": 1, "poplar": 2},
       "tree_gap": 3,
       "tree_scale": [0.75, 1.1],
       "growth": 0.45,
@@ -282,9 +296,9 @@
       "floors": ["dark_wood"],
       "usual": {"water": {"none": 4, "stream": 2, "pond": 1}, "road": {"none": 1, "path": 3}, "growth": {"some": 1}, "cliffs": {"none": 2, "some": 2}, "centre": {"none": 1}, "buildings": {"home": 1}, "building_count": [0, 1], "clutter": ["camp", "beasts", "battle"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 4, "mist": 2, "rain": 1}},
       "kinds": {
-        "meadow": {"say": "open field, hills", "about": "a wide flower meadow with lone trees and hills", "ground": {"meadow": 1}, "patches": {"flower_meadow": 4, "grass": 3, "alpine_grass": 2}, "usual": {"centre": {"great_tree": 3, "cairn": 2, "stone_table": 1, "well": 1}, "clutter": ["farm", "camp"]}},
+        "meadow": {"say": "open field, hills", "about": "a wide flower meadow with lone trees and hills", "ground": {"meadow": 1}, "patches": {"flower_meadow": 4, "grass": 3, "alpine_grass": 2}, "usual": {"centre": {"great_tree": 3, "cairn": 2, "stone_table": 1, "well": 1, "wish_tree": 1}, "clutter": ["farm", "camp", "horses"]}},
         "battlefield": {"about": "an old battlefield with craters, broken weapons and burnt wagons", "ground": {"dirt": 1, "dry_grass": 2}, "patches": {"trampled_mud": 4, "burned": 2, "dry_grass": 3, "mud": 1}, "trees": {"dead_tree": 2, "charred_tree": 2, "bare_young_tree": 1}, "rocks": {"crater": 3, "boulder_field": 2, "stones": 2, "sharpened_stakes": 2, "barricade": 1.5}, "litter": {"arrows": 4, "broken_weapons": 3, "fallen_shields": 2, "fallen_banner": 1, "fallen_warrior": 2, "lying_sword": 2, "blades": 1}, "usual": {"centre": {"sword_mound": 3, "giant_ribs": 1, "none": 1}, "clutter": ["battle", "battle", "camp"], "cliffs": {"none": 3, "some": 1}}},
-        "graveyard": {"about": "an old graveyard with grave mounds, stones and bare trees", "ground": {"graveyard_soil": 1, "dry_grass": 1}, "patches": {"grave_earth": 4, "dry_grass": 3, "grass": 2}, "trees": {"cypress": 4, "dead_tree": 2, "willow": 1}, "tree_gap": 2, "rocks": {"mossy_stone": 3, "stele": 0.5, "stones": 2}, "litter": {"paper_money": 4, "candles": 2, "bones": 1, "branches": 2, "fresh_grave": 1}, "usual": {"centre": {"stele": 2, "shrine": 2, "statue": 1, "sarcophagus": 1}, "clutter": ["graves", "graves", "sacred"], "buildings": {"shrine_hall": 1}, "road": {"path": 2, "road": 1}, "time": {"night": 3, "dusk": 3, "dawn": 1}, "weather": {"mist": 3, "clear": 2}, "cliffs": {"none": 1}}, "fields": ["graves"]},
+        "graveyard": {"about": "an old graveyard with grave mounds, stones and bare trees", "ground": {"graveyard_soil": 1, "dry_grass": 1}, "patches": {"grave_earth": 4, "dry_grass": 3, "grass": 2}, "trees": {"cypress": 4, "dead_tree": 2, "willow": 1}, "tree_gap": 2, "rocks": {"mossy_stone": 3, "stele": 0.5, "stones": 2}, "litter": {"paper_money": 4, "candles": 2, "bones": 1, "branches": 2, "fresh_grave": 1}, "usual": {"centre": {"stele": 2, "shrine": 2, "statue": 1, "sarcophagus": 1}, "clutter": ["graves", "sacred"], "buildings": {"shrine_hall": 1}, "road": {"path": 2, "road": 1}, "time": {"night": 3, "dusk": 3, "dawn": 1}, "weather": {"mist": 3, "clear": 2}, "cliffs": {"none": 1}}, "fields": ["graves"]},
         "sword_graveyard": {"about": "a graveyard of swords: thousands of blades stuck in grey earth around a mound", "ground": {"dry_mud": 2, "graveyard_soil": 2}, "patches": {"ash_field": 3, "dry_grass": 2, "burned": 1}, "trees": {"dead_tree": 2, "charred_tree": 1}, "growth": 0.7, "under": {"blades": 6, "weeds": 1}, "rocks": {"great_sword": 4, "sword_mound": 1.5, "stele": 1, "mossy_boulder": 1}, "litter": {"blades": 5, "lying_sword": 4, "broken_weapons": 3, "fallen_shields": 1}, "usual": {"centre": {"sword_mound": 1}, "clutter": ["battle", "graves"], "water": {"none": 1}, "weather": {"mist": 3, "clear": 1}, "time": {"dusk": 3, "night": 1, "dawn": 1}, "buildings": {}, "building_count": [0, 0]}}
       }
     },
@@ -315,7 +329,7 @@
       "pools": {"share": 0.32, "size": 8},
       "afloat": {"lily_pads": 3, "great_lily_pads": 1, "lotus": 2},
       "kinds": {
-        "reed_marsh": {"about": "a wide reed marsh with pools, lotus and board walks", "ground": {"marsh": 2, "grass": 1}, "usual": {"buildings": {"home": 1}}},
+        "reed_marsh": {"about": "a wide reed marsh with pools, lotus and board walks", "ground": {"marsh": 2, "grass": 1}, "usual": {"buildings": {"home": 1}, "clutter": ["fishing", "camp", "herbs"]}},
         "mangrove_swamp": {"trails": 0.55, "about": "a dark swamp of mangroves with roots and still water", "ground": {"forest_mud": 1, "roots": 1}, "patches": {"moss": 4, "mud": 3}, "trees": {"mangrove": 5, "mossy_tree": 3, "willow": 1}, "tree_gap": 2.1, "growth": 1.7, "pools": {"share": 0.38, "size": 7}},
         "dead_swamp": {"say": "poisoned", "about": "a poisoned bog of dead trees and bones", "ground": {"mud": 1, "marsh": 1}, "patches": {"mud": 3, "cracked_mud": 2, "graveyard_soil": 1}, "trees": {"dead_tree": 4, "pale_dead_tree": 3}, "under": {"red_toadstools": 2, "briar": 2, "weeds": 3, "reeds": 2, "mushrooms": 2}, "litter": {"bones": 3, "root_mass": 3, "branches": 3, "skull_pile": 0.6}, "usual": {"time": {"night": 3, "dusk": 3}, "centre": {"altar": 2, "giant_ribs": 2, "stele": 1}, "clutter": ["graves", "spiders", "beasts"]}}
       }
@@ -329,7 +343,7 @@
       "path": "thin_snow",
       "road": "thin_snow",
       "bank": "thin_snow",
-      "trees": {"snowy_fir": 4, "snowy_cedar": 3, "snowy_bare_tree": 2},
+      "trees": {"snowy_fir": 4, "snowy_cedar": 3, "snowy_bare_tree": 2, "juniper": 0.8},
       "tree_gap": 2.4,
       "tree_scale": [0.75, 1.1],
       "growth": 0.9,
@@ -358,12 +372,12 @@
       "path": "coarse_sand",
       "road": "coarse_sand",
       "bank": "wet_sand",
-      "trees": {"palm": 2, "quiver_tree": 2, "pale_dead_tree": 1},
+      "trees": {"acacia": 2, "palm": 1, "quiver_tree": 2, "pale_dead_tree": 1, "dragon_tree": 0.8},
       "tree_gap": 3,
       "tree_scale": [0.75, 1.1],
       "growth": 0.3,
       "under": {"succulents": 3, "cactus": 2},
-      "rocks": {"sand_boulder": 3, "sand_boulders": 3, "desert_stones": 4, "red_stone": 1},
+      "rocks": {"sand_boulder": 3, "sand_boulders": 3, "desert_stones": 4, "red_stone": 1, "mushroom_rock": 1},
       "litter": {"desert_stones": 4, "bones": 2, "tumbleweed": 2, "half_buried_jar": 1},
       "banks": {"reeds": 3, "tall_grass": 3, "desert_stones": 2},
       "bridge": "deck",
@@ -373,10 +387,10 @@
       "floors": ["clay_tiles", "patterned_brick"],
       "usual": {"water": {"none": 1}, "road": {"none": 1, "path": 3}, "growth": {"some": 1}, "cliffs": {"some": 3, "none": 1}, "centre": {"none": 2, "giant_ribs": 2, "cairn": 1, "statue": 1}, "buildings": {"home": 1}, "building_count": [0, 1], "clutter": ["camp", "graves", "battle"], "time": {"day": 4, "dawn": 1, "dusk": 2, "night": 2}, "weather": {"clear": 1}},
       "kinds": {
-        "dunes": {"say": "sand desert", "about": "high dunes with half-buried ruins and bones", "usual": {"buildings": {"store": 1, "shrine_hall": 1}, "building_count": [0, 2]}},
-        "badlands": {"say": "red rock desert", "about": "red badlands with sandstone pillars and mesas", "ground": {"red_sand": 1}, "patches": {"red_gravel": 4, "red_earth": 3}, "road": "red_gravel", "path": "red_gravel", "rocks": {"red_slab": 2, "great_red_boulder": 3, "sandstone_pillar": 3, "red_stone": 3, "desert_stones": 3}, "usual": {"cliffs": {"high": 1}}},
-        "oasis": {"about": "a green oasis with palms around a pool in the desert", "trees": {"palm": 6, "banana": 2}, "growth": 1.6, "tree_gap": 2, "under": {"tall_grass": 4, "big_leaves": 2, "succulents": 2, "weeds": 2}, "patches": {"dry_grass": 3, "grass": 3, "dunes": 2}, "pools": {"one": true, "size": 0.17}, "deep": "deep_water", "usual": {"centre": {"none": 1}, "buildings": {"tea_house": 1, "home": 1}, "building_count": [1, 2], "clutter": ["camp", "storage", "market"], "cliffs": {"none": 1}}},
-        "caravanserai": {"say": "desert inn", "about": "a walled caravanserai in the desert: a court with a well, stores, wagons and stalls", "layout": "compound", "settlement": true, "ground": {"sand": 1}, "court": ["clay_tiles", "coarse_sand"], "trim": ["patterned_brick", "clay_tiles"], "walls": ["sandstone_wall", "earth_wall"], "roofs": ["clay_tiles"], "floors": ["clay_tiles", "pale_wood"], "garden": ["succulents", "orange_flowers"], "trees": {"palm": 5, "banana": 1}, "growth": 0.6, "usual": {"road": {"road": 1}, "centre": {"well": 4, "fountain": 1}, "buildings": {"tea_house": 2, "store": 3, "shop": 2, "kitchen": 1, "dormitory": 2}, "building_count": [3, 4], "clutter": ["market", "storage", "food"], "cliffs": {"none": 1}}},
+        "dunes": {"say": "sand desert", "about": "high dunes with half-buried ruins and bones", "usual": {"buildings": {"store": 1, "shrine_hall": 1}, "building_count": [0, 2], "clutter": ["camp", "graves", "nomads"]}},
+        "badlands": {"say": "red rock desert", "about": "red badlands with sandstone pillars and mesas", "ground": {"red_sand": 1}, "patches": {"red_gravel": 4, "red_earth": 3}, "road": "red_gravel", "path": "red_gravel", "rocks": {"mushroom_rock": 3, "great_red_boulder": 3, "sandstone_pillar": 3, "red_stone": 3, "red_slab": 2}, "usual": {"cliffs": {"high": 1}}, "trees": {"acacia": 3, "quiver_tree": 1, "pale_dead_tree": 1}},
+        "oasis": {"about": "a green oasis with palms around a pool in the desert", "trees": {"palm": 6, "banana": 1, "dragon_tree": 1.5}, "growth": 1.6, "tree_gap": 2, "under": {"tall_grass": 4, "big_leaves": 2, "succulents": 2, "weeds": 2}, "patches": {"dry_grass": 3, "grass": 3, "dunes": 2}, "pools": {"one": true, "size": 0.17}, "deep": "deep_water", "usual": {"centre": {"none": 1}, "buildings": {"tea_house": 1, "home": 1}, "building_count": [1, 2], "clutter": ["camp", "nomads", "horses"], "cliffs": {"none": 1}}},
+        "caravanserai": {"say": "desert inn", "about": "a walled caravanserai in the desert: a court with a well, stores, wagons and stalls", "layout": "compound", "settlement": true, "ground": {"sand": 1}, "court": ["clay_tiles", "coarse_sand"], "trim": ["patterned_brick", "clay_tiles"], "walls": ["sandstone_wall", "earth_wall"], "roofs": ["clay_tiles"], "floors": ["clay_tiles", "pale_wood"], "garden": ["succulents", "orange_flowers"], "trees": {"palm": 5, "banana": 1}, "growth": 0.6, "usual": {"road": {"road": 1}, "centre": {"well": 4, "fountain": 1}, "buildings": {"tea_house": 2, "store": 3, "shop": 2, "kitchen": 1, "dormitory": 2}, "building_count": [3, 4], "clutter": ["horses", "wares", "storage"], "cliffs": {"none": 1}}},
         "salt_waste": {"say": "stranded ship", "about": "a white salt desert around the skeleton of a stranded ship", "ground": {"salt_flat": 1}, "patches": {"pale_rock": 1, "coarse_sand": 2, "salt_flat": 2}, "rocks": {"pale_boulder": 4, "desert_stones": 3, "wall_block": 0.4}, "trees": {"pale_dead_tree": 1}, "litter": {"driftwood": 3, "bones": 3, "broken_boards": 2, "half_buried_jar": 1, "anchor": 0.4}, "usual": {"centre": {"ship_skeleton": 1}, "clutter": ["ship", "beasts", "treasure"], "cliffs": {"none": 2, "some": 1}}},
         "crystal_desert": {"about": "a desert of glass and tall crystals that glow at night", "ground": {"glass_sand": 1}, "patches": {"glass_sand": 2, "spirit_stone": 2, "dunes": 1}, "path": "glass_sand", "road": "glass_sand", "trees": {}, "under": {"crystals": 1, "ice_plant": 2}, "rocks": {"great_crystal": 4, "red_crystal": 2, "green_crystal": 1, "crystals": 2}, "litter": {"crystals": 1, "desert_stones": 2, "skeleton": 0.4}, "growth": 0.4, "usual": {"centre": {"crystal": 3, "portal": 1, "giant_ribs": 1}, "time": {"night": 3, "dusk": 2, "day": 1}, "clutter": ["beasts", "treasure"], "growth": {"some": 1}}},
         "dragon_bones": {"say": "valley of bones", "about": "a dry valley between cliffs where the bones of dragons lie", "layout": "rock", "ground": {"coarse_sand": 2, "cracked_mud": 1}, "foot": "scree", "patches": {"coarse_sand": 2, "gravel": 2, "dunes": 1}, "rocks": {"sand_boulder": 3, "pale_boulder": 2, "beast_ribs": 1.5, "desert_stones": 3}, "litter": {"bones": 5, "skull_pile": 1, "beast_ribs": 1}, "usual": {"centre": {"dragon_bones": 1}, "cliffs": {"high": 1}, "clutter": ["beasts", "battle", "treasure"], "road": {"none": 1}, "time": {"day": 2, "dusk": 3, "night": 1}}}
@@ -396,7 +410,7 @@
       "tree_scale": [0.75, 1.1],
       "growth": 0.35,
       "under": {"pebbles": 3, "stones": 1},
-      "rocks": {"obsidian_spikes": 4, "dark_boulders": 4, "lava_vent": 2, "crag": 1},
+      "rocks": {"obsidian_spikes": 4, "dark_boulders": 4, "lava_vent": 2, "crag": 1, "basalt_columns": 2.5},
       "litter": {"bones": 2, "stones": 3, "pebbles": 4, "branches": 1},
       "banks": {"pebbles": 2, "stones": 2},
       "bridge": "deck",
@@ -404,7 +418,7 @@
       "walls": ["black_brick"],
       "roofs": ["black_tiles"],
       "floors": ["dark_wood"],
-      "usual": {"water": {"none": 1}, "road": {"none": 1, "path": 1}, "growth": {"some": 1}, "cliffs": {"some": 2, "high": 1}, "centre": {"furnace": 2, "altar": 2, "giant_ribs": 1, "none": 1}, "buildings": {"smithy": 1, "shrine_hall": 1}, "building_count": [0, 1], "clutter": ["battle", "smithy", "graves"], "time": {"day": 1, "dusk": 3, "night": 3}, "weather": {"clear": 1}},
+      "usual": {"water": {"none": 1}, "road": {"none": 1, "path": 1}, "growth": {"some": 1}, "cliffs": {"some": 2, "high": 1}, "centre": {"furnace": 2, "altar": 2, "giant_ribs": 1, "none": 1}, "buildings": {"smithy": 1, "shrine_hall": 1}, "building_count": [0, 1], "clutter": ["battle", "smithy", "mining"], "time": {"day": 1, "dusk": 3, "night": 3}, "weather": {"clear": 1}},
       "kinds": {
         "lava_field": {"about": "black rock between pools and streams of lava", "pools": {"of": "lava", "share": 0.17, "size": 7}},
         "ash_slope": {"about": "grey ash slopes with charred trees and smoking vents", "ground": {"ash_field": 1}, "patches": {"burned": 4, "dark_rock": 3, "cracked_mud": 1}, "growth": 1, "pools": {"of": "lava", "share": 0.05, "size": 7}}
@@ -419,7 +433,7 @@
       "path": "spirit_stone",
       "road": "jade_floor",
       "bank": "spirit_stone",
-      "trees": {"silver_spirit_tree": 5, "violet_spirit_tree": 5, "white_plum": 2},
+      "trees": {"silver_spirit_tree": 5, "violet_spirit_tree": 5, "white_plum": 2, "wisteria_tree": 1.5},
       "tree_gap": 2.4,
       "tree_scale": [0.75, 1.1],
       "growth": 1.2,
@@ -432,7 +446,7 @@
       "walls": ["jade_marble"],
       "roofs": ["blue_glaze", "green_glaze"],
       "floors": ["jade_floor", "marble"],
-      "usual": {"water": {"none": 2, "stream": 2, "river": 2, "pond": 2}, "road": {"path": 3, "road": 2}, "growth": {"some": 2, "thick": 2}, "cliffs": {"none": 3, "some": 1}, "centre": {"array": 3, "crystal": 3, "portal": 1, "shrine": 1, "statue": 2, "fountain": 1}, "buildings": {"shrine_hall": 1, "alchemy": 1, "tea_house": 1}, "building_count": [0, 1], "clutter": ["sacred", "herbs", "treasure"], "time": {"dawn": 2, "dusk": 3, "night": 4, "day": 2}, "weather": {"clear": 2, "mist": 2}},
+      "usual": {"water": {"none": 2, "stream": 2, "river": 2, "pond": 2}, "road": {"path": 3, "road": 2}, "growth": {"some": 2, "thick": 2}, "cliffs": {"none": 3, "some": 1}, "centre": {"array": 3, "crystal": 3, "portal": 1, "shrine": 1, "statue": 2, "fountain": 1, "star_floor": 1, "wish_tree": 1}, "buildings": {"shrine_hall": 1, "alchemy": 1, "tea_house": 1}, "building_count": [0, 1], "clutter": ["sacred", "herbs", "treasure"], "time": {"dawn": 2, "dusk": 3, "night": 4, "day": 2}, "weather": {"clear": 2, "mist": 2}},
       "afloat": {"lotus": 4, "great_lily_pads": 2},
       "lamp": "blue_spirit_lamp",
       "kinds": {
@@ -453,7 +467,7 @@
       "tree_gap": 2.4,
       "tree_scale": [0.75, 1.1],
       "growth": 1,
-      "under": {"tall_grass": 3, "fern": 2, "weeds": 3, "marsh_leaves": 2},
+      "under": {"tall_grass": 3, "fern": 2, "weeds": 3, "marsh_leaves": 2, "hydrangea": 1},
       "rocks": {"mossy_boulder": 3, "mossy_stone": 4, "stones": 2},
       "litter": {"driftwood": 3, "branches": 1, "fishing_net": 1, "crab_traps": 1},
       "banks": {"reeds": 3, "cattails": 2, "stones": 2, "mossy_stone": 2, "marsh_leaves": 1},
@@ -462,19 +476,20 @@
       "walls": ["bamboo_fence", "log_wall"],
       "roofs": ["reed_thatch", "thatch"],
       "floors": ["dark_wood"],
-      "usual": {"water": {"none": 1}, "road": {"none": 1}, "growth": {"some": 2, "thick": 2}, "cliffs": {"none": 3, "some": 1}, "centre": {"shrine": 2, "great_tree": 2, "stone_table": 1, "campfire": 1}, "buildings": {"home": 3, "store": 1, "tea_house": 1}, "building_count": [1, 3], "clutter": ["fishing", "camp", "storage"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 4, "mist": 2, "rain": 1}},
+      "usual": {"water": {"none": 1}, "road": {"none": 1}, "growth": {"some": 2, "thick": 2}, "cliffs": {"none": 3, "some": 1}, "centre": {"shrine": 2, "great_tree": 2, "stone_table": 1, "campfire": 1}, "buildings": {"home": 3, "store": 1, "tea_house": 1}, "building_count": [1, 3], "clutter": ["fishing", "harbour", "camp"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 4, "mist": 2, "rain": 1}},
       "land": ["grass", "meadow"],
       "shallow": "stream",
       "afloat": {"lily_pads": 3, "sampan": 0.6, "log_raft": 0.4},
       "kinds": {
         "river_isles": {"about": "green river islands joined by board walks"},
-        "sea_isles": {"say": "palm beach", "about": "sandy islands with palms in the sea", "ground": {"sea": 1}, "land": ["sand"], "bank": "wet_sand", "patches": {"dunes": 2, "dry_grass": 3, "grass": 1}, "trees": {"palm": 6, "banana": 1}, "under": {"tall_grass": 2, "succulents": 2, "big_leaves": 1}, "rocks": {"sea_rock": 4, "sand_boulder": 2, "desert_stones": 2}, "banks": {"pebbles": 3, "driftwood": 2, "desert_stones": 2}, "afloat": {"sea_rock": 3, "sampan": 1}, "usual": {"centre": {"campfire": 2, "great_tree": 0.01, "statue": 1, "giant_ribs": 1}}},
-        "cloud_isles": {"say": "floating in the sky", "about": "floating islands in a sea of clouds, joined by hanging bridges", "below": {"cloud_sea": 1}, "drop": true, "land": ["alpine_grass", "flower_meadow"], "bank": "rock", "shallow": "", "bridge": "dark_wood", "hanging": true, "trees": {"windswept": 3, "tall_pine": 2, "white_plum": 2, "silver_spirit_tree": 1}, "under": {"white_flowers": 2, "heath_bush": 2, "tall_grass": 2}, "rocks": {"crag": 3, "mossy_stone": 3, "crystals": 1}, "litter": {"petals": 3, "stones": 2}, "banks": {}, "afloat": {"floating_rock": 3}, "walls": ["white_plaster", "timber_lattice"], "roofs": ["blue_glaze", "green_glaze"], "usual": {"centre": {"shrine": 3, "array": 2, "crystal": 1, "stone_table": 1}, "buildings": {"shrine_hall": 2, "tea_house": 1, "alchemy": 1}, "clutter": ["sacred", "herbs"], "weather": {"clear": 1}}},
+        "sea_isles": {"say": "palm beach", "about": "sandy islands with palms in the sea", "ground": {"sea": 1}, "land": ["sand"], "bank": "wet_sand", "patches": {"dunes": 2, "dry_grass": 3, "grass": 1}, "trees": {"palm": 6, "banana": 1}, "under": {"tall_grass": 2, "succulents": 2, "big_leaves": 1}, "rocks": {"sea_rock": 4, "sand_boulder": 2, "desert_stones": 2, "basalt_columns": 1.5}, "banks": {"pebbles": 3, "driftwood": 2, "desert_stones": 2}, "afloat": {"sea_rock": 3, "sampan": 1}, "usual": {"centre": {"campfire": 2, "great_tree": 0.01, "statue": 1, "giant_ribs": 1}}},
+        "cloud_isles": {"say": "floating in the sky", "about": "floating islands in a sea of clouds, joined by hanging bridges", "below": {"cloud_sea": 1}, "drop": true, "land": ["alpine_grass", "flower_meadow"], "bank": "rock", "shallow": "", "bridge": "dark_wood", "hanging": true, "trees": {"windswept": 3, "tall_pine": 2, "white_plum": 2, "silver_spirit_tree": 1, "juniper": 2}, "under": {"white_flowers": 2, "heath_bush": 2, "tall_grass": 2}, "rocks": {"crag": 3, "mossy_stone": 3, "crystals": 1, "karst_pillar": 1.5}, "litter": {"petals": 3, "stones": 2}, "banks": {}, "afloat": {"floating_rock": 3}, "walls": ["white_plaster", "timber_lattice"], "roofs": ["blue_glaze", "green_glaze"], "usual": {"centre": {"shrine": 3, "array": 2, "crystal": 1, "stone_table": 1}, "buildings": {"shrine_hall": 2, "tea_house": 1, "alchemy": 1}, "clutter": ["sacred", "herbs"], "weather": {"clear": 1}}},
         "coral_shore": {"say": "beach at low tide", "about": "a shore at low tide with coral, tide pools, driftwood and a wreck", "layout": "wild", "ground": {"wet_sand": 2, "sand": 1}, "patches": {"tide_rocks": 4, "sand": 2, "shingle": 2}, "path": "sand", "road": "sand", "bank": "tide_rocks", "pools": {"of": "water", "size": 3, "share": 0.16}, "trees": {"palm": 1}, "growth": 0.35, "under": {"succulents": 2, "sorrel": 1}, "rocks": {"red_coral": 4, "violet_coral": 3, "golden_coral": 2, "sea_rock": 2}, "litter": {"driftwood": 3, "pebbles": 3, "fishing_net": 1, "crab_traps": 0.6, "broken_boards": 1}, "banks": {"pebbles": 3, "red_coral": 1, "golden_coral": 1}, "afloat": {}, "usual": {"water": {"none": 1}, "road": {"none": 2, "path": 1}, "centre": {"none": 2, "ship_skeleton": 2, "campfire": 1}, "buildings": {"home": 1}, "building_count": [0, 1], "clutter": ["fishing", "ship"], "growth": {"some": 1}}}
       },
       "swell": 0.8
     },
     "village": {
+      "hedge": "fence_long",
       "label": "Village",
       "about": "farm houses along a winding lane with yards and fields",
       "layout": "wild",
@@ -483,11 +498,11 @@
       "path": "path",
       "road": "village_cobbles",
       "bank": "river_pebbles",
-      "trees": {"willow": 2, "fruit_tree": 3, "mulberry": 2, "broadleaf": 2, "peach_tree": 1},
+      "trees": {"willow": 2, "fruit_tree": 3, "persimmon": 2, "mulberry": 1, "broadleaf": 2, "poplar": 1.5},
       "tree_gap": 2.9,
       "tree_scale": [0.7, 1],
       "growth": 0.5,
-      "under": {"weeds": 4, "tall_grass": 3, "dandelions": 2, "celandine": 1, "nettles": 1},
+      "under": {"weeds": 4, "tall_grass": 3, "dandelions": 2, "celandine": 1, "nettles": 1, "hydrangea": 0.7},
       "rocks": {"mossy_stone": 3, "stones": 2},
       "litter": {"basket": 2, "bucket": 2, "firewood": 2, "hay_bale": 2, "pots": 1, "spade": 1, "broken_wheel": 0.6},
       "banks": {"reeds": 3, "cattails": 2, "stones": 2, "mossy_stone": 2, "marsh_leaves": 1},
@@ -496,15 +511,16 @@
       "walls": ["earth_wall", "white_plaster", "timber_lattice", "log_wall"],
       "roofs": ["thatch", "reed_thatch", "grey_tiles", "clay_tiles"],
       "floors": ["wood_floor", "dark_wood", "pale_wood"],
-      "usual": {"water": {"none": 3, "stream": 2, "river": 1, "pond": 3}, "road": {"path": 3, "road": 1}, "growth": {"some": 1}, "cliffs": {"none": 1}, "centre": {"well": 4, "great_tree": 3, "shrine": 1, "notice": 1}, "buildings": {"home": 6, "store": 2, "kitchen": 1, "tea_house": 1, "smithy": 1, "apothecary": 1}, "building_count": [5, 8], "clutter": ["farm", "storage", "food"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 5, "rain": 1, "mist": 1}},
+      "usual": {"water": {"none": 3, "stream": 2, "river": 1, "pond": 3}, "road": {"path": 3, "road": 1}, "growth": {"some": 1}, "cliffs": {"none": 1}, "centre": {"well": 4, "great_tree": 3, "shrine": 1, "notice": 1, "wish_tree": 1.5}, "buildings": {"home": 6, "store": 2, "kitchen": 1, "tea_house": 1, "smithy": 1, "apothecary": 1, "weaver": 1}, "building_count": [5, 8], "clutter": ["farm", "storage", "horses"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 5, "rain": 1, "mist": 1}},
       "settlement": true,
       "fields": ["vegetables", "grain"],
       "kinds": {
-        "farm_village": {"about": "a farming village: houses with yards along a winding lane, vegetable and grain fields"},
+        "farm_village": {"about": "a farming village: houses with yards along a winding lane, vegetable and grain fields", "fields": ["vegetables", "grain", "pumpkins"]},
         "rice_village": {"about": "a village among flooded rice paddies", "fields": ["paddy", "paddy", "vegetables"], "trees": {"willow": 2, "bamboo": 4, "banana": 1, "mulberry": 1}, "usual": {"water": {"none": 2, "stream": 3, "pond": 1}, "weather": {"clear": 4, "mist": 2, "rain": 2}}},
         "snow_village": {"about": "a mountain village deep in snow", "ground": {"drifted_snow": 1}, "patches": {"snow": 3, "thin_snow": 3}, "path": "thin_snow", "road": "thin_snow", "bank": "thin_snow", "trees": {"snowy_fir": 3, "snowy_bare_tree": 2}, "under": {"snowy_bush": 3, "snowy_thicket": 1}, "rocks": {"snowy_boulder": 2, "snowy_stump": 1}, "litter": {"firewood": 3, "sled": 1, "bucket": 1, "snowman": 0.4, "basket": 1}, "banks": {"pebbles": 1}, "walls": ["log_wall", "snowy_wall"], "roofs": ["snowy_tiles"], "fields": ["grain"], "usual": {"centre": {"well": 3, "campfire": 1, "notice": 1}, "clutter": ["storage", "ice_fishing"], "building_count": [5, 8]}},
         "plague_village": {"say": "abandoned", "about": "an abandoned village in ruins, overgrown and silent", "ground": {"dry_grass": 2, "dirt": 1}, "patches": {"dry_grass": 3, "dry_mud": 2}, "trees": {"dead_tree": 3, "bare_young_tree": 2, "mulberry": 1}, "under": {"weeds": 5, "nettles": 3, "briar": 2, "creeper": 2}, "litter": {"broken_wheel": 2, "broken_table": 1, "broken_chair": 1, "bones": 1, "paper_money": 2, "broken_weapons": 1}, "fields": ["graves", "vegetables"], "ruined": 0.6, "usual": {"clutter": ["graves", "battle", "spiders"], "weather": {"mist": 3, "clear": 2, "rain": 1}, "time": {"dusk": 3, "day": 2, "night": 2}, "centre": {"well": 3, "stele": 1, "altar": 1}}},
-        "burning_village": {"about": "a village set on fire by raiders: burning ruins, charred trees, ash and fallen wagons", "patches": {"burned": 5, "ash_field": 3, "dirt": 1}, "trees": {"charred_tree": 4, "dead_tree": 1, "broadleaf": 1}, "litter": {"broken_table": 2, "broken_crate": 2, "broken_boards": 2, "arrows": 2, "broken_wheel": 1, "basket": 1}, "rocks": {"rubble": 3, "stones": 1}, "ruined": 0.7, "fields": ["grain"], "usual": {"hazard": {"fire": 1}, "clutter": ["battle", "storage"], "time": {"night": 4, "dusk": 2}, "centre": {"well": 2, "notice": 1}, "water": {"none": 3, "stream": 1}, "weather": {"clear": 1}}}
+        "burning_village": {"about": "a village set on fire by raiders: burning ruins, charred trees, ash and fallen wagons", "patches": {"burned": 5, "ash_field": 3, "dirt": 1}, "trees": {"charred_tree": 4, "dead_tree": 1, "broadleaf": 1}, "litter": {"broken_table": 2, "broken_crate": 2, "broken_boards": 2, "arrows": 2, "broken_wheel": 1, "basket": 1}, "rocks": {"rubble": 3, "stones": 1}, "ruined": 0.7, "fields": ["grain"], "usual": {"hazard": {"fire": 1}, "clutter": ["battle", "storage"], "time": {"night": 4, "dusk": 2}, "centre": {"well": 2, "notice": 1}, "water": {"none": 3, "stream": 1}, "weather": {"clear": 1}}},
+        "pumpkin_farm": {"say": "pumpkin patch, scarecrows", "about": "a farm among pumpkin patches, with scarecrows, hay and low fences", "fields": ["pumpkins", "pumpkins", "grain"], "usual": {"clutter": ["farm", "farm", "horses"], "time": {"day": 2, "dusk": 2}, "growth": {"some": 1}}}
       }
     },
     "temple_hall": {
@@ -522,14 +538,14 @@
       "growth": 1,
       "under": {},
       "rocks": {},
-      "litter": {"cushion": 3, "vase": 1, "candles": 2, "broom": 1},
+      "litter": {"cushion": 3, "candles": 2, "paper_money": 1, "broom": 1},
       "banks": {},
       "bridge": "deck",
       "bridge_posts": "mooring_posts",
       "walls": ["red_palace", "white_plaster"],
       "roofs": ["golden_glaze"],
       "floors": ["red_wood", "dark_wood", "tatami", "small_tiles"],
-      "usual": {"water": {"none": 1}, "road": {"none": 1}, "growth": {"bare": 1}, "cliffs": {"none": 1}, "centre": {"statue": 3, "bell": 1, "altar": 1, "furnace": 1}, "buildings": {"library": 2, "offerings": 3, "dormitory": 2, "alchemy": 1, "shrine_hall": 2, "store": 1}, "building_count": [4, 6], "clutter": ["sacred"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 1}},
+      "usual": {"water": {"none": 1}, "road": {"none": 1}, "growth": {"bare": 1}, "cliffs": {"none": 1}, "centre": {"statue": 3, "bell": 1, "altar": 1, "furnace": 1}, "buildings": {"offerings": 3, "library": 2, "dormitory": 2, "shrine_hall": 2, "alchemy": 1}, "building_count": [4, 6], "clutter": ["sacred"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 1}},
       "indoors": true,
       "settlement": true,
       "court": ["court_slabs", "dark_tiles"],
@@ -537,11 +553,11 @@
       "pillars": "red_pillar",
       "screen": "timber_lattice",
       "rows": {"prop": "cushion"},
-      "along": ["incense_burner", "candle_stand", "golden_statue", "vase"],
+      "along": ["incense_burner", "candle_stand", "golden_statue", "fish_drum"],
       "lamp": "candle_stand",
       "kinds": {
         "temple": {"say": "inside", "about": "the inside of a temple: a pillared nave with statues, cushions and incense, rooms along both sides"},
-        "sutra_hall": {"say": "small temple library", "about": "a sutra library: rows of shelves between pillars, study rooms along both sides", "court": ["jade_floor", "small_tiles"], "trim": ["dark_tiles"], "walls": ["white_plaster", "green_coping"], "rows": {"prop": "bookcase", "scale": 1.35, "rot": 0}, "along": ["sutra_shelf", "writing_desk", "sutra_shelf"], "litter": {"cushion": 4, "candles": 2, "stool": 1}, "usual": {"buildings": {"library": 6, "dormitory": 1, "tea_house": 1}, "centre": {"stone_table": 2, "statue": 1, "array": 2}}},
+        "sutra_hall": {"say": "small temple library", "about": "a sutra library: rows of shelves between pillars, study rooms along both sides", "court": ["jade_floor", "small_tiles"], "trim": ["dark_tiles"], "walls": ["white_plaster", "green_coping"], "rows": {"prop": "bookcase", "scale": 1.35, "rot": 0}, "along": ["sutra_shelf", "lectern", "writing_desk", "book_piles"], "litter": {"cushion": 4, "candles": 2, "stool": 1}, "usual": {"buildings": {"library": 4, "observatory": 2, "dormitory": 1}, "centre": {"star_floor": 3, "stone_table": 1, "array": 1}}},
         "palace_hall": {"say": "throne room", "about": "the throne hall of a palace with golden statues, banners and guards' rooms", "court": ["marble", "patterned_brick"], "trim": ["dark_tiles", "mosaic"], "walls": ["red_palace"], "rows": {"prop": "banner"}, "along": ["bronze_ding", "golden_statue", "armour_stand", "dragon_pillar"], "usual": {"buildings": {"armoury": 2, "library": 1, "treasure": 2, "tea_house": 2, "dormitory": 1}, "centre": {"platform": 2, "statue": 1, "fountain": 1}}},
         "ancestral_hall": {"say": "coffins, tablets", "about": "a dark ancestral hall with coffins, tablets and candles", "court": ["dungeon_slabs", "dark_tiles"], "trim": ["great_blocks"], "walls": ["black_brick", "grey_brick"], "pillars": "pillar", "rows": {"prop": "coffin", "rot": 0}, "along": ["ancestor_tablets", "stele", "candle_stand"], "litter": {"paper_money": 4, "candles": 3, "bones": 1}, "usual": {"buildings": {"burial": 3, "offerings": 3, "bone_pit": 1, "collapsed": 1}, "centre": {"sarcophagus": 3, "altar": 2}, "time": {"night": 3, "dusk": 1}, "clutter": ["graves"]}}
       }
@@ -568,7 +584,7 @@
       "walls": ["castle_wall"],
       "roofs": ["grey_tiles", "black_tiles"],
       "floors": ["dark_wood", "wood_floor"],
-      "usual": {"water": {"none": 3, "river": 1, "stream": 1}, "road": {"road": 1}, "growth": {"some": 1}, "cliffs": {"none": 1}, "centre": {"well": 2, "campfire": 1, "bell": 1}, "buildings": {"dormitory": 2, "armoury": 2, "store": 2, "smithy": 1, "kitchen": 1}, "building_count": [2, 4], "clutter": ["storage", "training", "battle"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 4, "mist": 2, "rain": 1}},
+      "usual": {"water": {"none": 3, "river": 1, "stream": 1}, "road": {"road": 1}, "growth": {"some": 1}, "cliffs": {"none": 1}, "centre": {"well": 2, "campfire": 1, "bell": 1}, "buildings": {"dormitory": 2, "armoury": 2, "store": 2, "smithy": 1, "kitchen": 1, "stall": 1}, "building_count": [2, 4], "clutter": ["storage", "training", "battle", "horses"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 4, "mist": 2, "rain": 1}},
       "court": ["dirt", "gravel"],
       "siege": true,
       "kinds": {
@@ -578,6 +594,7 @@
       }
     },
     "bandit_camp": {
+      "tents": ["tent"],
       "label": "Bandit camp",
       "about": "a camp behind a palisade with tents, a chief's hall, cages and watchtowers",
       "layout": "camp",
@@ -586,41 +603,50 @@
       "path": "path",
       "road": "cobbles",
       "bank": "river_pebbles",
-      "trees": {"pine": 3, "broadleaf": 3, "oak": 2, "fir": 1},
+      "trees": {"birch": 2, "golden_larch": 2, "pine": 2, "broadleaf": 2},
       "tree_gap": 2.4,
       "tree_scale": [0.75, 1.1],
       "growth": 1.3,
-      "under": {"weeds": 3, "fern": 3, "thicket": 2, "tall_grass": 2},
-      "rocks": {"mossy_boulder": 3, "mossy_stone": 4, "stones": 2},
-      "litter": {"branches": 2, "stump": 2, "log_pile": 1, "bones": 1},
+      "under": {"weeds": 4, "tall_grass": 3, "nettles": 1.5, "heath_bush": 1.5},
+      "rocks": {"split_boulder": 1, "boulder_field": 2, "stones": 3},
+      "litter": {"log_pile": 2, "firewood": 2, "stump": 2, "cook_pot": 0.4, "bones": 1, "wine_jars": 0.6, "rope": 0.6},
       "banks": {"reeds": 3, "cattails": 2, "stones": 2, "mossy_stone": 2, "marsh_leaves": 1},
       "bridge": "deck",
       "bridge_posts": "mooring_posts",
       "walls": ["log_wall", "palisade"],
       "roofs": ["thatch", "bark"],
       "floors": ["dark_wood"],
-      "usual": {"water": {"none": 1}, "road": {"path": 1}, "growth": {"some": 2, "thick": 1}, "cliffs": {"none": 1, "some": 2}, "centre": {"campfire": 1}, "buildings": {"great_hall": 2, "store": 2, "treasure": 1, "kitchen": 1}, "building_count": [2, 3], "clutter": ["treasure", "food", "battle"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 4, "mist": 2, "rain": 1}},
+      "usual": {"water": {"none": 1}, "road": {"path": 1}, "growth": {"some": 2, "thick": 1}, "cliffs": {"none": 1, "some": 2}, "centre": {"campfire": 1}, "buildings": {"great_hall": 2, "store": 2, "treasure": 1, "kitchen": 1}, "building_count": [2, 3], "clutter": ["treasure", "food", "prisoners"], "time": {"day": 4, "dawn": 2, "dusk": 2, "night": 1}, "weather": {"clear": 4, "mist": 2, "rain": 1}},
       "court": ["dirt", "dry_mud"],
       "fence": "palisade",
       "cages": true,
       "kinds": {
         "forest_camp": {"say": "bandits", "about": "a bandit camp in the woods behind a palisade: tents, the chief's hall, loot and cages"},
-        "army_camp": {"about": "an army camp in the field behind stakes: tents, banners, training ground and stores", "ground": {"dry_grass": 2, "grass": 1}, "patches": {"dirt": 3, "trampled_mud": 2, "grass": 2}, "trees": {"broadleaf": 1, "young_tree": 2}, "growth": 0.5, "cages": false, "usual": {"clutter": ["training", "food", "battle"], "buildings": {"armoury": 2, "store": 2, "kitchen": 1}}},
-        "nomad_camp": {"say": "steppe", "about": "a nomad camp on the dry steppe with tents, wagons and herds' pens", "ground": {"dry_grass": 2, "sand": 1}, "patches": {"dry_grass": 3, "coarse_sand": 3}, "court": ["dirt", "coarse_sand"], "trees": {"quiver_tree": 1, "pale_dead_tree": 1}, "under": {"tall_grass": 3, "succulents": 1}, "rocks": {"sand_boulder": 2, "desert_stones": 3}, "growth": 0.3, "fence": "palisade", "cages": false, "litter": {"desert_stones": 2, "tumbleweed": 2, "hay_bale": 2}, "usual": {"clutter": ["farm", "market", "food"], "buildings": {"store": 1}}},
+        "army_camp": {"about": "an army camp in the field behind stakes: tents, banners, training ground and stores", "ground": {"dry_grass": 2, "grass": 1}, "patches": {"dirt": 3, "trampled_mud": 2, "grass": 2}, "trees": {"broadleaf": 1, "young_tree": 2}, "growth": 0.5, "cages": false, "usual": {"clutter": ["training", "food", "horses"], "buildings": {"armoury": 2, "store": 2, "kitchen": 1}}, "tents": ["tent", "tent", "command_tent"]},
+        "nomad_camp": {"say": "steppe", "about": "a nomad camp on the dry steppe with tents, wagons and herds' pens", "ground": {"dry_grass": 2, "sand": 1}, "patches": {"dry_grass": 3, "coarse_sand": 3}, "court": ["dirt", "coarse_sand"], "trees": {"acacia": 2, "quiver_tree": 1, "pale_dead_tree": 1}, "under": {"tall_grass": 3, "succulents": 1}, "rocks": {"sand_boulder": 2, "desert_stones": 3}, "growth": 0.3, "fence": "palisade", "cages": false, "litter": {"desert_stones": 2, "tumbleweed": 2, "hay_bale": 2}, "usual": {"clutter": ["nomads", "horses", "food"], "buildings": {"store": 1}}, "tents": ["yurt"]},
         "cliff_camp": {"say": "robbers' nest", "about": "a robbers' nest at the foot of a cliff: palisade, tents, loot and a watch fire", "against": "cliff", "ground": {"path": 1, "dirt": 1}, "patches": {"gravel": 2, "dry_grass": 2, "dirt": 1}, "trees": {"pine": 2, "windswept": 2, "tall_pine": 1}, "growth": 0.7, "usual": {"cliffs": {"some": 1}}},
         "ruin_camp": {"about": "a camp in the ruins of an old temple: broken walls, fallen columns, tents around a well", "court": ["mossy_brick", "flagstones"], "fence": "ruined_brick", "broken": 0.4, "walls": ["mossy_wall", "ruined_brick"], "ruined": 0.6, "rocks": {"rubble": 3, "fallen_column": 2, "mossy_boulder": 1}, "litter": {"rubble": 2, "stones": 2, "fallen_column": 1}, "cages": false, "usual": {"centre": {"well": 3, "statue": 1}, "clutter": ["graves", "treasure", "food"], "growth": {"thick": 1}}}
       }
     },
     "town_quarter": {
+      "usual": {"buildings": {"home": 5, "weaver": 1, "library": 1, "tea_house": 1, "bath": 1, "apothecary": 1, "kitchen": 1}, "clutter": ["garden", "wares", "storage"], "centre": {"koi_pool": 2, "well": 2, "notice": 2, "scholar_stone": 1, "wish_tree": 2}},
+      "litter": {"washtub": 1.5, "firewood": 2, "bucket": 1, "broom": 1, "pots": 1, "puddle": 1, "spinning_wheel": 0.4, "basket": 1},
+      "under": {"hydrangea": 2, "weeds": 4, "camellia": 1.5, "tall_grass": 1},
+      "trees": {"willow": 2, "fruit_tree": 2, "wisteria_tree": 2, "camphor": 1},
+      "hedge": "topiary",
       "like": "market_street",
       "label": "Town quarter",
       "about": "streets of an old town",
       "kinds": {
-        "smithy_street": {"about": "a street of smiths: open forges, anvils, racks of blades, coal and iron ore", "ground": {"gravel": 2, "dirt": 2}, "patches": {"ash_field": 2, "dry_mud": 2, "gravel": 1}, "walls": ["grey_brick", "black_brick"], "roofs": ["black_tiles", "grey_tiles"], "litter": {"iron_ore": 3, "firewood": 3, "crate": 2, "great_hammer": 1, "broken_wheel": 0.5, "weapon_rack": 1}, "usual": {"buildings": {"smithy": 6, "armoury": 2, "store": 2}, "clutter": ["smithy", "smithy", "storage"], "centre": {"furnace": 3, "well": 1}, "time": {"dusk": 3, "night": 2, "day": 1}, "water": {"none": 1}}},
+        "smithy_street": {"about": "a street of smiths: open forges, anvils, racks of blades, coal and iron ore", "ground": {"gravel": 2, "dirt": 2}, "patches": {"ash_field": 2, "dry_mud": 2, "gravel": 1}, "walls": ["grey_brick", "black_brick"], "roofs": ["black_tiles", "grey_tiles"], "litter": {"iron_ore": 3, "firewood": 3, "crate": 2, "great_hammer": 1, "broken_wheel": 0.5, "weapon_rack": 1}, "usual": {"buildings": {"smithy": 6, "armoury": 2, "store": 2}, "clutter": ["smithy", "smithy", "mining"], "centre": {"furnace": 3, "well": 1}, "time": {"dusk": 3, "night": 2, "day": 1}, "water": {"none": 1}}},
         "ghost_city": {"about": "a dead city in the mist: roofless houses, cracked streets, webs and white lanterns", "ground": {"dry_mud": 2, "graveyard_soil": 1}, "patches": {"rubble_field": 3, "moss": 2, "dry_grass": 2}, "path": "mossy_brick", "road": "cobbles", "walls": ["grey_brick", "ruined_brick"], "roofs": ["mossy_tiles", "black_tiles"], "trees": {"dead_tree": 3, "pale_dead_tree": 2}, "growth": 0.7, "under": {"nettles": 2, "weeds": 3, "creeper": 3}, "litter": {"rubble": 3, "broken_table": 2, "bones": 2, "paper_money": 3, "broken_wheel": 1, "skeleton": 0.6, "broken_chair": 1}, "rocks": {"rubble": 3, "stones": 2}, "lamp": "white_lantern_post", "ruined": 0.8, "usual": {"clutter": ["graves", "spiders", "battle"], "centre": {"well": 2, "statue": 2, "bell": 1, "altar": 1}, "time": {"night": 3, "dusk": 2}, "weather": {"mist": 1}, "growth": {"some": 1}}}
       }
     },
     "water_town": {
+      "litter": {"crab_traps": 2, "rope": 2, "fish_basket": 2, "bucket": 1, "puddle": 1, "basket": 1},
+      "under": {"hydrangea": 3, "marsh_leaves": 2, "weeds": 2},
+      "trees": {"willow": 5, "peach_tree": 1, "golden_bamboo": 1},
+      "hedge": "fence_long",
       "like": "market_street",
       "label": "Canals and quays",
       "about": "straight canals between stone quays",
@@ -634,14 +660,19 @@
       "afloat": {"sampan": 4, "bamboo_pole_raft": 2, "log_raft": 1, "lily_pads": 2},
       "quay": ["mooring_posts", "lantern_post", "crate_stack", "barrel", "fish_basket"],
       "banks": {},
-      "usual": {"water": {"none": 1}, "building_count": [5, 8]},
+      "usual": {"water": {"none": 1}, "building_count": [5, 8], "buildings": {"home": 3, "store": 3, "tea_house": 2, "shop": 2, "kitchen": 1}, "clutter": ["harbour", "fishing", "market"], "centre": {"arch": 2, "none": 2, "notice": 1, "wish_tree": 1}},
       "kinds": {
-        "canal_market": {"about": "a market on canals: stalls and tea houses on the quays, boats and arched bridges between them", "ground": {"harbour_cobbles": 2, "flagstones": 1}, "patches": {}, "lamp": "lantern_post", "quay": ["lantern_post", "mooring_posts", "fruit_stall", "cloth_stall", "lantern_post", "fish_stall"], "usual": {"buildings": {"tea_house": 3, "shop": 4, "kitchen": 2, "home": 1}, "clutter": ["market", "food", "market"], "centre": {"none": 2, "arch": 1, "great_tree": 1}, "time": {"night": 3, "dusk": 2, "day": 1}, "growth": {"bare": 1}}},
+        "canal_market": {"about": "a market on canals: stalls and tea houses on the quays, boats and arched bridges between them", "ground": {"harbour_cobbles": 2, "flagstones": 1}, "patches": {}, "lamp": "lantern_post", "quay": ["lantern_post", "mooring_posts", "fruit_stall", "cloth_stall", "lantern_post", "fish_stall"], "usual": {"buildings": {"tea_house": 3, "shop": 4, "kitchen": 2, "home": 1}, "clutter": ["market", "wares", "food"], "centre": {"none": 2, "arch": 1, "great_tree": 1}, "time": {"night": 3, "dusk": 2, "day": 1}, "growth": {"bare": 1}}},
         "mill_village": {"say": "dam, water wheels", "about": "a miller's hamlet at a dam: a straight mill race with turning wheels, grain fields and stores", "canals": {"across": [1, 1, 2], "along": [0, 1, 1], "wide": 3.4, "bridge": "arched_bridge", "beside": ["water_wheel", "water_wheel"]}, "ground": {"grass": 1}, "patches": {"meadow": 3, "dirt": 2}, "path": "path", "road": "gravel", "bank": "wet_stones", "deep": "stream", "afloat": {"lily_pads": 1}, "quay": ["mossy_stone", "sacks", "willow", "log_pile"], "banks": {"reeds": 3, "cattails": 2, "stones": 2}, "walls": ["wall_stone", "timber_lattice"], "roofs": ["thatch", "reed_thatch"], "trees": {"willow": 3}, "growth": 0.7, "fields": ["grain"], "usual": {"buildings": {"store": 3, "home": 3, "kitchen": 1}, "building_count": [3, 5], "clutter": ["farm", "storage"], "centre": {"none": 2, "well": 1}, "growth": {"some": 1}, "time": {"day": 4, "dawn": 2, "dusk": 1}}},
-        "river_ferry": {"say": "landing, boats", "about": "a landing on a wide river: rafts and boats, and two bridges of planks laid over a row of boats", "canals": {"across": [1, 1, 1], "along": [0, 0, 0], "wide": 9, "bridge": "boats"}, "ground": {"grass": 2, "dirt": 1}, "patches": {"dirt": 3, "sand": 2, "dry_mud": 1}, "path": "wet_sand", "road": "path", "bank": "wet_stones", "trees": {"willow": 4, "broadleaf": 1}, "growth": 0.9, "under": {"tall_grass": 3, "weeds": 3}, "afloat": {"long_boat": 2, "log_raft": 2, "sampan": 2, "bamboo_pole_raft": 1}, "quay": ["mooring_posts", "crate_stack", "fish_rack", "barrel_stack"], "banks": {"reeds": 4, "driftwood": 2, "stones": 2}, "walls": ["log_wall", "timber_lattice"], "roofs": ["thatch"], "usual": {"buildings": {"store": 2, "home": 2, "tea_house": 1}, "building_count": [2, 4], "clutter": ["fishing", "storage", "camp"], "centre": {"none": 1}, "growth": {"some": 1}, "time": {"dawn": 2, "day": 3, "dusk": 2}, "weather": {"clear": 3, "mist": 3, "rain": 1}}}
+        "river_ferry": {"say": "landing, boats", "about": "a landing on a wide river: rafts and boats, and two bridges of planks laid over a row of boats", "canals": {"across": [1, 1, 1], "along": [0, 0, 0], "wide": 9, "bridge": "boats"}, "ground": {"grass": 2, "dirt": 1}, "patches": {"dirt": 3, "sand": 2, "dry_mud": 1}, "path": "wet_sand", "road": "path", "bank": "wet_stones", "trees": {"willow": 4, "broadleaf": 1}, "growth": 0.9, "under": {"tall_grass": 3, "weeds": 3}, "afloat": {"long_boat": 2, "log_raft": 2, "sampan": 2, "bamboo_pole_raft": 1}, "quay": ["mooring_posts", "crate_stack", "fish_rack", "barrel_stack"], "banks": {"reeds": 4, "driftwood": 2, "stones": 2}, "walls": ["log_wall", "timber_lattice"], "roofs": ["thatch"], "usual": {"buildings": {"store": 2, "home": 2, "tea_house": 1}, "building_count": [2, 4], "clutter": ["harbour", "fishing", "camp"], "centre": {"none": 1}, "growth": {"some": 1}, "time": {"dawn": 2, "day": 3, "dusk": 2}, "weather": {"clear": 3, "mist": 3, "rain": 1}}}
       }
     },
     "cliff_walks": {
+      "litter": {"pebbles": 3, "branches": 1, "bird_cages": 0.2, "stones": 2},
+      "under": {"azalea": 2.5, "periwinkle": 2, "weeds": 2, "tall_grass": 2},
+      "rocks": {"shale_plates": 4, "karst_pillar": 1.5, "stones": 3, "pale_boulder": 1},
+      "trees": {"juniper": 4, "windswept": 3, "golden_larch": 1.5},
+      "banks": {},
       "like": "gorge",
       "label": "Walkways over a drop",
       "about": "footholds over a deep drop, joined by hanging walkways",
@@ -651,12 +682,13 @@
       "land": ["alpine_grass", "path", "gravel"],
       "foot": "scree",
       "bridge": "dark_wood",
-      "ledges": {"cliff": false},
+      "ledges": {"cliff": false, "decks": 0},
       "along": {"barrel": 1, "crate": 1, "stone_lantern": 2},
       "usual": {"water": {"none": 1}, "road": {"none": 1}, "building_count": [1, 2], "weather": {"mist": 3, "clear": 3}},
       "kinds": {
         "rope_gorge": {"say": "rope bridges over a drop", "about": "a deep ravine with pinnacles of rock in it, crossed on swaying rope bridges", "usual": {"centre": {"none": 2, "cairn": 2, "campfire": 1}, "clutter": ["camp", "mining", "battle"]}},
-        "cliff_temple": {"say": "hanging walkways", "about": "a temple hung on a cliff: platforms on beams, shrines and halls, plank walkways over the depth", "ledges": {"cliff": true}, "land": ["flagstones", "alpine_grass"], "walls": ["red_palace", "white_plaster"], "roofs": ["green_glaze", "grey_tiles"], "floors": ["red_wood", "dark_wood"], "bridge": "deck", "trees": {"windswept": 3, "tall_pine": 3, "pine": 2}, "along": {"stone_lantern": 2, "incense_burner": 2, "prayer_wheel": 1, "bell": 1}, "usual": {"buildings": {"shrine_hall": 4, "library": 1, "dormitory": 2}, "building_count": [2, 4], "centre": {"bell": 2, "shrine": 2, "statue": 1}, "clutter": ["sacred"], "growth": {"some": 1}}}
+        "cliff_temple": {"say": "hanging walkways", "about": "a temple hung on a cliff: platforms on beams, shrines and halls, plank walkways over the depth", "ledges": {"cliff": true, "decks": 0.5}, "land": ["flagstones", "alpine_grass"], "walls": ["red_palace", "white_plaster"], "roofs": ["green_glaze", "grey_tiles"], "floors": ["red_wood", "dark_wood"], "bridge": "deck", "trees": {"juniper": 3, "windswept": 2, "tall_pine": 2}, "along": {"stone_lantern": 2, "incense_burner": 2, "prayer_wheel": 1, "bell": 1}, "usual": {"buildings": {"shrine_hall": 4, "library": 1, "dormitory": 2}, "building_count": [2, 4], "centre": {"bell": 2, "shrine": 2, "statue": 1}, "clutter": ["sacred"], "growth": {"some": 1}}},
+        "stilt_houses": {"say": "on a lake, over water", "about": "houses on stilts over a lake, joined by swaying walkways, with nets and boats", "ledges": {"cliff": false, "decks": 1}, "banks": {"reeds": 4, "stones": 2, "pebbles": 2}, "below": {"deep_water": 1}, "drop": false, "land": ["grass", "moss"], "foot": "wet_sand", "patches": {"moss": 2, "dirt": 1}, "trees": {"willow": 3, "mangrove": 1}, "under": {"reeds": 4, "marsh_leaves": 3, "tall_grass": 2}, "rocks": {"mossy_stone": 3, "mossy_boulder": 2}, "litter": {"driftwood": 2, "fish_basket": 1, "rope": 1}, "walls": ["timber_lattice", "log_wall"], "roofs": ["thatch", "reed_thatch"], "along": {"fish_basket": 2, "mooring_posts": 2, "crab_traps": 1, "barrel": 1, "bonsai": 1}, "afloat": {"sampan": 2, "lily_pads": 3, "lotus": 2}, "lamp": "lantern_post", "usual": {"buildings": {"home": 4, "tea_house": 2, "store": 1}, "building_count": [2, 4], "centre": {"none": 2, "notice": 1, "campfire": 1}, "clutter": ["fishing", "harbour", "food"], "weather": {"mist": 2, "clear": 2, "rain": 2}}}
       }
     },
     "terraces": {
@@ -667,16 +699,19 @@
       "edge": ["wall_stone"],
       "foot": "dirt",
       "path": "path",
-      "trees": {"mulberry": 2, "young_tree": 2, "tall_pine": 1, "golden_bamboo": 1},
+      "trees": {"mulberry": 2, "persimmon": 2, "tall_pine": 1, "golden_bamboo": 1},
       "growth": 0.5,
       "fields": [],
       "usual": {"water": {"none": 1}, "road": {"none": 1}, "building_count": [1, 3], "centre": {"none": 1}, "buildings": {"home": 3, "store": 2, "tea_house": 1}},
       "kinds": {
         "rice_terraces": {"about": "flooded rice terraces, one above the other, with dykes, steps and a few farm houses", "cover": {"tall": ["bamboo", "golden_bamboo"], "low": ["mossy_boulder", "hay_bales"]}, "ground": {"grass": 1}, "patches": {"meadow": 2, "moss": 1}, "tiers": {"shape": "slope", "beds": {"rim": "mud", "floor": "stream", "wet": true, "plants": {"rice_rows": 1}, "step": [2, 1.75], "scale": 1, "full": 0.8}}, "usual": {"weather": {"mist": 3, "clear": 3, "rain": 1}, "time": {"dawn": 3, "day": 3, "dusk": 1}, "clutter": ["farm", "storage"]}},
-        "tea_hills": {"say": "plantation", "about": "a tea plantation: rows of clipped bushes on terraces, drying sheds and a tea house", "ground": {"grass": 3, "red_earth": 1}, "patches": {"red_earth": 2, "grass": 4, "meadow": 2}, "tiers": {"shape": "slope", "beds": {"rim": "dirt", "floor": "furrows", "plants": {"tea_rows": 1}, "step": [2, 1.25], "scale": 1}}, "trees": {"golden_bamboo": 1, "camphor": 1, "young_tree": 2, "tall_pine": 1}, "usual": {"buildings": {"tea_house": 3, "store": 2}, "clutter": ["herbs", "food"]}}
+        "tea_hills": {"say": "plantation", "about": "a tea plantation: rows of clipped bushes on terraces, drying sheds and a tea house", "ground": {"grass": 3, "red_earth": 1}, "patches": {"red_earth": 2, "grass": 4, "meadow": 2}, "tiers": {"shape": "slope", "beds": {"rim": "dirt", "floor": "furrows", "plants": {"tea_rows": 1}, "step": [2, 1.25], "scale": 1}}, "trees": {"golden_bamboo": 1, "camphor": 1, "young_tree": 2, "tall_pine": 1}, "usual": {"buildings": {"tea_house": 3, "store": 2}, "clutter": ["herbs", "farm"]}}
       }
     },
     "heights": {
+      "under": {"heath_bush": 3, "sorrel": 2, "tall_grass": 2, "white_flowers": 2},
+      "rocks": {"split_boulder": 2, "crag": 3, "boulder_field": 2, "mossy_stone": 2, "stones": 3},
+      "trees": {"golden_larch": 2, "birch": 1.5, "tall_pine": 2, "dragon_tree": 0.5},
       "like": "gorge",
       "label": "Pits and peaks",
       "about": "steps of rock that lead down into a pit or up to a peak",
@@ -685,9 +720,10 @@
       "foot": "scree",
       "usual": {"water": {"none": 1}, "road": {"none": 1}, "building_count": [0, 1], "cliffs": {"some": 1}},
       "kinds": {
-        "quarry": {"about": "a stone quarry cut down in steps, with blocks, cranes and carts", "ground": {"gravel": 2, "path": 1}, "patches": {"gravel": 3, "scree": 2, "pale_rock": 2}, "cover": {"tall": ["wall_block"], "low": ["stone_blocks", "low_wall"]}, "tiers": {"shape": "ring", "bow": 0.55, "open": 0.45, "wide": 1.18, "levels": ["pale_rock", "gravel", "pale_rock"], "on": {"stone_blocks": 6, "wall_block": 2, "rubble": 2, "mine_cart": 1, "harbour_crane": 0.7, "wheelbarrow": 1}}, "usual": {"centre": {"none": 2, "well": 1}, "clutter": ["mining", "storage", "camp"], "buildings": {"store": 2, "home": 1, "smithy": 1}, "weather": {"clear": 4, "rain": 1, "mist": 1}, "growth": {"bare": 1}}},
+        "quarry": {"about": "a stone quarry cut down in steps, with blocks, cranes and carts", "ground": {"gravel": 2, "path": 1}, "patches": {"gravel": 3, "scree": 2, "pale_rock": 2}, "cover": {"tall": ["wall_block"], "low": ["stone_blocks", "low_wall"]}, "tiers": {"shape": "ring", "bow": 0.55, "open": 0.45, "wide": 1.18, "levels": ["pale_rock", "gravel", "pale_rock"], "on": {"stone_blocks": 6, "wall_block": 2, "rubble": 2, "mine_cart": 1, "harbour_crane": 0.7, "wheelbarrow": 1}}, "usual": {"centre": {"pit_head": 3, "none": 1}, "clutter": ["mining", "smithy", "storage"], "buildings": {"store": 2, "home": 1, "smithy": 1}, "weather": {"clear": 4, "rain": 1, "mist": 1}, "growth": {"bare": 1}}},
         "lightning_peak": {"say": "storm, black rock", "about": "a storm peak of black rock: steps up to iron spires that call the lightning, charred trees", "ground": {"dark_rock": 2, "rock": 1}, "patches": {"burned": 3, "scree": 2, "dark_rock": 2}, "foot": "ash_field", "tiers": {"shape": "ring", "bow": 0.95, "post": "thunder_spire", "posts": 6, "levels": ["rock", "volcanic_tiles", "dark_tiles"], "on": {"thunder_spire": 4, "charred_tree": 2, "obsidian_spikes": 1, "dark_boulders": 2}}, "trees": {"charred_tree": 4, "dead_tree": 2, "windswept": 1}, "under": {"heath_bush": 1, "weeds": 1}, "rocks": {"dark_boulders": 4, "obsidian_spikes": 1, "stones": 3}, "lamp": "blue_spirit_lamp", "usual": {"centre": {"array": 3, "platform": 2, "stele": 1}, "clutter": ["sacred"], "buildings": {}, "building_count": [0, 0], "weather": {"rain": 3, "mist": 1}, "time": {"night": 3, "dusk": 2}, "growth": {"some": 1}}},
-        "mausoleum": {"say": "clan burial mound", "about": "the burial mound of a clan: marble steps up to a sarcophagus, guardian statues, cypresses", "ground": {"grass": 2, "moss": 1}, "patches": {"moss": 3, "leaf_litter": 2}, "foot": "dark_tiles", "cover": {"tall": ["horse_statue"], "low": ["turtle_statue", "low_wall"]}, "edge": ["jade_marble", "wall_stone"], "tiers": {"shape": "ring", "bow": 0.35, "post": "cypress", "posts": 12, "levels": ["court_slabs", "marble", "jade_floor"], "steps": "marble_steps", "on": {"statue": 2, "horse_statue": 2, "turtle_stele": 2, "stele": 2, "incense_burner": 2, "stone_lantern": 3}, "per": 0.08}, "trees": {"cypress": 5, "cedar": 2, "white_plum": 1}, "under": {"weeds": 2, "white_flowers": 3, "broad_bush": 2}, "rocks": {"mossy_stone": 2}, "litter": {"paper_money": 3, "petals": 2, "candles": 1}, "usual": {"centre": {"sarcophagus": 5, "altar": 1}, "clutter": ["graves", "sacred"], "buildings": {"offerings": 1, "shrine_hall": 1}, "cliffs": {"none": 1}, "weather": {"mist": 3, "clear": 3}, "growth": {"some": 1}, "time": {"dusk": 2, "day": 2, "night": 2}}}
+        "mausoleum": {"say": "clan burial mound", "about": "the burial mound of a clan: marble steps up to a sarcophagus, guardian statues, cypresses", "ground": {"grass": 2, "moss": 1}, "patches": {"moss": 3, "leaf_litter": 2}, "foot": "dark_tiles", "cover": {"tall": ["horse_statue"], "low": ["turtle_statue", "low_wall"]}, "edge": ["jade_marble", "wall_stone"], "tiers": {"shape": "ring", "bow": 0.35, "post": "cypress", "posts": 12, "levels": ["court_slabs", "marble", "jade_floor"], "steps": "marble_steps", "on": {"statue": 2, "horse_statue": 2, "turtle_stele": 2, "stele": 2, "incense_burner": 2, "stone_lantern": 3}, "per": 0.08}, "trees": {"cypress": 5, "cedar": 2, "white_plum": 1}, "under": {"weeds": 2, "white_flowers": 3, "broad_bush": 2}, "rocks": {"mossy_stone": 2}, "litter": {"paper_money": 3, "petals": 2, "candles": 1}, "usual": {"centre": {"sarcophagus": 5, "altar": 1}, "clutter": ["graves", "sacred"], "buildings": {"offerings": 1, "shrine_hall": 1}, "cliffs": {"none": 1}, "weather": {"mist": 3, "clear": 3}, "growth": {"some": 1}, "time": {"dusk": 2, "day": 2, "night": 2}}},
+        "frozen_falls": {"say": "ice, a waterfall in winter", "about": "a waterfall frozen in steps: shelves of ice one above the other, pillars and spikes of ice, snowed-in firs", "ground": {"drifted_snow": 1}, "patches": {"snow": 4, "ice": 2}, "edge": ["ice_wall"], "foot": "ice", "path": "snow", "road": "snow", "tiers": {"shape": "slope", "beds": {"rim": "thin_snow", "floor": "ice", "plants": {"ice_spikes": 4, "ice_block": 2, "snowy_boulder": 2, "ice_pillar": 1}, "step": [3.2, 2], "scale": 0.8, "full": 0.4}}, "cover": {"tall": ["ice_pillar"], "low": ["ice_block", "snowy_boulder"]}, "trees": {"snowy_fir": 4, "snowy_cedar": 2, "snowy_bare_tree": 2}, "under": {"snowy_bush": 3, "snow_mound": 0.5}, "rocks": {"ice_pillar": 2, "ice_spikes": 2, "snowy_boulder": 3, "snowy_boulders": 2}, "litter": {"snowy_trunk": 1, "pebbles": 2, "branches": 1}, "rock": "ice_wall", "bank": "thin_snow", "usual": {"centre": {"none": 2, "cairn": 1, "statue": 1}, "clutter": ["camp", "ice_fishing"], "buildings": {"shrine_hall": 1}, "weather": {"snow": 3, "clear": 2}, "growth": {"some": 1}}}
       }
     },
     "arena": {
@@ -708,6 +744,7 @@
       "usual": {"water": {"none": 1}, "cliffs": {"none": 1}, "road": {"none": 1}, "growth": {"bare": 1}, "centre": {"platform": 3, "none": 2, "statue": 1}, "clutter": ["training", "battle"], "buildings": {}, "building_count": [0, 0], "time": {"day": 4, "dusk": 2, "night": 2}}
     },
     "playhouse": {
+      "usual": {"buildings": {"wardrobe": 3, "store": 1, "dormitory": 1}, "clutter": ["stage_gear"]},
       "like": "temple_hall",
       "label": "Stage and seats",
       "about": "a hall with a stage, seats in rows and boxes along the back",
@@ -719,16 +756,16 @@
       "edge": ["ship_rail"],
       "walls": ["red_palace", "white_plaster"],
       "floors": ["red_wood", "tatami"],
-      "stage_things": ["war_drum", "gong"],
+      "stage_things": ["war_drum", "gong", "costume_rack"],
       "box": "booth",
       "seats": {"prop": "round_table", "step": [3.2, 2.9], "stool": "round_stool"},
       "along": ["vase", "folding_screen", "bonsai"],
       "lamp": "wooden_lantern",
       "litter": {"cushion": 2, "petals": 2, "vase": 1},
       "kinds": {
-        "theatre": {"about": "a theatre: a stage with red curtains and drums, tables for the guests, boxes behind screens", "usual": {"buildings": {"store": 2, "dormitory": 1, "armoury": 1}, "building_count": [2, 2], "centre": {"none": 1}, "clutter": ["food"], "time": {"night": 3, "dusk": 2}}},
+        "theatre": {"about": "a theatre: a stage with red curtains and drums, tables for the guests, boxes behind screens", "usual": {"buildings": {"wardrobe": 3, "dormitory": 1}, "building_count": [2, 2], "centre": {"none": 1}, "clutter": ["stage_gear", "food"], "time": {"night": 3, "dusk": 2}}},
         "auction_house": {"about": "an auction house: treasures on a raised floor, rows of benches, private boxes", "court": ["marble", "patterned_brick"], "trim": ["dark_tiles"], "boards": "red_wood", "walls": ["red_palace", "jade_marble"], "stage_things": ["golden_statue", "chest", "bronze_ding"], "seats": {"prop": "bench", "step": [1.5, 1.5], "scale": 1.2}, "along": ["armour_stand", "vase", "dragon_pillar"], "lamp": "candle_stand", "usual": {"buildings": {"treasure": 3, "store": 1}, "building_count": [2, 2], "centre": {"none": 2, "crystal": 1, "furnace": 1}, "clutter": ["treasure"], "time": {"night": 2, "day": 2}}},
-        "village_stage": {"say": "open-air opera", "about": "an open-air opera stage on a village square with benches, lanterns and food stalls", "indoors": false, "ground": {"village_cobbles": 1}, "court": ["village_cobbles", "flagstones"], "trees": {"ginkgo": 2, "cherry": 2}, "growth": 0.4, "under": {"weeds": 1}, "walls": ["timber_lattice"], "roofs": ["grey_tiles"], "seats": {"prop": "bench", "step": [1.8, 1.6], "scale": 1.3}, "along": ["lantern_post", "barrel"], "lamp": "lantern_post", "usual": {"buildings": {"store": 2}, "building_count": [2, 2], "centre": {"none": 1}, "clutter": ["food", "market"], "time": {"night": 3, "dusk": 2}, "weather": {"clear": 1}}}
+        "village_stage": {"say": "open-air opera", "about": "an open-air opera stage on a village square with benches, lanterns and food stalls", "indoors": false, "ground": {"village_cobbles": 1}, "court": ["village_cobbles", "flagstones"], "trees": {"ginkgo": 2, "cherry": 2}, "growth": 0.4, "under": {"weeds": 1}, "walls": ["timber_lattice"], "roofs": ["grey_tiles"], "seats": {"prop": "bench_rows", "step": [2.6, 2.2], "scale": 1.1}, "along": ["lantern_post", "barrel"], "lamp": "lantern_post", "usual": {"buildings": {"wardrobe": 1}, "building_count": [2, 2], "centre": {"none": 1}, "clutter": ["stage_gear", "food", "market"], "time": {"night": 3, "dusk": 2}, "weather": {"clear": 1}}}
       }
     },
     "great_room": {
@@ -736,21 +773,23 @@
       "label": "Great rooms",
       "about": "one great room with the same things in long blocks and ways between them",
       "layout": "aisles",
-      "litter": {"basket": 1, "broom": 1},
+      "litter": {"basket": 1, "broom": 1, "crate": 1, "barrel": 1},
       "lamp": "candle_stand",
       "pillars": "pillar",
       "usual": {"centre": {"none": 1}, "buildings": {}, "building_count": [0, 0]},
       "kinds": {
-        "great_library": {"say": "long rows of shelves", "about": "a great library: long rows of high shelves with narrow ways between them, desks and candles", "court": ["dark_wood", "wood_floor"], "trim": ["dark_tiles"], "floors": ["carpet"], "walls": ["timber_lattice", "white_plaster"], "aisles": {"what": "rows", "things": ["bookcase", "sutra_shelf"], "block": [7, 2], "scale": 1.5}, "along": ["bookcase", "writing_desk", "sutra_shelf"], "litter": {"cushion": 3, "candles": 2, "stool": 1}, "usual": {"centre": {"stone_table": 2, "array": 1, "statue": 1}, "clutter": ["sacred"]}},
-        "warehouse": {"about": "a warehouse full of crates, barrels and sacks in high rows", "court": ["wood_floor", "dirt"], "trim": ["dark_wood"], "floors": ["dark_wood"], "walls": ["log_wall", "grey_brick"], "aisles": {"what": "rows", "things": ["crate_stack", "barrel_stack", "crate_stack", "sacks"], "block": [6, 3], "scale": 1.2, "full": 0.85}, "along": ["crate", "barrel", "crate_stack", "rope", "sacks"], "lamp": "standing_torch", "litter": {"crate": 2, "rope": 2, "basket": 2, "broken_crate": 1}, "usual": {"clutter": ["storage", "market"], "centre": {"none": 1}, "time": {"night": 3, "day": 1}}},
-        "bath_house": {"say": "hot springs", "about": "a bath house with warm pools between tiled ways, screens, vats and couches", "court": ["small_tiles", "marble"], "trim": ["mosaic", "jade_floor"], "bank": "mosaic", "floors": ["bamboo_slats"], "walls": ["jade_marble", "white_plaster"], "aisles": {"what": "basin", "liquid": "warm_water", "block": [6, 4], "gap": 3, "things": ["folding_screen", "lotus_vat", "potted_plant", "stone_bench"], "afloat": {"lotus": 2, "petals": 4}}, "along": ["day_bed", "water_vat", "folding_screen", "bench", "washtub"], "lamp": "wooden_lantern", "litter": {"bucket": 2, "washtub": 1, "petals": 2, "pillows": 1}, "usual": {"centre": {"fountain": 2, "none": 1}, "clutter": ["herbs"], "time": {"night": 2, "day": 2}}},
-        "prison": {"about": "a prison: rows of barred cells along dark ways, chains, a torture rack and guards' tables", "court": ["dungeon_slabs"], "trim": ["dungeon_brick"], "floors": ["dungeon_brick", "dirt"], "walls": ["black_brick"], "aisles": {"what": "cells", "fence": "iron_bars", "sides": "black_brick", "block": [5, 4], "gap": 3, "room": "cell", "open": 0.45}, "along": ["standing_torch", "stocks", "chains", "bench", "torture_rack"], "lamp": "standing_torch", "litter": {"bones": 2, "chains": 2, "bucket": 1}, "usual": {"centre": {"none": 2, "well": 1}, "buildings": {"cell": 6, "traps": 1}, "building_count": [4, 5], "clutter": ["beasts"], "time": {"underground": 1}}, "dark": true},
-        "beast_stable": {"say": "spirit beasts", "about": "a stable for spirit beasts: stalls of beams with hay and troughs, cages, saddles", "court": ["dirt", "dry_mud"], "trim": ["dirt"], "floors": ["dry_grass"], "walls": ["log_wall"], "pillars": "red_pillar", "cover": {"tall": ["covered_wagon"], "low": ["hay_bales", "barrel_stack"]}, "aisles": {"what": "cells", "fence": "ship_rail", "sides": "timber_lattice", "ft": 4, "block": [5, 4], "gap": 2.8, "room": "stall", "open": 1}, "along": ["hay_bales", "water_trough", "hay_bale", "hitching_rail", "barrel"], "lamp": "standing_torch", "litter": {"hay_bale": 3, "bucket": 2, "basket": 1, "bones": 1}, "usual": {"centre": {"none": 2, "well": 1}, "clutter": ["farm", "beasts"], "time": {"day": 3, "dusk": 1}}},
+        "great_library": {"say": "long rows of shelves", "about": "a great library: long rows of high shelves with narrow ways between them, desks and candles", "court": ["dark_wood", "wood_floor"], "trim": ["dark_tiles"], "floors": ["carpet"], "walls": ["timber_lattice", "white_plaster"], "aisles": {"what": "rows", "things": ["bookcase", "sutra_shelf"], "block": [7, 2], "scale": 1.5}, "along": ["bookcase", "lectern", "writing_desk", "book_piles"], "litter": {"cushion": 3, "book_piles": 1.5, "candles": 2, "stool": 1}, "usual": {"centre": {"star_floor": 3, "stone_table": 1}, "clutter": ["sacred"]}},
+        "warehouse": {"about": "a warehouse full of crates, barrels and sacks in high rows", "court": ["wood_floor", "dirt"], "trim": ["dark_wood"], "floors": ["dark_wood"], "walls": ["log_wall", "grey_brick"], "aisles": {"what": "rows", "things": ["crate_stack", "barrel_stack", "cargo_bales", "sacks"], "block": [6, 3], "scale": 1.2, "full": 0.85}, "along": ["crate", "barrel", "crate_stack", "rope", "sacks"], "lamp": "standing_torch", "litter": {"crate": 2, "rope": 2, "basket": 2, "broken_crate": 1}, "usual": {"clutter": ["storage", "harbour"], "centre": {"none": 1}, "time": {"night": 3, "day": 1}}},
+        "bath_house": {"say": "hot springs", "about": "a bath house with warm pools between tiled ways, screens, vats and couches", "court": ["small_tiles", "marble"], "trim": ["mosaic", "jade_floor"], "bank": "mosaic", "floors": ["bamboo_slats"], "walls": ["jade_marble", "white_plaster"], "aisles": {"what": "basin", "liquid": "warm_water", "block": [6, 4], "gap": 3, "things": ["folding_screen", "lotus_vat", "potted_plant", "stone_bench", "topiary"], "afloat": {"lotus": 2, "petals": 4}}, "along": ["day_bed", "bath_tub", "folding_screen", "bench", "washtub"], "lamp": "wooden_lantern", "litter": {"bucket": 2, "washtub": 1, "petals": 2, "pillows": 1}, "usual": {"centre": {"fountain": 2, "none": 1}, "clutter": ["garden"], "time": {"night": 2, "day": 2}}},
+        "prison": {"about": "a prison: rows of barred cells along dark ways, chains, a torture rack and guards' tables", "court": ["dungeon_slabs"], "trim": ["dungeon_brick"], "floors": ["dungeon_brick", "dirt"], "walls": ["black_brick"], "aisles": {"what": "cells", "fence": "iron_bars", "sides": "black_brick", "block": [5, 4], "gap": 3, "room": "cell", "open": 0.45}, "along": ["standing_torch", "stocks", "shackle_post", "iron_chair", "torture_rack"], "lamp": "standing_torch", "litter": {"bones": 2, "chains": 2, "bucket": 1}, "usual": {"centre": {"none": 2, "well": 1}, "buildings": {"cell": 6, "traps": 1}, "building_count": [4, 5], "clutter": ["prisoners"], "time": {"underground": 1}}, "dark": true},
+        "beast_stable": {"say": "spirit beasts", "about": "a stable for spirit beasts: stalls of beams with hay and troughs, cages, saddles", "court": ["dirt", "dry_mud"], "trim": ["dirt"], "floors": ["dry_grass"], "walls": ["log_wall"], "pillars": "red_pillar", "cover": {"tall": ["covered_wagon"], "low": ["hay_bales", "barrel_stack"]}, "aisles": {"what": "cells", "fence": "ship_rail", "sides": "timber_lattice", "ft": 4, "block": [5, 4], "gap": 2.8, "room": "stall", "open": 1}, "along": ["saddle_rack", "manger", "hay_bales", "water_trough", "hitching_rail"], "lamp": "standing_torch", "litter": {"hay_bale": 3, "bucket": 2, "basket": 1, "bones": 1}, "usual": {"centre": {"none": 2, "well": 1}, "clutter": ["horses"], "time": {"day": 3, "dusk": 1}}},
         "smoke_house": {"say": "opium den", "about": "a smoke house of ill repute: dim booths behind lattice, couches, pipes and wine", "court": ["dark_wood"], "trim": ["red_wood"], "floors": ["carpet", "tatami"], "walls": ["black_brick", "red_palace"], "aisles": {"what": "cells", "fence": "timber_lattice", "ft": 7, "block": [5, 4], "gap": 2.6, "room": "booth", "open": 1}, "along": ["wine_jars", "folding_screen", "high_cabinet", "vase"], "lamp": "wooden_lantern", "litter": {"cushion": 3, "pillows": 2, "clay_jug": 2}, "usual": {"centre": {"none": 2, "notice": 0.01, "stone_table": 1}, "clutter": ["food", "treasure"], "time": {"night": 1}}},
-        "furnace_hall": {"say": "alchemy", "about": "an alchemy hall with great pill furnaces on stone platforms, herb racks and cauldrons", "court": ["patterned_brick", "court_slabs"], "trim": ["dark_tiles"], "walls": ["grey_brick", "red_palace"], "aisles": {"what": "one", "things": ["furnace", "red_cauldron", "furnace"], "around": ["brazier", "great_jar", "firewood", "sacks", "bottle_rack"], "scale": 1.9, "block": [4, 4], "gap": 3.2}, "along": ["medicine_drawers", "bottle_rack", "alchemy_table", "drying_rack", "medicine_drawers"], "lamp": "brazier", "litter": {"basket": 2, "firewood": 3, "great_jar": 1, "broken_table": 0.3}, "usual": {"centre": {"furnace": 3, "array": 1}, "clutter": ["herbs", "smithy"], "time": {"night": 2, "day": 2}}}
+        "furnace_hall": {"say": "alchemy", "about": "an alchemy hall with great pill furnaces on stone platforms, herb racks and cauldrons", "court": ["patterned_brick", "court_slabs"], "trim": ["dark_tiles"], "walls": ["grey_brick", "red_palace"], "aisles": {"what": "one", "things": ["furnace", "red_cauldron", "furnace"], "around": ["brazier", "great_jar", "firewood", "sacks", "bottle_rack"], "scale": 1.9, "block": [4, 4], "gap": 3.2}, "along": ["medicine_drawers", "still", "alchemy_table", "herb_rack", "specimens"], "lamp": "brazier", "litter": {"basket": 2, "firewood": 3, "great_jar": 1, "broken_table": 0.3}, "usual": {"centre": {"furnace": 3, "array": 1}, "clutter": ["herbs", "smithy"], "time": {"night": 2, "day": 2}}},
+        "palace_kitchen": {"say": "great kitchens", "about": "the kitchens of a palace: rows of stoves and steamers, long tables, hanging meat, vats and stores", "court": ["clay_tiles"], "trim": ["dark_tiles"], "floors": ["dark_wood"], "walls": ["white_plaster", "red_brick"], "pillars": "red_pillar", "aisles": {"what": "rows", "things": ["clay_oven", "kettle_stove", "chopping_block", "long_dining_table", "steamers", "noodle_kitchen"], "block": [6, 2], "scale": 1.1, "full": 0.9}, "along": ["meat_rack", "water_vat", "firewood", "sacks", "high_cabinet", "chopping_block"], "lamp": "wooden_lantern", "litter": {"cabbage_basket": 3, "basket": 2, "bucket": 1, "apple_basket": 1, "chilli_basket": 1, "wine_jars": 1}, "usual": {"buildings": {"store": 3, "kitchen": 1}, "centre": {"none": 1, "well": 1}, "clutter": ["food", "storage"], "time": {"day": 2, "night": 2}}}
       }
     },
     "pagoda": {
+      "along": {"folding_screen": 3, "lectern": 2, "armillary": 1, "round_table": 2, "lotus_vat": 1, "plinth": 1, "bonsai": 2, "scholar_stone": 1, "vase": 1},
       "like": "temple_hall",
       "label": "Pagoda",
       "say": "tower, its floors", "about": "the floors of a pagoda side by side, joined by flights of steps, with the tiled eaves around them",
@@ -759,36 +798,40 @@
       "ground": {"roof_slope": 1},
       "roof_ground": ["roof_slope"], "along": {"folding_screen": 4, "bookcase": 3, "round_table": 2, "lotus_vat": 1, "plinth": 1, "incense_burner": 1, "bonsai": 1, "vase": 1},
       "boards": "red_wood",
-      "pillars": "red_pillar",
+      "pillars": "dragon_pillar",
       "walls": ["timber_lattice", "red_palace"],
       "floors": ["red_wood", "dark_wood"],
       "court": ["tatami", "small_tiles", "jade_floor"],
       "trim": ["dark_wood"],
       "lamp": "wooden_lantern",
-      "litter": {"petals": 3, "broom": 1},
-      "usual": {"clutter": ["sacred", "storage"], "buildings": {"shrine_hall": 3, "library": 3, "treasure": 2, "offerings": 2, "armoury": 1}, "building_count": [3, 3], "centre": {"bell": 3, "statue": 2, "array": 1}, "time": {"dusk": 2, "night": 2, "day": 2}}
+      "litter": {"petals": 3, "broom": 1, "book_piles": 2, "cushion": 2, "candles": 1},
+      "usual": {"clutter": ["sacred", "storage"], "buildings": {"shrine_hall": 3, "library": 2, "observatory": 2, "treasure": 2, "armoury": 1}, "building_count": [3, 3], "centre": {"bell": 3, "star_floor": 2, "array": 1}, "time": {"dusk": 2, "night": 2, "day": 2}}
     }
   },
   "rooms": {
-    "cell": {"say": "prison", "wall": ["bench", "chains", "skeleton"], "corner": ["bucket", "bones", "candles"], "rug": [null], "loose": {"bones": 1}},
-    "stall": {"say": "for beasts", "wall": ["water_trough", "hay_bale"], "corner": ["bucket", "hay_bale", "basket"], "rug": [null], "loose": {"hay_bale": 2, "nest": 1}},
+    "weaver": {"say": "", "wall": ["loom", "cloth_bolts", "spinning_wheel", "loom"], "corner": ["basket", "cloth_bolts", "basket", "crate"], "counter": ["side_table"], "rug": ["round_carpet", null], "front": {"cloth_bolts": 3, "basket": 2, "drying_rack": 1}},
+    "bath": {"say": "hot tub", "wall": ["bench", "washtub", "folding_screen", "high_cabinet"], "corner": ["water_vat", "bucket", "basket", "potted_plant"], "table": ["bath_tub"], "rug": [null]},
+    "wardrobe": {"say": "players' costumes, masks", "wall": ["costume_rack", "opera_masks", "costume_rack", "trunk"], "corner": ["folding_screen", "lacquer_chest", "basket", "vase"], "table": ["tea_table"], "seat": "stool", "rug": ["blue_carpet"]},
+    "observatory": {"say": "star charts", "wall": ["bookcase", "writing_desk", "bookcase", "high_cabinet"], "corner": ["book_piles", "candle_stand", "lectern", "brass_pot"], "table": ["armillary"], "rug": ["array_lines"]},
+    "cell": {"say": "prison", "wall": ["straw_bed", "chains", "straw_bed", "skeleton"], "corner": ["bucket", "bones", "candles"], "rug": [null], "loose": {"bones": 1}, "table": ["shackle_post", "iron_chair", "stocks"]},
+    "stall": {"say": "for beasts", "wall": ["manger", "saddle_rack", "water_trough", "manger"], "corner": ["bucket", "hay_bale", "basket"], "rug": [null], "loose": {"hay_bale": 2, "nest": 1}},
     "booth": {"say": "private", "wall": ["day_bed", "carved_sofa"], "corner": ["vase", "folding_screen", "wine_jars"], "table": ["low_table", "tea_table"], "seat": "cushion", "rug": ["blue_carpet", "round_carpet"]},
-    "home": {"say": "", "wall": ["bed", "high_cabinet", "lacquer_chest", "clay_oven", "bookcase", "loom", "day_bed"], "corner": ["great_jar", "folding_screen", "basket", "vase", "pots", "firewood"], "table": ["table", "low_table", "small_table"], "seat": "stool", "rug": ["bear_pelt", "round_carpet", null]},
-    "shop": {"say": "", "wall": ["high_cabinet", "display_shelves", "bottle_rack", "cloth_bolts", "crate_stack", "display_shelves"], "corner": ["barrel", "sacks", "great_jar", "crate", "basket"], "counter": ["side_table", "long_dining_table"], "rug": ["blue_carpet", null]},
-    "apothecary": {"say": "", "wall": ["medicine_drawers", "medicine_drawers", "bottle_rack", "alchemy_table", "drying_rack"], "corner": ["herb_bed", "great_jar", "basket", "cauldron"], "counter": ["side_table"], "rug": [null]},
-    "tea_house": {"say": "", "wall": ["high_cabinet", "bench", "display_shelves", "tea_table"], "corner": ["wine_jars", "folding_screen", "bonsai", "vase"], "tables": ["round_table", "tea_table", "small_table"], "seat": "round_stool", "rug": [null]},
-    "kitchen": {"say": "", "wall": ["clay_oven", "noodle_kitchen", "dumpling_kitchen", "workbench", "high_cabinet"], "corner": ["sacks", "water_vat", "firewood", "wine_jars", "cabbage_basket"], "table": ["long_dining_table"], "seat": "stool", "rug": [null]},
-    "smithy": {"say": "", "wall": ["furnace", "workbench", "weapon_rack", "stone_hearth"], "corner": ["water_barrel", "firewood", "crate", "sacks"], "table": ["anvil"], "rug": [null]},
-    "store": {"say": "", "wall": ["crate_stack", "barrel_stack", "crate_stack", "barrel_stack", "sacks", "crate"], "corner": ["barrel", "sacks", "crate", "great_jar"], "rug": [null], "loose": {"crate": 2, "barrel": 2, "sacks": 2, "rope": 1}},
-    "shrine_hall": {"say": "", "wall": ["ancestor_tablets", "candle_stand", "incense_burner", "candle_stand"], "corner": ["vase", "candle_stand"], "altar": ["golden_statue", "stone_sage"], "rug": ["long_carpet"], "loose": {"cushion": 3}},
+    "home": {"say": "", "wall": ["bed", "high_cabinet", "lacquer_chest", "clay_oven", "bookcase", "loom", "day_bed", "spinning_wheel"], "corner": ["great_jar", "folding_screen", "basket", "vase", "pots", "firewood"], "table": ["table", "low_table", "small_table"], "seat": "stool", "rug": ["bear_pelt", "round_carpet", null], "front": {"basket": 3, "bench": 2, "potted_plant": 2, "pots": 2, "crate": 1, "drying_mats": 1}},
+    "shop": {"say": "", "wall": ["high_cabinet", "display_shelves", "bottle_rack", "cloth_bolts", "crate_stack", "display_shelves"], "corner": ["barrel", "sacks", "great_jar", "crate", "basket"], "counter": ["side_table", "long_dining_table"], "rug": ["blue_carpet", null], "front": {"crate": 2, "barrel": 2, "basket": 3, "sacks": 1, "bench": 1, "pots": 2, "potted_plant": 1, "cloth_bolts": 1}},
+    "apothecary": {"say": "", "wall": ["medicine_drawers", "herb_rack", "medicine_drawers", "specimens", "bottle_rack"], "corner": ["mortar", "great_jar", "basket", "herb_bed"], "counter": ["side_table"], "rug": [null], "front": {"potted_plant": 3, "drying_mats": 2, "basket": 1, "herb_rack": 1}},
+    "tea_house": {"say": "", "wall": ["tea_bar", "kettle_stove", "bench", "display_shelves", "tea_table"], "corner": ["wine_jars", "folding_screen", "bonsai", "vase"], "tables": ["round_table", "tea_table", "small_table"], "seat": "round_stool", "rug": [null], "front": {"round_table": 2, "stool": 3, "bonsai": 1, "stone_bench": 1}},
+    "kitchen": {"say": "", "wall": ["clay_oven", "meat_rack", "noodle_kitchen", "dumpling_kitchen", "high_cabinet"], "corner": ["chopping_block", "steamers", "sacks", "water_vat", "firewood", "cabbage_basket"], "table": ["long_dining_table"], "seat": "stool", "rug": [null], "front": {"stool": 2, "small_table": 2, "wine_jars": 1, "steamers": 1, "cook_pot": 1}},
+    "smithy": {"say": "", "wall": ["forge", "workbench", "forge_chimney", "weapon_rack"], "corner": ["grindstone", "ingots", "water_barrel", "firewood", "sacks"], "table": ["anvil"], "rug": [null], "front": {"ingots": 2, "grindstone": 1, "water_barrel": 1, "iron_ore": 2, "weapon_rack": 1}},
+    "store": {"say": "", "wall": ["crate_stack", "barrel_stack", "cargo_bales", "crate_stack", "sacks", "crate"], "corner": ["barrel", "sacks", "crate", "great_jar"], "rug": [null], "loose": {"crate": 2, "barrel": 2, "sacks": 2, "rope": 1}, "front": {"crate": 3, "barrel": 3, "sacks": 2, "cargo_bales": 1, "wheelbarrow": 1}},
+    "shrine_hall": {"say": "", "wall": ["ancestor_tablets", "candle_stand", "incense_burner", "candle_stand"], "corner": ["fish_drum", "vase", "candle_stand", "paper_burner"], "altar": ["golden_statue", "stone_sage"], "rug": ["long_carpet"], "loose": {"cushion": 3}},
     "great_hall": {"say": "", "wall": ["armour_stand", "candle_stand", "bookcase", "candle_stand"], "corner": ["incense_burner", "vase"], "altar": ["throne", "golden_statue"], "rug": ["long_carpet"], "rows": "red_pillar"},
-    "library": {"say": "", "wall": ["bookcase", "bookcase", "sutra_shelf", "sutra_shelf", "writing_desk", "bookcase"], "corner": ["vase", "candle_stand"], "tables": ["writing_desk"], "seat": "cushion", "rug": ["round_carpet"]},
-    "alchemy": {"say": "", "wall": ["medicine_drawers", "bottle_rack", "alchemy_table", "bookcase", "drying_rack"], "corner": ["red_cauldron", "great_jar", "firewood"], "table": ["furnace"], "rug": ["array_lines"]},
+    "library": {"say": "", "wall": ["bookcase", "bookcase", "sutra_shelf", "sutra_shelf", "writing_desk", "bookcase"], "corner": ["book_piles", "armillary", "lectern", "vase", "candle_stand"], "tables": ["writing_desk", "lectern", "writing_desk"], "seat": "cushion", "rug": ["round_carpet"], "front": {"potted_plant": 2, "stone_bench": 2, "book_piles": 1}},
+    "alchemy": {"say": "", "wall": ["medicine_drawers", "still", "alchemy_table", "specimens", "herb_rack", "bottle_rack"], "corner": ["red_cauldron", "mortar", "great_jar", "firewood"], "table": ["furnace"], "rug": ["array_lines"]},
     "dormitory": {"say": "", "wall": ["bed", "bed", "bed", "chest", "bed", "trunk"], "corner": ["wooden_lantern", "basket", "weapon_rack"], "table": ["small_table"], "seat": "stool", "rug": [null]},
-    "armoury": {"say": "", "wall": ["weapon_rack", "armour_stand", "weapon_rack", "katana_stand", "black_armour_stand"], "corner": ["crate", "barrel", "chest"], "table": ["workbench"], "rug": [null]},
+    "armoury": {"say": "", "wall": ["weapon_rack", "armour_stand", "spear_rack", "katana_stand", "black_armour_stand"], "corner": ["crate", "barrel", "chest"], "table": ["workbench"], "rug": [null]},
     "cabin": {"say": "on ships", "wall": ["bed", "chest", "writing_desk", "high_cabinet"], "corner": ["barrel", "trunk", "rope"], "table": ["small_table"], "seat": "stool", "rug": ["wolf_pelt", null]},
     "burial": {"say": "tomb", "wall": ["ancestor_tablets", "burial_jars", "candle_stand"], "corner": ["burial_jars", "candles", "corner_web"], "tables": ["sarcophagus", "coffin", "red_coffin", "open_coffin"], "rug": [null]},
-    "offerings": {"say": "tomb", "wall": ["offering_table", "ancestor_tablets", "burial_jars", "stele"], "corner": ["incense_burner", "candles"], "altar": ["statue", "stone_sage", "winged_statue"], "rug": [null], "loose": {"paper_money": 2, "candles": 2, "vase": 1}},
+    "offerings": {"say": "tomb", "wall": ["offering_table", "ancestor_tablets", "burial_jars", "stele"], "corner": ["incense_burner", "candles", "paper_house"], "altar": ["statue", "stone_sage", "winged_statue"], "rug": [null], "loose": {"paper_money": 2, "candles": 2, "vase": 1}},
     "guard_room": {"say": "tomb", "wall": ["black_armour_stand", "black_armour_stand", "black_armour_stand", "weapon_rack"], "corner": ["standing_torch", "blades"], "rug": [null], "loose": {"fallen_warrior": 1, "blades": 1}, "rows": "pillar"},
     "treasure": {"say": "", "wall": ["chest", "lacquer_chest", "chest", "burial_jars", "display_shelves"], "corner": ["vase", "brass_pot", "chest"], "table": ["plinth"], "rug": [null], "loose": {"half_buried_jar": 1, "pressure_plate": 1}},
     "collapsed": {"say": "tomb", "wall": [], "corner": ["rubble", "rubble"], "rug": [null], "loose": {"rubble": 4, "stones": 3, "fallen_column": 2, "boulder_field": 1}},
@@ -796,26 +839,41 @@
     "bone_pit": {"say": "", "wall": ["skull_pile"], "corner": ["corner_web", "skull_pile"], "table": ["dark_pit"], "rug": [null], "loose": {"bones": 3, "skull_pile": 2, "skeleton": 2}}
   },
   "clutter": {
-    "camp": {"say": "tents, fire", "big": ["tent", "tent"], "table": {"crate": 2, "sacks": 2, "firewood": 1, "barrel": 1, "wolf_pelt": 1, "cushion": 1}, "heart": "fire_pit"},
+    "wedding": {"say": "palanquin, gifts, red cloth", "big": ["palanquin", "open_wagon"], "table": {"lacquer_chest": 3, "cloth_bolts": 3, "wine_jars": 2, "red_parasol": 1, "petals": 3, "war_drum": 0.5}},
+    "nomads": {"say": "yurts, carpets", "big": ["yurt", "nomad_carpet"], "table": {"saddle_rack": 1, "sacks": 2, "wolf_pelt": 2, "clay_jug": 1, "hay_bale": 1}, "heart": "cook_pot"},
+    "prisoners": {"say": "cages, stocks", "big": ["iron_cage", "stocks"], "table": {"chains": 2, "shackle_post": 2, "iron_chair": 1, "bones": 1, "bucket": 1}},
+    "stage_gear": {"say": "a troupe's things", "big": ["costume_rack", "opera_masks", "war_drum"], "table": {"trunk": 2, "cloth_bolts": 1, "cushion": 1, "folding_screen": 1, "wooden_lantern": 1}},
+    "horses": {"say": "saddles, mangers", "big": ["saddle_rack", "manger", "hay_bales"], "table": {"hay_bale": 3, "water_trough": 1, "bucket": 2, "hitching_rail": 1}},
+    "garden": {"say": "flower beds, pools, clipped trees", "big": ["koi_pool", "raked_garden", "arbour", "scholar_stone"], "table": {"topiary": 2, "azalea": 2, "camellia": 2, "hydrangea": 2, "bonsai": 1, "stone_bench": 1, "scholar_stone": 0.6}},
+    "harbour": {"say": "cargo, nets, boats", "street": true, "big": ["cargo_bales", "net_frame", "upturned_boat", "fish_rack"], "table": {"rope": 2, "barrel": 2, "crate": 2, "crab_traps": 2, "fish_basket": 2, "mooring_posts": 1}},
+    "wares": {"say": "stalls of craftsmen", "street": true, "big": ["cloth_stall", "pottery_stall", "weapon_stall", "lantern_stall", "mask_stall", "book_stall", "jewel_stall"], "table": {"cloth_bolts": 2, "pots": 2, "crate": 2, "bird_cages": 1, "vase": 1, "basket": 2, "book_piles": 1}},
+    "camp": {"say": "tents, fire", "big": ["tent", "tent"], "table": {"crate": 2, "sacks": 2, "firewood": 1, "barrel": 1, "wolf_pelt": 1, "cushion": 1, "cook_pot": 1}, "heart": "fire_pit"},
     "battle": {"say": "signs of a fight", "big": ["burnt_wagon", "barricade"], "table": {"arrows": 3, "broken_weapons": 3, "fallen_shields": 2, "fallen_banner": 1, "lying_sword": 2, "crater": 0.5, "fallen_warrior": 0.7}},
-    "graves": {"say": "", "big": ["grave_mound"], "table": {"gravestone": 4, "broken_gravestone": 2, "paper_money": 2, "fresh_grave": 1, "candles": 1}},
-    "market": {"say": "", "big": ["fruit_stall", "cloth_stall", "pottery_stall", "fish_stall", "herb_stall", "spice_stall", "weapon_stall"], "table": {"apple_basket": 2, "orange_basket": 2, "cabbage_basket": 2, "chilli_basket": 1, "crate": 2, "sacks": 2, "fish_basket": 1, "bird_cages": 1}},
-    "food": {"say": "", "big": ["noodle_kitchen", "dumpling_kitchen", "picnic_table"], "table": {"stool": 3, "small_table": 2, "basket": 1, "wine_jars": 1, "great_jar": 1}},
-    "farm": {"say": "", "big": ["haystack", "open_wagon"], "table": {"hay_bale": 3, "wheelbarrow": 1, "basket": 2, "sacks": 1, "water_trough": 1, "hay_bales": 1}},
-    "sacred": {"say": "incense, prayer flags", "big": ["incense_burner", "stele"], "table": {"candles": 2, "stone_lantern": 2, "cushion": 2, "prayer_wheel": 1, "bonsai": 1}},
+    "graves": {"say": "", "big": ["grave_mound", "family_tomb"], "table": {"gravestone": 4, "broken_gravestone": 2, "paper_money": 2, "fresh_grave": 1, "candles": 1, "paper_burner": 0.6, "paper_house": 0.5}},
+    "market": {"say": "food stalls", "big": ["fruit_stall", "fish_stall", "herb_stall", "spice_stall", "bun_stall"], "table": {"apple_basket": 2, "orange_basket": 2, "cabbage_basket": 2, "chilli_basket": 1, "crate": 2, "sacks": 2, "fish_basket": 1, "bird_cages": 1}, "street": true},
+    "food": {"say": "", "big": ["noodle_kitchen", "dumpling_kitchen", "picnic_table", "kettle_stove"], "table": {"stool": 3, "small_table": 2, "basket": 1, "wine_jars": 1, "great_jar": 1, "steamers": 1.5}, "street": true},
+    "farm": {"say": "", "big": ["haystack", "open_wagon", "drying_mats"], "table": {"hay_bale": 3, "wheelbarrow": 1, "basket": 2, "sacks": 1, "water_trough": 1, "hay_bales": 1, "pumpkins": 2, "plough": 0.7}, "street": true},
+    "sacred": {"say": "incense, prayer flags", "big": ["incense_burner", "stele"], "table": {"candles": 2, "stone_lantern": 2, "cushion": 2, "prayer_wheel": 1, "bonsai": 1, "paper_burner": 0.7, "fish_drum": 0.5}},
     "treasure": {"say": "", "big": ["chest"], "table": {"chest": 1, "vase": 2, "brass_pot": 2, "lacquer_chest": 1}},
-    "smithy": {"say": "", "big": ["furnace", "workbench"], "table": {"anvil": 1, "iron_ore": 2, "firewood": 1, "great_hammer": 1}},
-    "herbs": {"say": "", "big": ["herb_bed", "red_herb_bed"], "table": {"spirit_herbs": 4, "basket": 1, "potted_plant": 2, "spirit_grass": 2}},
+    "smithy": {"say": "", "big": ["forge", "forge_chimney", "workbench"], "table": {"anvil": 1, "iron_ore": 2, "firewood": 1, "great_hammer": 1, "ingots": 1.5, "grindstone": 1}},
+    "herbs": {"say": "", "big": ["herb_bed", "red_herb_bed", "herb_rack"], "table": {"spirit_herbs": 4, "basket": 1, "potted_plant": 2, "spirit_grass": 2, "mortar": 1, "drying_mats": 1}},
     "spiders": {"say": "webs, eggs", "big": ["spider_web"], "table": {"spider_web": 3, "spider_eggs": 2, "skeleton": 1, "corner_web": 1}},
     "beasts": {"say": "a lair", "big": ["beast_ribs"], "table": {"bones": 4, "skull_pile": 1, "nest": 1, "skeleton": 1}},
-    "mining": {"say": "", "big": ["mine_cart", "empty_mine_cart"], "table": {"pickaxe": 2, "iron_ore": 2, "gold_ore": 1, "crate": 1, "wheelbarrow": 1, "wooden_lantern": 1}},
-    "storage": {"say": "", "big": ["crate_stack", "barrel_stack"], "table": {"crate": 3, "barrel": 3, "sacks": 2, "rope": 1}},
-    "training": {"say": "", "big": ["stake_field", "weapon_rack"], "table": {"training_dummy": 2, "wooden_man": 2, "archery_target": 1, "stone_weights": 2, "weapon_rack": 1}},
+    "mining": {"say": "", "big": ["mine_cart", "windlass", "ore_heap"], "table": {"pickaxe": 2, "iron_ore": 2, "gold_ore": 1, "crate": 1, "wheelbarrow": 1, "wooden_lantern": 1, "ore_heap": 1}},
+    "storage": {"say": "", "big": ["crate_stack", "barrel_stack", "cargo_bales"], "table": {"crate": 3, "barrel": 3, "sacks": 2, "rope": 1}},
+    "training": {"say": "", "big": ["stake_field", "spear_rack", "weapon_rack"], "table": {"training_dummy": 2, "wooden_man": 2, "archery_target": 1, "stone_weights": 2, "weapon_rack": 1}},
     "ship": {"say": "ship's gear", "big": ["cargo_hatch", "crate_stack"], "table": {"barrel": 3, "rope": 3, "crate": 2, "fishing_net": 1, "sacks": 1}},
     "ice_fishing": {"say": "", "big": ["sled", "fish_rack"], "table": {"fish_basket": 3, "bucket": 2, "crate": 1, "stool": 2, "sled": 1}, "heart": "dark_pit"},
-    "fishing": {"say": "", "big": ["fish_rack", "sampan"], "table": {"fish_basket": 3, "crab_traps": 2, "fishing_net": 2, "rope": 1, "barrel": 1}}
+    "fishing": {"say": "", "big": ["fish_rack", "net_frame", "upturned_boat"], "table": {"fish_basket": 3, "crab_traps": 2, "fishing_net": 2, "rope": 1, "barrel": 1}}
   },
   "centres": {
+    "family_tomb": {"say": "", "reach": 2.2, "pieces": [["family_tomb", 0, 0, 1.1]], "ring": ["paper_burner", 2, 2.5]},
+    "pit_head": {"say": "mine shaft with a winch", "reach": 1.8, "pieces": [["windlass", 0, 0, 1.3]], "ring": ["ore_heap", 3, 2.2]},
+    "scholar_stone": {"say": "", "reach": 1.5, "pieces": [["scholar_stone", 0, 0, 1.35]], "ring": ["azalea", 4, 1.7]},
+    "raked_garden": {"say": "", "reach": 2.2, "pieces": [["raked_garden", 0, 0, 1.15]], "ring": ["topiary", 4, 2.5]},
+    "koi_pool": {"say": "", "reach": 2, "pieces": [["koi_pool", 0, 0, 1.5]], "ring": ["stone_bench", 3, 2.3]},
+    "wish_tree": {"say": "red ribbons", "reach": 2, "pieces": [["wish_tree", 0, 0, 1.1]], "ring": ["stone_bench", 4, 2]},
+    "star_floor": {"say": "star map in the floor", "reach": 2.4, "pieces": [["star_floor", 0, 0, 1.15], ["armillary", 0, 0, 1.2]], "ring": ["spirit_lamp", 4, 2.6]},
     "ship_skeleton": {"say": "stranded wreck", "reach": 2.4, "pieces": [["ship_skeleton", 0, 0, 1.1, 12]], "ring": ["broken_boards", 3, 2.6]},
     "dragon_bones": {"say": "", "reach": 2.6, "pieces": [["giant_ribs", -3.4, 0, 1.5, 90], ["dragon_skull", 2.6, 0, 1.25, 0]], "ring": ["bones", 4, 3]},
     "shrine": {"say": "small, open", "reach": 2.6, "pieces": [["square_dais", 0, 0, 1.15], ["golden_statue", 0, -0.5, 1], ["offering_table", 0, 0.75, 0.8], ["green_pavilion_roof", 0, 0, 1.05]], "ring": ["stone_lantern", 4, 2.9]},
@@ -856,6 +914,7 @@
     "rain": {"patches": {"mud": 3, "forest_mud": 3, "wet_stones": 1}}
   },
   "fields": {
+    "pumpkins": {"wide": [7, 11], "high": [5, 8], "rim": "dirt", "floor": "furrows", "plants": {"pumpkins": 1}, "step": [1.75, 1.75], "scale": 0.95, "fence": "fence_long", "extra": {"scarecrow": 2, "cart": 1}},
     "vegetables": {"wide": [6, 10], "high": [5, 7], "rim": "dirt", "floor": "furrows", "plants": {"vegetable_rows": 1}, "step": [2, 2.1], "scale": 1, "straight": true, "fence": "fence_long", "extra": {"scarecrow": 2, "wheelbarrow": 1}},
     "grain": {"wide": [8, 12], "high": [6, 9], "rim": "dirt", "floor": "furrows", "plants": {"grain_rows": 1}, "step": [1.95, 2.1], "scale": 1.02, "straight": true, "extra": {"scarecrow": 1}},
     "paddy": {"wide": [10, 16], "high": [6, 9], "rim": "grass", "floor": "stream", "beds": 2, "wet": true, "plants": {"reeds": 1}, "step": [0.95, 1], "scale": 0.72, "straight": true},

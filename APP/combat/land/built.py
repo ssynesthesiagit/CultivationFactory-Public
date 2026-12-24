@@ -7,6 +7,7 @@ from ..tabletop import PROPS
 from .parts import (
     BUSY, centre, corner, corners, dig, feet, grow, hazards, heaps, lamps, outcrops, patches, planks, plots, road, shores, solid,
     wares, water, yard)
+from .nature import pools
 from .rooms import furnish, house
 from .shapes import away, blob, inside, rectangle, smooth
 from .site import CLIFF, DATA, DRESS, LANE, PAVED, ROOM, SOLID, STANDING, START, WATER
@@ -72,7 +73,7 @@ def town(s):
         front = y + h if side == "s" else y
         out = 1 if side == "s" else -1
         yard(s, x, y if side == "s" else y + h, w, -out)
-        if kind in ("shop", "kitchen", "tea_house", "apothecary") or rng.random() < .25:
+        if "front" in DATA["rooms"][kind]:
             wares(s, x, front, w, out, kind)
         if plan["lights"] != "none":
             s.put("lantern_post", x + .3, front + out * .5, rot=0, avoid=SOLID | START)
@@ -87,12 +88,11 @@ def town(s):
         centre(s, s.middle[0], level(s.middle[0]), "arch")
     if plan["water"] == "pond":
         dig(s, 2.4, 2)
-    stalls = [name for theme in plan["clutter"] if theme in ("market", "food", "farm") for name in DATA["clutter"][theme]["big"]]
-    for _ in range(s.w // 5 if stalls else 0):   # stalls stand in the street itself, back to the houses
-        x, side = rng.uniform(8, s.w - 8), rng.choice((-1, 1))
+    stalls = [name for theme in plan["clutter"] if DATA["clutter"][theme].get("street") for name in DATA["clutter"][theme]["big"]]
+    for x, side in [(x + rng.uniform(-1, 1), side) for side in (-1, 1) for x in range(7, s.w - 6, 4) if rng.random() < .7] if stalls else ():   # stalls stand in the street itself, back to the houses
         name = rng.choice(stalls)
         y = level(x) + side * (street / 2 - PROPS[name]["h"] / 2 - .25)
-        if s.put(name, x, y, rot=(180 if side > 0 else 0) + rng.randint(-5, 5), avoid=STANDING | START | WATER | DRESS):
+        if s.put(name, x, y, rot=(180 if side > 0 else 0) + rng.randint(-5, 5), avoid=STANDING | START | WATER):
             s.cluster({"crate": 1, "basket": 2, "apple_basket": 1, "stool": 1, "cabbage_basket": 1, "sacks": 1}, x, y, 1.8, rng.randint(2, 4), STANDING | START | WATER)
             if rng.random() < .3:
                 s.put(rng.choice(("red_parasol", "blue_parasol", "yellow_parasol")), x + rng.choice((-2, 2)), y - side * .6, avoid=STANDING | START)
@@ -167,7 +167,7 @@ def compound(s):
     lamp = "stone_lantern" if plan["lights"] != "none" else "potted_plant"
     for y in (ay + .8, by - .8):
         for dx in range(5, int((bx - ax) / 2) - 1, 4):
-            pair(lamp if dx % 8 == 5 else rng.choice(("planter", "bonsai", "lotus_vat")), dx, y)
+            pair(lamp if dx % 8 == 5 else rng.choice(("planter", "bonsai", "lotus_vat", "topiary")), dx, y)
     tree = s.pick(s.place["trees"])
     for dx in range(4, int((x1 - x0) / 2) - 1, 5):
         pair(tree, dx, by + 1.1, scale=.75)
@@ -175,7 +175,7 @@ def compound(s):
     pair(rng.choice(("dragon_pillar", "jade_dragon_pillar", "crane_statue", "turtle_statue")), reach + 4, cy, scale=1.1)
     dx, up = (bx - ax) * .3, (by - ay) * .3
     for y in (ay + up, by - up) if s.h > (40 if plan["space"] == "open" else 26) else ():   # beds of green, each with its tree
-        flower = rng.choice(("blue_flowers", "white_flowers", "broad_bush", "orange_flowers"))
+        flower = rng.choice(("blue_flowers", "white_flowers", "broad_bush", "orange_flowers", "azalea", "camellia", "hydrangea"))
         for side in (-1, 1):
             x = cx + side * dx
             if s.near(x, y, 1.3, STANDING | LANE | START):
@@ -251,16 +251,19 @@ def rooms(s):
         s.walls.append({"shape": "rect", "points": [[x, y], [x + w, y + h]], "filled": True, "look": look, "height_ft": 15})
         s.mark_rect(x, y, x + w, y + h, CLIFF)
     patches(s, 6 + s.w // 10, (1.5, 4))
+    for (i, j), (x, y, w, h) in chambers.items():
+        if (i, j) == (mid, 1) or (i, j) not in ((0, 1), (columns - 1, 1)) and rng.random() < .6:
+            s.ground(s.pick(s.place["floors"]), area=rectangle(x + .5, y + .5, x + w - .5, y + h - .5))
     for x, y, w, h in passages:
         if rng.random() < .5:
             s.ground(s.place["path"], area=rectangle(x, y, x + w, y + h))
     s.measure()
+    pools(s)
     kinds = [row["kind"] for row in plan["buildings"] for _ in range(row["count"])] or ["burial"]
     rng.shuffle(kinds)
     n = 0
     for (i, j), (x, y, w, h) in chambers.items():
         if (i, j) == (mid, 1):
-            s.ground(s.pick(s.place["floors"]), area=rectangle(x + .6, y + .6, x + w - .6, y + h - .6))
             for u in (x + 1.5, x + w - 1.5):
                 for v in range(int(y + 1), int(y + h), 3):
                     s.put(rng.choice(("pillar", "pillar", "fallen_column")), u, v + .5, rot=0, avoid=SOLID | CLIFF)
@@ -271,8 +274,6 @@ def rooms(s):
             for u, v in ((x + .6, y + .6), (x + w - .6, y + .6), (x + .6, y + h - .6), (x + w - .6, y + h - .6)):
                 s.put(rng.choice(("standing_torch", "pillar", "rubble", "stele")), u, v, rot=0, avoid=STANDING)
             continue
-        if rng.random() < .6:
-            s.ground(s.pick(s.place["floors"]), area=rectangle(x + .5, y + .5, x + w - .5, y + h - .5))
         furnish(s, x + .1, y + .1, w - .2, h - .2, kinds[n % len(kinds)], light=rng.random() < .7)
         n += 1
     if plan["water"] == "pond":
@@ -445,6 +446,7 @@ def hall(s):
         for v0, v1 in ((top + 3.5, mid - 2.5), (mid + 2.5, low - 3.5)):
             if v1 - v0 >= 1:
                 s.wall([(round(x) + .5, v0), (round(x) + .5, v1)], s.place["screen"], 10)
+    hazards(s)
     row = s.place["rows"]
     for x in [t * w for t in ((.2, .26, .4, .6, .74, .8) if w > 36 else (.3, .7))]:   # what stands or lies in rows before the altar
         for v in (3.1, 4.4) if low - top > 15 else (2.6,):
@@ -622,7 +624,7 @@ def camp(s):
         if not room:
             break
         x, y = max(room, key=lambda p: ((p[0] - cx) / rx) ** 2 + ((p[1] - cy) / ry) ** 2 + rng.random() * .3)
-        s.put("tent", x, y, rot=math.degrees(math.atan2((y - cy) / ry, (x - cx) / rx)) + 90, avoid=BUSY)
+        s.put(rng.choice(s.place["tents"]), x, y, rot=math.degrees(math.atan2((y - cy) / ry, (x - cx) / rx)) + 90, avoid=BUSY)
         s.cluster({"crate": 2, "sacks": 1, "barrel": 1, "weapon_rack": 1, "firewood": 1, "wolf_pelt": 1}, x + (cx - x) * .3, y + (cy - y) * .3, 1.6, 3)
     for theme in dict.fromkeys(["storage", "beasts" if s.place.get("cages") else "training", *plan["clutter"]]):
         for _ in range(30):

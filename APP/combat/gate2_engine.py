@@ -54,7 +54,7 @@ from .dynamic_size import CATEGORIES, current_category, steps
 from .falling import supported
 from .mounts import shared_space
 from .movement_costs import surcharge, walk_edge_surcharge
-from .movement_routes import merge_modes, native_selector, threat_metadata, traversal_routes, validate_path
+from .movement_routes import merge_modes, native_selector, threat_metadata, traversal_routes
 from .movement_speeds import can_move, speed as mode_speed
 from .object_geometry import target_cells
 from .passage_routes import reachable as receipt_routes
@@ -1947,14 +1947,13 @@ class Gate2Engine:
         from .movement_explanations import describe
         return describe(self, actor_id, destination)
 
-    def _movement_candidates(self, actor: ActorState, *, recorded=None, intent=None,
+    def _movement_candidates(self, actor: ActorState, *, intent=None,
                              movement_grant_ft: int | None = None) -> list[LegalCandidate]:
         """Share pure queries for this enumeration; a caller's open pass is joined (candidate_pass is re-entrant)."""
         with candidate_pass(self):
-            return self._native_movement_candidates(actor, recorded=recorded, intent=intent,
-                                                    movement_grant_ft=movement_grant_ft)
+            return self._native_movement_candidates(actor, intent=intent, movement_grant_ft=movement_grant_ft)
 
-    def _native_movement_candidates(self, actor: ActorState, *, recorded=None, intent=None,
+    def _native_movement_candidates(self, actor: ActorState, *, intent=None,
                                     movement_grant_ft: int | None = None) -> list[LegalCandidate]:
         """Build native movement candidates with an optional independent query budget.
 
@@ -1964,7 +1963,6 @@ class Gate2Engine:
         # Only route construction shares reads. Candidate annotations and real
         # movement retain their own scopes; no actor/map is edited in this one.
         with read_frame(self):
-            recorded = recorded or getattr(self, '_recorded_route_candidate', None)
             extra_cost = surcharge(self, actor)
             spatial = bool(actor.position.z or flight.profile(self, actor).speed_ft or actor.turn_flags.get("flight_movement_overrun_ft"))
             spatial |= any(mode_speed(self, actor, mode) for mode in ('swim', 'burrow'))
@@ -1980,7 +1978,7 @@ class Gate2Engine:
             restriction = edge_predicate(self, actor)
             # Keep native path tie selection: jump run-up can depend on the route,
             # even when the table is only asking for endpoint prices.
-            selector = None if recorded is not None else native_selector(self, actor)
+            selector = native_selector(self, actor)
             limited = None
             if not spatial:
                 limited = receipt_routes(self, actor, query_budget_ft, path_selector=selector)
@@ -2030,8 +2028,7 @@ class Gate2Engine:
                 hazard_by_cell[cell] = zone_hazard(position)
             return hazard_by_cell[cell]
         routes = [(destination, route, False) for destination, route in reachable.items()]
-        routes.extend((destination, route, True) for destination, route in alternatives
-                      if recorded is None or destination != recorded.destination)
+        routes.extend((destination, route, True) for destination, route in alternatives)
         for destination, route, route_bound in routes:
             if intent is not None and destination != intent.destination:
                 continue
@@ -2039,12 +2036,6 @@ class Gate2Engine:
             mode = route[2] if len(route) > 2 else "walk"
             if extra_cost and len(route) == 2:
                 cost *= self._drag_multiplier(actor)
-            if recorded is not None and destination == recorded.destination:
-                recorded_mode = recorded.metadata.get('movement_mode', 'walk')
-                recorded_cost = validate_path(self, actor, recorded.canonical_path, recorded_mode)
-                if recorded_cost != recorded.movement_cost_ft:
-                    raise ValueError('The recorded route has a different movement cost')
-                path, cost, mode = recorded.canonical_path, recorded_cost, recorded_mode
             can_jump_down = False
             if self.grid.roof_surfaces:
                 can_jump_down = valid_drop(self, actor, path)
@@ -2054,7 +2045,7 @@ class Gate2Engine:
                 continue
             # A table highlight needs prices/endpoints, not AI threat scores or
             # issued candidates. Execution/AI never enter this request scope.
-            if (intent is None and recorded is None and movement_grant_ft is None
+            if (intent is None and movement_grant_ft is None
                     and getattr(self, 'typed_control_modes', {}).get(actor.entity_id, 'MANUAL')
                     not in {'LOCAL_AUTO', 'API_AUTO'}
                     and movement_menu.collect(self, actor, destination, path, cost, mode, can_jump_down,
@@ -2067,8 +2058,7 @@ class Gate2Engine:
                     actor, path[1:], self.grid.qi_hazard
                 ),
             }
-            if route_bound or (recorded is not None and destination == recorded.destination
-                               and recorded.metadata.get('explicit_movement_path')):
+            if route_bound:
                 metadata.update(explicit_movement_path=True, movement_mode=mode)
             if passage:
                 metadata['creature_passage'] = passage
@@ -2081,11 +2071,10 @@ class Gate2Engine:
                 metadata.update(movement_mode=mode, altitude_ft=destination.z * 5)
             if can_jump_down:
                 metadata['can_jump_down'] = True
-            if recorded is None or 'expected_opportunity_attacks' in recorded.metadata:
-                if actor.entity_id in getattr(self, 'typed_actor_ids', set()):
-                    metadata.update(threat_metadata(self, actor, path, cache=opportunity_cache, reactors=tuple(observed.values())))
-                    if 'expected_opportunity_attacks' in metadata:
-                        metadata['reaction_exposure'] = [r['actor_id'] for r in metadata['expected_opportunity_attacks']]
+            if actor.entity_id in getattr(self, 'typed_actor_ids', set()):
+                metadata.update(threat_metadata(self, actor, path, cache=opportunity_cache, reactors=tuple(observed.values())))
+                if 'expected_opportunity_attacks' in metadata:
+                    metadata['reaction_exposure'] = [r['actor_id'] for r in metadata['expected_opportunity_attacks']]
             if tactical and hostiles:
                 # Factory fighters' AI weighs cover and being surrounded (fixture fights unchanged).
                 nearest = min(hostiles, key=lambda h: self.grid.distance_ft(destination, h.position))
@@ -2568,42 +2557,11 @@ class Gate2Engine:
                           or (c.source_definition_id in self.action_catalog
                               and (self.action_catalog[c.source_definition_id].parameters.get('typed') or {}).get('area'))))
 
-    def bind_recorded_move(self, intent, binding):
-        """Replay/recovery only: validate the journal's route, never reroute it.
-
-        Absence of route fields preserves old intent serialization and identity.
-        The recorded route is revalidated by fresh generation on execute.
-        """
-        recorded = LegalCandidate.model_validate(binding)
-        if recorded.kind != CandidateKind.MOVE or intent.movement_path is not None:
-            return None
-        previous = getattr(self, '_recorded_route_candidate', None)
-        self._recorded_route_candidate = recorded
-        try:
-            candidates = self.legal_candidates()
-            candidate = next((c for c in candidates if c.candidate_id == intent.candidate_id), None)
-            if candidate is None:
-                from .candidate_knowledge import query
-                with query(self):
-                    candidate = next((c for c in self.legal_candidates() if c.candidate_id == intent.candidate_id), None)
-        finally:
-            self._recorded_route_candidate = previous
-        if candidate is not None and candidate.model_dump(mode='json') == binding:
-            self._recorded_intent_route = recorded
-        return candidate
-
     def execute_intent(self, intent: ActionIntent) -> None:
         if self.state.terminal_result is not None:
             raise self._intent_error("GATE2_MATCH_TERMINAL", "The match is already terminal.", intent)
         self._prepared_candidates = None  # single use, including failures
-        recorded = self.__dict__.pop('_recorded_intent_route', None)
-        previous = getattr(self, '_recorded_route_candidate', None)
-        if recorded is not None and recorded.candidate_id == intent.candidate_id:
-            self._recorded_route_candidate = recorded
-        try:
-            candidates = {c.candidate_id: c for c in self.candidates_for_intent(intent)}
-        finally:
-            self._recorded_route_candidate = previous
+        candidates = {c.candidate_id: c for c in self.candidates_for_intent(intent)}
         candidate = candidates.get(intent.candidate_id)
         if candidate is None:
             raise self._intent_error("GATE2_STALE_OR_ILLEGAL_CANDIDATE", "The candidate is not legal in the current state.", intent)

@@ -242,13 +242,15 @@ def grow(s, share=1., box=None):
     heaps(s, place["litter"], round(s.w * s.h / 70 * share))
 
 
-def shores(s):
-    """Reeds, stones and lotus along the water's edge."""
+def shores(s, boats=.05):
+    """Reeds, stones and lotus along the water's edge; what floats on the water, that thick."""
     edge = lambda x, y: s.near(x, y, .8, WATER) if not s.has(x, y, WATER) else s.has(x, y, WATER) and not s.near(x, y, .4, LANE) and sum(s.has(x + dx, y + dy, WATER) for dx, dy in ((.9, 0), (-.9, 0), (0, .9), (0, -.9))) < 4
     if s.place["banks"]:
         s.scatter(s.place["banks"], 2, .6, lambda x, y: edge(x, y) and min(1, max(0, (s.noise.at(x - 30, y, 4) - .47) * 7)), STANDING | LANE | PAVED, (.6, 1.05), DRESS, 5)
     for x, y, r in s.ponds:
         s.cluster({"lotus": 2, "lily_pads": 2, "great_lily_pads": 1}, x, y, r * .75, int(r * 2.5), STANDING | LANE, (.6, 1))
+    if s.place.get("afloat"):
+        s.scatter(s.place["afloat"], boats, 3.6, lambda x, y: s.has(x, y, WATER) and not s.near(x, y, 1.4, LANE | SOLID | PAVED), STANDING | LANE, (.8, 1.1), DRESS)
 
 
 def feet(s, area, table, every=1.1):
@@ -350,8 +352,8 @@ def yard(s, x, y, w, out):
     rng = s.rng
     if rng.random() < .75:
         for dx in range(1, w, 2):
-            s.put("fence_long", x + dx, y + out * 2.6, rot=0, avoid=BUSY, mark=DRESS)
-    for name in rng.sample(("vegetable_rows", "washing_line", "chicken_coop", "firewood", "water_vat", "herb_bed", "hay_bales", "wheelbarrow", "beehives", "crate_stack", "washtub", "log_pile", "planter", "cart"), 4):
+            s.put(s.place["hedge"], x + dx, y + out * 2.6, rot=0, avoid=BUSY, mark=DRESS)
+    for name in rng.sample(("vegetable_rows", "washing_line", "chicken_coop", "firewood", "water_vat", "herb_bed", "hay_bales", "wheelbarrow", "beehives", "crate_stack", "washtub", "log_pile", "planter", "cart", "pumpkins", "drying_mats", "manger", "plough"), 4):
         for _ in range(4):
             if s.put(name, rng.uniform(x + 1, x + w - 1), y + out * rng.uniform(.8, 1.9), rot=rng.choice((0, 180)) + rng.randint(-8, 8), scale=.9, avoid=BUSY | DRESS):
                 break
@@ -359,8 +361,7 @@ def yard(s, x, y, w, out):
 
 def wares(s, x, front, w, out, kind):
     """What a house puts out before its door."""
-    table = {"kitchen": {"stool": 2, "small_table": 2, "wine_jars": 1}, "tea_house": {"round_table": 2, "stool": 3, "bonsai": 1}, "apothecary": {"potted_plant": 3, "basket": 2, "drying_rack": 1}}.get(
-        kind, {"crate": 2, "barrel": 2, "basket": 3, "sacks": 1, "bench": 1, "pots": 2, "potted_plant": 1, "cloth_bolts": 1})
+    table = DATA["rooms"][kind].get("front", {"potted_plant": 2, "basket": 2, "bench": 1})
     for _ in range(s.rng.randint(3, 6)):
         s.put(s.pick(table), s.rng.uniform(x + .5, x + w - .5), front + out * s.rng.uniform(.45, .9), rot=s.rng.choice((0, 0, 90)) + s.rng.randint(-10, 10), avoid=BUSY)
 

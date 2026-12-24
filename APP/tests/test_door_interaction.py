@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import pytest
 
+from combat import senses
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate5_service import CombatService
@@ -29,14 +30,15 @@ def execute(session, candidate):
         target_ids=candidate.target_ids, destination=candidate.destination, option_ids=candidate.option_ids))
 
 
-def setup(tmp_path, *, owner_sheet=None, other_objects=(), walls=(), start=(3, 6), **door_flags):
+def setup(tmp_path, *, owner_sheet=None, other_objects=(), walls=(), start=(3, 6), scene=None,
+          **door_flags):
     sheet = owner_sheet or {**SHEET, 'aspects_and_talents': {}}
     bundles = [compile_character(sheet, actor_id=actor) for actor in (ME, FOE)]
     service = CombatService(ROOT, tmp_path)
     arena = to_battlefield(normalize_map({'display_name': 'Door yard', 'width_squares': 12,
         'height_squares': 12, 'walls': list(walls), 'objects': [{'id': 1, 'kind': 'door', 'name': 'Wooden door',
             'x': 4, 'y': 6, 'interaction': 'simple_door', 'door_open': 0,
-            'door_locked': 0, 'door_jammed': 0, **door_flags}, *other_objects]}))
+            'door_locked': 0, 'door_jammed': 0, **door_flags}, *other_objects], **(scene or {})}))
     mid = service._finish_factory_match(bundles, [ME, FOE], {ME: 'team:a', FOE: 'team:b'},
         {ME: {'x': start[0], 'y': start[1]}, FOE: {'x': 6, 'y': 6}}, arena, [ME], [FOE],
         control_modes={ME: 'MANUAL', FOE: 'MANUAL'}, match_seed='DOORACT',
@@ -278,3 +280,15 @@ def test_a_computer_player_opens_the_door_between_it_and_its_enemy(tmp_path):
     engine = service._load_session(mid).engine
     assert engine.state.objects[DOOR].component['door_open'] and engine.state.round_number == 1
     assert engine._distance_actor_to_actor(engine.state.actors[ME], engine.state.actors[FOE]) <= 20
+
+
+@pytest.mark.parametrize('lamp_x, seen', [(2, True), (8, False)])
+def test_a_shut_door_at_night_is_seen_by_the_light_on_the_players_own_side(tmp_path, lamp_x, seen):
+    """The door fills its square, so no lamp lights the square itself: a player could not see the door to open it."""
+    walls = [{'shape': 'rect', 'points': [[x, y], [x, y]], 'blocks': 'sight', 'filled': True, 'height_ft': 20}
+             for x, y in ((4, row) for row in range(12) if row != 6)]
+    service, session = setup(tmp_path, walls=walls, start=(1, 6), scene={
+        'ambient': {'time_of_day': 'night'},
+        'lights': [{'id': 'lamp', 'name': 'Lamp', 'x': lamp_x, 'y': 6, 'bright_ft': 15, 'dim_ft': 30}]})
+    assert senses.perceives_object(session.engine, session.engine.state.actors[ME],
+                                   session.engine.state.objects[DOOR]) is seen
