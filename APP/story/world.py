@@ -56,11 +56,12 @@ def plain(name: str) -> str:
 
 
 TITLES = set("The Elder Senior Junior Sister Brother Master Mistress Mister Auntie Uncle Granny Old Young Little Doctor Clerk Sergeant Captain Steward Deacon Lord Lady".split())
+WORDS = set("He You An Long Sun Song".split())  # family names that are words too
 
 
 def named(name: str, text: str) -> bool:
     """Whether a text speaks of the one with this name: a part of the name with its capital, or all of it. A title alone could be anybody's."""
-    return bool(({part for part in name.split() if part[0].isupper()} - TITLES) & set(re.findall(r"\w+", text))) or plain(name) in plain(text)
+    return bool(({part for part in name.split() if part[0].isupper()} - TITLES - WORDS) & set(re.findall(r"\w+", text))) or plain(name) in plain(text)
 
 
 def tale(one: dict, first: str = "id", last: str = "id") -> str:

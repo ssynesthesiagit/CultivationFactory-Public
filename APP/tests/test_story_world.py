@@ -288,6 +288,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     assert "I ask her who she is." in (four := play.asked[-2].rpartition("What could the character do next?")[2]) and "AWAY" not in four
     play.act(who, "The clerk yawns.", "TIME | 1 minute")
     assert f"leave it to their player what {name} says" in play.asked[-2] and left() == 5
+    assert gm.named("He Yun", "Yun looks up.") and not gm.named("He Yun", "He looks up.")  # a family name can be a word
 
     world = play.game.world  # each may go their own way and come back, and has read what they were there for
     now, told = lambda: {"party": world.thing(friend)["data"]["party"], "player": friend}, lambda one: " ".join(line["text"] for line in play.game.view(**{f"{key}_id": each for key, each in one.items()})["lines"])
@@ -299,7 +300,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     assert "The clerk yawns." in play.asked[-2] and "The clerk yawns." in told(now()) and "The clerk sleeps." not in play.asked[-2] and not seen["others"]
     assert [(one["id"], one["near"]) for one in seen["elsewhere"]] == [(who["player"], True)]
     play._run(("You find them asleep.", "TIME | 1 minute"), lambda: play.game.play(now()["party"], friend, str(who["player"]), "join"))
-    assert now()["party"] == who["party"] and all(text in play.asked[-2] for text in ("The clerk sleeps.", "The ferry leaves.", "whom they know well"))
+    assert now()["party"] == who["party"] and all(text in play.asked[-2] for text in ("The clerk sleeps.", "whom they know well")) and "The ferry leaves." not in play.asked[-2]
     assert "The ferry leaves. " in (mine := told(now())) and "You find them asleep." in mine and "The clerk sleeps." not in mine
     assert "The clerk sleeps. " in (theirs := told(who)) and "You find them asleep." in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and f"{name} comes to " in mine and theirs.count(f"{name} comes to ") == 2
     with monkeypatch.context() as soon:
@@ -538,6 +539,7 @@ def disciple(play, aspect="Way of Air", learned=(), **data):
 
 def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(standing, "ATTAINED", {1: 20, 2: 20, 3: 20})
     who, world = disciple(play)
     start, duty = world.now, play.game.view(who["party"], who["player"])["standing"]["board"][0]
@@ -550,7 +552,10 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     play.act(who, "It comes to a head.", "TIME | 1 hour")
     assert not pace.sleeps(gm.Scene(world, who["party"], who["player"]), "I wait at the gate until dawn.", lambda *_: "YES")  # on a duty that is part of the work
     assert f"{mate['name']} has a will of their own" in play.asked[-2]
-    seen = play.act(who, "It is over.", "Written down: nine merit.", "TIME | 1 hour")  # the merit of a duty is the game's to count
+    purse = seen["you"]["coin"]
+    seen = play.act(who, "It is over, and the headman lays two copper in your hand.", "Written down: nine merit.", "TIME | 1 hour", "got for a word | +2 CC")  # the merit of a duty is the game's to count, and a bribe is not
+    assert f"{mate['name']} are back from {duty['place']}" in play.asked[-3] and seen["you"]["coin"] == purse + 2
+    assert any(line["text"].endswith(f"\n\n◇ {seen['clock']}, Merit Hall\n\nWritten down: nine merit.") for line in seen["lines"])
     assert seen["place"]["name"] == "Merit Hall" and world.now == start + duty["hours"] * 60
     assert (seen["standing"]["merit"], seen["standing"]["attained"], seen["standing"]["errand"]) == (merit, 20, None) and duty["title"] not in str(seen["standing"]["board"])
     seen = play.act(who, "Gu smiles and has your merit.", "TIME | 1 minute\nGO | Weigh-Lock Market", "paid for what Gu calls a lesson | -2 merit")

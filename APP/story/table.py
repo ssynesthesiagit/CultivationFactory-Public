@@ -30,9 +30,7 @@ SETTLED = {
     "settle": ["TIME", "REST", "HEAL"],
     **dict.fromkeys(("hide", "unearth", "inscribe", "tablet"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"])}
 
-COMES = """({name} has come over to {place} to find {there}, {known}. Until now {name} was at {left}, and this was the last of it, which stays behind:
-"{last}"
-Tell how {name} comes in and what they find: what kind of place it is, where {there} is and what {there} is in the middle of, said so plainly that somebody who has not read the pages above can follow. What is at hand there is at hand for both of them from now on.)"""
+COMES = """({name} has come over from {left} to {place}, to {there}, {known}, still in the middle of what the last passage of the story tells. In the pages above "you" is {there}, and what "you" did there was done by {there}. Tell how {name} comes in there and what they find: what kind of place it is, where {there} is and what {there} is in the middle of, said so plainly that somebody who has not read the pages above can follow. What is at hand there is at hand for both of them from now on.)"""
 
 
 def ordeal(one: dict):
@@ -457,10 +455,10 @@ class Table:
             if passage:
                 passage = sound(passage)
                 leap = None if rolls and rolls[0]["left"] or "fight" in scene.party["data"] else beat.get("leap")
-                then = leap["ask"] if leap else (moment.format(**first) if kind == "open" else "" if kind == "ask" or rolls and rolls[0]["left"] else
-                        tried.then(scene, rolls) if tried else standing.then(scene, rolls) if kind == "you" else "")
+                then, head = (leap["ask"], leap["head"]) if leap else (moment.format(**first), "") if kind == "open" else ("", "") if kind == "ask" or rolls and rolls[0]["left"] else \
+                    (tried.then(scene, rolls), "") if tried else standing.then(scene, rolls) if kind == "you" else ("", "")
                 if then:
-                    told = passage + "\n\n" + (f"{leap['head']}\n\n" if leap and leap["head"] else "")
+                    told = passage + "\n\n" + (f"{head}\n\n" if head else "")
                     passage = told + sound(gm.split(models.ask(model, scene.system(), [*talk, passage, then + others], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0])
                 return asked, passage, called, rolls, leap
             call = next((row for row in called if row[0] == "CHECK"), None)
@@ -550,8 +548,7 @@ class Table:
         one, world = scene.actor, self.world
         been = lambda who: {party for party, *_ in who["data"].get("before", [])}
         old = been(one) & {party_id, *been(world.thing(int(friend)))}
-        last = world.one(f"SELECT text FROM line WHERE {tale(one)} AND id<=? AND kind='gm' ORDER BY id DESC LIMIT 1", one["data"]["since"])
-        return COMES.format(name=one["name"], left=world.thing(one["place"])["name"], last=last["text"], place=scene.place["name"],
+        return COMES.format(name=one["name"], left=world.thing(one["place"])["name"], place=scene.place["name"],
                             there=" and ".join(other["name"] for other in pace.others(scene)), known="whom they know well from before" if old else "whom they have never met before")
 
     def _part(self, party_id: int, scene: gm.Scene, _) -> str:

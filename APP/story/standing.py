@@ -38,10 +38,11 @@ FRAME = "WHAT {name} IS DOING, together with {mate}: {title}. {about} What is wr
 PARTS = (
     "This passage lets it come out, close and concrete, and it wants something of {name} that costs them whichever way they go.",
     "This passage brings it to a head. {mate} has a will of their own, and they {how}. Stop at the moment before {name} decides.",
-    "This passage settles it: what comes of what {name} does now, for whoever is in it. Stop there; you will be asked for the rest.")
+    "This passage settles it: whatever {name} does now, tell it through to its end, with what each of them has won or lost by it. Stop there; you will be asked for the rest.")
 RIVAL = " {rival} has come for it as well, by another way, and they {act}."
 FIND = " In the middle of it something comes to light that nobody has written down yet, and {mate} sees it too. Show it up close and call it by its name: {what}"
 THEN = "Now the end of it, 60 words at most: {end}."
+BACK = "Now the end of it, 80 words at most. It is {when}, and {name} and {mate} are back from {place}. Say in two sentences how it came out there, and for whom; no more money changes hands there. Then {end}."
 SCHOOL = " From now on they belong to a school, {name}: {about} Show who or what brought them to it. {comes}"
 TAKES = """You read what a player says their character does and answer one question: which of these things does the character take on, buy or do by it? NOTHING if they only ask about it, look at it, think about it, steal it, or do something else.
 
@@ -178,13 +179,18 @@ def now(scene) -> str:
     return "(" + (FRAME + PARTS[on["part"] - 1] + find).format(**on | {"name": one["name"], "mate": mate["name"], "about": _open(scene)[on["title"]]["about"], "how": how, "what": find and treasures.told([there])}) + ")"
 
 
-def then(scene, rolls: list[dict]) -> str:
-    """What the game master is asked for after the last passage of an errand, to be told as one with it. Asked for together, it was often left out."""
+def then(scene, rolls: list[dict]) -> tuple[str, str]:
+    """What the game master is asked for after the last passage of an errand, to be told as one with it, and the line that stands above it if they are back by then.
+    Asked for together, it was often left out."""
     on, kind = scene.actor["data"].get("errand"), of(scene)
     if not on or on["part"] < PASSAGES - 1:
-        return ""
-    end = kind["won" if on["failed"] + trial.failed(rolls) < SPOILT else "lost"]
-    return THEN.format(end=end.format(**kind | {"name": scene.actor["name"], "pay": _worth(kind, _open(scene)[on["title"]])}))
+        return "", ""
+    errand, name = _open(scene)[on["title"]], scene.actor["name"]
+    end = kind["won" if on["failed"] + trial.failed(rolls) < SPOILT else "lost"].format(**kind | {"name": name, "pay": _worth(kind, errand)})
+    if "pay" not in kind:
+        return THEN.format(end=end), ""
+    when = clock_label(max(scene.world.now, on["until"]))
+    return BACK.format(when=when, name=name, mate=scene.world.thing(on["mate"])["name"], place=errand["place"], end=end), f"◇ {when}, {kind['at']}"
 
 
 def _worth(kind: dict, errand: dict) -> str:
@@ -201,8 +207,8 @@ def _hunted(scene) -> str:
 
 
 def pays(on: dict) -> bool:
-    """Is the pay spoken of in the passage now being told, at the start of an errand or at its end? The game counts it, and no record may."""
-    return on["part"] in (0, PASSAGES - 1)
+    """Is the pay spoken of in the passage now being told? At the end of an errand it stands below the line, where no money is counted (gm.paid)."""
+    return on["part"] == 0
 
 
 def teacher(scene) -> str:
