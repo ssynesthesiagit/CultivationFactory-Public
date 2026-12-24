@@ -850,8 +850,7 @@ def weapon_grips(engine: Any, actor: Any) -> dict[str, int]:
 def _weapon_grips(engine: Any, actor: Any) -> dict[str, int]:
     if not supports_grips(engine, actor):
         return {}  # Default-inert for historical catalogs, not a bundle migration.
-    from .weapon_delivery import available_weapons
-    from .weapon_delivery import weapon_variant_base, physical_weapon_id
+    from .weapon_delivery import _weapon_actions, available_weapons
     from factory_authoring.starting_kits import item_definition
     # Defaults are computed from the original catalog, not remaining gear:
     # dropping a weapon must not spontaneously draw a stowed spare. A destroyed Shield still counts here on purpose:
@@ -865,14 +864,12 @@ def _weapon_grips(engine: Any, actor: Any) -> dict[str, int]:
     by_weapon = {item["weapon_action"]: item for item in items if item.get("weapon_action")}
     # Preserve the ordinary historical order, but put refined physical gear first,
     # matching the starting loadout's priority without drawing replacements.
-    actions = sorted(owned_actions(engine, actor.entity_id),
+    actions = sorted(catalog_fact(engine, 'weapons', _weapon_actions).get(actor.entity_id, ()),
                      key=lambda action: not treasure_weapon(action, by_weapon))
     for action in actions:
         identity = action.source_definition_id
         typed = action.parameters.get("typed") or {}
-        if (action.owner_id != actor.entity_id or ".weapon." not in identity or physical_weapon_id(identity, action.parameters) != identity
-                or not typed.get("weapon") or any(typed.get(key) for key in ("delivered_by", "opportunity_of", "weapon_source_id", "maneuver_of"))
-                or action.parameters.get("requires_held_weapon") or weapon_variant_base(action.parameters)):
+        if ".weapon." not in identity or not typed.get("weapon") or action.parameters.get("requires_held_weapon"):
             continue
         n = resting_hands(action)
         if n <= remaining:

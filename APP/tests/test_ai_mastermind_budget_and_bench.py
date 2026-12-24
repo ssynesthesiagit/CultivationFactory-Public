@@ -8,11 +8,10 @@ import json
 import shutil
 from contextlib import contextmanager
 
-from combat import ai_lookahead, menu_rank
+from combat import menu_rank
 from combat.work_budget import WorkBudget
 from combat.ai_mastermind import MastermindPlan
 from combat.embedding_rank import EmbeddingError
-from combat.gate4_models import CandidateScore
 from combat.gate4_controller import LocalDeterministicController
 from tests.ai_tiers_native_support import OWNER, context_for, fight
 from tests.persistence_support import played_again, replays, stopped_halfway
@@ -31,24 +30,6 @@ def offline(monkeypatch):
     client = Offline()
     monkeypatch.setattr(menu_rank, "default_client", lambda: client)
     monkeypatch.setattr(menu_rank, "_CLIENT", client)
-
-
-def setup_plan(tmp_path, monkeypatch):
-    combat, _, session = fight(tmp_path, ["FIRE_TAL_FLAME_LASH"], band="rival/boss")
-    context = context_for(combat, session)
-    plan = MastermindPlan(context)
-    candidates = {c.candidate_id: c for c in context.legal_candidates}
-    scores = [CandidateScore(candidate_id=c.candidate_id, option_ids=(), total=i, components=())
-              for i, c in enumerate(candidates.values())]
-    return context, plan, None, scores, candidates
-
-
-def test_exhausted_budget_returns_all_best_so_far_scores(tmp_path, monkeypatch):
-    _, plan, _, scores, candidates = setup_plan(tmp_path, monkeypatch)
-    monkeypatch.setattr(ai_lookahead, "ROLLOUT_STEPS", 0)
-    result = plan.with_self_followups(scores, candidates)
-    assert [(s.candidate_id, s.total) for s in result] == [(s.candidate_id, s.total) for s in scores]
-    assert max(result, key=lambda s: s.total) == scores[-1]
 
 
 def test_context_roundtrip_preserves_the_plays(tmp_path, monkeypatch):
@@ -119,22 +100,19 @@ def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_pat
     data = tmp_path / "interrupted"
     combat, mid, session = fight(data, ["FIRE_TAL_FLAME_LASH"], band="rival/boss",
                                 foe_at={"x": 3, "y": 7})
-    verifications = []
+    thoughts = []
 
     @contextmanager
     def mode(value):
-        def verify(context, shortlist, candidates, **kwargs):
-            verifications.append(value)
-            return {(s.candidate_id, s.option_ids): value for s in shortlist}
+        def price(plan, info):
+            thoughts.append(value)
+            return value
         with monkeypatch.context() as patch:
-            patch.setattr(ai_lookahead, "verify", verify)
+            patch.setattr(MastermindPlan, "resource_price", price)
             yield
 
     with mode(-10000):
         choice = combat._local_choice(session)[0]
-        assert any(p.component == "mastermind_lookahead"
-                   for s in choice.record.scored_alternatives for p in s.components)
-        assert len(choice.record.scored_alternatives) >= len(choice.record.legal_alternatives)
         # Same native save and exact prepared choice, without the interruption.
         shutil.copytree(data, tmp_path / "normal")
         normal_service = CombatService(ROOT, tmp_path / "normal")
@@ -153,7 +131,7 @@ def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_pat
         # The fighter would weigh the same moment differently now.
         probe = combat._local_choice(session)[0]
         assert probe.record != choice.record
-        verify_count = len(verifications)
+        thought_count = len(thoughts)
         fresh = CombatService(ROOT, data)
         recovered = fresh._load_session(mid)
         assert replays(recovered) and played_again(recovered) == played_again(normal)
@@ -163,4 +141,4 @@ def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_pat
         assert recovered_rows[-1]["recovered_from_incomplete_prepare"] is True
         assert played_again(fresh._load_session(mid)) == played_again(normal)
         # It does not think again.
-        assert len(verifications) == verify_count
+        assert len(thoughts) == thought_count

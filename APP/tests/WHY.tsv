@@ -26,8 +26,8 @@ APP/tests/test_action_cost_alternatives.py	Printed or-costs paid in any held poo
 APP/tests/test_action_variants.py	Variant choices keep identity, costs and effects through commits	APP/combat/action_variants.py:with_variant
 APP/tests/test_active_gm_ability.py	Lasting GM ability shows marker on user until expiry	owner order 2026-09-29
 APP/tests/test_agent_seats.py	Model seat plays turn from fog view only; its plans and the built-in AI's choices are read as one list	APP/agent_seats/runner.py:drive; APP/combat/ai_thinking.py
-APP/tests/test_ai_mastermind_budget_and_bench.py	A spent look-ahead budget still returns the best scores; a computer step stopped halfway is finished with the choice written down	APP/combat/ai_lookahead.py:verify
-APP/tests/test_ai_mastermind.py	Mastermind boss turn uses plays and belief rollout	APP/combat/ai_mastermind.py:MastermindPlan
+APP/tests/test_ai_mastermind_budget_and_bench.py	A computer step stopped halfway is finished with the choice written down	APP/combat/ai_mastermind.py:MastermindPlan
+APP/tests/test_ai_mastermind.py	Mastermind boss turn uses its Dao plays and only what it can know	APP/combat/ai_mastermind.py:MastermindPlan
 APP/tests/test_ai_restraint.py	AI summons walk in, strike, avoid hurting zones	APP/combat/ai_tactics.py:restraint
 APP/tests/test_aisteponce1_picker_root_bind.py	Picker root binds by source without whole-menu regeneration	APP/combat/gate2_engine.py:candidates_for_intent
 APP/tests/test_ai_tactics_effect_rows.py	Self follow-up never reweights protected search receipt	APP/combat/ai_tactics.py:with_self_followups

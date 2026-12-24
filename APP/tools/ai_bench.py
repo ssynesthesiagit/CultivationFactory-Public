@@ -6,7 +6,7 @@ TRICKY. Fights reuse tests/ai_mastermind_bench_support.py. Each MASTERMIND decis
 (the TRICKY comparison runs after the timer stops) and compared with TRICKY's choice in the same state.
 
 Usage:
-  python3 tools/ai_bench.py [--seeds 3] [--configs full no_lookahead no_embeddings no_plays plays_only no_tactics] [--out DIR]
+  python3 tools/ai_bench.py [--seeds 3] [--configs full no_embeddings no_plays no_tactics] [--out DIR]
 Writes DIR/ai_bench_<config>.json and DIR/ai_bench.md (side-by-side table). DIR defaults to $CF_AI_BENCH_OUT
 (required: there is no built-in output path). CF_AI_TIME_SCALE (default 1.0) multiplies measured seconds for the
 budget check, so a slower machine can be compared with the reference budget without any host-name rule.
@@ -45,10 +45,8 @@ BUDGET_SECONDS = 3.0
 # no_tactics drops MASTERMIND's score layer and keeps the base TurnPlan score.
 CONFIGS = {
     "full": {},
-    "no_lookahead": {"use_lookahead": False},
     "no_embeddings": {"use_embeddings": False},
     "no_plays": {"use_plays": False},
-    "plays_only": {"use_lookahead": False, "use_embeddings": False},
     "no_tactics": {"use_tactics": False},
 }
 

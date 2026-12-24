@@ -1,4 +1,4 @@
-"""MASTERMIND planner adapter: Dao plays, embedding goals and bounded rollouts.
+"""MASTERMIND planner adapter: Dao plays and embedding goals.
 
 TRICKY remains TurnPlan unchanged. This adapter is inert for bystanders and
 uncommanded summons, which keep the existing instinct/command gates. It never
@@ -7,7 +7,6 @@ removes menu options or grants permission to execute a hypothetical action.
 from .ai_tactics import TurnPlan
 from .ai_plays import Situation, candidate_view
 from .gate4_models import ComponentScore
-from .ai_lookahead import MAX_PLANS
 
 
 # Placement previews are optional refinements of already-legal picker roots.
@@ -20,10 +19,6 @@ class MastermindPlan(TurnPlan):
     # Final fixed-seed ablation: all components won the most decided fights.
     # Keep that configuration; the acceptance gate still diagnoses any shortfall.
     use_embeddings = True
-    # Verify one diverse top-ranked native plan. This bounds speculative
-    # branching while retaining the native belief/reply check; every legal menu
-    # option remains scored and selectable regardless of verification coverage.
-    use_lookahead = True
     # Ablation switch (tools/ai_bench.py): False removes only the Dao play term.
     use_plays = True
     # Ablation switch (tools/ai_bench.py): False drops MASTERMIND's score layer
@@ -41,7 +36,7 @@ class MastermindPlan(TurnPlan):
             and c.metadata.get("target_knowledge") != "LAST_OBSERVED"
             for c in (candidate_view(c, self.actions) for c in context.legal_candidates))
         self.situation = Situation(context, plan=self)
-        self.plays = self.situation.proposals(rank=self.use_embeddings and not context.tactics.get("projection"))
+        self.plays = self.situation.proposals(rank=self.use_embeddings)
         self.play = self.plays[0]
         # Die-hard is not a global stress-policy change. Only this planner
         # relinquishes Tricky's low-HP withdrawal unless its selected play says so.
@@ -90,37 +85,4 @@ class MastermindPlan(TurnPlan):
             explanation=f"Play: {play['name']} — {why}")
         return score.model_copy(update={"components": (*score.components, receipt),
                                         "total": score.total + value})
-
-    def with_self_followups(self, scores, candidates):
-        scores = super().with_self_followups(scores, candidates)
-        ordered = sorted(scores, key=lambda s: (-s.total, s.candidate_id, s.option_ids))
-        # Every legal option is scored above. Search width, not menu reachability,
-        # is bounded. Seed with diverse source/target/endpoint plans, not hashes.
-        shortlist, seen = [], set()
-        for score in ordered:
-            c = candidates[score.candidate_id]
-            key = (c.source_definition_id, c.target_ids, c.destination, score.option_ids)
-            if key not in seen:
-                seen.add(key)
-                shortlist.append(score)
-            if len(shortlist) == MAX_PLANS:
-                break
-        if not self.use_lookahead or self.context.tactics.get("projection"):
-            return scores  # complete legal-menu fallback, never a truncated menu
-        from .ai_lookahead import verify, ROLLOUT_STEPS
-        outcomes = verify(self.context, shortlist, candidates, budget=ROLLOUT_STEPS)
-        # An unverified branch retains its prior estimate, rather than being
-        # discarded or rewarded for having failed simulation.
-        updated = []
-        for score in scores:
-            outcome = outcomes.get((score.candidate_id, score.option_ids))
-            if outcome is None:
-                updated.append(score)
-                continue
-            value = int(outcome) * max(1, self.weights.get("immediate_effect", 1))
-            component = ComponentScore(component="mastermind_lookahead", value=value,
-                explanation="Estimated health, resources, range and threats after your turn and a Tricky enemy reply; unknown enemy abilities are estimates.")
-            updated.append(score.model_copy(update={"components": (*score.components, component),
-                                                     "total": score.total + value}))
-        return updated
 

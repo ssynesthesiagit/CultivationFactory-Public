@@ -89,6 +89,23 @@ def available_weapons(engine, actor, words=(), *, include_busy=False, include_na
                                                    include_native=include_native), refs=(actor,))
 
 
+def _weapon_actions(catalog):
+    """Each owner's actions that are a weapon itself, or a native attack that names the weapon it delivers:
+    no variants of one, no maneuvers or other attacks made with one."""
+    weapons = {}
+    for action in catalog.values():
+        parameters = action.parameters or {}
+        typed = parameters.get("typed") or {}
+        if "#" in action.source_definition_id or weapon_variant_base(parameters):
+            continue
+        row = typed if typed.get("weapon") else parameters
+        if (typed.get("weapon") and typed.get("delivered_by") or not typed.get("weapon") and not parameters.get("delivered_by")
+                or any(row.get(key) for key in ("weapon_source_id", "maneuver_of", "opportunity_of"))):
+            continue
+        weapons.setdefault(action.owner_id, []).append(action)
+    return weapons
+
+
 def _available_weapons(engine, actor, words=(), *, include_busy=False, include_native=False):
     """Weapons currently in this actor's possession, optionally filtered by name.
 
@@ -103,15 +120,15 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
     declaring action as its catalogue row. A native attack is not a wielded
     catalogue weapon, so grip, draw/stow and proficiency queries keep the default.
     """
-    from .catalog_queries import owned_actions
+    from .catalog_queries import catalog_fact
     from .condition_requirements import condition_present
     from .item_uses import is_destroyed, retirement_record
     disabled = {c.data.get("disables_action") for c in actor.conditions.values()
                 if retirement_record(c) or not include_busy or c.data.get("dropped_at") or c.data.get("held_by")
                 or c.condition_id == "condition:typed.disarmed"}
-    owned = owned_actions(engine, actor.entity_id)
+    owned = catalog_fact(engine, 'weapons', _weapon_actions).get(actor.entity_id, ())
     # Borrowed equipment is the only reader of other creatures' possession conditions: only an actor
-    # with a requires_held_weapon action asks which items it holds.
+    # with a requires_held_weapon weapon asks which items it holds.
     held = {c.data.get("disables_action") for owner in engine.state.actors.values()
             for c in owner.conditions.values() if c.data.get("held_by") == actor.entity_id
             and not is_destroyed(owner, key=str(c.data.get("item_key") or ""),
@@ -133,16 +150,11 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
             continue
         parameters = action.parameters or {}
         typed = parameters.get("typed") or {}
-        if "#" in source or source in disabled or weapon_variant_base(parameters):
+        if source in disabled:
             continue
         if not typed.get("weapon"):
-            declared = str(parameters.get("delivered_by") or "").split("#", 1)[0]
-            if (include_native and declared
-                    and not any(parameters.get(key) for key in ("weapon_source_id", "maneuver_of", "opportunity_of"))
-                    and (not words or any(word in action.display_name.lower() for word in words))):
-                weapons.setdefault(declared, action)
-            continue
-        if any(typed.get(key) for key in ("delivered_by", "weapon_source_id", "maneuver_of", "opportunity_of")):
+            if include_native and (not words or any(word in action.display_name.lower() for word in words)):
+                weapons.setdefault(str(parameters["delivered_by"]).split("#", 1)[0], action)
             continue
         required = parameters.get("requires_held_weapon")
         if required and required not in held:
