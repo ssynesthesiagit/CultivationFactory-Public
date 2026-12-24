@@ -11,7 +11,7 @@ import random
 import re
 
 from . import arts, book, days, fight, great, mind, mortal, roots, souls, standing, treasures
-from .world import DAY, HOUR, World, clock_label, named, plain, recaps, tale
+from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
 
@@ -48,11 +48,12 @@ On the far bank two men in grey are already going through the porters' bundles, 
 PLAINLY = """ Say what people do and never what they do not do. No sentence has "the way a man", "the way someone" or "the way it does" in it."""
 
 ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write four paragraphs, 190 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
-First, in two or three sentences, the town as {name} walks into it: what kind of town it is, who lives off it, and what a newcomer sees, hears and smells first. Only plain facts, nothing that is just talk.
+First, in two or three sentences, the town as {name} walks into it, beginning with {first}: what kind of town it is, who lives off it, and what a newcomer sees, hears and smells first. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why they came.
 Then, in two or three, what they came for, the trial of the {sect}: what kind of sect that is, what it gives those who pass, that most who climb fail, and that the climb begins at the {gate} when the bell is struck at dawn.
 Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
+FIRST = ("a sound", "a smell", "the people in the street", "the water and what is on it", "the weather", "something that is for sale on the first corner", "the road that ends here")  # left to itself, the model begins every story with the same sentence
 JOINS = """Somebody new walks into the story: {name}, who is "you" from here on. The player has read everything above. Write two paragraphs, 90 words at most together.
 First, in two or three sentences, who {name} is, what they left and why they came to the trial of the {sect}.
 Then, in two or three, how {name} comes into {place} just now. {text}"""
@@ -93,8 +94,6 @@ COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if 
 OFFERS = ("CHOICE", "DAO", "SHADOW", "AWAY")
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS, 'CHECK'])})\s*\|(.*)$")
 HOURS = {"dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
-COUNT = {word: number for number, word in enumerate("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), 1)} \
-    | {word: number for number, word in zip(range(20, 101, 10), "twenty thirty forty fifty sixty seventy eighty ninety hundred".split())} | {"dozen": 12, "an": 1, "a": 1}
 
 # Shapes a local model cannot write outside of. The account models go by the words alone.
 PROSE = """prose ::= part ("\\n\\n" part)*
@@ -106,9 +105,10 @@ cell ::= [^|\\n]+
 """  # a paragraph starts like a sentence, never like a CHECK or with "Okay"; outside of speech no sentence starts with "Not" or "No" (nor "Now": the model writes such a word in pieces)
 TOLD = PROSE + "root ::= prose"
 ONE = """\none ::= [A-Z] text+ ([.!?] | speech) | speech (" " [a-z] text+ ([.!?] | speech))?\ntext ::= [^".!?|—*\\n] | speech\nspeech ::= "\\"" [^"|—*\\n]+ "\\""\n"""  # a sentence; whatever is said in one go counts as one, and its quotation marks close
-ARRIVED = """root ::= some "\\n\\n" some "\\n\\n" some "\\n\\n" some
+ARRIVED = """root ::= some "\\n\\n" {me} " " one (" " one)? "\\n\\n" some "\\n\\n" some
 some ::= one " " one (" " one)?""" + ONE
-JOINED = """root ::= "You are {name}" text+ [.!?] " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one)?""" + ONE  # who comes in, and whom they see there, both by name
+JOINED = """root ::= {me} " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one)?""" + ONE  # who comes in, and whom they see there, both by name
+ME = "You are {name}, {age}, from {home}."  # stands in the shape word for word: left to the model, home and family now and then ran into each other
 HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
 BODILY = ["Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))]  # only these can hurt
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
@@ -335,8 +335,9 @@ class Scene:
     def sheet(self, one: dict) -> str:
         data, has, things = one["data"], one["body"], self.items(one["id"])
         scores = " ".join(f"{key} {mortal.signed(mortal.mod(score))}" for key, score in has["scores"].items())
-        belongs = f"woken without a sect ({data['way']}), an untaxed root with no papers for it" if "way" in data else f"{data.get('merit', 0)} merit in the sect's ledger"
-        stands = (f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}; {belongs}" if has["level"] else "a mortal without qi")
+        means = self.land["standing"].get(data["trial"], {}).get("is")
+        belongs = f"woken without a sect ({data['way']}), an untaxed root with no papers for it" if "way" in data else f"{means}; {data.get('merit', 0)} merit in the sect's ledger"
+        stands = (f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}; {belongs}" if has["level"] else ", ".join(filter(None, ["a mortal without qi", means])))
         lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, {stands}. "
                  f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
                  *roots.settled(one),
@@ -695,7 +696,7 @@ class Scene:
 
     def on_fight(self, marks, who, whom="", kind="", *_) -> None:
         if kind:
-            fight.begins(self, [fight.side(self, who), fight.side(self, whom)], kind)
+            fight.comes(self, who, whom, kind)
 
     def stranger(self, what: str, level: int, age: int, home: int | None = None) -> dict:
         """Somebody new, who stays in the world from now on."""
