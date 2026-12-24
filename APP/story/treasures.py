@@ -92,8 +92,8 @@ def noun(item: dict) -> str:
 
 
 def spoken(item: dict, words: str) -> bool:
-    """Do these words name it, as one or as several?"""
-    return bool(re.search(rf"\b{re.escape(noun(item).removesuffix('s'))}s?\b", words.lower()))
+    """Do these words name it, as one or as several? "A knee" is some other knee."""
+    return bool(re.search(rf"(?<!\ba )(?<!\ban )\b{re.escape(noun(item).removesuffix('s'))}s?\b", words.lower()))
 
 
 def _about(spec: dict) -> str:
@@ -220,7 +220,7 @@ def spend(scene, use: dict) -> list[dict]:
 def passed(scene, passage: str, ask) -> list[dict]:
     """A treasure that comes up in a passage may be in other hands when it ends. If the records name them, the question is only whether that is so."""
     marks: list[dict] = []
-    before = next((line["text"] for line in reversed(scene.lines) if line["kind"] == "you"), "")
+    before = scene.before()[1]
     around = [scene.place, *scene.living, *scene.people()]
     called = lambda one: {scene.place["id"]: ["NOBODY"], scene.actor["id"]: ["YOU"]}.get(one["id"]) or [one["name"], one["name"].split()[-1]]
     near = among([item for where in around for item in scene.items(where["id"])])

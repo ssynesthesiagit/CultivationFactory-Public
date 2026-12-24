@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from threading import Lock
 
+from combat.busy import busy
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -73,7 +74,8 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
     def describe(body: dict = Body()) -> dict:
         model = models.chosen(folder)
         try:
-            return slip.written(model, body["life"], body["text"], worlds()[body["world"]].world)
+            with busy():
+                return slip.written(model, body["life"], body["text"], worlds()[body["world"]].world)
         except OSError as problem:
             raise HTTPException(503, models.silent(model)) from problem
 

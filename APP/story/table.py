@@ -6,23 +6,25 @@ import json
 from pathlib import Path
 import threading
 
-from . import arts, book, dao, days, fight, gm, great, mind, models, mortal, realm, souls, standing, treasures, trial
+from combat.busy import busy
+
+from . import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, souls, standing, treasures, trial
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again
 SETTLED = {
     "rest": ["TIME", "REST", "HEAL"],
-    "sleep": ["TIME", "REST", "HEAL"],
+    "sleep": ["TIME", "REST", "HEAL", "GO"],
     "open": ["COIN", "GO"],
     "errand": ["GO"],
-    "fight": ["FIGHT", "COIN", "MERIT", "HEAL", "REST", "GONE", "FEELS", "EVENT"],
+    "fight": ["FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT"],
     "vow": ["COIN", "GO", "ITEM"],
     "practise": ["TIME", "REST", "HEAL"],
-    "pill": ["TIME", "REST", "COIN", "MERIT"],
-    "buy": ["TIME", "REST", "COIN", "MERIT", "ITEM"],
-    **dict.fromkeys(("bouts", "sale", "bid", "sell"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN", "MERIT"]),
-    "study": ["TIME", "REST", "GO", "COIN", "MERIT"],
-    "rise": ["TIME", "REST", "GO", "COIN", "MERIT", "HEAL"],
+    "pill": ["TIME", "REST", "COIN"],
+    "buy": ["TIME", "REST", "COIN", "ITEM"],
+    **dict.fromkeys(("bouts", "sale", "bid", "sell"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"]),
+    "study": ["TIME", "REST", "GO", "COIN"],
+    "rise": ["TIME", "REST", "GO", "COIN", "HEAL"],
     "settle": ["TIME", "REST", "HEAL"],
     **dict.fromkeys(("hide", "unearth", "inscribe", "tablet"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"])}
 
@@ -166,6 +168,7 @@ class Table:
             self.changed.wait_for(lambda: (self.live.get(party_id) or {}).get("turn", 0) != seen, seconds)
             return dict(self.live.get(party_id) or {"busy": False, "turn": 0})
 
+    @busy()  # an update of the game waits for it
     def _turn(self, party_id: int, player_id: int, text: str, kind: str) -> None:
         world = self.world
         with world.turn:
@@ -189,7 +192,7 @@ class Table:
                     mercy = scene.actor["data"].pop("mercy", None)
                     dropped = None if "ring" in scene.actor["data"] else scene.party["data"].pop("fight", None)  # in the ring they wait
                 free = kind == "you" and not ordeal(scene.actor) and not scene.actor["data"].get("dying")
-                said, meant = text, kind == "you" and souls.reached(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene)))
+                said, meant = text, kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene)))
                 if meant:
                     kind, text = meant
                 if kind not in ("open", "you", "ask"):
@@ -204,15 +207,15 @@ class Table:
                         return self._show(party_id, busy=False)
                 self._go_on(scene.land)
                 free = free and not meant
-                acts = great.now(scene) or standing.now(scene) or days.due(scene) if free else ""
-                deal = days.before(scene) if free and not acts else None
-                acts = acts or (deal["told"] if deal else mind.acts(scene, text) if free else "")
+                comes = great.now(scene) or standing.now(scene) or days.due(scene) if free else ""
+                beat = pace.beat(scene, text, self._judge) if free and not comes else {}
+                acts = comes or beat.get("acts", "")
                 if dropped:
                     acts = (acts + f"\n(No blow has landed yet between {scene.actor['name']} and {world.thing(dropped['foe'])['name']}.)").strip()
                 art, paid = arts.called(scene.actor, text) if kind == "you" else ("", None)
                 thing, used = treasures.called(scene, text, self._judge) if kind == "you" else ("", None)
                 found = treasures.found(scene, text, self._judge) if kind == "you" else ""
-                asked, passage, called, rolls = self._ask(party_id, scene, model, text, kind, "\n".join(told for told in (acts, art, thing, found) if told))
+                asked, passage, called, rolls, leap = self._ask(party_id, scene, model, text, kind, "\n".join(told for told in (acts, art, thing, found) if told), beat)
                 with world.saving():
                     if scene.actor["data"].get("dao"):
                         dao.lean(scene.actor, scene.offered(), text)
@@ -228,16 +231,17 @@ class Table:
                         self._marks(party_id, arts.spend(scene.actor, paid))
                     if used:
                         self._marks(party_id, treasures.spend(scene, used))
-                    if deal:
-                        days.happens(world, deal, world.now, scene.ids)
+                    if leap:
+                        self._marks(party_id, pace.go(scene, leap))
                     if kind == "ask":  # a mistake is put right at once
                         self._marks(party_id, scene.write([row for row in called if row[0] in ("COIN", "ITEM", "GONE", "HEAL", "FACT", "DONE")]))
                     else:  # the game has already settled the time, and nobody has paid for anything or gone anywhere before their first turn
                         tried = ordeal(scene.actor)
                         errand = kind in ("you", "errand") and scene.actor["data"].get("errand")
-                        settled = tried.SETTLED if tried else SETTLED.get(kind, [])
+                        settled = tried.SETTLED if tried else ["TIME", "REST", "GO", "FIGHT"] if leap else SETTLED.get(kind, [])
+                        scene.party["data"]["scene"] = pace.left(scene, kind, beat, bool(leap), comes)
                         scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "asked": asked, "stumbles": trial.failed(rolls), "errand": bool(errand), "mercy": mercy,
-                                                              "settled": settled + (["TIME", "REST"] if errand else []) + (["COIN", "MERIT"] if great.busy(scene) else []) + (["COIN", "MERIT"] if errand and standing.pays(errand) else []) + (["HEAL"] if used else [])}
+                                                              "settled": settled + (["TIME", "REST"] if errand else []) + (["COIN"] if great.busy(scene) or errand and standing.pays(errand) else []) + (["HEAL"] if used else [])}
                     scene.keep()
                     self._playing(party_id)
             except Exception as problem:  # the browser gets its text back and the reason
@@ -249,6 +253,8 @@ class Table:
                 if kind != "ask":
                     self._offer(party_id, model)
                     self._record(party_id, model)
+                    if leap and leap["night"] and scene.actor["data"].get("dao"):
+                        self._dream(party_id, gm.Scene(world, party_id, player_id), model)
                     self._go_on(scene.land)
                 self._show(party_id, recorded=line)
                 self._tidy(gm.Scene(world, party_id, player_id), model)
@@ -280,8 +286,8 @@ class Table:
                     world.db.execute("UPDATE line SET data=? WHERE id=?", (json.dumps({"who": owed["who"], "choices": [row[1] for row in choices], **pulls}), owed["line"]))
                 self._show(party_id, offered=len(offered))
 
-        four, shape = dao.four(one)
-        question = gm.OFFER.format(four=four) + ("\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "")
+        four, shape = dao.four(one, not (tried or owed["errand"] or great.busy(scene)))
+        question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + ("\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER if pace.rung(scene) else "")
         show(models.ask(model, scene.system(), [*self._told(owed), question], show, heat=0.5, shape=shape) + "\n")
 
     def _record(self, party_id: int, model: dict) -> None:
@@ -312,9 +318,9 @@ class Table:
             scene.keep()
         scene.present(told[1], self._judge)
         scene.ranks(told[1], self._judge)
-        passed = treasures.passed(scene, told[1], self._judge)
+        changed = ([] if "COIN" in owed.get("settled", ()) else scene.paid(told[1], self._judge)) + treasures.passed(scene, told[1], self._judge)
         with world.saving():
-            self._marks(party_id, passed)
+            self._marks(party_id, changed)
             scene.keep()
 
     def _judge(self, judge: str, question: str, shape: str) -> str:
@@ -366,8 +372,8 @@ class Table:
         return self.world.db.execute("INSERT INTO line(party,at,kind,who,text,data) VALUES(?,?,?,?,?,?)",
                                      (party_id, self.world.now, kind, who, text, json.dumps(data) if data else None)).lastrowid
 
-    def _ask(self, party_id: int, scene: gm.Scene, model: dict, text: str, kind: str, acts: str) -> tuple[str, str, list[list[str]], list[dict]]:
-        """What was asked, the game master's passage, the lines that came with it, and the dice rolled on the way."""
+    def _ask(self, party_id: int, scene: gm.Scene, model: dict, text: str, kind: str, acts: str, beat: dict) -> tuple[str, str, list[list[str]], list[dict], dict | None]:
+        """What was asked, the game master's passage, the lines that came with it, the dice rolled on the way, and where the story has gone on by the end of it."""
         one, rolls, blows, fights = scene.actor, [], "", kind == "you" and fight.may(scene)
         tried, reborn = ordeal(one), "past" in one["data"]
         page = scene.page(self._about(scene.last))
@@ -389,10 +395,10 @@ class Table:
                 return fight.ORDER.format(name=one["name"])
             if "fight" in scene.party["data"] and "ring" not in one["data"]:
                 return fight.BREATH.format(name=one["name"], foe=self.world.thing(scene.party["data"]["fight"]["foe"])["name"])
-            return ((f"If what {one['name']} just tried can go wrong, answer with a CHECK line alone. Talk, looking and quiet work cannot: write the passage. " if kind == "you" and not rolls and not blows else "Write the passage now. ")
-                    + (tried.rule(scene, rolls) if tried else
+            return ((f"If what {one['name']} just tried can go wrong, answer with a CHECK line alone. Talk, looking and quiet work cannot: write the passage. " if kind == "you" and not rolls and not blows else "Write the passage now, with what the roll leads to. " if rolls else "Write the passage now. ")
+                    + (tried.rule(scene, rolls) if tried else f"{beat['order']} {one['name']} is \"you\", and every sentence must be new." if beat else
                        f"130 words at most, in two or three paragraphs of full sentences. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
-                    + (fight.RULE.format(name=one["name"]) if fights and not blows else "")
+                    + (fight.RULE.format(name=one["name"]) if fights and not blows and "leap" not in beat else "")
                     + (fate.get(rolls[0]["left"], "") if rolls else ""))
 
         def show(so_far: str) -> bool:
@@ -405,20 +411,25 @@ class Table:
         if tried is realm and kind == "you":
             rolls.append(realm.meets(scene, self._judge(realm.JUDGE, realm.asked(scene, text), realm.SHAPE)))
             self._show(party_id, rolls=list(rolls))
+        talk = []
         while True:
-            asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + order() + gm.PLAINLY * (kind != "ask")
+            last = order() + gm.PLAINLY * (kind != "ask")
+            asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + last
+            talk = [*talk, f"({rolls[0]['text']})\n\n{last}"] if talk else [asked]  # it has to see its own CHECK answered, or it wants to write it once more and loses the thread
             shape = gm.answer(scene) if kind == "ask" else gm.ARRIVED if kind == "open" else gm.TOLD if kind != "you" or rolls or blows else gm.TOLD_OR_CHECK
-            passage, called = gm.split(models.ask(model, scene.system(), [asked], show, heat=0.3 if kind == "ask" else 0.6, shape=shape))
+            passage, called = gm.split(models.ask(model, scene.system(), talk, show, heat=0.3 if kind == "ask" else 0.6, shape=shape))
             if passage:
-                then = ((souls.RISES if reborn else gm.MOMENT).format(**first) if kind == "open" else "" if kind == "ask" or rolls and rolls[0]["left"] else
+                leap = None if rolls and rolls[0]["left"] or "fight" in scene.party["data"] else beat.get("leap")
+                then = leap["ask"] if leap else ((souls.RISES if reborn else gm.MOMENT).format(**first) if kind == "open" else "" if kind == "ask" or rolls and rolls[0]["left"] else
                         tried.then(scene, rolls) if tried else standing.then(scene, rolls) if kind == "you" else "")
                 if then:
-                    told = passage + "\n\n"
-                    passage = told + gm.split(models.ask(model, scene.system(), [asked, passage, then], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0]
-                return asked, passage, called, rolls
+                    told = passage + "\n\n" + (f"{leap['head']}\n\n" if leap and leap["head"] else "")
+                    passage = told + gm.split(models.ask(model, scene.system(), [*talk, passage, then], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0]
+                return asked, passage, called, rolls, leap
             call = next((row for row in called if row[0] == "CHECK"), None)
             if rolls or blows or not call:
                 raise ValueError("the game master lost the thread. Send it again.")
+            talk.append(" | ".join(call))
             _, skill, difficulty, stake, edge, harm = (call + [""] * 6)[:6]
             roll = mortal.check(one, skill, difficulty, edge)
             roll["left"], roll["stake"] = "", stake
@@ -486,15 +497,19 @@ class Table:
 
     def _sleep(self, party_id: int, scene: gm.Scene, _) -> str:
         hurt, sits = scene.actor["data"].get("hurt"), scene.actor["body"]["pool"] in ("Qi", "Resonance")
-        self._rested(party_id, scene, "long")
         dreamt = souls.dream(scene) if "past" in scene.actor["data"] else ""
-        return (f"({scene.actor['name']} slept{', and their wounds have closed. They wake' if hurt else ', and wakes'} now{', and have sat with their qi for two hours since' * sits}. It is {clock_label(self.world.now)}. Write the waking: what the night "
-                f"left behind here, and who is up.{dreamt})")
+        if scene.actor["data"]["trial"] == "waiting":
+            bell = pace.bell(scene)
+            self._marks(party_id, [*pace.go(scene, bell), {"type": "go", "text": bell["place"]["name"]}])
+            return f"({bell['ask']}{dreamt})"
+        self._rested(party_id, scene, "long")
+        return (f"({scene.actor['name']} slept{', and their wounds have closed. They wake' if hurt else ', and wakes'} now{', and have sat with their qi for two hours since' * sits}. It is {clock_label(self.world.now)}. Write the waking in a sentence.{dreamt} "
+                f"{pace.wakes(scene)})")
 
     def _climb(self, party_id: int, scene: gm.Scene, _) -> str:
         """At the trial's gate, wait for the bell and take the first step."""
         one, world, marks = scene.actor, self.world, []
-        if world.now % DAY // HOUR != 5:
+        if not pace.rung(scene):
             world.set("clock", world.now + gm.minutes("until dawn", world.now))
         world.happened(f"{one['name']} climbed for the trial of the {scene.land['sect']}.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
         trial.begin(one, self._line(party_id, "note", None, "The bell is struck", {"type": "trial"}))
@@ -532,7 +547,7 @@ class Table:
             self.world.learns([one["id"]], self.world.add("item", item, holder=one["id"], region=scene.party["region"]))
         if gear:
             marks.append({"type": "got", "text": f"{name} now carries: {', '.join(gear)}"})
-        scene.on_coin(marks, name, coin, "what a new cultivator starts with")
+        scene.on_coin(marks, name, coin, "for what a new cultivator starts with")
         self._marks(party_id, marks)
         return (f"({came}. They wake to the {aspect}, on the path of {path}. What it rests on: {way['principle']} Write the waking: what it does to the body, and the first qi that moves when told, "
                 f"in the image of {way['nature']}, and what it costs, in the image of {way['tested']}. {then} The scripture: {method['text']})")

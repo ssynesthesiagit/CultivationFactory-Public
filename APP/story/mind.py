@@ -144,14 +144,24 @@ def does(one: dict, pressed: str, score: int = 0) -> int:
     return pick([hard - FELT * score, soft + FELT * score, *others], network()["everybody"][at])
 
 
-def acts(scene, words: str) -> str:
-    """How one of the people here acts of their own accord, now that the player has said or done this. Empty if nobody does."""
-    around = [one for one in scene.people() if "being" in one["data"] and named(one["name"], scene.last + " " + words.title())]
-    if not around:
-        return ""
-    one, player = mortal.chance.choice(around), scene.actor
+def around(scene, words: str) -> list[dict]:
+    """The people here with a mind of their own whom these words name, or else those whom the last passage names."""
+    minds = [one for one in scene.people() if "being" in one["data"]]
+    return [one for one in minds if named(one["name"], words.title())] or [one for one in minds if named(one["name"], scene.last)]
+
+
+def will(scene, one: dict, words: str) -> str:
+    """How somebody here acts of their own accord, now that the player has said or done this."""
+    player = scene.actor
     pressed = "asking" if "?" in words or {"ask", "beg", "please"} & set(plain(words).split()) else "stronger" if one["data"]["age"] < 15 or player["body"]["level"] >= max(1, level(one)) else "weaker"
-    return ACTS.format(name=one["name"], how=HOW[does(one, pressed, scene.world.bond(one["id"], player["id"]))], player=player["name"])
+    return HOW[does(one, pressed, scene.world.bond(one["id"], player["id"]))]
+
+
+def acts(scene, words: str) -> str:
+    """What the game master has to know of whoever these words are for. Empty if they name nobody."""
+    if not (spoken := [one for one in around(scene, words) if named(one["name"], words.title())]):
+        return ""
+    return ACTS.format(name=spoken[0]["name"], how=will(scene, spoken[0], words), player=scene.actor["name"])
 
 
 def lives(one: dict, lines: list[str], embed) -> None:

@@ -18,10 +18,11 @@ RULES = """You are the game master of Tianxia, a cultivation world played at a t
 THE WORLD is ancient, corrupt and mostly dark. Power takes, officials are bought, a kindness costs whoever shows it, and what is done stays done. Never rescue the character, soften a blow or hand out luck. People lie, want things and act on them without waiting for the player. It can be funny, in the dry way of people who have to live there. Nothing exists that an ancient empire could not make by hand or by qi.
 
 HOW TO WRITE
+- Every passage moves the story on. What the player sets out to do gets done in it, with its result, however long that takes; leave out the way there, the waiting and the small talk. When it ends something is different from before: known, won, lost, agreed, broken or begun.
 - Second person, present tense, two or three paragraphs. Write whole sentences that are a pleasure to read, some long enough to carry a movement through to its end, some short. Never write in clipped notes such as "Kitchen to the left, one cook." The player wants to act, so stop at a point where they can.
-- Give what a person standing there would see, hear or smell, then let someone or something move. People speak in their own voices, in quotation marks, and mean something definite by it: they answer, refuse, haggle, complain, boast or lie. Riddles and wise sayings are rare.
-- The player knows of this world only what THE STORY SO FAR has told them. The first time a place, a power, an office or a custom comes up there, say in passing and in plain words what it is. When the character comes somewhere new, show the place and what goes on in it before anything else.
-- Choose few things and give each its due: how it looks up close, how it sounds, what is odd about it. Leave the rest of the room unsaid; they will ask. When the player takes an interest in a person or thing, go deeper into that one: a habit, a want, a history, an opinion.
+- Most of a passage is what people do and what they say. They speak in their own voices, in quotation marks, and mean something definite by it. Asked something, they answer in the same breath, or lie, refuse or name a price. Riddles and wise sayings are rare.
+- One detail is enough to see a person or a place by, and what the last passages have shown needs no showing again. Keep the room for the moments that count: where something turns, and where it ends.
+- The player knows of this world only what THE STORY SO FAR has told them. The first time a place, a power, an office or a custom comes up there, say in passing and in plain words what it is.
 - Leave the player's words, choices, thoughts and feelings to the player. Go straight to what happens; do not retell their action.
 - When the player waits, rests, sleeps or travels, let the time pass in a sentence: go to where they arrive or the hour they wake, or to what stops them on the way.
 - End on something happening or someone speaking. Never end on a question from you, a list of options or a summing-up.
@@ -35,12 +36,12 @@ DICE
 The game rolls all dice, never you. If the player tries something that could fail and failing would matter, or danger comes at them, answer with this one line and nothing else:
 CHECK | skill | difficulty number | what is at stake | plain, advantage or disadvantage | harm if it fails
 Skills: Athletics, Acrobatics, Sleight of Hand, Stealth, Arcana, History, Investigation, Nature, Religion, Animal Handling, Insight, Medicine, Perception, Survival, Deception, Intimidation, Performance, Persuasion; Cultivation for an art of qi used against somebody or on something that resists; or a bare ability (STR for a brawl, CON to endure).
-Difficulty: 10 easy, 13 fair, 16 hard, 19 very hard. Harm is dice or none: 1d4 a fist or a fall, 1d6 a knife, 1d8 a sword, 2d6 worse. Nobody is hurt without a CHECK. Ordinary talk, looking around and safe work need no check. When you are given a roll, write what it leads to; a failure must cost something.
+Difficulty: 10 easy, 13 fair, 16 hard, 19 very hard. Harm is dice or none: 1d4 a fist or a fall, 1d6 a knife, 1d8 a sword, 2d6 worse; none for whatever is only said, seen or known. Nobody is hurt without a CHECK. Ordinary talk, looking around and safe work need no check. When you are given a roll, write what it leads to; a failure must cost something.
 
 EXAMPLE of a passage
-The ferryman bites the coin, looks at it, and bites it again. "This one's been to a funeral," he says, and hands it back wet. He is an old man with a turtle's neck, and he has tied up his boat with three ropes where everyone else along the landing makes do with one.
+You row. By the middle of the river your palms are open, and the ferryman has told you the whole of it: last night he carried a man over who paid in temple silver and did not get out on the other side. He shows you the coin. "The magistrate's people will be at the landing," he says. "They will ask whoever was in my boat."
 
-Out on the river the tow rope has started to hum, a low note that comes up through the planks before it reaches the ear. The two goats in the bow stop chewing and turn their heads toward the far bank together, and one after another the porters on the landing find a reason to carry their loads somewhere else. The ferryman watches them go. "You want to cross now," he says, "or you want to cross tomorrow with whoever that is?\""""
+On the far bank two men in grey are already going through the porters' bundles, and one of them has seen you. The ferryman ships his oar and closes your fingers over the coin. "Keep it, and you have never met me," he says. "Or give it to them, and say where you had it. I am too old for either.\""""
 
 # Said last, right before it writes: what it falls into most, and copies from its own older passages.
 PLAINLY = """ Say what people do and never what they do not do. No sentence has "the way a man", "the way someone" or "the way it does" in it."""
@@ -54,12 +55,10 @@ MOMENT = """Now the first thing that happens there, as {name} sees and hears it,
 
 OFFER = """The passage is told and the player is reading it. What could the character do next? Answer with these four lines and nothing else, each with one thing:
 {four}
-Each has 4 to 12 words and is concrete to this moment: someone to speak to, a thing to touch, a way to go. Make the four differ in kind, such as careful, bold, kind, greedy or strange. Never hint which is wise, and never offer what was just done."""
+Each is a decision that gets somewhere: a deal struck or broken, a thing taken, given or refused, a truth or a lie told to somebody's face, a side chosen, a risk run. It has 6 to 16 words, takes up what the passage has put before the character, and is over and done by the end of the next passage. A look, a wait, a small gesture or a question to learn more gets nowhere. Each of the four leads to a different end and costs something, but never more money than the {purse} in the purse. Never hint which is wise, and never offer what was just done."""
 
 RECORDS = """The passage is told and the player is reading it. Add nothing to it. Now write down what in that passage is new or has changed: one line for each thing, each beginning with one of the capital words below. Whatever is not recorded never happened; what the RECORDS already say needs no new line. Record only what the passage itself shows, and never guess at losses. Use the names in the RECORDS.
 TIME | how long the passage took, such as 10 minutes, 2 hours, until dawn (always the first record)
-COIN | character | -2 CC | what for (when coins change hands in the passage: minus when the character pays, plus when they gain; a price, an offer or a debt is no payment, and what the story already shows as paid is not paid again)
-MERIT | character | -3 | what for (when merit in the sect's ledger changes hands: a bribe, a share taken, a gift; a finished duty is written down by the game)
 GO | place name | what a visitor sees there | the town or place it lies in (only if the characters moved)
 PERSON | name, or what the passage calls them, such as the lame ferryman | who they are (their trade, or their rank if the passage shows that they cultivate), age, look, manner | what they want or hide | here, or where they are (everyone new who has a name or matters, also those only spoken of)
 NAME | what they were called in the RECORDS | their real name (when someone's name comes out)
@@ -85,8 +84,8 @@ FACT | name | what is true
 DONE | words of the promise | kept or broken"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. Use the names. No commentary."""
 
-COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"REFUSED": 1, "LEFT": 1, "FIGHT": 2}
-OFFERS = ("CHOICE", "DAO", "SHADOW")
+COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "REFUSED": 1, "LEFT": 1, "FIGHT": 2}
+OFFERS = ("CHOICE", "DAO", "SHADOW", "AWAY")
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS, 'CHECK'])})\s*\|(.*)$")
 HOURS = {"dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
 COUNT = {word: number for number, word in enumerate("one two three four five six seven eight nine ten".split(), 1)} | {"an": 1, "a": 1}
@@ -95,18 +94,42 @@ COUNT = {word: number for number, word in enumerate("one two three four five six
 PROSE = """prose ::= part ("\\n\\n" part)*
 part ::= ("\\"" [A-Z] [a-z' ] | first) run ([.!?]+ (["]? " " ("\\"" | next) | [^ ".!?|—*\\n]) run)* [.!?]* ["]?
 run ::= [^.!?|—*\\n]*
-first ::= [A-MO-Z] [a-z' ] | "N" [a-np-z]
+first ::= [A-MP-Z] [a-z' ] | "N" [a-np-z] | "O" [a-jl-z' ]
 next ::= [^ "N|—*\\n] | "N" [a-np-z]
 cell ::= [^|\\n]+
-"""  # a paragraph starts like a sentence, never like a CHECK; outside of speech no sentence starts with "Not" or "No" (nor "Now": the model writes such a word in pieces)
+"""  # a paragraph starts like a sentence, never like a CHECK or with "Okay"; outside of speech no sentence starts with "Not" or "No" (nor "Now": the model writes such a word in pieces)
 TOLD = PROSE + "root ::= prose"
 ONE = """\none ::= [A-Z] text+ ([.!?] | speech) | speech (" " [a-z] text+ ([.!?] | speech))?\ntext ::= [^".!?|—*\\n] | speech\nspeech ::= "\\"" [^"|—*\\n]+ "\\""\n"""  # a sentence; whatever is said in one go counts as one, and its quotation marks close
 ARRIVED = """root ::= one " " one (" " one)? "\\n\\n" one " " one " " one (" " one)? "\\n\\n" one " " one (" " one)?""" + ONE
 HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
-TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " skill " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " ("none" | [1-4] "d" ("4" | "6" | "8"))\nskill ::= ' + " | ".join(f'"{name}"' for name in (*mortal.SKILLS, "Cultivation", "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"))
+BODILY = ["Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))]  # only these can hurt
+TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
+    f"\n{kind} ::= " + " | ".join(f'"{name}"' for name in names) for kind, names in (("bodily", BODILY), ("other", [name for name in (*mortal.SKILLS, "Intelligence", "Wisdom", "Charisma") if name not in BODILY])))
 CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
-MONEY = re.compile(r"\b(coins?|coppers?|silver|taels?|cash|purse|money|CC|ST|GT|pay|pays|paid|payments?|prices?|wages?|fees?|tolls?|buys?|bought|sells?|sold|brib\w*|bets?)\b", re.I)
+MONEY = re.compile(r"\b(coins?|coppers?|silver|taels?|cash|purse|money|CC|ST|GT|pay|pays|paid|payments?|prices?|wages?|fees?|tolls?|buys?|bought|sells?|sold|brib\w*|bets?|merit)\b", re.I)
+COINS = re.compile(r"\b(coins?|coppers?|silver|gold|taels?|CC|ST|GT|merit)\b", re.I)
+MERE = re.compile(rf"((some|few|handful|of|the|{'|'.join(COUNT)}|\d+|coins?|coppers?|silver|gold|taels?|CC|ST|GT)\b\W*)+", re.I)  # money, which is no thing to carry
+PURSE = "In the purse: {purse}\nHeard before: {heard}\nBefore: {before}\nPassage: {passage}\nAlready written down: {done}\nAnswer:"
+PAID = """You read a passage of a story that is told to "you" and keep the purse of "you": which coins has the passage taken out of it or put into it? Say in a few words what for, and then how many: - for what went out, + for what came in. It is 0 as long as a price is only named, offered or owed, when they are other people's coins, and when it is written down already.
+
+""" + "\n\n".join(PURSE.format(purse=purse, heard=heard, before=before, passage=passage, done=done) + " " + answer for purse, heard, before, passage, done, answer in (
+    ("6 CC", "nothing", "I ask what the straw hat is", "\"One copper,\" says the hat seller, and goes on plaiting. \"Two with a ribbon. For you, three.\"", "nothing", "nothing as a price was only named | 0"),
+    ("6 CC", "\"One copper,\" says the hat seller, and goes on plaiting. \"Two with a ribbon. For you, three.\"", "I take the plain one", "She bites off the last straw without looking and holds out her other hand until the copper is in it. The hat smells of smoke.", "nothing", "paid for a straw hat | -1 CC"),
+    ("5 CC", "nothing", "I put it on", "The hat seller holds your copper to the light, and drops it into a jar with a dead wasp in it. \"You look like somebody who has been counted out,\" she says.", "−1 CC for a straw hat", "nothing as this is written down already | 0"),
+    ("4 CC", "nothing", "I carry sacks until noon and ask for my wages", "The foreman lays five copper on the plank in front of you, one beside the other, and keeps his thumb on the last until you look at him. \"Tomorrow there's more,\" he says.", "nothing", "got for a morning of carrying sacks | +5 CC"),
+    ("9 CC", "nothing", "I slide three copper over to the clerk", "The clerk looks at the coins as if they had crawled there. With the end of his brush he pushes all three back to you. \"The list is closed,\" he says.", "nothing", "nothing as the clerk gave them back | 0"),
+    ("1 ST 5 CC", "nothing", "I pay the ferryman", "He takes your silver, goes through his sleeves for a long time, and gives you seven copper and a dried plum. The rope is already off the post.", "nothing", "paid for the ferry | -1 ST +7 CC"),
+    ("8 CC", "nothing", "I give the boy four copper for the song about the bride", "He sings half of it and stops. \"The rest is sad,\" he says, and puts one of the coins back into your hand.", "nothing", "paid for half a song | -4 CC +1 CC"),
+    ("9 CC", "nothing", "I give the widow three copper for the burial", "She closes her hand over them without looking down. \"He'd have spent it on dice,\" she says, and for the first time that day somebody laughs.", "nothing", "given to a widow | -3 CC"),
+    ("1 ST 2 CC", "nothing", "I ask the ferryman about the lights", "\"Lights.\" He spits over the side. \"I count coins, not lights.\" His purse is fat, and he pats it. \"And you still owe me two copper for the plum.\"", "nothing", "nothing as it is only owed | 0"),
+    ("1 ST 2 CC", "nothing", "I sell him my lamp", "He shakes the lamp, smells it, and puts four copper into your hand. \"That lamp,\" says the boatman behind you. \"I'd have given you six. Buy me a drink and I'll tell nobody.\"", "nothing", "got for the lamp | +4 CC"),
+    ("1 ST 2 CC", "nothing", "I try to get up", "A knee is in your back. Quick fingers go through your sleeve, and your purse is gone, and the feet that go with it are bare and very fast.", "nothing", "lost to a thief | -1 ST -2 CC"),
+    ("2 CC", "\"It has a window, and it is two copper a month.\"", "I say yes to the room", "\"Two copper a month,\" says the old man. He turns a coin over in his fingers and puts it back on his own pile. \"The window sticks.\"", "nothing", "nothing as nobody has paid yet | 0"),
+    ("2 CC", "nothing", "I look at the dead man's face", "Somebody has closed his eyes and put a coin on each. The carriers look at you, and then at the coins, and one of them pulls the mat up.", "nothing", "nothing as those are other people's coins | 0")))
+CHANGE = '''root ::= "nothing as " what " | 0" | ("paid for " | "given to " | "lost to ") what " | -" coin (" " [+-] coin)? | "got for " what " | +" coin (" " [+-] coin)?
+what ::= [^|\\n.,:;?()—]+
+coin ::= [1-9] [0-9]? [0-9]? " " ("CC" | "ST" | "GT"%s)'''
 PRESENT = """You read a passage of a story that is told to "you" and answer one question about somebody who is named in it: are they with you when it ends, YES or NO?
 
 """ + "\n\n".join(f"Who: {who}\nPassage: {passage}\nAnswer: {answer}" for who, passage, answer in (
@@ -156,25 +179,18 @@ CELL = """cell ::= ([^|\\n.!?(—] | [.!?]+ [0-9"',;])+ [.!?]*"""  # one sentenc
 
 def records(scene: Scene, told: str) -> tuple[str, str]:
     """The question for the records of what was just said and told, and the shape of its answer: only what can happen here is
-    asked for, news and promises are picked from those there are, and where words like a promise, money or blows fell, the answer says whether it was one."""
+    asked for, news and promises are picked from those there are, and where words like a promise or blows fell, the answer says whether it was one."""
     known = {"HEARD": [str(row["id"]) for row in scene.world.news(scene.actor)], "DONE": [one["about"].partition(" (by ")[0] for one in scene.promises()]}
-    paid = bool(MONEY.search(told))
-    left_out = ["FIGHT", *(key for key, names in known.items() if not names)] + ["MERIT"] * (scene.actor["data"]["trial"] != "disciple") + ["COIN"] * (not paid)
+    left_out = ["FIGHT", "COIN", *(key for key, names in known.items() if not names)]
     question = "\n".join(line for line in RECORDS.splitlines() if line.split()[0] not in left_out)
     must = {}  # what the answer has to speak of, if only to say that there was none
     if PLEDGE.search(told):
         must["PROMISE"] = "PROMISE. If nobody bound themselves to anything new, write PROMISE | none"
-    if paid:
-        must["COIN"] = "COIN. If no coin changed hands in the passage itself, write COIN | none"
-        if done := [line["text"] for line in scene.lines if line["kind"] == "note" and re.match(r"\S+ (CC|ST|GT)", line["text"]) and line["at"] > scene.world.now - HOUR]:
-            must["COIN"] += f'. Already written down and paid: "{'", "'.join(done)}". If the passage only shows that same coin handed over, write COIN | none'
     if fight.BLOWS.search(told) and fight.may(scene):
         must["FIGHT"] = fight.RECORD.format(name=scene.actor["name"])
-    question += "".join(f"\nThe {nth} record is {what}" for nth, what in zip(("second", "third", "fourth"), must.values()))
+    question += "".join(f"\nThe {nth} record is {what}" for nth, what in zip(("second", "third"), must.values()))
     kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key not in ("TIME", *left_out)}
-    kinds["COIN"] = f'"COIN | " {_names(scene)} " | " [+-] [1-9] [0-9]* " " ("CC" | "ST" | "GT") " | " cell'
     kinds["FIGHT"] = fight.SHAPE
-    kinds["MERIT"] = '"MERIT | " cell " | " [+-] [1-9] [0-9]? " | " cell'
     kinds["FEELS"] = '"FEELS | " cell " | " [+-] [1-3] " | " cell'
     kinds["PROMISE"] = '"PROMISE | " cell " to " cell " | " cell " | " ("no day named" | "in " [1-9] [0-9]? " " ("hours" | "days" | "weeks") | ("today " | "tomorrow ") hour)'
     for key, names in known.items():
@@ -264,6 +280,12 @@ class Scene:
         """The last passage."""
         return next((line["text"] for line in reversed(self.lines) if line["kind"] == "gm"), "")
 
+    def before(self) -> tuple[str, str]:
+        """What led to the last passage: the one before it, and what was said or done then."""
+        told = [line for line in self.lines if line["kind"] in ("gm", "you")][:-1]
+        did = told.pop()["text"] if told and told[-1]["kind"] == "you" else "nothing"
+        return next((line["text"] for line in reversed(told) if line["kind"] == "gm"), ""), did
+
     def people(self) -> list[dict]:
         return self.world.things("kind='person' AND place=? AND state NOT IN ('dead','gone') ORDER BY id DESC", self.place["id"])
 
@@ -322,8 +344,9 @@ class Scene:
 
     def goods(self, one: dict) -> str:
         """What somebody has, and what each treasure among it is worth and does. Whoever deals in such things has them for sale."""
-        sells = "wares" in one["data"]
-        has = [item["name"] + (f" ({'' if sells else 'a treasure, worth '}{mortal.coins(treasures.price(item))}: {item['about']})" if "treasure" in item["data"] else "") for item in self.items(one["id"])]
+        sells, purse = "wares" in one["data"], self.actor["data"]["coin"]
+        dear = lambda item: f", more than {self.actor['name']} has" if sells and treasures.price(item) > purse else ""
+        has = [item["name"] + (f" ({'' if sells else 'a treasure, worth '}{mortal.coins(treasures.price(item))}{dear(item)}: {item['about']})" if "treasure" in item["data"] else "") for item in self.items(one["id"])]
         return f" {'For sale at their counter, each to be called by its name, and nothing besides:' if sells else 'Has'} {', '.join(has)}." if has else ""
 
     def person(self, one: dict, fully: bool) -> str:
@@ -375,7 +398,7 @@ class Scene:
             here.append(f"{away // DAY} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
         if self.actor["data"]["trial"] == "waiting":
             here.append(f"The trial bell at the {self.land['gate']} rings at dawn, in about {minutes('until dawn', world.now) // HOUR} hours. "
-                        "The trial itself is no part of this scene, and nobody climbs before the player says so.")
+                        f"The trial itself is no part of this scene: {self.actor['name']} has not set foot on the stair yet, and does not before the player says so.")
         out.append("WHERE AND WHEN\n" + "\n".join(here))
 
         people = self.people()
@@ -412,8 +435,8 @@ class Scene:
         self.shown = shown, self.pages([*sure, *world.recall(self.last, meaning, self.books)], PAGES)
         out.append("FROM THE WORLD BOOK: what is true in this land. The records above outrank it. Use what the moment calls for, in your own words. "
                    "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows.\n" + "\n".join(self.shown[1].values()))
-        out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self._strangers()))
-        out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self._corners()))
+        out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
+        out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.corners()))
         return f"{self.story()}\n\nRECORDS\n\n" + "\n\n".join(out) + "\n\n"
 
     def brought(self, action: str, meaning) -> str:
@@ -464,13 +487,13 @@ class Scene:
         return {ref: f"- {pages[ref]}" + (f"{'' if 'Secret:' in pages[ref] else ' Secret:'} {truths[ref]}" if ref in truths else "")
                 for ref in [ref for ref in dict.fromkeys(refs) if ref in pages][:most]}
 
-    def _corners(self) -> list[str]:
+    def corners(self) -> list[str]:
         """Places nobody has been to yet, and what is going on there."""
         draw, world = random.Random(self.lines[-1]["id"] if self.lines else self.party["id"]), self.world
         spots = [spot for spot in self.land["corners"] if not world.named(spot.partition(":")[0], "place")]
         return [f"{spot}. Right now {going}." for spot, going in zip(draw.sample(spots, min(len(spots), 2)), draw.sample(self.land["goings"], 2))]
 
-    def _strangers(self) -> list[str]:
+    def strangers(self) -> list[str]:
         taken = [row["name"] for row in self.world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
         out, draw = [], random.Random(self.lines[-1]["id"] if self.lines else self.party["id"])  # the same three until something is said
         for _ in range(3):
@@ -593,6 +616,19 @@ class Scene:
                         with self.world.saving():
                             self.world.change(one["id"], f"By now a {rank}", about=f"{rank.capitalize()}. {one['about']}")
 
+    def paid(self, passage: str, ask) -> list[dict]:
+        """What the passage has taken out of the purse of whoever is acting, or put into it. ``ask`` puts that question by itself."""
+        marks, one, (heard, before), passage = [], self.actor, self.before(), passage.partition("\n\n◇")[0]  # where the story has gone on, money is only spoken of
+        if MONEY.search(f"{before} {passage}"):
+            merit = one["data"]["trial"] == "disciple" and "merit" in f"{before} {passage}".lower()
+            heard = " ".join(part for part in re.split(r'(?<=[.!?])["”]? +|\n+', heard) if COINS.search(part))
+            done = "; ".join(line["text"] for line in self.lines if line["kind"] == "note" and re.match(r"\S+ (CC|ST|GT|merit)", line["text"]) and line["at"] > self.world.now - HOUR)
+            what, _, much = ask(PAID, PURSE.format(purse=f"{one['data'].get('merit', 0)} merit, " * merit + mortal.coins(one["data"]["coin"]), heard=heard or "nothing", before=before, passage=passage, done=done or "nothing"),
+                                CHANGE % (' | "merit"' * merit)).partition(" | ")
+            for settle in (self.on_coin, self.on_merit):
+                settle(marks, one["name"], much, what.removeprefix("paid ").removeprefix("got "))
+        return marks
+
     def on_leaves(self, marks, name, where="", *_) -> None:
         if found := self.world.named(name, "person", near=self.place["id"]):
             spot = self.world.named(where, "place") if where else None
@@ -609,6 +645,8 @@ class Scene:
         return next((one for one in near if plain(one["name"]) == plain(name)), close[0] if len(close) == 1 else None)
 
     def on_item(self, marks, name, about="", who="", *_) -> None:
+        if MERE.fullmatch(name):
+            return
         world, holder = self.world, self._holder(who)
         found = self._item(name)
         if not found:
@@ -691,16 +729,16 @@ class Scene:
         amount = round(sum(float(number.replace(" ", "")) * mortal.COINS[unit.upper()] for number, unit in re.findall(r"([+-]?\s*[\d.]+)\s*(CC|ST|GT)", much, re.I)))
         if one and amount:
             if one["data"]["coin"] + amount < 0:
-                marks.append({"type": "coin", "text": f"{one['name']} cannot pay {mortal.coins(-amount)} for {why}", "told": True})
+                marks.append({"type": "coin", "text": f"{one['name']} cannot pay {mortal.coins(-amount)} {why}", "told": True})
             else:
                 one["data"]["coin"] += amount
-                marks.append({"type": "coin", "text": f"{mortal.coins(amount) if amount < 0 else '+' + mortal.coins(amount)}" + (f" for {why}" if why else "")})
+                marks.append({"type": "coin", "text": f"{mortal.coins(amount) if amount < 0 else '+' + mortal.coins(amount)}" + (f" {why}" if why else "")})
 
     def on_merit(self, marks, who, much="", why="", *_) -> None:
-        one, number = self._who(who), re.search(r"[+-]?\d+", much)
-        if one and number and (change := max(int(number[0]), -one["data"].get("merit", 0))):
+        one = self._who(who)
+        if one and (change := max(sum(map(int, re.findall(r"([+-]\d+) merit", much))), -one["data"].get("merit", 0))):
             one["data"]["merit"] = one["data"].get("merit", 0) + change
-            marks.append({"type": "coin", "text": f"{change:+d} merit".replace("-", "−") + (f" for {why}" if why else "")})
+            marks.append({"type": "coin", "text": f"{change:+d} merit".replace("-", "−") + (f" {why}" if why else "")})
 
     def dies(self, one: dict, what: str) -> None:
         one["state"] = "dead"
